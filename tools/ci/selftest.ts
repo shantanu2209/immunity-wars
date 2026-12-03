@@ -1245,9 +1245,37 @@ const CONTROLS: readonly Control[] = [
     id: 'worker-leaves-developer-pages',
     why: 'Stage L4, measured before the S25 was sent to the measuring page: a phone that had opened the app got the app’s title for /kit.html and /measure.html, because its worker answers every page it does not store with index.html. With the exception removed from the app build, the build test must FAIL saying the worker answers a developer’s page with the app.',
     file: 'packages/app/vite.config.ts',
-    mutate: (t) => t.replace('      navigateFallbackDenylist: DEVELOPER_PAGES,\n', ''),
+    mutate: (t) =>
+      t.replace(
+        '      navigateFallbackDenylist: [...DEVELOPER_PAGES, ...SERVER_ANSWERS],\n',
+        '      navigateFallbackDenylist: SERVER_ANSWERS,\n',
+      ),
     gate: 'pnpm --filter @immunity-wars/app test',
     expect: 'THE WORKER ANSWERS A DEVELOPER',
+  },
+  {
+    id: 'worker-leaves-the-stands-link',
+    why: 'The stand’s QR code points at /play, which the server redirects to Google Play or to the app (3 December 2026). A worker that answers /play gives a phone that has played before the web app, and the redirect is never reached. With the stand’s link taken out of the worker’s exceptions, the build test must FAIL saying the worker answers the stand’s link with the app.',
+    file: 'packages/app/vite.config.ts',
+    mutate: (t) =>
+      t.replace(
+        '      navigateFallbackDenylist: [...DEVELOPER_PAGES, ...SERVER_ANSWERS],\n',
+        '      navigateFallbackDenylist: DEVELOPER_PAGES,\n',
+      ),
+    gate: 'pnpm --filter @immunity-wars/app test',
+    expect: 'THE WORKER ANSWERS THE STAND’S LINK WITH THE APP',
+  },
+  {
+    id: 'worker-exception-is-no-wider',
+    why: 'The other half of the stand’s link: the worker hands the network only what the server redirects. The exception written as everything that begins with /play would send /playground to a server that answers it 404, where the worker used to open the app. With the pattern widened, the build test must FAIL naming a page the server does not answer.',
+    file: 'packages/app/vite.config.ts',
+    mutate: (t) =>
+      t.replace(
+        'const SERVER_ANSWERS = [/^\\/play\\/?(\\?|$)/];',
+        'const SERVER_ANSWERS = [/^\\/play/];',
+      ),
+    gate: 'pnpm --filter @immunity-wars/app test',
+    expect: 'THE WORKER HANDS THE NETWORK A PAGE THE SERVER DOES NOT ANSWER',
   },
   {
     id: 'app-scripts-in-the-worker',

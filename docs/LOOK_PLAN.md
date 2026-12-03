@@ -3804,3 +3804,51 @@ code 2, released 20 October 2026 in all 178 countries and regions; 22 installs o
 95.7% of the install base; 18 device acquisitions in the last 28 days; no ratings and no reviews.
 The public store page says 10+ downloads.
 
+
+## 42. 3 December 2026: the stand's link, `/play`
+
+A printed QR code for a stand points at `https://immunity-wars.kartikchaudhary.com/play`, which
+answered 404. Asked on 3 December, in a note written by another Claude session working with the
+family on the stand and pasted into this one: a redirect on the server, and the change to the app's
+worker that the redirect needs, live by 5 December and tested by 6 December.
+
+| Part | What it does | Where |
+|---|---|---|
+| **The server's rule** | `/play` from an Android phone goes to the game's page on Google Play; from anything else, an iPhone or a laptop, to the app. A 302 and never a 301: a phone keeps a 301 and never asks again, and where the code leads must be able to change after it is printed. Nothing is counted or kept | The Caddy file `packages/server/deploy/setup.sh` writes |
+| **The app's worker** | Leaves `/play` to the server. It answers every page it does not store with the app's own, so a phone that had opened the game before was given the web app at `/play` and never reached the redirect | `SERVER_ANSWERS` in `packages/app/vite.config.ts` |
+
+**Two things are built differently from the note, each for a reason.**
+
+- **The worker's exception is `/play` and no wider:** with or without a slash at its end, and
+  whatever follows a question mark. The note had everything that begins with `/play`. The server
+  answers anything else there with a 404, where the worker opens the app, so the wider pattern
+  would have turned a page that opens into one that does not. The server's rule takes `/play/` too,
+  so the two name the same paths.
+- **The server's two rules cannot both match,** so their order does not matter. The note had the
+  Android rule first and a rule for every `/play` after it, which rests on the order Caddy sorts
+  them in.
+
+**A phone that already holds the app has the old worker,** which does not know the exception. What
+it is built to do: open the web app at `/play`, find the newer version as the app starts, take it
+on the title, and from then on reach the redirect. **Not yet seen.**
+
+**The setup script would have deleted another site.** It writes Caddy's whole file, and on
+3 December another site of ours had been added by hand at that file's end. Run again, the script
+would have removed it without a word. It now looks first, before it changes anything, and refuses
+by name; and it keeps a copy of whatever it replaces. Fired once by hand, on its own output with a
+second site added: it named the second site, and found nothing in its own output alone. **Not held
+by a standing check:** nothing here runs the setup script.
+
+**Held.** `packages/app/src/entries-build.test.ts` reads the exceptions out of the worker the build
+wrote and asks them as Workbox does: `/play`, `/play/` and `/play?from=stand` go to the network;
+`/`, `/index.html`, `/playground`, `/play.html` and `/players` do not. Controls, each fired:
+`worker-leaves-the-stands-link` (the exception taken out: the test fails saying the worker answers
+the stand's link with the app) and `worker-exception-is-no-wider` (the pattern widened to the
+note's: it fails naming a page the server does not answer). `worker-leaves-developer-pages` was
+re-aimed at the line as it now reads, and fires.
+
+**Not held:** that the worker's exception and the server's rule name the same paths. They are two
+copies of one fact, in two files, and nothing reads one against the other.
+
+**Not yet done:** the rule is not on the server, and the app is not deployed. Both waited on the
+network, which this PC did not have when this was written.

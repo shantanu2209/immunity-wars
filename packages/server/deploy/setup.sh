@@ -29,6 +29,21 @@ if [[ $EUID -ne 0 ]]; then
   exit 1
 fi
 
+# THIS SCRIPT WRITES CADDY'S WHOLE FILE, AND ANOTHER SITE OF OURS MAY LIVE IN IT (3 December 2026:
+# one had been added by hand at its end). Run again, this would delete that site without a word.
+# So it looks first, before it changes anything, and refuses by name. Whatever it does replace is
+# kept beside the new file.
+if [[ -f /etc/caddy/Caddyfile ]]; then
+  others=$(grep -E '^[^[:space:]#{}][^{]*\{[[:space:]]*$' /etc/caddy/Caddyfile |
+    grep -v -x -F "${HOST_NAME} {" || true)
+  if [[ -n "$others" ]]; then
+    echo "Caddy's file has a site this script does not write, and would delete:" >&2
+    echo "$others" >&2
+    echo "Nothing was changed. Change Caddy's file by hand, or move that site out of it first." >&2
+    exit 1
+  fi
+fi
+
 echo "== India time, for the 03:30 restart window"
 timedatectl set-timezone Asia/Kolkata
 
@@ -173,6 +188,24 @@ cat >/etc/caddy/Caddyfile.new <<EOF
 }
 
 ${HOST_NAME} {
+	# THE STAND'S LINK (3 December 2026): a printed QR code points at /play. An Android phone goes
+	# to the game's page on Google Play; anything else, an iPhone or a laptop, to the app here.
+	# 302 and never 301: a phone keeps a 301 and never asks again, and where this leads must be
+	# able to change after the code is printed. Nothing is counted and nothing is kept: a phone's
+	# kind is read from its request and forgotten, and no log here holds an address or a header.
+	# The two rules cannot both match, so their order does not matter. The app's own worker leaves
+	# /play to the server (packages/app/vite.config.ts): without that, a phone that had opened the
+	# game before would be given the app and never reach this.
+	@playAndroid {
+		path /play /play/
+		header_regexp User-Agent (?i)android
+	}
+	redir @playAndroid https://play.google.com/store/apps/details?id=com.kartikchaudhary.immunitywars 302
+	@playOther {
+		path /play /play/
+		not header_regexp User-Agent (?i)android
+	}
+	redir @playOther / 302
 	handle /relay {
 		reverse_proxy 127.0.0.1:8787
 	}
@@ -196,6 +229,9 @@ ${HOST_NAME} {
 }
 EOF
 caddy validate --config /etc/caddy/Caddyfile.new --adapter caddyfile
+if [[ -f /etc/caddy/Caddyfile ]]; then
+  cp -p /etc/caddy/Caddyfile "/etc/caddy/Caddyfile.before-setup-$(date +%Y%m%d-%H%M%S)"
+fi
 mv /etc/caddy/Caddyfile.new /etc/caddy/Caddyfile
 systemctl reload caddy || systemctl restart caddy
 
