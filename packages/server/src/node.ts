@@ -10,12 +10,14 @@
  * restated to cover it.
  */
 import { once } from 'node:events';
-import type { IncomingMessage } from 'node:http';
+import { readFileSync, renameSync, writeFileSync } from 'node:fs';
+import { STATUS_CODES, createServer, type IncomingMessage, type ServerResponse } from 'node:http';
 import type { AddressInfo } from 'node:net';
 
-import { CLIENT_FRAME_LIMIT } from '@immunity-wars/protocol';
+import { CLIENT_FRAME_LIMIT, USAGE_BODY_LIMIT, decodeUsage } from '@immunity-wars/protocol';
 import { WebSocketServer, type RawData, type WebSocket } from 'ws';
 
+import { Tally, Throttle, type TotalsStore } from './counts.js';
 import { CLOSE, Hub, mintCode, type Limits, type Link } from './hub.js';
 
 export interface RelayOptions {
@@ -45,12 +47,119 @@ export interface RelayOptions {
   readonly trustProxy?: boolean;
   readonly limits?: Limits;
   readonly now?: () => number;
+  /**
+   * THE USAGE COUNTS (docs/LOOK_PLAN.md §43): given, the relay answers `POST /count` by adding one
+   * to a weekly total (`counts.ts` says what is kept and what is not). Absent, `/count` is answered
+   * as every other plain request is, and nothing is counted.
+   */
+  readonly counts?: {
+    /** Where the totals are kept between restarts; null or absent keeps them in memory only. */
+    readonly store?: TotalsStore | null;
+    /** How often changed totals are written. */
+    readonly saveEveryMs?: number;
+    /** The most increments one address may send in a minute. */
+    readonly perMinute?: number;
+  };
 }
 
 export interface Relay {
   readonly port: number;
   readonly hub: Hub;
+  /** The usage counts, or null when this relay keeps none. */
+  readonly counts: Tally | null;
   close(): Promise<void>;
+}
+
+/** The one path that is not the relay's socket. */
+export const COUNT_PATH = '/count';
+
+/**
+ * The totals in a file: read whole, and written whole to a file beside it that then takes its
+ * place, so a stop in the middle of a write leaves the old totals and not half of the new.
+ */
+export function fileStore(path: string): TotalsStore {
+  return {
+    read: () => {
+      try {
+        return readFileSync(path, 'utf8');
+      } catch (e) {
+        if ((e as { code?: unknown }).code === 'ENOENT') return null;
+        throw e;
+      }
+    },
+    write: (text) => {
+      const beside = `${path}.writing`;
+      writeFileSync(beside, text, { mode: 0o600 });
+      renameSync(beside, path);
+    },
+  };
+}
+
+/** What every plain request got before there were counts, and every other one still gets. */
+function upgradeRequired(res: ServerResponse): void {
+  const body = STATUS_CODES[426] ?? 'Upgrade Required';
+  res.writeHead(426, { 'Content-Length': Buffer.byteLength(body), 'Content-Type': 'text/plain' });
+  res.end(body);
+}
+
+/**
+ * ONE INCREMENT. The answer says only whether it was counted: 204 when it was, and otherwise why
+ * not, by status alone. Nothing a request carried is logged, and nothing but the key is read.
+ *
+ * `Access-Control-Allow-Origin: *` because the Android app is another origin, and the app must be
+ * able to tell counted from refused: an increment it cannot tell was counted, it sends again. The
+ * answer carries nothing a page could not be shown.
+ */
+function answerCount(
+  req: IncomingMessage,
+  res: ServerResponse,
+  tally: Tally,
+  allowed: boolean,
+): void {
+  const done = (status: number, more: Record<string, string> = {}): void => {
+    if (res.headersSent) return;
+    res.writeHead(status, {
+      'Access-Control-Allow-Origin': '*',
+      'Cache-Control': 'no-store',
+      'Content-Length': 0,
+      ...more,
+    });
+    res.end();
+  };
+  if (req.method === 'OPTIONS') {
+    done(204, { 'Access-Control-Allow-Methods': 'POST', 'Access-Control-Max-Age': '86400' });
+    return;
+  }
+  if (req.method !== 'POST') {
+    done(405, { Allow: 'POST' });
+    return;
+  }
+  if (!allowed) {
+    done(429);
+    return;
+  }
+  const chunks: Buffer[] = [];
+  let size = 0;
+  req.on('data', (chunk: Buffer) => {
+    size += chunk.length;
+    if (size > USAGE_BODY_LIMIT) {
+      // Too long to be an increment: refused without reading the rest.
+      done(413, { Connection: 'close' });
+      req.destroy();
+      return;
+    }
+    chunks.push(chunk);
+  });
+  req.on('end', () => {
+    const key = decodeUsage(Buffer.concat(chunks).toString('utf8'));
+    if (key === null) {
+      done(400);
+      return;
+    }
+    tally.add(key);
+    done(204);
+  });
+  req.on('error', () => undefined);
 }
 
 const bytesOf = (data: RawData): Uint8Array =>
@@ -91,9 +200,29 @@ export async function listen(options: RelayOptions): Promise<Relay> {
     mintCode: () => mintCode((n) => crypto.getRandomValues(new Uint8Array(n))),
     ...(options.limits ? { limits: options.limits } : {}),
   });
+  const now = options.now ?? ((): number => Date.now());
+  const tally = options.counts
+    ? new Tally({
+        now,
+        store: options.counts.store ?? null,
+        report: (problem) => {
+          console.error('counts:', problem);
+        },
+      })
+    : null;
+  const throttle = new Throttle(options.counts?.perMinute);
+  // AN HTTP SERVER OF THE RELAY'S OWN, where `ws` used to make one: so that one path, and only
+  // when the counts are on, is answered as something other than "this is a socket's address".
+  const http = createServer((req, res) => {
+    if (tally === null || req.url !== COUNT_PATH) {
+      upgradeRequired(res);
+      return;
+    }
+    const address = addressOf(req, options.trustProxy ?? false);
+    answerCount(req, res, tally, req.method !== 'POST' || throttle.allow(address, now()));
+  });
   const server = new WebSocketServer({
-    port: options.port,
-    host: options.host ?? '127.0.0.1',
+    server: http,
     // A client's frame is small (protocol `CLIENT_FRAME_LIMIT`), and the application compresses,
     // so the transport neither needs to accept more nor to compress again.
     maxPayload: CLIENT_FRAME_LIMIT,
@@ -131,11 +260,24 @@ export async function listen(options: RelayOptions): Promise<Relay> {
     socket.on('error', () => undefined);
   });
 
-  await once(server, 'listening');
+  http.listen(options.port, options.host ?? '127.0.0.1');
+  await once(http, 'listening');
   const sweeping = setInterval(() => {
     hub.sweep().catch(report);
   }, options.sweepEveryMs ?? 10_000);
   sweeping.unref();
+  const saveCounts = (): void => {
+    try {
+      tally?.save();
+    } catch (e) {
+      report(e);
+    }
+  };
+  const counting = setInterval(() => {
+    saveCounts();
+    throttle.sweep(now());
+  }, options.counts?.saveEveryMs ?? 30_000);
+  counting.unref();
   const heartbeat = setInterval(() => {
     for (const socket of server.clients) {
       if (answered.get(socket) === false) {
@@ -149,15 +291,22 @@ export async function listen(options: RelayOptions): Promise<Relay> {
   heartbeat.unref();
 
   return {
-    port: (server.address() as AddressInfo).port,
+    port: (http.address() as AddressInfo).port,
     hub,
+    counts: tally,
     close: () =>
       new Promise<void>((resolve) => {
         clearInterval(sweeping);
         clearInterval(heartbeat);
+        clearInterval(counting);
+        // The totals are written before the relay goes: a restart must not lose a week's counts.
+        saveCounts();
         for (const socket of server.clients) socket.terminate();
         server.close(() => {
-          resolve();
+          http.close(() => {
+            resolve();
+          });
+          http.closeAllConnections();
         });
       }),
   };

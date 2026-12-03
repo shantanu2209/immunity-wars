@@ -23,6 +23,7 @@
   "comment:dependencies": "session and content, and deliberately NOT engine. ui-app-no-engine forbids the engine; ui-app-no-unresolvable makes an unresolved import red too, so a permitted dependency that is not declared is also red. Declaring these is what makes the permission true rather than written down.",
   "dependencies": {
     "@immunity-wars/content": "workspace:*",
+    "@immunity-wars/protocol": "workspace:*",
     "@immunity-wars/session": "workspace:*",
     "@immunity-wars/ui": "workspace:*",
     "react": "^19.3.1",

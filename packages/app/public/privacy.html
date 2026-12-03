@@ -11,7 +11,8 @@
       written: the relay logs no name or address (packages/server/src/node.ts), the site keeps no
       access log and filters addresses out of its error log, which ages out in 7 days
       (packages/server/deploy/setup.sh), and a phone keeps a room's code and a random seat value
-      for a day at most (packages/app/src/rejoin.ts). Change the code, and this page with it.
+      for a day at most (packages/app/src/rejoin.ts); and the counts of
+      play are what packages/app/src/usage.ts tallies and packages/server/src/counts.ts keeps. Change the code, and this page with it.
 
       THE CONTACT is put in by the deploy (IW_CONTACT_EMAIL in deploy-app.sh), never written here:
       this repository is public and carries no contact details.
@@ -66,7 +67,10 @@
   <body>
     <main>
       <h1>Privacy</h1>
-      <p class="quiet">The Immunity Wars. In force from 3 October 2026.</p>
+      <p class="quiet">
+        The Immunity Wars. In force from 3 October 2026. Changed in December 2026: counts of play,
+        for players who say yes.
+      </p>
 
       <p>
         The Immunity Wars is a cooperative game about how the immune system fights an infection. It
@@ -76,12 +80,18 @@
 
       <h2>In short</h2>
       <ul>
-        <li>There are no accounts, no ads, no analytics and no tracking of any kind.</li>
+        <li>There are no accounts, no ads and no tracking of you.</li>
         <li>Nothing about you is sold, shared or kept.</li>
-        <li>Playing alone sends nothing anywhere.</li>
+        <li>
+          Playing alone sends nothing anywhere, unless you have said yes to counts of play, below.
+        </li>
         <li>
           Playing together sends the name you type and your moves to the game's server, for that
           room only, and nothing is kept after the room closes.
+        </li>
+        <li>
+          Counts of play are sent only if you say yes when the game asks: that a chapter or a game
+          was finished, with nothing that says who you are.
         </li>
       </ul>
 
@@ -94,9 +104,13 @@
         the room or the game ends, and after a day in any case. Your name is not kept.
       </p>
       <p>
-        None of this is ever sent anywhere. Removing the app, or clearing this site's data in your
-        browser, deletes all of it. The Android app does not let Android copy it into your Google
-        account's backup.
+        It also keeps your answer to whether the game may count how it is played, how many chapters
+        of the lesson and how many games you have finished, and any counts not yet sent.
+      </p>
+      <p>
+        None of this is sent anywhere, except the counts of play of a player who has said yes,
+        described below. Removing the app, or clearing this site's data in your browser, deletes all
+        of it. The Android app does not let Android copy it into your Google account's backup.
       </p>
 
       <h2>Playing together</h2>
@@ -113,6 +127,45 @@
         down.
       </p>
       <p>Use a first name or a nickname: the other players see it.</p>
+
+      <h2>Counts of play, if you say yes</h2>
+      <p>
+        The game asks once whether it may count how it is played. You can change your answer in
+        Settings at any time. If you say no, or are never asked, nothing is sent.
+      </p>
+      <p>If you say yes, the app tells the game's server when one of these happens:</p>
+      <ul>
+        <li>you said yes;</li>
+        <li>you finished a chapter of the guided lesson for the first time;</li>
+        <li>
+          you finished a game: its difficulty, whether it was won or lost, and whether it was played
+          alone or together;
+        </li>
+        <li>
+          whether that game was this device's first, its second or third, its fourth to ninth, or a
+          later one.
+        </li>
+      </ul>
+      <p>
+        Each is sent by itself, as one fixed word from a list. No name, no account, and no number or
+        code that stands for you or your device is sent with it. Like any message on the internet it
+        arrives from an internet address; the server uses that only for the limit described next,
+        and does not keep it.
+      </p>
+      <p>
+        The server adds one to a total for that week, and keeps only the totals. It keeps no record
+        of each message, of when in the week it came, or of where it came from. To stop any one
+        source from overwhelming it, the server counts these messages by internet address, in its
+        memory, and never writes the address down.
+      </p>
+      <p>
+        The number of games you have finished stays on your device and is never sent. Saying no
+        deletes any counts not yet sent.
+      </p>
+      <p>
+        The totals show how many times a chapter or a game was finished in a week. They cannot show
+        who played.
+      </p>
 
       <h2>Children</h2>
       <p>

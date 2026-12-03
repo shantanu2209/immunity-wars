@@ -45,6 +45,7 @@ import {
   SaveFailedNotice,
   SettingsScreen,
   TitleScreen,
+  UsageAsk,
   TogetherScreen,
   UpdateDot,
   chapterStart,
@@ -64,6 +65,7 @@ import {
   setLocale,
 } from '@immunity-wars/ui';
 import { KitButton, kitAudio } from '@immunity-wars/ui/kit';
+import { encodeUsage, type UsageKey } from '@immunity-wars/protocol';
 import { useEffect, useMemo, useRef, useState, type ReactElement } from 'react';
 import { createRoot } from 'react-dom/client';
 
@@ -84,6 +86,7 @@ import {
 } from './settings';
 import { clearRejoin, readRejoin, writeRejoin, type RejoinRecord } from './rejoin';
 import { readPlayed, writePlayed } from './played';
+import { UsageCounts, countUrlOf, outcomeOf, type SendOutcome } from './usage';
 import { readChaptersDone, writeChaptersDone } from './lessonPlace';
 import {
   browserUpdates,
@@ -97,6 +100,8 @@ import {
 import { STORE_LINK } from './storeLink';
 
 const SAVE_ID = 'autosave';
+/** The Settings switch for the counts of play: never asked reads as off. */
+const USAGE_SWITCH = ['off', 'on'] as const;
 const storage = new IndexedDbStorage();
 /**
  * WHERE THE RELAY IS (P3.5): the deployed one, unless a build names another. A development relay is
@@ -144,6 +149,42 @@ const initialPlayed = readPlayed(prefStore).played;
 const initialChaptersDone = readChaptersDone(prefStore);
 applyTextSize(initialSettings.textSize);
 applySound(initialSettings.sound, kitAudio);
+
+/**
+ * THE COUNTS OF PLAY (docs/LOOK_PLAN.md §43; `usage.ts` says what is tallied and when anything is
+ * sent). One increment is one small request to the game's own server: a key from a fixed list and
+ * nothing else, with no cookie and no referrer.
+ *
+ * ONLY A RELEASED BUILD SENDS. A build the deploy or the Android scripts made carries its version;
+ * any other is a build for testing, and the walks and audits that play it would otherwise be
+ * counted as players. `VITE_COUNT_URL` names a place to send to, for a development relay.
+ */
+const COUNT_URL =
+  import.meta.env.VITE_COUNT_URL ?? (APP_VERSION !== null ? countUrlOf(RELAY_URL) : null);
+const sendCount = async (key: UsageKey): Promise<SendOutcome> => {
+  if (COUNT_URL === null) return 'later';
+  try {
+    const res = await fetch(COUNT_URL, {
+      method: 'POST',
+      body: encodeUsage(key),
+      credentials: 'omit',
+      cache: 'no-store',
+      referrerPolicy: 'no-referrer',
+      keepalive: true,
+    });
+    return outcomeOf(res.status);
+  } catch {
+    return 'later';
+  }
+};
+const usage = new UsageCounts(prefStore, sendCount);
+// What waited from the last time the app was open, and whatever waits when the network comes back.
+void usage.flush();
+if (typeof window !== 'undefined') {
+  window.addEventListener('online', () => {
+    void usage.flush();
+  });
+}
 applyLanguage(initialSettings.language);
 setLocale(initialSettings.language);
 
@@ -224,6 +265,8 @@ function App({
   // Whether this device has ever finished a game or the guided game's lesson: the title's offer of
   // the guided game and the difficulty screen's recommendation both ask it.
   const [played, setPlayed] = useState(initialPlayed);
+  /** What the player has answered about the counts of play: not asked yet, yes, or no. */
+  const [usageChoice, setUsageChoice] = useState(usage.choice);
   /**
    * One id per game, so a new game is a new play screen. Without it the screen is reused and its
    * per-game memory — the view it last saw, where a guided game's player had got to — carries into
@@ -389,7 +432,29 @@ function App({
   const onChapter = (n: number): void => {
     writeChaptersDone(prefStore, n);
     setChaptersDone((was) => Math.max(was, n));
+    // The most ever done, which the store has just been told: a chapter played again counts nothing.
+    usage.chapters(readChaptersDone(prefStore));
   };
+  /**
+   * THE PLAYER'S ANSWER about the counts of play, from the question or from Settings. A yes tallies
+   * the chapters already done, so the lesson is counted from its start among those who say yes.
+   */
+  const answerUsage = (answer: 'yes' | 'no'): void => {
+    usage.choose(answer, readChaptersDone(prefStore));
+    setUsageChoice(usage.choice);
+  };
+  /**
+   * THE QUESTION IS ASKED ONCE, and not of a newcomer on the very first screen: after a first
+   * chapter of the lesson or a first finished game, when the player next stands on the title or
+   * among the chapters.
+   */
+  const askUsage = usageChoice === 'unasked' && (chaptersDone >= 1 || played);
+  /**
+   * THE SETTINGS SWITCH ASKS THE SAME QUESTION. Turning it on does not turn it on: it opens the
+   * question, and only a yes there does. So nobody says yes without having been told, in full, what
+   * a yes does, wherever they say it. Turning it off needs no question.
+   */
+  const [usageAsking, setUsageAsking] = useState(false);
   const endGuide = (how: 'finished' | 'declined' | 'left' | 'parted'): void => {
     setGuided(false);
     if (how === 'declined') {
@@ -607,6 +672,11 @@ function App({
     // RESULT is the one place the autosave is deleted: Continue never offers a finished game. A game
     // played together never wrote it, so its end must not delete the single-player game it holds.
     const together = roomRef.current !== null;
+    usage.game({
+      together,
+      difficulty: difficultyRef.current,
+      won: resultOf(finalView).won,
+    });
     if (!together) {
       void storage.delete(SAVE_ID).catch(() => undefined);
       setSave(null);
@@ -646,6 +716,19 @@ function App({
   };
 
   const settingsScreen = (overPlay: boolean): ReactElement => (
+    <>
+      {usageAsking ? (
+        <UsageAsk
+          onAnswer={(answer) => {
+            setUsageAsking(false);
+            answerUsage(answer);
+          }}
+        />
+      ) : null}
+      {settingsCard(overPlay)}
+    </>
+  );
+  const settingsCard = (overPlay: boolean): ReactElement => (
     <SettingsScreen
       textSize={settings.textSize}
       textSizes={TEXT_SIZES}
@@ -653,15 +736,23 @@ function App({
       languages={LOCALES}
       sound={settings.sound}
       sounds={SOUND_SETTINGS}
-      onChoose={(row, v) =>
+      // Never asked reads as off: nothing is sent until the player says yes.
+      usage={usageChoice === 'yes' ? 'on' : 'off'}
+      usages={USAGE_SWITCH}
+      onChoose={(row, v) => {
+        if (row === 'usage') {
+          if (v === 'on') setUsageAsking(usageChoice !== 'yes');
+          else answerUsage('no');
+          return;
+        }
         saveSettings(
           row === 'textSize'
             ? { ...settings, textSize: v as TextSize }
             : row === 'sound'
               ? { ...settings, sound: v as SoundSetting }
               : { ...settings, language: v as Locale },
-        )
-      }
+        );
+      }}
       deleteSaveBlock={overPlay ? 'inPlay' : save ? null : 'none'}
       // THE GUIDED GAME, to be played again: not from inside a game.
       guide={{
@@ -722,6 +813,7 @@ function App({
       return (
         <>
           {saveFailed ? <SaveFailedNotice onDismiss={() => setSaveFailed(false)} /> : null}
+          {askUsage ? <UsageAsk onAnswer={answerUsage} /> : null}
           <TitleScreen
             save={save}
             onContinue={continueSave}
@@ -742,12 +834,15 @@ function App({
 
     if (screen.name === 'chapters') {
       return (
-        <ChaptersScreen
-          chapters={LESSON.chapters}
-          done={chaptersDone}
-          replacesSave={save !== null}
-          onPlay={startGuided}
-        />
+        <>
+          {askUsage ? <UsageAsk onAnswer={answerUsage} /> : null}
+          <ChaptersScreen
+            chapters={LESSON.chapters}
+            done={chaptersDone}
+            replacesSave={save !== null}
+            onPlay={startGuided}
+          />
+        </>
       );
     }
 

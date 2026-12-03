@@ -81,6 +81,9 @@ importers:
       '@immunity-wars/content':
         specifier: workspace:*
         version: link:../content
+      '@immunity-wars/protocol':
+        specifier: workspace:*
+        version: link:../protocol
       '@immunity-wars/session':
         specifier: workspace:*
         version: link:../session
@@ -402,6 +405,9 @@ importers:
       '@immunity-wars/room':
         specifier: workspace:*
         version: link:../../packages/room
+      '@immunity-wars/server':
+        specifier: workspace:*
+        version: link:../../packages/server
       '@immunity-wars/session':
         specifier: workspace:*
         version: link:../../packages/session

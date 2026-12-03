@@ -20,4 +20,5 @@ export {
   type Limits,
   type Link,
 } from './hub.js';
-export { listen, type Relay, type RelayOptions } from './node.js';
+export { Tally, Throttle, weekOf, type TallyOptions, type TotalsStore } from './counts.js';
+export { COUNT_PATH, fileStore, listen, type Relay, type RelayOptions } from './node.js';

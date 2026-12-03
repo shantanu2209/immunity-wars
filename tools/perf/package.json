@@ -17,6 +17,7 @@
     "@immunity-wars/content": "workspace:*",
     "@immunity-wars/protocol": "workspace:*",
     "@immunity-wars/room": "workspace:*",
+    "@immunity-wars/server": "workspace:*",
     "@immunity-wars/session": "workspace:*"
   }
 }

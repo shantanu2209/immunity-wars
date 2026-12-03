@@ -136,10 +136,15 @@ Group=relay
 # This machine only: Caddy is what the internet reaches, and it is the one front trusted to say
 # who is connecting (TRUST_PROXY; see packages/server/src/node.ts).
 Environment=PORT=8787 HOST=127.0.0.1 TRUST_PROXY=1 NODE_ENV=production
+# THE COUNTS OF PLAY (docs/LOOK_PLAN.md §43): weekly totals and nothing else, in the one directory
+# the relay may write. systemd makes it, owned by the relay's user and closed to everyone else.
+Environment=COUNTS_FILE=/var/lib/immunity-wars-relay/counts.json
+StateDirectory=immunity-wars-relay
+StateDirectoryMode=0700
 ExecStart=/usr/bin/node /opt/immunity-wars/relay/current/relay.mjs
 Restart=always
 RestartSec=2
-# Fenced off: the relay needs a network socket and nothing else on this machine.
+# Fenced off: the relay needs a network socket, and that one directory, and nothing else here.
 NoNewPrivileges=yes
 ProtectSystem=strict
 ProtectHome=yes
@@ -207,6 +212,11 @@ ${HOST_NAME} {
 	}
 	redir @playOther / 302
 	handle /relay {
+		reverse_proxy 127.0.0.1:8787
+	}
+	# THE COUNTS OF PLAY (docs/LOOK_PLAN.md §43): one small POST for each increment, answered by the
+	# relay's own process, which keeps weekly totals and nothing else. Only this exact path.
+	handle /count {
 		reverse_proxy 127.0.0.1:8787
 	}
 	# A BUILD ON AN OLDER PROTOCOL, present only for a device check of the relay's version refusal

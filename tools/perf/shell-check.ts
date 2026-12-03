@@ -118,6 +118,17 @@ try {
     .then(() => true)
     .catch(() => false);
   if (!started) refuse('the title did not appear within 20 seconds.');
+  // THE QUESTION ABOUT THE COUNTS OF PLAY (docs/LOOK_PLAN.md §43) may be standing over the title:
+  // it is asked once, of a phone that has finished a chapter or a game and never answered. This
+  // check presses back, and going back from that question is a no. A check must not answer it for
+  // whoever owns the phone, so it stops here and says so.
+  await sleep(600);
+  if (await page.evaluate(`document.querySelector('[data-usage-ask]') !== null`)) {
+    refuse(
+      'the game is asking this phone whether it may count how it is played, and this check would ' +
+        'answer no by pressing back. Answer it on the phone, then run the check again.',
+    );
+  }
   if (errors.length > 0) refuse(`an uncaught error: ${errors[0] ?? ''}`);
   if (failed.length > 0) refuse(`a request failed: ${failed[0] ?? ''}`);
   const read = (await page.evaluate(`(async () => ({

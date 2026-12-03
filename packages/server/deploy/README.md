@@ -169,6 +169,37 @@ key you have):
    SERVER=deploy@<ip> HOST_NAME=immunity-wars.kartikchaudhary.com bash packages/server/deploy/old-build.sh remove
    ```
 
+## The counts of play
+
+For a player who has said yes, the app posts single counts to `/count`, and the relay keeps weekly
+totals in one file (`docs/LOOK_PLAN.md` §43). `setup.sh` writes both halves for a new server:
+
+- **The service** is given `COUNTS_FILE=/var/lib/immunity-wars-relay/counts.json` and a
+  `StateDirectory` of that name, which systemd makes, owned by the `relay` user and closed to
+  everyone else. It is the one place the relay may write. Without `COUNTS_FILE` the relay keeps no
+  counts and answers `/count` as it answers any path that is not a socket's.
+- **Caddy** hands `/count`, that exact path, to the relay.
+
+**On the server that is already running, both go in by hand, in place.** Caddy's file there holds
+other sites of ours, which `setup.sh` knows nothing of, and it refuses to run when it finds one.
+
+1. The service: add the three lines to `/etc/systemd/system/immunity-wars-relay.service` as
+   `setup.sh` has them, then `sudo systemctl daemon-reload`. They take effect at the relay's next
+   restart, which `deploy.sh` does only when nobody is connected.
+2. Caddy: copy `/etc/caddy/Caddyfile` beside itself, add the `handle /count` block to the game's
+   own site after `handle /relay`, check the copy with `caddy validate`, keep the old file under a
+   dated name, put the new one in place and `sudo systemctl reload caddy`. A reload, not a restart.
+
+**Reading the totals:**
+
+```bash
+ssh deploy@<ip> "sudo cat /var/lib/immunity-wars-relay/counts.json"
+```
+
+A week is written `2026-W49`, by the ISO calendar, in UTC. The file is written every half minute
+when it changed and as the relay stops. If the relay ever finds it in a shape it cannot read, it
+says so once in its log, leaves the file as it is, and counts in memory until it is restarted.
+
 ## Going back a version
 
 The last three versions of each are kept on the server. To return to the one before:
@@ -183,4 +214,6 @@ ssh deploy@<ip> "sudo ln -sfn /opt/immunity-wars/app/<version> /opt/immunity-war
 ## Rebuilding a lost server
 
 Step 3 again, then step 4 with the new address, then Claude's steps 1 and 2. Nothing is restored,
-because nothing needed keeping.
+because nothing needed keeping, **but for the counts of play**: the weekly totals are the one thing
+the server holds that is nowhere else, and a lost server loses them. What survives is whatever was
+last read from it.

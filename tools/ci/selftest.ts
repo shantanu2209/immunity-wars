@@ -1266,6 +1266,218 @@ const CONTROLS: readonly Control[] = [
     expect: 'THE WORKER ANSWERS THE STAND’S LINK WITH THE APP',
   },
   {
+    id: 'usage-increment-is-only-a-key',
+    why: 'The counts of play (LOOK_PLAN §43): the players are children and the hard rule is no persistent identifier, so one increment is one key from a fixed list and nothing else. A schema that let more through would let an identifier, a time or a version ride beside the key. With the increment’s schema no longer strict, the protocol’s test must FAIL saying an increment was accepted with something beside its key.',
+    file: 'packages/protocol/src/usage.ts',
+    mutate: (t) =>
+      t.replace(
+        'export const UsageIncrementSchema = z.strictObject({',
+        'export const UsageIncrementSchema = z.object({',
+      ),
+    gate: 'pnpm --filter @immunity-wars/protocol exec vitest run src/usage.test.ts',
+    expect: 'AN INCREMENT WAS ACCEPTED WITH SOMETHING BESIDE ITS KEY',
+  },
+  {
+    id: 'usage-band-hides-the-number',
+    why: 'The same: repeat play is measured with no identifier, by sending only which of four bands a device’s game falls in. The number itself, sent game after game, would tell one device’s increments from another’s. With the key built from the number, the protocol’s test must FAIL saying the number is on the wire.',
+    file: 'packages/protocol/src/usage.ts',
+    mutate: (t) =>
+      t.replace(
+        'export const nthKey = (n: number): UsageKey => `game.nth.${nthBand(n)}`;',
+        'export const nthKey = (n: number): UsageKey => `game.nth.${String(n)}` as UsageKey;',
+      ),
+    gate: 'pnpm --filter @immunity-wars/protocol exec vitest run src/usage.test.ts',
+    expect: 'TWO GAMES IN ONE BAND SEND DIFFERENT INCREMENTS',
+  },
+  {
+    id: 'counts-file-holds-only-totals',
+    why: 'The same, on the server: what is kept is a number for each key for each week, and nothing else. A time written beside the totals says when the last player played. With one written, the counts’ test must FAIL saying the file holds more than its totals.',
+    file: 'packages/server/src/counts.ts',
+    mutate: (t) =>
+      t.replace(
+        '    return encodeUsageTotals(this.totals());',
+        '    return JSON.stringify({ v: 1, weeks: this.totals(), last: this.#now() });',
+      ),
+    gate: 'pnpm --filter @immunity-wars/server exec vitest run src/counts.test.ts',
+    expect: 'THE FILE HOLDS MORE THAN ITS TOTALS',
+  },
+  {
+    id: 'counts-are-weekly',
+    why: 'The same: no time finer than the week. At this game’s scale a day’s total of 1 could describe a child somebody knows. With the totals kept by the day, the counts’ test must FAIL saying they are kept by something finer than a week.',
+    file: 'packages/server/src/counts.ts',
+    mutate: (t) =>
+      t.replace(
+        '    const week = weekOf(this.#now());',
+        '    const week = new Date(this.#now()).toISOString().slice(0, 10);',
+      ),
+    gate: 'pnpm --filter @immunity-wars/server exec vitest run src/counts.test.ts',
+    expect: 'THE TOTALS ARE KEPT BY SOMETHING FINER THAN A WEEK',
+  },
+  {
+    id: 'counts-unreadable-file-is-left',
+    why: 'The same: a stored file the relay cannot read may be every total so far, in a shape from another day. Written over, it is gone. With the guard taken off the write, the counts’ test must FAIL saying a file that could not be read was written over.',
+    file: 'packages/server/src/counts.ts',
+    mutate: (t) =>
+      t.replace(
+        'if (this.#store === null || !this.#writable || !this.#dirty) return false;',
+        'if (this.#store === null || !this.#dirty) return false;',
+      ),
+    gate: 'pnpm --filter @immunity-wars/server exec vitest run src/counts.test.ts',
+    expect: 'A FILE THAT COULD NOT BE READ WAS WRITTEN OVER',
+  },
+  {
+    id: 'counts-throttle-refuses',
+    why: 'The same: the endpoint takes no secret, because a secret in an app is not one, so what bounds how fast the totals can be inflated is a limit on one source. With the limit never reached, the counts’ test must FAIL saying a source sent past its limit.',
+    file: 'packages/server/src/counts.ts',
+    mutate: (t) =>
+      t.replace(
+        '    if (seen.n >= this.#limit) return false;',
+        '    if (seen.n >= this.#limit * 1e9) return false;',
+      ),
+    gate: 'pnpm --filter @immunity-wars/server exec vitest run src/counts.test.ts',
+    expect: 'A SOURCE SENT PAST ITS LIMIT',
+  },
+  {
+    id: 'counts-keep-nothing-of-a-request',
+    why: 'The same: the address a count came from is used in memory, to limit one source, and is never written. A relay that wrote the last address beside its totals, as a debugging line might, would keep a record of who played. With that written, the counts’ test must FAIL saying the stored totals hold something a request carried.',
+    file: 'packages/server/src/node.ts',
+    mutate: (t) =>
+      t
+        .replace(
+          '  const throttle = new Throttle(options.counts?.perMinute);\n',
+          "  const throttle = new Throttle(options.counts?.perMinute);\n  let lastFrom = '';\n",
+        )
+        .replace(
+          '    const address = addressOf(req, options.trustProxy ?? false);\n    answerCount(',
+          '    const address = addressOf(req, options.trustProxy ?? false);\n    lastFrom = address;\n    answerCount(',
+        )
+        .replace(
+          '      tally?.save();\n',
+          '      tally?.save();\n      if (tally) options.counts?.store?.write(`${tally.serialise()}// last from ${lastFrom}`);\n',
+        ),
+    gate: 'pnpm --filter @immunity-wars/server exec vitest run src/counts.test.ts',
+    expect: 'THE STORED TOTALS HOLD SOMETHING A REQUEST CARRIED: 203.0.113.77',
+  },
+  {
+    id: 'counts-saved-when-the-relay-stops',
+    why: 'The same: the relay is restarted at every deploy, and the totals are written every half minute. Without a write as it stops, a deploy loses up to half a minute of counts, silently. With that write taken out, the counts’ test must FAIL saying the totals were not written when the relay stopped.',
+    file: 'packages/server/src/node.ts',
+    mutate: (t) =>
+      t.replace(
+        "        clearInterval(counting);\n        // The totals are written before the relay goes: a restart must not lose a week's counts.\n        saveCounts();\n",
+        '        clearInterval(counting);\n',
+      ),
+    gate: 'pnpm --filter @immunity-wars/server exec vitest run src/counts.test.ts',
+    expect: 'THE TOTALS WERE NOT WRITTEN WHEN THE RELAY STOPPED',
+  },
+  {
+    id: 'usage-nothing-sent-before-yes',
+    why: 'The same, on the device: nothing is sent until the player has said yes. What is played before then is tallied on the device and waits. With the sender no longer asking whether the answer is yes, the device’s test must FAIL saying something was sent before the player said yes.',
+    file: 'packages/app/src/usage.ts',
+    mutate: (t) =>
+      t.replace(
+        "  if (record.choice !== 'yes') return null;\n",
+        "  if (record.choice === 'no') return null;\n",
+      ),
+    gate: 'pnpm --filter @immunity-wars/app exec vitest run src/usage.test.ts',
+    expect: 'SENT BEFORE THE PLAYER SAID YES',
+  },
+  {
+    id: 'usage-a-no-drops-what-waits',
+    why: 'The same: a no drops everything that was waiting to be sent, so that a later yes cannot send what was played before the no was withdrawn by nobody. With a no keeping what waited, the device’s test must FAIL saying something is still waiting after a no.',
+    file: 'packages/app/src/usage.ts',
+    mutate: (t) =>
+      t.replace(
+        "    return { ...record, choice: 'no', chapters, pending: {} };",
+        "    return { ...record, choice: 'no', chapters };",
+      ),
+    gate: 'pnpm --filter @immunity-wars/app exec vitest run src/usage.test.ts',
+    expect: 'SOMETHING IS STILL WAITING AFTER A NO',
+  },
+  {
+    id: 'usage-device-number-is-not-sent',
+    why: 'The same: the device knows how many games it has finished, and that number never leaves it. With the game’s number put into the key that waits to be sent, the device’s test must FAIL saying the device’s own number is in what it sends.',
+    file: 'packages/app/src/usage.ts',
+    mutate: (t) =>
+      t.replace('    nthKey(finished),\n', '    `game.nth.${String(finished)}` as UsageKey,\n'),
+    gate: 'pnpm --filter @immunity-wars/app exec vitest run src/usage.test.ts',
+    expect: "THE DEVICE'S OWN NUMBER IS IN WHAT IT SENDS",
+  },
+  {
+    id: 'usage-ask-answers-are-drawn-alike',
+    why: 'The same: everywhere else a screen has one coral button, the thing the screen is for. On the question that would be the game leaning on a child towards yes, and a yes that was leaned on is not one. With the yes drawn as the main button, the question’s test must FAIL saying the two answers are not drawn alike.',
+    file: 'packages/ui/src/screens/UsageAsk.tsx',
+    mutate: (t) =>
+      t.replace(
+        '<KitButton style={STACK} onPress={() => onAnswer(\'yes\')} data-usage-answer="yes">',
+        '<KitButton kind="main" style={STACK} onPress={() => onAnswer(\'yes\')} data-usage-answer="yes">',
+      ),
+    gate: 'pnpm --filter @immunity-wars/ui exec vitest run src/screens/UsageAsk.test.ts',
+    expect: 'THE TWO ANSWERS ARE NOT DRAWN ALIKE',
+  },
+  {
+    id: 'usage-walk-a-new-phone-is-not-asked',
+    why: 'The same, on the built app against a real relay (`pnpm usage:walk`): the question is asked once a chapter or a game has been finished, never of a phone on its first screen, where a child has not yet seen what the game is. The other half of every “is asked” line: a walk in which every phone is asked would pass them all. With the question asked of any phone that has not answered, the walk must FAIL saying a new phone was asked.',
+    file: 'packages/app/src/main.tsx',
+    mutate: (t) =>
+      t.replace(
+        "  const askUsage = usageChoice === 'unasked' && (chaptersDone >= 1 || played);",
+        "  const askUsage = usageChoice === 'unasked';",
+      ),
+    gate: 'pnpm usage:walk',
+    expect: 'A NEW PHONE WAS ASKED',
+  },
+  {
+    id: 'usage-walk-the-switch-asks-first',
+    why: 'The same: the Settings switch has no room to say what a yes does, so pressing On opens the question, in full, and turns nothing on. A switch that turned itself on could be turned on by a child who was told nothing. With the press answering yes by itself, the walk must FAIL saying the switch turned on without asking.',
+    file: 'packages/app/src/main.tsx',
+    mutate: (t) =>
+      t.replace(
+        "          if (v === 'on') setUsageAsking(usageChoice !== 'yes');",
+        "          if (v === 'on') answerUsage('yes');",
+      ),
+    gate: 'pnpm usage:walk',
+    expect: 'THE SWITCH TURNED ON WITHOUT ASKING',
+  },
+  {
+    id: 'usage-walk-a-count-with-more-is-not-counted',
+    why: 'The same, end to end: the relay refuses an increment that carries anything beside its key, so an app that began sending a time with each count would be counted nowhere and the walk would say so. With a time sent beside the key, the walk must FAIL saying a yes was not counted.',
+    file: 'packages/app/src/main.tsx',
+    mutate: (t) =>
+      t.replace(
+        '      body: encodeUsage(key),',
+        '      body: JSON.stringify({ k: key, t: Date.now() }),',
+      ),
+    gate: 'pnpm usage:walk',
+    expect: 'A YES WAS NOT COUNTED',
+  },
+  {
+    id: 'usage-walk-a-no-sends-nothing',
+    why: 'The same: a no is recorded as a no and nothing is sent, then or afterwards. The lie the walk is there to catch is an app that records the no and counts the phone anyway. With a no that leaves the phone’s yes waiting, and a sender that no longer asks what the answer was, the walk must FAIL saying a new phone sent a count.',
+    file: 'packages/app/src/usage.ts',
+    mutate: (t) =>
+      t
+        .replace("  if (record.choice !== 'yes') return null;\n", '')
+        .replace(
+          "    return { ...record, choice: 'no', chapters, pending: {} };",
+          "    return { ...record, choice: 'no', chapters, pending: more(record.pending, 'optin') };",
+        ),
+    gate: 'pnpm usage:walk',
+    expect: 'A NEW PHONE SENT A COUNT',
+  },
+  {
+    id: 'usage-walk-a-finished-game-is-counted',
+    why: 'The same: what is tallied for a finished game is held by the device’s own test, but the one line of the shell that hands a finished game to the counts is reached by no test without a browser, and twelve of the twenty-four counts depend on it. With that line taken out, the walk with a game played to its end must FAIL saying a finished game was not counted.',
+    file: 'packages/app/src/main.tsx',
+    mutate: (t) =>
+      t.replace(
+        '    usage.game({\n      together,\n      difficulty: difficultyRef.current,\n      won: resultOf(finalView).won,\n    });\n',
+        '',
+      ),
+    gate: 'pnpm usage:walk --game',
+    expect: 'A FINISHED GAME WAS NOT COUNTED',
+  },
+  {
     id: 'worker-exception-is-no-wider',
     why: 'The other half of the stand’s link: the worker hands the network only what the server redirects. The exception written as everything that begins with /play would send /playground to a server that answers it 404, where the worker used to open the app. With the pattern widened, the build test must FAIL naming a page the server does not answer.',
     file: 'packages/app/vite.config.ts',

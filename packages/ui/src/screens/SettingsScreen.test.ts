@@ -18,7 +18,7 @@ import { t } from '../i18n';
 
 import { SettingsScreen } from './SettingsScreen';
 
-const settings = (block: 'inPlay' | null = null): string =>
+const settings = (block: 'inPlay' | null = null, usage: 'off' | 'on' = 'off'): string =>
   renderToStaticMarkup(
     createElement(SettingsScreen, {
       textSize: '100',
@@ -27,6 +27,8 @@ const settings = (block: 'inPlay' | null = null): string =>
       languages: ['en'],
       sound: 'on',
       sounds: ['on', 'off'],
+      usage,
+      usages: ['off', 'on'],
       onChoose: () => undefined,
       deleteSaveBlock: null,
       onDeleteSave: () => undefined,
@@ -66,5 +68,28 @@ describe('the Settings screen’s sound row', () => {
     const off = /<button[^>]*data-settings-option="off"[^>]*>/.exec(html)?.[0] ?? '';
     expect(on).toContain('aria-pressed="true"');
     expect(off).toContain('aria-pressed="false"');
+  });
+});
+
+/**
+ * THE COUNTS OF PLAY (docs/LOOK_PLAN.md §43): the switch behind the one question the game asks. It
+ * is off until the player says yes. What a press on On does is the shell's, and is held on the
+ * built app by `pnpm usage:walk`: it asks the question, and turns nothing on by itself.
+ */
+describe('the Settings screen’s counts row', () => {
+  const pressed = (html: string, option: string): string =>
+    new RegExp(`<button[^>]*data-settings-option="${option}"[^>]*>`).exec(html)?.[0] ?? '';
+
+  it('is off until the player has said yes', () => {
+    const usage = row(settings(null, 'off'), 'usage');
+    expect(usage).toContain(t('settings.usage'));
+    expect(pressed(usage, 'off')).toContain('aria-pressed="true"');
+    expect(pressed(usage, 'on')).toContain('aria-pressed="false"');
+  });
+
+  it('shows on once the player has said yes', () => {
+    const usage = row(settings(null, 'on'), 'usage');
+    expect(pressed(usage, 'on')).toContain('aria-pressed="true"');
+    expect(pressed(usage, 'off')).toContain('aria-pressed="false"');
   });
 });
