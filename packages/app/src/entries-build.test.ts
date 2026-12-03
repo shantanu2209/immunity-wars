@@ -152,6 +152,41 @@ describe('both entries build', { timeout: 180_000 }, () => {
     ).toEqual([]);
   });
 
+  // THE STAND'S LINK GOES TO THE SERVER, AND NOTHING WIDER DOES (3 December 2026). A printed QR code
+  // points at `/play`, which the server redirects to Google Play or to the app. A worker that
+  // answered it would give a phone that has played before the web app, and the redirect would never
+  // be reached. The exceptions are read out of the worker the build wrote and asked as Workbox asks
+  // them, of the path and whatever follows its question mark. Both halves: what the server
+  // redirects is left to it, and a path the server does not answer stays the worker's, since there
+  // the network's answer is a 404. Controls: pnpm ci:selftest worker-leaves-the-stands-link and
+  // worker-exception-is-no-wider.
+  it('the worker leaves the stand’s link to the server, and nothing wider', () => {
+    const worker = readFileSync(join(out, 'sw.js'), 'utf8');
+    const denied = /denylist:\s*\[([^\]]*)\]/.exec(worker)?.[1] ?? '';
+    const exceptions = [...denied.matchAll(/\/((?:\\.|[^/\\])+)\/([a-z]*)/g)].map(
+      (m) => new RegExp(m[1] ?? '', m[2] ?? ''),
+    );
+    expect(
+      exceptions.length,
+      `THE WORKER’S EXCEPTIONS WERE NOT READ: ${denied === '' ? 'it has none' : denied}`,
+    ).toBeGreaterThan(0);
+    const toNetwork = (path: string): boolean => exceptions.some((re) => re.test(path));
+
+    const answered = ['/play', '/play/', '/play?from=stand'].filter((path) => !toNetwork(path));
+    expect(
+      answered,
+      `THE WORKER ANSWERS THE STAND’S LINK WITH THE APP: ${answered.join(', ')} is not in its exceptions (${denied})`,
+    ).toEqual([]);
+
+    const handedOver = ['/', '/index.html', '/playground', '/play.html', '/players'].filter(
+      toNetwork,
+    );
+    expect(
+      handedOver,
+      `THE WORKER HANDS THE NETWORK A PAGE THE SERVER DOES NOT ANSWER: ${handedOver.join(', ')} (${denied})`,
+    ).toEqual([]);
+  });
+
   // Control: pnpm ci:selftest app-scripts-in-the-worker.
   it('the worker stores every script the app’s page needs, however the build names them', () => {
     const worker = readFileSync(join(out, 'sw.js'), 'utf8');

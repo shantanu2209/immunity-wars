@@ -63,6 +63,19 @@ const CLAY_NOT_YET = [
 const DEVELOPER_PAGES = [/^\/kit\.html/, /^\/measure\.html/];
 
 /**
+ * THE STAND'S LINK IS THE SERVER'S TO ANSWER (3 December 2026). A printed QR code points at
+ * `/play`, and the server redirects it: an Android phone to the game's page on Google Play, anything
+ * else to the app (packages/server/deploy/setup.sh). The worker answers every page it does not store
+ * with the app's own, so a phone that had opened the game before was given the web app at `/play`
+ * and never reached the redirect.
+ *
+ * Exactly what the server redirects and no wider: `/play`, with or without a slash at its end, and
+ * whatever follows a question mark. Anything else that begins the same way the server answers with
+ * a 404, so it stays the worker's. `entries-build.test.ts` holds both halves.
+ */
+const SERVER_ANSWERS = [/^\/play\/?(\?|$)/];
+
+/**
  * THE BUILD FOR THE ANDROID SHELL (`vite build --mode android`, ruled 2 October 2026;
  * docs/LOOK_PLAN.md §26). The same app, with two things taken out:
  *
@@ -142,7 +155,8 @@ function webWorker(): ReturnType<typeof VitePWA> {
       // after: its worker answers every page it does not store with `index.html`, and it stores
       // neither. Measured 1 October 2026, before the phone was sent to the measuring page. These
       // two go to the network, so they open while the PC is serving them and not otherwise.
-      navigateFallbackDenylist: DEVELOPER_PAGES,
+      // And so does the stand's link, which the server redirects (SERVER_ANSWERS, above).
+      navigateFallbackDenylist: [...DEVELOPER_PAGES, ...SERVER_ANSWERS],
     },
     devOptions: { enabled: false },
   });
