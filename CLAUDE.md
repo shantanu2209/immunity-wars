@@ -447,7 +447,10 @@ contract Task B was measured against.
   pin, on his word, so `pnpm audit` is clean again. *It is not clean since 25 November 2026:* two moderate
   advisories, `glob` 11 and `minimatch` 10, both under `workbox-build` at build time, are accepted
   because its latest release still asks for `glob` 11; seven others were cleared that day
-  (`docs/SECURITY_NOTES.md`). **The old acceptance sentence — "this
+  (`docs/SECURITY_NOTES.md`). *On 4 December 2026 it said 26, one of them in the relay:* `ws`,
+  pinned to 8.23.1 that day (**the relay on the server is 8.22.0 until it is deployed**); the other
+  25 are in one-shot tools and are owed a sweep with the toolchain battery. GitHub's alerts had
+  none for `ws`: `pnpm audit` is to be run as well as read there. **The old acceptance sentence — "this
   repository never starts a long-running server" — is FALSE** since the Vite dev server (P2.2)
   and `vite preview --host` (the S25 checks); the property that replaces it is *no open advisory
   is in a process that listens; every open advisory is in a one-shot tool the maintainer runs on
