@@ -92,9 +92,21 @@ const LESSON_DONE = (done: number): string =>
 
 /** A phone whose player has said yes and been counted, with nothing waiting. */
 const SAID_YES = `try { localStorage.setItem('immunity-wars.usage', JSON.stringify({ v: 1, choice: 'yes', joined: true, chapters: 0, finished: 0, pending: {} })); } catch (e) {}`;
-/** Presses the button that says `label`; false when there is none to press. */
-const press = (label: string): string =>
-  `(() => { const b = [...document.querySelectorAll('button')].find((x) => (x.textContent || '').trim() === ${JSON.stringify(label)} && !x.disabled); if (!b) return false; b.click(); return true; })()`;
+/**
+ * Presses the button that says `label`; false when there is none to press.
+ *
+ * The label is handed to the page as an ARGUMENT, here and in `click`, never written into the code
+ * the page runs: a value spliced into code is code, whatever it was meant to be.
+ */
+const press = (page: Page, label: string): Promise<boolean> =>
+  page.evaluate((l: string) => {
+    const b = [...document.querySelectorAll('button')].find(
+      (x) => (x.textContent || '').trim() === l && !x.disabled,
+    );
+    if (!b) return false;
+    b.click();
+    return true;
+  }, label);
 /** The Result's verdict, `win` or `loss`; an empty string while the game is still being played. */
 const VERDICT = `(() => { const v = document.querySelector('[data-result-verdict]'); return v ? v.getAttribute('data-result-verdict') ?? '' : ''; })()`;
 /** Moves a playing spread on by a tap; false when none is playing. */
@@ -103,7 +115,14 @@ const TAP_ON = `(() => { const el = document.querySelector('[data-tap-advance]')
 const ASKED = `document.querySelector('[data-usage-ask]') !== null`;
 const ON_TITLE = `document.querySelector('[data-title-screen]') !== null`;
 const STORED = `(() => { try { return JSON.parse(localStorage.getItem('immunity-wars.usage') ?? 'null'); } catch (e) { return 'unreadable'; } })()`;
-const click = (sel: string): string => `document.querySelector(${JSON.stringify(sel)})?.click()`;
+/** Presses what answers to `sel`; false when nothing does. */
+const click = (page: Page, sel: string): Promise<boolean> =>
+  page.evaluate((q: string) => {
+    const el = document.querySelector<HTMLElement>(q);
+    if (!el) return false;
+    el.click();
+    return true;
+  }, sel);
 /** The Settings switch's option in force: `on`, `off`, or an empty string when the row is not there. */
 const SWITCH = `(() => {
   const row = document.querySelector('[data-settings-row="usage"]');
@@ -217,7 +236,7 @@ try {
     const p = await phone(browser, url, countUrl, null);
     if ((await p.page.evaluate(ASKED)) === true)
       refuse('A NEW PHONE WAS ASKED, on its first screen');
-    await p.page.evaluate(click('[data-title="settings"]'));
+    await click(p.page, '[data-title="settings"]');
     await until(p.page, 'Settings', `document.querySelector('[data-screen="settings"]') !== null`);
     const at = (await p.page.evaluate(SWITCH)) as string;
     if (at !== 'off') refuse(`a new phone's switch reads "${at}", not off`);
@@ -229,13 +248,13 @@ try {
     }
     // THE SWITCH ASKS FIRST. Pressing On turns nothing on: it opens the question, and a no there
     // leaves the switch off with nothing sent.
-    await p.page.evaluate(click('[data-settings-row="usage"] [data-settings-option="on"]'));
+    await click(p.page, '[data-settings-row="usage"] [data-settings-option="on"]');
     await wait(300);
     if ((await p.page.evaluate(ASKED)) !== true) {
       refuse('THE SWITCH TURNED ON WITHOUT ASKING: pressing On did not open the question');
     }
     if ((await p.page.evaluate(SWITCH)) !== 'off') refuse('the switch read on before any answer');
-    await p.page.evaluate(click('[data-usage-answer="no"]'));
+    await click(p.page, '[data-usage-answer="no"]');
     await until(p.page, 'the question to go', `!(${ASKED})`);
     if ((await p.page.evaluate(SWITCH)) !== 'off') refuse('a no at the switch left it on');
     await wait(600);
@@ -259,7 +278,7 @@ try {
     )) as string;
     if (named === '') refuse('the question is not a dialog with a name');
     if (p.sent.length > 0) refuse(`A COUNT WAS SENT BEFORE THE ANSWER: ${p.sent[0]?.body ?? ''}`);
-    await p.page.evaluate(click('[data-usage-answer="yes"]'));
+    await click(p.page, '[data-usage-answer="yes"]');
     await untilTotal(relay, 'optin', 1, 'A YES WAS NOT COUNTED');
     await untilTotal(
       relay,
@@ -293,17 +312,17 @@ try {
     await until(p.page, 'the title again', ON_TITLE);
     await wait(400);
     if ((await p.page.evaluate(ASKED)) === true) refuse('THE QUESTION WAS ASKED A SECOND TIME');
-    await p.page.evaluate(click('[data-title="settings"]'));
+    await click(p.page, '[data-title="settings"]');
     await until(p.page, 'Settings', `document.querySelector('[data-screen="settings"]') !== null`);
     if ((await p.page.evaluate(SWITCH)) !== 'on') refuse('after a yes the switch does not read on');
 
     // Off and on again is the same phone: it is not counted twice.
-    await p.page.evaluate(click('[data-settings-row="usage"] [data-settings-option="off"]'));
+    await click(p.page, '[data-settings-row="usage"] [data-settings-option="off"]');
     await wait(300);
     if ((await p.page.evaluate(SWITCH)) !== 'off') refuse('the switch did not turn off');
-    await p.page.evaluate(click('[data-settings-row="usage"] [data-settings-option="on"]'));
+    await click(p.page, '[data-settings-row="usage"] [data-settings-option="on"]');
     await until(p.page, 'the question, from the switch', ASKED);
-    await p.page.evaluate(click('[data-usage-answer="yes"]'));
+    await click(p.page, '[data-usage-answer="yes"]');
     await until(p.page, 'the question to go', `!(${ASKED})`);
     if ((await p.page.evaluate(SWITCH)) !== 'on') refuse('a yes at the switch did not turn it on');
     await wait(900);
@@ -320,7 +339,7 @@ try {
     const held = everything(relay);
     const p = await phone(browser, url, countUrl, LESSON_DONE(2));
     if ((await p.page.evaluate(ASKED)) !== true) refuse(`(${how}) the phone was not asked`);
-    if (how === 'no') await p.page.evaluate(click('[data-usage-answer="no"]'));
+    if (how === 'no') await click(p.page, '[data-usage-answer="no"]');
     else await p.page.evaluate('history.back()');
     await until(p.page, `(${how}) the question to go`, `!(${ASKED})`);
     await wait(900);
@@ -350,13 +369,13 @@ try {
     const held = everything(relay);
     const p = await phone(browser, url, countUrl, SAID_YES);
     if ((await p.page.evaluate(ASKED)) === true) refuse('a phone that has said yes was asked');
-    await p.page.evaluate(click('[data-title="new"]'));
+    await click(p.page, '[data-title="new"]');
     await until(
       p.page,
       'the difficulties',
       `document.querySelector('[data-new-game="training"]') !== null`,
     );
-    await p.page.evaluate(click('[data-new-game="training"]'));
+    await click(p.page, '[data-new-game="training"]');
     let verdict = '';
     let turns = 0;
     // No move is made. Each turn: the new cards, then the board, then the turn is ended and its
@@ -366,8 +385,8 @@ try {
       for (let i = 0; i < 30 && verdict === ''; i += 1) {
         // The stage's one button ignores a press for half a second after it appears.
         await wait(600);
-        if ((await p.page.evaluate(press('Command your cells'))) === true) continue;
-        if ((await p.page.evaluate(press('End turn'))) === true) break;
+        if (await press(p.page, 'Command your cells')) continue;
+        if (await press(p.page, 'End turn')) break;
         verdict = (await p.page.evaluate(VERDICT)) as string;
       }
       for (let i = 0; i < 60 && verdict === ''; i += 1) {
