@@ -677,3 +677,73 @@ before this merged, 25 November 2026, every part's own lines read:
 | The working tree after | No file changed |
 
 > ### The property, re-read 25 November 2026: no open advisory is in a process that listens. Two are open, both in the one-shot build, both accepted above.
+
+## Added 4 December 2026 — 26 advisories, one of them in the relay: `ws` pinned the same day
+
+`pnpm audit` was run on 4 December while something else was being built, and said 26 where it had
+said 2 on 25 November. Nothing here had changed to cause it: the advisories were published since.
+**One of them was in the process that listens for other people's devices.**
+
+| Package | Advisories | Reaches us through | In a process that listens? | Done |
+|---|---|---|---|---|
+| **`ws` below 8.23.0** | 1 high (GHSA-37g9-w4hg-h9qr, published 1 December 2026) | **The relay, on 8.22.0** | **Yes** | **Pinned to 8.23.1, here** |
+| `tar` below 8 | 20: 19 high, 1 moderate | `@capacitor/cli`, when the Android project is synced | No | Open |
+| `cross-spawn` 7.0 | 1 critical (GHSA-ghv9-86vm-4v8m: command injection on Windows when spawning batch files) | `eslint` | No | Open |
+| `terser` below 5.51.3 | 1 moderate | `vite` and `vitest`, at build | No | Open |
+| `glob`, `minimatch` | 3 moderate; two were accepted on 25 November, one is new | `workbox-build`, at build | No | Open |
+
+### The one in the relay
+
+**What it is.** A peer that stops reading and floods ping frames makes the other side queue the
+pong it sends automatically for each one, without limit, until its memory is gone and the process
+is killed. `ws` 8.23.0 ends a connection once 60 automatic pongs are waiting to be sent
+(`maxPendingAutoPongs`, on by default).
+
+**What it meant here.** A socket to `/relay` is open to anyone: no room code is needed to connect.
+The relay's service is limited to 512 MB and restarts by itself, so what the attack would cost is
+**every game being played together at that moment**, since rooms live in memory, and as often as
+it was repeated. No name and nothing kept is exposed by it. The relay's heartbeat ends a peer that
+does not answer within 40 seconds, which bounds how long one connection can do it, not how much it
+can queue in that time.
+
+**What was done.** `ws` is pinned exactly, as before, at **8.23.1**, the release after the fix.
+The lockfile's whole change is that one package: `puppeteer-core`'s copy, which was already 8.23.0,
+moves with it. The relay passes no option that turns the limit off.
+
+| Checked | Found |
+|---|---|
+| The relay's tests on 8.23.1, the one that plays against the bundle among them | 41 of 41 |
+| The advisory's own proof of concept, against the relay on this PC, twice | The relay ended the flooding peer after 197 and after 316 pings, in 10 ms each time, and went on answering |
+| `pnpm audit`, after | 25: the table above without its first row |
+| `pnpm verify` | Passed |
+
+- **Seen once by hand, not held by a test.** A test of it would depend on how much the operating
+  system buffers before a pong counts as waiting, which differs by machine.
+- **Not checked:** whether it was ever used against the relay. Nothing has been reported.
+- **Not deployed by this.** The relay on the server is still 8.22.0 until it is deployed, which is
+  Shantanu's word, and its restart ends any game being played together at that moment.
+
+### Nothing on GitHub had said so
+
+- **GitHub's alerts for this repository had none for `ws`.** Read on 4 December: nine open, eight
+  for `tar` and one for `minimatch`, though the `ws` advisory had been reviewed in GitHub's own
+  database on 1 December. Nor one for `cross-spawn` or `terser`.
+- **Dependabot had not offered the update.** `ws` 8.23.0 was released on 12 November, and
+  Dependabot ran on three Mondays after it. On the last, 30 November, it opened four updates of
+  the five it may have open at once, so it was not short of room. Why it left `ws` out is not
+  known: its own log on GitHub would say, and was not read.
+- **So the alerts page is not enough by itself.** `pnpm audit` is what found this, by chance, on a
+  day it happened to be run. It is not run by any gate here.
+
+### The other 25, and why they wait
+
+None is in a process that listens. Each is in a tool the maintainer runs once, on files the
+maintainer chose: the linter, the build, and the Capacitor tool that copies the built app into the
+Android project. `cross-spawn`'s is the one marked critical: it needs a batch file's arguments to
+come from someone else, and `eslint` here is given only this repository's own files.
+
+Clearing them moves the toolchain (`eslint`'s and `vite`'s dependencies, and a major version of
+`tar` under Capacitor), which is owed the full battery (`CLAUDE.md`, "Known issues"). It is to be
+done with Dependabot's five waiting updates, `vite` among them, as one piece of work.
+
+> ### The property, re-read 4 December 2026: with `ws` pinned, no open advisory is in a process that listens. 25 are open, all in one-shot tools, none accepted for good: they are owed a sweep.
