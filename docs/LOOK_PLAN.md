@@ -3832,9 +3832,9 @@ worker that the redirect needs, live by 5 December and tested by 6 December.
 it is built to do: open the web app at `/play`, find the newer version as the app starts, take it
 on the title, and from then on reach the redirect. **Not yet seen.**
 
-**The setup script would have deleted another site.** It writes Caddy's whole file, and on
-3 December another site of ours had been added by hand at that file's end. Run again, the script
-would have removed it without a word. It now looks first, before it changes anything, and refuses
+**The setup script would have deleted two other sites.** It writes Caddy's whole file, and two
+other sites of ours had been added to that file by hand, on 15 October and on 3 December. Run
+again, the script would have removed both without a word. It now looks first, before it changes anything, and refuses
 by name; and it keeps a copy of whatever it replaces. Fired once by hand, on its own output with a
 second site added: it named the second site, and found nothing in its own output alone. **Not held
 by a standing check:** nothing here runs the setup script.
@@ -3850,5 +3850,63 @@ re-aimed at the line as it now reads, and fires.
 **Not held:** that the worker's exception and the server's rule name the same paths. They are two
 copies of one fact, in two files, and nothing reads one against the other.
 
-**Not yet done:** the rule is not on the server, and the app is not deployed. Both waited on the
-network, which this PC did not have when this was written.
+### On the server, 3 December 2026, 17:58 IST: the rule
+
+Put into the live file in place, and not written from the repository's copy, so that the other two
+sites in it were not touched.
+
+- The new file was built on the server beside the live one, from the live one at that moment, with
+  the rule's 18 lines put into the game's own block. It was required to differ by exactly 18 lines
+  added and none removed, and to validate, before anything was replaced.
+- The file it replaced is kept beside it, as `Caddyfile.before-play-link-20261203-175855`.
+- Caddy was reloaded, not restarted. Caddy and the relay were both running afterwards.
+
+| Asked of the live server, from the PC | Answered |
+|---|---|
+| `/play`, `/play/` and `/play?from=stand`, as Chrome on an Android phone and as Samsung's browser | 302, to the game's page on Google Play, each time |
+| The same three, as an iPhone and as a laptop; and `/play` with no browser named at all | 302, to the app |
+| The redirect's own headers | The status, where it leads, and the server's name. No cookie, and nothing that tells a browser to keep it |
+| `/`, the privacy page, the worker, the kit page | 200, as before |
+| `/playground` | 404, as before |
+| `/play` over plain http | Sent to https first, as every page is |
+| The other two sites, and the relay | Each answers as it did |
+
+**The warning systemd prints when Caddy is reloaded is not about Caddy.** It says the service's
+unit changed on disk. Every one of the machine's 142 services says the same: a routine update had
+added a unit file of its own that morning, which marks them all. Caddy's own unit is the one it
+was started with. Nothing was done about it, and it comes back with the next such update.
+
+### What a phone that has played before gets, until the app is deployed
+
+Read in headless Chrome on the PC, in a profile that had opened the live game first and so held
+the worker of 26 November, once as an Android phone and once as an iPhone:
+
+| Opened | Got |
+|---|---|
+| `/play` | A 200 **answered by the worker**: the web app, standing at `/play`. The server's redirect was never asked for |
+
+- **So the note was right about the worker,** and this is the reading the deploy is to change.
+- **It is still the game.** A phone that has played before opens the web app, on an Android phone
+  too, where a phone that has not goes to Google Play.
+
+### Not deployed
+
+The app's half is merged and **not deployed**. The deploy was asked for in the note, and was stopped
+by this session's own permission check. Deploying is his word, and was put to him.
+
+### Put to him: whether a hold on game content applies
+
+The note ended with a question for the family: an earlier conversation, not in this repository's
+records, had put game content on hold until the art's licence was settled, and if that still
+applies the code should lead somewhere else. What these records say, as he was told:
+
+- **Both places the code leads are already public:** the web app, and the Google Play page, in
+  every country Play offers since 20 October (§31). The redirect shows nobody anything new.
+- **The licence question was settled on 20 August** by declaring no licence: game content is all
+  rights reserved (`README.md`, `LICENSES.md`).
+- **Every picture the app ships was made here,** in Blender or in code, since 2 October (§17), but
+  for the app's icon, which was generated with OpenAI's image model (`ASSETS.md`).
+- **What these records cannot say** is what stands on the stand itself. The printed A2 board has 16
+  generated pictures in it (§17), and whether a hold was meant for print is his to say.
+
+Recommended: the code leads where it does. Not ruled.
