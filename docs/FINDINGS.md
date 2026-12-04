@@ -6473,6 +6473,8 @@ rebuild brought in.
 **Not fixed.** It changes what the game does, so it is a rule change made the queue's way: a new
 rules version, and the relay, the web app and the store build together. **Recommended to
 Shantanu:** with transfusion malaria ([`TODO.md`](TODO.md) row 19) in the next store build, on 9 or
-10 December, so that everything moves to the new rules once. **Not ruled.** Also his: whether
-blood-stage malaria counts as inside a cell for this; the recommendation is that it does, since the
-parasite lives in the red cell and the NET's own refusal already names protozoa.
+10 December, so that everything moves to the new rules once. **Ruled the same day,** as relayed by
+the session working on the pitch, which asked him whether it should go out then: *"yes the fix can
+go on 9th or 10th"* ([`TODO.md`](TODO.md) row 23). Still his: whether blood-stage malaria counts as
+inside a cell for this; the recommendation is that it does, since the parasite lives in the red cell
+and the NET's own refusal already names protozoa.

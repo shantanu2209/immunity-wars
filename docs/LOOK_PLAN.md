@@ -4350,4 +4350,5 @@ and, to whether his phone's copy should be uninstalled, *"yes please uninstall a
   the United Kingdom, by 1 February 2027. That is his, as the account holder, and was put to him
   with a recommendation in the chat.
 - **The NET reaches inside cells** ([`FINDINGS.md`](FINDINGS.md) #136), found when the pitch's
-  session asked whether a fix for it was live. Put to him, with a recommendation.
+  session asked whether a fix for it was live. Put to him, with a recommendation, and ruled the same
+  day through that session: *"yes the fix can go on 9th or 10th"*.
