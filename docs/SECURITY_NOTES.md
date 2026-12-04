@@ -754,6 +754,8 @@ done with Dependabot's five waiting updates, `vite` among them, as one piece of 
 
 > ### The property, re-read 4 December 2026: with `ws` pinned, no open advisory is in a process that listens. 25 are open, all in one-shot tools, none accepted for good: they are owed a sweep.
 
+*Made the same day: "the sweep", the last section of this file. 22 are open, each accepted there.*
+
 ## Added 4 December 2026 — the relay answers one HTTP path and writes one file
 
 The counts of play ([`LOOK_PLAN.md`](LOOK_PLAN.md) §43) add to the one process that listens for
@@ -796,3 +798,94 @@ other people's devices. Built, **not deployed**.
 **This change adds no third-party package:** the lockfile's whole difference is two links between
 this repository's own packages (the app to the protocol, and the walk to the relay). What `pnpm
 audit` said on the day it was built, and what was done about it, is the section before this one.
+
+## Added 4 December 2026 — the sweep
+
+The sweep the section before last said was owed: Dependabot's five waiting updates and the 26
+advisories `pnpm audit` gave on `main` at `7934d29`, as one piece of work, under the full battery.
+None of the 26 was in the relay, whose own dependencies are `ws` and two packages of this
+repository.
+
+### The updates
+
+| Dependabot | Package | From | To | Where |
+|---|---|---|---|---|
+| #220 | `@types/react` | 19.3.0 | 19.3.3 | `app`, `ui` |
+| #222 | `vite` | 8.3.8 | ^8.4.0, resolved 8.4.1 | `app` |
+| #223 | `fast-check` | 4.10.2 | 4.11.0 | `tests/property` |
+| #224 | `pnpm/action-setup` | 6.1.0 | 6.1.1, pinned by its commit `73e4699` | the three workflows, ten steps |
+| #229 | `@types/node`, `dependency-cruiser`, `eslint`, `eslint-config-prettier` | 26.6.6, 18.8.0, 10.15.0, 10.1.8 | 26.6.11, 18.9.0, 10.16.0, 10.1.9 | the root, `android`, `app`, `ui` |
+
+`vite` 8.4.0 is Dependabot's; the lock took 8.4.1, released 2 December, the newest inside the
+range it wrote. It brings one optional dependency new to the lock,
+`napi-windows-process-start-time`, a prebuilt native addon for Windows from one of vite's own
+maintainers: it ships its binary and runs no install script, so `allowBuilds` is unchanged.
+Dependabot's own lock for #222 carried the same package.
+
+### The advisories
+
+| Package | Advisories | Reaches us through | Done |
+|---|---|---|---|
+| `cross-spawn` 7.0.6 | 1 critical (GHSA-ghv9-86vm-4v8m), 1 high (GHSA-m6qr-m48x-3xhh), both on Windows | `eslint`; `@capacitor/cli` > `@ionic/utils-subprocess`; `workbox-build` > `glob` > `foreground-child` | **Cleared:** an override to ^7.1.0, inside every consumer's ^7.0.3 or ^7.0.6; 7.1.2 resolved |
+| `terser` 5.51.2 | 1 moderate (GHSA-6jpm-p5cq-9q44) | `vite`'s optional minifier; `workbox-build` > `@rollup/plugin-terser` | **Cleared:** an override to ^5.51.3, inside every consumer's ^5; 5.51.4 resolved |
+| `tar` 7.5.22 | 1 high fixed in 7.x (GHSA-ph3c-p786-j4rp) | `@capacitor/cli` | **Cleared:** an override to ^7.5.24, inside the CLI's ^7.5.3 |
+| `tar` 7.5.24 | 19: 18 high, 1 moderate, fixed only in tar 8 | `@capacitor/cli` | **Accepted,** below |
+| `glob` 11.1.0 | 1 moderate (GHSA-3g3m-2fjr-6pw4), accepted 25 November | `vite-plugin-pwa` > `workbox-build` 7.4.1 | **Accepted,** as before |
+| `minimatch` 10.2.6 | 2 moderate: GHSA-g3hv-75wg-m249, accepted 25 November; GHSA-c859-jr93-m5j4, new | `workbox-build` > `glob` 11 | **Accepted,** as before, with the new one |
+
+**What the `cross-spawn` fix changes.** It is not "no behaviour change": 7.1 escapes arguments
+differently on Windows when it runs a command through `cmd.exe`, quoting each one whole, refusing a
+line break, and running a batch file by its resolved path. Here `eslint` calls it only for
+`--init`, `--inspect-config` and `--env-info`, none of which a gate runs; `glob`'s
+`foreground-child` only in `glob`'s own command line, which nothing runs; and Capacitor's CLI for
+the commands it runs itself. Gradle's batch file is run by our own scripts, through Node's
+`execSync`, not by the CLI. **Capacitor's CLI is not exercised by this sweep:** the Android build
+is not run by it. The next `pnpm android:apk` on the PC is the first `cap sync android` on
+`cross-spawn` 7.1.2 and `tar` 7.5.24.
+
+### Accepted: `tar`'s nineteen
+
+- **Why it cannot be pinned.** Every one is fixed only in `tar` 8, and `@capacitor/cli` asks for
+  `^7.5.3`: in 8.5.3, which the shell uses, in 8.6.3, and in 9.0.0, released 3 December 2026.
+  Forcing 8 under it is outside what it declares, and the CLI's use of it would be untested here.
+- **Why it does not reach anything here.** The CLI calls `tar` for one thing, `extract`, and only
+  on archives inside its own package (`assets/android-template.tar.gz`,
+  `capacitor-cordova-android-plugins.tar.gz` and three for iOS), when a platform is added, synced
+  or migrated. No archive from anyone else reaches it. It runs on the maintainer's PC, in no
+  process that listens, and nothing of it is in the app or the relay.
+- **Drop the acceptance** when Capacitor's CLI asks for `tar` 8.
+
+### Accepted, as on 25 November: `glob` and `minimatch` under `workbox-build`
+
+`workbox-build` 7.4.1 is still its latest and still asks for `glob` ^11.0.1, which asks for
+`minimatch` ^10.1.1; the fixes are in `glob` 13.0.7 and `minimatch` 11.0.8, majors neither
+allows. The new `minimatch` advisory is `minimatch.escape()` matching more or less than the
+literal it was given; `workbox-build` escapes nothing, and its patterns are ours, in the build's
+own config. The reasoning of 25 November stands for all three.
+
+| Checked | Found |
+|---|---|
+| `pnpm audit`, before | 26: 1 critical, 20 high, 5 moderate |
+| `pnpm audit`, after | 22: 18 high, 4 moderate. `tar` 19, `minimatch` 2, `glob` 1, every one accepted above |
+| The lockfile | One version each of `cross-spawn` (7.1.2), `terser` (5.51.4) and `tar` (7.5.24) |
+
+### The toolchain battery
+
+| Part | Result |
+|---|---|
+| `pnpm verify` | Passed |
+| The full self-test, every control's own line read | 311 gates, each red where it must be and green where it must be; the working tree clean after |
+| The manifest's controls | 7, each fired on exactly what it targets |
+| `coverage:all` from scratch, then the coverage gate | Passed: statements 96.73%, branches 90.04%; 20 arms deferred until a competent bot, as before |
+| Two forced test runs, one after the other | 18 tasks of 18 each, none cached |
+| `build:single`, `build`, the web build, the start check | Each passed: both single-file artifacts open; the worker stores 143 entries; the build starts with no error |
+| `pnpm audit` | **Not read in the battery:** the PC's network was down when its turn came, and it failed to fetch. Run again on the branch when the network was back: 22, the table above |
+| The working tree after the battery | No file changed |
+
+- **The battery ran on the sweep's own commit**, before `main`'s two later merges (a new card's
+  font, and the store's pictures) were merged into the branch; `pnpm verify` was run again after
+  that merge.
+- **Not run:** the Android build, so Capacitor's CLI on the new `cross-spawn` and `tar` is not
+  exercised (above); and the Gate 1 audit, since nothing a player sees changed.
+
+> ### The property, re-read 4 December 2026: no open advisory is in a process that listens. 22 are open, all in one-shot tools the maintainer runs on inputs the maintainer chose, each accepted above with what would end it.
