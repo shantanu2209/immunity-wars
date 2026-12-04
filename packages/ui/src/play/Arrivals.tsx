@@ -46,6 +46,14 @@ import type { StoryLine } from './spreadStory';
 const DEAL_GAP_MS = 110;
 
 const CARD: CSSProperties = {
+  // A BUTTON TAKES THE PAGE'S SIZE, AND THE GAME'S FACE (found 4 December 2026, FINDINGS #135).
+  // `font: inherit` keeps a button from drawing its words at the browser's own button size. It also
+  // sets the family back to inherit, and it stood after the kit card's family, so it won: the play
+  // area round the cards names no family, and from 24 November, when the whole card became a button,
+  // its words were in the phone's default face, Roboto on Android and a serif on a PC. It stands
+  // first now, so the kit card's family comes after it. Naming the family again further down would
+  // not do: a key written twice keeps the place it was first written in.
+  font: 'inherit',
   ...kitCardStyle,
   display: 'flex',
   flexDirection: 'column',
@@ -59,7 +67,6 @@ const CARD: CSSProperties = {
   boxShadow: `0 4px 0 ${COLOUR.creamEdge}, 0 8px 14px rgba(0, 0, 0, 0.3)`,
   textAlign: 'center',
   overflow: 'hidden',
-  font: 'inherit',
 };
 const NAME: CSSProperties = {
   ...TYPE.action,
