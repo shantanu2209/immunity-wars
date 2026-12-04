@@ -107,6 +107,7 @@ export { UpdateDot, updatesComeFromTheStore } from './panels/UpdateNow';
 export { PlayScreen, type PlaySessionLike, type PlayControlsCtx } from './play/PlayScreen';
 export { TitleScreen, type SaveSummary } from './screens/TitleScreen';
 export { ChaptersScreen } from './screens/ChaptersScreen';
+export { UsageAsk } from './screens/UsageAsk';
 export { DifficultyScreen } from './screens/DifficultyScreen';
 export {
   ANTIVENOM_AT_START,

@@ -3910,3 +3910,199 @@ applies the code should lead somewhere else. What these records say, as he was t
   generated pictures in it (§17), and whether a hold was meant for print is his to say.
 
 Recommended: the code leads where it does. Not ruled.
+
+## 43. 4 December 2026: the counts of play, built and not deployed
+
+**How it was asked for.** Not in the usual way, and that is said first.
+
+- **3 December:** a note written by another Claude session, working with the family on Kartik's
+  finals pitch for the SBI Youth Ideathon (16 December), was pasted here by Shantanu. It said the
+  family had decided that day to add anonymous, opt-in usage counters, to measure how far players
+  get through the lesson, games finished and repeat play, and asked for a short proposal: *"Please
+  don't build it yet"*. The proposal was given in the chat.
+- **4 December:** that session wrote to this one that Shantanu's words to it were *"build now not
+  later"*, with the proposal as the specification. **Those words reached this session relayed, not
+  typed here.** What he typed here that day, once the build had begun, was *"Please continue from
+  where you left off."*
+- **So it is built, and nothing more:** on its own pull request, not deployed, and not to be until
+  he has read the question's words and the privacy page's and said so here. Every sentence in it
+  is unruled.
+
+### What it is, in one paragraph
+
+The game asks a player once whether it may count how it is played. If the answer is yes, the app
+tells the game's own server, one at a time, that one thing happened: a chapter of the lesson was
+finished for the first time, a game was finished, the player said yes. The server adds one to a
+total for that thing for that week, and the weekly totals are all it keeps. **Nothing is sent
+until the player says yes, and no identifier of any kind is made, kept or sent**, on the device, on
+the wire or on the server.
+
+### Why it is built this way
+
+The hard rule is no personal data: *no accounts, no emails, no persistent user identifiers, no
+analytics IDs*, with players who are children. An analytics kit, or a count per device, would break
+it. So the design never makes a record about one device, and each part below is there to keep
+that true.
+
+| The choice | What it keeps true |
+|---|---|
+| **One increment is one key from a fixed list of 24,** and nothing else: `{"k":"lesson.chapter.1"}`. The schema is strict, so a body with anything beside the key is refused whole | No identifier, time or version can ride beside a count, and the totals cannot be made to carry text |
+| **The server keeps a number for each key for each week,** in one file | There is no row for a request, so two increments cannot be tied to one device afterwards |
+| **No time finer than the week** | At this game's scale a day's total of 1 could describe a child somebody knows |
+| **Repeat play is a band:** the device knows how many games it has finished and sends only whether this one was its first, its second or third, its fourth to ninth, or a later one | Repeat play is measured with no identifier. The device's own number is never sent |
+| **The address a count arrives from** is used in memory for a limit of 120 a minute from one source, forgotten when that minute is over, and never written. Caddy has kept no access log since 25 September | No record of where a count came from |
+| **Sent with no cookie and no referrer** | Read on the wire, by a stand-in server, 4 December: a count's request carried neither. It carried what any browser sends any server (the browser's name, its language, the game's own address as the origin), and the relay keeps none of them |
+| **No third-party kit, and no new dependency:** the app posts to the game's own server | Nothing about a player goes to anyone else |
+| **Only a released build sends** (one carrying the deploy's version), to the server its relay is on | A build for testing, the audit's or a developer's, cannot inflate the totals |
+
+### What is counted
+
+| Counts | When a device sends one |
+|---|---|
+| `optin` | The player said yes. Once for a device, however often its switch is turned |
+| `lesson.chapter.1` to `lesson.chapter.7` | The first time the device finishes that chapter. A chapter played again counts nothing |
+| `game.finished.` alone or together `.` easy, normal or hard `.` won or lost: 12 | A game was finished |
+| `game.nth.1`, `2-3`, `4-9`, `10+` | With each finished game: the band its number falls in |
+
+- **Before the player has answered,** what is played is tallied on the device and waits; a yes
+  sends it, so chapters done before the question are counted among those who said yes.
+- **A no drops what was waiting.** Chapters dropped are counted by a later yes; games played under
+  a no are never counted. The device goes on counting its own finished games, so that after a
+  later yes the next game falls in its true band.
+- **Nothing is lost offline:** an increment waits on the device, up to 50 of one key, and is sent
+  when the server next answers.
+
+### What the player sees
+
+| Where | What |
+|---|---|
+| **The question** | A dialog over the title or the chapters, once, on a phone that has finished a chapter or a game and has never answered. *May the game count how it is played?*, three sentences, and two answers: *Yes, count them* and *No thanks* |
+| **The two answers are drawn alike** | Everywhere else a screen has one coral button, the thing the screen is for. Here that would be the game leaning on a child towards yes |
+| **Going back is no** | A dialog that came back each time it was dismissed would be asking until it got the answer it wanted |
+| **Settings, a new group, Privacy** | *Send counts of play*, On or Off. **Pressing On does not turn it on: it opens the question,** and only a yes there does, so nobody says yes without having been told what a yes does. Off needs no question |
+| **About, and the privacy page** | Each says so. Both had said *no tracking of any kind*, and the privacy page *no analytics*: each says *no tracking of you* now, and what is counted for a player who says yes |
+
+**A phone is not asked on its first screen,** where a child has not yet seen what the game is. So a
+player who never finishes the first chapter or a game is never asked, and is never counted.
+
+### What the totals can say, and what they cannot
+
+- **They can say:** of the phones that said yes, how many finished each chapter; how many games
+  were finished, by how they were played, their difficulty and their end; and what share of
+  finished games were a phone's first, its second or third, and so on.
+- **They are counts of what phones said, not proof of it.** The endpoint takes no secret, because a
+  secret inside an app is not one; anyone can post to it, and the limit only bounds how fast. A
+  number from them is reported as a count received, never as a number of children.
+- **Only players who say yes are counted,** and they may differ from those who say no.
+- **A phone is a browser or an installed app.** Cleared site data, or a second browser, counts
+  again.
+- **Not measured at all:** players who never reach the question, so where the first chapter loses
+  people is not in the totals; time played; anything by the day; anything about one player.
+- **There will be no numbers worth quoting by 16 December.** The web app has it only once this is
+  deployed, and the Android app only with its next store build, which is held.
+
+### Whether it is personal data
+
+India's Digital Personal Data Protection Act, 2023 defines personal data as data about an
+individual who is identifiable by or in relation to that data, and bars tracking and behavioural
+monitoring of children. Nothing here is about an individual: no record of one device exists at any
+point, so there is nothing to identify anyone by and nobody's behaviour is followed. The Act does
+not say that anonymised data is exempt, which is why the design does not anonymise a record after
+the fact: it never makes one. **This is the builder's reading and has not been put to a lawyer.**
+
+### Where it is
+
+| What | Where |
+|---|---|
+| The list of counts, an increment, the stored totals' shape | `packages/protocol/src/usage.ts` |
+| The tally, the week, the limit on one source | `packages/server/src/counts.ts` |
+| `POST /count` on the relay's own HTTP server, where `ws` used to make one; every other path answers as before | `packages/server/src/node.ts` |
+| The device's record, what is tallied and when anything is sent | `packages/app/src/usage.ts` |
+| The question | `packages/ui/src/screens/UsageAsk.tsx` |
+| On the server: the one directory the relay may write, and Caddy's one path | `packages/server/deploy/setup.sh`, `packages/server/deploy/README.md` |
+
+**The relay now writes a file,** where its code imported no filesystem API at all
+([`PHASE3_CLOSEOUT.md`](PHASE3_CLOSEOUT.md), marked there): the weekly totals, in the one directory
+its service may write, written every half minute when they changed and as the relay stops. A file
+it cannot read is left as it is and never written over.
+
+### Held, and each control fired
+
+`pnpm usage:walk`, new, starts a real relay with counts in memory, builds the app pointed at it,
+and walks it in headless Chrome:
+
+| Walked | Found |
+|---|---|
+| A phone that has never played | Not asked; its switch off; pressing On opened the question and turned nothing on; Settings 641 px tall on a 641 px screen; nothing sent |
+| A phone with one chapter done, and yes | Asked on the title by a named dialog; the relay counted exactly `optin` and `lesson.chapter.1`; each request a count and nothing else, with no cookie and no referrer; not asked again after a reload; the switch on; off and on again did not count the phone twice |
+| No, and going back from the question | Kept as no; nothing waiting; nothing sent, then or after a reload |
+| With `--game`: a phone that has said yes plays a game on Easy without making a move | Lost in 9 turns; the relay counted `game.finished.alone.easy.lost` and `game.nth.1`, and nothing else; the phone counted its own one game |
+| The relay's totals at the end | `{"2026-W49":{"optin":1,"lesson.chapter.1":1,"game.finished.alone.easy.lost":1,"game.nth.1":1}}` |
+
+- **The game is behind a flag** because it takes minutes where the rest takes seconds. What it
+  holds is the one line of the shell that hands a finished game to the counts, which twelve of the
+  twenty-four depend on and no test without a browser reaches. **A game played together is not
+  walked:** its count differs from a game alone by one word, chosen on that same line.
+
+Seventeen controls, each fired, each by its own line: `usage-increment-is-only-a-key`,
+`usage-band-hides-the-number`, `counts-file-holds-only-totals`, `counts-are-weekly`,
+`counts-unreadable-file-is-left`, `counts-throttle-refuses`, `counts-keep-nothing-of-a-request`,
+`counts-saved-when-the-relay-stops`, `usage-nothing-sent-before-yes`,
+`usage-a-no-drops-what-waits`, `usage-device-number-is-not-sent`,
+`usage-ask-answers-are-drawn-alike`; and on the built app against the real relay,
+`usage-walk-a-new-phone-is-not-asked`, `usage-walk-the-switch-asks-first`,
+`usage-walk-a-count-with-more-is-not-counted`, `usage-walk-a-no-sends-nothing` and
+`usage-walk-a-finished-game-is-counted`.
+
+**Found by the device's own test while it was built:** an increment tallied in the instant the
+sender finished was handed a sender that had already stopped, and waited for the next thing to
+happen. Whether sending is under way is now a flag the sending itself clears.
+
+**Found by the walk:** Settings had grown past one screen on a phone, with a line under the new row
+saying what a yes does. That is why the switch asks the question instead: the row needs no line.
+
+**Settings no longer fits a 641 px tab when a game is saved.** Measured in headless Chrome at 100%
+text, in English and in Hindi:
+
+| Settings | At 697, the Android app's page | At 641, his Chrome tab |
+|---|---|---|
+| With no saved game | Fits | Fits, to the pixel |
+| With a saved game, which adds the row that deletes it | Fits, to the pixel | **691 px: 50 more than the screen** |
+
+Before this it fit at both (§33). The new row is 54 px and its group's label 22. His to rule:
+left as it is, or the text size's row, which is 137 px of the screen, drawn shorter.
+
+| The Gate 1 audit, alone and together, on this build (4 December, headless Chrome on the PC, against a relay on the PC) | Found |
+|---|---|
+| Screens | 83 in each of the four passes (85 in one), **the question among them in every pass**: 9 controls and 21 text runs in the base pass, nothing found at 200% text or at 200% page zoom |
+| Every check | At zero over 1,105 controls and 2,529 text runs; 1,736 names read, none missing |
+| Close paths | 39, none wrong, the new one among them: going back from the question lands on the chapters |
+| The play area, the seven named screens, offline | One height on 39 screens; each named screen one screen; offline met, with no request failed |
+| The audit's own controls | 62, each as it must be |
+| Not reached | A row's several targets in one pass, by the dice |
+
+### The instruments that had to be told
+
+**Does this screen consume something when it is shown?** Yes: the question is asked once ever.
+
+- **The Gate 1 audit** meets it where a player does, over the chapters once its walk of the lesson
+  has finished the first. It measures it there, answers it by going back, requires that to land on
+  the chapters, and puts the phone back to never asked with the rest of what each pass puts back.
+- **`pnpm android:check` stops** if the question is standing on the phone's title: it presses back,
+  and going back from the question is a no. A check must not answer for whoever owns the phone.
+- **`pnpm art:shots`** clears what the app keeps before each picture and puts it all back after,
+  the answer included, so it neither meets the question nor changes the answer.
+
+### Not done, and his
+
+- **Not deployed.** It needs the relay and the app, and two edits made by hand on the server, in
+  place: the service's one directory and Caddy's one path
+  ([`../packages/server/deploy/README.md`](../packages/server/deploy/README.md)). The relay's
+  restart ends any game being played together at that moment.
+- **The Android app does not have it** until its next store build, which is held. **Google Play's
+  Data safety form is his to change before that build:** the app would then send app activity off
+  the device, for players who say yes.
+- **The stand's link is deployed first** (§42), as one change by itself.
+- **Not read by him:** the question's four sentences, the Settings row, About's sentence, the
+  privacy page's new section, and all of it in Hindi.
+- **Not played on a phone.**

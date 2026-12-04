@@ -457,6 +457,7 @@ const WHERE = `
   const vis = (el) => !!el && el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden';
   const q = (s) => [...document.querySelectorAll(s)].find(vis);
   const button = (label) => [...document.querySelectorAll('button')].some((b) => vis(b) && (b.textContent || '').trim() === label);
+  if (q('[data-usage-ask]')) return 'counts question';
   if (q('[role=dialog][aria-label="Pathogen card"]')) return 'pathogen card';
   if (q('[data-cell-card-open]')) return 'cell card';
   // The middle's views since piece 5 (docs/for-P2.7.md §19): each is one level on the stack.
@@ -1124,7 +1125,15 @@ async function zoom200Audit(page: Page, screen: string, results: ScreenResult[])
  * phone that has never finished a game. This walk leaves the lesson before its end, so the phone
  * has still never finished one, and each pass finds the offer there. A pass that does not find it
  * records every beat NOT REACHED, never clean.
+ *
+ * AND ONE OF THEM DOES (4 December 2026, docs/LOOK_PLAN.md §43): the question about the counts of
+ * play is asked ONCE, of a phone that has finished its first chapter and never answered. This walk
+ * finishes the first chapter and comes back to the chapters, so that is where it is asked, over
+ * them. It is measured there, answered by going back (which is a no), and the chapters are then
+ * measured without it. The answer is kept, so the walk puts the phone back to never asked with the
+ * rest of what it puts back, or the first pass would be the only one that ever measured it.
  */
+const COUNTS_QUESTION = 'guided game: the question about the counts of play';
 const GUIDE_SCREENS = [
   'guided game: its chapters, on a new phone',
   'guided game: the new cards',
@@ -1132,6 +1141,7 @@ const GUIDE_SCREENS = [
   'guided game: a row of actions lit',
   'guided game: a place on the board lit',
   'guided game: said, with its own Next',
+  COUNTS_QUESTION,
   'guided game: its chapters, the first done',
 ] as const;
 const GUIDE_LOOK = `(() => {
@@ -1173,6 +1183,7 @@ async function walkGuide(
   results: ScreenResult[],
   step: (page: Page, screen: string, results: ScreenResult[]) => Promise<void>,
   rootPct: string | null,
+  nesting: NestResult[] | null,
 ): Promise<void> {
   const done = new Set<string>();
   const measure = async (screen: (typeof GUIDE_SCREENS)[number]): Promise<void> => {
@@ -1232,9 +1243,32 @@ async function walkGuide(
     // Back among the chapters, the first done and the second the one to play: measured, and then
     // closed, back to the title.
     if (await page.evaluate(() => document.querySelector('[data-screen="chapters"]') !== null)) {
-      await measure(GUIDE_SCREENS[6]);
+      // THE QUESTION ABOUT THE COUNTS OF PLAY stands over them: this phone has just finished its
+      // first chapter and has never answered. Measured as the screen it is, and then answered the
+      // way a player dismisses anything, by going back, which must be a no and must land on the
+      // chapters. The floating close is not offered on it: a dialog is answered by its own buttons.
+      if (await page.evaluate(() => document.querySelector('[data-usage-ask]') !== null)) {
+        await measure(COUNTS_QUESTION);
+        await nest(page, nesting, 'Chapters → the counts question → back', 'chapters', 'gesture');
+        // Still up, and the path above has said so: answered by its own button, so that what
+        // follows is not measured under a dialog and reported as the screens' own.
+        if (await clickSel(page, '[data-usage-answer="no"]')) await sleep(300);
+      } else {
+        nestNotReached(
+          nesting,
+          'Chapters → the counts question → back',
+          'the question was not asked after the first chapter',
+        );
+      }
+      await measure('guided game: its chapters, the first done');
       await closeLevel(page);
       await sleep(300);
+    } else {
+      nestNotReached(
+        nesting,
+        'Chapters → the counts question → back',
+        'leaving the lesson did not reach the chapters',
+      );
     }
   }
   for (const screen of GUIDE_SCREENS) {
@@ -1487,6 +1521,9 @@ async function walk(
       // The lesson's chapters are consumed the same way (16 October 2026): the walk below finishes
       // the first, and the next pass would find it done and the second the one to play.
       localStorage.removeItem('immunity-wars.lesson');
+      // And the answer to the question about the counts of play (4 December 2026): asked once ever,
+      // after the first chapter, which the walk below finishes. The pass before answered it.
+      localStorage.removeItem('immunity-wars.usage');
     } catch {
       // A browser refusing storage is the app's own degradation; the walk carries on.
     }
@@ -1499,7 +1536,7 @@ async function walk(
   await sleep(300);
   // THE GUIDED GAME (stage L6), from the title of a phone that has never played, which is what the
   // lines above have just made this one. Left before its end, so nothing of it is kept.
-  await walkGuide(page, results, step, rootPct);
+  await walkGuide(page, results, step, rootPct, nesting);
   await click(page, 'New game');
   await sleep(200);
   await click(page, 'Start and replace');

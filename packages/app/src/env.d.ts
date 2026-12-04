@@ -10,6 +10,9 @@
  * `VITE_APP_VERSION` is the version a build is released as, named by the deploy script, which names
  * the server's folder for it the same way; About shows it. Unset in any other build.
  *
+ * `VITE_COUNT_URL` names where the counts of play are sent, for a development relay. Unset, a
+ * released build sends beside the relay it names, and any other build sends nothing (`main.tsx`).
+ *
  * `MODE` is the build's mode: `production` for the web build, `android` for the build made for the
  * Android shell (`vite.config.ts`), in which the service worker is not registered.
  */
@@ -18,6 +21,7 @@ interface ImportMetaEnv {
   MODE: string;
   readonly VITE_RELAY_URL?: string;
   readonly VITE_APP_VERSION?: string;
+  readonly VITE_COUNT_URL?: string;
 }
 interface ImportMeta {
   readonly env: ImportMetaEnv;

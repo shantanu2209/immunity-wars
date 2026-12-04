@@ -747,3 +747,46 @@ Clearing them moves the toolchain (`eslint`'s and `vite`'s dependencies, and a m
 done with Dependabot's five waiting updates, `vite` among them, as one piece of work.
 
 > ### The property, re-read 4 December 2026: with `ws` pinned, no open advisory is in a process that listens. 25 are open, all in one-shot tools, none accepted for good: they are owed a sweep.
+
+## Added 4 December 2026 — the relay answers one HTTP path and writes one file
+
+The counts of play ([`LOOK_PLAN.md`](LOOK_PLAN.md) §43) add to the one process that listens for
+other people's devices. Built, **not deployed**.
+
+### What changed in the relay
+
+| | Before | Now |
+|---|---|---|
+| Its HTTP server | Made by `ws`, which answered every request that was not a socket's with 426 | Node's own `http` server, made by the relay, with `ws` attached to it. Every path answers 426 as before, but one |
+| `POST /count` | 426 | When the relay is told to keep counts: one increment read, and answered by status alone |
+| What it writes | Nothing: it imported no filesystem API | One file of weekly totals, in the one directory its service may write (`StateDirectory`); `ProtectSystem=strict` is unchanged |
+| Its dependencies | `ws`, `zod`, our own code | The same. **No dependency was added** |
+
+### What it does about input it did not ask for
+
+- **A body is at most 96 bytes.** Past that the request is refused with 413 at the chunk that
+  crosses the line and its connection is destroyed, so a large body is never read.
+- **A body is one key from a list of 24, and nothing else,** by a strict schema. Anything else is
+  400. Nothing a request carried is logged, and nothing but the key is read.
+- **One source may send 120 increments a minute;** past that, 429, and an honest phone keeps the
+  increment for later. The address is a key in a map for one minute and is then forgotten. Behind
+  Caddy it is the last entry of `X-Forwarded-For`, the one Caddy wrote, as for the socket's limit.
+- **The file** is written whole to a second name and renamed, so a stop in the middle leaves the
+  old file. A file the relay cannot read is never written over.
+- **`Access-Control-Allow-Origin: *`,** because the Android app is another origin and must be able
+  to tell counted from refused. The answer has no body and the relay keeps no cookie, so a page on
+  another site gets nothing by it that it could not get by posting directly.
+
+### Accepted, and said
+
+- **The totals can be inflated.** The path takes no secret, because a secret inside an app is not
+  one. Any page or script can post counts, and the limit only bounds how fast: 120 a minute from
+  one address. They are reported as counts received.
+- **No limit of its own on open HTTP connections** to that path beyond Node's own timeouts. Caddy
+  is what the internet reaches.
+
+### `pnpm audit`, and this change
+
+**This change adds no third-party package:** the lockfile's whole difference is two links between
+this repository's own packages (the app to the protocol, and the walk to the relay). What `pnpm
+audit` said on the day it was built, and what was done about it, is the section before this one.

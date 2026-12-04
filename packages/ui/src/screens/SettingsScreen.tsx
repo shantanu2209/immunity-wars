@@ -54,7 +54,7 @@ const ROW: CSSProperties = {
 export type DeleteSaveBlock = 'none' | 'inPlay' | null;
 
 /** The choice rows the shell knows how to store; a new choice row is a new member here. */
-export type ChoiceRow = 'textSize' | 'language' | 'sound';
+export type ChoiceRow = 'textSize' | 'language' | 'sound' | 'usage';
 
 /** A row of the settings table: a choice among options, or an action, with a confirm or without. */
 type Row =
@@ -94,6 +94,8 @@ export function SettingsScreen({
   languages,
   sound,
   sounds,
+  usage,
+  usages,
   onChoose,
   deleteSaveBlock,
   onDeleteSave,
@@ -111,6 +113,15 @@ export function SettingsScreen({
    */
   sound: string;
   sounds: readonly string[];
+  /**
+   * THE COUNTS OF PLAY, sent or not (docs/LOOK_PLAN.md §43): the switch behind the one question the
+   * game asks. Off until the player says yes. The row says nothing of what a yes does, and does not
+   * need to: the shell answers a press on On by asking the question itself, in full, so the switch
+   * cannot be turned on by anyone who has not been told what it turns on. A line of its own under
+   * the row put Settings past one screen on a phone (measured, 4 December 2026).
+   */
+  usage: string;
+  usages: readonly string[];
   /** A choice made on a row; never called for a row with one option (it renders no control). */
   onChoose: (row: ChoiceRow, value: string) => void;
   /** Why the delete row is disabled, or null when a save exists and is not being played. */
@@ -157,6 +168,18 @@ export function SettingsScreen({
           labelKey: 'settings.sound',
           options: sounds,
           value: sound,
+        },
+      ],
+    },
+    {
+      labelKey: 'settings.groupPrivacy',
+      rows: [
+        {
+          kind: 'choice',
+          key: 'usage',
+          labelKey: 'settings.usage',
+          options: usages,
+          value: usage,
         },
       ],
     },
