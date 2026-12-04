@@ -182,10 +182,15 @@ from a fixed list of 24 to the game's own server (`POST /count` on the relay), w
 totals in one file and nothing else. No identifier is made, kept or sent, and nothing is sent
 before a yes (`packages/protocol/src/usage.ts`, `packages/server/src/counts.ts`,
 `packages/app/src/usage.ts`; `pnpm usage:walk` holds it against a real relay). That file is the one
-thing the relay writes. The Android app has neither until its next store build, and **Google
-Play's Data safety form is his to change before that build.** **The game says it is not medical
-advice** (plan §44, 4 December): on About, at the head of the disease library and on the rulebook's
-first page; built and **not deployed**, its words not read by him.
+thing the relay writes. The Android app has the counts from the store build of 4 December,
+version 0.9 code 3, **sent to the closed test that morning by ruling and in Google's review**, with
+Play's Data safety form changed for them; Claude promotes it to production once it is approved
+(plan §45). **The game says it is not medical advice** (plan §44, 4 December): on About, at the head
+of the disease library and on the rulebook's first page; **deployed to the web app the same day**
+and in that store build, its words not read by him. **A new card's words were in the phone's own
+font** from 24 November (`docs/FINDINGS.md` #135): fixed and deployed to the web app on 4 December;
+store code 3 still has it, and the next store build, on 9 or 10 December with transfusion malaria,
+carries the fix.
 
 **What Phase 2 owed when it paused** (20 September 2026, `docs/PHASE2_PAUSE.md`) is carried by the
 plan: the handset performance pass is measured on the S25, and still settles locked decision #1

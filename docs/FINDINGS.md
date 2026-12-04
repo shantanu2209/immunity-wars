@@ -6446,3 +6446,33 @@ game's walk in Hindi, which asks it of the title's one button. A face that does 
 error nowhere: the words are drawn, in something. A check that asked Chrome which faces drew the
 text on every screen of the Gate 1 audit, and refused any the page did not bring, would find the
 next one. **Not built:** it is his to weigh, with a recommendation put to him.
+
+## 136. A NET catches what is hiding inside your own cells — 4 December 2026
+
+**Found** when the session working on the pitch asked whether "the NET fix (R01)" was live. No such
+fix had been made here, and nothing in these records named the defect.
+
+**What the game does.** The Neutrophil's NET clears every invader on its step but toxins and venom,
+which are not alive, and worms and parasites, which are too big (`netTargets`,
+`packages/engine/src/queries.ts`). So it also clears:
+
+- **a hidden pathogen,** which the game says is inside one of your own cells;
+- **a pathogen living inside a macrophage** (`inMac`), where the game's own refusal for antibodies
+  says *"antibodies cannot reach inside your cells"*;
+- **malaria, in the liver or in the blood,** inside liver cells or red cells, though the NET's own
+  refusal says protozoa are far too big for it.
+
+A NET is a web of the neutrophil's DNA thrown out into the tissue. It traps microbes outside cells;
+it does not reach into one. The NK Cell and the Killer T-Cell are the game's answer to a pathogen
+inside a cell, and the NET lets a player skip them.
+
+**Whose.** Kartik's original engine does the same: its `netTargets` has the same filter
+(`tools/legacy/v2_engine.js`), so the port kept it, as the corpus requires. It is not a defect the
+rebuild brought in.
+
+**Not fixed.** It changes what the game does, so it is a rule change made the queue's way: a new
+rules version, and the relay, the web app and the store build together. **Recommended to
+Shantanu:** with transfusion malaria ([`TODO.md`](TODO.md) row 19) in the next store build, on 9 or
+10 December, so that everything moves to the new rules once. **Not ruled.** Also his: whether
+blood-stage malaria counts as inside a cell for this; the recommendation is that it does, since the
+parasite lives in the red cell and the NET's own refusal already names protozoa.

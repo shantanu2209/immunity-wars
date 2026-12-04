@@ -4269,4 +4269,85 @@ advice*; that the library carries the whole notice and not a shorter line; where
 stands; that the rulebook's paragraph is on its first page.
 
 **Not deployed.** It reaches the web app with the next deploy, which is his word, and the Android
-app with its next store build.
+app with its next store build. *Deployed to the web app on 4 December 2026, 11:29 IST, on his
+word, and sent to the closed test in the store build of that morning (§45).*
+
+## 45. Ruled 4 December 2026: Google Play now; a new card's font, fixed and deployed
+
+He had held the next store build until he had played the web version (§37). The morning the counts
+of play were deployed he asked: *"Can we deploy to the play store as well?"* Put to him with a
+recommendation, yes and now, through the closed test first, he answered the same morning:
+
+> *"S25 is plugged in, do I need to uninstall the play store app for you to install a local build? [...] browser is open with claude enabled - open the play store and do the changes [...] You can do the closeing and promoting to production yourself"*
+
+and, to whether his phone's copy should be uninstalled, *"yes please uninstall as well"*.
+
+| What | Ruled | Done |
+|---|---|---|
+| The store build now, lifting the hold of 25 November ([`TODO.md`](TODO.md) row 18) | **Yes** | Sent to the closed test, below |
+| The Data safety form and the store's description | **Claude's, in his Play Console** | Changed, below |
+| Production | **Claude promotes it** once the closed test is approved | Not yet: the closed test is in Google's review |
+| His S25's copy from Google Play | **Uninstalled,** so a test build could be driven over the cable | Done; the test build was removed again the same day |
+
+### Sent to the closed test, 4 December, about 11:08 IST
+
+- **Version 0.9, code 3,** built by him with `pnpm android:bundle` in his own terminal, from `main` at
+  `7934d29` (`android-0.9-3-7934d29`), signed by his upload key. It is the first store build with
+  the Hindi edition and its face, Gate 2's four pieces, the screen reader's three parts, the medical
+  students' corrections, the counts of play and the medical notice.
+- **What's new** says Hindi, a turn a tap shorter, the corrected disease cards, the counts' question
+  and that the game is not medical advice. It leaves out screen readers on purpose: nobody who uses
+  one has played.
+- **Play's warnings:** two, that the bundle has no files for reading crashes, as on every build of
+  this app.
+- **It carries a fault found an hour later:** a new card's words are in the phone's own font
+  ([`FINDINGS.md`](FINDINGS.md) #135). Recommended to him: let code 3 through as it is, since it is
+  cosmetic, and ship the fix in the next store build, which transfusion malaria needs anyway
+  ([`TODO.md`](TODO.md) row 19). He set that build for 9 or 10 December.
+
+### The store's Data safety and description
+
+- **Data safety:** app activity, app interactions: collected, optional, for the app's functioning
+  and for analytics; nothing shared with third parties; encrypted in transit. Read back from the
+  public store page the same afternoon.
+- **The description's privacy line** said *"no tracking"*. It says now: *"No accounts, no ads and
+  nothing to buy. The game keeps nothing about you. If you say yes when it asks, it sends counts of
+  play, such as a chapter finished or a game won, and nothing else."* *In English and Hindi* is
+  added to what is in it.
+- **"Two to fifteen players" stays,** corrected from what §28 and `TODO.md` row 22 asked of him: it
+  is in the paragraph on playing together, where it is true.
+- **Its content ratings,** read the same day: IARC 3+, ESRB Everyone, PEGI 3, USK, ClassInd and
+  GRAC all ages. Its declared audience is still 13 and over (§26): the rating says what the content
+  suits, the audience whom it is made for.
+
+### A new card's font, fixed and deployed
+
+- **Found** in the store's new pictures, and fixed with a test and a control
+  ([`FINDINGS.md`](FINDINGS.md) #135; pull request #232).
+- **The store's pictures, taken again with the fix:** six on the S25 from a test build of the fix's
+  branch, and twelve in headless Chrome for the two tablets. The body's picture replaces planning's,
+  which went with piece 3 (§37). They are in the listing as a **draft, not sent for review**: they
+  go with the production release. The 10-inch tablet's section had been empty.
+- **Deployed 4 December, 11:29 IST,** on his word: the app alone, from `main` at `86a7f4c`, as
+  `20261204-112904-86a7f4c`, with the medical notice (§44). On the live app, `pnpm guide:walk`: 69
+  beats of 69 in order, handed over at turn 8 of 15, no error; `pnpm sr:walk`: every check passed.
+  The relay was not touched.
+
+### The phone
+
+- His copy from Google Play was uninstalled on his word, and a test build put on, for the store's
+  pictures and the phone check. **It was removed again at about 13:25 IST.** When the closed test is
+  approved, Google Play installs that build.
+- **The finals' demo clips** were recorded on it the same day, in Chrome on the live web app, for
+  the session working on the pitch; they are not in the repository. That phone's Chrome now has the
+  lesson's first five chapters marked done.
+
+### Also
+
+- **The dependency sweep** (`docs/SECURITY_NOTES.md`, "the sweep"): Dependabot's five updates and
+  three pins, `pnpm audit` 26 to 22, under the full battery; its own pull request.
+- **Google Play asks the account to declare whether it is a trader,** for the European Union and
+  the United Kingdom, by 1 February 2027. That is his, as the account holder, and was put to him
+  with a recommendation in the chat.
+- **The NET reaches inside cells** ([`FINDINGS.md`](FINDINGS.md) #136), found when the pitch's
+  session asked whether a fix for it was live. Put to him, with a recommendation.
