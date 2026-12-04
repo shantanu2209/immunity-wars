@@ -2655,6 +2655,48 @@ const CONTROLS: readonly Control[] = [
     expect: 'A GAME TOGETHER IS OFFERED A RELOAD',
   },
   {
+    id: 'about-says-not-medical-advice',
+    why: 'Ruled 4 December 2026: the cards say how a disease is prevented and treated, so About says the game is not medical advice. With that section taken off About, its test must FAIL saying so.',
+    file: 'packages/ui/src/screens/AboutScreen.tsx',
+    mutate: (t) =>
+      t.replace(
+        "<p style={{ ...BODY, marginBottom: 0 }}>{t('medical.body')}</p>",
+        "<p style={{ ...BODY, marginBottom: 0 }}>{t('medical.title')}</p>",
+      ),
+    gate: 'pnpm --filter @immunity-wars/ui exec vitest run src/screens/AboutScreen.test.ts',
+    expect: 'ABOUT DOES NOT SAY THE GAME IS NOT MEDICAL ADVICE',
+  },
+  {
+    id: 'library-says-not-medical-advice',
+    why: 'Ruled 4 December 2026: the notice stands at the head of the disease library, before any card is opened. Moved to the foot of the list, where nobody reads it, its test must FAIL saying it stands below the list.',
+    file: 'packages/ui/src/screens/LibraryScreen.tsx',
+    mutate: (t) => {
+      const notice =
+        '      <div style={CARD} data-library-medical="">\n        <p style={{ ...P, margin: 0 }}>{t(\'medical.body\')}</p>\n      </div>\n';
+      const foot =
+        "      <KitButton style={ROW_BTN} onPress={() => onView({ kind: 'why', entry: null })}>";
+      if (!t.includes(notice) || !t.includes(foot)) return t;
+      return t.replace(notice, '').replace(foot, notice + foot);
+    },
+    gate: 'pnpm --filter @immunity-wars/ui exec vitest run src/screens/LibraryScreen.test.ts',
+    expect: 'THE NOTICE STANDS BELOW THE LIST',
+  },
+  {
+    id: 'library-says-how-a-kind-is-beaten-in-the-language',
+    why: "Found 4 December 2026: in the Hindi edition the library said how each kind is beaten in English, because it read the content pack's table itself and not through the names. With that read put back, its test must FAIL saying the library says it in English.",
+    file: 'packages/ui/src/screens/LibraryScreen.tsx',
+    mutate: (t) =>
+      t.includes('{beatText(g.type)}')
+        ? "import { BEAT_BY_TYPE as EN_BEAT } from '@immunity-wars/content';\n" +
+          t.replace(
+            '{beatText(g.type)}',
+            "{(EN_BEAT as Record<string, string | undefined>)[g.type] ?? ''}",
+          )
+        : t,
+    gate: 'pnpm --filter @immunity-wars/ui exec vitest run src/screens/LibraryScreen.test.ts',
+    expect: 'THE LIBRARY SAYS HOW A KIND IS BEATEN IN ENGLISH',
+  },
+  {
     id: 'about-shows-the-version',
     why: 'Ruled 3 October 2026: About shows the version a build was released as, so a phone can be read against the server. With About ignoring the version it is given, its test must FAIL saying so.',
     file: 'packages/ui/src/screens/AboutScreen.tsx',

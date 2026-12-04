@@ -31,7 +31,6 @@
  * Nothing here is game logic: every list is a read of the content pack.
  */
 import {
-  BEAT_BY_TYPE,
   DECK_MASTER,
   DERIVED,
   FAMILIES,
@@ -47,7 +46,7 @@ import { classOf, pieceFor } from '../board/clay';
 import { t } from '../i18n';
 import { KitButton } from '../kit/Button';
 import { COLOUR, RADIUS, SHADOW, TOUCH, TYPE } from '../kit/tokens';
-import { diseaseDisplayName, libraryText, typeDisplayName } from '../names';
+import { beatText, diseaseDisplayName, libraryText, typeDisplayName } from '../names';
 import { PathogenCard } from '../panels/PathogenCard';
 
 import { BODY as P, CARD, FIELD, ITEM, LEAD, PAGE, ROW as ROW_BTN, SECTION, TITLE } from './chrome';
@@ -304,6 +303,11 @@ export function LibraryScreen({
       <p style={MUTED}>
         {t('library.lead')} {t('library.count', { n: total })}
       </p>
+      {/* NOT MEDICAL ADVICE (ruled 4 December 2026): said before any card is opened, because each
+          card says how its disease is prevented and treated. The same words as About's. */}
+      <div style={CARD} data-library-medical="">
+        <p style={{ ...P, margin: 0 }}>{t('medical.body')}</p>
+      </div>
       <input
         type="search"
         style={INPUT}
@@ -338,9 +342,7 @@ export function LibraryScreen({
           data-library-section={g.type}
         >
           <h2 style={ITEM}>{typeDisplayName(g.type)}</h2>
-          <p style={{ ...MUTED, margin: '4px 0 6px' }}>
-            {(BEAT_BY_TYPE as Record<string, string | undefined>)[g.type] ?? ''}
-          </p>
+          <p style={{ ...MUTED, margin: '4px 0 6px' }}>{beatText(g.type)}</p>
           {g.entries.map((e) => (
             <KitButton
               key={e.disease}

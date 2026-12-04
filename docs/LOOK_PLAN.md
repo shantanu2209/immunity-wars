@@ -4189,3 +4189,84 @@ contact, the server serves this build.
   is his to change before that build:** the app would then send app activity off the device, for
   players who say yes.
 - **Not played on a phone.**
+
+## 44. 4 December 2026: the game says it is not medical advice
+
+**How it came.** The session working on the pitch asked on 4 December for a medical disclaimer on
+About, in the library and in the rulebook, where there was none, with a draft: *"This game teaches
+how the immune system works. It is not medical advice. If you are bitten by an animal or a snake, or
+you feel unwell, go to a doctor or hospital straight away."* It was put to Shantanu with a
+recommendation: yes, with *"feel unwell"* softened, because as drafted it sends anyone who feels
+unwell to a hospital at once. He answered the same day: *"Will go with your recommendations"*.
+
+**The words,** which are the builder's and not read by him:
+
+> This game teaches how the immune system works. It is not medical advice. If an animal or a snake
+> bites you, go to a doctor or a hospital straight away. For anything else that worries you about
+> your health, see a doctor.
+
+- **A bite keeps its urgency,** which is what the Rabies and the venom cards teach. Everything else
+  is sent to a doctor without a clock on it.
+- **In Hindi,** in the catalogue's own register, with the same four sentences.
+
+| Where | What |
+|---|---|
+| **About** | Its own card, *Not medical advice*, between Recognition and Privacy |
+| **The disease library** | A card at its head, above the filter and the list, so that it is read before any card is opened: every card there says how its disease is prevented and treated |
+| **The printed rulebook** | One paragraph on its first page, after the paragraph that says what the game is, with *It is not medical advice.* in bold |
+| The quick reference and the study packet | Not changed: he was asked about the rulebook |
+
+**Measured,** in headless Chrome on the PC at 360 by 641:
+
+| | English | Hindi |
+|---|---|---|
+| About's card, at 100% text | 187 px | 145 px |
+| The library's card, at 100% text | 156 px, from 114 px down: the filter and the nine ways to jump are still on the first screen | 114 px |
+| The library's card, at 200% text | **606 px: nearly all of the first screen** | 480 px |
+| The page, each time | 360 px wide | 360 px wide |
+
+- **At 200% text the library opens on the notice and little else.** The library scrolls, and the
+  list is one swipe down. A shorter line there would cost a second wording. His to rule.
+
+| The Gate 1 audit, alone and together, on this build (4 December, headless Chrome on the PC, against a relay on the PC) | Found |
+|---|---|
+| Screens | 83 in each of the four passes (85 in one). About and the library's six screens were measured in every pass, with nothing found on any |
+| Every check | At zero over 1,101 controls and 2,510 text runs; 1,764 names read, none missing |
+| Close paths; the play area; the seven named screens; offline | 39, none wrong; one height on 39 screens; each named screen one screen; offline met, with a turn played |
+| The audit's own controls | 62, each as it must be |
+| Not reached, each by the dice | In the pass at 200% page zoom the idle game was not lost within 14 turns, so the Result, its two screens and a cell's card from a tapped step were not measured there; a row's several targets in that pass and in the one at the largest text. Each was measured clean in the other passes |
+| What it did not measure | The Hindi edition: the audit walks in English. The build it walked was made before the library's Hindi line was fixed (below), a line its English passes do not draw |
+
+**The rulebook's paragraph** was put in by a script that requires the paragraph before it to be
+found exactly once and the heading after it to be *1 · The Mission*, or writes nothing; the file was
+opened again and read: 431 paragraphs where there were 430, the new one between those two.
+**Not opened in Word, and not printed:** whether the first page still fits on one page is not known.
+
+**Held.** About's test requires the notice; the library's, new, requires it and requires it above
+the list. Controls, each fired: `about-says-not-medical-advice` and
+`library-says-not-medical-advice` (the notice moved to the foot of the list: the test fails saying
+it stands below the list). The two catalogues are held whole against each other, and every sentence
+to a screen, by the tests that already do so.
+
+**Found on the way, in the Hindi edition, and fixed here.** Under each kind's name the library
+says how that kind is beaten. In Hindi that sentence was in English, under a Hindi heading, for all
+nine kinds: the screen read the content pack's table itself, where the pathogen's card reads it
+through the names, which is where the Hindi is. It was seen in the screenshot taken to look at the
+notice; no check had held it. The library reads it as the card does now, its test requires the Hindi
+sentence and refuses the English one, and control
+`library-says-how-a-kind-is-beaten-in-the-language` puts the old read back and sees it fail. **Not
+searched for:** other English sentences in the Hindi edition. The audit walks in English, and
+nothing walks every screen in Hindi.
+
+**Found on the way, about the counts of play (§43).** That section says only a released build sends
+counts. A debug build put on a phone by `pnpm android:apk` carries a version too, so it also sends,
+for whoever says yes on that phone. Read from the code; nothing was changed. The checks that drive
+a phone never say yes: the screenshots put back what the app kept, and the shell's check stops if
+the question is up.
+
+**Unruled, and his to overrule:** the four sentences, in both languages; the heading *Not medical
+advice*; that the library carries the whole notice and not a shorter line; where About's card
+stands; that the rulebook's paragraph is on its first page.
+
+**Not deployed.** It reaches the web app with the next deploy, which is his word, and the Android
+app with its next store build.

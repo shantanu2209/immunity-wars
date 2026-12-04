@@ -73,6 +73,13 @@ export function AboutScreen({
         <p style={{ ...BODY, marginBottom: 0 }}>{t('about.showcase')}</p>
       </section>
 
+      {/* NOT MEDICAL ADVICE (ruled 4 December 2026): the cards say how a disease is prevented and
+          treated, and a child may read that as what to do. Said here and at the head of the library. */}
+      <section style={CARD} data-about="medical">
+        <h2 style={SECTION}>{t('medical.title')}</h2>
+        <p style={{ ...BODY, marginBottom: 0 }}>{t('medical.body')}</p>
+      </section>
+
       <section style={CARD}>
         <h2 style={SECTION}>{t('about.privacy')}</h2>
         <p style={{ ...BODY, marginBottom: 0 }}>{t('about.privacyBody')}</p>
