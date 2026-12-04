@@ -97,6 +97,22 @@ overrides:
   # the day's Dependabot merges, and taken on the 4 Sep ruling's terms: one line, no behaviour
   # change. docs/SECURITY_NOTES.md. Drop when the lock resolves past it.
   'source-map-js@<1.2.2': '^1.2.2'
+  # The sweep of 4 December 2026 (docs/SECURITY_NOTES.md, "Added 4 December 2026 — the sweep"),
+  # three pins, each inside every range that asks for the package. Drop each when the lock
+  # resolves past it.
+  # cross-spawn: GHSA-ghv9-86vm-4v8m (critical: command injection on Windows when a batch file is
+  # spawned) and GHSA-m6qr-m48x-3xhh (high: argument injection on Windows through backslashes
+  # before a quote). Dev-only: eslint, Capacitor's CLI (@ionic/utils-subprocess) and the service
+  # worker's build (workbox-build > glob > foreground-child), each asking for ^7.0.3 or ^7.0.6.
+  'cross-spawn@>=7.0.0 <7.1.0': '^7.1.0'
+  # terser: GHSA-6jpm-p5cq-9q44 (moderate: an input source map's sourcesContent carried into the
+  # output). Dev-only: vite's optional minifier, and workbox-build > @rollup/plugin-terser
+  # minifying the service worker. Every consumer asks for ^5.
+  'terser@>=5.0.0 <5.51.3': '^5.51.3'
+  # tar: GHSA-ph3c-p786-j4rp (high: a PAX size of Infinity passes validation), the one of tar's
+  # twenty fixed in 7.x. Dev-only: @capacitor/cli, which asks for ^7.5.3 (its 9.0.0 too). The other
+  # nineteen are fixed only in tar 8, outside that range, and are accepted in the notes.
+  'tar@>=7.0.0 <7.5.24': '^7.5.24'
 
 minimumReleaseAgeExclude:
   - '@vitest/coverage-v8@4.1.11'
