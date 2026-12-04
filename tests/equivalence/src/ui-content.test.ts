@@ -93,6 +93,9 @@ const PROSE_TABLES = new Set(['FACT', 'DZINFO', 'BEAT_BY_TYPE']);
  *   and goat's milk was shown to be the source by Zammit in 1905; Tuberculosis `.c`, fever with the
  *   other three of India's NTEP symptoms; Hand-foot-and-mouth `.w`, most common under 5; and
  *   Diphtheria `.c`, whose membrane covers the throat.
+ * - `DZINFO['Snake venom'].r`: a hospital line before the antivenom, "A snakebite needs a hospital
+ *   straight away. Keep the person still.", and no other first aid. Shantanu, 4 December 2026, as
+ *   relayed by the session working on the pitch: "Yes, all three" (docs/TODO.md row 24).
  *
  * AND A RECORD ADDED BY RULING, which legacy does not have at all: `Anthrax toxin`, which the
  * Anthrax bacterium releases since the same change. It is taken out before its table is compared,
@@ -168,6 +171,13 @@ const RULED_VALUES: readonly {
     path: ['Hand-foot-and-mouth', 'w'],
     legacy: 'Worldwide; common in schools.',
     ruled: 'Worldwide; most common in children under 5, and spreads fast in playschools.',
+  },
+  {
+    table: 'DZINFO',
+    path: ['Snake venom', 'r'],
+    legacy: 'ANTIVENOM — borrowed antibodies. PASSIVE immunity: instant, but temporary.',
+    ruled:
+      'A snakebite needs a hospital straight away. Keep the person still. ANTIVENOM. Borrowed antibodies. PASSIVE immunity: instant, but temporary.',
   },
 ];
 const RULED_ADDED: readonly { table: string; key: string }[] = [

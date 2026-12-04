@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-26",
+  "generated": "2026-12-04",
   "pack": {
     "packId": "immunity-wars-core",
     "packVersion": "1.5.0",
@@ -1714,7 +1714,7 @@
           "id": "DISEASE/Snake venom/Treat",
           "subject": "Snake venom",
           "label": "Treat",
-          "text": "ANTIVENOM. Borrowed antibodies. PASSIVE immunity: instant, but temporary."
+          "text": "A snakebite needs a hospital straight away. Keep the person still. ANTIVENOM. Borrowed antibodies. PASSIVE immunity: instant, but temporary."
         },
         {
           "id": "DISEASE/Snake venom/CanInfect",
