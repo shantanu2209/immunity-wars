@@ -6415,3 +6415,34 @@ done something; `sr-walk-planning-is-folded-alone` fails on its own words again.
 
 **Not seen:** the walk dealt a worm with the fix in. That it passes then is read from the runner's
 log, where the first thing said named Hookworm, which the new card is named for.
+
+## 135. A new card's words were in the phone's own face, not the game's, from 24 November — 4 December 2026
+
+**Found** by looking at the store's new pictures, taken on the S25 and in headless Chrome for the
+closed test's next release. On the phone a new card's name, class and way in were drawn in Roboto;
+on the tablets' pictures, drawn on the PC, in a serif. Everything else on those screens was in
+Nunito. The pictures of 20 October show the card in Nunito.
+
+**Whose.** The play screen's, since Gate 2's polish, piece 1 (24 November, `affaabb`;
+[`LOOK_PLAN.md`](LOOK_PLAN.md) §33), when the whole card became the button that opens the full
+card. The card's style took the kit card's, which names the game's family, and then
+`font: inherit`, so that a button would not draw its words at the browser's own button size. The
+shorthand sets the family back to inherit too, and it came last, so it won. The play area round the
+cards names no family, so the words fell to the browser's default: Roboto on Android, a serif on a
+PC, and on an iPhone whatever Safari's is.
+
+- **Where it was seen by players:** the web app since the deploy of 25 November, 15:07 IST, and the
+  store build of 4 December (version 0.9, code 3), sent to the closed test that morning. The
+  production build on Google Play, code 2 of 20 October, predates it.
+- **Fixed:** `font: inherit` stands first, so the kit card's family comes after it. Naming the
+  family again after it, the first fix tried, did nothing: a key written twice in an object keeps
+  the place it was first written in, and the card's new test said so before anything was committed.
+- **Held:** `packages/ui/src/play/Arrivals.test.ts` reads the face a new card's own style leaves in
+  force, on a card that is a button and on one that is not. Control `new-card-in-the-games-face`
+  puts the old order back and sees it fail.
+
+**What could not see it.** No check here asks which face text is drawn in, except the guided
+game's walk in Hindi, which asks it of the title's one button. A face that does not apply is an
+error nowhere: the words are drawn, in something. A check that asked Chrome which faces drew the
+text on every screen of the Gate 1 audit, and refused any the page did not bring, would find the
+next one. **Not built:** it is his to weigh, with a recommendation put to him.
