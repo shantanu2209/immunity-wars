@@ -152,6 +152,37 @@ and a named reviewer.** That includes grant material, the About screen, and anyt
 judge. `CLAUDE.md`'s standing rule applies with full force here: **never overclaim to judges or
 funders**, and "reviewed by a doctor" is exactly the kind of claim that would be repeated back.
 
+### Read by three medical students, September and October 2026: not the review this section waits for
+
+*Added 4 December 2026, by ruling* (Shantanu: recorded here, with the readers not named).
+
+Three medical students read the disease cards in the app in September and October 2026. Their
+corrections reached this repository on 26 November, relayed through Shantanu
+([`LOOK_PLAN.md`](LOOK_PLAN.md) §41). Each was read against the card and against its source before
+anything was changed.
+
+**This is not the review, and the table above stays empty.**
+
+- **They are students, not clinicians,** and they are not named: this is a public repository.
+- **They read the cards in the app, not this compilation.** Which cards each of them read is not
+  recorded, so a card with no correction is not known to have been read.
+- **So the rule above stands as it is.** What may be said is exactly this: three medical students
+  read the cards and sent corrections, and nine were made. Not "medically reviewed", and not
+  "reviewed by doctors".
+
+| Claim id | What they said | Checked against | Action taken |
+|---|---|---|---|
+| `DISEASE/Rabies/Prevent` | Wash any bite or scratch with soap and running water for 15 minutes, then a doctor at once | WHO's guidance, and India's | Changed, 26 November 2026 |
+| `DISEASE/Rabies/Treat` | The doctor decides by the kind of exposure; the vaccine works only before symptoms | WHO's three categories of exposure | Changed, 26 November 2026 |
+| `DISEASE/Human papillomavirus/Prevent` | It was not the first vaccine that prevents a cancer | Hepatitis B's was (1981; HPV's, 2006). "Almost all" cervical cancer, which was suggested, is not true of the vaccine, so the card says *most* | Changed, 26 November 2026 |
+| `DISEASE/Human papillomavirus/Treat` | Not "the clearest case in the whole deck" | As above | Changed, 26 November 2026 |
+| `DISEASE/Brucellosis/Discovered` | Bruce found it in 1887; the goat's milk was traced later | The Mediterranean Fever Commission: Themistocles Zammit, 1905 | Changed, 26 November 2026 |
+| `DISEASE/Tuberculosis/Causes` | A cough for two weeks or more, with fever | India's NTEP: the four symptoms of presumptive TB | Changed, 26 November 2026 |
+| `DISEASE/Hand-foot-and-mouth/Found` | Most common in children under 5 | | Changed, 26 November 2026 |
+| `DISEASE/Diphtheria/Causes` | The membrane covers the throat | | Changed, 26 November 2026 |
+| `CELL/bcell/home` | The B is for the bursa of Fabricius, in birds, not for the bone marrow | The history of the name | Changed, 26 November 2026 |
+| `DISEASE/Transfusion malaria/Causes` | Transfused parasites go straight into the red blood cells: there is no liver stage and no relapse | They are right | **Not changed.** The game plays it the card's way, so the fix is a rule change, made with the next store build ([`TODO.md`](TODO.md) row 19) |
+
 ## 6. What is NOT in the compilation, stated so it is not assumed to be covered
 
 - **The rulebook, quick reference and study packet** (`docs/*.docx`). They are Kartik's source
