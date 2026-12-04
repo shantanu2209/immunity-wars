@@ -2682,6 +2682,15 @@ const CONTROLS: readonly Control[] = [
     expect: 'THE NOTICE STANDS BELOW THE LIST',
   },
   {
+    id: 'new-card-in-the-games-face',
+    why: "Found 4 December 2026: a new card's words were in the phone's default face, because the card's `font: inherit` stood after the kit card's family and set it back to the play area's, which names none. With it put back after the family, the card's test must FAIL saying a new card is not in the game's face.",
+    file: 'packages/ui/src/play/Arrivals.tsx',
+    mutate: (t) =>
+      t.replace("  font: 'inherit',\n  ...kitCardStyle,", "  ...kitCardStyle,\n  font: 'inherit',"),
+    gate: 'pnpm --filter @immunity-wars/ui exec vitest run src/play/Arrivals.test.ts',
+    expect: "A NEW CARD IS NOT IN THE GAME'S FACE",
+  },
+  {
     id: 'library-says-how-a-kind-is-beaten-in-the-language',
     why: "Found 4 December 2026: in the Hindi edition the library said how each kind is beaten in English, because it read the content pack's table itself and not through the names. With that read put back, its test must FAIL saying the library says it in English.",
     file: 'packages/ui/src/screens/LibraryScreen.tsx',

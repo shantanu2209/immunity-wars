@@ -10,6 +10,10 @@ packages/android/android/
 packages/android/www/
 .turbo/
 coverage/
+# Claude Code's worktrees: other checkouts of this repository, each made for one agent and removed
+# with it. Read from here, every file in one is checked a second time from the wrong root, and
+# tools/legacy/ inside it is not ignored (found 4 December 2026, when one stopped `pnpm verify`).
+.claude/worktrees/
 pnpm-lock.yaml
 
 # Verbatim legal text — must not be reflowed.
