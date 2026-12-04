@@ -14,6 +14,19 @@ import { AboutScreen } from './AboutScreen';
 const about = (version: string | null, onUpdate: (() => void) | null = null): string =>
   renderToStaticMarkup(createElement(AboutScreen, { version, onUpdate }));
 
+/**
+ * ABOUT SAYS THE GAME IS NOT MEDICAL ADVICE (ruled 4 December 2026): the cards say how a disease is
+ * prevented and treated. Control: pnpm ci:selftest about-says-not-medical-advice.
+ */
+describe('About and the medical notice', () => {
+  it('says the game is not medical advice, and what to do about a bite', () => {
+    const html = about(null);
+    expect(t('medical.body')).not.toBe('medical.body');
+    expect(html, 'ABOUT DOES NOT SAY THE GAME IS NOT MEDICAL ADVICE').toContain(t('medical.body'));
+    expect(html).toContain(t('medical.title'));
+  });
+});
+
 describe('About and the version', () => {
   it('shows the version it is given', () => {
     const html = about('20261003-134930-fd58650');

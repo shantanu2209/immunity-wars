@@ -183,7 +183,9 @@ totals in one file and nothing else. No identifier is made, kept or sent, and no
 before a yes (`packages/protocol/src/usage.ts`, `packages/server/src/counts.ts`,
 `packages/app/src/usage.ts`; `pnpm usage:walk` holds it against a real relay). That file is the one
 thing the relay writes. The Android app has neither until its next store build, and **Google
-Play's Data safety form is his to change before that build.**
+Play's Data safety form is his to change before that build.** **The game says it is not medical
+advice** (plan §44, 4 December): on About, at the head of the disease library and on the rulebook's
+first page; built and **not deployed**, its words not read by him.
 
 **What Phase 2 owed when it paused** (20 September 2026, `docs/PHASE2_PAUSE.md`) is carried by the
 plan: the handset performance pass is measured on the S25, and still settles locked decision #1
