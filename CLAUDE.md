@@ -465,8 +465,11 @@ contract Task B was measured against.
   because its latest release still asks for `glob` 11; seven others were cleared that day
   (`docs/SECURITY_NOTES.md`). *On 4 December 2026 it said 26, one of them in the relay:* `ws`,
   pinned to 8.23.1 and **deployed to the server the same day**; the others, 26 with one more for
-  `cross-spawn` that arrived that day, are in one-shot tools and are owed a sweep with the
-  toolchain battery. GitHub's alerts had
+  `cross-spawn` that arrived that day, were in one-shot tools, and **the sweep was made the same
+  day** under the toolchain battery: Dependabot's five updates and three pins, 26 to 22. The 22
+  are accepted, each with what ends it: `tar`'s nineteen under Capacitor's CLI, which asks for
+  `tar` 7, and `glob` and `minimatch` under `workbox-build` (`docs/SECURITY_NOTES.md`, "the
+  sweep"). GitHub's alerts had
   none for `ws`: `pnpm audit` is to be run as well as read there. **The old acceptance sentence — "this
   repository never starts a long-running server" — is FALSE** since the Vite dev server (P2.2)
   and `vite preview --host` (the S25 checks); the property that replaces it is *no open advisory
