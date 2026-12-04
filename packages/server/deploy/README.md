@@ -182,6 +182,8 @@ totals in one file (`docs/LOOK_PLAN.md` §43). `setup.sh` writes both halves for
 
 **On the server that is already running, both go in by hand, in place.** Caddy's file there holds
 other sites of ours, which `setup.sh` knows nothing of, and it refuses to run when it finds one.
+*Done on 4 December 2026* (`docs/LOOK_PLAN.md` §43); the steps stay here for a server brought back
+from a copy that predates them.
 
 1. The service: add the three lines to `/etc/systemd/system/immunity-wars-relay.service` as
    `setup.sh` has them, then `sudo systemctl daemon-reload`. They take effect at the relay's next

@@ -3889,10 +3889,38 @@ the worker of 26 November, once as an Android phone and once as an iPhone:
 - **It is still the game.** A phone that has played before opens the web app, on an Android phone
   too, where a phone that has not goes to Google Play.
 
-### Not deployed
+### Deployed, 4 December 2026, 10:07 IST: the app's half, and the relay's `ws`
 
-The app's half is merged and **not deployed**. The deploy was asked for in the note, and was stopped
-by this session's own permission check. Deploying is his word, and was put to him.
+The deploy was asked for in the note of 3 December, and was stopped by this session's own permission
+check: deploying is his word. Put to him with a recommendation, he answered on 4 December: *"Will go
+with your recommendations, the text is fine please deploy."*
+
+The relay and then the app, from `main` at `ae29eb6`, as one change by itself, before the counts of
+play (§43). The relay went for its `ws` (`docs/SECURITY_NOTES.md`, 4 December).
+
+| | Version | Read back |
+|---|---|---|
+| The relay | `20261204-100703-ae29eb6` | Its 41 tests passed. Nobody was connected; it was restarted at 10:07:10 and is running. The bundle on the server has the bound on waiting pongs that `ws` 8.23 added; it answers through the server |
+| The app | `20261204-100723-ae29eb6` | The start check passed before anything was copied; the privacy page names its contact, carried over from the live page; the server serves this build |
+
+| Asked of the live server, from the PC | Answered |
+|---|---|
+| `/play`, `/play/` and `/play?from=stand`, as an Android phone and as an iPhone | 302 to the game's page on Google Play, and 302 to the app, each time |
+| The live worker's own list of what it leaves to the server | The kit page, the measuring page, and `/play` with or without a slash or a question mark |
+| `/`, the privacy page, the worker; `/playground` | 200 each; 404, as before |
+| `pnpm guide:walk` and `pnpm sr:walk`, on the live app | 69 beats of 69 in order, handed over at turn 8 of 15; every check of the screen reader's walk passed |
+
+**A phone that has played before,** which is the reading this deploy was to change. The two
+profiles of 3 December, each holding the worker of 26 November, in headless Chrome on the PC:
+
+| Opened `/play` | The Android one | The iPhone one |
+|---|---|---|
+| The first time after the deploy | The old worker answered with the app, standing at `/play`. The app took the newer version as it started, and the page then went on by the server's redirect, to the game's page on Google Play | The same, to the app, on the new build |
+| The second time | The redirect at once, from the network | The same |
+
+- **So a phone that already holds the app is carried through by itself,** within the 40 seconds the
+  check watches. How long it took was not timed.
+- **It is headless Chrome on the PC saying it is a phone.** Not seen on a phone.
 
 ### Put to him: whether a hold on game content applies
 
@@ -3909,9 +3937,10 @@ applies the code should lead somewhere else. What these records say, as he was t
 - **What these records cannot say** is what stands on the stand itself. The printed A2 board has 16
   generated pictures in it (§17), and whether a hold was meant for print is his to say.
 
-Recommended: the code leads where it does. Not ruled.
+Recommended: the code leads where it does. **Not ruled as its own question:** he had the link
+deployed on 4 December with this before him since the 3rd.
 
-## 43. 4 December 2026: the counts of play, built and not deployed
+## 43. 4 December 2026: the counts of play, built, then ruled and deployed the same day
 
 **How it was asked for.** Not in the usual way, and that is said first.
 
@@ -4093,16 +4122,70 @@ left as it is, or the text size's row, which is 137 px of the screen, drawn shor
 - **`pnpm art:shots`** clears what the app keeps before each picture and puts it all back after,
   the answer included, so it neither meets the question nor changes the answer.
 
-### Not done, and his
+### Ruled, 4 December 2026
 
-- **Not deployed.** It needs the relay and the app, and two edits made by hand on the server, in
-  place: the service's one directory and Caddy's one path
-  ([`../packages/server/deploy/README.md`](../packages/server/deploy/README.md)). The relay's
-  restart ends any game being played together at that moment.
-- **The Android app does not have it** until its next store build, which is held. **Google Play's
-  Data safety form is his to change before that build:** the app would then send app activity off
-  the device, for players who say yes.
-- **The stand's link is deployed first** (§42), as one change by itself.
-- **Not read by him:** the question's four sentences, the Settings row, About's sentence, the
-  privacy page's new section, and all of it in Hindi.
+Everything above was built before he had ruled on any of it. Put to him in the chat, the question's
+words, the Settings row, About's sentence and the privacy page's, with a recommendation on each open
+point, he answered:
+
+> *"Will go with your recommendations, the text is fine please deploy. Can we deploy to the play
+> store as well?"*
+
+| What was put | Recommended | So |
+|---|---|---|
+| The words: the question, the Settings row, About's sentence, the privacy page's section | Fine as they are, or changed | **They stand.** Whether the Hindi was read is not recorded |
+| Settings, 50 px taller than a 641 px tab when a game is saved | Leave it | **Left as it is** |
+| A sentence under `CLAUDE.md`'s rule on personal data, saying the counts are inside the rule and are the whole of what may be measured | Yes | **Added,** in the words put to him |
+| Google Play's Data safety form | His to change before the next store build | **Still his** |
+| Deploying: the stand's link first, then the counts | The relay and the app, each time | Below |
+| Google Play | He asked; it is answered in the chat | Not ruled here |
+
+### Deployed, 4 December 2026, 10:14 IST
+
+**Merged** as `main` at `35e2ec5`, its 17 checks passed and read, after the stand's link had been
+deployed by itself and checked (§42).
+
+**On the server, in place, before the relay.** Each half was built beside the live file, required
+to differ from it by exactly five lines added and none removed, and checked, and the file it
+replaced is kept under a dated name: the service's file in `/var/backups`, Caddy's beside it.
+
+- **The service:** the counts' file and the one directory the relay may write. In force at the
+  relay's next restart.
+- **Caddy:** `/count`, that exact path, handed to the relay. Validated before it replaced anything;
+  reloaded, not restarted. The other sites in that file answered after as they had before.
+
+**The relay,** version `20261204-101230-35e2ec5`: its 54 tests passed, nobody was connected, it was
+restarted, and its own first line says it keeps its counts in a file.
+
+| Asked of `/count` on the live server, before any app could send | Answered |
+|---|---|
+| A GET | 405 |
+| A body that is not an increment; a key with something beside it; a key not on the list | 400, each |
+| A body of 300 characters | 413 |
+| `/relay`; `/counts`, which is no path of anything | 426, as before; 404 |
+| **One real count,** `optin` | 204, with no cookie set. Half a minute later the file on the server held `optin: 1` for the week `2026-W49` and nothing else, in a directory only the relay's user can open |
+
+- **That one count was nobody's, so it was taken out before the app went out.** With nobody
+  connected, the relay was stopped, the file was required to hold exactly that one count, it was
+  removed, and the relay was started. **The totals began at nothing.**
+- **Why a real count at all:** the tests hold that a count reaches the file. They cannot hold that
+  the service on the server is allowed to write there. Between the relay's deploy and the app's no
+  app anywhere could send a count, so that was the moment one could be sent and taken out again.
+
+**The app,** version `20261204-101347-35e2ec5`: the start check passed, the privacy page names its
+contact, the server serves this build.
+
+| Read on the live app, in headless Chrome on the PC, with nothing counted | Found |
+|---|---|
+| A phone that has never played | Not asked on its title; nothing sent |
+| A phone with one chapter done | Asked on its title, by a dialog named with the question. Its two answers are drawn alike, 48 px tall each. *No thanks*: kept on the phone as no, the question gone, and not asked again after a reload. Nothing was sent to `/count` at any point |
+| The live build's text | The question in English and in Hindi, the Settings row, About's sentence; the privacy page's new section, and its contact |
+| The server's totals afterwards | No file: nothing has been counted |
+
+- **Nobody said yes on the live app:** a yes there would be a count that is nobody's. That a yes is
+  counted is held by `pnpm usage:walk` against a relay on the PC, and for the server's own half by
+  the one count above.
+- **The Android app does not have it** until its next store build. **Google Play's Data safety form
+  is his to change before that build:** the app would then send app activity off the device, for
+  players who say yes.
 - **Not played on a phone.**

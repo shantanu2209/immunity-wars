@@ -174,6 +174,17 @@ between here and Phase 4 is Phase 2**, above. **One thing the queue
 left open touched a hard rule,** the printed rules' wording for queues Q1 and Q11, and is closed:
 the rulebook, quick reference and study packet now say what the app does (`docs/FINDINGS.md` #105).
 
+**The stand's link, `/play`, is live since 4 December 2026** (plan §42): a 302 on the server, to
+Google Play from an Android phone and to the app from anything else, and the app's worker leaves
+that path to the server. **The counts of play are deployed since the same day** (plan §43, ruled
+*"the text is fine please deploy"*): for a player who says yes, the app sends single increments
+from a fixed list of 24 to the game's own server (`POST /count` on the relay), which keeps weekly
+totals in one file and nothing else. No identifier is made, kept or sent, and nothing is sent
+before a yes (`packages/protocol/src/usage.ts`, `packages/server/src/counts.ts`,
+`packages/app/src/usage.ts`; `pnpm usage:walk` holds it against a real relay). That file is the one
+thing the relay writes. The Android app has neither until its next store build, and **Google
+Play's Data safety form is his to change before that build.**
+
 **What Phase 2 owed when it paused** (20 September 2026, `docs/PHASE2_PAUSE.md`) is carried by the
 plan: the handset performance pass is measured on the S25, and still settles locked decision #1
 (Capacitor vs React Native) **before Phase 4's release, which must not happen without it** (the
@@ -196,7 +207,10 @@ No API keys or secrets, ever.
   source: `packages/content/src/board/geometry.json`. Never hardcode coordinates elsewhere.
 - **No personal data.** No accounts, no emails, no persistent user identifiers, no analytics IDs.
   Users are under 18; India's DPDP Act treats them as children. Staying out of scope is a
-  design constraint, not a preference.
+  design constraint, not a preference. *Added by ruling, 4 December 2026* (`docs/LOOK_PLAN.md`
+  §43): The counts of play are inside this rule and are the whole of what may be measured: single
+  increments from a fixed list, weekly totals, for a player who says yes. Anything that tells one
+  device from another, any time finer than a week, or any third-party kit needs a new ruling.
 - **No strangers, no matchmaking.** Private code-joined rooms only. Do not build public
   matchmaking, ban lists, or moderation systems in v1.
 
@@ -448,8 +462,9 @@ contract Task B was measured against.
   advisories, `glob` 11 and `minimatch` 10, both under `workbox-build` at build time, are accepted
   because its latest release still asks for `glob` 11; seven others were cleared that day
   (`docs/SECURITY_NOTES.md`). *On 4 December 2026 it said 26, one of them in the relay:* `ws`,
-  pinned to 8.23.1 that day (**the relay on the server is 8.22.0 until it is deployed**); the other
-  25 are in one-shot tools and are owed a sweep with the toolchain battery. GitHub's alerts had
+  pinned to 8.23.1 and **deployed to the server the same day**; the others, 26 with one more for
+  `cross-spawn` that arrived that day, are in one-shot tools and are owed a sweep with the
+  toolchain battery. GitHub's alerts had
   none for `ws`: `pnpm audit` is to be run as well as read there. **The old acceptance sentence — "this
   repository never starts a long-running server" — is FALSE** since the Vite dev server (P2.2)
   and `vite preview --host` (the S25 checks); the property that replaces it is *no open advisory

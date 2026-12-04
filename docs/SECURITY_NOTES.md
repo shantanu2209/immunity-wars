@@ -722,6 +722,12 @@ moves with it. The relay passes no option that turns the limit off.
 - **Not checked:** whether it was ever used against the relay. Nothing has been reported.
 - **Not deployed by this.** The relay on the server is still 8.22.0 until it is deployed, which is
   Shantanu's word, and its restart ends any game being played together at that moment.
+  *Deployed 4 December 2026, 10:07 IST, on his word* (`docs/LOOK_PLAN.md` §42): the relay on the
+  server is 8.23.1, read back from the bundle there, which has the bound on waiting pongs.
+- **`pnpm audit` said 26 again before that deploy:** a second advisory for `cross-spawn`
+  (GHSA-m6qr-m48x-3xhh, high) had arrived, through the same one-shot tools as the first: eslint,
+  Capacitor's CLI and the build of the service worker. Nothing of it is in the relay, whose own
+  dependencies are `ws` and two packages of this repository. It joins the sweep.
 
 ### Nothing on GitHub had said so
 
