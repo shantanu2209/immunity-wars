@@ -6,7 +6,7 @@ and verdicts belong in [`MEDICAL_REVIEW_GUIDE.md`](MEDICAL_REVIEW_GUIDE.md)**, w
 by hand and which the generator never touches. What a reviewer receives is the .docx built from
 this same data.
 
-Generated 2026-11-26 from `packages/content/src` — pack `immunity-wars-core`, content `1.5.0`, rules `4.2.0`.
+Generated 2026-12-04 from `packages/content/src` — pack `immunity-wars-core`, content `1.5.0`, rules `4.2.0`.
 
 **810 claims.** Game mechanics are deliberately excluded: how a disease behaves on
 the board, how many hits it takes, its antigen class, its entry route and the four stat bars are
@@ -532,7 +532,7 @@ Every word of text the app shows on a disease card. **The two fields to check fi
 | `DISEASE/Snake venom/Causes` | Causes | Not alive, not a germ. A mix of toxic proteins. Attacks heart, kidneys and nerves. |
 | `DISEASE/Snake venom/Found` | Found | India has the world's highest snakebite death toll. Roughly 58,000 a year. |
 | `DISEASE/Snake venom/Prevent` | Prevent | Boots and a torch after dark; never reach blindly into grass. |
-| `DISEASE/Snake venom/Treat` | Treat | ANTIVENOM. Borrowed antibodies. PASSIVE immunity: instant, but temporary. |
+| `DISEASE/Snake venom/Treat` | Treat | A snakebite needs a hospital straight away. Keep the person still. ANTIVENOM. Borrowed antibodies. PASSIVE immunity: instant, but temporary. |
 | `DISEASE/Snake venom/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Heart, Kidneys. |
 
 ### Russell's viper venom
