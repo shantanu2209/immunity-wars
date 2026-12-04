@@ -4351,4 +4351,7 @@ and, to whether his phone's copy should be uninstalled, *"yes please uninstall a
   with a recommendation in the chat.
 - **The NET reaches inside cells** ([`FINDINGS.md`](FINDINGS.md) #136), found when the pitch's
   session asked whether a fix for it was live. Put to him, with a recommendation, and ruled the same
-  day through that session: *"yes the fix can go on 9th or 10th"*.
+  day through that session: *"yes the fix can go on 9th or 10th"*. Asked here whether transfusion
+  malaria goes with it, and told the pitch's plan had a rule of no release in the seven days before
+  an event (the SBI finale is 16 December), he answered: *"yes both on the 9th - 10th, ignore the rule,we can even release the day of the competition if really required though ideally we should not do it less that 2-3 days before competitino."* Both go on 9 or 10 December. Google's
+  review is not ours to hurry: *"let just hope it does not take more than a day"*.
