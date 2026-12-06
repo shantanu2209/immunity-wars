@@ -249,7 +249,9 @@ export function makeInvader(g: GameState, c: Card): Invader {
     disease: c.dz,
     hp: INV_HP[c.type] || 1,
     maxhp: INV_HP[c.type] || 1,
-    stage: c.type === 'malaria' ? 'sporozoite' : null,
+    // QUEUE Q18 (docs/DEVIATIONS.md #18): a card marked bloodStage, transfusion malaria, arrives
+    // already inside red cells. It never has a liver stage, so it never hides there or relapses.
+    stage: c.type === 'malaria' ? (c.bloodStage ? 'blood' : 'sporozoite') : null,
     age: 0,
     embed: 0,
     killsHelper: !!c.killsHelper,

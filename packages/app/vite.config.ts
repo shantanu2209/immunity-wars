@@ -72,8 +72,13 @@ const DEVELOPER_PAGES = [/^\/kit\.html/, /^\/measure\.html/];
  * Exactly what the server redirects and no wider: `/play`, with or without a slash at its end, and
  * whatever follows a question mark. Anything else that begins the same way the server answers with
  * a 404, so it stays the worker's. `entries-build.test.ts` holds both halves.
+ *
+ * AND ONE PAGE SERVED BESIDE THE APP (6 December 2026, on Shantanu's word): `/what-if`, a
+ * self-contained page the server serves from its own folder, not the app and not linked from it. A
+ * device that had opened the game was given the app there too. Exactly that path, and whatever
+ * follows a question mark.
  */
-const SERVER_ANSWERS = [/^\/play\/?(\?|$)/];
+const SERVER_ANSWERS = [/^\/play\/?(\?|$)/, /^\/what-if(\?|$)/];
 
 /**
  * THE BUILD FOR THE ANDROID SHELL (`vite build --mode android`, ruled 2 October 2026;

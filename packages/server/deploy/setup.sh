@@ -219,6 +219,16 @@ ${HOST_NAME} {
 	handle /count {
 		reverse_proxy 127.0.0.1:8787
 	}
+	# A PAGE SERVED BESIDE THE APP (6 December 2026, on Shantanu's word): /what-if, one self-contained
+	# page put into /opt/immunity-wars/pages by hand. Not the app, not linked from it, and not to be
+	# indexed. The app's worker leaves this path to the server (packages/app/vite.config.ts).
+	handle /what-if {
+		root * /opt/immunity-wars/pages
+		rewrite * /what-if.html
+		header Cache-Control "no-cache"
+		header X-Robots-Tag "noindex, nofollow"
+		file_server
+	}
 	# A BUILD ON AN OLDER PROTOCOL, present only for a device check of the relay's version refusal
 	# (P3.6, ruled 25 September 2026) and removed after it (old-build.sh). The folder does not exist
 	# the rest of the time, so the rest of the time this answers 404.

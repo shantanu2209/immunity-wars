@@ -154,7 +154,9 @@ const pack = { ...parseRules(), ...parseBoard(), ...parseGuide() };
  * engine said "tagged" in three sentences, and they say coated. The guided game's written turns
  * (queue Q13) did not move either version, by ruling. Then rules 4.2.0 and content 1.5.0 (queue
  * Q15, 2 October 2026, docs/DEVIATIONS.md #15): the deck plays differently. Diphtheria and Anthrax
- * are bacteria that release their toxins, where they were toxin cards.
+ * are bacteria that release their toxins, where they were toxin cards. Then rules 4.3.0 and
+ * content 1.6.0 (queues Q17 and Q18, 6 December 2026, docs/DEVIATIONS.md #17 and #18): a NET holds
+ * only what is outside cells, and transfusion malaria arrives in the blood with no liver stage.
  */
 export const PACK_ID = pack['packId'] as string;
 export const PACK_VERSION = pack['packVersion'] as string;

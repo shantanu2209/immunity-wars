@@ -690,7 +690,7 @@ export function applyAction(g: GameState, a: Action): ActionResult {
       const here = netTargets(g);
       if (!here.length) {
         return err(
-          'Nothing here a NET can catch — a NET holds living microbes, but toxins and venom are not alive, and worms and protozoa are far too big.',
+          'Nothing here a NET can catch — a NET holds living microbes outside your cells, but toxins and venom are not alive, and worms and protozoa are far too big.',
         );
       }
       here.forEach((iv) => killInvader(g, iv, 'net'));

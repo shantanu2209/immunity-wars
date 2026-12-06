@@ -500,13 +500,26 @@ export function snipeTargets(g: GameState): Invader[] {
 /**
  * A NET is a sticky web of DNA. It traps living microbes it can physically hold — so toxins and
  * venom (not alive) and worms and protozoa (far too big) all escape it.
+ *
+ * QUEUE Q17 (Shantanu, 6 December 2026; docs/FINDINGS.md #136, docs/DEVIATIONS.md #17): it is
+ * thrown out into the tissue and holds what is OUTSIDE cells. A hidden pathogen and one inside a
+ * macrophage are inside your own cells, and malaria is a protozoan that lives inside liver cells
+ * and red cells: none of them is held by it. The original caught all three.
  */
 export function netTargets(g: GameState): Invader[] {
   const n = g.cells.neutrophil;
   if (!n || !n.alive || n.zone === 'hub') return [];
   return invadersWith(g, n)
     .filter(attackable)
-    .filter((iv) => !NOT_ALIVE.has(iv.type) && iv.type !== 'worm' && iv.type !== 'parasite');
+    .filter(
+      (iv) =>
+        !NOT_ALIVE.has(iv.type) &&
+        iv.type !== 'worm' &&
+        iv.type !== 'parasite' &&
+        iv.type !== 'malaria' &&
+        iv.type !== 'hidden' &&
+        !iv.inMac,
+    );
 }
 
 /** NK reaches its short range from the blood, or shares a tissue. Innate: no antigen needed. */

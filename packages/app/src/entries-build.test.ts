@@ -178,9 +178,24 @@ describe('both entries build', { timeout: 180_000 }, () => {
       `THE WORKER ANSWERS THE STAND’S LINK WITH THE APP: ${answered.join(', ')} is not in its exceptions (${denied})`,
     ).toEqual([]);
 
-    const handedOver = ['/', '/index.html', '/playground', '/play.html', '/players'].filter(
-      toNetwork,
-    );
+    // The page served beside the app (6 December 2026). Control: pnpm ci:selftest
+    // worker-leaves-the-page-beside-the-app.
+    const beside = ['/what-if', '/what-if?from=finals'].filter((path) => !toNetwork(path));
+    expect(
+      beside,
+      `THE WORKER ANSWERS THE PAGE BESIDE THE APP WITH THE APP: ${beside.join(', ')} is not in its exceptions (${denied})`,
+    ).toEqual([]);
+
+    const handedOver = [
+      '/',
+      '/index.html',
+      '/playground',
+      '/play.html',
+      '/players',
+      '/what-if/',
+      '/what-if.html',
+      '/what-ifs',
+    ].filter(toNetwork);
     expect(
       handedOver,
       `THE WORKER HANDS THE NETWORK A PAGE THE SERVER DOES NOT ANSWER: ${handedOver.join(', ')} (${denied})`,

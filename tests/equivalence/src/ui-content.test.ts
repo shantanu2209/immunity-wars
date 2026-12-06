@@ -179,6 +179,15 @@ const RULED_VALUES: readonly {
     ruled:
       'A snakebite needs a hospital straight away. Keep the person still. ANTIVENOM. Borrowed antibodies. PASSIVE immunity: instant, but temporary.',
   },
+  // Queue Q18, 6 December 2026 (docs/DEVIATIONS.md #18): transfusion malaria arrives already in the
+  // blood, as the medical students said (docs/LOOK_PLAN.md §41), and the card says what it now does.
+  {
+    table: 'DZINFO',
+    path: ['Transfusion malaria', 'c'],
+    legacy: 'It SKIPS the mosquito and skips the tissues. It goes directly to the liver.',
+    ruled:
+      'It SKIPS the mosquito and the liver. The parasites arrive already inside red blood cells, so there is no liver stage and nothing hides there to come back later.',
+  },
 ];
 const RULED_ADDED: readonly { table: string; key: string }[] = [
   { table: 'DZINFO', key: 'Anthrax toxin' },

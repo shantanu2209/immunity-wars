@@ -87,7 +87,7 @@
     "Genital herpes": ["brain"],
     "Trichomoniasis": ["kidneys"],
     "Hepatitis D": ["liver"],
-    "Transfusion malaria": ["liver"],
+    "Transfusion malaria": ["spleen", "brain"],
     "Catheter sepsis": "any",
     "Scabies": ["marrow"],
     "Ringworm": ["lungs"],

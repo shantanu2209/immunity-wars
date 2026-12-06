@@ -76,7 +76,7 @@
   "actions.noTarget": "कोई निशाना नहीं।",
   "actions.notEnoughUnallocatedAp": "बिना बँटे AP काफ़ी नहीं हैं।",
   "actions.nothingEdibleHere": "यहाँ खाने लायक कुछ नहीं।",
-  "actions.nothingHereANetCanCatch": "यहाँ ऐसा कुछ नहीं जिसे जाल पकड़ सके: जाल जीवित सूक्ष्मजीवों को रोकता है, पर टॉक्सिन और ज़हर जीवित नहीं हैं, और कृमि और प्रोटोज़ोआ बहुत बड़े हैं।",
+  "actions.nothingHereANetCanCatch": "यहाँ ऐसा कुछ नहीं जिसे जाल पकड़ सके: जाल आपकी कोशिकाओं के बाहर के जीवित सूक्ष्मजीवों को रोकता है, पर टॉक्सिन और ज़हर जीवित नहीं हैं, और कृमि और प्रोटोज़ोआ बहुत बड़े हैं।",
   "actions.nothingToEngulfWhereItStands": "जहाँ यह खड़ा है वहाँ निगलने को कुछ नहीं: पहले इसे किसी वायरस या लिपटे बैक्टीरिया पर ले जाएँ।",
   "actions.notInCommand": "आदेश का चरण नहीं है।",
   "actions.notInTheAllocationPhase": "बँटवारे का चरण नहीं है।",

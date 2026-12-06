@@ -1,9 +1,9 @@
 {
-  "generated": "2026-12-04",
+  "generated": "2026-12-06",
   "pack": {
     "packId": "immunity-wars-core",
-    "packVersion": "1.5.0",
-    "rulesVersion": "4.2.0"
+    "packVersion": "1.6.0",
+    "rulesVersion": "4.3.0"
   },
   "total": 810,
   "parts": [
@@ -3586,7 +3586,7 @@
           "id": "DISEASE/Transfusion malaria/Causes",
           "subject": "Transfusion malaria",
           "label": "Causes",
-          "text": "It SKIPS the mosquito and skips the tissues. It goes directly to the liver."
+          "text": "It SKIPS the mosquito and the liver. The parasites arrive already inside red blood cells, so there is no liver stage and nothing hides there to come back later."
         },
         {
           "id": "DISEASE/Transfusion malaria/Found",
@@ -3610,7 +3610,7 @@
           "id": "DISEASE/Transfusion malaria/CanInfect",
           "subject": "Transfusion malaria",
           "label": "Can infect (game simplification)",
-          "text": "In the game, this disease can damage only: Liver."
+          "text": "In the game, this disease can damage only: Spleen, Brain."
         },
         {
           "id": "DISEASE/Catheter sepsis/Discovered",
@@ -4296,7 +4296,7 @@
           "id": "CELL/neutrophil/hint",
           "subject": "Neutrophil",
           "label": "In How to play",
-          "text": "NET: traps every living microbe on its own space."
+          "text": "NET: traps the living microbes on its own space that are outside your cells."
         },
         {
           "id": "CELL/neutrophil/rest",

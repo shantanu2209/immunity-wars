@@ -151,6 +151,8 @@ const CardS = z.strictObject({
   killsHelper: z.boolean().optional(),
   needsHepB: z.boolean().optional(),
   novel: z.boolean().optional(),
+  // Queue Q18 (docs/DEVIATIONS.md #18): a malaria card that arrives already in the blood stage.
+  bloodStage: z.boolean().optional(),
 });
 
 export const DeckS = z.strictObject({
