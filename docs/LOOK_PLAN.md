@@ -4355,3 +4355,58 @@ and, to whether his phone's copy should be uninstalled, *"yes please uninstall a
   malaria goes with it, and told the pitch's plan had a rule of no release in the seven days before
   an event (the SBI finale is 16 December), he answered: *"yes both on the 9th - 10th, ignore the rule,we can even release the day of the competition if really required though ideally we should not do it less that 2-3 days before competitino."* Both go on 9 or 10 December. Google's
   review is not ours to hurry: *"let just hope it does not take more than a day"*.
+
+## 46. Ruled 6 December 2026: the NET and transfusion malaria, now
+
+**Code 3 reached everyone that day.** Google approved the closed test of 4 December, and Claude
+promoted the same bundle to production, as ruled (§45): version 0.9, code 3, live at 14:33 IST in
+all 178 countries and regions, full rollout. The store listing's new pictures (§45) stay a draft:
+Play asks first for a declaration about the assets made with an AI model, which was put to him.
+
+**Then he asked why the NET had to wait for the 9th.** Told that nothing forced the date, what it
+was chosen for (one rules change and one Google review before the finals, nothing new before India
+STEM on 8 and 9 December), and given two ways, with Claude recommending to build now and release on
+the evening of the 9th with the Android build held to go out the same minute, he answered: *"yes do
+it now, then /play and /what-if will work properly fro everywhere even devices that have opened it
+before?"*
+
+| What was put | Ruled |
+|---|---|
+| The NET and transfusion malaria now, or built now and released on the evening of the 9th (recommended) | **Now** |
+| Whether the NET should also miss malaria in the blood (recommended yes) | Read as yes; he was told so |
+
+**What "now" costs, said to him before he chose:** a rules change two days before India STEM; the
+Android app on code 3 cannot join a game played together with the web app until code 4 is
+installed, playing alone untouched; and the pitch's printed lines that the change comes on 9 or 10
+December and that no rules change before the finals.
+
+### Built
+
+| What | Where |
+|---|---|
+| **A NET holds only what is outside cells** (queue Q17): no hidden pathogen, nothing inside a macrophage, no malaria at any stage. Its refusal says so; the Neutrophil's hint and the lesson's NET step say the microbes outside your cells | [`DEVIATIONS.md`](DEVIATIONS.md) #17, [`FINDINGS.md`](FINDINGS.md) #136 |
+| **Transfusion malaria arrives in the blood** (queue Q18): it heads for the spleen or the brain, never hides in the liver and never relapses. Its card says so, in English and Hindi | [`DEVIATIONS.md`](DEVIATIONS.md) #18, [`TODO.md`](TODO.md) row 19 |
+| **Rules 4.3.0, content 1.6.0** | The relay refuses any other rules version |
+| **The printed texts:** the rulebook's NET section and malaria table, the quick reference, the study packet | Each edit found exactly once or nothing written; read back as text, not opened in Word |
+| **The app's worker leaves `/what-if` to the server,** as it leaves `/play`, so a device that had opened the game reaches the page served beside it; the repository's copy of the server's setup has the block the live server was given by hand the same day | `packages/app/vite.config.ts`, `packages/server/deploy/setup.sh` |
+| **The store build's version code is 4** | `packages/android/android/app/build.gradle` |
+
+### Measured
+
+| | |
+|---|---|
+| The queue's tests, the port and the original as ruled | The same state to the last field on every case; the untouched original, the control, plays the old rule |
+| `pnpm guide:walk --build`, in English and in Hindi | 69 beats of 69 in order, every card read whole, the game handed over at turn 8 of 15, no error |
+| The balance bands, on 24 arms and 150,000 games | Measured again at `862d925`: every metric within one sd(arm) of where it was on all three difficulties, and a held-out arm passes. For the reference bot one card of 97 changed, and it never casts a NET |
+| Coverage | 97.45% of 1,880 coverable arms; the gate passes. One arm of the NK Cell's reach is no longer met by the recorded games on this deck |
+| A browser profile holding the live worker of before this change, opening `/what-if` | The app, from the worker: the fault this fixes, seen before the deploy |
+
+**Not run:** the Gate 1 audit. Nothing a screen draws changed but two sentences, and the lesson's
+walk reads every card whole. **Not played on a phone.**
+
+**Controls added, each fired:** `queue-q17-the-net-leaves-a-hidden-pathogen`,
+`queue-q17-the-net-leaves-malaria`, `queue-q17-the-net-says-outside-your-cells`,
+`queue-q18-transfusion-malaria-arrives-in-the-blood`,
+`queue-q18-transfusion-malaria-heads-for-the-spleen-or-brain`,
+`worker-leaves-the-page-beside-the-app`; and `worker-exception-is-no-wider`, re-aimed at the line as
+it now reads.

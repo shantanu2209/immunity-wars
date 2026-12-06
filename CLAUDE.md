@@ -148,7 +148,10 @@ changes (plan §21). Q15 and Q16, the same day (plan §23): Diphtheria and Anthr
 release their toxins, where they were toxin cards (`docs/DEVIATIONS.md` #15), and the Killer
 T-Cell's refusal says a hidden pathogen (#16); the deck plays differently, so **rules 4.2.0**, with
 the bands measured again and moved. **Deployed 2 October, 13:09 IST:** the relay and the app
-together, from `main` at `8c7f887` (plan §23).
+together, from `main` at `8c7f887` (plan §23). Q17 and Q18, 6 December 2026, brought forward from
+the 9th on his word, *"yes do it now"* (plan §46): a NET holds only what is outside cells, so it
+takes no hidden pathogen and no malaria (`docs/DEVIATIONS.md` #17, `docs/FINDINGS.md` #136), and
+transfusion malaria arrives in the blood with no liver stage (#18); **rules 4.3.0**.
 **The Hindi edition's screens are built, 24 November 2026** (plan §32, ruled for the SBI Youth
 Ideathon interview): the two catalogues, the names the content pack holds as data and a glossary,
 and the library's text, in `packages/content/src/i18n/hi/`, chosen from Settings; the engine still writes English and

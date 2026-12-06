@@ -6478,3 +6478,10 @@ the session working on the pitch, which asked him whether it should go out then:
 go on 9th or 10th"* ([`TODO.md`](TODO.md) row 23). Still his: whether blood-stage malaria counts as
 inside a cell for this; the recommendation is that it does, since the parasite lives in the red cell
 and the NET's own refusal already names protozoa.
+
+**Fixed 6 December 2026, queue Q17** ([`DEVIATIONS.md`](DEVIATIONS.md) #17). Told that nothing forced
+the 9th and asked whether the NET should also miss malaria in the blood, Shantanu answered *"yes do
+it now"*, and was told his yes was read as agreeing to both. A NET takes none of the three now: a
+hidden pathogen, one inside a macrophage, and malaria at every stage, which is a protozoan as the
+NET's own refusal already said. The refusal says a NET holds living microbes outside your cells.
+Transfusion malaria went with it, queue Q18 ([`TODO.md`](TODO.md) row 19).

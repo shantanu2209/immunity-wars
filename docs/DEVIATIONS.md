@@ -826,6 +826,107 @@ which still says virus, as the control. Mutation control
 
 **Decided by:** Shantanu, 2 October 2026.
 
+
+## 17. A NET holds only what is outside cells (queue Q17)
+
+**Legacy behaviour.** The Neutrophil's NET clears every invader on its step but toxins and venom,
+which are not alive, and worms and parasites, which are too big. So it also clears a hidden
+pathogen, a pathogen inside a macrophage, and malaria at every stage ([`FINDINGS.md`](FINDINGS.md)
+#136).
+
+**Port behaviour.** It clears none of those three. With nothing on its step that it may take, it
+is refused with *"Nothing here a NET can catch — a NET holds living microbes outside your cells, but
+toxins and venom are not alive, and worms and protozoa are far too big."* The dash is the
+original's: engine text is changed only where its meaning must change.
+
+**Why.** A NET is the neutrophil's own DNA thrown out into the tissue. It traps microbes outside
+cells and does not reach into one. The game's answer to a pathogen inside a cell is the Killer
+T-Cell and the NK Cell, and the NET let a player skip them.
+
+- **Malaria at every stage, the travelling one included.** The original already keeps protozoa out
+  of the NET: the parasite kind, and its refusal's own words. Malaria is a protozoan, and in the
+  liver and for most of its blood stage it is inside a liver cell or a red cell. The smaller rule
+  is the one the original already had, applied to the one protozoan it missed. Shantanu was asked
+  whether blood-stage malaria counts, with a recommendation that it does, and answered *"yes do it
+  now"*; he was told that was read as yes to both.
+- **Inside a macrophage.** Only Kala-azar hides in one today, and it is a parasite, which the NET
+  already left. The rule is written so that a later card that hides there cannot be netted.
+
+**What a player reads.** Two sentences of the screens said a NET traps every living microbe on its
+space: the Neutrophil's hint and the guided lesson's NET step. They say the ones outside your cells,
+in English and Hindi. The Neutrophil's cell card already said *"nothing hiding inside one of your
+own cells"*.
+
+**The guided lesson.** Its one NET is cast on Candida on the third turn, after the two hepatitis
+viruses are gone. Its seed, 37, still plays it whole.
+
+**The reference bot** never moves the Neutrophil off the bloodstream, so it never casts a NET, and
+this change does not reach its games.
+
+**The oracle.** Made twice, in the port and as two edits to the original applied in memory. The
+queue's tests stand the Neutrophil on a step with a bacterium and a hidden pathogen, a travelling
+malaria, or a malaria in the blood: the NET takes the bacterium and leaves the other, in the port
+and the original as ruled, the two in the same state to the last field. With the other alone it is
+refused in the new words and costs nothing. The untouched original takes both: the control.
+Mutation controls `queue-q17-the-net-leaves-a-hidden-pathogen`, `queue-q17-the-net-leaves-malaria`
+and `queue-q17-the-net-says-outside-your-cells`.
+
+**Printed.** The rulebook's NET section, the quick reference and the study packet say so.
+
+**Decided by:** Shantanu, 4 December 2026 (to be made on 9 or 10 December, as relayed by the
+session working on the pitch), and 6 December 2026 (made now, blood-stage malaria included).
+
+## 18. Transfusion malaria arrives in the blood, with no liver stage (queue Q18)
+
+**Legacy behaviour.** The card plays as the mosquito's malaria does: it travels the Blood route as
+a sporozoite, heads for the liver, hides inside liver cells for 3 turns, bursts into three
+blood-stage parasites, and marks the game so that malaria may relapse later. Its card said it goes
+directly to the liver.
+
+**Port behaviour.** It arrives already in the blood stage and heads for the spleen or the brain,
+which is where blood-stage malaria heads in the original's own table (*Malaria (blood)*). It never
+hides in the liver and never marks the game for a relapse. What reaches it is what reaches
+blood-stage malaria: antibodies and the Monocyte, and since queue Q17, no NET. Its card says: *"It
+SKIPS the mosquito and the liver. The parasites arrive already inside red blood cells, so there is
+no liver stage and nothing hides there to come back later."* In Hindi too.
+
+**Why.** Parasites in transfused blood are already inside red blood cells: there is no sporozoite
+and no liver stage, so nothing in the liver can wake later, as the medical students said
+([`LOOK_PLAN.md`](LOOK_PLAN.md) §41). The card alone could not be changed: it would have said one
+thing while the board did another.
+
+**How.** One new optional field of a card in the content pack, `bloodStage`, set on that one card;
+the engine starts a malaria card so marked in the blood stage. Its target is a row of the pack's
+table. The engine names no disease.
+
+**A game saved before this** is carried forward, as every older save is. A transfusion malaria
+already in it, or its card still in its saved deck, has no mark and travels as a sporozoite, but it
+heads for the spleen or the brain, and a sporozoite that reaches an organ other than the liver is
+in the blood stage from there, by a rule the original already had. Every difficulty has both
+organs in play, so it does not reach the liver either.
+
+**The oracle.** Made twice, in the port and as three edits to the original applied in memory. The
+queue's tests show it arriving in the blood stage, and, left alone for fifteen spreads on five
+seeds, heading for the spleen or the brain and never hiding in the liver, the port and the original
+as ruled in the same state to the last field. The untouched original, where it arrives as a
+sporozoite and hides in the liver, is the control. Mutation controls
+`queue-q18-transfusion-malaria-arrives-in-the-blood` and
+`queue-q18-transfusion-malaria-heads-for-the-spleen-or-brain`.
+
+**Printed.** The rulebook's malaria section, the quick reference and the study packet say so; a
+printed Transfusion malaria card is played this way, whatever organ it names.
+
+**The rules version** moves from 4.2.0 to 4.3.0 and the content from 1.5.0 to 1.6.0, with #17: the
+game plays differently. The relay refuses any other version exactly. **The balance
+bands were measured again** at commit `862d925`, on 24 arms and 150,000 games. Every metric moved by
+less than one sd(arm) on every difficulty, the most being Normal's antibodies made, 19.18 to 19.27:
+for the reference bot, one card of 97 plays differently, and it never casts a NET. A held-out arm
+passes the new bands on all three. Win rate under the reference bot v1, 2,000 games per difficulty,
+reported and not gated: Easy 52.0% to 51.95%, Normal 0.15% as it was.
+
+**Decided by:** Shantanu, 26 November 2026 (left for the next store build), 4 December 2026 (9 or
+10 December) and 6 December 2026 (now).
+
 ---
 
 *Entries are appended as they are decided, never retroactively edited — if a decision is

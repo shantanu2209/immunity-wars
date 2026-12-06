@@ -333,3 +333,25 @@ toxin nothing released: *"it should be a bacterium thay releases toxins"*.
 
 One word of one refusal: the Killer T-Cell with nothing in range is told of a hidden pathogen,
 since two of that kind are protozoa. [`DEVIATIONS.md`](DEVIATIONS.md) #16.
+
+### Q17, after the queue ran — 6 December 2026: a NET holds only what is outside cells
+
+A NET is the neutrophil's DNA thrown out into the tissue, and it traps microbes outside cells. The
+original's caught a hidden pathogen, one inside a macrophage, and malaria ([`FINDINGS.md`](FINDINGS.md)
+#136). It takes none of them now; malaria is left at every stage, as the protozoan it is.
+
+- **Made the queue's way:** in the port, and as two edits to the original applied in memory: the
+  NET's targets, and its refusal, which says it holds living microbes outside your cells.
+- **Ruled for 9 or 10 December and brought forward** by Shantanu on 6 December: *"yes do it now"*.
+- [`DEVIATIONS.md`](DEVIATIONS.md) #17.
+
+### Q18, after the queue ran — 6 December 2026: transfusion malaria has no liver stage
+
+Parasites in transfused blood are already inside red cells. The card arrives in the blood stage and
+heads for the spleen or the brain, as blood-stage malaria does; it never hides in the liver, so it
+never relapses.
+
+- **One new field of a card,** `bloodStage`, and one row of the targets, in the pack and as three
+  edits to the original applied in memory.
+- **Rules 4.3.0, content 1.6.0,** with Q17.
+- [`DEVIATIONS.md`](DEVIATIONS.md) #18.
