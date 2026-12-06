@@ -4410,3 +4410,27 @@ walk reads every card whole. **Not played on a phone.**
 `queue-q18-transfusion-malaria-heads-for-the-spleen-or-brain`,
 `worker-leaves-the-page-beside-the-app`; and `worker-exception-is-no-wider`, re-aimed at the line as
 it now reads.
+
+### Deployed, 6 December 2026, 20:27 IST: rules 4.3.0
+
+On his word, *"yes do it now"*: the relay and then the app, from `main` at `644d4a8`, once the pull
+request's 17 checks had passed and been read.
+
+| | Version | Read back |
+|---|---|---|
+| The relay | `20261206-202705-644d4a8` | Its 54 tests passed. Nobody was connected; it was restarted at 20:27:15 and is running; its bundle on the server carries rules 4.3.0. It answers through the server |
+| The app | `20261206-202740-644d4a8` | The start check passed before anything was copied; the privacy page names its contact, carried over from the live page; the server serves this build, which carries rules 4.3.0 |
+
+| Checked on the live app, from the PC, in headless Chrome | Found |
+|---|---|
+| The words in the live build | The NET's new refusal, in English and Hindi; transfusion malaria's new sentence; the snakebite line of 4 December, which went out with this; the old refusal gone |
+| `pnpm guide:walk` | 69 beats of 69 in order, every card read whole, handed over at turn 8 of 15, no error |
+| `pnpm sr:walk` | Every check passed: the board as a list, a cell moved by it, three layers each a named dialog, what Produce did and each beat of the spread said |
+| A browser holding the worker of before this deploy, as an iPhone | `/what-if` first gave the game, from the old worker, which took the new version; the next visit gave the page. `/play` went to the app |
+| The same, as an Android phone | `/play` went to the game's page on Google Play; `/what-if` gave the page |
+| A browser that had never opened the game | `/what-if` gave the page, told not to be indexed and not to be kept |
+
+- **The Android app is on code 3 and rules 4.2.0** until store build code 4 is built and passes
+  Google's review. Until then it cannot join a game played together with the web app; a game alone
+  is untouched.
+- **Not checked on the live server:** a game played together, and a NET cast in a live game.
