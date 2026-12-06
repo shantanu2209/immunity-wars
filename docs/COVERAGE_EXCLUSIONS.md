@@ -6,7 +6,7 @@ Every branch arm excluded from the coverage denominator, with the rule that excl
 This list exists because a percentage cannot be reviewed and a list can.
 
 **It is a liability, not a convenience.** Everything here is a place the gate has stopped
-looking. It stays short; growth is a warning. The gate fails if it exceeds 190 entries (9.4% of the 2030 raw arms — a ratio, so a
+looking. It stays short; growth is a warning. The gate fails if it exceeds 191 entries (9.4% of the 2035 raw arms — a ratio, so a
 provider changing the arm universe moves the number visibly), or if any entry stops matching,
 or if an excluded arm turns out to be covered after all — which would mean it was never dead.
 
@@ -50,8 +50,8 @@ weaker than a demonstration and is labelled so deliberately.
 - `226` `return (alt ?? null) as Card | null;`
 - `250` `hp: INV_HP[c.type] || 1,`
 - `251` `maxhp: INV_HP[c.type] || 1,`
-- `299` `DECK_MASTER.find((c) => c.type === type) ??`
-- `314` `const card = (g.deck || []).find((c) => c.dz === dz) ?? DECK_MASTER.find((c) => c.dz === dz);`
+- `301` `DECK_MASTER.find((c) => c.type === type) ??`
+- `316` `const card = (g.deck || []).find((c) => c.dz === dz) ?? DECK_MASTER.find((c) => c.dz === dz);`
 
 ### effects.ts
 
@@ -90,11 +90,11 @@ weaker than a demonstration and is labelled so deliberately.
 - `440` `return (g.invaders ?? []).some((iv) => canNeutralise(g, iv));`
 - `444` `return (g.invaders ?? []).some((iv) => canTag(g, iv));`
 - `476` `const R = (SNIPE_RANGE_BY_DIFF[g.difficulty] ?? SNIPE_RANGE) + (helperWith(g, 'tcell') ? 1 : 0);`
-- `691` `readyTurn: e.regenAt ?? null,`
-- `714` `const t = SPAWN_TABLE[g.difficulty] ?? SPAWN_TABLE.normal;`
-- `715` `return t[d6() - 1] ?? 1;`
-- `733` `return (g.wormsSpawned ?? 0) < WORM_MAX_PER_GAME && (g.wormsThisTurn ?? 0) < WORM_MAX_PER_TURN;`
-- `733` `return (g.wormsSpawned ?? 0) < WORM_MAX_PER_GAME && (g.wormsThisTurn ?? 0) < WORM_MAX_PER_TURN;`
+- `704` `readyTurn: e.regenAt ?? null,`
+- `727` `const t = SPAWN_TABLE[g.difficulty] ?? SPAWN_TABLE.normal;`
+- `728` `return t[d6() - 1] ?? 1;`
+- `746` `return (g.wormsSpawned ?? 0) < WORM_MAX_PER_GAME && (g.wormsThisTurn ?? 0) < WORM_MAX_PER_TURN;`
+- `746` `return (g.wormsSpawned ?? 0) < WORM_MAX_PER_GAME && (g.wormsThisTurn ?? 0) < WORM_MAX_PER_TURN;`
 
 ### simulate.ts
 
@@ -161,9 +161,9 @@ report as rule A: every arm that leaves this list is named.
 - `453` `if (!m) return [];`
 - `475` `if (!t) return [];`
 - `487` `if (iv.zone === 'branch') return iv.step <= R;`
-- `515` `if (!n) return [];`
-- `522` `if (iv.zone === 'route' || iv.zone === 'branch') return iv.step <= NK_RANGE;`
-- `614` `} else if (c.zone === 'branch' && c.organ) {`
+- `528` `if (!n) return [];`
+- `535` `if (iv.zone === 'route' || iv.zone === 'branch') return iv.step <= NK_RANGE;`
+- `627` `} else if (c.zone === 'branch' && c.organ) {`
 
 ### simulate.ts
 
@@ -362,7 +362,7 @@ if (alt) g.discard.push(alt);
 
 both sites: splice at an index findIndex just returned as >= 0 always yields an element
 
-### construct.ts:300
+### construct.ts:302
 
 ```
 ({ dz: type, type: type as InvaderType, lane: 'bite' as RouteKey } as Card);
@@ -370,7 +370,7 @@ both sites: splice at an index findIndex just returned as >= 0 always yields an 
 
 testing-hook fallback: every real invader type appears in DECK_MASTER, so the literal card is constructible only by calling forceInjectType with a nonsense type. Demonstrated by data scan
 
-### construct.ts:305
+### construct.ts:307
 
 ```
 if ((card as Card).novel) {
@@ -378,7 +378,7 @@ if ((card as Card).novel) {
 
 testing hook: forceInjectType('virus') finds the first virus in DECK_MASTER, which is not the novel card, and the novel card is never in the deck
 
-### construct.ts:315
+### construct.ts:317
 
 ```
 if (!card) return null;
@@ -402,7 +402,7 @@ if (!helper || !target) return false;
 
 helper is roster-total (constructed at newGame, never deleted), and target is read with keys callers draw from CELL_KEYS. Demonstrated over 300 games
 
-### queries.ts:538
+### queries.ts:551
 
 ```
 if (!c) return [];
@@ -410,7 +410,7 @@ if (!c) return [];
 
 roster-total lookup: wormStrikeable is called with keys from CELL_KEYS and g.cells is total over them. Demonstrated over 300 games
 
-### queries.ts:603
+### queries.ts:616
 
 ```
 if (st >= 0) out.push({ zone: 'branch', organ: o, step: st });
@@ -418,7 +418,7 @@ if (st >= 0) out.push({ zone: 'branch', organ: o, step: st });
 
 dead by data: every branch is at least 2 steps (schema-enforced against the drawn board) and speed tops out at 3, so st = L - k >= 0 always. Demonstrated by data scan
 
-### queries.ts:633
+### queries.ts:646
 
 ```
 if (ns >= 1 && ns <= L) out.push({ zone: 'route', lane: to, step: ns, lymph: true });
@@ -426,7 +426,7 @@ if (ns >= 1 && ns <= L) out.push({ zone: 'route', lane: to, step: ns, lymph: tru
 
 dead by data: every route is 5 steps, the lymph crossing is step 3, and extra <= 2, so ns is always within [1, 5]. Demonstrated by data scan
 
-### queries.ts:634
+### queries.ts:647
 
 ```
 if (ns === 0) out.push({ zone: 'hub', lymph: true });

@@ -5,8 +5,8 @@
   "sigma": 3,
   "loudSigma": 6,
   "rule": "Compare the MEAN of one arm of 20x100 games against these bands. FAIL when two or more metrics are past ±3 sd(arm), OR when any one is past ±6. sd(arm) is MEASURED from 24 independent arms — do not recompute it as sd(batch)/sqrt(batches) (src/panel.ts) — and is never allowed below sd(one game)/sqrt(gamesPerArm), the analytic floor a mean of that many independent games cannot go under (src/metrics.ts). trunkKillPct is a ratio of sums, not a mean of a per-game value, so it has no floor and keeps its measured sd.",
-  "engineRev": "f3f0ce7",
-  "measuredAt": "2026-10-02T06:31:46.516Z",
+  "engineRev": "862d925",
+  "measuredAt": "2026-12-06T13:50:24.097Z",
   "difficulties": {
     "training": {
       "provenance": {
@@ -19,20 +19,20 @@
         "seedIndexTo": 47999,
         "seedSchedule": "splitmix32(index) — NOT an arithmetic step; see FINDINGS #33",
         "packId": "immunity-wars-core",
-        "packVersion": "1.5.0",
-        "rulesVersion": "4.2.0"
+        "packVersion": "1.6.0",
+        "rulesVersion": "4.3.0"
       },
       "arms": 24,
       "samplingFloor": {
         "floors": {
-          "avgTurnsSurvived": 0.0772768945391014,
-          "avgAntibodiesMade": 0.13084898113461194,
-          "avgOrgansDamaged": 0.0264772947406675
+          "avgTurnsSurvived": 0.07697136495318002,
+          "avgAntibodiesMade": 0.13160736622036354,
+          "avgOrgansDamaged": 0.02651302717821061
         },
         "perGameSd": {
-          "avgTurnsSurvived": 3.4559277855902604,
-          "avgAntibodiesMade": 5.851744332071598,
-          "avgOrgansDamaged": 1.184100618008604
+          "avgTurnsSurvived": 3.442264087125109,
+          "avgAntibodiesMade": 5.8856603441688495,
+          "avgOrgansDamaged": 1.1856986211955671
         },
         "games": 4000,
         "perArm": 2000,
@@ -42,63 +42,63 @@
       "bands": [
         {
           "metric": "avgTurnsSurvived",
-          "mean": 15.661833333333334,
-          "sdArm": 0.0772768945391014,
-          "sdMeasured": 0.07029884448717424,
-          "sdFloor": 0.0772768945391014,
+          "mean": 15.655499999999998,
+          "sdArm": 0.07697136495318002,
+          "sdMeasured": 0.0663382308293281,
+          "sdFloor": 0.07697136495318002,
           "floorApplied": true,
           "arms": 24,
           "batches": 20,
           "gamesPerBatch": 100,
-          "lo": 15.43000264971603,
-          "hi": 15.893664016950638,
-          "rsd": 0.004934089955780064
+          "lo": 15.424585905140457,
+          "hi": 15.88641409485954,
+          "rsd": 0.004916570211949796
         },
         {
           "metric": "trunkKillPct",
-          "mean": 0.8932286630587777,
-          "sdArm": 0.002900694761119085,
-          "sdMeasured": 0.002900694761119085,
+          "mean": 0.894161001104376,
+          "sdArm": 0.0029065616879780237,
+          "sdMeasured": 0.0029065616879780237,
           "sdFloor": null,
           "floorApplied": false,
           "arms": 24,
           "batches": 20,
           "gamesPerBatch": 100,
-          "lo": 0.8845265787754204,
-          "hi": 0.901930747342135,
-          "rsd": 0.003247426869605738
+          "lo": 0.885441316040442,
+          "hi": 0.9028806861683101,
+          "rsd": 0.003250602167157969
         },
         {
           "metric": "avgAntibodiesMade",
-          "mean": 20.60616666666667,
-          "sdArm": 0.13084898113461194,
-          "sdMeasured": 0.12516429782200325,
-          "sdFloor": 0.13084898113461194,
+          "mean": 20.60354166666666,
+          "sdArm": 0.13160736622036354,
+          "sdMeasured": 0.12558973205282864,
+          "sdFloor": 0.13160736622036354,
           "floorApplied": true,
           "arms": 24,
           "batches": 20,
           "gamesPerBatch": 100,
-          "lo": 20.213619723262834,
-          "hi": 20.998713610070507,
-          "rsd": 0.006349991400694545
+          "lo": 20.20871956800557,
+          "hi": 20.998363765327753,
+          "rsd": 0.006387608904797367
         },
         {
           "metric": "avgOrgansDamaged",
-          "mean": 1.0266875000000002,
-          "sdArm": 0.0264772947406675,
-          "sdMeasured": 0.025132610246969674,
-          "sdFloor": 0.0264772947406675,
+          "mean": 1.0296666666666665,
+          "sdArm": 0.02651302717821061,
+          "sdMeasured": 0.02399350757594855,
+          "sdFloor": 0.02651302717821061,
           "floorApplied": true,
           "arms": 24,
           "batches": 20,
           "gamesPerBatch": 100,
-          "lo": 0.9472556157779977,
-          "hi": 1.1061193842220027,
-          "rsd": 0.025789049482600593
+          "lo": 0.9501275851320347,
+          "hi": 1.1092057482012982,
+          "rsd": 0.02574913613940817
         }
       ],
       "reportedNotGated": {
-        "winRateUnderReferenceBot": 0.5199999999999999,
+        "winRateUnderReferenceBot": 0.5195000000000001,
         "unfinishedGames": 0
       }
     },
@@ -113,20 +113,20 @@
         "seedIndexTo": 47999,
         "seedSchedule": "splitmix32(index) — NOT an arithmetic step; see FINDINGS #33",
         "packId": "immunity-wars-core",
-        "packVersion": "1.5.0",
-        "rulesVersion": "4.2.0"
+        "packVersion": "1.6.0",
+        "rulesVersion": "4.3.0"
       },
       "arms": 24,
       "samplingFloor": {
         "floors": {
-          "avgTurnsSurvived": 0.06893948891624495,
-          "avgAntibodiesMade": 0.10408436608740025,
-          "avgOrgansDamaged": 0.02267881350832821
+          "avgTurnsSurvived": 0.06933903554609515,
+          "avgAntibodiesMade": 0.10452521648014117,
+          "avgOrgansDamaged": 0.022688320976378407
         },
         "perGameSd": {
-          "avgTurnsSurvived": 3.0830676710163405,
-          "avgAntibodiesMade": 4.654794359328016,
-          "avgOrgansDamaged": 1.0142273730732474
+          "avgTurnsSurvived": 3.10093593950686,
+          "avgAntibodiesMade": 4.674509788249539,
+          "avgOrgansDamaged": 1.0146525599703304
         },
         "games": 4000,
         "perArm": 2000,
@@ -136,59 +136,59 @@
       "bands": [
         {
           "metric": "avgTurnsSurvived",
-          "mean": 10.79047916666667,
-          "sdArm": 0.06893948891624495,
-          "sdMeasured": 0.06202602524723756,
-          "sdFloor": 0.06893948891624495,
+          "mean": 10.809583333333334,
+          "sdArm": 0.06933903554609515,
+          "sdMeasured": 0.059549151541187874,
+          "sdFloor": 0.06933903554609515,
           "floorApplied": true,
           "arms": 24,
           "batches": 20,
           "gamesPerBatch": 100,
-          "lo": 10.583660699917935,
-          "hi": 10.997297633415403,
-          "rsd": 0.00638891821683034
+          "lo": 10.601566226695049,
+          "hi": 11.01760043997162,
+          "rsd": 0.006414589111152463
         },
         {
           "metric": "trunkKillPct",
-          "mean": 0.9632373086147709,
-          "sdArm": 0.002052601424548008,
-          "sdMeasured": 0.002052601424548008,
+          "mean": 0.9647920007600175,
+          "sdArm": 0.0019398024037423785,
+          "sdMeasured": 0.0019398024037423785,
           "sdFloor": null,
           "floorApplied": false,
           "arms": 24,
           "batches": 20,
           "gamesPerBatch": 100,
-          "lo": 0.9570795043411269,
-          "hi": 0.9693951128884148,
-          "rsd": 0.002130940533750555
+          "lo": 0.9589725935487904,
+          "hi": 0.9706114079712446,
+          "rsd": 0.00201059130073041
         },
         {
           "metric": "avgAntibodiesMade",
-          "mean": 19.180979166666667,
-          "sdArm": 0.10408436608740025,
-          "sdMeasured": 0.09762689392102265,
-          "sdFloor": 0.10408436608740025,
+          "mean": 19.270479166666664,
+          "sdArm": 0.10452521648014117,
+          "sdMeasured": 0.09958036727739912,
+          "sdFloor": 0.10452521648014117,
           "floorApplied": true,
           "arms": 24,
           "batches": 20,
           "gamesPerBatch": 100,
-          "lo": 18.868726068404467,
-          "hi": 19.493232264928867,
-          "rsd": 0.005426436532931617
+          "lo": 18.95690351722624,
+          "hi": 19.584054816107088,
+          "rsd": 0.005424110919926935
         },
         {
           "metric": "avgOrgansDamaged",
-          "mean": 2.1217916666666667,
-          "sdArm": 0.02267881350832821,
-          "sdMeasured": 0.021311823961822497,
-          "sdFloor": 0.02267881350832821,
+          "mean": 2.12625,
+          "sdArm": 0.022688320976378407,
+          "sdMeasured": 0.022208008739504754,
+          "sdFloor": 0.022688320976378407,
           "floorApplied": true,
           "arms": 24,
           "batches": 20,
           "gamesPerBatch": 100,
-          "lo": 2.053755226141682,
-          "hi": 2.1898281071916514,
-          "rsd": 0.01068852039746042
+          "lo": 2.058185037070865,
+          "hi": 2.1943149629291354,
+          "rsd": 0.010670580118226174
         }
       ],
       "reportedNotGated": {
@@ -207,20 +207,20 @@
         "seedIndexTo": 47999,
         "seedSchedule": "splitmix32(index) — NOT an arithmetic step; see FINDINGS #33",
         "packId": "immunity-wars-core",
-        "packVersion": "1.5.0",
-        "rulesVersion": "4.2.0"
+        "packVersion": "1.6.0",
+        "rulesVersion": "4.3.0"
       },
       "arms": 24,
       "samplingFloor": {
         "floors": {
-          "avgTurnsSurvived": 0.05146130528353655,
-          "avgAntibodiesMade": 0.07700398953041863,
-          "avgOrgansDamaged": 0.02545802236478086
+          "avgTurnsSurvived": 0.05164302197954499,
+          "avgAntibodiesMade": 0.07724480364349712,
+          "avgOrgansDamaged": 0.025670247669312585
         },
         "perGameSd": {
-          "avgTurnsSurvived": 2.301419536497136,
-          "avgAntibodiesMade": 3.4437231025739634,
-          "avgOrgansDamaged": 1.138517371607199
+          "avgTurnsSurvived": 2.309546154195567,
+          "avgAntibodiesMade": 3.45449263710966,
+          "avgOrgansDamaged": 1.1480083757567696
         },
         "games": 4000,
         "perArm": 2000,
@@ -230,59 +230,59 @@
       "bands": [
         {
           "metric": "avgTurnsSurvived",
-          "mean": 8.630583333333336,
-          "sdArm": 0.05146130528353655,
-          "sdMeasured": 0.040192111130189,
-          "sdFloor": 0.05146130528353655,
+          "mean": 8.638354166666666,
+          "sdArm": 0.05164302197954499,
+          "sdMeasured": 0.042383466620294886,
+          "sdFloor": 0.05164302197954499,
           "floorApplied": true,
           "arms": 24,
           "batches": 20,
           "gamesPerBatch": 100,
-          "lo": 8.476199417482727,
-          "hi": 8.784967249183945,
-          "rsd": 0.005962668257286958
+          "lo": 8.48342510072803,
+          "hi": 8.793283232605301,
+          "rsd": 0.005978340431887247
         },
         {
           "metric": "trunkKillPct",
-          "mean": 0.9664715096431573,
-          "sdArm": 0.0017511242043791685,
-          "sdMeasured": 0.0017511242043791685,
+          "mean": 0.9674076872506464,
+          "sdArm": 0.001676749397611871,
+          "sdMeasured": 0.001676749397611871,
           "sdFloor": null,
           "floorApplied": false,
           "arms": 24,
           "batches": 20,
           "gamesPerBatch": 100,
-          "lo": 0.9612181370300198,
-          "hi": 0.9717248822562948,
-          "rsd": 0.0018118735905890515
+          "lo": 0.9623774390578108,
+          "hi": 0.972437935443482,
+          "rsd": 0.0017332396875790388
         },
         {
           "metric": "avgAntibodiesMade",
-          "mean": 14.815666666666665,
-          "sdArm": 0.07700398953041863,
-          "sdMeasured": 0.06914267961923008,
-          "sdFloor": 0.07700398953041863,
+          "mean": 14.86654166666667,
+          "sdArm": 0.07724480364349712,
+          "sdMeasured": 0.07257438712567021,
+          "sdFloor": 0.07724480364349712,
           "floorApplied": true,
           "arms": 24,
           "batches": 20,
           "gamesPerBatch": 100,
-          "lo": 14.58465469807541,
-          "hi": 15.046678635257921,
-          "rsd": 0.00519747043875303
+          "lo": 14.63480725573618,
+          "hi": 15.098276077597161,
+          "rsd": 0.005195882497453539
         },
         {
           "metric": "avgOrgansDamaged",
-          "mean": 2.316874999999999,
-          "sdArm": 0.02545802236478086,
-          "sdMeasured": 0.02171467646346691,
-          "sdFloor": 0.02545802236478086,
+          "mean": 2.3221875000000005,
+          "sdArm": 0.025670247669312585,
+          "sdMeasured": 0.023156280254336883,
+          "sdFloor": 0.025670247669312585,
           "floorApplied": true,
           "arms": 24,
           "batches": 20,
           "gamesPerBatch": 100,
-          "lo": 2.2405009329056567,
-          "hi": 2.3932490670943416,
-          "rsd": 0.010988086264809654
+          "lo": 2.2451767569920626,
+          "hi": 2.3991982430079384,
+          "rsd": 0.011054338923671142
         }
       ],
       "reportedNotGated": {

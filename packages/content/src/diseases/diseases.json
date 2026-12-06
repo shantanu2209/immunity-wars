@@ -692,7 +692,7 @@
     },
     "Transfusion malaria": {
       "d": "Malaria delivered straight into the bloodstream by transfused blood.",
-      "c": "It SKIPS the mosquito and skips the tissues. It goes directly to the liver.",
+      "c": "It SKIPS the mosquito and the liver. The parasites arrive already inside red blood cells, so there is no liver stage and nothing hides there to come back later.",
       "w": "Anywhere blood is not properly screened.",
       "p": "Screening donated blood. Which is why blood banks test every unit.",
       "r": "Antimalarials. This is why safe transfusion is a public-health issue, not just a hospital one."

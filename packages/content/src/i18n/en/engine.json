@@ -93,7 +93,7 @@
   "actions.noTarget": "No target.",
   "actions.notEnoughUnallocatedAp": "Not enough unallocated AP.",
   "actions.nothingEdibleHere": "Nothing edible here.",
-  "actions.nothingHereANetCanCatch": "Nothing here a NET can catch — a NET holds living microbes, but toxins and venom are not alive, and worms and protozoa are far too big.",
+  "actions.nothingHereANetCanCatch": "Nothing here a NET can catch — a NET holds living microbes outside your cells, but toxins and venom are not alive, and worms and protozoa are far too big.",
   "actions.nothingToEngulfWhereItStands": "Nothing to engulf where it stands — move it onto a virus or a coated bacterium first.",
   "actions.notInCommand": "Not in command.",
   "actions.notInTheAllocationPhase": "Not in the allocation phase.",

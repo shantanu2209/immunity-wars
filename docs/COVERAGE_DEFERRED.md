@@ -55,14 +55,14 @@ because it is an engine change that deliberately re-baselines the corpus.
 - `simulate.ts:335` `cascadePct: lossTurns.length ? cascade / lossTurns.length : 0,`
 - `simulate.ts:368` `if (!n) return [];`
 
-## Uncategorised — still open (27 arms)
+## Uncategorised — still open (28 arms)
 
 Neither multiplayer nor bot-conditional. This is the honest remaining gap.
 
-- `schema.ts:606` `if (!carded.includes(c)) {`
-- `schema.ts:615` `if (!cells.includes(c)) {`
-- `schema.ts:631` `if (!placed.includes(o)) {`
-- `schema.ts:663` `if (!placedRoutes.includes(r)) {`
+- `schema.ts:608` `if (!carded.includes(c)) {`
+- `schema.ts:617` `if (!cells.includes(c)) {`
+- `schema.ts:633` `if (!placed.includes(o)) {`
+- `schema.ts:665` `if (!placedRoutes.includes(r)) {`
 - `actions.ts:200` `if (g.phase !== 'command') return err('Not in command.');`
 - `actions.ts:271` `if (!c) return err('B-Cell is stationary.');`
 - `actions.ts:301` `if (!c) return err('B-Cell is stationary.');`
@@ -83,6 +83,7 @@ Neither multiplayer nor bot-conditional. This is the honest remaining gap.
 - `queries.ts:329` `if (!g.flags.dendritic) {`
 - `queries.ts:420` `if (!attackable(iv)) return false;`
 - `queries.ts:435` `if (!attackable(iv)) return false;`
+- `queries.ts:539` `if (iv.zone === 'hub') return n.step <= NK_RANGE;`
 - `spread.ts:66` `if (!g.flags.rareEvents || !g.rare.armed || g.rare.fired) return false;`
 - `spread.ts:69` `if (!e) return false;`
 - `spread.ts:166` `default:`

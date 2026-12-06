@@ -471,7 +471,8 @@
     {
       "dz": "Transfusion malaria",
       "type": "malaria",
-      "lane": "blood"
+      "lane": "blood",
+      "bloodStage": true
     },
     {
       "dz": "Catheter sepsis",

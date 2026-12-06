@@ -88,6 +88,8 @@ export interface Card {
   readonly killsHelper?: boolean;
   readonly needsHepB?: boolean;
   readonly novel?: boolean;
+  /** Queue Q18: a malaria card that arrives already inside red cells, with no liver stage. */
+  readonly bloodStage?: boolean;
 }
 
 export interface EventDef {

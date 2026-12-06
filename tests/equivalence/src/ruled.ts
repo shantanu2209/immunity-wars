@@ -21,7 +21,7 @@
  * publishes and the rig pins byte for byte.
  */
 export interface RuledChange {
-  /** The queue's number for it, `Q1` to `Q13`. */
+  /** The queue's number for it, `Q1` to `Q18`. */
   readonly queue: string;
   /** What the edit does, in words, for a report that names it. */
   readonly name: string;
@@ -369,6 +369,48 @@ export const RULED: readonly RuledChange[] = [
     name: 'the Killer T-Cell with nothing in range is told of a hidden pathogen',
     find: 'return err("No hidden virus in range.");',
     replace: 'return err("No hidden pathogen in range.");',
+  },
+  // Q17, THE NET HOLDS WHAT IS OUTSIDE CELLS. Shantanu, 6 December 2026, on FINDINGS #136: "yes do
+  // it now", having been asked whether malaria in the blood counts as inside a cell (recommended
+  // yes). A NET is the neutrophil's DNA thrown out into the tissue: it traps microbes outside cells.
+  // The original caught a hidden pathogen, one inside a macrophage, and malaria in the liver or the
+  // blood. Malaria is a protozoan, which the NET's own refusal already says is too big for it.
+  // docs/DEVIATIONS.md #17.
+  {
+    queue: 'Q17',
+    name: 'a NET does not catch a hidden pathogen, one inside a macrophage, or malaria',
+    find: 'iv=>!NOT_ALIVE.has(iv.type) && iv.type!=="worm" && iv.type!=="parasite");',
+    replace:
+      'iv=>!NOT_ALIVE.has(iv.type) && iv.type!=="worm" && iv.type!=="parasite" && iv.type!=="malaria" && iv.type!=="hidden" && !iv.inMac);',
+  },
+  {
+    queue: 'Q17',
+    name: 'the NET with nothing to catch says it holds microbes outside your cells',
+    find: '— a NET holds living microbes, but toxins',
+    replace: '— a NET holds living microbes outside your cells, but toxins',
+  },
+  // Q18, TRANSFUSION MALARIA HAS NO LIVER STAGE. Ruled 26 November and 4 December 2026, and to be
+  // done now on 6 December (docs/LOOK_PLAN.md §41, TODO row 19): parasites in transfused blood are
+  // already inside red cells, so it never hides in the liver and never relapses. The card arrives in
+  // the blood stage and heads where blood-stage malaria does, the spleen or the brain, as the
+  // original's own 'Malaria (blood)' row says. docs/DEVIATIONS.md #18.
+  {
+    queue: 'Q18',
+    name: 'the transfusion malaria card arrives in the blood stage',
+    find: '{dz:"Transfusion malaria",type:"malaria",lane:"blood"},',
+    replace: '{dz:"Transfusion malaria",type:"malaria",lane:"blood",bloodStage:true},',
+  },
+  {
+    queue: 'Q18',
+    name: 'transfusion malaria heads for the spleen or the brain, as blood-stage malaria does',
+    find: '"Transfusion malaria":["liver"],',
+    replace: '"Transfusion malaria":["spleen","brain"],',
+  },
+  {
+    queue: 'Q18',
+    name: 'a malaria card marked bloodStage starts in the blood stage',
+    find: 'stage:(c.type==="malaria"?"sporozoite":null),',
+    replace: 'stage:(c.type==="malaria"?(c.bloodStage?"blood":"sporozoite"):null),',
   },
   // Q13, FOR THE GUIDED GAME, AND IT CHANGES NO GAME THAT IS NOT HANDED IT. Shantanu, 2 October 2026
   // (docs/LOOK_PLAN.md §18 and §19): the guided game scripts everything, so a game may be handed its

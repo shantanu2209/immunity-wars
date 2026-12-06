@@ -696,3 +696,167 @@ describe('Q16 (Shantanu, 2 October 2026): the Killer T-Cell is told of a hidden 
     expect(results[0]).toEqual({ ok: false, error: 'No hidden virus in range.' });
   });
 });
+
+describe('Q17 (Shantanu, 6 December 2026): a NET holds only what is outside cells', () => {
+  // FINDINGS #136. The Neutrophil stands on a step with a bacterium and with a pathogen that lives
+  // inside a cell. The NET must take the bacterium and leave the other, in the port and the original
+  // as ruled. The control is the untouched original, whose NET takes both.
+  type Inv = {
+    id: string;
+    disease: string;
+    zone: string;
+    lane: string | null;
+    organ: string | null;
+    step: number;
+    stage?: string | null;
+  };
+  const invs = (g: Game): Inv[] => g['invaders'] as unknown as Inv[];
+  const NEW_REFUSAL =
+    'Nothing here a NET can catch — a NET holds living microbes outside your cells, but toxins and venom are not alive, and worms and protozoa are far too big.';
+  const OLD_REFUSAL =
+    'Nothing here a NET can catch — a NET holds living microbes, but toxins and venom are not alive, and worms and protozoa are far too big.';
+  /** The ids of the two cards of the last scene set up, so a card dealt at the start is never mistaken for them. */
+  const ids = { inside: '', bacterium: '' };
+  const scene =
+    (inside: string, stage: string | null, withBacterium: boolean) =>
+    (E: Engine, g: Game): void => {
+      E.forceInjectCard(g, inside);
+      const a = invs(g)[invs(g).length - 1] as Inv;
+      if (a.disease !== inside) throw new Error(`${inside} WAS NOT PLACED`);
+      if (stage !== null) a.stage = stage;
+      ids.inside = a.id;
+      ids.bacterium = '';
+      if (withBacterium) {
+        E.forceInjectCard(g, 'Tuberculosis');
+        const b = invs(g)[invs(g).length - 1] as Inv;
+        Object.assign(b, { zone: a.zone, lane: a.lane, organ: a.organ, step: a.step });
+        ids.bacterium = b.id;
+      }
+      const n = (g['cells'] as unknown as Record<string, Raw>)['neutrophil'] as Raw;
+      Object.assign(n, { zone: a.zone, lane: a.lane, organ: a.organ, step: a.step, alive: true });
+      g['phase'] = 'command';
+      g['ap'] = 5;
+    };
+  const net = (): Raw[] => [{ action: 'net', cell: 'neutrophil' }];
+  const has = (g: Game, id: string): boolean => invs(g).some((x) => x.id === id);
+
+  const CASES = [
+    ['a hidden pathogen', 'Chickenpox', null],
+    ['malaria on its way in', 'Malaria', null],
+    ['malaria in the blood, inside red cells', 'Malaria', 'blood'],
+  ] as const;
+
+  for (const [what, disease, stage] of CASES) {
+    it(`the NET takes the bacterium and leaves ${what}, in the port and the original as ruled`, () => {
+      for (const seed of SEEDS) {
+        const after = ENGINES.map(([name, E]) => {
+          const { g, results } = run(E, seed, 'normal', scene(disease, stage, true), net);
+          expect(results[0], `${name}, seed ${String(seed)}`).toEqual({ ok: true });
+          if (!has(g, ids.inside))
+            throw new Error(`${name}, seed ${String(seed)}: THE NET CAUGHT ${what.toUpperCase()}`);
+          expect(has(g, ids.bacterium), `${name}: the bacterium escaped the NET`).toBe(false);
+          return g;
+        }) as [Game, Game];
+        expect(normalise(after[0])).toEqual(normalise(after[1]));
+      }
+    });
+
+    it(`with only ${what} there, the NET is refused and says why, in both`, () => {
+      for (const [name, E] of ENGINES) {
+        const { g, results } = run(E, 1, 'normal', scene(disease, stage, false), net);
+        if ((results[0] as { error?: string }).error !== NEW_REFUSAL)
+          throw new Error(`${name}: THE NET'S REFUSAL DOES NOT SAY OUTSIDE YOUR CELLS`);
+        expect(results[0], name).toEqual({ ok: false, error: NEW_REFUSAL });
+        expect(has(g, ids.inside), name).toBe(true);
+        expect(g['ap'], name).toBe(5);
+      }
+    });
+
+    it(`CONTROL: in the original, untouched, the NET takes ${what} as well`, () => {
+      const both = run(ORIGINAL, 1, 'normal', scene(disease, stage, true), net);
+      expect(both.results[0]).toEqual({ ok: true });
+      expect(has(both.g, ids.inside)).toBe(false);
+      expect(has(both.g, ids.bacterium)).toBe(false);
+    });
+  }
+
+  it('CONTROL: the original, untouched, refuses with the old words when only a worm is there', () => {
+    const { results } = run(ORIGINAL, 1, 'normal', scene('Roundworm', null, false), net);
+    expect(results[0]).toEqual({ ok: false, error: OLD_REFUSAL });
+  });
+});
+
+describe('Q18 (Shantanu, 6 December 2026): transfusion malaria arrives in the blood and never hides in the liver', () => {
+  // LOOK_PLAN §41 and TODO row 19. Parasites in transfused blood are already inside red cells: no
+  // liver stage, and so no relapse. The card arrives in the blood stage and heads for the spleen or
+  // the brain, as blood-stage malaria does. The control is the untouched original, where it arrives
+  // as a sporozoite, heads for the liver and hides there.
+  const DZ = 'Transfusion malaria';
+  type Inv = { id: string; disease: string; organ: string | null; stage?: string | null };
+  const invs = (g: Game): Inv[] => g['invaders'] as unknown as Inv[];
+  const arrive = (E: Engine, g: Game): void => {
+    E.forceInjectCard(g, DZ);
+    g['phase'] = 'command';
+  };
+  /** Left alone for up to fifteen spreads: every organ it was seen heading for, and the game. */
+  const leftAlone = (E: Engine, seed: number): { g: Game; organs: Set<string> } => {
+    installRng(seed);
+    try {
+      const g = E.newGame({ difficulty: 'normal' }) as Game;
+      arrive(E, g);
+      const id = (invs(g)[invs(g).length - 1] as Inv).id;
+      const organs = new Set<string>();
+      for (let turn = 0; turn < 15; turn += 1) {
+        const iv = invs(g).find((x) => x.id === id);
+        if (!iv) break;
+        if (iv.organ) organs.add(iv.organ);
+        E.resolveSpread(g);
+      }
+      const iv = invs(g).find((x) => x.id === id);
+      if (iv?.organ) organs.add(iv.organ);
+      return { g, organs };
+    } finally {
+      restoreRng();
+    }
+  };
+  const malariaLiver = (g: Game): boolean =>
+    (g['rare'] as Record<string, unknown> | undefined)?.['malariaLiver'] === true;
+
+  it('it arrives in the blood stage, in the port and the original as ruled', () => {
+    for (const [name, E] of ENGINES) {
+      const { g } = run(E, 1, 'normal', arrive, () => []);
+      const iv = invs(g).find((x) => x.disease === DZ);
+      if (iv?.stage !== 'blood')
+        throw new Error(`${name}: TRANSFUSION MALARIA ARRIVED AS ${String(iv?.stage)}`);
+    }
+  });
+
+  it('left alone, it heads for the spleen or the brain and never hides in the liver, in both', () => {
+    for (const seed of SEEDS) {
+      const [a, b] = ENGINES.map(([, E]) => leftAlone(E, seed)) as [
+        { g: Game; organs: Set<string> },
+        { g: Game; organs: Set<string> },
+      ];
+      for (const [name, r] of [
+        ['the port', a],
+        ['the original as ruled', b],
+      ] as const) {
+        if (malariaLiver(r.g))
+          throw new Error(`${name}, seed ${String(seed)}: TRANSFUSION MALARIA HID IN THE LIVER`);
+        expect(r.organs.size, `${name}, seed ${String(seed)}: it never reached a branch`).toBe(1);
+        expect(['spleen', 'brain'], name).toContain([...r.organs][0]);
+      }
+      expect(normalise(a.g)).toEqual(normalise(b.g));
+    }
+  });
+
+  it('CONTROL: in the original, untouched, it arrives as a sporozoite and hides in the liver', () => {
+    const { g } = run(ORIGINAL, 1, 'normal', arrive, () => []);
+    expect(invs(g).find((x) => x.disease === DZ)?.stage).toBe('sporozoite');
+    for (const seed of SEEDS) {
+      const { g: after, organs } = leftAlone(ORIGINAL, seed);
+      expect([...organs]).toEqual(['liver']);
+      expect(malariaLiver(after)).toBe(true);
+    }
+  });
+});

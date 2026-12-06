@@ -1266,6 +1266,18 @@ const CONTROLS: readonly Control[] = [
     expect: 'THE WORKER ANSWERS THE STAND’S LINK WITH THE APP',
   },
   {
+    id: 'worker-leaves-the-page-beside-the-app',
+    why: 'The page the server serves beside the app, /what-if (6 December 2026): a device that had opened the game was given the app there, because the worker answers every page it does not store. With that page taken out of the worker’s exceptions, the build test must FAIL saying the worker answers the page beside the app with the app.',
+    file: 'packages/app/vite.config.ts',
+    mutate: (t) =>
+      t.replace(
+        'const SERVER_ANSWERS = [/^\\/play\\/?(\\?|$)/, /^\\/what-if(\\?|$)/];',
+        'const SERVER_ANSWERS = [/^\\/play\\/?(\\?|$)/];',
+      ),
+    gate: 'pnpm --filter @immunity-wars/app test',
+    expect: 'THE WORKER ANSWERS THE PAGE BESIDE THE APP WITH THE APP',
+  },
+  {
     id: 'usage-increment-is-only-a-key',
     why: 'The counts of play (LOOK_PLAN §43): the players are children and the hard rule is no persistent identifier, so one increment is one key from a fixed list and nothing else. A schema that let more through would let an identifier, a time or a version ride beside the key. With the increment’s schema no longer strict, the protocol’s test must FAIL saying an increment was accepted with something beside its key.',
     file: 'packages/protocol/src/usage.ts',
@@ -1483,8 +1495,8 @@ const CONTROLS: readonly Control[] = [
     file: 'packages/app/vite.config.ts',
     mutate: (t) =>
       t.replace(
-        'const SERVER_ANSWERS = [/^\\/play\\/?(\\?|$)/];',
-        'const SERVER_ANSWERS = [/^\\/play/];',
+        'const SERVER_ANSWERS = [/^\\/play\\/?(\\?|$)/, /^\\/what-if(\\?|$)/];',
+        'const SERVER_ANSWERS = [/^\\/play/, /^\\/what-if(\\?|$)/];',
       ),
     gate: 'pnpm --filter @immunity-wars/app test',
     expect: 'THE WORKER HANDS THE NETWORK A PAGE THE SERVER DOES NOT ANSWER',
@@ -3119,6 +3131,48 @@ const CONTROLS: readonly Control[] = [
       t.replace("err('No hidden pathogen in range.')", "err('No hidden virus in range.')"),
     gate: 'pnpm --filter @immunity-wars/equivalence exec vitest run src/queue-rules.test.ts',
     expect: 'THE ENGINE STILL SAYS HIDDEN VIRUS',
+  },
+  {
+    id: 'queue-q17-the-net-leaves-a-hidden-pathogen',
+    why: 'Queue Q17 (Shantanu, 6 December 2026; FINDINGS #136): a NET holds what is outside cells, and a hidden pathogen is inside one. With the port’s NET taking hidden pathogens again, the queue’s test must FAIL saying the NET caught a hidden pathogen.',
+    file: 'packages/engine/src/queries.ts',
+    mutate: (t) => t.replace("        iv.type !== 'hidden' &&\n", ''),
+    gate: 'pnpm --filter @immunity-wars/equivalence exec vitest run src/queue-rules.test.ts',
+    expect: 'THE NET CAUGHT A HIDDEN PATHOGEN',
+  },
+  {
+    id: 'queue-q17-the-net-leaves-malaria',
+    why: 'Queue Q17: malaria is a protozoan living inside liver cells and red cells, and the NET does not hold it either. With the port’s NET taking malaria again, the queue’s test must FAIL saying the NET caught malaria.',
+    file: 'packages/engine/src/queries.ts',
+    mutate: (t) => t.replace("        iv.type !== 'malaria' &&\n", ''),
+    gate: 'pnpm --filter @immunity-wars/equivalence exec vitest run src/queue-rules.test.ts',
+    expect: 'THE NET CAUGHT MALARIA',
+  },
+  {
+    id: 'queue-q17-the-net-says-outside-your-cells',
+    why: 'Queue Q17: the NET with nothing it may take says it holds microbes outside your cells. With the port’s refusal in the old words, the queue’s test must FAIL saying the refusal does not say so.',
+    file: 'packages/engine/src/actions.ts',
+    mutate: (t) => t.replace('living microbes outside your cells, but', 'living microbes, but'),
+    gate: 'pnpm --filter @immunity-wars/equivalence exec vitest run src/queue-rules.test.ts',
+    expect: "THE NET'S REFUSAL DOES NOT SAY OUTSIDE YOUR CELLS",
+  },
+  {
+    id: 'queue-q18-transfusion-malaria-arrives-in-the-blood',
+    why: 'Queue Q18 (Shantanu, 6 December 2026; LOOK_PLAN §41): parasites in transfused blood are already inside red cells, so the card arrives in the blood stage. With the pack’s card unmarked, the queue’s test must FAIL saying it arrived as a sporozoite.',
+    file: 'packages/content/src/rules/deck.json',
+    mutate: (t) =>
+      t.replace('      "lane": "blood",\n      "bloodStage": true\n', '      "lane": "blood"\n'),
+    gate: 'pnpm --filter @immunity-wars/equivalence exec vitest run src/queue-rules.test.ts',
+    expect: 'TRANSFUSION MALARIA ARRIVED AS sporozoite',
+  },
+  {
+    id: 'queue-q18-transfusion-malaria-heads-for-the-spleen-or-brain',
+    why: 'Queue Q18: in the blood stage it heads where blood-stage malaria does. With the pack’s tropism sending it to the liver again, the queue’s test must FAIL naming the liver as where it went.',
+    file: 'packages/content/src/rules/tropism.json',
+    mutate: (t) =>
+      t.replace('"Transfusion malaria": ["spleen", "brain"],', '"Transfusion malaria": ["liver"],'),
+    gate: 'pnpm --filter @immunity-wars/equivalence exec vitest run src/queue-rules.test.ts',
+    expect: "to include 'liver'",
   },
   {
     id: 'reachability-finds-the-row-nothing-produces',

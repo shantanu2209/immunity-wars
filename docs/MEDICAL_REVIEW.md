@@ -6,7 +6,7 @@ and verdicts belong in [`MEDICAL_REVIEW_GUIDE.md`](MEDICAL_REVIEW_GUIDE.md)**, w
 by hand and which the generator never touches. What a reviewer receives is the .docx built from
 this same data.
 
-Generated 2026-12-04 from `packages/content/src` — pack `immunity-wars-core`, content `1.5.0`, rules `4.2.0`.
+Generated 2026-12-06 from `packages/content/src` — pack `immunity-wars-core`, content `1.6.0`, rules `4.3.0`.
 
 **810 claims.** Game mechanics are deliberately excluded: how a disease behaves on
 the board, how many hits it takes, its antigen class, its entry route and the four stat bars are
@@ -1094,11 +1094,11 @@ Every word of text the app shows on a disease card. **The two fields to check fi
 | Claim id | Field | What the app says |
 |---|---|---|
 | `DISEASE/Transfusion malaria/Discovered` | Discovered | Malaria delivered straight into the bloodstream by transfused blood. |
-| `DISEASE/Transfusion malaria/Causes` | Causes | It SKIPS the mosquito and skips the tissues. It goes directly to the liver. |
+| `DISEASE/Transfusion malaria/Causes` | Causes | It SKIPS the mosquito and the liver. The parasites arrive already inside red blood cells, so there is no liver stage and nothing hides there to come back later. |
 | `DISEASE/Transfusion malaria/Found` | Found | Anywhere blood is not properly screened. |
 | `DISEASE/Transfusion malaria/Prevent` | Prevent | Screening donated blood. Which is why blood banks test every unit. |
 | `DISEASE/Transfusion malaria/Treat` | Treat | Antimalarials. This is why safe transfusion is a public-health issue, not just a hospital one. |
-| `DISEASE/Transfusion malaria/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Liver. |
+| `DISEASE/Transfusion malaria/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Spleen, Brain. |
 
 ### Catheter sepsis
 
@@ -1335,7 +1335,7 @@ Seven cells a player commands, each with a card, and seven resident macrophages 
 | `CELL/neutrophil/bestAgainst` | What it is best against | A swarm: bacteria, fungi and viruses standing together on one space. Not worms, not toxins, and nothing hiding inside one of your own cells. |
 | `CELL/neutrophil/deficiency` | What happens without it | Neutropenia, too few neutrophils, as after chemotherapy, leaves the body open to bacterial and fungal infections that are normally stopped within hours. |
 | `CELL/neutrophil/fact` | Card fact | Neutrophils live only a day or so, and the marrow makes about a hundred billion of them every day. Their NETs are webs of their own DNA, thrown out to trap and kill microbes. |
-| `CELL/neutrophil/hint` | In How to play | NET: traps every living microbe on its own space. |
+| `CELL/neutrophil/hint` | In How to play | NET: traps the living microbes on its own space that are outside your cells. |
 | `CELL/neutrophil/rest` | In How to play | Then it is spent and returns after 4 turns, or 2 if a primed Helper T-Cell is in the bloodstream. |
 
 ### B-Cell

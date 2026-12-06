@@ -23,6 +23,7 @@ concerns.
 |---|---|---|
 | `hidden` | `killsHelper` | HIV |
 | `hidden` | `needsHepB` | Hepatitis D |
+| `malaria` | `bloodStage` | Transfusion malaria |
 | `parasite` | `drain` | Giardia |
 | `parasite` | `forced` | Amoebiasis |
 | `parasite` | `hidesInMac` | Kala-azar |
@@ -38,6 +39,7 @@ unreachable with the current content.
 
 - `amnesia` never appears on: `bacteria`, `fungus`, `hidden`, `malaria`, `parasite`, `toxin`, `venom`, `worm`
 - `blocksLymph` never appears on: `bacteria`, `fungus`, `hidden`, `malaria`, `parasite`, `toxin`, `venom`, `virus`
+- `bloodStage` never appears on: `bacteria`, `fungus`, `hidden`, `parasite`, `toxin`, `venom`, `virus`, `worm`
 - `drain` never appears on: `bacteria`, `fungus`, `hidden`, `malaria`, `toxin`, `venom`, `virus`, `worm`
 - `forced` never appears on: `bacteria`, `fungus`, `hidden`, `malaria`, `toxin`, `venom`, `virus`, `worm`
 - `hidesInMac` never appears on: `bacteria`, `fungus`, `hidden`, `malaria`, `toxin`, `venom`, `virus`, `worm`
