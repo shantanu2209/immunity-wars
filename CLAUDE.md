@@ -151,7 +151,9 @@ the bands measured again and moved. **Deployed 2 October, 13:09 IST:** the relay
 together, from `main` at `8c7f887` (plan §23). Q17 and Q18, 6 December 2026, brought forward from
 the 9th on his word, *"yes do it now"* (plan §46): a NET holds only what is outside cells, so it
 takes no hidden pathogen and no malaria (`docs/DEVIATIONS.md` #17, `docs/FINDINGS.md` #136), and
-transfusion malaria arrives in the blood with no liver stage (#18); **rules 4.3.0**.
+transfusion malaria arrives in the blood with no liver stage (#18); **rules 4.3.0**. **Deployed 6 December,
+20:27 IST:** the relay and the app together, from `main` at `644d4a8`; the Android app follows with
+store build code 4.
 **The Hindi edition's screens are built, 24 November 2026** (plan §32, ruled for the SBI Youth
 Ideathon interview): the two catalogues, the names the content pack holds as data and a glossary,
 and the library's text, in `packages/content/src/i18n/hi/`, chosen from Settings; the engine still writes English and
