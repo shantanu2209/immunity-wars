@@ -60,13 +60,21 @@ function unescape(text: string): string {
 /** The document's words, one paragraph to a line. */
 export function docxText(path: string): string {
   const xml = entry(readFileSync(path), 'word/document.xml').toString('utf8');
-  const text = xml
-    .replace(/<w:tab\/>/g, '\t')
-    .replace(/<w:br\/>/g, '\n')
-    .replace(/<\/w:tc>/g, ' | ')
-    .replace(/<\/w:p>/g, '\n')
-    .replace(/<[^>]+>/g, '');
-  return unescape(text)
+  // Only the document's text runs are read, each unescaped on its own, with the marks that end a
+  // cell or a paragraph. Nothing is stripped out of markup, so nothing in the result is markup: it
+  // is plain text for the model, never put into a page.
+  const pieces: string[] = [];
+  const marks = /<w:t(?:\s[^>]*)?>([^<]*)<\/w:t>|<w:tab\/>|<w:br\/>|<\/w:tc>|<\/w:p>/g;
+  for (const match of xml.matchAll(marks)) {
+    const [whole, run] = match;
+    if (run !== undefined) pieces.push(unescape(run));
+    else if (whole === '<w:tab/>') pieces.push('\t');
+    else if (whole === '<w:br/>') pieces.push('\n');
+    else if (whole === '</w:tc>') pieces.push(' | ');
+    else pieces.push('\n');
+  }
+  return pieces
+    .join('')
     .split('\n')
     .map((line) =>
       line

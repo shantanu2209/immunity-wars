@@ -5,7 +5,8 @@
  *
  *   npx tsx test/try.ts <tutor base url> <file to write the answers to> [pattern]
  *
- * With a pattern, only the questions it matches are put, so that one or two can be tried again.
+ * With a pattern (words separated by |), only the questions holding one of them are put, so that
+ * one or two can be tried again.
  *
  * Against a tutor started with --local (no sign-in). It sends only these questions.
  */
@@ -18,7 +19,15 @@ const [base = 'http://127.0.0.1:8790', out = 'answers.md', only] = process.argv.
 const { questions: all } = JSON.parse(readFileSync(join(HERE, 'questions.json'), 'utf8')) as {
   questions: Array<{ lang: string; q: string; expect: string; why: string }>;
 };
-const questions = only ? all.filter((item) => new RegExp(only, 'i').test(item.q)) : all;
+// The pattern is words separated by |, each matched as plain text, case aside: no regular expression
+// is built from what was typed.
+const words = (only ?? '')
+  .split('|')
+  .map((word) => word.trim().toLowerCase())
+  .filter(Boolean);
+const questions = words.length
+  ? all.filter((item) => words.some((word) => item.q.toLowerCase().includes(word)))
+  : all;
 
 const lines: string[] = [];
 let tagged = 0;
