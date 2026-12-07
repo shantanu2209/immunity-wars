@@ -84,6 +84,23 @@ const catalogue = (locale: Locale): Record<string, string> =>
     readFileSync(join(REPO, 'packages', 'content', 'src', 'i18n', locale, 'ui.json'), 'utf8'),
   ) as Record<string, string>;
 
+// The scripts run in the page are constant code, and what they act on is handed to them as an
+// argument, never pasted into the code. They are built with Function, not written as arrows,
+// because tsx wraps a named arrow in a helper the page does not have, and this package has no
+// DOM types to check page code against.
+const keepSettings = new Function('key', 'value', 'localStorage.setItem(key, value);') as (
+  key: string,
+  value: string,
+) => void;
+const clickSelector = new Function(
+  'selector',
+  'const b = document.querySelector(selector); if (!b || b.disabled) return false; b.click(); return true;',
+) as (selector: string) => boolean;
+const clickLabel = new Function(
+  'label',
+  "const b = [...document.querySelectorAll('button')].find((x) => x.textContent.trim() === label && !x.disabled); if (!b) return false; b.click(); return true;",
+) as (label: string) => boolean;
+
 /** A page at a phone's size, in one language, with nothing kept from any page before it. */
 async function phone(browser: Browser, url: string, locale: Locale): Promise<Page> {
   const page = await (await browser.createBrowserContext()).newPage();
@@ -93,9 +110,7 @@ async function phone(browser: Browser, url: string, locale: Locale): Promise<Pag
     deviceScaleFactor: PHONE.scale,
   });
   const settings = JSON.stringify({ v: 1, textSize: '100', language: locale, sound: 'on' });
-  await page.evaluateOnNewDocument(
-    `localStorage.setItem('immunity-wars.settings', ${JSON.stringify(settings)});`,
-  );
+  await page.evaluateOnNewDocument(keepSettings, 'immunity-wars.settings', settings);
   await page.goto(url, { waitUntil: 'networkidle0' });
   await page.waitForSelector('[data-title]', { timeout: 20_000 });
   await sleep(800);
@@ -105,9 +120,7 @@ async function phone(browser: Browser, url: string, locale: Locale): Promise<Pag
 async function pressSel(page: Page, selector: string, wait = 10_000): Promise<void> {
   const from = Date.now();
   while (Date.now() - from < wait) {
-    const ok = (await page.evaluate(
-      `(() => { const b = document.querySelector(${JSON.stringify(selector)}); if (!b || b.disabled) return false; b.click(); return true; })()`,
-    )) as boolean;
+    const ok = await page.evaluate(clickSelector, selector);
     if (ok) return void (await sleep(900));
     await sleep(250);
   }
@@ -117,9 +130,7 @@ async function pressSel(page: Page, selector: string, wait = 10_000): Promise<vo
 async function pressLabel(page: Page, label: string, wait = 15_000): Promise<void> {
   const from = Date.now();
   while (Date.now() - from < wait) {
-    const ok = (await page.evaluate(
-      `(() => { const b = [...document.querySelectorAll('button')].find((x) => x.textContent.trim() === ${JSON.stringify(label)} && !x.disabled); if (!b) return false; b.click(); return true; })()`,
-    )) as boolean;
+    const ok = await page.evaluate(clickLabel, label);
     if (ok) return void (await sleep(1200));
     await sleep(250);
   }
