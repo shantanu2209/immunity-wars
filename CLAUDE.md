@@ -197,6 +197,13 @@ font** from 24 November (`docs/FINDINGS.md` #135): fixed and deployed to the web
 store code 3 still has it, and the next store build, on 9 or 10 December with transfusion malaria,
 carries the fix.
 
+**An AI tutor for the stands is deployed beside the game, 7 December 2026** (plan §47): a page and
+a small service in `tools/tutor`, at an address of its own on the game's server, behind a Google
+sign-in for our own accounts only, typed by us for a visitor. It answers from the game's own text,
+in English and Hindi, through Claude. **It is not part of the app**, the app's `HelpProvider` is
+still not built, and nothing a player sees changed. It keeps nothing; its key is on the server and
+in no file here.
+
 **What Phase 2 owed when it paused** (20 September 2026, `docs/PHASE2_PAUSE.md`) is carried by the
 plan: the handset performance pass is measured on the S25, and still settles locked decision #1
 (Capacitor vs React Native) **before Phase 4's release, which must not happen without it** (the

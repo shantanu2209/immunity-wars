@@ -1,0 +1,20 @@
+{
+  "name": "@immunity-wars/tutor",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The AI tutor shown at demos (docs/LOOK_PLAN.md §47): a page and a small service on an address of its own beside the game. Not part of the app, and nothing in the app imports it.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "lint": "eslint .",
+    "build": "tsx build.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0",
+    "@immunity-wars/content": "workspace:*"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}

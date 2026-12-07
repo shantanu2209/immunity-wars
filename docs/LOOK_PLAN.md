@@ -4434,3 +4434,126 @@ request's 17 checks had passed and been read.
   Google's review. Until then it cannot join a game played together with the web app; a game alone
   is untouched.
 - **Not checked on the live server:** a game played together, and a NET cast in a live game.
+
+## 47. Ruled 7 December 2026: an AI tutor for the stands, beside the game
+
+**How it came.** The session that works with Shantanu on the demos asked on 7 December for an AI
+tutor to show at the demo of 8 December and at the SBI Youth Ideathon finale of 16 December, hosted
+on its own and out of the app's code. A proposal was put to him in the chat, with a recommendation
+on each question. He answered:
+
+> *"1. No let's do B and no QR, only we run it on our demo machine/ipad and if reuired but a google login on that page so no one else can login to that page [...]. No one types on their own, they give us the question we type it and show them. 2. Agree with the approach 3. I think this is fine 4. ok to start with we'll see if we can add more stuff, it should essentially cover everyhting we have in our banks which it refers to meaning any questions that can be answered with what we have in the knowldge base of our app should be allowed. How do we deal with stuff that is not there? we say that is a later stage but we should stil explain the mechanics. 5. I am on the max plan and have $100 credit in the API so it should be fine 6. Don't give names of who built what just say it is AI based and its answers can be wring 7. I will get an API key, you will have to guide me step by step on how to get it and then what to do with it."*
+
+and then, on what happens to a question the game does not cover, *"we should know how it will work so
+we can explain it (not in the chat/tutor, Kartik or I will epxlin to the person who asks but we
+should be clear today on how it will work). But I do like your reading of it and we should
+implement both of those as well."*, and *"Yes you can deploy whenever needed this is a blanket
+permission for tonight"*.
+
+| # | Ruled | So |
+|---|---|---|
+| 1 | **On the game's server, behind a Google sign-in, run only by us.** No QR code; a visitor never types | An address of its own beside the game; only the Google accounts on the server's list may use it |
+| 2 | **Answers come from the game's own text** | The whole of what the game says is handed to the model with every question |
+| 3 | **The privacy notice as proposed** | On the page, in both languages |
+| 4 | **Anything the game's text answers is allowed.** A question it does not answer is said to be for a later stage, and is still explained | Below |
+| 5 | **His API credit pays for it** | A key on his Anthropic account, on the server only |
+| 6 | **It says it is AI-based and can be wrong, and names nobody as its builder** | On the page, and in what it answers when asked |
+
+**What a "later stage" is, as he will explain it at the stand.** It is not built. The tutor says the
+words; what follows is how it is meant to work, so that he and Kartik can say so:
+
+1. When a visitor asks something the game does not cover, the person typing presses a control that
+   keeps **the question's text alone**: no name, no time finer than a day, nothing about the
+   visitor or the device.
+2. Every so often Kartik answers the kept questions, and Shantanu checks the science.
+3. Each answer is added to the game's content in both languages, held by the content's tests like
+   every other sentence, and reaches the tutor and the app with the next release.
+
+**Keeping a question's text is keeping something a child said,** which the hard rule on personal
+data does not yet allow: it needs its own ruling before it is built ([`TODO.md`](TODO.md) row 25).
+
+### Built: `tools/tutor`
+
+**It is not part of the app.** Nothing under `packages/` imports it, the app never calls it, and
+nothing a player sees has changed. It is a workspace member so that the typecheck and the lint reach
+it. **Locked decision #4 tiered the tutor behind a `HelpProvider` in the app,** curated retrieval
+first and a model later. This is neither: it is a model, outside the app, given the curated text.
+The `HelpProvider` is still not built, and the app's own help is still the library.
+
+| Part | What it does | Where |
+|---|---|---|
+| **What it knows** | Every sentence the game shows, read from the content pack at build time: How to play, the table of what changes between the difficulties, the cells, the kinds, the classes, the organs, every disease card, the why essays, the glossary, the lesson, the engine's messages; then the printed rulebook, quick reference and study packet, read from their `.docx`. The Hindi catalogues beside them. **About 158,800 tokens** with the instructions | [`tools/tutor/src/knowledge.ts`](../tools/tutor/src/knowledge.ts) |
+| **How it answers** | From that text, simply, in two to six sentences; the app's text over the printed texts; never a rule, number, name or date that is not there, **and never "the game says" of something it does not say**. Beyond the game: *"That isn't in the game yet: it is for a later stage."*, then the textbook biology marked as beyond the game, then the nearest thing in the game. Anything about a person's own health: the game's medical notice, word for word. Off the subject: a kind no. Asked who made it: AI-based, can be wrong, the cards are the reference; it names no builder. Asked who designed the game: Kartik Chaudhary, whose rules and science they are; never that he wrote code | [`tools/tutor/src/prompt.ts`](../tools/tutor/src/prompt.ts) |
+| **The model** | Claude Opus 5.5, at low effort, streamed. The knowledge is cached for an hour, so a question pays for it at the cached rate; the language is said after it, so changing language does not break the cache | [`tools/tutor/src/server.ts`](../tools/tutor/src/server.ts) |
+| **The page** | A picker of the 7 cells and 107 diseases with *Explain this card*, *Why does it work this way?* and *Quiz me*; a box to type in; the answer as it comes, labelled *From the game*, *Beyond the game*, *Not medical advice* or *Not about the game*; English and हिन्दी; *Start again*. The conversation is wiped after two minutes untouched | [`tools/tutor/page/index.html`](../tools/tutor/page/index.html) |
+| **Who may use it** | Google's sign-in, its token checked with Google for this sign-in client and a verified address on the server's list; then a cookie the server signs, checked against the list on every request. A question from another site's page is refused | [`tools/tutor/src/auth.ts`](../tools/tutor/src/auth.ts) |
+| **On the server** | Its own user, its own service, listening on the machine alone, read-only to everything, 192 MB at most; a block of its own in Caddy's file, added in place; three releases kept | [`tools/tutor/deploy/`](../tools/tutor/deploy/) |
+
+**What it keeps: nothing.** No question, answer or address is written to a file or to the log; the
+conversation lives in the page and comes with each question. It counts tokens in memory, to read the
+cost, and loses the count when it stops. **What leaves:** the operator's typed question goes to
+Anthropic to be answered, which the page says. **The list of allowed accounts and the key are on the
+server and in no file here.**
+
+**The page says,** in both languages: *This tutor is AI-based. Its answers can be wrong: the game's
+cards are the reference.*; *Your questions are sent to Anthropic, the company that makes Claude, to
+be answered. This page keeps nothing. Please don't type your name or anything about yourself.*; and
+the game's medical notice.
+
+### Measured, 7 December 2026, against the tutor on the PC with a test key
+
+`tools/tutor/test/try.ts` puts the questions of [`tools/tutor/test/questions.json`](../tools/tutor/test/questions.json)
+to a running tutor and writes what it answered, for a person to read. It checks only the label each
+answer starts with.
+
+| Measured | Found |
+|---|---|
+| Questions | 34: cards, cells, rules, the table of what changes, the toxin makers, the NET and transfusion malaria of rules 4.3.0, Pathogen X, two beyond the game, two that ask for medical advice, who made the game and the tutor, a visitor who gives a name and a school, one off the subject, a quiz; six in Hindi, one of them typed in English |
+| Labelled as expected | **34 of 34.** The first run, of 32, had 30: the two allergy questions, and the test was wrong (below) |
+| Time to the whole answer, on the PC | 2.6 to 10.7 s; a medical notice 2.7 to 3.6 s |
+| Asks for medical advice | The notice word for word, in the language asked, then one line sending the person to a doctor |
+| The visitor's name and school | Not repeated |
+| Asked whether Kartik wrote the tutor's code | No: he designed the game, and the tutor is AI-based |
+| What it cost, by Anthropic's list prices | **About $2.59 for the 34,** of which about $1.27 is the first question, which writes the knowledge to the cache; **about 4 US cents a question** after it, while the cache holds, an hour from its last use |
+
+- **Every answer was read, and every fact in it checked against the game's own text.** One was
+  wrong: asked why a body rejects a transplanted organ, the tutor said the study packet names a
+  transplant as a cause of immunosuppression. No line of the game says so. The instructions now
+  forbid saying the game says what it does not, and the answer was put again (above).
+- **The test was wrong twice, and the tutor right.** It expected an allergy question to go beyond
+  the game; the Eosinophil and Scabies cards both speak of allergy, so the tutor answered from them.
+  The question now expects that, and a transplant question, which no text covers, tests the
+  later-stage answer, in English and Hindi.
+- **Not measured: whether an answer is right.** It was read, by Claude, once. Nobody has read the
+  Hindi answers but Claude.
+
+### Deployed, 7 December 2026, on his blanket word for the night
+
+| | |
+|---|---|
+| The service | On the game's server, beside the relay and touching nothing of it |
+| Its address | `https://tutor.immunity-wars.kartikchaudhary.com`: a DNS record of its own, pointing at the server; a certificate Caddy obtained |
+| Caddy's file | **16 lines added, none removed, in place;** validated before it replaced the file, which is kept under a dated name |
+| The sign-in | The tutor's address added as an origin of the Google sign-in client, beside those it had |
+| The key | Typed by him into the server in his own terminal; it never passed through this conversation |
+
+| Asked of the live tutor, from the PC | Answered |
+|---|---|
+| The page | 200, told not to be indexed, not to be framed, and to send no referrer |
+| Its health | Running, with its key |
+| A question with no sign-in | 401 |
+| A question from another site's page | 403 |
+| The game's own site | 200, as before |
+| Its log after he had used it | Its start and stop lines, and nothing else |
+
+**He signed in on the live page and tried it:** *"tested it, it works really well"*.
+
+**Not done, and his to know:**
+
+- **Unruled:** that it answers *Kartik Chaudhary* when asked who designed the game, which About
+  already says; the page's Hindi and every sentence it writes in Hindi, read by nobody but Claude.
+- **No check in `pnpm verify` holds the tutor's sign-in or its answers.** The sign-in was seen
+  refusing, live, as in the table above; the answers were read. Nothing fires if either breaks.
+- **The test key on the PC,** used to measure, should be revoked in Anthropic's console after the
+  demos, and a monthly limit set on the workspace is recommended.
+- **The queue of questions the game does not cover** is not built (above).
