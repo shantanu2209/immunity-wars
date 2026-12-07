@@ -35,9 +35,25 @@ import { checkConversation, type Turn } from './conversation.ts';
 const HERE = dirname(fileURLToPath(import.meta.url));
 const LOCAL = process.argv.includes('--local');
 
-const MODEL = 'claude-opus-5-5';
-// List prices for Claude Opus 5.5, US dollars per million tokens, for the running estimate only.
-const PRICE = { input: 4, cacheWrite1h: 8, cacheRead: 0.2, output: 20 };
+// The model is the server's setting, TUTOR_MODEL, changed by `iw-tutor-model` (deploy/set-model.sh)
+// without a new release: Opus 5.5 by default, Sonnet 5.5 at about half the cost (ruled 7 December
+// 2026: Opus for the demos, with Sonnet ready if the credit runs low). List prices, US dollars per
+// million tokens, for the running estimate only; a 1-hour cache write is twice the input price.
+const MODELS = {
+  'claude-opus-5-5': { input: 4, cacheWrite1h: 8, cacheRead: 0.2, output: 20 },
+  'claude-sonnet-5-5': { input: 2, cacheWrite1h: 4, cacheRead: 0.1, output: 10 },
+} as const;
+type Model = keyof typeof MODELS;
+const isModel = (value: string): value is Model => Object.hasOwn(MODELS, value);
+const chosenModel = process.env.TUTOR_MODEL?.trim() || 'claude-opus-5-5';
+if (!isModel(chosenModel)) {
+  console.error(
+    `TUTOR_MODEL must be one of ${Object.keys(MODELS).join(', ')}; it is ${chosenModel}.`,
+  );
+  process.exit(1);
+}
+const MODEL: Model = chosenModel;
+const PRICE = MODELS[MODEL];
 const ASKS_PER_HOUR = 120;
 
 interface Built {
@@ -257,7 +273,7 @@ const server = createServer((req, res) => {
     return;
   }
   if (path === '/api/health' && method === 'GET')
-    return send(res, 200, { ok: true, key: Boolean(client), release: built.release });
+    return send(res, 200, { ok: true, key: Boolean(client), model: MODEL, release: built.release });
   if (path === '/api/session' && method === 'GET') {
     const email = who(req);
     return email
@@ -293,6 +309,6 @@ const server = createServer((req, res) => {
 
 server.listen(port, '127.0.0.1', () => {
   console.log(
-    `tutor ${built.release} on 127.0.0.1:${port}${LOCAL ? ' (local test, no sign-in)' : ''}; key ${client ? 'present' : 'MISSING'}`,
+    `tutor ${built.release} on 127.0.0.1:${port}${LOCAL ? ' (local test, no sign-in)' : ''}; ${MODEL}; key ${client ? 'present' : 'MISSING'}`,
   );
 });

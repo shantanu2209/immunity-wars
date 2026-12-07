@@ -18,8 +18,8 @@ RELEASE="$(node -e "console.log(JSON.parse(require('fs').readFileSync('dist/know
 OUT="$HERE/.deploy"
 rm -rf "$OUT"; mkdir -p "$OUT"
 tar -C dist -czf "$OUT/tutor.tgz" .
-cp deploy/immunity-wars-tutor.service deploy/caddy-site.sh "$OUT/"
-"$SCP" -o BatchMode=yes -q "$OUT/tutor.tgz" "$OUT/immunity-wars-tutor.service" "$OUT/caddy-site.sh" "$SERVER:/tmp/"
+cp deploy/immunity-wars-tutor.service deploy/caddy-site.sh deploy/set-model.sh "$OUT/"
+"$SCP" -o BatchMode=yes -q "$OUT/tutor.tgz" "$OUT/immunity-wars-tutor.service" "$OUT/caddy-site.sh" "$OUT/set-model.sh" "$SERVER:/tmp/"
 rm -rf "$OUT"
 
 "$SSH" -o BatchMode=yes "$SERVER" "sudo RELEASE='$RELEASE' bash -s" <<'REMOTE'
@@ -32,7 +32,8 @@ chown -R root:root "$DIR"; chmod -R a+rX,go-w "$DIR"
 ln -sfn "$DIR" "$BASE/current.new" && mv -Tf "$BASE/current.new" "$BASE/current"
 install -m 0644 /tmp/immunity-wars-tutor.service /etc/systemd/system/immunity-wars-tutor.service
 install -m 0755 /tmp/caddy-site.sh /usr/local/sbin/iw-tutor-caddy-site
-rm -f /tmp/tutor.tgz /tmp/immunity-wars-tutor.service /tmp/caddy-site.sh
+install -m 0755 /tmp/set-model.sh /usr/local/sbin/iw-tutor-model
+rm -f /tmp/tutor.tgz /tmp/immunity-wars-tutor.service /tmp/caddy-site.sh /tmp/set-model.sh
 systemctl daemon-reload
 systemctl enable --quiet immunity-wars-tutor
 systemctl restart immunity-wars-tutor

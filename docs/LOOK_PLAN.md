@@ -4527,6 +4527,41 @@ answer starts with.
 - **Not measured: whether an answer is right.** It was read, by Claude, once. Nobody has read the
   Hindi answers but Claude.
 
+### Ruled the same night: Opus, with Sonnet ready
+
+He asked, on seeing $5.51 spent, whether to drop to Sonnet. **Almost all of it was the measuring
+above:** 69 questions on the PC in three runs, two of which loaded the knowledge into the cache.
+Put to him with the numbers below and a recommendation, he answered *"will go with you recommended
+option"*: Opus 5.5 for the demos, and a switch to Sonnet 5.5 on the server, tested first.
+
+| What a question costs, by Anthropic's list prices | Opus 5.5 | Sonnet 5.5 |
+|---|---|---|
+| The first, or the first after an hour with none: it loads the knowledge into the cache | about $1.27 | about $0.63 |
+| Each one after it, while the cache holds | about 4 US cents | about 2 US cents |
+
+**What the knowledge is made of,** counted by Anthropic's token counter, the same for both models:
+the app's own English text 62,049 tokens; the printed rulebook, quick reference and study packet
+30,916; the Hindi text 64,089. It is the knowledge, sent with every question, that costs: an answer
+is a few hundred tokens.
+
+**The switch,** `sudo /usr/local/sbin/iw-tutor-model sonnet` (or `opus`) on the server
+([`tools/tutor/deploy/set-model.sh`](../tools/tutor/deploy/set-model.sh)): one line in a file the
+service reads, and a restart. No release, no rebuild. The tutor refuses to start on a model it does
+not know, which was made to happen once.
+
+| Sonnet 5.5, on the PC with the test key, 15 of the questions | Found |
+|---|---|
+| Labelled as expected | 14 of 15: asked who built it, it said *Not about the game*, where Opus says *From the game*. The answer itself was right |
+| Every fact read against the game's text | **One quotation the game does not have:** it said the transfusion malaria card calls it "a public-health point as much as a hospital one" |
+| What the 15 cost | $0.90, of which $0.63 was loading the knowledge |
+
+So Sonnet is the fallback and not the default. Opus did the same thing once in 32 before the rule
+against it was added, and not in 34 after.
+
+**If the spending limit is reached,** Anthropic refuses the question, and the page says *Something went
+wrong. Please ask again.* Nothing is overspent. Raising the limit in Anthropic's console takes effect without touching
+the tutor.
+
 ### Deployed, 7 December 2026, on his blanket word for the night
 
 | | |

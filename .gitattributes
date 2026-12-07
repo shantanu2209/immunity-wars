@@ -47,3 +47,6 @@
 
 # Word documents are binary: never normalise their line endings.
 *.docx binary
+
+# The tutor's systemd unit is read on Linux; a CR would end up in its ExecStart.
+tools/tutor/deploy/*.service text eol=lf

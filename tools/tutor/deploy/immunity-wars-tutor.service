@@ -10,6 +10,7 @@ User=iw-tutor
 Group=iw-tutor
 EnvironmentFile=/etc/immunity-wars/tutor.env
 EnvironmentFile=-/etc/immunity-wars/tutor-key.env
+EnvironmentFile=-/etc/immunity-wars/tutor-model.env
 Environment=NODE_ENV=production
 ExecStart=/usr/bin/node /opt/immunity-wars/tutor/current/server.mjs
 Restart=on-failure
