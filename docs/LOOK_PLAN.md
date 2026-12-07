@@ -4501,3 +4501,27 @@ An A6 card for the stand, made on the PC and sent to him, not in the repository:
 picture, *Liked the demo?*, a line asking for an honest review with Gemini's *works offline on the
 ride home*, and a QR code for `/play`, decoded again by a second reader before the card was sent. It offers no
 reward.
+
+### Built: the trailer
+
+`BLENDER=<blender.exe> pnpm art:trailer` (`tools/art-pipeline/store-trailer.ts`) makes it: the web
+app built and served on the PC, played in headless Chrome at a phone's size while Chrome's
+screencast records what it draws, each recording set in a phone's frame beside its caption at 1920
+by 1080, 30 frames a second, and encoded to H.264 by Blender's sequencer (`trailer/encode.py`):
+there is no ffmpeg on this PC. No sound. It writes `out/trailer/trailer.mp4`, which is not
+committed.
+
+| Seconds | Shot | Caption |
+|---|---|---|
+| 0 to 10 | A new game on Easy: its first card, the board, the Monocyte moved out, the turn's spread with the camera in | Defend 7 vital organs |
+| 10 to 13 | The disease library, scrolled through its kinds | 7 cells vs. 96 real diseases |
+| 13 to 16 | A room on a relay on the PC: the captain's seat and a friend's taken | Team up: 2 to 15 players |
+| 16 to 19 | Settings, the language switched to Hindi | Play in English & Hindi |
+| 19 to 22 | The end card: the title's picture and the game's name | Plays offline. No accounts. |
+
+- **Its words are the screenshots' captions,** read from `captions.json`, so it says nothing they
+  do not; it refuses a dash or the word *free*.
+- **Measured, played back in Chrome on the PC:** 22.4 s, 1920 by 1080, 5.1 MB, and a frame from
+  each shot looked at. The game is unseeded, so each run plays a different deal.
+- **His to do:** upload it to YouTube, marked not made for kids, and give Play its link.
+- **Not held by a standing check:** it needs a browser and Blender.
