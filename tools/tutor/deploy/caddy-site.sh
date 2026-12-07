@@ -14,7 +14,7 @@ NEW="$(mktemp /etc/caddy/Caddyfile.tutor.XXXXXX)"
 cp "$CADDY" "$NEW"
 cat >> "$NEW" <<'BLOCK'
 
-# The Immunity Wars AI tutor (docs/LOOK_PLAN.md §47, 7 December 2026): a page and a small service for
+# The Immunity Wars AI tutor (docs/LOOK_PLAN.md §48, 7 December 2026): a page and a small service for
 # our own demo machines, behind a Google sign-in for our own accounts. Not the app, not linked from it,
 # and not to be indexed. The global log filter at the top of this file strips visitors' addresses and
 # headers from every log Caddy writes; the service itself logs no question and no answer.

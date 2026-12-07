@@ -1,5 +1,5 @@
 /**
- * THE TUTOR'S SERVICE (docs/LOOK_PLAN.md §47). One small Node process on the game's server, beside
+ * THE TUTOR'S SERVICE (docs/LOOK_PLAN.md §48). One small Node process on the game's server, beside
  * the relay and touching nothing of it, listening only on 127.0.0.1 behind Caddy at its own
  * address. It serves the page, signs our own accounts in with Google (src/auth.ts), and sends a
  * signed-in operator's question to Claude with the game's knowledge, streaming the answer back.

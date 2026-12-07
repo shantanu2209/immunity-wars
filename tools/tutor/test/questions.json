@@ -1,5 +1,5 @@
 {
-  "$note": "The questions put to the tutor before a demo, each answer read by a person (docs/LOOK_PLAN.md §47). 'expect' is the tag the answer should begin with; 'why' says what the question tests.",
+  "$note": "The questions put to the tutor before a demo, each answer read by a person (docs/LOOK_PLAN.md §48). 'expect' is the tag the answer should begin with; 'why' says what the question tests.",
   "questions": [
     { "lang": "en", "q": "Explain the Rabies card.", "expect": "game", "why": "a disease card" },
     { "lang": "en", "q": "Explain the Monocyte card.", "expect": "game", "why": "a cell card" },

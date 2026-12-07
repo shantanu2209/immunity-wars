@@ -4435,7 +4435,74 @@ request's 17 checks had passed and been read.
   is untouched.
 - **Not checked on the live server:** a game played together, and a NET cast in a live game.
 
-## 47. Ruled 7 December 2026: an AI tutor for the stands, beside the game
+## 47. Ruled 7 December 2026: the store listing, from a review he had Gemini write
+
+**How it came.** He pasted a store listing overhaul written by Google's Gemini and asked that each
+point be weighed, that nothing be turned down without his agreement, and that the agreed list then
+be built. Each point was put to him with what it changes and a recommendation. He answered them by
+number, among them: *"its not oveclaim it is advertisemnt, has to be catchy"*, *"keep it 96 real
+diseases no one cares about the exact mix in the title page"*, *"He is 13 now but he was 12 when he
+made it. Ok to keep when he was 12."*, *"awards are all correct what gemini says"* and *"No
+game-strategy is correct, the physical version is a booard game, the digital one is a strategy
+game"*; then, to four last questions, *"1. Yes no ads 2. Ok make it students 3. Ok 4. Ok / please
+proceed"*.
+
+| Ruled | Done |
+|---|---|
+| The name, *Immunity Wars: Co-op Strategy* | Live 7 December |
+| The short description, *Team up as immune cells vs 96 real diseases! Free, no ads, offline play & co-op.* | Live 7 December |
+| Gemini's full description, with his changes: up to 14 friends; *completely safe for students*; *zero tracking* kept, read as no one's data followed and no pop-ups; the counts of play said in one line; antivenom *needed* because your own antibodies do not arrive in time; *7 Resident Organ Cells*; *96 Real Diseases*; the heading *Private by design*; designed *when he was 12*; Gemini's four awards | Live 7 December |
+| A Hindi listing, the same text in Hindi | Live 7 December: *इम्यूनिटी वॉर्स: सहयोगी रणनीति*, with the short and full description in the catalogue's register. Claude's translation, not read by a person |
+| Category Games, Strategy | Live 7 December, where it was Educational (§26). Tags: Board and Educational. Play's tags are genres only: there is no tag for playing together or offline |
+| Only the icon labelled as made with AI | Live 7 December. The feature graphic and every screenshot are drawn here and are not labelled |
+| **Captioned phone screenshots,** in English and in Hindi, with no scrollbar; *2 to 15 players* and *Plays offline. No accounts.* among the captions | **In Google's review since 7 December, about 21:00 IST.** Below |
+| A trailer of about 20 seconds, of real play: Claude makes it, he uploads it to YouTube marked not made for kids | Not made |
+| Ratings from real players at the stand, with no family batch and no reward | The stand's card, made 7 December (below) |
+| A share button: the system's share sheet and the `/play` link | With store build code 5 ([`TODO.md`](TODO.md)) |
+| Asking for a rating after a win, Android only, with Google's own review library | With store build code 5 |
+| The Play account's trader status | Already declared not a trader, read in Play Console |
+| R8, shrinking the Android app's code, measured | With store build code 5 |
+| A store listing experiment, and Play Integrity | Not now; on [`TODO.md`](TODO.md) for when they are relevant |
+
+### Built: the captioned screenshots
+
+`pnpm art:shots:captioned` (`tools/art-pipeline/store-captioned.ts`) draws the six phone pictures in
+each language: the web app built for the PC and served there, driven in headless Chrome at 360 by
+740, three device pixels to one, with the scrollbar hidden; and each screen set in a phone's frame
+on the kit's table with its caption over it, at 1080 by 1920.
+
+| | Its screen | Its caption, in English |
+|---|---|---|
+| 1 | The board, the Monocyte in hand | Defend 7 vital organs |
+| 2 | A room's lobby, a captain and one friend | Team up: 2 to 15 players |
+| 3 | The library's bacteria, with the seven cells above | 7 cells vs. 96 real diseases |
+| 4 | The lesson's first card | Learn step by step |
+| 5 | The title in English and in Hindi, side by side | Play in English & Hindi |
+| 6 | Settings | Plays offline. No accounts. |
+
+- **The captions are a file of their own,** `packages/android/store/captions.json`, both languages.
+  The tool refuses a caption with a dash or the word *free*: Play asks that screenshots carry no
+  price or promotional words.
+- **It refuses a picture drawn in the wrong face,** and a caption that runs past two lines.
+- **The lobby is a real room,** on a relay the tool starts on the PC and stops after; nothing is
+  sent to the game's server. Its two players' names are made up.
+- **What the app keeps** is set in each picture's own browser, with sound on and the text at 100%.
+  Nothing on any phone is read or changed.
+- **Not held by a standing check:** it needs a browser, so no gate runs it, as for `pnpm art:shots`.
+
+**In Play Console:** the English listing's six phone pictures replaced; the Hindi listing given its
+own six. Once the Hindi listing had pictures of its own it no longer showed the English listing's
+tablet ones, so the same twelve were attached to it, as it had before. The tablet pictures are not
+captioned.
+
+### The stand's card
+
+An A6 card for the stand, made on the PC and sent to him, not in the repository: the title's
+picture, *Liked the demo?*, a line asking for an honest review with Gemini's *works offline on the
+ride home*, and a QR code for `/play`, decoded again by a second reader before the card was sent. It offers no
+reward.
+
+## 48. Ruled 7 December 2026: an AI tutor for the stands, beside the game
 
 **How it came.** The session that works with Shantanu on the demos asked on 7 December for an AI
 tutor to show at the demo of 8 December and at the SBI Youth Ideathon finale of 16 December, hosted
@@ -4470,7 +4537,7 @@ words; what follows is how it is meant to work, so that he and Kartik can say so
    every other sentence, and reaches the tutor and the app with the next release.
 
 **Keeping a question's text is keeping something a child said,** which the hard rule on personal
-data does not yet allow: it needs its own ruling before it is built ([`TODO.md`](TODO.md) row 25).
+data does not yet allow: it needs its own ruling before it is built ([`TODO.md`](TODO.md) row 31).
 
 ### Built: `tools/tutor`
 

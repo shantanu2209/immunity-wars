@@ -188,16 +188,19 @@ totals in one file and nothing else. No identifier is made, kept or sent, and no
 before a yes (`packages/protocol/src/usage.ts`, `packages/server/src/counts.ts`,
 `packages/app/src/usage.ts`; `pnpm usage:walk` holds it against a real relay). That file is the one
 thing the relay writes. The Android app has the counts from the store build of 4 December,
-version 0.9 code 3, **sent to the closed test that morning by ruling and in Google's review**, with
-Play's Data safety form changed for them; Claude promotes it to production once it is approved
-(plan §45). **The game says it is not medical advice** (plan §44, 4 December): on About, at the head
+version 0.9 code 3, sent to the closed test that morning by ruling, with Play's Data safety form
+changed for them, and **in production since 6 December** (plan §45, §46). **The game says it is not medical advice** (plan §44, 4 December): on About, at the head
 of the disease library and on the rulebook's first page; **deployed to the web app the same day**
 and in that store build, its words not read by him. **A new card's words were in the phone's own
 font** from 24 November (`docs/FINDINGS.md` #135): fixed and deployed to the web app on 4 December;
-store code 3 still has it, and the next store build, on 9 or 10 December with transfusion malaria,
-carries the fix.
+store code 3 still has it, and the next store build, code 4 with rules 4.3.0, carries the fix.
+**The store listing was rewritten on 7 December 2026** (plan §47), from a review he had Gemini write
+and ruled point by point: the name *Immunity Wars: Co-op Strategy*, a Hindi listing, the Strategy
+category, only the icon labelled as made with AI, and captioned phone screenshots in both languages
+drawn by `pnpm art:shots:captioned` (`tools/art-pipeline/store-captioned.ts`, its captions in
+`packages/android/store/captions.json`). What it leaves for store build code 5 is on `docs/TODO.md`.
 
-**An AI tutor for the stands is deployed beside the game, 7 December 2026** (plan §47): a page and
+**An AI tutor for the stands is deployed beside the game, 7 December 2026** (plan §48): a page and
 a small service in `tools/tutor`, at an address of its own on the game's server, behind a Google
 sign-in for our own accounts only, typed by us for a visitor. It answers from the game's own text,
 in English and Hindi, through Claude. **It is not part of the app**, the app's `HelpProvider` is

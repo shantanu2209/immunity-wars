@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Chooses the model the tutor answers with, without a new release (docs/LOOK_PLAN.md §47):
+# Chooses the model the tutor answers with, without a new release (docs/LOOK_PLAN.md §48):
 #
 #   ssh -t deploy@<server address> sudo /usr/local/sbin/iw-tutor-model sonnet    # about half the cost
 #   ssh -t deploy@<server address> sudo /usr/local/sbin/iw-tutor-model opus      # the default

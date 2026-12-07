@@ -1,5 +1,5 @@
 /**
- * THE TUTOR'S INSTRUCTIONS, as ruled by Shantanu on 7 December 2026 (docs/LOOK_PLAN.md §47):
+ * THE TUTOR'S INSTRUCTIONS, as ruled by Shantanu on 7 December 2026 (docs/LOOK_PLAN.md §48):
  *
  *   - answers come from the game's own text, which wins over the printed texts;
  *   - a question the game does not cover is said to be for a later stage, and is then explained

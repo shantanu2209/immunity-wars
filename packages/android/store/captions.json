@@ -1,0 +1,34 @@
+{
+  "comment": "The store's captioned phone screenshots (ruled 7 December 2026, docs/LOOK_PLAN.md §47): one headline and one line under it for each, in each language of the listing. Drawn by pnpm art:shots:captioned. Play asks that screenshots carry no price or promotional words such as Free.",
+  "en": {
+    "1-board": { "head": "Defend 7 vital organs", "sub": "Real immunology is your strategy" },
+    "2-together": {
+      "head": "Team up: 2 to 15 players",
+      "sub": "Private room codes, zero strangers"
+    },
+    "3-diseases": {
+      "head": "7 cells vs. 96 real diseases",
+      "sub": "B-Cells, Monocytes, Killer T & more"
+    },
+    "4-learn": { "head": "Learn step by step", "sub": "Interactive lessons, no prior bio needed" },
+    "5-languages": { "head": "Play in English & Hindi", "sub": "Education without boundaries" },
+    "6-offline": {
+      "head": "Plays offline. No accounts.",
+      "sub": "Safe for students, zero logins, play anywhere"
+    }
+  },
+  "hi": {
+    "1-board": { "head": "7 ज़रूरी अंगों की रक्षा करें", "sub": "असली इम्यूनोलॉजी ही आपकी रणनीति है" },
+    "2-together": { "head": "मिलकर खेलें: 2 से 15 खिलाड़ी", "sub": "निजी कमरे के कोड, कोई अजनबी नहीं" },
+    "3-diseases": {
+      "head": "7 कोशिकाएँ बनाम 96 असली रोग",
+      "sub": "बी-सेल, मोनोसाइट, किलर टी-सेल और भी"
+    },
+    "4-learn": { "head": "कदम दर कदम सीखें", "sub": "इंटरैक्टिव पाठ, जीवविज्ञान पहले से ज़रूरी नहीं" },
+    "5-languages": { "head": "अंग्रेज़ी और हिन्दी में खेलें", "sub": "बिना सीमाओं की शिक्षा" },
+    "6-offline": {
+      "head": "ऑफ़लाइन चलता है। कोई खाता नहीं।",
+      "sub": "विद्यार्थियों के लिए सुरक्षित, बिना लॉगिन, कहीं भी खेलें"
+    }
+  }
+}
