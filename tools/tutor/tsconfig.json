@@ -1,0 +1,12 @@
+{
+  // The tutor's service and build script run on Node. Its page is plain HTML with its own script,
+  // written for the browser and not compiled.
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "lib": ["ES2022"],
+    "types": ["node"]
+  },
+  "include": ["*.ts", "src/**/*.ts"]
+}

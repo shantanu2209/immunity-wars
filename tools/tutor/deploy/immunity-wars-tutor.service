@@ -1,0 +1,33 @@
+# The Immunity Wars AI tutor (docs/LOOK_PLAN.md §48). Installed by tools/tutor/deploy/deploy.sh.
+# Listens on 127.0.0.1 only, behind Caddy. It may write nothing anywhere: no ReadWritePaths.
+[Unit]
+Description=The Immunity Wars AI tutor
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=iw-tutor
+Group=iw-tutor
+EnvironmentFile=/etc/immunity-wars/tutor.env
+EnvironmentFile=-/etc/immunity-wars/tutor-key.env
+EnvironmentFile=-/etc/immunity-wars/tutor-model.env
+Environment=NODE_ENV=production
+ExecStart=/usr/bin/node /opt/immunity-wars/tutor/current/server.mjs
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=yes
+LockPersonality=yes
+CapabilityBoundingSet=
+MemoryMax=192M
+
+[Install]
+WantedBy=multi-user.target

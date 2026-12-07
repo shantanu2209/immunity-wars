@@ -27,6 +27,9 @@ packages:
   # the dev shell and collects the page's own __iwMetrics. A workspace member so typecheck and
   # lint reach it — an instrument nobody typechecks is the known failure shape.
   - 'tools/perf'
+  # The AI tutor shown at demos (docs/LOOK_PLAN.md §47): a page and a small service on an address of
+  # its own beside the game. Not part of the app. A member so that typecheck and lint reach it.
+  - 'tools/tutor'
 
 # pnpm blocks dependency install scripts unless they are allow-listed, because a
 # postinstall script is arbitrary code execution at install time. esbuild is allowed
