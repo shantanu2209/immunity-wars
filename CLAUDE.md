@@ -154,7 +154,7 @@ takes no hidden pathogen and no malaria (`docs/DEVIATIONS.md` #17, `docs/FINDING
 transfusion malaria arrives in the blood with no liver stage (#18); **rules 4.3.0**. **Deployed 6 December,
 20:27 IST:** the relay and the app together, from `main` at `644d4a8`; the Android app follows with
 store build code 4.
-**The Hindi edition's screens are built, 24 November 2026** (plan §32, ruled for the SBI Youth
+**Eighteen more languages, translated by Claude and read by no native speaker, are built, 15 December 2026** (plan §51): ten Indian, and Spanish, French, Portuguese, Arabic, Swahili, Chinese, Japanese and Korean, each loaded when chosen, with Arabic and Urdu right to left. **The Hindi edition's screens are built, 24 November 2026** (plan §32, ruled for the SBI Youth
 Ideathon interview): the two catalogues, the names the content pack holds as data and a glossary,
 and the library's text, in `packages/content/src/i18n/hi/`, chosen from Settings; the engine still writes English and
 `packages/ui/src/engineText.ts` renders the Hindi for each line; reviewed through a sheet

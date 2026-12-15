@@ -66,7 +66,8 @@ export const COLOUR = {
 
 /** Sizes in rem, so the phone's own text size scales every one of them. 1rem is 16px at rest. */
 export const TYPE = {
-  family: "Nunito, 'Noto Sans Devanagari', 'Nirmala UI', system-ui, sans-serif",
+  family:
+    "Nunito, 'Noto Sans Devanagari', 'Noto Sans Bengali', 'Noto Sans Gurmukhi', 'Noto Sans Gujarati', 'Noto Sans Oriya', 'Noto Sans Tamil', 'Noto Sans Telugu', 'Noto Sans Kannada', 'Noto Sans Malayalam', 'Noto Sans Arabic', 'Nirmala UI', system-ui, sans-serif",
   /** The title of the game. */
   display: {
     fontSize: '2.5rem',

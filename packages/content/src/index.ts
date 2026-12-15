@@ -175,3 +175,11 @@ export {
   LABEL_SIDE,
   VW,
 } from './load.js';
+
+export {
+  LOCALE_INFO,
+  LAZY_LOCALES,
+  loadLocale,
+  type LocaleInfo,
+  type LoadedLocale,
+} from './locales.js';

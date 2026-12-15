@@ -13,8 +13,6 @@ import {
   CNAME,
   EVENTS,
   FAMILIES,
-  LIBRARY_I18N_HI,
-  NAMES_I18N_HI,
   ORGANS,
   RARE,
   REGION_LABEL,
@@ -24,16 +22,16 @@ import {
   UM,
 } from '@immunity-wars/content';
 
-import { currentLocale, t } from './i18n';
+import { currentLocale, localeCatalogues, t } from './i18n';
 
-const NAMES: Record<string, Record<string, string> | undefined> = { hi: NAMES_I18N_HI };
-const LIBRARY: Record<string, Record<string, string> | undefined> = { hi: LIBRARY_I18N_HI };
+const NAMES = (l: string): Record<string, string> | undefined => localeCatalogues(l)?.names;
+const LIBRARY = (l: string): Record<string, string> | undefined => localeCatalogues(l)?.library;
 
 /** The locale's word for a table's row, or the English the table holds. */
 export function localName(key: string, english: string): string {
   const l = currentLocale();
   if (l === 'en') return english;
-  return NAMES[l]?.[key] ?? english;
+  return NAMES(l)?.[key] ?? english;
 }
 
 /**
@@ -115,7 +113,7 @@ export const diseaseDisplayName = (disease: string): string =>
 export function libraryText(key: string, english: string): string {
   const l = currentLocale();
   if (l === 'en') return english;
-  return LIBRARY[l]?.[key] ?? english;
+  return LIBRARY(l)?.[key] ?? english;
 }
 
 /** A pathogen card's tier word: Common, Rare, Legendary. */
@@ -173,6 +171,21 @@ export function localiseEnglishNames(text: string): string {
       (_m, organ: string, step: string) => `${organ} की शाखा ${step}`,
     );
     out = out.replace(/^the bloodstream$/, 'रक्तधारा');
+  } else {
+    // The place phrases the engine composes, by the locale's own templates (`place.*`).
+    const names = NAMES(currentLocale()) ?? {};
+    const itself = names['place.itself'];
+    const branch = names['place.branch'];
+    const blood = names['place.bloodstream'];
+    if (itself)
+      out = out.replace(/^the (.+) itself$/, (_m, organ: string) =>
+        itself.replace('{organ}', organ),
+      );
+    if (branch)
+      out = out.replace(/^(.+) branch (\d+)$/, (_m, organ: string, step: string) =>
+        branch.replace('{organ}', organ).replace('{step}', step),
+      );
+    if (blood) out = out.replace(/^the bloodstream$/, blood);
   }
   for (const [english, local, pattern] of pairs) {
     if (out.includes(english)) out = out.replace(pattern, local);
@@ -186,7 +199,7 @@ function englishPairs(): [string, string, RegExp][] {
   const l = currentLocale();
   const cached = PAIRS_BY_LOCALE[l];
   if (cached) return cached;
-  const names = NAMES[l] ?? {};
+  const names = NAMES(l) ?? {};
   const out: [string, string][] = [];
   const add = (key: string, english: string): void => {
     const local = names[key];
