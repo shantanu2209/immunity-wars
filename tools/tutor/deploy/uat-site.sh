@@ -50,6 +50,13 @@ uat.immunity-wars.kartikchaudhary.com {
 	handle /signin {
 		reverse_proxy 127.0.0.1:8789
 	}
+	# The school pilot's class service (its own thread, 15 December 2026), behind the same gate.
+	handle /class* {
+		forward_auth 127.0.0.1:8789 {
+			uri /api/gate
+		}
+		reverse_proxy 127.0.0.1:8790
+	}
 	handle {
 		forward_auth 127.0.0.1:8789 {
 			uri /api/gate

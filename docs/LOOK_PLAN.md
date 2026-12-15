@@ -4701,6 +4701,7 @@ they give the tutor's provider no transport, so nothing of it is drawn there, an
 |---|---|
 | A pathogen's card and a cell's card, in play and in the library | *Ask the AI tutor about this*: the tutor opens on that card, with *Explain this card*, *Why does it work this way?* and *Quiz me* |
 | The game's menu, and the title | *Ask the AI tutor*: the tutor with no card, and three starting questions |
+| The game's messages | A tab of its own, *AI tutor*, beside the system messages: the same conversation as everywhere else, as he asked on 15 December (*"the tutor would be best as a chat"*) |
 | The tutor | A layer over the game, in the kit; its answers labelled as the standalone page's are; the AI notice, the privacy line and the medical notice under it. It asks in the language the game is shown in. Closing it forgets the conversation |
 
 - **The same tutor service answers** (tools/tutor): the same instructions, knowledge and model. It
@@ -4708,6 +4709,7 @@ they give the tutor's provider no transport, so nothing of it is drawn there, an
   signed-in operator's cookie, or a redirect to `/signin`), serves `/signin`, and accepts questions
   from the UAT address (`UAT_ORIGIN`). It accepts a language code beyond English and Hindi, and then
   translates from its English and Hindi knowledge.
+- **`/class`** on the UAT address is gated the same way and handed to a service on the server's port 8790, for the school pilot built in its own thread.
 - **The UAT build has no service worker** and names no version, so it sends no counts of play. It
   plays together through the public relay.
 - **Deploying:** the tutor first (`tools/tutor/deploy/deploy.sh`), then `tools/tutor/deploy/deploy-uat.sh`,

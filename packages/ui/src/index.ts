@@ -106,6 +106,7 @@ export { PauseSheet } from './panels/PauseSheet';
 export {
   TutorProvider,
   TutorAskButton,
+  TutorChat,
   useTutor,
   splitAnswer,
   type TutorTransport,

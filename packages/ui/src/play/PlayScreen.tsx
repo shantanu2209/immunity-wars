@@ -68,6 +68,7 @@ import { AntibodyPanel, type FamilyDetail, type FamilyRow } from '../panels/Anti
 import { ApTerms } from '../panels/ApTerms';
 import { TargetList } from '../panels/DockSheet';
 import { Drawer, type DrawerKind } from '../panels/Drawer';
+import { TutorChat, useTutor } from '../tutor/Tutor';
 import { SAY, TONE, pieceArt } from '../panels/onCard';
 import { ArrivalsGrid, ArrivalsNotes } from './Arrivals';
 import { beatsToPlay, spreadStory, type StoryLine } from './spreadStory';
@@ -1038,7 +1039,11 @@ export function PlayScreen({
     }),
   ];
   // Messages opens on the table's tab in a game played together: coordinating is what it is for.
-  const [chatTab, setChatTab] = useState<'system' | 'table'>(table !== null ? 'table' : 'system');
+  const [chatTab, setChatTab] = useState<'system' | 'table' | 'tutor'>(
+    table !== null ? 'table' : 'system',
+  );
+  // THE AI TUTOR'S TAB, in the UAT build alone (docs/LOOK_PLAN.md §49): null everywhere else.
+  const hasTutor = useTutor() !== null;
   useEffect(() => {
     if (tableRefusal !== null) setSaid(refusalText(tableRefusal.code, tableRefusal.detail));
   }, [tableRefusal]);
@@ -1704,11 +1709,14 @@ export function PlayScreen({
         // "What happened", are the first; the players' own chat is Phase 3's.
         <Drawer kind="log" onClose={() => setDrawer(null)}>
           <div role="tablist" style={{ display: 'flex', gap: 6, marginBottom: 6 }}>
-            {(table !== null && onSay !== null
-              ? (['table', 'system'] as const)
-              : (['system'] as const)
-            ).map((tab) => {
-              const on = (table === null || onSay === null ? 'system' : chatTab) === tab;
+            {[
+              ...(table !== null && onSay !== null ? (['table'] as const) : []),
+              'system' as const,
+              ...(hasTutor ? (['tutor'] as const) : []),
+            ].map((tab) => {
+              const shownTab =
+                chatTab === 'table' && (table === null || onSay === null) ? 'system' : chatTab;
+              const on = shownTab === tab;
               return (
                 <button
                   key={tab}
@@ -1729,12 +1737,20 @@ export function PlayScreen({
                     cursor: 'pointer',
                   }}
                 >
-                  {t(tab === 'table' ? 'chat.table' : 'chat.system')}
+                  {t(
+                    tab === 'table'
+                      ? 'chat.table'
+                      : tab === 'tutor'
+                        ? 'tutor.title'
+                        : 'chat.system',
+                  )}
                 </button>
               );
             })}
           </div>
-          {table !== null && onSay !== null && chatTab === 'table' ? (
+          {hasTutor && chatTab === 'tutor' ? (
+            <TutorChat />
+          ) : table !== null && onSay !== null && chatTab === 'table' ? (
             <TableMessages lines={tableLines} onSay={onSay} />
           ) : (
             <LiveLog store={frameStore} game={game} />
