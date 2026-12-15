@@ -222,3 +222,5 @@ export {
 // `@immunity-wars/ui/kit`, so that only the kit page pulls it in: exported from this file it rode
 // along in the chunk every player downloads (measured in the first build: the shared chunk carried
 // the kit's colours). It joins this file when the screens are built from it, at L4.
+export { ClassJoinScreen, type ClassJoinRefusal } from './school/ClassJoinScreen';
+export { ClassProjectorScreen, type ClassTotalsView } from './school/ClassProjectorScreen';

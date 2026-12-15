@@ -22,6 +22,8 @@ interface ImportMetaEnv {
   readonly VITE_RELAY_URL?: string;
   readonly VITE_APP_VERSION?: string;
   readonly VITE_COUNT_URL?: string;
+  /** The class service, for a development run of the school pilot (`classroom.ts`). */
+  readonly VITE_CLASS_URL?: string;
 }
 interface ImportMeta {
   readonly env: ImportMetaEnv;

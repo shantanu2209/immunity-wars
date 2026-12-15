@@ -17,6 +17,7 @@
     "build": "tsc -p tsconfig.json",
     "build:web": "vite build",
     "build:uat": "vite build --mode uat",
+    "build:school": "vite build --mode school",
     "preview": "vite preview --host --port 4173",
     "dev": "vite"
   },

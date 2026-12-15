@@ -4720,3 +4720,60 @@ they give the tutor's provider no transport, so nothing of it is drawn there, an
 - **Not held by `pnpm verify`:** the gate and the sign-in, which need the server. Unruled, and his to
   overrule: every sentence of the panel in both languages, where it is offered, and its three
   starting questions.
+
+## 50. Ruled 15 December 2026: a school class, on the test builds only
+
+**How it came.** For the SBI startup challenge's demo of 16 December, Shantanu asked for a school
+mode: a teacher opens a class with one code, students join from their phones, and a projector shows
+the class's progress live with no names. *"again not on the public app but in the private one"*.
+Two questions were put to him on cards, each with a recommendation, and he chose against both:
+
+| Put | Recommended | He chose |
+|---|---|---|
+| Live class totals: in memory only and gone after 3 hours, also kept afterwards, or none | In memory only | **"Also keep the totals afterwards"** |
+| Who joins at the demo, given the UAT build is behind our Google sign-in: our own signed-in phones, or any phone with a code | Our own phones | **"Open it to any phone with a code"** |
+
+**The first is a ruling under the hard rule on personal data,** which allowed only weekly totals of
+the counts of play: `CLAUDE.md` says so where the rule is.
+
+### What a class is
+
+Seven numbers and three more: how many phones joined, how many finished each chapter of the lesson,
+how many games alone were won and how many lost. Nothing else exists anywhere: no row for a student,
+no name, no device id, no time of any event. One event is one key from a fixed list and nothing
+beside it, exactly as an increment of the counts of play is (`packages/protocol/src/classroom.ts`).
+So the projector cannot show who did what, because nothing knows.
+
+- **Open:** in memory, for at most 3 hours, ended early by the teacher with the key only the
+  teacher's phone was given.
+- **Ended:** its final totals and the day it opened are written under its code to one file, kept 90
+  days, and shown again by typing the code. Never the key, an address or a time finer than the day.
+- **Chapters done before joining** are the phone's past, not the class's work, and are not sent; a
+  chapter played again is told to the class once.
+
+### Where it runs
+
+| Part | Where | Who reaches it |
+|---|---|---|
+| **The class service** | `packages/server/src/classes.ts`, its own process on 127.0.0.1:8790 (`immunity-wars-classes.service`). **Not the relay:** the public relay's process is not touched | Only through Caddy |
+| **The teacher:** opening, the projector, ending, an earlier class | The UAT build (`vite build --mode uat`), *School class*, then *Teach a class*; `/class*` there goes to the service | Behind the Google sign-in |
+| **The students:** joining, then playing as always | The student build (`vite build --mode school`: no tutor, cannot open a class) at **class.immunity-wars.kartikchaudhary.com** | **Any phone**, by his ruling. Of the service, only GET and POST on `/class/<code>` are reachable there |
+| The public app, the Android app, the relay | Unchanged: they have no class address, and nothing of a class is in their builds | |
+
+Deployed by `tools/school/deploy/deploy-school.sh` after the UAT build; it needs a DNS record for
+`class.immunity-wars` first.
+
+### Seen, on the PC, in headless Chrome
+
+A teacher on the UAT build and three phones on the student build, against the class service on the
+PC: the class opened with a code; a wrong code was refused; each phone joined, and a reload kept it
+joined; the student build offered no *Teach a class*; the projector read 3 joined, the chapters and
+the games as they were sent; ending it showed its final totals. The public web build carries none of
+it. **Not seen:** a chapter or a game finished by playing (held by `classroom.test.ts`, the wiring
+read), the live server, a phone.
+
+**Controls, each fired:** `class-chapter-told-once`, `class-event-is-only-a-key`,
+`class-kept-holds-no-key`.
+
+**Unruled, and his to overrule:** every sentence of the two screens in both languages; that a game
+played together is not told to a class; 3 hours and 90 days.

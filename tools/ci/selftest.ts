@@ -1290,6 +1290,39 @@ const CONTROLS: readonly Control[] = [
     expect: 'AN INCREMENT WAS ACCEPTED WITH SOMETHING BESIDE ITS KEY',
   },
   {
+    id: 'class-chapter-told-once',
+    why: 'The school pilot (docs/LOOK_PLAN.md §50): a student\u2019s phone tells its class of each chapter once, so a chapter played again does not count the class twice. With the check of what was already told taken out, the device\u2019s test must FAIL on the chapter sent again.',
+    file: 'packages/app/src/classroom.ts',
+    mutate: (t) =>
+      t.replace('if (k === null || m.sent.includes(n)) continue;', 'if (k === null) continue;'),
+    gate: 'pnpm --filter @immunity-wars/app exec vitest run src/classroom.test.ts',
+    expect: 'sends joining, then each chapter once, and each game',
+  },
+  {
+    id: 'class-event-is-only-a-key',
+    why: 'The same, on the wire: one event is one key and nothing beside it, so a name cannot ride along to a class. With the event read loosely, the class service\u2019s test must FAIL, accepting an event that carries a name.',
+    file: 'packages/protocol/src/classroom.ts',
+    mutate: (t) =>
+      t.replace(
+        'const EventSchema = z.strictObject({ k: z.string().refine(isClassEvent) });',
+        'const EventSchema = z.object({ k: z.string().refine(isClassEvent) });',
+      ),
+    gate: 'pnpm --filter @immunity-wars/server exec vitest run src/classes.test.ts',
+    expect: 'opens, counts, shows and ends a class',
+  },
+  {
+    id: 'class-kept-holds-no-key',
+    why: 'The same, on the server: what is kept of an ended class is its final totals and the day, never the key that ended it. With the key written beside the totals, the class service\u2019s test must FAIL saying the key is in the file.',
+    file: 'packages/server/src/classes.ts',
+    mutate: (t) =>
+      t.replace(
+        'totals: { ...c.totals, open: false },',
+        'totals: { ...c.totals, open: false, key: c.key } as ClassTotals,',
+      ),
+    gate: 'pnpm --filter @immunity-wars/server exec vitest run src/classes.test.ts',
+    expect: 'is ended only with its key, and its final totals are kept, without the key',
+  },
+  {
     id: 'usage-band-hides-the-number',
     why: 'The same: repeat play is measured with no identifier, by sending only which of four bands a device’s game falls in. The number itself, sent game after game, would tell one device’s increments from another’s. With the key built from the number, the protocol’s test must FAIL saying the number is on the wire.',
     file: 'packages/protocol/src/usage.ts',
