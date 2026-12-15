@@ -40,6 +40,7 @@ import {
   logLinesOf,
   ChaptersScreen,
   PauseSheet,
+  TutorProvider,
   PlayScreen,
   ResultScreen,
   SaveFailedNotice,
@@ -98,6 +99,9 @@ import {
   whenNewerWaits,
 } from './serviceWorker';
 import { STORE_LINK } from './storeLink';
+import { TUTOR_BUILD, fetchTutor } from './tutor';
+
+const TUTOR = TUTOR_BUILD ? fetchTutor() : null;
 
 const SAVE_ID = 'autosave';
 /** The Settings switch for the counts of play: never asked reads as off. */
@@ -354,7 +358,8 @@ function App({
   // Web builds only: the Android app has no service worker, and its updates come from the store.
   const [newerReady, setNewerReady] = useState(false);
   useEffect(() => {
-    if (import.meta.env.MODE === 'android' || !import.meta.env.PROD) return undefined;
+    if (import.meta.env.MODE === 'android' || TUTOR_BUILD || !import.meta.env.PROD)
+      return undefined;
     const container = browserUpdates();
     void newerIsWaiting(container).then((waiting) => {
       if (waiting) setNewerReady(true);
@@ -1047,7 +1052,9 @@ function App({
         if (screen.name === 'play') setPaused(true);
       }}
     >
-      {renderScreen()}
+      {/* THE AI TUTOR, in the UAT build alone (docs/LOOK_PLAN.md §49): elsewhere no provider is
+          given a transport, and nothing of it is drawn. */}
+      <TutorProvider transport={TUTOR}>{renderScreen()}</TutorProvider>
     </NavHost>
   );
 }
@@ -1151,8 +1158,12 @@ if (el) {
 // comparison the build can decide, so that in the shell's build the call is not there at all:
 // src/shell-build.test.ts reads the built scripts for it.
 if (import.meta.env.MODE !== 'android') {
-  startServiceWorker(import.meta.env.PROD);
-  // AND IT LOOKS FOR A NEWER VERSION ITSELF (FINDINGS #126): when it starts, when it comes back to
-  // the screen, and every half hour. The title takes what it finds; nothing here reloads.
-  if (import.meta.env.PROD) lookForNewer(browserUpdates(), document);
+  // NOR IN THE UAT BUILD (docs/LOOK_PLAN.md §49): it is served behind a sign-in, for demos, and a
+  // worker answering from its store would keep the old build after the sign-in had lapsed.
+  if (!TUTOR_BUILD) {
+    startServiceWorker(import.meta.env.PROD);
+    // AND IT LOOKS FOR A NEWER VERSION ITSELF (FINDINGS #126): when it starts, when it comes back
+    // to the screen, and every half hour. The title takes what it finds; nothing here reloads.
+    if (import.meta.env.PROD) lookForNewer(browserUpdates(), document);
+  }
 }

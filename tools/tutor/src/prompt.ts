@@ -12,7 +12,8 @@
  * after it, in a block of its own, so switching language does not break the cache.
  */
 
-export type Lang = 'en' | 'hi';
+/** A language code from LANGUAGES, below; 'en' and 'hi' have the knowledge in their own words. */
+export type Lang = string;
 
 export const TAGS = ['game', 'beyond', 'medical', 'other'] as const;
 export type Tag = (typeof TAGS)[number];
@@ -66,8 +67,47 @@ Begin every answer with exactly one tag on a line of its own, then the answer on
 `;
 }
 
+/**
+ * The languages a page may ask in. The standalone page offers English and Hindi; the game's UAT build
+ * (docs/LOOK_PLAN.md §49) asks in whatever language the game is shown in. The knowledge is in
+ * English and Hindi, so in any other language the tutor translates from it.
+ */
+export const LANGUAGES: Readonly<Record<string, string>> = {
+  en: 'English',
+  hi: 'Hindi',
+  bn: 'Bengali',
+  mr: 'Marathi',
+  te: 'Telugu',
+  ta: 'Tamil',
+  gu: 'Gujarati',
+  kn: 'Kannada',
+  ml: 'Malayalam',
+  pa: 'Punjabi',
+  or: 'Odia',
+  as: 'Assamese',
+  ur: 'Urdu',
+  es: 'Spanish',
+  fr: 'French',
+  de: 'German',
+  pt: 'Portuguese',
+  ar: 'Arabic',
+  zh: 'Chinese (Simplified)',
+  ja: 'Japanese',
+  ru: 'Russian',
+  id: 'Indonesian',
+  sw: 'Swahili',
+};
+
+/** A page's language code, or English for anything not on the list. */
+export function langOf(value: unknown): Lang {
+  return typeof value === 'string' && Object.hasOwn(LANGUAGES, value) ? value : 'en';
+}
+
 export function languageLine(lang: Lang): string {
-  return lang === 'hi'
-    ? 'This conversation is set to Hindi: answer in Hindi, whatever language the question is typed in.'
-    : 'This conversation is set to English: answer in English, unless the question is typed in Hindi, then answer in Hindi.';
+  if (lang === 'hi')
+    return 'This conversation is set to Hindi: answer in Hindi, whatever language the question is typed in.';
+  if (lang === 'en' || !Object.hasOwn(LANGUAGES, lang))
+    return 'This conversation is set to English: answer in English, unless the question is typed in Hindi, then answer in Hindi.';
+  const name = LANGUAGES[lang];
+  return `This conversation is set to ${name}: answer in ${name}, whatever language the question is typed in. Translate from the game's knowledge, keeping the class codes (ENV, NAK, EXB, ICB, TOX, EUK) and AP as they are. The tag on the first line stays in English, in square brackets, exactly as above.`;
 }

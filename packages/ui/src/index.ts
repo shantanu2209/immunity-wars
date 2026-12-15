@@ -103,6 +103,16 @@ export {
 } from './play/planning';
 export { invaderNowLine } from './panels/invaderNow';
 export { PauseSheet } from './panels/PauseSheet';
+export {
+  TutorProvider,
+  TutorAskButton,
+  useTutor,
+  splitAnswer,
+  type TutorTransport,
+  type TutorTurn,
+  type TutorOutcome,
+  type TutorSubject,
+} from './tutor/Tutor';
 export { UpdateDot, updatesComeFromTheStore } from './panels/UpdateNow';
 export { PlayScreen, type PlaySessionLike, type PlayControlsCtx } from './play/PlayScreen';
 export { TitleScreen, type SaveSummary } from './screens/TitleScreen';

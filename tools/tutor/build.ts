@@ -92,6 +92,12 @@ writeFileSync(
     .replace('__MEDICAL_HI__', () => hi['medical.body'] ?? ''),
 );
 
+// The sign-in page of the UAT build of the game (docs/LOOK_PLAN.md §49), as it is.
+writeFileSync(
+  join(DIST, 'site', 'signin.html'),
+  readFileSync(join(HERE, 'page', 'signin.html'), 'utf8'),
+);
+
 await build({
   entryPoints: [join(HERE, 'src', 'server.ts')],
   outfile: join(DIST, 'server.mjs'),

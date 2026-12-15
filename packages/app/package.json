@@ -16,6 +16,7 @@
     "test": "vitest run --passWithNoTests",
     "build": "tsc -p tsconfig.json",
     "build:web": "vite build",
+    "build:uat": "vite build --mode uat",
     "preview": "vite preview --host --port 4173",
     "dev": "vite"
   },

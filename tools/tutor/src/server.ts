@@ -29,7 +29,7 @@ import {
   verifyGoogleCredential,
   type AuthConfig,
 } from './auth.ts';
-import { languageLine, rules, type Lang } from './prompt.ts';
+import { langOf, languageLine, rules, type Lang } from './prompt.ts';
 import { checkConversation, type Turn } from './conversation.ts';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -66,6 +66,7 @@ interface Built {
 
 const built = JSON.parse(readFileSync(join(HERE, 'knowledge.json'), 'utf8')) as Built;
 const page = readFileSync(join(HERE, 'site', 'index.html'));
+const signInPage = readFileSync(join(HERE, 'site', 'signin.html'));
 const SYSTEM = `${rules(built.medical)}${built.english}\n\n# THE GAME'S KNOWLEDGE IN HINDI\n${built.hindi}`;
 
 function fail(message: string): never {
@@ -141,9 +142,18 @@ function who(req: IncomingMessage): string | null {
   return LOCAL ? 'local test' : readSession(auth, req);
 }
 
-/** A request that changes something must come from the tutor's own page. */
+/**
+ * THE UAT BUILD OF THE GAME (docs/LOOK_PLAN.md §49): served at an address of its own, whose `/api/`
+ * and `/signin` Caddy hands to this service, and whose every other request Caddy lets through only
+ * when `/api/gate` says the cookie is a signed-in operator's. Unset, there is no such address.
+ */
+const uatOrigin = LOCAL ? null : (process.env.UAT_ORIGIN?.trim() ?? null) || null;
+
+/** A request that changes something must come from the tutor's own page, or the UAT game's. */
 function sameOrigin(req: IncomingMessage): boolean {
-  return req.headers.origin === publicOrigin;
+  return (
+    req.headers.origin === publicOrigin || (uatOrigin !== null && req.headers.origin === uatOrigin)
+  );
 }
 
 function allowedNow(email: string, now = Date.now()): boolean {
@@ -174,7 +184,7 @@ async function ask(req: IncomingMessage, res: ServerResponse, email: string): Pr
     return send(res, 400, { error: 'Bad request' });
   }
   const shape = body as { lang?: unknown; messages?: unknown };
-  const lang: Lang = shape.lang === 'hi' ? 'hi' : 'en';
+  const lang: Lang = langOf(shape.lang);
   const checked = checkConversation(shape.messages);
   if (typeof checked === 'string') return send(res, 400, { error: checked });
   if (!allowedNow(email)) return send(res, 429, { error: 'Too many questions this hour.' });
@@ -218,7 +228,7 @@ async function ask(req: IncomingMessage, res: ServerResponse, email: string): Pr
     usage.output += final.usage.output_tokens;
     if (final.stop_reason === 'refusal') {
       usage.refusals += 1;
-      if (!wrote) res.write(`[other]\n${built.refused[lang]}`);
+      if (!wrote) res.write(`[other]\n${built.refused[lang === 'hi' ? 'hi' : 'en']}`);
     }
   } catch (error) {
     usage.errors += 1;
@@ -270,6 +280,25 @@ const server = createServer((req, res) => {
       'X-Content-Type-Options': 'nosniff',
     });
     res.end(page);
+    return;
+  }
+  if (path === '/signin' && method === 'GET') {
+    res.writeHead(200, {
+      'Content-Type': 'text/html; charset=utf-8',
+      'Cache-Control': 'no-cache',
+      'X-Robots-Tag': 'noindex, nofollow',
+      'Referrer-Policy': 'no-referrer',
+      'X-Content-Type-Options': 'nosniff',
+    });
+    res.end(signInPage);
+    return;
+  }
+  // THE GATE CADDY ASKS before it serves any file of the UAT game: yes for a signed-in operator,
+  // and otherwise the way to the sign-in page, which Caddy passes on to the browser as it is.
+  if (path === '/api/gate' && method === 'GET') {
+    if (who(req)) return send(res, 204, null);
+    res.writeHead(302, { Location: '/signin', 'Cache-Control': 'no-store' });
+    res.end();
     return;
   }
   if (path === '/api/health' && method === 'GET')
