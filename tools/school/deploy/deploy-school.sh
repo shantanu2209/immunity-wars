@@ -67,7 +67,10 @@ rm -f /tmp/school.tgz /tmp/classes.mjs /tmp/school-site.sh /tmp/immunity-wars-cl
 ls -1dt "$BASE"/releases/* | tail -n +4 | xargs -r rm -rf
 sleep 1
 echo "class service (want 404 for no such class): $(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8790/class/AAAAAA)"
-N=class.immunity-wars.kartikchaudhary.com
-echo "opening a class from the open address (want 404): $(curl -sk -o /dev/null -w '%{http_code}' -X POST --resolve "$N:443:127.0.0.1" "https://$N/class" || echo unreachable)"
 REMOTE
+# Asked from here and not from the server: on 15 December the same request made on the server, to
+# its own address, got no answer at all ("000"), while from the PC it got the 404.
+N=class.immunity-wars.kartikchaudhary.com
+echo "the open address answers (want 200): $(curl -s -o /dev/null -w '%{http_code}' "https://$N/" || echo unreachable)"
+echo "opening a class from the open address (want 404): $(curl -s -o /dev/null -w '%{http_code}' -X POST "https://$N/class" || echo unreachable)"
 echo "Deployed ${VERSION}: https://class.immunity-wars.kartikchaudhary.com, and /class on the UAT address"
