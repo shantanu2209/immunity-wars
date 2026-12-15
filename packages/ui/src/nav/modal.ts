@@ -44,23 +44,65 @@ export function useModal(ref: RefObject<HTMLElement | null>, active = true): voi
   useEffect(() => {
     const layer = ref.current;
     if (!active || !layer || typeof document === 'undefined') return undefined;
-    const made: HTMLElement[] = [];
-    let node: HTMLElement = layer;
-    while (node.parentElement && node !== document.body) {
-      for (const beside of Array.from(node.parentElement.children)) {
-        if (beside === node || !(beside instanceof HTMLElement)) continue;
-        // What is already inert is some other layer's doing, and stays that layer's to undo.
-        if (beside.inert || beside.hasAttribute(MODAL_KEEP)) continue;
-        beside.inert = true;
-        made.push(beside);
-      }
-      node = node.parentElement;
-    }
+    let made = inertOutside(layer, document.body);
+    // The floating close is drawn a moment after the layer opens, when the host has heard of the
+    // layer. If it arrives inside something already made inert, it is taken out of it.
+    const keepArrived = (added: Node): boolean =>
+      added instanceof Element &&
+      (added.hasAttribute(MODAL_KEEP) || added.querySelector(`[${MODAL_KEEP}]`) !== null);
+    const watch = new MutationObserver((changes) => {
+      if (!changes.some((c) => Array.from(c.addedNodes).some(keepArrived))) return;
+      for (const el of made) el.inert = false;
+      made = inertOutside(layer, document.body);
+    });
+    watch.observe(document.body, { childList: true, subtree: true });
     const before = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     layer.focus({ preventScroll: true });
     return () => {
+      watch.disconnect();
       for (const el of made) el.inert = false;
       if (before?.isConnected === true) before.focus({ preventScroll: true });
     };
   }, [ref, active]);
+}
+
+/** What `inertOutside` needs of an element: so it is tested on plain objects, with no page. */
+export interface ModalNode {
+  inert?: boolean;
+  readonly parentElement: object | null;
+  readonly children: ArrayLike<object>;
+  hasAttribute(name: string): boolean;
+  querySelector(selector: string): unknown;
+}
+
+/**
+ * Makes inert everything outside `layer`, up to `top`, and returns what it made inert.
+ *
+ * A kept element (the floating close) may sit deep inside something beside the layer: a layer
+ * drawn into the page's body, as the AI tutor is, has the whole app beside it, and the close is
+ * inside the app. Making the app inert would make the close inert with it, since inert is inherited,
+ * and the layer could not be shut (15 December 2026, on the UAT build). So what holds a kept element
+ * is gone into, and only its other parts are made inert.
+ */
+export function inertOutside<N extends ModalNode>(layer: N, top: N): N[] {
+  const made: N[] = [];
+  const quieten = (el: N): void => {
+    // What is already inert is some other layer's doing, and stays that layer's to undo.
+    if (el.inert === true || el.hasAttribute(MODAL_KEEP)) return;
+    if (el.querySelector(`[${MODAL_KEEP}]`) !== null) {
+      for (const child of Array.from(el.children as ArrayLike<N>)) quieten(child);
+      return;
+    }
+    el.inert = true;
+    made.push(el);
+  };
+  let node: N = layer;
+  while (node.parentElement && node !== top) {
+    const parent = node.parentElement as N;
+    for (const beside of Array.from(parent.children as ArrayLike<N>)) {
+      if (beside !== node) quieten(beside);
+    }
+    node = parent;
+  }
+  return made;
 }
