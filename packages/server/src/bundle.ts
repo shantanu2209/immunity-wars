@@ -16,9 +16,9 @@ import { build } from 'esbuild';
 
 const HERE = fileURLToPath(new URL('.', import.meta.url));
 
-export async function bundle(outfile: string): Promise<void> {
+export async function bundle(outfile: string, entry = 'main.ts'): Promise<void> {
   await build({
-    entryPoints: [resolve(HERE, 'main.ts')],
+    entryPoints: [resolve(HERE, entry)],
     outfile,
     bundle: true,
     platform: 'node',
@@ -39,7 +39,9 @@ export async function bundle(outfile: string): Promise<void> {
 }
 
 if (process.argv[1] !== undefined && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const out = resolve(HERE, '..', 'dist', 'relay.mjs');
-  await bundle(out);
+  // `--classes`: the school pilot's class service (`classes.ts`), on the private test build only.
+  const classes = process.argv.includes('--classes');
+  const out = resolve(HERE, '..', 'dist', classes ? 'classes.mjs' : 'relay.mjs');
+  await bundle(out, classes ? 'classes-main.ts' : 'main.ts');
   console.log(`bundled ${out}`);
 }

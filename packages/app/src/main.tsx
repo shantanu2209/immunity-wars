@@ -46,6 +46,8 @@ import {
   SaveFailedNotice,
   SettingsScreen,
   TitleScreen,
+  ClassJoinScreen,
+  type ClassJoinRefusal,
   UsageAsk,
   TogetherScreen,
   UpdateDot,
@@ -99,9 +101,13 @@ import {
   whenNewerWaits,
 } from './serviceWorker';
 import { STORE_LINK } from './storeLink';
+import { ClassProjector } from './classProjector';
+import { CLASS_BUILD, CLASS_TEACHER, CLASS_URL, Classroom, type JoinOutcome } from './classroom';
 import { TUTOR_BUILD, fetchTutor } from './tutor';
 
 const TUTOR = TUTOR_BUILD ? fetchTutor() : null;
+/** THE SCHOOL PILOT (15 December 2026): on the test builds only; `classroom.ts` says what it sends. */
+const CLASSROOM = CLASS_URL !== null ? new Classroom(CLASS_URL, browserStore()) : null;
 
 const SAVE_ID = 'autosave';
 /** The Settings switch for the counts of play: never asked reads as off. */
@@ -217,7 +223,10 @@ type Screen =
   | { name: 'together'; rejoin: boolean }
   /** The room before its game starts. A base, like Play, and the back gesture there does nothing:
    *  leaving a room is a decision made with its own button, never a gesture made by accident. */
-  | { name: 'lobby' };
+  | { name: 'lobby' }
+  /** THE SCHOOL PILOT: joining a class, and the teacher's projector. Test builds only. */
+  | { name: 'class' }
+  | { name: 'classProjector' };
 
 function organDisplayName(o: string): string {
   return String((ORGANS as Record<string, { name?: unknown }>)[o]?.name ?? o);
@@ -358,7 +367,7 @@ function App({
   // Web builds only: the Android app has no service worker, and its updates come from the store.
   const [newerReady, setNewerReady] = useState(false);
   useEffect(() => {
-    if (import.meta.env.MODE === 'android' || TUTOR_BUILD || !import.meta.env.PROD)
+    if (import.meta.env.MODE === 'android' || TUTOR_BUILD || CLASS_BUILD || !import.meta.env.PROD)
       return undefined;
     const container = browserUpdates();
     void newerIsWaiting(container).then((waiting) => {
@@ -401,6 +410,9 @@ function App({
    * done; the game is played to it again on the lesson's dice, since a game on rails is not saved.
    */
   const [chaptersDone, setChaptersDone] = useState(initialChaptersDone);
+  const [classMember, setClassMember] = useState(CLASSROOM?.member ?? null);
+  const [classBusy, setClassBusy] = useState(false);
+  const [classRefusal, setClassRefusal] = useState<ClassJoinRefusal | null>(null);
   const [guideStart, setGuideStart] = useState(resumeAt(LESSON, 0));
   const startGuided = (from = 0): void => {
     const c = Math.max(0, Math.min(from, LESSON.chapters.length - 1));
@@ -439,6 +451,7 @@ function App({
     setChaptersDone((was) => Math.max(was, n));
     // The most ever done, which the store has just been told: a chapter played again counts nothing.
     usage.chapters(readChaptersDone(prefStore));
+    void CLASSROOM?.chapters(readChaptersDone(prefStore));
   };
   /**
    * THE PLAYER'S ANSWER about the counts of play, from the question or from Settings. A yes tallies
@@ -682,6 +695,8 @@ function App({
       difficulty: difficultyRef.current,
       won: resultOf(finalView).won,
     });
+    // A class is told of a game played alone: a game together is a room's, not one student's.
+    if (!together) void CLASSROOM?.game(resultOf(finalView).won);
     if (!together) {
       void storage.delete(SAVE_ID).catch(() => undefined);
       setSave(null);
@@ -811,6 +826,32 @@ function App({
     if (!underPlay && screen.name === 'settings') return settingsScreen(false);
     if (!underPlay && screen.name === 'library') return libraryScreen(screen.view);
     if (!underPlay && screen.name === 'help') return helpScreen(screen.section);
+    if (screen.name === 'class' && CLASSROOM) {
+      return (
+        <ClassJoinScreen
+          member={classMember}
+          busy={classBusy}
+          refusal={classRefusal}
+          onJoin={(code) => {
+            setClassBusy(true);
+            setClassRefusal(null);
+            void CLASSROOM.join(code, readChaptersDone(prefStore)).then((got: JoinOutcome) => {
+              setClassBusy(false);
+              setClassMember(CLASSROOM.member);
+              if (got !== 'joined') setClassRefusal(got);
+            });
+          }}
+          onLeave={() => {
+            CLASSROOM.leave();
+            setClassMember(null);
+          }}
+          onTeach={CLASS_TEACHER ? () => nav.push({ name: 'classProjector' }) : null}
+        />
+      );
+    }
+    if (screen.name === 'classProjector' && CLASSROOM) {
+      return <ClassProjector classroom={CLASSROOM} chapters={LESSON.chapters} />;
+    }
     if (screen.name === 'about')
       return <AboutScreen version={APP_VERSION} onUpdate={newerReady ? update : null} />;
 
@@ -826,6 +867,7 @@ function App({
             onLearn={() => nav.push({ name: 'chapters' })}
             learnFirst={!played}
             onTogether={openTogether}
+            onClass={CLASSROOM ? () => nav.push({ name: 'class' }) : null}
             rejoin={roomRef.current === null && rejoin !== null ? { code: rejoin.code } : null}
             onRejoin={openRejoin}
             onSettings={() => nav.push({ name: 'settings' })}
@@ -1160,7 +1202,7 @@ if (el) {
 if (import.meta.env.MODE !== 'android') {
   // NOR IN THE UAT BUILD (docs/LOOK_PLAN.md §49): it is served behind a sign-in, for demos, and a
   // worker answering from its store would keep the old build after the sign-in had lapsed.
-  if (!TUTOR_BUILD) {
+  if (!TUTOR_BUILD && !CLASS_BUILD) {
     startServiceWorker(import.meta.env.PROD);
     // AND IT LOOKS FOR A NEWER VERSION ITSELF (FINDINGS #126): when it starts, when it comes back
     // to the screen, and every half hour. The title takes what it finds; nothing here reloads.

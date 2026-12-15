@@ -68,3 +68,26 @@ export {
   type UsageMode,
   type UsageTotals,
 } from './usage.js';
+
+export {
+  CLASS_BODY_LIMIT,
+  CLASS_CODE,
+  CLASS_EVENTS,
+  CLASS_KEPT_MS,
+  CLASS_LIFETIME_MS,
+  CLASS_PATH,
+  ClassOpenedSchema,
+  addClassEvent,
+  decodeClassEvent,
+  decodeClassOpened,
+  decodeClassTotals,
+  decodeKeptClasses,
+  emptyClassTotals,
+  encodeClassEvent,
+  encodeKeptClasses,
+  isClassEvent,
+  type ClassEvent,
+  type ClassOpened,
+  type ClassTotals,
+  type KeptClass,
+} from './classroom.js';

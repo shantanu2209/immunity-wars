@@ -1,0 +1,36 @@
+# The Immunity Wars school pilot's class service (docs/LOOK_PLAN.md §50; packages/server/src/classes.ts).
+# Installed by tools/school/deploy/deploy-school.sh. Not the relay: the public relay is not touched.
+# Listens on 127.0.0.1 only, behind Caddy. Writes one file: the ended classes' final totals.
+[Unit]
+Description=The Immunity Wars school pilot's classes
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+DynamicUser=yes
+StateDirectory=immunity-wars-classes
+StateDirectoryMode=0700
+Environment=NODE_ENV=production
+Environment=PORT=8790
+Environment=HOST=127.0.0.1
+Environment=TRUST_PROXY=1
+Environment=CLASSES_FILE=/var/lib/immunity-wars-classes/kept.json
+ExecStart=/usr/bin/node /opt/immunity-wars/classes/current/classes.mjs
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=yes
+LockPersonality=yes
+CapabilityBoundingSet=
+MemoryMax=128M
+
+[Install]
+WantedBy=multi-user.target

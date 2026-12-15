@@ -103,14 +103,20 @@ const SHELL_MODE = 'android';
  * no developer's page. It names no version, so it sends no counts of play (`main.tsx`).
  */
 const UAT_MODE = 'uat';
+/**
+ * THE SCHOOL PILOT'S STUDENT BUILD (`vite build --mode school`, 15 December 2026): served open at the
+ * class address so students' phones can join a class with no sign-in. As the UAT build: no worker, no
+ * developer's page, no version. It has no tutor (`tutor.ts` reads the mode) and cannot open a class.
+ */
+const SCHOOL_MODE = 'school';
 const STORE_BUILD = process.env['IW_STORE_BUILD'] === '1';
 
 export default defineConfig(({ mode }) => ({
-  plugins: mode === SHELL_MODE || mode === UAT_MODE ? [] : [webWorker()],
+  plugins: mode === SHELL_MODE || mode === UAT_MODE || mode === SCHOOL_MODE ? [] : [webWorker()],
   build: {
     rollupOptions: {
       input:
-        mode === UAT_MODE
+        mode === UAT_MODE || mode === SCHOOL_MODE
           ? { main: resolve(HERE, 'index.html') }
           : mode === SHELL_MODE
             ? {

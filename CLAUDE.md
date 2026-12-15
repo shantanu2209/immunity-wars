@@ -233,6 +233,10 @@ No API keys or secrets, ever.
   §43): The counts of play are inside this rule and are the whole of what may be measured: single
   increments from a fixed list, weekly totals, for a player who says yes. Anything that tells one
   device from another, any time finer than a week, or any third-party kit needs a new ruling.
+  *Ruled 15 December 2026* (`docs/LOOK_PLAN.md` §50): the school pilot's class is the one such
+  ruling. A class keeps only its totals (phones joined, chapters finished, games won and lost),
+  live while it is open and kept by its code after it ends; one event is one key from a fixed list;
+  on the test builds only, never the public app or relay.
 - **No strangers, no matchmaking.** Private code-joined rooms only. Do not build public
   matchmaking, ban lists, or moderation systems in v1.
 

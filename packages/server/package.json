@@ -16,7 +16,9 @@
     "test": "vitest run --passWithNoTests",
     "build": "tsc -p tsconfig.json",
     "relay": "tsx src/main.ts",
-    "bundle": "tsx src/bundle.ts"
+    "bundle": "tsx src/bundle.ts",
+    "bundle:classes": "tsx src/bundle.ts --classes",
+    "classes": "tsx src/classes-main.ts"
   },
   "dependencies": {
     "@immunity-wars/protocol": "workspace:*",
