@@ -1323,6 +1323,18 @@ const CONTROLS: readonly Control[] = [
     expect: 'is ended only with its key, and its final totals are kept, without the key',
   },
   {
+    id: 'modal-keeps-the-close-inside-the-app',
+    why: 'A layer drawn into the page\u2019s body (the AI tutor) has the whole app beside it, and the floating close is inside the app; inert is inherited, so making the app inert made the close inert and the tutor could not be shut (15 December 2026, UAT). With the descent into what holds a kept element taken out, the modal test must FAIL naming the close.',
+    file: 'packages/ui/src/nav/modal.ts',
+    mutate: (t) =>
+      t.replace(
+        'if (el.querySelector(`[${MODAL_KEEP}]`) !== null) {',
+        'if (el.querySelector(`[${MODAL_KEEP}]`) !== null && false) {',
+      ),
+    gate: 'pnpm --filter @immunity-wars/ui exec vitest run src/nav/modal.test.ts',
+    expect: 'a layer drawn into the body: the app is inert but the close inside it is not',
+  },
+  {
     id: 'usage-band-hides-the-number',
     why: 'The same: repeat play is measured with no identifier, by sending only which of four bands a device’s game falls in. The number itself, sent game after game, would tell one device’s increments from another’s. With the key built from the number, the protocol’s test must FAIL saying the number is on the wire.',
     file: 'packages/protocol/src/usage.ts',
@@ -2023,7 +2035,7 @@ const CONTROLS: readonly Control[] = [
     id: 'sr-walk-a-layer-hides-what-is-behind',
     why: 'Screen reader support, ruled 25 November 2026 (LOOK_PLAN §36): a dialog, the menu, a card and the messages cover the screen, but a screen reader reads the page’s elements and not what covers what, so behind the menu it went on reading the board and End turn, and could press them. A layer now makes everything else inert while it is up. With nothing made inert, the screen reader’s walk must FAIL saying what is behind a layer is read.',
     file: 'packages/ui/src/nav/modal.ts',
-    mutate: (t) => t.replace('beside.inert = true;', 'beside.inert = false;'),
+    mutate: (t) => t.replace('    el.inert = true;\n', '    el.inert = false;\n'),
     gate: 'pnpm sr:walk --build',
     expect: 'WHAT IS BEHIND A LAYER IS READ',
   },
