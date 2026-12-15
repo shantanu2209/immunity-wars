@@ -4827,3 +4827,14 @@ licence beside it, and the language chunks stored by the worker.
 **Not done, and known.** Not read by a native speaker; the store listing is English and Hindi only;
 the AI tutor answers in English and Hindi and translates for others; the Gate 1 audit and
 `pnpm sr:walk` walk in English only; long titles wrap in Tamil and Japanese. Not played on a phone.
+
+### Deployed, 15 December 2026, 18:25 IST: the eighteen languages and the Hindi fixes
+
+On his word that the public app be deployed that day: the app alone, from `main` at `09d43d5`, as
+version `20261215-182548-09d43d5`, run by him from the PC. The relay was not touched: nothing in the
+rules or the protocol changed (the class service's protocol is its own and not the relay's).
+
+| Read on the live app, in the desktop app's browser pane | Found |
+|---|---|
+| The title at 360 px, in Tamil, Bengali, Arabic, Spanish, Japanese and Korean | Each in its language, 360 px wide; Arabic right to left; Tamil, Bengali and Arabic drawn in the faces the app brings |
+| The privacy page's contact | **The deploy was run without `IW_CONTACT_EMAIL`,** so the page points to the developer's contact on Google Play, where the deploys before it had named an address. A deploy with the variable set puts it back |
