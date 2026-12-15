@@ -5,10 +5,13 @@
  * valid JSON of the right keys with a size the schema does not list, which is the one a
  * hand-edited or downgraded store would produce.
  */
+import { LOCALE_INFO } from '@immunity-wars/content';
 import { describe, expect, it } from 'vitest';
 
 import {
+  applyLanguage,
   applySound,
+  LOCALES,
   DEFAULT_SETTINGS,
   SETTINGS_KEY,
   applyTextSize,
@@ -148,5 +151,21 @@ describe('applySound', () => {
     expect(audio.muted).toBe(true);
     applySound('on', audio);
     expect(audio.muted).toBe(false);
+  });
+});
+
+describe('the languages offered', () => {
+  it('are English and every language the content pack carries, in its order', () => {
+    expect([...LOCALES]).toEqual(['en', ...LOCALE_INFO.map((l) => l.code)]);
+  });
+
+  it('Urdu and Arabic turn the page right to left, and a left-to-right one turns it back', () => {
+    const root = { style: { fontSize: '' }, dataset: {}, lang: '', dir: '' };
+    applyLanguage('ur', root);
+    expect(root.dir).toBe('rtl');
+    applyLanguage('ar', root);
+    expect(root.dir).toBe('rtl');
+    applyLanguage('ta', root);
+    expect([root.lang, root.dir]).toEqual(['ta', 'ltr']);
   });
 });

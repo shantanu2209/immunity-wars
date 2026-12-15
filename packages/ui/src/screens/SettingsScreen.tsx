@@ -20,6 +20,8 @@
  */
 import { useState, type CSSProperties, type ReactElement } from 'react';
 
+import { LOCALE_INFO } from '@immunity-wars/content';
+
 import { t } from '../i18n';
 import { KitButton } from '../kit/Button';
 import { COLOUR, TYPE } from '../kit/tokens';
@@ -33,6 +35,21 @@ import { BODY, CARD, DIALOG, GROUP, NOTE, PAGE, SCRIM, STACK, TITLE } from './ch
  * card now, and the delete row is drawn only when there is a save to delete and it is not being
  * played: a row that cannot act, with a line saying why, said nothing a player could use.
  */
+/** The languages two to a row: twenty one under another would not fit a phone's screen. */
+const LANGUAGE_GRID: CSSProperties = {
+  display: 'grid',
+  gridTemplateColumns: 'repeat(auto-fill, minmax(8.5em, 1fr))',
+  gap: 8,
+};
+
+/** A language's own name in its own script; English is the catalogue's word. */
+function languageName(code: string): string {
+  if (code === 'en') return t('settings.language.en');
+  return LOCALE_INFO.find((l) => l.code === code)?.native ?? code;
+}
+
+const rtl = (code: string): boolean => LOCALE_INFO.find((l) => l.code === code)?.dir === 'rtl';
+
 const IN_CARD_GROUP: CSSProperties = { ...GROUP, margin: '8px 0 0' };
 
 /**
@@ -138,6 +155,10 @@ export function SettingsScreen({
   // The confirm is a dialog on the navigation stack: the back gesture cancels it, and the floating
   // close stays hidden while it is up, because a dialog is answered by its own buttons.
   useNavLayer('settings-confirm', confirming !== null, () => setConfirming(null), false);
+  // THE LANGUAGE PICKER (15 December 2026): with twenty languages a row of buttons would be
+  // Settings' whole screen, so the row is one button, the language in force, that opens a list.
+  const [picking, setPicking] = useState(false);
+  useNavLayer('settings-language', picking, () => setPicking(false));
 
   const groups: readonly Group[] = [
     {
@@ -213,6 +234,20 @@ export function SettingsScreen({
   ];
 
   const renderRow = (row: Row): ReactElement => {
+    if (row.kind === 'choice' && row.key === 'language' && row.options.length > 1) {
+      return (
+        <div key={row.key} style={ROW} data-settings-row={row.key}>
+          <span style={{ ...TYPE.action, color: COLOUR.ink }}>{t(row.labelKey)}</span>
+          <KitButton
+            style={{ width: 'auto', flex: '1 0 auto' }}
+            data-settings-language-open=""
+            onPress={() => setPicking(true)}
+          >
+            <span lang={row.value}>{languageName(row.value)}</span>
+          </KitButton>
+        </div>
+      );
+    }
     if (row.kind === 'choice') {
       // One option is a value, not a choice: text, no control (see the header).
       const single = row.options.length <= 1;
@@ -275,6 +310,37 @@ export function SettingsScreen({
           </section>
         ))}
       </div>
+      {picking ? (
+        <div style={SCRIM}>
+          <div
+            style={{ ...DIALOG, maxHeight: '100%', overflowY: 'auto' }}
+            role="dialog"
+            aria-modal="true"
+            aria-label={t('settings.language')}
+            data-settings-language=""
+          >
+            <h2 style={{ ...IN_CARD_GROUP, marginTop: 0 }}>{t('settings.language')}</h2>
+            <div style={LANGUAGE_GRID}>
+              {languages.map((code) => (
+                <KitButton
+                  key={code}
+                  selected={code === language}
+                  aria-pressed={code === language}
+                  data-settings-option={code}
+                  onPress={() => {
+                    setPicking(false);
+                    if (code !== language) onChoose('language', code);
+                  }}
+                >
+                  <span lang={code} dir={rtl(code) ? 'rtl' : 'ltr'}>
+                    {languageName(code)}
+                  </span>
+                </KitButton>
+              ))}
+            </div>
+          </div>
+        </div>
+      ) : null}
       {confirming ? (
         <div style={SCRIM}>
           <div style={DIALOG}>

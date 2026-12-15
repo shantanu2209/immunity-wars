@@ -16,15 +16,10 @@
  * that is an English fragment the engine composed rather than a name (" (2 AP)", "s") stays as
  * it is; those are the `$icuTodo` entries, and they are listed in the review sheet's notes.
  */
-import { ENGINE_I18N_EN, ENGINE_I18N_HI } from '@immunity-wars/content';
+import { ENGINE_I18N_EN } from '@immunity-wars/content';
 
-import { currentLocale, type UiLocale } from './i18n';
+import { currentLocale, localeCatalogues } from './i18n';
 import { localiseEnglishNames } from './names';
-
-const ENGINE: Record<UiLocale, Record<string, string>> = {
-  en: ENGINE_I18N_EN,
-  hi: ENGINE_I18N_HI,
-};
 
 /** English text -> catalogue key, built once. */
 const KEY_OF_TEXT: ReadonlyMap<string, string> = new Map(
@@ -126,7 +121,7 @@ export function engineLogText(message: string): LogText {
 /** The locale's template for a key, filled with the values the English recovered. */
 function render(key: string, values: Record<string, string>): string {
   const locale = currentLocale();
-  const template = ENGINE[locale][key] ?? ENGINE_I18N_EN[key] ?? '';
+  const template = localeCatalogues(locale)?.engine[key] ?? ENGINE_I18N_EN[key] ?? '';
   return template.replace(/\{(\w+)\}/g, (whole, name: string) =>
     name in values ? localiseEnglishNames(values[name] ?? '') : whole,
   );

@@ -281,7 +281,8 @@ describe('both entries build', { timeout: 180_000 }, () => {
     const fileOf = (face: string): string => /url\(['"]?\/?([^'")]+)['"]?\)/.exec(face)?.[1] ?? '';
     const named = faces.map(fileOf);
     // Read the coverage: a page read as naming no font would pass every line below.
-    expect(named.length, 'THE PAGE NAMES NO FONT').toBe(2);
+    // Nunito, and the ten Noto faces of the scripts the game is shown in (15 December 2026).
+    expect(named.length, 'THE PAGE NAMES NO FONT').toBe(11);
     for (const font of named)
       expect(existsSync(join(out, font)), `A FONT THE PAGE NAMES IS NOT BUILT: ${font}`).toBe(true);
     const missing = named.filter((font) => !stored.includes(font));
@@ -295,6 +296,26 @@ describe('both entries build', { timeout: 180_000 }, () => {
     ).toBe(true);
     // And its licence goes with it, as the Open Font License asks.
     expect(existsSync(join(out, 'fonts', 'OFL-NotoSansDevanagari.txt'))).toBe(true);
+    // Every other Noto face is kept to its own script too, and carries its licence.
+    for (const face of faces.filter((f) => f.includes('Noto Sans'))) {
+      const family = /font-family:\s*['"]?([^'";]+)/.exec(face)?.[1] ?? '';
+      expect(/unicode-range:/i.test(face), `${family} IS NOT KEPT TO ITS SCRIPT`).toBe(true);
+      const licence = `OFL-${family.replace(/\s+/g, '')}.txt`;
+      expect(existsSync(join(out, 'fonts', licence)), `NO LICENCE FOR ${family}`).toBe(true);
+    }
+  });
+
+  // THE LANGUAGES LOADED ON DEMAND ARE STORED (15 December 2026). Eighteen languages are their own
+  // chunks, fetched when chosen; one the worker does not store is a language that cannot be chosen
+  // with no network.
+  it('the worker stores every language chunk', () => {
+    const worker = readFileSync(join(out, 'sw.js'), 'utf8');
+    const stored = [...worker.matchAll(/["']?url["']?:\s*["']([^"']+)["']/g)].map(
+      (m) => m[1] ?? '',
+    );
+    const js = stored.filter((u) => u.endsWith('.js'));
+    // ui, engine, names and library for each of the 18: at least 72 chunks beyond the app's own.
+    expect(js.length, 'THE WORKER STORES TOO FEW SCRIPTS FOR THE LANGUAGES').toBeGreaterThan(72);
   });
 
   // THE PRIVACY PAGE IS STORED (ruled 3 October 2026): Google Play links to /privacy.html. A page the

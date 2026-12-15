@@ -87,6 +87,7 @@ import {
   type SoundSetting,
   type TextSize,
 } from './settings';
+import { prepareLanguage } from './language';
 import { clearRejoin, readRejoin, writeRejoin, type RejoinRecord } from './rejoin';
 import { readPlayed, writePlayed } from './played';
 import { UsageCounts, countUrlOf, outcomeOf, type SendOutcome } from './usage';
@@ -261,6 +262,16 @@ function App({
   const [paused, setPaused] = useState(false);
   const [settings, setSettings] = useState<Settings>(initialSettings);
   const saveSettings = (s: Settings): void => {
+    // A language not yet loaded is loaded first; the row stays as it was until it is there.
+    if (s.language !== settings.language) {
+      void prepareLanguage(s.language).then((ok) => {
+        if (ok) commitSettings(s);
+      });
+      return;
+    }
+    commitSettings(s);
+  };
+  const commitSettings = (s: Settings): void => {
     setSettings(s);
     applyTextSize(s.textSize);
     applySound(s.sound, kitAudio);
@@ -1190,7 +1201,13 @@ ${detail.stack}`}
 
 const el = document.getElementById('app');
 if (el) {
-  createRoot(el).render(<AppRoot />);
+  // A language that is loaded on demand is loaded before the first paint, so the title is never
+  // drawn in English and then redrawn. If it cannot be loaded, the page opens in English.
+  void prepareLanguage(initialSettings.language).then((ok) => {
+    if (ok) setLocale(initialSettings.language);
+    else applyLanguage('en');
+    createRoot(el).render(<AppRoot />);
+  });
 }
 // Offline capability, registered after load; a refusal is caught inside and leaves the app
 // running online (FINDINGS #69). Never under the dev server.

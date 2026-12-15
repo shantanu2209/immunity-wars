@@ -38,7 +38,7 @@ import { tmpdir } from 'node:os';
 import { dirname, extname, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { LESSON, UI_I18N_EN, UI_I18N_HI } from '@immunity-wars/content';
+import { LESSON, LOCALE_INFO, UI_I18N_EN, UI_I18N_HI, loadLocale } from '@immunity-wars/content';
 import puppeteer from 'puppeteer-core';
 
 const CHROME =
@@ -99,11 +99,37 @@ function expectedBeats(): string[] {
  * says the one before is done is the last of that one; the card that says what the next is about is
  * the first of the next.
  */
-/** `--lang hi` walks the lesson in Hindi: the stored Language setting, and the count's own words. */
-const LANG: 'en' | 'hi' =
-  process.argv.includes('--lang') && process.argv[process.argv.indexOf('--lang') + 1] === 'hi'
-    ? 'hi'
-    : 'en';
+/** `--lang hi` walks the lesson in Hindi: the stored Language setting, and the count's own words.
+ *  Any language of content's LOCALE_INFO is taken the same way (15 December 2026). */
+const LANG_ARG = process.argv.includes('--lang')
+  ? (process.argv[process.argv.indexOf('--lang') + 1] ?? 'en')
+  : 'en';
+const LANG: string =
+  LANG_ARG === 'en' || LOCALE_INFO.some((l) => l.code === LANG_ARG) ? LANG_ARG : 'en';
+if (LANG !== LANG_ARG) throw new Error(`GUIDE WALK: no language ${LANG_ARG}`);
+
+const UI_CATALOGUE: Record<string, string> =
+  LANG === 'en'
+    ? UI_I18N_EN
+    : LANG === 'hi'
+      ? UI_I18N_HI
+      : ((await loadLocale(LANG))?.ui ?? UI_I18N_EN);
+
+/** The face each bundled script is drawn in; the rest (Latin, CJK) need no check. */
+const BUNDLED_FACE: Record<string, RegExp> = {
+  hi: /Noto Sans Devanagari/,
+  mr: /Noto Sans Devanagari/,
+  bn: /Noto Sans Bengali/,
+  pa: /Noto Sans Gurmukhi/,
+  gu: /Noto Sans Gujarati/,
+  or: /Noto Sans Oriya/,
+  ta: /Noto Sans Tamil/,
+  te: /Noto Sans Telugu/,
+  kn: /Noto Sans Kannada/,
+  ml: /Noto Sans Malayalam/,
+  ur: /Noto Sans Arabic/,
+  ar: /Noto Sans Arabic/,
+};
 
 function expectedCounts(beats: readonly string[]): string[] {
   const chapterOf: number[] = [];
@@ -113,7 +139,7 @@ function expectedCounts(beats: readonly string[]): string[] {
     // The card after the one that says a chapter is done is the next chapter's first.
     if (b.startsWith('chapter.') && b.endsWith('.done')) c += 1;
   }
-  const say = (LANG === 'hi' ? UI_I18N_HI : UI_I18N_EN)['guide.count'] ?? '';
+  const say = UI_CATALOGUE['guide.count'] ?? '';
   return beats.map((_, i) => {
     const mine = chapterOf.flatMap((k, j) => (k === chapterOf[i] ? [j] : []));
     return say.replace('{n}', String(mine.indexOf(i) + 1)).replace('{of}', String(mine.length));
@@ -269,7 +295,8 @@ try {
       .catch(() => false);
     if (!offered)
       refuse('the title of a phone that has never played does not offer the guided game');
-    if (LANG === 'hi') {
+    const face = BUNDLED_FACE[LANG];
+    if (face) {
       // HINDI IS DRAWN IN THE FACE THE APP BRINGS (ruled bundled, 25 November 2026; LOOK_PLAN §34).
       // A face that fails to load is not an error anywhere: the words are drawn in whatever the
       // machine has, and look right on a PC that has a Devanagari font. So Chrome is asked which
@@ -291,15 +318,13 @@ try {
       const drew = fonts.map(
         (f) => `${f.familyName}${f.isCustomFont ? '' : ' (the machine’s own)'}`,
       );
-      const bundled = fonts.find(
-        (f) => f.isCustomFont && /Noto Sans Devanagari/.test(f.familyName),
-      );
+      const bundled = fonts.find((f) => f.isCustomFont && face.test(f.familyName));
       if (!bundled || fonts.some((f) => !f.isCustomFont))
         refuse(
-          `HINDI IS NOT DRAWN IN THE BUNDLED FACE: the title’s button was drawn in ${drew.join(', ') || 'no font at all'}`,
+          `${LANG === 'hi' ? 'HINDI' : LANG} IS NOT DRAWN IN THE BUNDLED FACE: the title’s button was drawn in ${drew.join(', ') || 'no font at all'}`,
         );
       console.log(
-        `GUIDE WALK: Hindi is drawn in the face the app brings: ${drew.join(', ')}; ${String(bundled.glyphCount)} glyphs of the title’s button in ${bundled.familyName}`,
+        `GUIDE WALK: ${LANG} is drawn in the face the app brings: ${drew.join(', ')}; ${String(bundled.glyphCount)} glyphs of the title’s button in ${bundled.familyName}`,
       );
     }
     await page.evaluate(click('[data-title="learn"]'));

@@ -1647,6 +1647,14 @@ const CONTROLS: readonly Control[] = [
     expect: 'HINDI IS MISSING, ui: title.newGame',
   },
   {
+    id: 'locale-catalogue-is-whole',
+    why: '15 December 2026, eighteen more languages: a key a language lacks falls back to the English on the screen without a word, so only a test can say each language is whole. With one key dropped from bn/ui.json, the locales test must FAIL naming it.',
+    file: 'packages/content/src/i18n/bn/ui.json',
+    mutate: (t) => t.replace(/\n {2}"title\.class": "[^"\n]*",/, ''),
+    gate: 'pnpm --filter @immunity-wars/content exec vitest run src/i18n-locales.test.ts',
+    expect: 'bn/ui IS MISSING: title.class',
+  },
+  {
     id: 'hi-placeholders-are-kept',
     why: '24 November 2026, the Hindi edition: a {n} dropped from a translation is a number a player never sees, and the sentence still reads. With the placeholder taken out of one Hindi sentence, the Hindi test must FAIL naming the key.',
     file: 'packages/content/src/i18n/hi/ui.json',

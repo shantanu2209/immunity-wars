@@ -24,8 +24,32 @@ import { z } from 'zod';
 export const TEXT_SIZES = ['100', '125', '150', '200'] as const;
 export type TextSize = (typeof TEXT_SIZES)[number];
 
-/** The locales the catalogue offers: English, and Hindi since 24 November 2026. */
-export const LOCALES = ['en', 'hi'] as const;
+/** The locales the catalogue offers: English, Hindi since 24 November 2026, and eighteen more
+ *  since 15 December 2026 (content's LOCALE_INFO; `settings.test.ts` holds the two lists equal). */
+export const LOCALES = [
+  'en',
+  'hi',
+  'bn',
+  'mr',
+  'te',
+  'ta',
+  'gu',
+  'ur',
+  'kn',
+  'or',
+  'ml',
+  'pa',
+  'es',
+  'fr',
+  'pt',
+  'ar',
+  'sw',
+  'zh',
+  'ja',
+  'ko',
+] as const;
+/** The two written right to left. */
+const RTL: ReadonlySet<string> = new Set(['ur', 'ar']);
 export type Locale = (typeof LOCALES)[number];
 
 /**
@@ -112,6 +136,7 @@ export interface RootLike {
   style: { fontSize: string };
   dataset: { textSize?: string };
   lang?: string;
+  dir?: string;
 }
 
 /**
@@ -122,6 +147,7 @@ export interface RootLike {
 export function applyLanguage(locale: Locale, root: RootLike | null = documentRoot()): void {
   if (!root) return;
   root.lang = locale;
+  root.dir = RTL.has(locale) ? 'rtl' : 'ltr';
 }
 
 /**

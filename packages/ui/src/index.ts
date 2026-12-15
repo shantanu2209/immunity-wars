@@ -172,7 +172,14 @@ export {
 } from './screens/LibraryScreen';
 export { ResultScreen, type ResultStats } from './screens/ResultScreen';
 export { cellDisplayName, typeDisplayName, residentDisplayName, organDisplayName } from './names';
-export { t, setLocale, currentLocale, type UiLocale } from './i18n';
+export {
+  t,
+  setLocale,
+  currentLocale,
+  registerLocale,
+  type UiLocale,
+  type LocaleCatalogues,
+} from './i18n';
 export * as boardGeometry from './board/geometry';
 export {
   offeredActions,

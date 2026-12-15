@@ -4777,3 +4777,53 @@ read), the live server, a phone.
 
 **Unruled, and his to overrule:** every sentence of the two screens in both languages; that a game
 played together is not told to a class; 3 hours and 90 days.
+
+## 51. Ruled 15 December 2026: eighteen more languages, translated by AI
+
+**How it came.** The day before the SBI Youth Ideathon finale, Shantanu: *"we do all the indian and
+international languges we had decided too - you do the translation, in the demo we can always say
+that these are AI translations and if we do get funding we will use translation agencies to mkae it
+more natural and localised."* No list of the languages decided earlier was found in the repository;
+the list put to him, with Chinese, Japanese and Korean added at his word (*"in international can we
+add, chinese, japanese and korean if possible?"*), is the one built.
+
+| | Languages |
+|---|---|
+| Indian | Bengali, Marathi, Telugu, Tamil, Gujarati, Urdu, Kannada, Odia, Malayalam, Punjabi (with Hindi, already there) |
+| World | Spanish, French, Portuguese, Arabic, Swahili, Chinese (simplified), Japanese, Korean |
+
+**What it is.** Every catalogue the Hindi edition has, in each of the 18: the screens, the engine's
+sentences, the names the content pack holds, and the library's text, in
+`packages/content/src/i18n/<code>/`. **Every string was translated by Claude and has not been read by
+a native speaker;** each file's `$meta` says so. The game may be shown as AI translations.
+
+- **Chosen in Settings** from a picker of all twenty, each in its own script; Urdu and Arabic draw
+  the page right to left.
+- **Loaded when chosen.** Each language is its own chunks (`packages/content/src/locales.ts`,
+  `packages/app/src/language.ts`); English and Hindi stay in the app itself. The worker stores them
+  all, so every language works with no network. What a phone stores grew from 3.38 MB to 6.6 MB.
+- **The faces.** Nine more Noto Sans faces are bundled, each kept to its script by its range, so it
+  is fetched only where that script is drawn: Bengali, Gurmukhi, Gujarati, Odia, Tamil, Telugu,
+  Kannada, Malayalam and Arabic (Urdu is drawn in it). Marathi uses the Devanagari face Hindi
+  brings. **Chinese, Japanese and Korean use the phone's own fonts:** a bundled face for each would
+  be several megabytes.
+- **Engine lines** are rendered from each language's template as Hindi's are; a place the engine
+  composes ("Lungs branch 2") is put together from three templates each language's names file
+  holds.
+
+**Seen, on the PC, in headless Chrome at 360 by 641:**
+
+| | |
+|---|---|
+| `pnpm guide:walk --lang <code>`, all 18 | 69 beats of 69 in each, every card counted and read whole, the game handed over at turn 8 of 15, no error; every Indian language and Arabic and Urdu drawn in the face the app brings |
+| The title, the language picker, How to play, the library and the lesson's first card, in each | No page wider than 360 px, no error; Arabic and Urdu laid out right to left |
+| Found by the walk | Tamil's and Malayalam's sentence for the antivenom ran 61 px past its card; both were shortened |
+
+**Held.** `packages/content/src/i18n-locales.test.ts` holds each language whole against the English,
+with its placeholders and no dash, and every language listed in the picker; control
+`locale-catalogue-is-whole` fires. The build test requires every face kept to its script with its
+licence beside it, and the language chunks stored by the worker.
+
+**Not done, and known.** Not read by a native speaker; the store listing is English and Hindi only;
+the AI tutor answers in English and Hindi and translates for others; the Gate 1 audit and
+`pnpm sr:walk` walk in English only; long titles wrap in Tamil and Japanese. Not played on a phone.

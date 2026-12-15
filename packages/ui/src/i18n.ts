@@ -18,20 +18,47 @@
  * content package's `i18n-hi.test.ts` requires the Hindi catalogue to be whole, so a fallback
  * here can only be a key the English also lacks, which renders loudly as before.
  */
-import { UI_I18N_EN, UI_I18N_HI } from '@immunity-wars/content';
+import {
+  ENGINE_I18N_HI,
+  LIBRARY_I18N_HI,
+  NAMES_I18N_HI,
+  UI_I18N_EN,
+  UI_I18N_HI,
+} from '@immunity-wars/content';
 
-export type UiLocale = 'en' | 'hi';
+/**
+ * MORE LOCALES (15 December 2026): a locale is any code whose catalogues are registered here.
+ * Hindi is built in; the others are loaded when chosen (`registerLocale`, called by the app with
+ * what content's `loadLocale` read), so a player in English downloads none of them.
+ */
+export type UiLocale = string;
 
-const CATALOGUES: Record<UiLocale, Record<string, string>> = {
-  en: UI_I18N_EN,
-  hi: UI_I18N_HI,
+export interface LocaleCatalogues {
+  ui: Record<string, string>;
+  engine: Record<string, string>;
+  names: Record<string, string>;
+  library: Record<string, string>;
+}
+
+const REGISTERED: Record<string, LocaleCatalogues | undefined> = {
+  hi: { ui: UI_I18N_HI, engine: ENGINE_I18N_HI, names: NAMES_I18N_HI, library: LIBRARY_I18N_HI },
 };
 
 let locale: UiLocale = 'en';
 
-/** The page's locale. Anything but a known one is English. */
+/** Makes a locale's catalogues known, so that setLocale may choose it. */
+export function registerLocale(code: string, catalogues: LocaleCatalogues): void {
+  REGISTERED[code] = catalogues;
+}
+
+/** The registered catalogues of a locale; undefined for English and for one not registered. */
+export function localeCatalogues(code: string): LocaleCatalogues | undefined {
+  return REGISTERED[code];
+}
+
+/** The page's locale. Anything not registered is English. */
 export function setLocale(next: string): void {
-  locale = next === 'hi' ? 'hi' : 'en';
+  locale = REGISTERED[next] ? next : 'en';
 }
 
 export function currentLocale(): UiLocale {
@@ -39,7 +66,7 @@ export function currentLocale(): UiLocale {
 }
 
 export function t(key: string, params?: Record<string, string | number>): string {
-  const s = CATALOGUES[locale][key] ?? (UI_I18N_EN as Record<string, string>)[key];
+  const s = REGISTERED[locale]?.ui[key] ?? (UI_I18N_EN as Record<string, string>)[key];
   if (s === undefined) return `⟪${key}⟫`;
   if (!params) return s;
   return s.replace(/\{(\w+)\}/g, (whole, name: string) =>
