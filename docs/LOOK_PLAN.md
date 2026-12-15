@@ -4683,3 +4683,40 @@ the tutor.
 - **The test key on the PC,** used to measure, should be revoked in Anthropic's console after the
   demos, and a monthly limit set on the workspace is recommended.
 - **The queue of questions the game does not cover** is not built (above).
+
+## 49. Ruled 15 December 2026: the AI tutor inside the game, in a UAT build
+
+**How it came.** The day before the SBI Youth Ideathon finale, Shantanu: *"see if we can move the AI
+tutor to ingame - only web in a separate deployment not the public one. maybe
+uat.immunty-wars.kartikchaudhary.com or something like that, which is protected from public signin
+by a google signin like our ai tutor site currently is? showcase within the app is more powerful
+than on a standalone site"*.
+
+**What it is.** A third build of the web app, `vite build --mode uat` (`pnpm --filter
+@immunity-wars/app build:uat`), served at `https://uat.immunity-wars.kartikchaudhary.com` behind the
+tutor's Google sign-in for our own accounts. **The public app and the Android app are unchanged:**
+they give the tutor's provider no transport, so nothing of it is drawn there, and a test holds that.
+
+| Where, in the UAT build | What |
+|---|---|
+| A pathogen's card and a cell's card, in play and in the library | *Ask the AI tutor about this*: the tutor opens on that card, with *Explain this card*, *Why does it work this way?* and *Quiz me* |
+| The game's menu, and the title | *Ask the AI tutor*: the tutor with no card, and three starting questions |
+| The game's messages | A tab of its own, *AI tutor*, beside the system messages: the same conversation as everywhere else, as he asked on 15 December (*"the tutor would be best as a chat"*) |
+| The tutor | A layer over the game, in the kit; its answers labelled as the standalone page's are; the AI notice, the privacy line and the medical notice under it. It asks in the language the game is shown in. Closing it forgets the conversation |
+
+- **The same tutor service answers** (tools/tutor): the same instructions, knowledge and model. It
+  now also answers `/api/gate`, which Caddy asks before serving any file of the UAT build (a
+  signed-in operator's cookie, or a redirect to `/signin`), serves `/signin`, and accepts questions
+  from the UAT address (`UAT_ORIGIN`). It accepts a language code beyond English and Hindi, and then
+  translates from its English and Hindi knowledge.
+- **`/class`** on the UAT address is gated the same way and handed to a service on the server's port 8790, for the school pilot built in its own thread.
+- **The UAT build has no service worker** and names no version, so it sends no counts of play. It
+  plays together through the public relay.
+- **Deploying:** the tutor first (`tools/tutor/deploy/deploy.sh`), then `tools/tutor/deploy/deploy-uat.sh`,
+  which builds it, refuses a build with no tutor or with a worker, puts it on the server and, once,
+  adds the address to the tutor's settings and its block to Caddy's file, in place. Before that: a
+  DNS record for `uat.immunity-wars` at Squarespace, and the address as an origin of the Google
+  sign-in client.
+- **Not held by `pnpm verify`:** the gate and the sign-in, which need the server. Unruled, and his to
+  overrule: every sentence of the panel in both languages, where it is offered, and its three
+  starting questions.

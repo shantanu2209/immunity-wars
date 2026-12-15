@@ -17,6 +17,7 @@ import { COLOUR, TYPE } from '../kit/tokens';
 import { FLOAT_RESERVE } from '../nav/NavHost';
 import { modalProps, useModal } from '../nav/modal';
 import { cellDisplayName, cellRoleText, libraryText } from '../names';
+import { TutorAskButton } from '../tutor/Tutor';
 import { SAY, TONE } from './onCard';
 
 export interface CellCardSubject {
@@ -127,6 +128,8 @@ export function CellCard({ subject }: { subject: CellCardSubject }): ReactElemen
         {!filled ? (
           <div style={{ marginTop: 8, color: COLOUR.inkSoft }}>{t('cellCard.empty')}</div>
         ) : null}
+        {/* Only in the UAT build, which has the AI tutor (docs/LOOK_PLAN.md §49). */}
+        <TutorAskButton subject={{ name: cellDisplayName(cell) }} />
       </div>
     </div>
   );

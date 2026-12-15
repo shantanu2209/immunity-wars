@@ -28,6 +28,7 @@ import { TYPE } from '../kit/tokens';
 import { FLOAT_RESERVE, useNavLayer } from '../nav/NavHost';
 import { modalProps, useModal } from '../nav/modal';
 import { SAY } from './onCard';
+import { useTutor } from '../tutor/Tutor';
 import { UpdateNow } from './UpdateNow';
 
 /** Room above each button for the one before it to stand on its edge. */
@@ -65,6 +66,8 @@ export function PauseSheet({
   onUpdate?: () => void;
 }): ReactElement {
   const together = onLeave !== null;
+  // THE AI TUTOR, only in the UAT build (docs/LOOK_PLAN.md §49): null everywhere else.
+  const openTutor = useTutor();
   const [confirming, setConfirming] = useState<'leave' | null>(null);
   // The confirm is a dialog on the stack: the back gesture cancels it.
   useNavLayer('quit-confirm', confirming !== null, () => setConfirming(null), false);
@@ -117,6 +120,11 @@ export function PauseSheet({
             <KitButton style={BTN} onPress={onHelp}>
               {t('pause.help')}
             </KitButton>
+            {openTutor !== null ? (
+              <KitButton data-pause="tutor" style={BTN} onPress={() => openTutor(null)}>
+                {t('tutor.menu')}
+              </KitButton>
+            ) : null}
             <KitButton style={BTN} onPress={onSettings}>
               {t('pause.settings')}
             </KitButton>

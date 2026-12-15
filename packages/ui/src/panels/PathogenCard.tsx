@@ -53,6 +53,7 @@ import {
   tierDisplayName,
   typeDisplayName,
 } from '../names';
+import { TutorAskButton } from '../tutor/Tutor';
 import { SAY, TONE } from './onCard';
 
 export interface PathogenCardSubject {
@@ -282,6 +283,8 @@ export function PathogenCard({
               </KitButton>
             ))
           : null}
+        {/* Only in the UAT build, which has the AI tutor (docs/LOOK_PLAN.md §49). */}
+        <TutorAskButton subject={{ name: diseaseDisplayName(disease) }} />
       </div>
     </div>
   );

@@ -95,28 +95,38 @@ const SERVER_ANSWERS = [/^\/play\/?(\?|$)/, /^\/what-if(\?|$)/];
  * Everything else is the web build's. `src/shell-build.test.ts` builds it and holds it to this.
  */
 const SHELL_MODE = 'android';
+
+/**
+ * THE BUILD FOR UAT (`vite build --mode uat`, ruled 15 December 2026; docs/LOOK_PLAN.md §49): the
+ * web app with the AI tutor inside it, served at its own address behind our Google sign-in, never to
+ * players. No service worker (a worker would answer from its store after the sign-in had lapsed) and
+ * no developer's page. It names no version, so it sends no counts of play (`main.tsx`).
+ */
+const UAT_MODE = 'uat';
 const STORE_BUILD = process.env['IW_STORE_BUILD'] === '1';
 
 export default defineConfig(({ mode }) => ({
-  plugins: mode === SHELL_MODE ? [] : [webWorker()],
+  plugins: mode === SHELL_MODE || mode === UAT_MODE ? [] : [webWorker()],
   build: {
     rollupOptions: {
       input:
-        mode === SHELL_MODE
-          ? {
-              main: resolve(HERE, 'index.html'),
-              ...(STORE_BUILD ? {} : { measurePage: resolve(HERE, 'measure.html') }),
-            }
-          : {
-              main: resolve(HERE, 'index.html'),
-              dev: resolve(HERE, 'dev.html'),
-              // The Clay kit page (stage L3). Built with the other two so it cannot rot quietly.
-              // Its key names its script, and the worker's exclusion above depends on that name.
-              kitPage: resolve(HERE, 'kit.html'),
-              // The measuring page (stage L4): the play screen with a frame meter, for the S25.
-              // Named as the kit page is, and for the same reason.
-              measurePage: resolve(HERE, 'measure.html'),
-            },
+        mode === UAT_MODE
+          ? { main: resolve(HERE, 'index.html') }
+          : mode === SHELL_MODE
+            ? {
+                main: resolve(HERE, 'index.html'),
+                ...(STORE_BUILD ? {} : { measurePage: resolve(HERE, 'measure.html') }),
+              }
+            : {
+                main: resolve(HERE, 'index.html'),
+                dev: resolve(HERE, 'dev.html'),
+                // The Clay kit page (stage L3). Built with the other two so it cannot rot quietly.
+                // Its key names its script, and the worker's exclusion above depends on that name.
+                kitPage: resolve(HERE, 'kit.html'),
+                // The measuring page (stage L4): the play screen with a frame meter, for the S25.
+                // Named as the kit page is, and for the same reason.
+                measurePage: resolve(HERE, 'measure.html'),
+              },
     },
   },
 }));

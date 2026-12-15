@@ -17,6 +17,7 @@
  */
 import type { CSSProperties, ReactElement } from 'react';
 
+import { useTutor } from '../tutor/Tutor';
 import { t } from '../i18n';
 import { KitButton } from '../kit/Button';
 import { COLOUR, TOUCH, TYPE } from '../kit/tokens';
@@ -101,6 +102,7 @@ export function TitleScreen({
   /** Update now, offered when a newer version saved the game; null where there is none to offer. */
   onUpdate?: (() => void) | null;
 }): ReactElement {
+  const openTutor = useTutor();
   // A save that cannot be continued is said, and is not the thing the title is for.
   const waiting = save !== null && save.blocked === undefined;
   return (
@@ -246,6 +248,12 @@ export function TitleScreen({
             <ScreenIcon kind="about" size="1.15em" />
             {t('title.about')}
           </button>
+          {/* The AI tutor, in the UAT build alone (docs/LOOK_PLAN.md §49). */}
+          {openTutor !== null ? (
+            <button style={QUIET} onClick={() => openTutor(null)} data-title="tutor">
+              {t('tutor.title')}
+            </button>
+          ) : null}
         </div>
       </div>
     </div>
