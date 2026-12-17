@@ -138,10 +138,13 @@ export class LocalSession implements Session {
    * absence.
    */
   static createGame(config: NewGameConfig, opts: LocalSessionOptions = {}): LocalSession {
-    // `written` is handed on only when there is one, so every other game is made exactly as before.
-    const cfg = config.written
-      ? { difficulty: config.difficulty, written: config.written }
-      : { difficulty: config.difficulty };
+    // `written` and `placed` are handed on only when there is one, so every other game is made
+    // exactly as before.
+    const cfg = {
+      difficulty: config.difficulty,
+      ...(config.written ? { written: config.written } : {}),
+      ...(config.placed ? { placed: config.placed } : {}),
+    };
     const g = onDice(opts.rails?.dice ?? null, () => call('newGame', cfg));
     return new LocalSession(g as Record<string, unknown>, opts);
   }

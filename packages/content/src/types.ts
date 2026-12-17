@@ -356,3 +356,20 @@ export interface ModeDef {
   readonly players: readonly ('alone' | 'together')[];
   readonly choose: boolean;
 }
+
+/** One star of a scenario: what the player must have done when the game ends. */
+export type ScenarioStar =
+  | { readonly kind: 'won' }
+  | { readonly kind: 'wonBy'; readonly turn: number }
+  | { readonly kind: 'organsWhole'; readonly atLeast: number };
+
+/** A SCENARIO: a set start (queue Q19), set arrivals (queue Q13), its dice, and its stars. */
+export interface ScenarioDef {
+  readonly id: string;
+  readonly mode: string;
+  readonly difficulty: 'training' | 'normal' | 'hard';
+  readonly seed: number;
+  readonly placed: readonly { readonly dz: string; readonly step?: number }[];
+  readonly written: readonly (readonly string[])[];
+  readonly stars: readonly ScenarioStar[];
+}

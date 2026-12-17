@@ -1296,3 +1296,77 @@ export function packsSchema(
 }
 
 export const PacksAndModesS = packsSchema();
+
+/* ------------------------------------------------------------------ *
+ * Scenarios (docs/LOOK_PLAN.md section 52, the second foundation)
+ * ------------------------------------------------------------------ */
+
+import modesJsonForScenarios from './packs/modes.json';
+
+/** One star of a scenario: what the player must have done when the game ends. */
+const StarS = z.discriminatedUnion('kind', [
+  /** The body is cleared and the game won. */
+  z.strictObject({ kind: z.literal('won') }),
+  /** Won, by the end of this turn at the latest. */
+  z.strictObject({ kind: z.literal('wonBy'), turn: z.number().int().min(1).max(60) }),
+  /** At least this many organs ended the game at full integrity. */
+  z.strictObject({ kind: z.literal('organsWhole'), atLeast: z.number().int().min(1).max(12) }),
+]);
+
+export const ScenariosS = z.strictObject({
+  $meta: z.strictObject({ note: z.string() }),
+  SCENARIOS: z.array(
+    z.strictObject({
+      id: IdS,
+      /** The mode it is played in: a mode of kind scenario. */
+      mode: IdS,
+      difficulty: z.enum(['training', 'normal', 'hard']),
+      /** Its dice: the same scenario is the same game every time it is played. */
+      seed: z.number().int().min(1),
+      /** What is already in the body when it begins (queue Q19). */
+      placed: z.array(
+        z.strictObject({ dz: z.string().min(1), step: z.number().int().min(1).optional() }),
+      ),
+      /** What arrives on its first turns, turn by turn (queue Q13). */
+      written: z.array(z.array(z.string().min(1))),
+      /** One to three stars, the first of them the one that counts as finishing it. */
+      stars: z.array(StarS).min(1).max(3),
+    }),
+  ),
+});
+
+/**
+ * The scenarios, bound to the cards and the modes. Where a placed invader may stand is the
+ * engine's to refuse, and a test makes every scenario in the real engine; this holds the names.
+ */
+export function scenariosSchema(
+  cards: readonly string[] = CARDS_FOR_LESSON,
+  modes: readonly { id: string; kind: string }[] = (
+    modesJsonForScenarios as { MODES: { id: string; kind: string }[] }
+  ).MODES,
+) {
+  return ScenariosS.superRefine((s, ctx) => {
+    const ids = new Set<string>();
+    s.SCENARIOS.forEach((sc, i) => {
+      const here = ['SCENARIOS', i];
+      const issue = (path: (string | number)[], message: string): void => {
+        ctx.addIssue({ code: 'custom', path: [...here, ...path], message });
+      };
+      if (ids.has(sc.id)) issue(['id'], `two scenarios are named "${sc.id}"`);
+      ids.add(sc.id);
+      const mode = modes.find((m) => m.id === sc.mode);
+      if (mode?.kind !== 'scenario')
+        issue(['mode'], `scenario "${sc.id}" is played in "${sc.mode}", which is no scenario mode`);
+      sc.placed.forEach((p, k) => {
+        if (!cards.includes(p.dz)) issue(['placed', k, 'dz'], `no card is named "${p.dz}"`);
+      });
+      sc.written.forEach((turn, t) =>
+        turn.forEach((dz, k) => {
+          if (!cards.includes(dz)) issue(['written', t, k], `no card is named "${dz}"`);
+        }),
+      );
+      if (sc.placed.length === 0 && sc.written.length === 0)
+        issue([], `scenario "${sc.id}" sets nothing: it would be the standard game`);
+    });
+  });
+}

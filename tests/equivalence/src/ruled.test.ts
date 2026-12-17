@@ -49,7 +49,8 @@ describe('the original, as ruled', () => {
     // what an antibody does to a bacterium, a worm or a parasite, ruled the same day; Q15,
     // Diphtheria and Anthrax as bacteria that release their toxins; Q16, a hidden pathogen; Q17, a
     // NET that holds only what is outside cells; and Q18, transfusion malaria in the blood stage,
-    // both ruled to be done on 6 December 2026.
-    for (const r of RULED) expect(r.queue, r.name).toMatch(/^Q([1-9]|1[0-8])$/);
+    // both ruled to be done on 6 December 2026; Q19, a game handed what is already in the body,
+    // for scenarios (section 52, the second foundation, 17 December 2026).
+    for (const r of RULED) expect(r.queue, r.name).toMatch(/^Q([1-9]|1[0-9])$/);
   });
 });

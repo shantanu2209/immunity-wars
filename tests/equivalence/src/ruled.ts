@@ -21,7 +21,7 @@
  * publishes and the rig pins byte for byte.
  */
 export interface RuledChange {
-  /** The queue's number for it, `Q1` to `Q18`. */
+  /** The queue's number for it, `Q1` to `Q19`. */
   readonly queue: string;
   /** What the edit does, in words, for a report that names it. */
   readonly name: string;
@@ -424,6 +424,16 @@ export const RULED: readonly RuledChange[] = [
     find: '  pushLog(g,`Game start · ',
     replace:
       "  if(cfg.written){ g.written=cfg.written.map(turn=>turn.map(dz=>{ if(!DECK_MASTER.some(c=>c.dz===dz)) throw new Error('newGame: no card is named \"'+dz+'\"'); return dz; })); }\n  pushLog(g,`Game start · ",
+  },
+  // Q19, FOR SCENARIOS, AND IT CHANGES NO GAME THAT IS NOT HANDED IT (docs/LOOK_PLAN.md §52, the
+  // second foundation): a new game may be handed what is already in the body, placed as the draw
+  // places it. One place in the original, as in the port, after Q13's. docs/DEVIATIONS.md #19.
+  {
+    queue: 'Q19',
+    name: 'a new game may be handed what is already in the body, and refuses what cannot stand there',
+    find: "throw new Error('newGame: no card is named \"'+dz+'\"'); return dz; })); }\n",
+    replace:
+      "throw new Error('newGame: no card is named \"'+dz+'\"'); return dz; })); }\n  if(cfg.placed){ for(const p of cfg.placed){ const c=DECK_MASTER.find(x=>x.dz===p.dz); if(!c||c.novel) throw new Error('newGame: no card can be placed as \"'+p.dz+'\"'); const iv=makeInvader(g,c); if(p.step!==undefined){ if(c.type===\"worm\"||!Number.isInteger(p.step)||p.step<1||p.step>ROUTES[c.lane].len) throw new Error('newGame: \"'+p.dz+'\" cannot stand at step '+String(p.step)); iv.step=p.step; } g.invaders.push(iv); g.everInfected=true; g.seen[c.dz]=true; } }\n",
   },
   {
     queue: 'Q13',

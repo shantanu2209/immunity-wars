@@ -4909,3 +4909,21 @@ four foundations: packs and modes, scenarios, an unlock layer, and a room that c
 - **Control added, and fired:** `room-refuses-a-mode-it-cannot-play`.
 - **The relay and the app go together when deployed,** as for any change to the room. **Nothing a
   player sees changed. Not deployed.**
+
+### Built: scenarios (the second)
+
+| What | Where |
+|---|---|
+| **The engine's part, queue Q19:** a new game may be handed what is already in the body, each by its card's name and where it stands on its route. With Q13's written arrivals it is the whole of what a scenario needs from the engine | `newGame` in `packages/engine/src/construct.ts`; [`DEVIATIONS.md`](DEVIATIONS.md) #19 |
+| **A scenario is content:** its mode, difficulty, dice, what it places, what arrives on its first turns, and one to three stars (won; won by a turn; at least so many organs whole) | `packages/content/src/scenarios/scenarios.json`, `scenariosSchema` |
+| **Played on its own dice,** so one scenario is the same game for everyone. Like the lesson it is a game on rails, and is not saved | `startScenario` in `packages/session/src/scenario.ts` |
+| **The stars are read off the game when it is over,** and nothing is earned before. A star is a reading of where the game ended, not a rule of play | `scenarioStars`, the same file |
+
+- **One sample scenario, in a mode that is not offered,** so that the machinery is held to the
+  engine: `tests/session/src/scenarios.test.ts` makes every scenario through the session against
+  the real engine. It has no words: **a scenario a player is offered is its own ruling,** with its
+  science and its sentences in the catalogues.
+- **The rules version stays 4.3.0,** as for Q13: no game that is not handed a placing changes.
+  Not yet ruled by him.
+- **Controls, each fired:** `queue-q19-placed-stands-where-put`, `scenario-placed-reaches-the-engine`.
+- **Nothing a player sees changed. Not deployed.**

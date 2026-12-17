@@ -3180,6 +3180,22 @@ const CONTROLS: readonly Control[] = [
     expect: 'A WRITTEN DRAW ROLLED A DIE',
   },
   {
+    id: 'queue-q19-placed-stands-where-put',
+    why: 'Queue Q19 (docs/LOOK_PLAN.md section 52, the second foundation): a scenario hands a game what is already in the body, each where it is put. With the port ignoring the step it is given, the invader is still placed, at the end of its route: the queue’s test must FAIL saying a placed invader is not where it was put.',
+    file: 'packages/engine/src/construct.ts',
+    mutate: (t) => t.replace('        iv.step = p.step;\n', ''),
+    gate: 'pnpm --filter @immunity-wars/equivalence exec vitest run src/queue-rules.test.ts',
+    expect: 'A PLACED INVADER IS NOT WHERE IT WAS PUT',
+  },
+  {
+    id: 'scenario-placed-reaches-the-engine',
+    why: 'Section 52, scenarios: the session hands the engine what a scenario places. With the session dropping it, the game begins with an empty body: the scenarios’ test must FAIL saying what a scenario placed is not in the body.',
+    file: 'packages/session/src/local.ts',
+    mutate: (t) => t.replace('...(config.placed ? { placed: config.placed } : {}),', '...{},'),
+    gate: 'pnpm --filter @immunity-wars/session-tests exec vitest run src/scenarios.test.ts',
+    expect: 'WHAT A SCENARIO PLACED IS NOT IN THE BODY',
+  },
+  {
     id: 'queue-q13-a-written-turn-brings-what-is-written',
     why: 'Queue Q13: on a written turn the card is taken by its name and the deck is left alone. With the port no longer taking it by name, as many arrive as were written but they come off the deck: the queue’s test must FAIL saying a written turn did not bring what was written.',
     file: 'packages/engine/src/actions.ts',
