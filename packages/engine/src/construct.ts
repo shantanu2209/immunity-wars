@@ -62,6 +62,14 @@ export interface NewGameConfig {
    * Absent, a game begins with an empty body, as it always did.
    */
   placed?: readonly { readonly dz: string; readonly step?: number }[];
+  /**
+   * WHAT THE GAME IS MADE OF (queue Q20; docs/DEVIATIONS.md #20): the diseases that may be dealt
+   * and the organs in play, by name, as the packs a mode plays give them. A disease or an organ not
+   * named is left out; the order of what is left is the tables' own, so a pool that names
+   * everything deals exactly the game no pool deals. Absent, a game holds everything, as it always
+   * did. A pool that leaves no organ or nothing to deal is refused.
+   */
+  pool?: { readonly diseases: readonly string[]; readonly organs: readonly string[] };
 }
 
 /** Most recent first, capped at 60. */
@@ -343,7 +351,18 @@ export function newGame(cfg: NewGameConfig): GameState {
   const diff: Difficulty = (
     DIFF[cfg.difficulty as Difficulty] ? cfg.difficulty : 'normal'
   ) as Difficulty;
-  const organList = organsFor(diff, knobs.organOverride);
+  // THE POOL (queue Q20): only the organs and diseases the game is made of. Filtered, never
+  // reordered, so a pool that names everything shuffles exactly as a game with no pool.
+  const pool = cfg.pool;
+  const organList = pool
+    ? organsFor(diff, knobs.organOverride).filter((o) => pool.organs.includes(o))
+    : organsFor(diff, knobs.organOverride);
+  if (
+    pool &&
+    (!organList.length || !DECK_MASTER.some((c) => !c.novel && pool.diseases.includes(c.dz)))
+  ) {
+    throw new Error('newGame: the pool leaves no organ or nothing to deal');
+  }
   const organs: GameState['organs'] = {};
   organList.forEach((o) => {
     organs[o] = {
@@ -410,7 +429,11 @@ export function newGame(cfg: NewGameConfig): GameState {
     antibodies: 0,
     invaders: [],
     // SECOND draw, and the next 95: the novel pathogen is injected, never drawn.
-    deck: shuffle(DECK_MASTER.filter((c) => !c.novel).map((c) => ({ ...c }))),
+    deck: shuffle(
+      DECK_MASTER.filter((c) => !c.novel && (!pool || pool.diseases.includes(c.dz))).map((c) => ({
+        ...c,
+      })),
+    ),
     discard: [],
     drawn: null,
     log: [],

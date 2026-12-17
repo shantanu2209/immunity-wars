@@ -35,6 +35,7 @@ export {
   seededDice,
   type LessonReplay,
 } from './lesson.js';
+export { poolFor, type Pool } from './pool.js';
 export { scenarioStars, startScenario, type ScenarioResult } from './scenario.js';
 export { RelayError, RelayRoom, RelaySession, type RelayOptions, type RoomEvent } from './relay.js';
 export { asPlayerRef, newPlayerRef } from './player-ref.js';

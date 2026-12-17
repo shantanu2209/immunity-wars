@@ -160,6 +160,11 @@ export interface NewGameConfig {
    * for anything but a worm, how far along its route it stands. A scenario's. Never a room's.
    */
   readonly placed?: readonly { readonly dz: string; readonly step?: number }[];
+  /**
+   * What the game is made of (queue Q20): the diseases that may be dealt and the organs in play,
+   * as the packs a mode plays give them (`poolFor`). Absent, a game holds everything.
+   */
+  readonly pool?: { readonly diseases: readonly string[]; readonly organs: readonly string[] };
 }
 
 /**

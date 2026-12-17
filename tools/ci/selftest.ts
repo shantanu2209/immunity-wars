@@ -3196,6 +3196,14 @@ const CONTROLS: readonly Control[] = [
     expect: 'WHAT A SCENARIO PLACED IS NOT IN THE BODY',
   },
   {
+    id: 'queue-q20-pool-limits-the-deal',
+    why: 'Queue Q20 (docs/LOOK_PLAN.md section 53): a mode that plays some packs deals only their diseases. With the port ignoring the pool when it builds the deck, every disease can be dealt: the queue’s test must FAIL saying a disease not in the pool can be dealt.',
+    file: 'packages/engine/src/construct.ts',
+    mutate: (t) => t.replace('!c.novel && (!pool || pool.diseases.includes(c.dz))', '!c.novel'),
+    gate: 'pnpm --filter @immunity-wars/equivalence exec vitest run src/queue-rules.test.ts',
+    expect: 'A DISEASE NOT IN THE POOL CAN BE DEALT',
+  },
+  {
     id: 'queue-q13-a-written-turn-brings-what-is-written',
     why: 'Queue Q13: on a written turn the card is taken by its name and the deck is left alone. With the port no longer taking it by name, as many arrive as were written but they come off the deck: the queue’s test must FAIL saying a written turn did not bring what was written.',
     file: 'packages/engine/src/actions.ts',

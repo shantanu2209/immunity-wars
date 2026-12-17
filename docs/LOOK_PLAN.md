@@ -4958,3 +4958,20 @@ recommendation. He answered by number, with Kartik:
 it is given, proven to play as today; then Skin, its numbers put to him first; then the new cards in
 batches, the library first.
 
+**His word on item 4, the same evening:** *"let's not start with specific scenarios unless it is as a
+use case to design the full mechanism [...] gather all data regarding real outbreaks first, flesh
+out the mechanics of the mode and then get to specifics"*. The outbreak data is gathered in a thread
+of its own.
+
+### Built: a game made of the packs it is given (queue Q20)
+
+The engine may be handed a pool: the diseases that may be dealt and the organs in play
+([`DEVIATIONS.md`](DEVIATIONS.md) #20). The session resolves a mode's packs, and the packs they
+need, to a pool (`poolFor`, `packages/session/src/pool.ts`); a scenario is handed its mode's. The
+core pack is the whole game, so nothing plays differently. **What it is for:** a new organ comes in
+a pack of its own and is in a game only when a mode plays that pack, so Skin can be built without
+touching today's game.
+
+- **Control added, and fired:** `queue-q20-pool-limits-the-deal`.
+- **Nothing a player sees changed. Not deployed.**
+
