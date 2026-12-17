@@ -1863,6 +1863,18 @@ const CONTROLS: readonly Control[] = [
     expect: 'A LOCKED MODE CAN BE PRESSED',
   },
   {
+    id: 'room-refuses-a-mode-it-cannot-play',
+    why: 'Section 52, the fourth foundation: a room starts only a mode the content has, offered to a table, of a kind the room builds. With the guard taken out, the room’s test must FAIL saying a room started a mode it cannot play.',
+    file: 'packages/room/src/room.ts',
+    mutate: (t) =>
+      t.replace(
+        "if (!mode || !mode.players.includes('together') || mode.kind !== 'standard')",
+        'if (false)',
+      ),
+    gate: 'pnpm --filter @immunity-wars/room exec vitest run src/room.test.ts',
+    expect: 'A ROOM STARTED A MODE IT CANNOT PLAY',
+  },
+  {
     id: 'packs-every-row-in-a-pack',
     why: 'Section 52: every row of the shared tables belongs to exactly one pack, so that a disease, an organ or a cell added later cannot reach every game without a pack claiming it. With the check for a row no pack brings taken out, the packs’ test must FAIL on a disease that belongs to no pack.',
     file: 'packages/content/src/schema.ts',

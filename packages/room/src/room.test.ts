@@ -357,6 +357,52 @@ describe('starting the game', () => {
   });
 });
 
+describe('the way the room plays (docs/LOOK_PLAN.md section 52, the fourth foundation)', () => {
+  const seated = (): RoomState =>
+    run([join('a', 'K'), join('b', 'S'), seat('a', 'bcell'), seat('b', 'neutrophil')]).room;
+  const told = (out: ReturnType<typeof step>['out']) =>
+    out.flatMap((o) => (o.message.kind === 'room' ? [o.message.room] : []))[0];
+
+  it('PASSES: a start that names no mode plays the standard game, and tells the table so', () => {
+    const s = step(seated(), { kind: 'start', ref: 'a', difficulty: 'training' }, T0);
+    expect(s.room.phase).toBe('playing');
+    expect(s.room.mode).toBe('standard');
+    expect(told(s.out)?.mode).toBe('standard');
+    expect(told(s.out)?.packs).toEqual(['core']);
+  });
+
+  it('PASSES: naming the standard game is the same as naming none', () => {
+    const s = step(seated(), { kind: 'start', ref: 'a', difficulty: 'hard', mode: 'standard' }, T0);
+    expect(s.room.phase).toBe('playing');
+    expect(s.room.mode).toBe('standard');
+  });
+
+  it('says no mode before the first start', () => {
+    expect(project(seated()).mode).toBeUndefined();
+    expect(project(seated()).packs).toBeUndefined();
+  });
+
+  it('FIRES: refuses a mode the content does not have, and starts nothing', () => {
+    const s = step(
+      seated(),
+      { kind: 'start', ref: 'a', difficulty: 'training', mode: 'nowhere' },
+      T0,
+    );
+    expect(errorsOf(s.out), 'A ROOM STARTED A MODE IT CANNOT PLAY').toEqual(['noSuchMode']);
+    expect(s.room.phase).toBe('lobby');
+    expect(s.room.mode).toBeNull();
+  });
+
+  it('FIRES: refuses a mode that is not played together: the lesson is a game alone', () => {
+    const s = step(
+      seated(),
+      { kind: 'start', ref: 'a', difficulty: 'training', mode: 'lesson' },
+      T0,
+    );
+    expect(errorsOf(s.out), 'A ROOM STARTED A MODE IT CANNOT PLAY').toEqual(['noSuchMode']);
+  });
+});
+
 describe('every player but the captain holds a piece (v4, ruled 26 September 2026)', () => {
   const start: Inbound = { kind: 'start', ref: 'a', difficulty: 'training' };
 
@@ -850,6 +896,8 @@ describe('another game in the same room (v5, ruled 25 and 30 September 2026)', (
       before.members.map((m) => [m.ref, m.seats]),
     );
     expect(s.room.captain).toBe('a');
+    // The way it plays is kept: the next game is the same kind of game (section 52).
+    expect(s.room.mode).toBe('standard');
     const told = s.out.find((o) => o.message.kind === 'room');
     expect(told?.to).toBe('all');
     expect(told?.message.kind === 'room' && told.message.room.phase).toBe('lobby');

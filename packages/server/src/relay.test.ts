@@ -114,6 +114,14 @@ function asCaptain(g: Record<string, unknown>, ref: string): Record<string, unkn
 const TURN = ['draw', 'beginCommand', 'confirmAllocation', 'endCommand'] as const;
 
 describe('two clients play one game through the relay', () => {
+  it('tell both players the way the room plays, the standard game when the captain named none', async () => {
+    const t = await table();
+    await until('the room says its mode', () => t.b.room?.mode === 'standard');
+    expect(t.a.room?.packs).toEqual(['core']);
+    expect(t.b.room?.packs).toEqual(['core']);
+    expect(relay.hub.roomState(t.code)?.mode).toBe('standard');
+  });
+
   it('agree with each other and with the relay after every action', async () => {
     const t = await table();
     const seenA = counted(t.sa);

@@ -202,5 +202,10 @@ export const ERROR_CODES = [
    * 2026). The detail names the first of them.
    */
   'someoneUnseated',
+  /**
+   * `start` naming a mode the room cannot play together (section 52): not in the content, not
+   * offered to a table, or of a kind the room does not build yet. Only the standard game is built.
+   */
+  'noSuchMode',
 ] as const;
 export type ErrorCode = (typeof ERROR_CODES)[number];

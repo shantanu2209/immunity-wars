@@ -76,7 +76,21 @@ const ClientBody = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal('claimSeat'), seat: Seat }),
   z.object({ kind: z.literal('releaseSeat'), seat: Seat }),
   z.object({ kind: z.literal('assignSeat'), seat: Seat, to: MemberId.nullable() }),
-  z.object({ kind: z.literal('start'), difficulty: z.enum(['training', 'normal', 'hard']) }),
+  /**
+   * THE GAME BEGINS. `mode` (docs/LOOK_PLAN.md section 52, the fourth foundation) names the way to
+   * play, from the content's modes; ABSENT IS THE STANDARD GAME, and a client sends it only for
+   * another mode. So this is no new version: a relay before it strips the field and starts the
+   * standard game, and a client before it never sends one.
+   */
+  z.object({
+    kind: z.literal('start'),
+    difficulty: z.enum(['training', 'normal', 'hard']),
+    mode: z
+      .string()
+      .regex(/^[a-z][a-zA-Z0-9]*$/u)
+      .max(32)
+      .optional(),
+  }),
   /** Another game in the same room, once a game has ended: the captain's (v5). */
   z.object({ kind: z.literal('rematch') }),
   /** One of the table's fixed messages, by id (v3). */
@@ -110,6 +124,13 @@ export const RoomProjectionSchema = z.object({
   captain: MemberId.nullable(),
   members: z.array(MemberProjection),
   freeSeats: z.array(Seat),
+  /**
+   * The way this room plays, once its game has started, and the packs it plays (section 52). THE
+   * CAPTAIN'S UNLOCK COVERS THE TABLE: every client plays these packs, unlocked on its phone or not.
+   * Absent before the first start, and from a relay before this field, which plays the standard game.
+   */
+  mode: z.string().optional(),
+  packs: z.array(z.string()).optional(),
 });
 
 export type RoomProjection = z.infer<typeof RoomProjectionSchema>;

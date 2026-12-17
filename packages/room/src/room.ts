@@ -26,6 +26,7 @@
  * seat the action is for — ownership is the room's business and legality is the engine's, and
  * keeping those apart is what stops a second copy of the rules growing here.
  */
+import { MODES } from '@immunity-wars/content';
 import { applyAction, newGame, viewState } from '@immunity-wars/engine';
 import type { Action, GameState } from '@immunity-wars/engine';
 
@@ -64,6 +65,7 @@ export function createRoom(code: string, now: number): RoomState {
     nextJoinOrder: 1,
     emptySince: now,
     undoRun: null,
+    mode: null,
   };
 }
 
@@ -96,6 +98,9 @@ export function project(room: RoomState): RoomProjection {
       seats: m.seats as Seat[],
     })),
     freeSeats: SEATS.filter((s) => !taken.has(s)),
+    ...(room.mode === null
+      ? {}
+      : { mode: room.mode, packs: [...(MODES.find((m) => m.id === room.mode)?.packs ?? [])] }),
   };
 }
 
@@ -452,6 +457,14 @@ export function step(room: RoomState, msg: Inbound, now: number): Step {
     case 'start': {
       if (room.captain !== msg.ref) return reject(room, msg.ref, 'notCaptain');
       if (room.phase !== 'lobby') return reject(room, msg.ref, 'alreadyStarted');
+      // THE WAY TO PLAY (section 52). Absent is the standard game. A mode must be in the content,
+      // offered to a table, and of a kind the room builds: only the standard game, until scenarios.
+      // Whether its packs are unlocked is the captain's app's to ask, before it sends: the room
+      // holds no record of anyone's, and the captain's unlock covers the table.
+      const modeId = msg.mode ?? 'standard';
+      const mode = MODES.find((m) => m.id === modeId);
+      if (!mode || !mode.players.includes('together') || mode.kind !== 'standard')
+        return reject(room, msg.ref, 'noSuchMode');
       const seated = room.members.filter((m) => m.seats.length > 0);
       if (seated.length === 0) return reject(room, msg.ref, 'nobodySeated');
       // EVERY PLAYER BUT THE CAPTAIN HOLDS A PIECE (ruled 26 September 2026, after the P3.6
@@ -477,7 +490,7 @@ export function step(room: RoomState, msg: Inbound, now: number): Step {
         owner: ownerMap(table),
         players: players.map(pidOfMember),
       });
-      const next: RoomState = { ...table, phase: 'playing', game, undoRun: null };
+      const next: RoomState = { ...table, phase: 'playing', game, undoRun: null, mode: mode.id };
       return { room: next, out: [broadcast(next), viewFor(game)] };
     }
 

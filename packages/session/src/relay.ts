@@ -247,8 +247,16 @@ export class RelayRoom {
     this.send({ kind: 'say', message });
   }
 
-  start(difficulty: 'training' | 'normal' | 'hard'): void {
-    this.send({ kind: 'start', difficulty });
+  /**
+   * The captain starts the game, in a way to play (docs/LOOK_PLAN.md section 52). The standard game
+   * is sent as no mode at all, so a relay from before modes plays it as it always has. Whether the
+   * mode's packs are unlocked on this phone is the caller's to ask first: the captain's unlock
+   * covers the table, and the room keeps no record of anyone's.
+   */
+  start(difficulty: 'training' | 'normal' | 'hard', mode = 'standard'): void {
+    this.send(
+      mode === 'standard' ? { kind: 'start', difficulty } : { kind: 'start', difficulty, mode },
+    );
   }
 
   /**
