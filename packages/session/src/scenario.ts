@@ -10,10 +10,11 @@
  *  - `scenarioStars` reads the stars off the game when it is over. A star is a reading of where the
  *    game ended, not a rule of play: nothing the engine does depends on it.
  */
-import type { ScenarioDef, ScenarioStar } from '@immunity-wars/content';
+import { MODES, type ScenarioDef, type ScenarioStar } from '@immunity-wars/content';
 
 import { seededDice } from './lesson.js';
 import { LocalSession, type LocalSessionOptions } from './local.js';
+import { poolFor } from './pool.js';
 import type { ViewState } from './types.js';
 
 /** The scenario's game, on its own dice. */
@@ -24,6 +25,8 @@ export function startScenario(
   return LocalSession.createGame(
     {
       difficulty: scenario.difficulty,
+      // Made of what its mode plays (queue Q20). The content holds a scenario to a mode that exists.
+      pool: poolFor(MODES.find((m) => m.id === scenario.mode)?.packs ?? ['core']),
       ...(scenario.placed.length ? { placed: scenario.placed } : {}),
       ...(scenario.written.length ? { written: scenario.written } : {}),
     },

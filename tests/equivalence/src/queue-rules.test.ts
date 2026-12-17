@@ -931,3 +931,91 @@ describe('Q19 (docs/LOOK_PLAN.md section 52, the second foundation): a game may 
     for (const seed of SEEDS) expect(play(ORIGINAL, seed, { placed: PLACED }, 0).first).toEqual([]);
   });
 });
+
+describe('Q20 (docs/LOOK_PLAN.md section 53): a game may be handed the diseases and organs it is made of', () => {
+  // For modes that play some packs and not others: the engine's part only. A pool that names
+  // everything deals the very game no pool deals; a smaller pool deals only what it names, and
+  // plays only the organs it names; both engines agree byte for byte; and a pool that leaves
+  // nothing is refused in the same words.
+  const ALL_DISEASES = port.DECK_MASTER.map((c) => c.dz);
+  const ALL_ORGANS_HERE = Object.keys(port.ORGANS);
+  const SOME = {
+    diseases: ['Cholera', 'Influenza', 'Whooping cough', 'Candida', 'Malaria'],
+    organs: ['lungs', 'heart', 'liver'],
+  };
+  type Deal = { organs: string[]; deck: string[]; states: string[] };
+  function deal(E: Engine, seed: number, cfg: Raw, n: number): Deal {
+    installRng(seed);
+    try {
+      const g = E.newGame({ difficulty: 'normal', ...cfg }) as Game;
+      const out: Deal = {
+        organs: [...(g['organList'] as unknown as string[])],
+        deck: (g['deck'] as unknown as { dz: string }[]).map((c) => c.dz),
+        states: [JSON.stringify(normalise(g))],
+      };
+      for (let t = 0; t < n && !g['lost'] && !g['won']; t += 1)
+        for (const action of ['draw', 'beginCommand', 'endCommand']) {
+          expect(E.applyAction(g, { action } as never)).toMatchObject({ ok: true });
+          out.states.push(JSON.stringify(normalise(g)));
+        }
+      return out;
+    } finally {
+      restoreRng();
+    }
+  }
+
+  it('a pool that names everything deals exactly the game no pool deals, in both engines', () => {
+    for (const seed of SEEDS)
+      for (const [name, E] of ENGINES) {
+        const everything = deal(
+          E,
+          seed,
+          { pool: { diseases: ALL_DISEASES, organs: ALL_ORGANS_HERE } },
+          3,
+        );
+        expect(
+          everything.states,
+          `${name}, seed ${String(seed)}: A WHOLE POOL CHANGED THE GAME`,
+        ).toEqual(deal(E, seed, {}, 3).states);
+      }
+  });
+
+  it('a smaller pool deals only what it names, and plays only the organs it names', () => {
+    for (const seed of SEEDS)
+      for (const [name, E] of ENGINES) {
+        const d = deal(E, seed, { pool: SOME }, 0);
+        expect([...d.organs].sort(), `${name}: AN ORGAN NOT IN THE POOL IS IN PLAY`).toEqual(
+          [...SOME.organs].sort(),
+        );
+        expect([...d.deck].sort(), `${name}: A DISEASE NOT IN THE POOL CAN BE DEALT`).toEqual(
+          [...SOME.diseases].sort(),
+        );
+      }
+  });
+
+  it('the two engines hold the same game after every action of it, byte for byte', () => {
+    for (const seed of SEEDS) {
+      const [a, b] = ENGINES.map(([, E]) => deal(E, seed, { pool: SOME }, 3));
+      expect(a?.states.length).toBeGreaterThan(3);
+      expect(a?.states, `seed ${String(seed)}`).toEqual(b?.states);
+    }
+  });
+
+  it('a pool that leaves nothing is refused when the game is made, in the same words', () => {
+    const words = 'newGame: the pool leaves no organ or nothing to deal';
+    for (const [name, E] of ENGINES) {
+      expect(
+        () => E.newGame({ difficulty: 'normal', pool: { diseases: ['Cholera'], organs: [] } }),
+        name,
+      ).toThrow(words);
+      expect(
+        () => E.newGame({ difficulty: 'normal', pool: { diseases: [], organs: ['lungs'] } }),
+        name,
+      ).toThrow(words);
+    }
+  });
+
+  it('CONTROL: the original, untouched, is handed the same pool and deals everything all the same', () => {
+    expect(deal(ORIGINAL, 1, { pool: SOME }, 0).deck.length).toBeGreaterThan(SOME.diseases.length);
+  });
+});

@@ -21,7 +21,7 @@
  * publishes and the rig pins byte for byte.
  */
 export interface RuledChange {
-  /** The queue's number for it, `Q1` to `Q19`. */
+  /** The queue's number for it, `Q1` to `Q20`. */
   readonly queue: string;
   /** What the edit does, in words, for a report that names it. */
   readonly name: string;
@@ -434,6 +434,23 @@ export const RULED: readonly RuledChange[] = [
     find: "throw new Error('newGame: no card is named \"'+dz+'\"'); return dz; })); }\n",
     replace:
       "throw new Error('newGame: no card is named \"'+dz+'\"'); return dz; })); }\n  if(cfg.placed){ for(const p of cfg.placed){ const c=DECK_MASTER.find(x=>x.dz===p.dz); if(!c||c.novel) throw new Error('newGame: no card can be placed as \"'+p.dz+'\"'); const iv=makeInvader(g,c); if(p.step!==undefined){ if(c.type===\"worm\"||!Number.isInteger(p.step)||p.step<1||p.step>ROUTES[c.lane].len) throw new Error('newGame: \"'+p.dz+'\" cannot stand at step '+String(p.step)); iv.step=p.step; } g.invaders.push(iv); g.everInfected=true; g.seen[c.dz]=true; } }\n",
+  },
+  // Q20, FOR MODES THAT PLAY SOME PACKS AND NOT OTHERS, AND IT CHANGES NO GAME THAT IS NOT HANDED IT
+  // (docs/LOOK_PLAN.md §53): a new game may be handed the diseases and organs it is made of. Two
+  // places in the original, as in the port. docs/DEVIATIONS.md #20.
+  {
+    queue: 'Q20',
+    name: 'a new game may be handed the organs it is made of, and refuses a pool that leaves nothing',
+    find: '  const organList = organsFor(diff);\n',
+    replace:
+      "  const pool=cfg.pool;\n  const organList = pool?organsFor(diff).filter(o=>pool.organs.includes(o)):organsFor(diff);\n  if(pool && (!organList.length || !DECK_MASTER.some(c=>!c.novel&&pool.diseases.includes(c.dz)))) throw new Error('newGame: the pool leaves no organ or nothing to deal');\n",
+  },
+  {
+    queue: 'Q20',
+    name: 'a new game deals only the diseases it is made of',
+    find: 'deck:shuffle(DECK_MASTER.filter(c=>!c.novel).map(c=>({...c}))),',
+    replace:
+      'deck:shuffle(DECK_MASTER.filter(c=>!c.novel&&(!pool||pool.diseases.includes(c.dz))).map(c=>({...c}))),',
   },
   {
     queue: 'Q13',

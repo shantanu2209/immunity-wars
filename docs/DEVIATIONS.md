@@ -963,6 +963,43 @@ after every action; what cannot stand there is refused in the same words; a game
 begins empty; and the untouched original, handed the same, begins empty, which is the control.
 Mutation control `queue-q19-placed-stands-where-put`.
 
+## 20. A game may be handed what it is made of (queue Q20)
+
+**Legacy behaviour.** Every game deals from the whole deck and plays every organ its difficulty
+plays.
+
+**Port behaviour.** The same, for every game that is handed nothing. A game may instead be handed a
+`pool`: the diseases that may be dealt and the organs in play, by name. The deck holds only the
+diseases named, and the organs only those named, each in the tables' own order, so a pool that
+names everything is the very game no pool makes. A pool that leaves no organ or nothing to deal is
+refused when the game is made. The session resolves a mode's packs to its pool (`poolFor`).
+
+**Why.** Shantanu, 17 December 2026 ([`LOOK_PLAN.md`](LOOK_PLAN.md) §53): new organs are added
+*"one by one. In the backend first"*, and nothing built now may block a new way in or a mode played
+together. The core pack holds everything today; a new organ comes in a pack of its own, and is in a
+game only when a mode plays that pack, so today's game does not change when one is added.
+
+**What it does not change.**
+
+- **No rule,** and **no game that is not handed it**: the corpus hands no game a pool.
+- **Scenarios** are handed their mode's pool, which is the core's, the whole game; their test still
+  makes each one in the real engine.
+- **Not yet:** the routes. A pool limits what is dealt, so a route no dealt disease uses carries
+  nothing; the lymph's hops still name every route. A pack that brings a new way in moves this.
+- **The rules version: it stays 4.3.0,** as for Q13 and Q19. **Q19's was ruled so on 17 December
+  2026** (*"Agree"*, item 1, [`LOOK_PLAN.md`](LOOK_PLAN.md) §53); this follows it, not yet ruled
+  on its own.
+
+**The oracle.** Made twice, in the port and as two edits to the original in
+`tests/equivalence/src/ruled.ts`.
+
+**Decided by:** Shantanu's direction of 17 December 2026; the change itself not yet ruled.
+**Test:** `tests/equivalence/src/queue-rules.test.ts`, the Q20 cases: a pool that names everything
+deals the game no pool deals, in both engines; a smaller pool deals and plays only what it names;
+the two engines hold the same game after every action; a pool that leaves nothing is refused in the
+same words; and the untouched original deals everything, which is the control. Mutation control
+`queue-q20-pool-limits-the-deal`.
+
 ---
 
 *Entries are appended as they are decided, never retroactively edited — if a decision is
