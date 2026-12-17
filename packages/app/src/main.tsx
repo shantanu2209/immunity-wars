@@ -32,6 +32,8 @@ import {
   ConnectionLost,
   CrashScreen,
   DifficultyScreen,
+  ModeScreen,
+  shouldChooseMode,
   ErrorBoundary,
   HelpScreen,
   LibraryScreen,
@@ -202,6 +204,8 @@ setLocale(initialSettings.language);
 type Screen =
   | { name: 'title' }
   | { name: 'difficulty' }
+  /** How to play (docs/LOOK_PLAN.md section 52): shown only when there is more than one mode. */
+  | { name: 'mode' }
   /** The guided game's chapters (ruled 16 October 2026): one button each, done, next, or locked. */
   | { name: 'chapters' }
   | { name: 'play' }
@@ -813,6 +817,14 @@ function App({
   );
 
   /** Play together, fresh: no refusal left over from an earlier try. */
+  /**
+   * New game: the screen that picks how to play when there is more than one way (section 52),
+   * and otherwise straight to the difficulty, as before it existed.
+   */
+  const newGame = (): void => {
+    nav.push(shouldChooseMode('alone') ? { name: 'mode' } : { name: 'difficulty' });
+  };
+
   const openTogether = (): void => {
     attemptRef.current += 1;
     setEntering({ busy: false, refusal: null });
@@ -874,7 +886,7 @@ function App({
           <TitleScreen
             save={save}
             onContinue={continueSave}
-            onNewGame={() => nav.push({ name: 'difficulty' })}
+            onNewGame={newGame}
             onLearn={() => nav.push({ name: 'chapters' })}
             learnFirst={!played}
             onTogether={openTogether}
@@ -901,6 +913,17 @@ function App({
             onPlay={startGuided}
           />
         </>
+      );
+    }
+
+    if (screen.name === 'mode') {
+      return (
+        <ModeScreen
+          players="alone"
+          // The standard game is the only kind to choose so far, and it is started by its
+          // difficulty. A mode of another kind is started here when one exists.
+          onChoose={() => nav.push({ name: 'difficulty' })}
+        />
       );
     }
 
@@ -1000,7 +1023,7 @@ function App({
           <TitleScreen
             save={save}
             onContinue={continueSave}
-            onNewGame={() => nav.push({ name: 'difficulty' })}
+            onNewGame={newGame}
             onTogether={openTogether}
             rejoin={roomRef.current === null && rejoin !== null ? { code: rejoin.code } : null}
             onRejoin={openRejoin}

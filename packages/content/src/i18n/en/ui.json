@@ -368,7 +368,6 @@
   "reveal.crisisBad": "Crisis this turn",
   "reveal.crisisGood": "Good news this turn",
   "action.chip": "Chip",
-
   "title.settings": "Settings",
   "pause.settings": "Settings",
   "settings.title": "Settings",
@@ -831,5 +830,9 @@
   "tutor.tag.medical": "Not medical advice",
   "tutor.tag.other": "Not about the game",
   "tutor.disclaimer": "This tutor is AI-based. Its answers can be wrong: the game's cards are the reference.",
-  "tutor.privacy": "Your questions are sent to Anthropic, the company that makes Claude, to be answered. Nothing is kept. Please don't type your name or anything about yourself."
+  "tutor.privacy": "Your questions are sent to Anthropic, the company that makes Claude, to be answered. Nothing is kept. Please don't type your name or anything about yourself.",
+  "mode.heading": "How do you want to play?",
+  "mode.lead": "Each way to play uses its own set of cards.",
+  "mode.standard.name": "The full game",
+  "mode.standard.line": "Defend the body against every infection, from the first turn to the last."
 }

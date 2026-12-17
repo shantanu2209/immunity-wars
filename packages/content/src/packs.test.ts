@@ -1,0 +1,291 @@
+/**
+ * THE PACKS AND THE MODES, AS FILES (docs/LOOK_PLAN.md section 52).
+ *
+ * `packs/packs.json` shares out everything the game holds: every disease, cell, organ, way in,
+ * antigen class, crisis and rare event belongs to exactly one pack, and every mechanic and medicine
+ * this rules version plays is in exactly one. `packs/modes.json` says which packs each way to play
+ * plays. Each rule they are held to when the content loads is made to fire here, and the rules
+ * are also required to PASS on purpose: a second pack that brings a new row of its own is
+ * accepted, so the check is not one that refuses every pack but the core.
+ */
+import { describe, expect, it } from 'vitest';
+
+import { MODES, PACKS } from './index.js';
+import uiEn from './i18n/en/ui.json';
+import modesJson from './packs/modes.json';
+import packsJson from './packs/packs.json';
+import { PacksAndModesS, packsSchema, type PackTables } from './schema.js';
+
+type Brings = Record<
+  | 'diseases'
+  | 'cells'
+  | 'organs'
+  | 'routes'
+  | 'classes'
+  | 'events'
+  | 'rareEvents'
+  | 'medicines'
+  | 'mechanics',
+  string[]
+>;
+interface Pack {
+  id: string;
+  access: string;
+  rules: string;
+  needs: string[];
+  brings: Brings;
+}
+interface Packs {
+  $meta: { note: string };
+  MECHANICS: string[];
+  MEDICINES: string[];
+  PACKS: Pack[];
+}
+interface Mode {
+  id: string;
+  kind: string;
+  packs: string[];
+  players: string[];
+  choose: boolean;
+}
+interface Modes {
+  $meta: { note: string };
+  MODES: Mode[];
+}
+const copy = <T>(x: unknown): T => JSON.parse(JSON.stringify(x)) as T;
+const parse = (packs: Packs, modes: Modes = copy<Modes>(modesJson)): unknown =>
+  PacksAndModesS.parse({ packs, modes });
+/** The messages the load gives for a corrupted pair, joined: empty when it loads. */
+const corrupt = (fn: (p: Packs, m: Modes) => void): string => {
+  const p = copy<Packs>(packsJson);
+  const m = copy<Modes>(modesJson);
+  fn(p, m);
+  const r = PacksAndModesS.safeParse({ packs: p, modes: m });
+  return r.success ? '' : r.error.issues.map((i) => i.message).join('\n');
+};
+const core = (p: Packs): Pack => {
+  const c = p.PACKS.find((x) => x.id === 'core');
+  if (!c) throw new Error('there is no core pack: this test is aimed at nothing');
+  return c;
+};
+const emptyPack = (id: string): Pack => ({
+  id,
+  access: 'locked',
+  rules: '4.3.0',
+  needs: ['core'],
+  brings: {
+    diseases: [],
+    cells: [],
+    organs: [],
+    routes: [],
+    classes: [],
+    events: [],
+    rareEvents: [],
+    medicines: [],
+    mechanics: [],
+  },
+});
+
+describe('the packs as they ship', () => {
+  it('validate', () => {
+    expect(() => parse(copy<Packs>(packsJson))).not.toThrow();
+  });
+
+  it('are one pack, the core, free: today is the whole game and nothing is locked', () => {
+    expect(PACKS.map((p) => p.id)).toEqual(['core']);
+    expect(PACKS[0]?.access).toBe('free');
+  });
+
+  it('offer the standard game to choose, alone and together, and the lesson apart', () => {
+    expect(MODES.filter((m) => m.choose).map((m) => m.id)).toEqual(['standard']);
+    expect(MODES.find((m) => m.id === 'standard')?.players).toEqual(['alone', 'together']);
+    expect(MODES.find((m) => m.id === 'lesson')?.choose).toBe(false);
+  });
+});
+
+describe('every row belongs to exactly one pack', () => {
+  it('refuses a disease that belongs to no pack', () => {
+    expect(
+      corrupt((p) => {
+        core(p).brings.diseases = core(p).brings.diseases.filter((d) => d !== 'Cholera');
+      }),
+    ).toMatch(/diseases "Cholera" belongs to no pack/u);
+  });
+
+  it('refuses an organ brought by two packs', () => {
+    expect(
+      corrupt((p) => {
+        const extra = emptyPack('more');
+        extra.brings.organs = ['heart'];
+        p.PACKS.push(extra);
+      }),
+    ).toMatch(/organs "heart" is brought by "core" and by "more"/u);
+  });
+
+  it('refuses a row the game does not have', () => {
+    expect(
+      corrupt((p) => {
+        core(p).brings.cells.push('mastCell');
+      }),
+    ).toMatch(/brings cells "mastCell", which the game does not have/u);
+  });
+
+  it('refuses a mechanic this rules version cannot play', () => {
+    expect(
+      corrupt((p) => {
+        core(p).brings.mechanics.push('surgery');
+      }),
+    ).toMatch(/the mechanic "surgery", which this rules version cannot play/u);
+  });
+
+  it('refuses a mechanic the rules version plays that no pack brings', () => {
+    expect(
+      corrupt((p) => {
+        core(p).brings.mechanics = core(p).brings.mechanics.filter((m) => m !== 'memory');
+      }),
+    ).toMatch(/the mechanic "memory" is in 0 packs/u);
+  });
+
+  it('refuses a medicine the rules version plays that no pack brings', () => {
+    expect(
+      corrupt((p) => {
+        core(p).brings.medicines = core(p).brings.medicines.filter((m) => m !== 'vaccine');
+      }),
+    ).toMatch(/the medicine "vaccine" is in 0 packs/u);
+  });
+
+  it('refuses a pack written for newer rules than this game plays', () => {
+    expect(
+      corrupt((p) => {
+        core(p).rules = '99.0.0';
+      }),
+    ).toMatch(/written for rules 99\.0\.0, newer than this game's/u);
+  });
+
+  it('refuses two packs of one name', () => {
+    expect(
+      corrupt((p) => {
+        p.PACKS.push(emptyPack('core'));
+      }),
+    ).toMatch(/two packs are named "core"/u);
+  });
+
+  it('refuses a pack that needs itself', () => {
+    expect(
+      corrupt((p) => {
+        p.PACKS.push({ ...emptyPack('more'), needs: ['more'] });
+      }),
+    ).toMatch(/pack "more" needs "more", which is no other pack/u);
+  });
+
+  it('refuses a medicine this rules version cannot play', () => {
+    expect(
+      corrupt((p) => {
+        core(p).brings.medicines.push('antibiotic');
+      }),
+    ).toMatch(/the medicine "antibiotic", which this rules version cannot play/u);
+  });
+
+  it('accepts a pack written for an older rules version, and refuses one a minor version on', () => {
+    expect(
+      corrupt((p) => {
+        core(p).rules = '4.2.9';
+      }),
+    ).toBe('');
+    expect(
+      corrupt((p) => {
+        core(p).rules = '4.10.0';
+      }),
+    ).toMatch(/newer than this game's/u);
+  });
+
+  it('refuses a pack that needs a pack there is not', () => {
+    expect(
+      corrupt((p) => {
+        p.PACKS.push({ ...emptyPack('more'), needs: ['nowhere'] });
+      }),
+    ).toMatch(/pack "more" needs "nowhere", which is no other pack/u);
+  });
+});
+
+describe('the modes', () => {
+  it('refuse a mode that plays a pack there is not', () => {
+    expect(
+      corrupt((_p, m) => {
+        m.MODES[0]?.packs.push('nowhere');
+      }),
+    ).toMatch(/plays "nowhere", which is no pack/u);
+  });
+
+  it('refuse a mode that plays a pack without what it needs', () => {
+    expect(
+      corrupt((p, m) => {
+        p.PACKS.push(emptyPack('more'));
+        m.MODES.push({
+          id: 'more',
+          kind: 'standard',
+          packs: ['more'],
+          players: ['alone'],
+          choose: true,
+        });
+      }),
+    ).toMatch(/plays "more", which needs "core", and does not play it/u);
+  });
+
+  it('refuse two modes of one name', () => {
+    expect(
+      corrupt((_p, m) => {
+        m.MODES.push({ ...(m.MODES[0] as Mode) });
+      }),
+    ).toMatch(/two modes are named "standard"/u);
+  });
+
+  it('refuse a set of modes with none to choose', () => {
+    expect(
+      corrupt((_p, m) => {
+        m.MODES.forEach((x) => {
+          x.choose = false;
+        });
+      }),
+    ).toMatch(/no mode is offered to choose/u);
+  });
+});
+
+describe('a pack of its own is accepted (the rules permit, as well as refuse)', () => {
+  it('accepts a locked pack that brings a new organ, a new disease and a mode that plays it', () => {
+    const tables: PackTables = {
+      diseases: [...core(copy<Packs>(packsJson)).brings.diseases, 'Appendicitis'],
+      cells: core(copy<Packs>(packsJson)).brings.cells,
+      organs: [...core(copy<Packs>(packsJson)).brings.organs, 'appendix'],
+      routes: core(copy<Packs>(packsJson)).brings.routes,
+      classes: core(copy<Packs>(packsJson)).brings.classes,
+      events: core(copy<Packs>(packsJson)).brings.events,
+      rareEvents: core(copy<Packs>(packsJson)).brings.rareEvents,
+    };
+    const p = copy<Packs>(packsJson);
+    const m = copy<Modes>(modesJson);
+    const extra = emptyPack('gut');
+    extra.brings.diseases = ['Appendicitis'];
+    extra.brings.organs = ['appendix'];
+    p.PACKS.push(extra);
+    m.MODES.push({
+      id: 'gutCampaign',
+      kind: 'scenario',
+      packs: ['core', 'gut'],
+      players: ['alone'],
+      choose: true,
+    });
+    expect(() => packsSchema(tables).parse({ packs: p, modes: m })).not.toThrow();
+  });
+});
+
+describe('the words a mode is offered with', () => {
+  it('are in the catalogue for every mode offered to choose', () => {
+    MODES.filter((m) => m.choose).forEach((m) => {
+      expect(Object.keys(uiEn), `MODE "${m.id}" HAS NO NAME TO BE OFFERED BY`).toContain(
+        `mode.${m.id}.name`,
+      );
+      expect(Object.keys(uiEn)).toContain(`mode.${m.id}.line`);
+    });
+  });
+});

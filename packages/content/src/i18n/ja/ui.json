@@ -830,5 +830,9 @@
   "tutor.tag.medical": "医療のアドバイスではありません",
   "tutor.tag.other": "ゲームと関係なし",
   "tutor.disclaimer": "このチューターはAIで動いています。答えがまちがっていることもあります：ゲームのカードが正しい情報のもとです。",
-  "tutor.privacy": "答えるために、質問はClaudeをつくっている会社Anthropicに送られます。何も保存されません。名前や自分のことは入力しないでください。"
+  "tutor.privacy": "答えるために、質問はClaudeをつくっている会社Anthropicに送られます。何も保存されません。名前や自分のことは入力しないでください。",
+  "mode.heading": "どうやって遊びますか？",
+  "mode.lead": "遊び方ごとに、それぞれのカードのセットを使います。",
+  "mode.standard.name": "ゲーム全体",
+  "mode.standard.line": "最初のターンから最後のターンまで、あらゆる感染から体を守ろう。"
 }

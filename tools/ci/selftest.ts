@@ -1831,6 +1831,26 @@ const CONTROLS: readonly Control[] = [
     expect: 'THE GUIDED GAME HAS LEFT THE TITLE',
   },
   {
+    id: 'mode-screen-waits-for-a-second-mode',
+    why: 'Section 52: the screen that picks how to play is shown only when there is more than one mode to choose, so that New game is not a tap longer while the standard game is the only one. With it shown for one mode, the mode screen’s test must FAIL saying a screen with one choice is shown on every new game.',
+    file: 'packages/ui/src/screens/ModeScreen.tsx',
+    mutate: (t) =>
+      t.replace(
+        'choosableModes(players, modes).length > 1',
+        'choosableModes(players, modes).length > 0',
+      ),
+    gate: 'pnpm --filter @immunity-wars/ui exec vitest run src/screens/ModeScreen.test.ts',
+    expect: 'A SCREEN WITH ONE CHOICE IS SHOWN ON EVERY NEW GAME',
+  },
+  {
+    id: 'packs-every-row-in-a-pack',
+    why: 'Section 52: every row of the shared tables belongs to exactly one pack, so that a disease, an organ or a cell added later cannot reach every game without a pack claiming it. With the check for a row no pack brings taken out, the packs’ test must FAIL on a disease that belongs to no pack.',
+    file: 'packages/content/src/schema.ts',
+    mutate: (t) => t.replace('if (!owner.has(row)) {', 'if (false && !owner.has(row)) {'),
+    gate: 'pnpm --filter @immunity-wars/content exec vitest run src/packs.test.ts',
+    expect: 'refuses a disease that belongs to no pack',
+  },
+  {
     id: 'chapters-locked-cannot-be-pressed',
     why: 'Ruled 16 October 2026: only the first chapter is playable at first, and each after it only once the one before is done; the rest are not clickable. With a locked chapter drawn as an ordinary button, the chapter screen’s test must FAIL saying a locked chapter can be pressed.',
     file: 'packages/ui/src/screens/ChaptersScreen.tsx',

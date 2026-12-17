@@ -830,5 +830,9 @@
   "tutor.tag.medical": "의학적 조언이 아니에요",
   "tutor.tag.other": "게임과 관계없음",
   "tutor.disclaimer": "이 튜터는 AI로 움직여요. 답이 틀릴 수 있어요: 게임의 카드가 기준이에요.",
-  "tutor.privacy": "답을 하기 위해 질문은 Claude를 만드는 회사인 Anthropic으로 보내져요. 아무것도 남기지 않아요. 이름이나 자신에 관한 것은 입력하지 마세요."
+  "tutor.privacy": "답을 하기 위해 질문은 Claude를 만드는 회사인 Anthropic으로 보내져요. 아무것도 남기지 않아요. 이름이나 자신에 관한 것은 입력하지 마세요.",
+  "mode.heading": "어떻게 플레이할까요?",
+  "mode.lead": "플레이 방식마다 자신만의 카드 세트를 사용합니다.",
+  "mode.standard.name": "전체 게임",
+  "mode.standard.line": "첫 턴부터 마지막 턴까지 모든 감염으로부터 몸을 지키세요."
 }

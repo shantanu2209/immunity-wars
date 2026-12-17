@@ -325,3 +325,34 @@ export interface Flags {
   readonly specials: boolean;
   readonly tierB: boolean;
 }
+
+/**
+ * A PACK (docs/LOOK_PLAN.md section 52): a share of everything the game holds. Every disease,
+ * cell, organ, way in, antigen class, crisis, rare event, medicine and mechanic is in exactly one.
+ */
+export interface PackDef {
+  readonly id: string;
+  readonly access: 'free' | 'locked';
+  readonly rules: string;
+  readonly needs: readonly string[];
+  readonly brings: {
+    readonly diseases: readonly string[];
+    readonly cells: readonly string[];
+    readonly organs: readonly string[];
+    readonly routes: readonly string[];
+    readonly classes: readonly string[];
+    readonly events: readonly string[];
+    readonly rareEvents: readonly string[];
+    readonly medicines: readonly string[];
+    readonly mechanics: readonly string[];
+  };
+}
+
+/** A MODE: a way to play, and the packs it plays. */
+export interface ModeDef {
+  readonly id: string;
+  readonly kind: 'standard' | 'lesson' | 'scenario';
+  readonly packs: readonly string[];
+  readonly players: readonly ('alone' | 'together')[];
+  readonly choose: boolean;
+}

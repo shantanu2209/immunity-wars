@@ -830,5 +830,9 @@
   "tutor.tag.medical": "不是医疗建议",
   "tutor.tag.other": "与游戏无关",
   "tutor.disclaimer": "这位辅导老师由 AI 驱动，回答可能有错：以游戏里的卡为准。",
-  "tutor.privacy": "为了回答，你的问题会发送给 Anthropic，也就是制作 Claude 的公司。什么都不会保存。请不要输入你的名字或任何关于你自己的信息。"
+  "tutor.privacy": "为了回答，你的问题会发送给 Anthropic，也就是制作 Claude 的公司。什么都不会保存。请不要输入你的名字或任何关于你自己的信息。",
+  "mode.heading": "你想怎么玩？",
+  "mode.lead": "每种玩法都使用自己的一套卡牌。",
+  "mode.standard.name": "完整游戏",
+  "mode.standard.line": "从第一回合到最后一回合，保护身体抵御每一种感染。"
 }

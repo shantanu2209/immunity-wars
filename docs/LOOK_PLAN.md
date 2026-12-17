@@ -4838,3 +4838,35 @@ rules or the protocol changed (the class service's protocol is its own and not t
 |---|---|
 | The title at 360 px, in Tamil, Bengali, Arabic, Spanish, Japanese and Korean | Each in its language, 360 px wide; Arabic right to left; Tamil, Bengali and Arabic drawn in the faces the app brings |
 | The privacy page's contact | **The deploy was run without `IW_CONTACT_EMAIL`,** so the page points to the developer's contact on Google Play, where the deploys before it had named an address. A deploy with the variable set puts it back |
+
+## 52. Ruled 17 December 2026: the four foundations, built one at a time
+
+**How it came.** On 17 December Shantanu ruled the build plan for the whole roadmap
+(`https://claude.ai/artifact/VGKEjr1bMhJFZ3aPXJfsFs`): the science stays free, new ways to play
+are premium, payment is one-time first, and the game is built towards "everything a doctor knows".
+Asked what next, he answered *"Agree with all of it. What next?"*, and the plan's first pick is its
+four foundations: packs and modes, scenarios, an unlock layer, and a room that carries its mode.
+**How today's game plays does not change** with any of them. Each is its own pull request.
+
+### Built: packs and modes (the first)
+
+| What | Where |
+|---|---|
+| **Every row the game holds belongs to exactly one pack:** each disease (a card or a library entry, 108), cell, organ, way in, antigen class, crisis and rare event. A row no pack brings, a row brought twice, and a row the game does not have are each refused when the content loads | `packages/content/src/packs/packs.json`, `packsSchema` in `schema.ts` |
+| **The mechanics and medicines this rules version can play** are listed, and each is in exactly one pack. A pack that brings a mechanic or a medicine not on the list is refused: new play arrives as an engine change first, and a pack after it | The same |
+| **A pack is free or locked,** names the rules version it was written for (refused if newer than the game's), and the packs it needs | The same |
+| **The core pack is today's game,** free, and brings everything there is | The same |
+| **A mode is a way to play:** its kind (standard, lesson, scenario), the packs it plays, alone or together, and whether it is offered to choose. A mode that plays a pack without what that pack needs is refused | `packages/content/src/packs/modes.json` |
+| **The screen that picks how to play,** shown from New game only when there is more than one mode to choose. Today there is one, the standard game, so New game goes to the difficulty as before | `packages/ui/src/screens/ModeScreen.tsx` |
+
+- **What a pack can bring, honestly.** The schema can name a new organ, way in, cell, medicine or
+  mechanic, and holds each to the tables and to what the rules version plays. Playing a new organ
+  or cell is still an engine change: the engine's cells and organs are written into it, and a
+  game is built from every row of the tables. **Building a game from the packs a mode plays** is
+  the engine change the first pack beyond the core needs, and is made then, the queue's way.
+- **Four sentences in all twenty catalogues,** translated by Claude and read by no native speaker.
+  None is shown yet.
+- **Controls, each fired:** `mode-screen-waits-for-a-second-mode`, `packs-every-row-in-a-pack`.
+  The packs' test also requires the rules to accept a locked pack that brings a new organ and a
+  new disease, with a mode that plays it, so they are not rules that refuse every pack but the core.
+- **Nothing a player sees changed. Not deployed.**
