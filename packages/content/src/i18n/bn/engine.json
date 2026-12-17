@@ -100,6 +100,7 @@
   "actions.struckTheForLeft": "<b>{cname}</b> {disease}-কে আঘাত করেছে, {dmg} ক্ষতি: {hp}/{maxhp} বাকি।",
   "actions.theBloodRouteHasNoLymphatic": "রক্ত পথের কোনো লসিকা সংযোগ নেই: সুচ সরাসরি রক্তস্রোতে ঢোকে, কলাকে পুরোপুরি এড়িয়ে। ঠিক এই কারণেই এটা এত বিপজ্জনক।",
   "actions.theBrokenSkinLetsOneMore": "ক্ষতিগ্রস্ত ত্বক আরও একটি সংক্রমণকে ভেতরে ঢুকতে দেয়।",
+  "actions.theDamagedGutLetsOneMore": "ক্ষতিগ্রস্ত অন্ত্র আরও একটি সংক্রমণকে ভেতরে ঢুকতে দেয়।",
   "actions.theCaptainSApIsAlready": "অধিনায়কের AP-ই তো ভাগ না করা ভাণ্ডার।",
   "actions.theEosinophilAlreadyDegranulatedItIs": "ইওসিনোফিল আগেই দানা ছুড়েছে: সে আবার তৈরি হচ্ছে।",
   "actions.theEosinophilIsRegeneratingAndCannot": "ইওসিনোফিল আবার তৈরি হচ্ছে, এখনও কাজ করতে পারবে না।",

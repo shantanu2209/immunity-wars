@@ -100,6 +100,7 @@
   "actions.struckTheForLeft": "<b>{cname}</b>が{disease}を攻撃して{dmg}ダメージ。残り{hp}/{maxhp}。",
   "actions.theBloodRouteHasNoLymphatic": "血液の経路にはリンパのつながりが「ない」。注射針は組織をまったく通らずに、直接血流に入る。だからこそとても危険なのだ。",
   "actions.theBrokenSkinLetsOneMore": "傷ついた皮膚から、感染がもう一つ入ってくる。",
+  "actions.theDamagedGutLetsOneMore": "傷ついた腸から、感染がもう一つ入ってくる。",
   "actions.theCaptainSApIsAlready": "キャプテンのAPは、もともと配っていない分の中にある。",
   "actions.theEosinophilAlreadyDegranulatedItIs": "好酸球はもう脱顆粒した。今は回復中。",
   "actions.theEosinophilIsRegeneratingAndCannot": "好酸球は回復中なので、まだ動けない。",

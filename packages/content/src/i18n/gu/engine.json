@@ -100,6 +100,7 @@
   "actions.struckTheForLeft": "<b>{cname}</b>એ {disease} પર {dmg} નો પ્રહાર કર્યો: {hp}/{maxhp} બાકી.",
   "actions.theBloodRouteHasNoLymphatic": "લોહીના માર્ગમાં લસિકાનું કોઈ જોડાણ નથી: સોય પેશીઓને પૂરેપૂરી ટાળીને સીધી રક્તપ્રવાહમાં જાય છે. આ કારણે જ તે આટલો ખતરનાક છે.",
   "actions.theBrokenSkinLetsOneMore": "તૂટેલી ત્વચા એક વધુ ચેપને અંદર આવવા દે છે.",
+  "actions.theDamagedGutLetsOneMore": "નુકસાન પામેલાં આંતરડાં એક વધુ ચેપને અંદર આવવા દે છે.",
   "actions.theCaptainSApIsAlready": "કૅપ્ટનના AP પહેલેથી જ વહેંચ્યા વગરના ભંડારમાં છે.",
   "actions.theEosinophilAlreadyDegranulatedItIs": "ઇઓસિનોફિલ કણો છોડી ચૂક્યો છે: તે ફરી તૈયાર થઈ રહ્યો છે.",
   "actions.theEosinophilIsRegeneratingAndCannot": "ઇઓસિનોફિલ ફરી તૈયાર થઈ રહ્યો છે અને હજુ કંઈ કરી શકતો નથી.",

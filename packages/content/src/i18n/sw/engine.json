@@ -100,6 +100,7 @@
   "actions.struckTheForLeft": "<b>{cname}</b> imepiga {disease} kwa {dmg}: {hp}/{maxhp} zimebaki.",
   "actions.theBloodRouteHasNoLymphatic": "Njia ya Damu HAINA kiungo cha limfu: sindano huenda moja kwa moja kwenye mkondo wa damu, bila kupitia tishu kabisa. Ndiyo sababu hasa ni hatari sana.",
   "actions.theBrokenSkinLetsOneMore": "Ngozi iliyoharibika inaruhusu maambukizi moja zaidi kuingia.",
+  "actions.theDamagedGutLetsOneMore": "Utumbo ulioharibika unaruhusu maambukizi moja zaidi kuingia.",
   "actions.theCaptainSApIsAlready": "AP za nahodha tayari ndizo akiba isiyogawiwa.",
   "actions.theEosinophilAlreadyDegranulatedItIs": "Eosinofili tayari imetoa chembechembe: inajirudisha.",
   "actions.theEosinophilIsRegeneratingAndCannot": "Eosinofili inajirudisha na bado haiwezi kutenda.",

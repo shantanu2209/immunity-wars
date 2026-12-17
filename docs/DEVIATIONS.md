@@ -1159,3 +1159,64 @@ refuses a new card also in today's deck, one marked novel and one with no route.
 
 *Entries are appended as they are decided, never retroactively edited — if a decision is
 reversed, add a new entry saying so.*
+
+## 24. The Gut, the second organ beyond today's seven (queue Q24)
+
+**Legacy behaviour.** The body has seven organs. A germ that comes in by the Gut walks its route
+and the blood to the organ its card heads for: the kidneys for Cholera, Dysentery, Food poisoning,
+Rotavirus and Norovirus, standing in for dehydration; the liver for Giardia and the stomach ulcer;
+the marrow for Whipworm, standing in for anaemia; and the liver, forced, for Amoebiasis.
+
+**Port behaviour.** The same, for every game that is not handed the Gut. The Gut is an organ of
+its own, built as the Skin was (#21): health 3, a branch of 3 steps, in a game only when its pool
+names it, so only in a mode that plays the `gut` pack. With the Gut in play:
+
+- **Its branch is fed straight from the Gut way in.** A germ by the Gut whose card heads for the
+  Gut starts on the Gut's branch, at its outer step, and never passes through the blood.
+- **While the Gut is damaged, every germ by the Gut starts one step further in,** in every mode.
+- **On Hard, while the Gut is damaged,** one more infection may arrive each turn new infections
+  come: on a roll of 1, as for the Skin, and one roll whichever barrier is broken. The log says
+  which barrier let it in: the skin when the Skin is damaged, and otherwise the gut.
+- **Its resident is an intestinal macrophage.**
+- **The gut diseases go to their real organ** (#22): Cholera, Dysentery, Food poisoning,
+  Rotavirus, Norovirus, Giardia, Whipworm and the stomach ulcer to the Gut; Amoebiasis to the Gut
+  and the liver; Typhoid to the Gut, the liver and the spleen. A disease the gut is only the door
+  for keeps its organ: Polio, Listeria, Botulism, Tapeworm, Toxoplasmosis, Hepatitis A and E, and
+  Shiga toxin.
+- **A card's real organs overrule the organ it is forced to.** Amoebiasis is forced to the liver
+  on today's board; with the Gut in play its real row applies, and it lands on the Gut.
+
+**Why.** Shantanu, 17 December 2026 ([`LOOK_PLAN.md`](LOOK_PLAN.md) §57), *"Looks good"* to rulings
+G1 to G4: health 3 and branch 3; both penalties, as for the Skin; fed straight from its way in;
+and the cards above. A damaged gut lining stops being a barrier: germs get through faster, and the
+body's own gut bacteria can leak into the blood, a real cause of sepsis.
+
+**What it does not change.**
+
+- **No game that is not handed the Gut:** every real row names the Gut, and the corpus hands no
+  game the Gut. Amoebiasis is still forced to the liver.
+- **A germ with several real organs that include its door lands on the door.** Typhoid and
+  Amoebiasis, with the Gut in play, always start on the Gut, as Leprosy always starts on the Skin
+  by Contact. They reach the liver and the spleen no other way yet.
+- **The blood may still carry a germ to the Gut** when the card is sent from the hub (Candida and
+  Pathogen X, which may go anywhere), as it may to the Skin. Both are noted for when the way in
+  from the body's own flora is built.
+- **The mechanic of an organ fed from its way in, `surfaceEntry`, moves to the core pack,** where
+  the Skin's pack brought it: it is an engine rule that both the Skin and the Gut use, and it does
+  nothing in a game without one of them.
+- **The board does not draw the Gut,** and no mode a player is offered plays it.
+- **The rules version stays 4.3.0,** ruled for this change.
+
+**The oracle.** Made twice, in the port and as six edits to the original in
+`tests/equivalence/src/ruled.ts`.
+
+**Decided by:** Shantanu, 17 December 2026, rulings G1 to G4, the resident's name and the rules
+version.
+**Test:** `tests/equivalence/src/queue-rules.test.ts`, the Q24 cases: the Gut is in a game only
+through the pool; each gut disease lands on the Gut with it in play and walks its route without
+it; Amoebiasis goes to the Gut with it and is forced to the liver without it; Whipworm starts on
+the Gut; a disease the gut is only the door for keeps its organ; a damaged Gut lets its germs in
+one step further and no others; on Hard a damaged Gut lets one more in, in some games, says so in
+its own words, and never on Easy or Normal; the two engines hold the same game with the Gut, whole,
+damaged, or damaged with the Skin; and the untouched original has no Gut, which is the control.
+Mutation controls `queue-q24-real-organs-overrule-forced` and `queue-q24-the-gut-says-it-let-one-in`.

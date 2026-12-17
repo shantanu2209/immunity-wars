@@ -202,9 +202,14 @@ export function applyEvent(g: GameState, key: string): void {
  * board always reads TROPISM, as before.
  */
 export function tropismOf(g: GameState, dz: string): readonly OrganKey[] | 'any' | undefined {
+  return realOrgans(g, dz) ?? TROPISM[dz];
+}
+
+/** A disease's real organs, when every one of them is in play (queue Q22); otherwise none. */
+export function realOrgans(g: GameState, dz: string): readonly OrganKey[] | undefined {
   const real = TROPISM_REAL[dz];
   if (real && real.every((o) => g.organList.includes(o))) return real;
-  return TROPISM[dz];
+  return undefined;
 }
 
 /** Pick an organ at the hub, honouring tropism and which organs are in play. */
@@ -290,7 +295,9 @@ export function makeInvader(g: GameState, c: Card): Invader {
     amnesia: !!c.amnesia,
     drain: c.drain || 0,
     variant: !!c.variant,
-    forced: c.forced || null,
+    // A card's real organs, where they are in play, overrule the organ it is forced to (queue Q24):
+    // Amoebiasis is sent to the liver on today's board, and to the gut and the liver with the Gut.
+    forced: realOrgans(g, c.dz) ? null : c.forced || null,
     novel: !!c.novel,
   } as unknown as Invader;
 
@@ -310,7 +317,7 @@ export function makeInvader(g: GameState, c: Card): Invader {
     // AN ORGAN FED STRAIGHT FROM ITS WAY IN (queue Q21, Shantanu, 17 December 2026): a germ that
     // comes in by Contact or a Wound for the Skin lands on the Skin's branch and never passes
     // through the blood. Decided here, with no die, from what the card declares.
-    const declared = c.forced ? [c.forced] : tropismOf(g, c.dz);
+    const declared = iv.forced ? [iv.forced] : tropismOf(g, c.dz);
     const surface = Array.isArray(declared)
       ? surfaceOrgans(g, c.lane).find((o) => declared.includes(o))
       : undefined;

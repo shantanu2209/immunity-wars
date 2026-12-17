@@ -52,7 +52,8 @@ describe('the original, as ruled', () => {
     // both ruled to be done on 6 December 2026; Q19, a game handed what is already in the body,
     // for scenarios (section 52, the second foundation, 17 December 2026); Q20, a game made of
     // some of the diseases and organs, for modes that play some packs (section 53); Q21, the Skin
-    // (section 54); and Q22, a card going to its real organ where it is in play (section 55).
-    for (const r of RULED) expect(r.queue, r.name).toMatch(/^Q([1-9]|1[0-9]|2[0-3])$/);
+    // (section 54); Q22, a card going to its real organ where it is in play (section 55); Q23, the
+    // first batch of new cards (section 56); and Q24, the Gut (section 57).
+    for (const r of RULED) expect(r.queue, r.name).toMatch(/^Q([1-9]|1[0-9]|2[0-4])$/);
   });
 });

@@ -100,6 +100,7 @@
   "actions.struckTheForLeft": "<b>{cname}</b> نے {disease} پر {dmg} کا وار کیا: {hp}/{maxhp} باقی۔",
   "actions.theBloodRouteHasNoLymphatic": "خون کے راستے کا لمف سے کوئی جوڑ نہیں: سوئی سیدھی خون کے دھارے میں جاتی ہے اور بافتوں کو بالکل چھوڑ دیتی ہے۔ یہی وجہ ہے کہ یہ اتنا خطرناک ہے۔",
   "actions.theBrokenSkinLetsOneMore": "ٹوٹی ہوئی جلد ایک اور انفیکشن کو اندر آنے دیتی ہے۔",
+  "actions.theDamagedGutLetsOneMore": "خراب آنت ایک اور انفیکشن کو اندر آنے دیتی ہے۔",
   "actions.theCaptainSApIsAlready": "کپتان کے AP پہلے ہی بغیر بٹے ذخیرے میں ہیں۔",
   "actions.theEosinophilAlreadyDegranulatedItIs": "ایوسینوفل پہلے ہی ڈی گرینولیٹ کر چکا ہے: یہ دوبارہ بن رہا ہے۔",
   "actions.theEosinophilIsRegeneratingAndCannot": "ایوسینوفل دوبارہ بن رہا ہے اور ابھی کچھ نہیں کر سکتا۔",

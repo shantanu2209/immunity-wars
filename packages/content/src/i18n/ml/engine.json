@@ -100,6 +100,7 @@
   "actions.struckTheForLeft": "<b>{cname}</b> {disease} നെ പ്രഹരിച്ചു, {dmg} ക്ഷതം: ബാക്കി {hp}/{maxhp}.",
   "actions.theBloodRouteHasNoLymphatic": "രക്ത വഴിക്ക് ലിംഫ് ബന്ധമേ ഇല്ല: ഒരു സൂചി കലകളെയെല്ലാം ഒഴിവാക്കി നേരെ രക്തപ്രവാഹത്തിലേക്ക് പോകുന്നു. അതുകൊണ്ടാണ് അത് ഇത്ര അപകടകരമാകുന്നത്.",
   "actions.theBrokenSkinLetsOneMore": "കേടായ ത്വക്ക് ഒരു അണുബാധ കൂടി അകത്തേക്ക് കടത്തിവിടുന്നു.",
+  "actions.theDamagedGutLetsOneMore": "കേടായ കുടൽ ഒരു അണുബാധ കൂടി അകത്തേക്ക് കടത്തിവിടുന്നു.",
   "actions.theCaptainSApIsAlready": "ക്യാപ്റ്റന്റെ AP ഇതിനകം വീതിക്കാത്ത ശേഖരമാണ്.",
   "actions.theEosinophilAlreadyDegranulatedItIs": "ഇയോസിനോഫിൽ ഇതിനകം തരികൾ വിതറി: അത് വീണ്ടും തയ്യാറായിക്കൊണ്ടിരിക്കുന്നു.",
   "actions.theEosinophilIsRegeneratingAndCannot": "ഇയോസിനോഫിൽ വീണ്ടും തയ്യാറായിക്കൊണ്ടിരിക്കുന്നു, ഇപ്പോൾ പ്രവർത്തിക്കാനാവില്ല.",

@@ -21,7 +21,7 @@
  * publishes and the rig pins byte for byte.
  */
 export interface RuledChange {
-  /** The queue's number for it, `Q1` to `Q23`. */
+  /** The queue's number for it, `Q1` to `Q24`. */
   readonly queue: string;
   /** What the edit does, in words, for a report that names it. */
   readonly name: string;
@@ -623,5 +623,49 @@ export const RULED: readonly RuledChange[] = [
     name: 'no vaccine against a venom a pack brings',
     find: 'if((DECK_MASTER.find(x=>x.dz===dz)||{}).type==="venom")',
     replace: 'if((cardNamed(dz)||{}).type==="venom")',
+  },
+  // Q24, THE GUT (Shantanu, 17 December 2026; docs/LOOK_PLAN.md §57; docs/DEVIATIONS.md #24): an
+  // organ fed straight from the Gut way in, built as the Skin was; the gut diseases' real organs; a
+  // real row overrules the organ a card is forced to; and the extra infection on Hard says which
+  // barrier let it in.
+  {
+    queue: 'Q24',
+    name: 'the Gut, an organ fed straight from the Gut way in',
+    find: 'fedBy:["contact","wound"] },\n',
+    replace:
+      'fedBy:["contact","wound"] },\n  gut:     { name:"Gut",         kind:"defence", integrity:3, branch:3, effect:"Germs that enter by the Gut start one step further in. On Hard, one more infection may arrive", bio:"The gut lining is a barrier. When it is damaged, germs get through faster, and the body\'s own gut bacteria can leak into the blood, a real cause of sepsis.", fedBy:["gut"] },\n',
+  },
+  {
+    queue: 'Q24',
+    name: "the Gut's resident",
+    find: 'skin:"Dermal macrophage"};',
+    replace: 'skin:"Dermal macrophage",gut:"Intestinal macrophage"};',
+  },
+  {
+    queue: 'Q24',
+    name: 'where the gut diseases really go',
+    find: '"Leprosy":["skin","brain"]};',
+    replace:
+      '"Leprosy":["skin","brain"],"Cholera":["gut"],"Dysentery":["gut"],"Food poisoning":["gut"],"Rotavirus":["gut"],"Norovirus":["gut"],"Giardia":["gut"],"Whipworm":["gut"],"Stomach ulcer (H. pylori)":["gut"],"Amoebiasis":["gut","liver"],"Typhoid":["gut","liver","spleen"]};',
+  },
+  {
+    queue: 'Q24',
+    name: "a card's real organs overrule the organ it is forced to",
+    find: 'forced:c.forced||null,',
+    replace:
+      'forced:(TROPISM_REAL[c.dz]&&TROPISM_REAL[c.dz].every(o=>g.organList.includes(o)))?null:(c.forced||null),',
+  },
+  {
+    queue: 'Q24',
+    name: 'a forced organ is read from the invader',
+    find: '    const declared=c.forced?[c.forced]:tropismOf(g,c.dz);\n',
+    replace: '    const declared=iv.forced?[iv.forced]:tropismOf(g,c.dz);\n',
+  },
+  {
+    queue: 'Q24',
+    name: 'the extra infection on Hard says which barrier let it in',
+    find: 'pushLog(g,`The broken skin lets one more infection in.`,"bad");',
+    replace:
+      'if(damaged(g,"skin")) pushLog(g,`The broken skin lets one more infection in.`,"bad"); else pushLog(g,`The damaged gut lets one more infection in.`,"bad");',
   },
 ];
