@@ -1051,6 +1051,61 @@ on every difficulty, Skin whole or broken; and the untouched original has no Ski
 control. Mutation controls `queue-q21-skin-is-fed-from-its-way-in` and
 `queue-q21-broken-skin-lets-in-further`.
 
+## 22. A card goes to its real organ where it is in play (queue Q22)
+
+**Legacy behaviour.** A card heads for the organs its TROPISM row names. Seventeen cards name a
+stand-in, because their real organ is not on the board: Ringworm the lungs, Scabies the marrow,
+and so on ([`TODO.md`](TODO.md) row 35).
+
+**Port behaviour.** The same, in every game that does not play the real organ. A new table,
+`TROPISM_REAL` beside `TROPISM`, names where a card really goes. When every organ in its row is
+in play the engine uses that row, and the stand-in otherwise. Its first rows are the cards whose
+real organ is the Skin:
+
+| Card | Way in | Stand-in | Real |
+|---|---|---|---|
+| Ringworm | Contact | Lungs | Skin: a fungus that lives in the skin's keratin |
+| Scabies | Contact | Marrow | Skin: a mite that burrows in it |
+| Molluscum contagiosum | Contact | Lungs | Skin |
+| Impetigo | Contact | Heart, kidneys | Skin |
+| Cellulitis | Wound | Marrow, heart | Skin: the deeper layers of it |
+| Guinea worm | Wound | Marrow | Skin: the worm comes out through a blister |
+| Leprosy | Nose | Brain | Skin and brain: it damages skin and nerves, and the brain stands for the nerves |
+
+So with the Skin in play, a skin disease by Contact or a Wound lands on the Skin's branch (queue
+Q21), a Guinea worm burrows toward the Skin, and Leprosy goes from the blood to the Skin or the
+brain.
+
+**Why.** Shantanu, 17 December 2026 ([`LOOK_PLAN.md`](LOOK_PLAN.md) §54, ruling S4): *"where all
+organs are avialable [...] they attack the real organs. Where the real organs are not available
+they go for stand in organs."*
+
+**What it does not change.**
+
+- **No game of today's board.** Every real row names an organ only a pack brings, and the content
+  refuses a row that does not; so a game without the Skin reads `TROPISM` as before, and its dice
+  are what they were. The corpus is untouched.
+- **The ten other stand-in cards** wait for their organs: the eyes (Conjunctivitis, Trachoma), the
+  reproductive organs (HPV, Trichomoniasis, Chlamydia, Gonorrhoea, Genital herpes), the gut
+  (Whipworm, Tapeworm, Giardia) and muscle (Gas gangrene). Each gets its row when its organ is
+  built.
+- **What the cards say.** A pathogen's card on the screens names its stand-in, as before: no mode
+  a player is offered plays the Skin.
+- **The rules version: it stays 4.3.0,** as for Q19 to Q21. Not yet ruled on its own.
+
+**The oracle.** Made twice, in the port and as three edits to the original in
+`tests/equivalence/src/ruled.ts`.
+
+**Decided by:** Shantanu, 17 December 2026, ruling S4. Which cards go to the Skin, and Leprosy's
+brain as the nerves, are Claude's, not yet ruled.
+**Test:** `tests/equivalence/src/queue-rules.test.ts`, the Q22 cases: each skin disease by
+Contact or a Wound lands on the Skin with it in play and walks its route without it; a Guinea worm
+goes to the Skin and, without it, to the marrow; Leprosy reaches the Skin and the brain, and the
+brain alone without the Skin; the two engines hold today's game byte for byte; and the untouched
+original sends Ringworm to its stand-in, which is the control. `packages/content/src/load.test.ts`
+refuses a row for no card and a row of board organs alone. Mutation controls
+`queue-q22-a-card-goes-to-its-real-organ` and `queue-q22-real-row-leaves-todays-board`.
+
 ---
 
 *Entries are appended as they are decided, never retroactively edited — if a decision is

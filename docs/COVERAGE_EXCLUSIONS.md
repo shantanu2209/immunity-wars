@@ -6,7 +6,7 @@ Every branch arm excluded from the coverage denominator, with the rule that excl
 This list exists because a percentage cannot be reviewed and a list can.
 
 **It is a liability, not a convenience.** Everything here is a place the gate has stopped
-looking. It stays short; growth is a warning. The gate fails if it exceeds 202 entries (9.4% of the 2152 raw arms — a ratio, so a
+looking. It stays short; growth is a warning. The gate fails if it exceeds 203 entries (9.4% of the 2160 raw arms — a ratio, so a
 provider changing the arm universe moves the number visibly), or if any entry stops matching,
 or if an excluded arm turns out to be covered after all — which would mean it was never dead.
 
@@ -42,16 +42,16 @@ weaker than a demonstration and is labelled so deliberately.
 
 ### construct.ts
 
-- `132` `Object.assign(g.cells.neutrophil ?? {}, { zone: 'hub', lane: null, organ: null, step: 0 });`
-- `136` `Object.assign(g.cells.tcell ?? {}, { zone: 'hub', lane: null, organ: null, step: 0 });`
-- `141` `if ((g.ab[f] ?? 0) > 2) g.ab[f] = 2;`
-- `228` `if (!c || c.type !== 'worm' || wormAllowed(g)) return c ?? null;`
-- `233` `return (alt ?? null) as Card | null;`
-- `242` `return (alt ?? null) as Card | null;`
-- `266` `hp: INV_HP[c.type] || 1,`
-- `267` `maxhp: INV_HP[c.type] || 1,`
-- `333` `DECK_MASTER.find((c) => c.type === type) ??`
-- `348` `const card = (g.deck || []).find((c) => c.dz === dz) ?? DECK_MASTER.find((c) => c.dz === dz);`
+- `133` `Object.assign(g.cells.neutrophil ?? {}, { zone: 'hub', lane: null, organ: null, step: 0 });`
+- `137` `Object.assign(g.cells.tcell ?? {}, { zone: 'hub', lane: null, organ: null, step: 0 });`
+- `142` `if ((g.ab[f] ?? 0) > 2) g.ab[f] = 2;`
+- `241` `if (!c || c.type !== 'worm' || wormAllowed(g)) return c ?? null;`
+- `246` `return (alt ?? null) as Card | null;`
+- `255` `return (alt ?? null) as Card | null;`
+- `279` `hp: INV_HP[c.type] || 1,`
+- `280` `maxhp: INV_HP[c.type] || 1,`
+- `346` `DECK_MASTER.find((c) => c.type === type) ??`
+- `361` `const card = (g.deck || []).find((c) => c.dz === dz) ?? DECK_MASTER.find((c) => c.dz === dz);`
 
 ### effects.ts
 
@@ -314,7 +314,7 @@ if (c.novel) {
 
 unreachable inside the spawn loop: newGame filters novel cards out of the deck entirely (measured: 0 in deck); the novel pathogen is injected on novelTurn instead
 
-### construct.ts:106
+### construct.ts:107
 
 ```
 if (pick !== undefined) g.events[t] = pick;
@@ -322,7 +322,7 @@ if (pick !== undefined) g.events[t] = pick;
 
 picks and slots both have length 3 by construction — two slices of 2 and 1 concatenated, indexed by a forEach over 3 slots
 
-### construct.ts:124
+### construct.ts:125
 
 ```
 if (!e) return;
@@ -330,7 +330,7 @@ if (!e) return;
 
 every caller passes keys drawn from the pools that built g.events, and both pools are subsets of EVENTS. Demonstrated by data scan
 
-### construct.ts:150
+### construct.ts:151
 
 ```
 if (c) g.discard.push(c);
@@ -338,7 +338,7 @@ if (c) g.discard.push(c);
 
 same conservation as the spawn path: deck and discard cannot both be empty at a coInfection. Demonstrated over 300 games
 
-### construct.ts:162
+### construct.ts:163
 
 ```
 if ((c as unknown as Card).novel) {
@@ -346,7 +346,7 @@ if ((c as unknown as Card).novel) {
 
 the novel card never enters deck or discard — newGame filters it out and the injection path bypasses cards entirely (same argument as the spawn-loop entry above). Demonstrated over 300 games
 
-### construct.ts:232
+### construct.ts:245
 
 ```
 if (alt) g.discard.push(alt);
@@ -354,7 +354,7 @@ if (alt) g.discard.push(alt);
 
 both sites: splice at an index findIndex just returned as >= 0 always yields an element
 
-### construct.ts:241
+### construct.ts:254
 
 ```
 if (alt) g.discard.push(alt);
@@ -362,7 +362,7 @@ if (alt) g.discard.push(alt);
 
 both sites: splice at an index findIndex just returned as >= 0 always yields an element
 
-### construct.ts:334
+### construct.ts:347
 
 ```
 ({ dz: type, type: type as InvaderType, lane: 'bite' as RouteKey } as Card);
@@ -370,7 +370,7 @@ both sites: splice at an index findIndex just returned as >= 0 always yields an 
 
 testing-hook fallback: every real invader type appears in DECK_MASTER, so the literal card is constructible only by calling forceInjectType with a nonsense type. Demonstrated by data scan
 
-### construct.ts:339
+### construct.ts:352
 
 ```
 if ((card as Card).novel) {
@@ -378,7 +378,7 @@ if ((card as Card).novel) {
 
 testing hook: forceInjectType('virus') finds the first virus in DECK_MASTER, which is not the novel card, and the novel card is never in the deck
 
-### construct.ts:349
+### construct.ts:362
 
 ```
 if (!card) return null;

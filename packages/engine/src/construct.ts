@@ -32,6 +32,7 @@ import {
   RESIDENT_NAME,
   ROUTES,
   TROPISM,
+  TROPISM_REAL,
   WORM_DAMAGE_EVERY,
 } from '@immunity-wars/content';
 import { knobs } from './knobs.js';
@@ -193,10 +194,22 @@ export function applyEvent(g: GameState, key: string): void {
  * invaders
  * ------------------------------------------------------------------ */
 
+/**
+ * Where a disease goes in this game. QUEUE Q22 (Shantanu, 17 December 2026; docs/DEVIATIONS.md
+ * #22): a card on a stand-in organ goes to its real organs when every one of them is in play, and
+ * to its stand-in otherwise. Every real row names an organ only a pack brings, so a game of today's
+ * board always reads TROPISM, as before.
+ */
+export function tropismOf(g: GameState, dz: string): readonly OrganKey[] | 'any' | undefined {
+  const real = TROPISM_REAL[dz];
+  if (real && real.every((o) => g.organList.includes(o))) return real;
+  return TROPISM[dz];
+}
+
 /** Pick an organ at the hub, honouring tropism and which organs are in play. */
 export function rollOrgan(g: GameState, iv: Invader): OrganKey {
   if (iv.forced && g.organs[iv.forced]) return iv.forced;
-  const declared = TROPISM[iv.disease];
+  const declared = tropismOf(g, iv.disease);
   let list: OrganKey[];
   if (declared === 'any' || !declared) {
     // Pathogen X is declared 'any', a generalist ON PURPOSE (queue Q3, ruled by Kartik; FINDINGS
@@ -296,7 +309,7 @@ export function makeInvader(g: GameState, c: Card): Invader {
     // AN ORGAN FED STRAIGHT FROM ITS WAY IN (queue Q21, Shantanu, 17 December 2026): a germ that
     // comes in by Contact or a Wound for the Skin lands on the Skin's branch and never passes
     // through the blood. Decided here, with no die, from what the card declares.
-    const declared = c.forced ? [c.forced] : TROPISM[c.dz];
+    const declared = c.forced ? [c.forced] : tropismOf(g, c.dz);
     const surface = Array.isArray(declared)
       ? surfaceOrgans(g, c.lane).find((o) => declared.includes(o))
       : undefined;

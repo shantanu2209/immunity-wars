@@ -236,6 +236,32 @@ describe('a malformed pack is rejected', () => {
     ).toThrow(/ALSO has a FAMILY entry/);
   });
 
+  /*
+   * Queue Q22: a disease's real organs stand beside a TROPISM row, and name an organ beyond
+   * today's board, so that today's game never reads them.
+   */
+  it('rejects real organs for a disease with no TROPISM row', () => {
+    expect(
+      corrupt((p) => {
+        (p['TROPISM_REAL'] as Record<string, unknown>)['Not a disease'] = ['skin'];
+      }),
+    ).toThrow(/no TROPISM row to stand in for them/);
+  });
+
+  it("rejects real organs that are all on today's board", () => {
+    expect(
+      corrupt((p) => {
+        (p['TROPISM_REAL'] as Record<string, unknown>)['Ringworm'] = ['lungs', 'brain'];
+      }),
+    ).toThrow(/would change today's game/);
+  });
+
+  it('accepts real organs beside a board organ, as Leprosy has', () => {
+    const p = rawPack();
+    expect((p['TROPISM_REAL'] as Record<string, unknown>)['Leprosy']).toEqual(['skin', 'brain']);
+    expect(() => RulesPackS.parse(p)).not.toThrow();
+  });
+
   it('accepts the shipped pack, where Pathogen X is exempted and nothing else is', () => {
     const p = rawPack();
     expect(p['NOVEL_ANTIGENS']).toEqual(['Pathogen X']);

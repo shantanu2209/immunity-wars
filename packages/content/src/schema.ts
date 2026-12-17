@@ -260,6 +260,13 @@ export const InvadersS = z.strictObject({
 export const TropismS = z.strictObject({
   /** "any" = generalist: it can take any organ in play. */
   TROPISM: z.record(z.string(), z.union([z.array(OrganKeyS).min(1), z.literal('any')])),
+  /**
+   * QUEUE Q22 (Shantanu, 17 December 2026; docs/DEVIATIONS.md #22): where a disease really goes,
+   * for a card whose TROPISM row is a stand-in because its real organ is not on today's board.
+   * The engine uses this row when every organ in it is in play, and TROPISM otherwise. Each row
+   * names an organ only a pack brings, so no game of today's board ever reads it.
+   */
+  TROPISM_REAL: z.record(z.string(), z.array(OrganKeyS).min(1)),
 });
 
 /* ------------------------------------------------------------------ *
@@ -403,6 +410,29 @@ export const RulesPackS = z
           `card "${card.dz}" has no FAMILY entry and is not listed in NOVEL_ANTIGENS. ` +
           `Every card needs an antigen class, or an explicit exemption saying why it has none.`,
       });
+    }
+    /*
+     * Queue Q22: a disease's real organs are a row for a disease that has a TROPISM row, and name
+     * an organ beyond today's board. A row of board organs alone would change today's game.
+     */
+    const board: readonly string[] = BoardOrganKeyS.options;
+    for (const [dz, organs] of Object.entries(p.TROPISM_REAL)) {
+      if (!(dz in p.TROPISM)) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['TROPISM_REAL', dz],
+          message: `"${dz}" has real organs but no TROPISM row to stand in for them`,
+        });
+      }
+      if (organs.every((o) => board.includes(o))) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['TROPISM_REAL', dz],
+          message:
+            `"${dz}"'s real organs are all on today's board, so they would change today's game. ` +
+            `Change its TROPISM row instead, the queue's way.`,
+        });
+      }
     }
     /* An exemption for a card that does not exist is a licence nobody is using. */
     const deck = new Set(p.DECK_MASTER.map((c) => c.dz));

@@ -15,6 +15,7 @@ import { describe, expect, it } from 'vitest';
 
 import { ALL_ORGANS as BODY_TODAY } from '@immunity-wars/content';
 import * as port from '@immunity-wars/engine';
+import * as internal from '@immunity-wars/engine/internal';
 
 import { loadLegacy, loadOriginalLegacy } from './engine.js';
 import { normalise } from './rig.js';
@@ -1147,5 +1148,90 @@ describe('Q21 (docs/LOOK_PLAN.md section 54): the Skin, an organ fed straight fr
     const g = fresh(ORIGINAL, { pool: FULL });
     expect(g['organList']).not.toContain('skin');
     expect(place(ORIGINAL, g, FOR_SKIN)).toMatchObject({ zone: 'route', step: 5 });
+  });
+});
+
+describe('Q22 (docs/LOOK_PLAN.md section 55): a card goes to its real organ where it is in play', () => {
+  // A card on a stand-in organ goes to its real organs when every one of them is in play, and to
+  // its stand-in otherwise. Every real row names an organ only a pack brings, so today's game reads
+  // TROPISM exactly as before. Both engines agree byte for byte.
+  const ALL_DISEASES = port.DECK_MASTER.map((c) => c.dz);
+  const FULL = { diseases: ALL_DISEASES, organs: [...BODY_TODAY, 'skin'] };
+  const card = (dz: string): Raw => {
+    const c = port.DECK_MASTER.find((x) => x.dz === dz);
+    if (!c) throw new Error(`there is no card "${dz}": this test is aimed at nothing`);
+    return { ...c };
+  };
+  type Inv = { zone: string; organ: string | null; step: number };
+  const fresh = (E: Engine, cfg: Raw, diff = 'normal'): Game =>
+    E.newGame({ difficulty: diff, ...cfg }) as Game;
+  const place = (E: Engine, g: Game, c: Raw): Inv => E.makeInvader(g, c) as unknown as Inv;
+
+  it('a skin disease by Contact or a Wound lands on the Skin when it is in play', () => {
+    for (const dz of ['Ringworm', 'Scabies', 'Molluscum contagiosum', 'Impetigo', 'Cellulitis'])
+      for (const [name, E] of ENGINES) {
+        expect(
+          place(E, fresh(E, { pool: FULL }), card(dz)),
+          `${name}: ${dz.toUpperCase()} WENT TO ITS STAND-IN WITH THE SKIN IN PLAY`,
+        ).toMatchObject({ zone: 'branch', organ: 'skin', step: 3 });
+        // Without the Skin it walks its route to its stand-in, as it always did.
+        expect(place(E, fresh(E, {}), card(dz)), `${name}: ${dz}`).toMatchObject({
+          zone: 'route',
+          step: 5,
+        });
+      }
+  });
+
+  it('a worm and a disease from another way in go to their real organs by the blood', () => {
+    for (const [name, E] of ENGINES) {
+      for (let i = 0; i < 20; i += 1) {
+        const worm = place(E, fresh(E, { pool: FULL }, 'hard'), card('Guinea worm'));
+        expect(worm, `${name}: GUINEA WORM WENT TO ITS STAND-IN`).toMatchObject({
+          zone: 'branch',
+          organ: 'skin',
+        });
+        expect(place(E, fresh(E, {}, 'hard'), card('Guinea worm')).organ, name).toBe('marrow');
+      }
+      // Leprosy comes by the nose: it walks its route, and is sent on from the blood.
+      expect(place(E, fresh(E, { pool: FULL }), card('Leprosy')), name).toMatchObject({
+        zone: 'route',
+        step: 5,
+      });
+    }
+    // From the blood it goes to the Skin or the brain; without the Skin, to the brain alone.
+    const g = fresh(port as unknown as Engine, { pool: FULL });
+    const iv = place(port as unknown as Engine, g, card('Leprosy'));
+    const seen = new Set<string>();
+    for (let i = 0; i < 60; i += 1) seen.add(internal.rollOrgan(g as never, iv as never));
+    expect([...seen].sort(), 'LEPROSY DID NOT REACH THE SKIN').toEqual(['brain', 'skin']);
+    const today = fresh(port as unknown as Engine, {});
+    expect(internal.rollOrgan(today as never, iv as never)).toBe('brain');
+  });
+
+  it("today's game is untouched: no real row is read without the Skin, byte for byte", () => {
+    for (const diff of ['training', 'normal', 'hard'])
+      for (const seed of SEEDS) {
+        const [a, b] = ENGINES.map(([, E]) => {
+          installRng(seed);
+          try {
+            const g = fresh(E, {}, diff);
+            const states = [JSON.stringify(normalise(g))];
+            for (let t = 0; t < 4 && !g['lost'] && !g['won']; t += 1)
+              for (const action of ['draw', 'beginCommand', 'endCommand']) {
+                E.applyAction(g, { action } as never);
+                states.push(JSON.stringify(normalise(g)));
+              }
+            return states;
+          } finally {
+            restoreRng();
+          }
+        });
+        expect(a, `${diff}, seed ${String(seed)}`).toEqual(b);
+      }
+  });
+
+  it('CONTROL: the original, untouched, sends a skin disease to its stand-in even with the Skin named', () => {
+    const g = fresh(ORIGINAL, { pool: FULL });
+    expect(place(ORIGINAL, g, card('Ringworm'))).toMatchObject({ zone: 'route', step: 5 });
   });
 });

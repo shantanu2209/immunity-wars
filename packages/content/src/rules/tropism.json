@@ -108,5 +108,14 @@
     "Tuberculosis (reactivated)": ["lungs"],
     "Pneumococcal pneumonia": ["lungs"],
     "Pathogen X": "any"
+  },
+  "TROPISM_REAL": {
+    "Ringworm": ["skin"],
+    "Scabies": ["skin"],
+    "Molluscum contagiosum": ["skin"],
+    "Impetigo": ["skin"],
+    "Cellulitis": ["skin"],
+    "Guinea worm": ["skin"],
+    "Leprosy": ["skin", "brain"]
   }
 }

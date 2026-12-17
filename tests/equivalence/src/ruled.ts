@@ -21,7 +21,7 @@
  * publishes and the rig pins byte for byte.
  */
 export interface RuledChange {
-  /** The queue's number for it, `Q1` to `Q21`. */
+  /** The queue's number for it, `Q1` to `Q22`. */
   readonly queue: string;
   /** What the edit does, in words, for a report that names it. */
   readonly name: string;
@@ -524,5 +524,29 @@ export const RULED: readonly RuledChange[] = [
     find: '      let nSpawn=written?written.length:spawnCount(g);\n',
     replace:
       '      let nSpawn=written?written.length:spawnCount(g);\n      if(!written && g.difficulty==="hard" && g.turn<=g.maxTurn && barrierBroken(g) && d6()===1){ nSpawn+=1; pushLog(g,`The broken skin lets one more infection in.`,"bad"); }\n',
+  },
+  // Q22, A CARD GOES TO ITS REAL ORGAN WHERE IT IS IN PLAY (Shantanu, 17 December 2026;
+  // docs/LOOK_PLAN.md §55; docs/DEVIATIONS.md #22): a card on a stand-in organ goes to its real
+  // organs when every one of them is in play, and to its stand-in otherwise. Every real row names an
+  // organ only a pack brings, so a game of today's board reads TROPISM as before.
+  {
+    queue: 'Q22',
+    name: 'where the stand-in cards really go',
+    find: 'const CELL_KEYS=["macrophage",',
+    replace:
+      'const TROPISM_REAL={"Ringworm":["skin"],"Scabies":["skin"],"Molluscum contagiosum":["skin"],"Impetigo":["skin"],"Cellulitis":["skin"],"Guinea worm":["skin"],"Leprosy":["skin","brain"]};\n\nconst CELL_KEYS=["macrophage",',
+  },
+  {
+    queue: 'Q22',
+    name: 'a disease goes to its real organs when every one is in play',
+    find: 'function rollOrgan(g, iv){\n  if(iv.forced && g.organs[iv.forced]) return iv.forced;   // amoebiasis always makes a LIVER abscess\n  let list = TROPISM[iv.disease];\n',
+    replace:
+      'function tropismOf(g,dz){ const real=TROPISM_REAL[dz]; return real&&real.every(o=>g.organList.includes(o))?real:TROPISM[dz]; }\nfunction rollOrgan(g, iv){\n  if(iv.forced && g.organs[iv.forced]) return iv.forced;   // amoebiasis always makes a LIVER abscess\n  let list = tropismOf(g,iv.disease);\n',
+  },
+  {
+    queue: 'Q22',
+    name: 'a germ for its real surface organ lands on it',
+    find: '    const declared=c.forced?[c.forced]:TROPISM[c.dz];\n',
+    replace: '    const declared=c.forced?[c.forced]:tropismOf(g,c.dz);\n',
   },
 ];
