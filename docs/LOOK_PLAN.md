@@ -4927,3 +4927,34 @@ four foundations: packs and modes, scenarios, an unlock layer, and a room that c
   Not yet ruled by him.
 - **Controls, each fired:** `queue-q19-placed-stands-where-put`, `scenario-placed-reaches-the-engine`.
 - **Nothing a player sees changed. Not deployed.**
+
+## 53. Ruled 17 December 2026: the four foundations' questions, and the next steps
+
+Put to him in the chat once the four foundations were merged (§52), eighteen questions, each with a
+recommendation. He answered by number, with Kartik:
+
+| # | What was put | Ruled |
+|---|---|---|
+| 1 | Queue Q19 keeps rules 4.3.0 | Agreed. He asked whether a deploy goes everywhere: it does, the relay before the app |
+| 2 | Who pays, and how a pack is unlocked | *"That's a problem for later, for now just build a visibility layer"*: free or locked on the pack, and the conditions and who meets them kept elsewhere, so that no one tier or one way of paying is built in. That is the unlock layer as built: a pack carries `access` alone, and sources fill a separate record |
+| 3 | Deploy nothing until something is visible | Agreed |
+| 4 | Draft the first real scenarios | *"No first we gather data, then we build the mechanics."* Read as: no scenarios until the diseases, organs and ways in they need are in the game |
+| 5 | Scenarios are not saved | Agreed for now; a save point is to be easy to add (`TODO.md` row 33) |
+| 6 | A room plays only the standard game | Agreed, provided nothing built now blocks playing every mode together later |
+| 7 | The mode screen only with a second mode | Agreed |
+| 8 | New cards with no rule change, in batches | Agreed |
+| 9 | New organs, Skin and Gut first, as a mode | *"Yes add all that are required one by one. In the backend first"*, the screen after |
+| 10 | New ways in | Agreed, and nothing built now may block a new way in |
+| 11 | Opportunists in a special mode | Agreed; it may be a mode above Hard, premium, where the body starts with pre-existing conditions drawn at random |
+| 12 | The 17 stand-in organs | Moved to their real organs as soon as those organs are built (`TODO.md` row 35) |
+| 13 | New kinds in the library only | The library first, with a note kept so that they are not forgotten (`TODO.md` row 36) |
+| 14 | Kartik to spot-check the classification | **No.** Nothing is put on Kartik; every question comes to the chat, where Kartik and Shantanu look at it together, with its explanation, implications and recommendation |
+| 15 | A hurt Spleen on Hard | Not a worry; full accuracy is wanted in at least one mode (`TODO.md` row 1) |
+| 16 | The S25 measurement | Later, the next time the phone is connected (`TODO.md` row 11) |
+| 17 | Keeping a tutor question's text, names stripped, tied to no device or time finer than a day, kept until answered | Agreed (`TODO.md` row 31) |
+| 18 | The Phase 2 closeout | **Accepted** ([`PHASE2_CLOSEOUT.md`](PHASE2_CLOSEOUT.md)) |
+
+**The order of work from here, put to him the same evening:** the engine builds a game from the packs
+it is given, proven to play as today; then Skin, its numbers put to him first; then the new cards in
+batches, the library first.
+

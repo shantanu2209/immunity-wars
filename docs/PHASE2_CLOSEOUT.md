@@ -5,7 +5,7 @@ a mobile-first application a stranger can install, understand and finish without
 next to them."* And from v2.0, when the phase resumed on 1 October 2026: the look of the best modern
 mobile games, on modern phones only, before Phase 4.
 
-**Status: WRITTEN, NOT YET ACCEPTED.** Written 25 November 2026, on `main` at `c2058e8`, the build
+**Status: ACCEPTED, 17 December 2026** (*"Yes agreed"*; [`LOOK_PLAN.md`](LOOK_PLAN.md) §53), with the S25 measurement inside the app still to be taken (`TODO.md` row 11). Written 25 November 2026, on `main` at `c2058e8`, the build
 deployed that evening. It is put to Shantanu with the decisions in §4. Gate 2 was given the same
 day (*"the approval is for everything gate 2 related"*), before he had played the last of the
 polish, which he is playing on the live web app; what that play finds is made before this is
