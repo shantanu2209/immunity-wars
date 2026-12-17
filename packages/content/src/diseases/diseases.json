@@ -29,7 +29,17 @@
     "Hepatitis A": "A liver virus from contaminated food or water.",
     "Hepatitis E": "Waterborne liver virus.",
     "Norovirus": "The 'winter vomiting' bug.",
-    "Polio": "Enters via the gut, attacks nerves."
+    "Polio": "Enters via the gut, attacks nerves.",
+    "Kyasanur forest disease": "Dead monkeys in the forest warn villagers that it is near.",
+    "Chandipura encephalitis": "Its 2024 outbreak in Gujarat was India's largest in 20 years.",
+    "MERS": "About one in three people known to have caught it have died.",
+    "Human metapneumovirus": "Nearly every child has caught it by the age of five.",
+    "Fifth disease": "Named because it was fifth on an old list of childhood rashes.",
+    "Walking pneumonia": "It has no cell wall, so penicillin has nothing to attack.",
+    "Q fever": "Breathing in just one bacterium may be enough to catch it.",
+    "Melioidosis": "India is thought to have more cases than any other country.",
+    "Epidemic typhus": "In some wars it killed more soldiers than the fighting did.",
+    "Chinese liver fluke": "The WHO's cancer agency lists it as a cause of cancer."
   },
   "DZINFO": {
     "Influenza": {
@@ -780,6 +790,76 @@
       "w": "Worldwide.",
       "p": "Pneumococcal and flu vaccines.",
       "r": "Antibiotics."
+    },
+    "Kyasanur forest disease": {
+      "d": "Found in 1957 in Karnataka's Kyasanur forest, after monkeys there began to die.",
+      "c": "Sudden fever, headache and bleeding; some people get a second phase that inflames the brain.",
+      "w": "Forests of the Western Ghats in India, spread by tick bites; also called monkey fever.",
+      "p": "Avoid tick bites in the forest with long clothes and repellent; better vaccines are being made.",
+      "r": "No drug kills the virus; hospital care, fluids and support."
+    },
+    "Chandipura encephalitis": {
+      "d": "Virus first found in 1965 in Chandipura, a village in Maharashtra.",
+      "c": "High fever, vomiting and fits; it can kill a child within two or three days.",
+      "w": "Central and western India, spread by sandfly bites; children under 15 are most at risk.",
+      "p": "Keep sandflies out: fill cracks in mud walls, spray insecticide and sleep under nets.",
+      "r": "No drug or vaccine yet; fast hospital care saves lives."
+    },
+    "MERS": {
+      "d": "A new coronavirus, found in Saudi Arabia in 2012.",
+      "c": "Fever, cough and breathlessness; severe pneumonia, sometimes kidney failure.",
+      "w": "The Arabian Peninsula; it passes from camels to people, and between people in hospitals.",
+      "p": "Avoid raw camel milk and sick camels; hospitals keep patients apart.",
+      "r": "No drug or vaccine; hospital care for the lungs and kidneys."
+    },
+    "Human metapneumovirus": {
+      "d": "Found in the Netherlands in 2001, though it had been infecting people for decades.",
+      "c": "Cough, runny nose and fever; it can cause pneumonia in babies and older people.",
+      "w": "Worldwide, mostly in late winter and spring.",
+      "p": "Wash hands and cover coughs; there is no vaccine yet.",
+      "r": "Rest and fluids; oxygen in hospital if breathing is hard."
+    },
+    "Fifth disease": {
+      "d": "Parvovirus B19 was found by chance in 1975, in a blood sample labelled B19.",
+      "c": "Bright red cheeks and a lacy rash; it stops the marrow making red blood cells for a while.",
+      "w": "Worldwide, mostly in school children in late winter and spring.",
+      "p": "Wash hands; it can harm an unborn baby, so a pregnant woman who meets it should see a doctor.",
+      "r": "Usually none is needed; a blood transfusion if red cells fall too low."
+    },
+    "Walking pneumonia": {
+      "d": "Mycoplasma pneumoniae was shown to be a bacterium in 1962.",
+      "c": "A slow cough, sore throat and tiredness; people are ill but often still walking about.",
+      "w": "Worldwide, spreading in schools and families, with outbreaks every few years.",
+      "p": "Cover coughs and wash hands; there is no vaccine.",
+      "r": "Antibiotics such as azithromycin. Penicillin does not work on it."
+    },
+    "Q fever": {
+      "d": "Named in Australia in 1935; Q stood for query, because its cause was unknown.",
+      "c": "Fever, headache, pneumonia or hepatitis; a lasting infection can damage heart valves.",
+      "w": "Worldwide, near cattle, sheep and goats; caught by breathing dust from their birth fluids.",
+      "p": "Take care around animal births; a vaccine is used in Australia.",
+      "r": "Antibiotics, mainly doxycycline; many months of them if the heart is infected."
+    },
+    "Melioidosis": {
+      "d": "Described in 1911 in Rangoon, Burma, by Alfred Whitmore and C. S. Krishnaswami.",
+      "c": "Fever, pneumonia and abscesses in the liver and spleen; it can lie hidden for years.",
+      "w": "Wet soil and water across South and Southeast Asia, India included; cases rise after monsoon rains.",
+      "p": "Wear boots and gloves in wet soil, above all if you have diabetes.",
+      "r": "Weeks of strong antibiotics in hospital, then months of tablets."
+    },
+    "Epidemic typhus": {
+      "d": "Charles Nicolle showed in 1909 that body lice spread it, and won a Nobel Prize.",
+      "c": "High fever, a rash and confusion; untreated, it can kill.",
+      "w": "Cold, crowded places where clothes cannot be washed: wars, prisons and refugee camps.",
+      "p": "Get rid of body lice: wash clothes in hot water; this stops an epidemic.",
+      "r": "Antibiotics, mainly doxycycline, work fast."
+    },
+    "Chinese liver fluke": {
+      "d": "First found in 1874 in Calcutta, in the bile ducts of a man who had died.",
+      "c": "Lives in the bile ducts for decades; it can block them and lead to bile duct cancer.",
+      "w": "East Asia, in China, Korea and Vietnam; caught by eating raw or undercooked freshwater fish.",
+      "p": "Cook freshwater fish well.",
+      "r": "Praziquantel kills the worms."
     }
   },
   "DZSTATS": {
@@ -889,6 +969,16 @@
     "Dengue (ADE)": [3, 5, 5, 5, "Legendary"],
     "Malaria (relapse)": [2, 4, 2, 5, "Legendary"],
     "Tuberculosis (reactivated)": [3, 5, 1, 5, "Legendary"],
-    "Pneumococcal pneumonia": [3, 4, 3, 2, "Rare"]
+    "Pneumococcal pneumonia": [3, 4, 3, 2, "Rare"],
+    "Kyasanur forest disease": [1, 4, 2, 2, "Rare"],
+    "Chandipura encephalitis": [1, 5, 3, 1, "Rare"],
+    "MERS": [2, 5, 2, 2, "Rare"],
+    "Human metapneumovirus": [4, 2, 4, 1, "Common"],
+    "Fifth disease": [4, 2, 3, 1, "Common"],
+    "Walking pneumonia": [3, 2, 2, 2, "Common"],
+    "Q fever": [2, 3, 3, 4, "Rare"],
+    "Melioidosis": [1, 5, 2, 4, "Rare"],
+    "Epidemic typhus": [3, 5, 3, 3, "Legendary"],
+    "Chinese liver fluke": [2, 3, 1, 5, "Rare"]
   }
 }

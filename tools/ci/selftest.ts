@@ -3122,7 +3122,7 @@ const CONTROLS: readonly Control[] = [
     id: 'reachability-report-whole',
     why: "FINDINGS #104: the reachability report's currency check sampled two numbers, so when queue Q3 declared Pathogen X's tropism the report went on saying it had none, and the check passed. It compares the whole report now.",
     file: 'docs/CONTENT_REACHABILITY.md',
-    mutate: (t) => t.replace('TROPISM: **108 entries**', 'TROPISM: **107 entries**'),
+    mutate: (t) => t.replace('TROPISM: **118 entries**', 'TROPISM: **117 entries**'),
     gate: 'pnpm --filter @immunity-wars/equivalence exec vitest run src/content-reachability.test.ts',
     expect: 'is up to date with the content it describes',
   },
@@ -3204,6 +3204,30 @@ const CONTROLS: readonly Control[] = [
     expect: 'A DISEASE NOT IN THE POOL CAN BE DEALT',
   },
   {
+    id: 'queue-q23-a-pack-deals-its-cards',
+    why: 'Queue Q23 (docs/LOOK_PLAN.md section 56): a game made of a pool that names the new cards deals them. With the port building every deck from today’s cards alone, the queue’s test must FAIL saying a new card is not dealt by its pack.',
+    file: 'packages/engine/src/construct.ts',
+    mutate: (t) =>
+      t.replace(
+        'const cards = pool ? [...DECK_MASTER, ...DECK_MORE] : DECK_MASTER;',
+        'const cards = DECK_MASTER;',
+      ),
+    gate: 'pnpm --filter @immunity-wars/equivalence exec vitest run src/queue-rules.test.ts',
+    expect: 'A NEW CARD IS NOT DEALT BY ITS PACK',
+  },
+  {
+    id: 'queue-q23-todays-deck-has-no-new-card',
+    why: 'Queue Q23: a game handed no pool deals today’s deck alone, so nothing changes for a player of today’s game. With the port dealing the new cards in every game, the queue’s test must FAIL saying a new card is in today’s deck.',
+    file: 'packages/engine/src/construct.ts',
+    mutate: (t) =>
+      t.replace(
+        'const cards = pool ? [...DECK_MASTER, ...DECK_MORE] : DECK_MASTER;',
+        'const cards = [...DECK_MASTER, ...DECK_MORE];',
+      ),
+    gate: 'pnpm --filter @immunity-wars/equivalence exec vitest run src/queue-rules.test.ts',
+    expect: "IS IN TODAY'S DECK",
+  },
+  {
     id: 'queue-q22-a-card-goes-to-its-real-organ',
     why: 'Queue Q22 (docs/LOOK_PLAN.md section 55): a card on a stand-in organ goes to its real organs when every one of them is in play. With the port no longer reading the real row, Ringworm goes to its stand-in with the Skin in play: the queue’s test must FAIL saying so.',
     file: 'packages/engine/src/construct.ts',
@@ -3242,8 +3266,7 @@ const CONTROLS: readonly Control[] = [
     id: 'queue-q13-a-written-turn-brings-what-is-written',
     why: 'Queue Q13: on a written turn the card is taken by its name and the deck is left alone. With the port no longer taking it by name, as many arrive as were written but they come off the deck: the queue’s test must FAIL saying a written turn did not bring what was written.',
     file: 'packages/engine/src/actions.ts',
-    mutate: (t) =>
-      t.replace('    if (written) c = DECK_MASTER.find((x) => x.dz === written[k]);\n', ''),
+    mutate: (t) => t.replace("    if (written) c = cardNamed(written[k] ?? '');\n", ''),
     gate: 'pnpm --filter @immunity-wars/equivalence exec vitest run src/queue-rules.test.ts',
     expect: 'A WRITTEN TURN DID NOT BRING WHAT WAS WRITTEN',
   },
@@ -3388,8 +3411,8 @@ const CONTROLS: readonly Control[] = [
     file: 'packages/engine/src/actions.ts',
     mutate: (t) =>
       t.replace(
-        "if (DECK_MASTER.find((x) => x.dz === dz)?.type === 'venom') {",
-        "if (DECK_MASTER.find((x) => x.dz === dz)?.type === 'no such type') {",
+        "if (cardNamed(dz)?.type === 'venom') {",
+        "if (cardNamed(dz)?.type === 'no such type') {",
       ),
     gate: 'pnpm --filter @immunity-wars/equivalence exec vitest run src/queue-rules.test.ts',
     expect: 'a venom cannot be vaccinated against',

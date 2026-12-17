@@ -145,7 +145,17 @@
     "Trachoma": "ICB",
     "Conjunctivitis": "NAK",
     "Molluscum contagiosum": "ENV",
-    "Endocarditis": "EXB"
+    "Endocarditis": "EXB",
+    "Kyasanur forest disease": "ENV",
+    "Chandipura encephalitis": "ENV",
+    "MERS": "ENV",
+    "Human metapneumovirus": "ENV",
+    "Fifth disease": "NAK",
+    "Walking pneumonia": "EXB",
+    "Q fever": "ICB",
+    "Melioidosis": "ICB",
+    "Epidemic typhus": "ICB",
+    "Chinese liver fluke": "EUK"
   },
   "NOVEL_ANTIGENS": ["Pathogen X"]
 }

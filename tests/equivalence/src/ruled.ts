@@ -21,7 +21,7 @@
  * publishes and the rig pins byte for byte.
  */
 export interface RuledChange {
-  /** The queue's number for it, `Q1` to `Q22`. */
+  /** The queue's number for it, `Q1` to `Q23`. */
   readonly queue: string;
   /** What the edit does, in words, for a report that names it. */
   readonly name: string;
@@ -548,5 +548,80 @@ export const RULED: readonly RuledChange[] = [
     name: 'a germ for its real surface organ lands on it',
     find: '    const declared=c.forced?[c.forced]:TROPISM[c.dz];\n',
     replace: '    const declared=c.forced?[c.forced]:tropismOf(g,c.dz);\n',
+  },
+  // Q23, THE FIRST BATCH OF NEW CARDS, AND IT CHANGES NO GAME THAT IS NOT MADE OF THEIR PACK
+  // (Shantanu, 17 December 2026: "New cards with no rule change, in batches"; docs/LOOK_PLAN.md
+  // §56; docs/DEVIATIONS.md #23): ten cards in DECK_MORE, dealt only when a game is handed a pool,
+  // and found by name wherever the engine looks a card up. Eleven places in the original, as in
+  // the port.
+  {
+    queue: 'Q23',
+    name: "the cards a pack brings beyond today's deck, and a card found by its name in either",
+    find: '{dz:"Pathogen X",type:"virus",lane:"nose",novel:true},\n];\n',
+    replace:
+      '{dz:"Pathogen X",type:"virus",lane:"nose",novel:true},\n];\nconst DECK_MORE=[\n{dz:"Kyasanur forest disease",type:"virus",lane:"bite"},\n{dz:"Chandipura encephalitis",type:"virus",lane:"bite"},\n{dz:"MERS",type:"virus",lane:"nose"},\n{dz:"Human metapneumovirus",type:"virus",lane:"nose"},\n{dz:"Fifth disease",type:"virus",lane:"nose"},\n{dz:"Walking pneumonia",type:"bacteria",lane:"nose"},\n{dz:"Q fever",type:"bacteria",lane:"nose"},\n{dz:"Melioidosis",type:"bacteria",lane:"wound"},\n{dz:"Epidemic typhus",type:"bacteria",lane:"bite"},\n{dz:"Chinese liver fluke",type:"worm",lane:"gut"},\n];\nfunction cardNamed(dz){ return DECK_MASTER.find(c=>c.dz===dz)||DECK_MORE.find(c=>c.dz===dz); }\n',
+  },
+  {
+    queue: 'Q23',
+    name: 'where the new cards head for',
+    find: '"Pathogen X":"any",\n};',
+    replace:
+      '"Pathogen X":"any",\n"Kyasanur forest disease":["liver","brain"],"Chandipura encephalitis":["brain"],"MERS":["lungs","kidneys"],"Human metapneumovirus":["lungs"],"Fifth disease":["marrow"],"Walking pneumonia":["lungs"],"Q fever":["lungs","liver","heart"],"Melioidosis":["lungs","liver","spleen"],"Epidemic typhus":["brain","heart"],"Chinese liver fluke":["liver"],\n};',
+  },
+  {
+    queue: 'Q23',
+    name: "the new cards' antigen classes",
+    find: '"Molluscum contagiosum":"ENV","Endocarditis":"EXB",\n};',
+    replace:
+      '"Molluscum contagiosum":"ENV","Endocarditis":"EXB",\n"Kyasanur forest disease":"ENV","Chandipura encephalitis":"ENV","MERS":"ENV","Human metapneumovirus":"ENV","Fifth disease":"NAK","Walking pneumonia":"EXB","Q fever":"ICB","Melioidosis":"ICB","Epidemic typhus":"ICB","Chinese liver fluke":"EUK",\n};',
+  },
+  {
+    queue: 'Q23',
+    name: 'a pool may name a card a pack brings',
+    find: '!DECK_MASTER.some(c=>!c.novel&&pool.diseases.includes(c.dz))',
+    replace: '![...DECK_MASTER,...DECK_MORE].some(c=>!c.novel&&pool.diseases.includes(c.dz))',
+  },
+  {
+    queue: 'Q23',
+    name: "a game made of a pool deals the pack's cards, and today's game deals today's deck",
+    find: 'deck:shuffle(DECK_MASTER.filter(c=>!c.novel&&(!pool||',
+    replace:
+      'deck:shuffle((pool?[...DECK_MASTER,...DECK_MORE]:DECK_MASTER).filter(c=>!c.novel&&(!pool||',
+  },
+  {
+    queue: 'Q23',
+    name: 'a written turn may name a card a pack brings',
+    find: "if(!DECK_MASTER.some(c=>c.dz===dz)) throw new Error('newGame: no card is named",
+    replace: "if(!cardNamed(dz)) throw new Error('newGame: no card is named",
+  },
+  {
+    queue: 'Q23',
+    name: 'a placed card may be one a pack brings',
+    find: 'const c=DECK_MASTER.find(x=>x.dz===p.dz); if(!c||c.novel)',
+    replace: 'const c=cardNamed(p.dz); if(!c||c.novel)',
+  },
+  {
+    queue: 'Q23',
+    name: 'a written turn takes a card a pack brings by its name',
+    find: '        if(written) c=DECK_MASTER.find(x=>x.dz===written[k]);\n',
+    replace: '        if(written) c=cardNamed(written[k]);\n',
+  },
+  {
+    queue: 'Q23',
+    name: 'a card a pack brings may come back',
+    find: 'c=DECK_MASTER.find(x=>x.dz===dz) || null; }',
+    replace: 'c=cardNamed(dz) || null; }',
+  },
+  {
+    queue: 'Q23',
+    name: 'a card a pack brings may be forced in',
+    find: 'const card = (g.deck||[]).find(c=>c.dz===dz) || DECK_MASTER.find(c=>c.dz===dz);',
+    replace: 'const card = (g.deck||[]).find(c=>c.dz===dz) || cardNamed(dz);',
+  },
+  {
+    queue: 'Q23',
+    name: 'no vaccine against a venom a pack brings',
+    find: 'if((DECK_MASTER.find(x=>x.dz===dz)||{}).type==="venom")',
+    replace: 'if((cardNamed(dz)||{}).type==="venom")',
   },
 ];

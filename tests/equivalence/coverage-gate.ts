@@ -144,7 +144,7 @@ const RULE_B: Demonstrated[] = [
   },
   {
     file: 'actions.ts',
-    match: 'c = DECK_MASTER.find((x) => x.dz === dz) || null;',
+    match: "c = cardNamed(dz ?? '') || null;",
     why: 'the || null arm is unreachable: g.seen is only ever written from a drawn card, so every key resolves. Demonstrated over 200 games x 25 turns with no unresolvable key',
   },
   {

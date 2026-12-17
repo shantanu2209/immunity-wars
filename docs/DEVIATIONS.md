@@ -1106,6 +1106,55 @@ original sends Ringworm to its stand-in, which is the control. `packages/content
 refuses a row for no card and a row of board organs alone. Mutation controls
 `queue-q22-a-card-goes-to-its-real-organ` and `queue-q22-real-row-leaves-todays-board`.
 
+## 23. A pack may bring cards beyond today's deck (queue Q23)
+
+**Legacy behaviour.** The deck is `DECK_MASTER`, and every game deals from all of it.
+
+**Port behaviour.** The same in every game that is not handed a pool (queue Q20). A second table,
+`DECK_MORE`, holds cards a pack brings beyond today's deck; a game handed a pool deals from both,
+and the pool chooses which of them are in play. Every place the engine looks a card up by its name
+(a written arrival, a placed one, a reinfection, a forced one, the venom vaccine refusal) looks in
+`DECK_MASTER` first and `DECK_MORE` after it. Its first ten cards are the pack `diseases1`, played
+only by the mode `fullBody`, which is not offered:
+
+| Card | Kind | Way in | Heads for | Class |
+|---|---|---|---|---|
+| Kyasanur forest disease | Virus | Bite (a tick) | Liver, brain | ENV |
+| Chandipura encephalitis | Virus | Bite (a sandfly) | Brain | ENV |
+| MERS | Virus | Nose | Lungs, kidneys | ENV |
+| Human metapneumovirus | Virus | Nose | Lungs | ENV |
+| Fifth disease | Virus | Nose | Marrow | NAK |
+| Walking pneumonia | Bacterium | Nose | Lungs | EXB |
+| Q fever | Bacterium | Nose | Lungs, liver, heart | ICB |
+| Melioidosis | Bacterium | Wound | Lungs, liver, spleen | ICB |
+| Epidemic typhus | Bacterium | Bite (a louse) | Brain, heart | ICB |
+| Chinese liver fluke | Worm | Gut | Liver | EUK |
+
+Each is one of today's kinds, by one of today's ways in, to one of today's organs: no rule is new.
+Each has its card's five sentences and its fact in all twenty languages, and is in the library.
+
+**Why.** Shantanu, 17 December 2026 ([`LOOK_PLAN.md`](LOOK_PLAN.md) §53, item 8): new cards with no
+rule change, in batches; item 13, the library first.
+
+**What it does not change.**
+
+- **Today's game.** A game with no pool deals `DECK_MASTER` alone, and `DECK_MORE` is not read by
+  it; its state and dice are what they were. The corpus is untouched.
+- **The engine's root surface:** it does not export `DECK_MORE`, and is still legacy's 67 names.
+- **The rules version: it stays 4.3.0,** as for Q19 to Q22. Not yet ruled on its own.
+
+**The oracle.** Made twice, in the port and as eleven edits to the original in
+`tests/equivalence/src/ruled.ts`.
+
+**Decided by:** Shantanu, 17 December 2026, items 8 and 13. The choice of the ten, and their
+classification, are Claude's, not yet ruled.
+**Test:** `tests/equivalence/src/queue-rules.test.ts`, the Q23 cases: a pooled game deals the new
+cards in both engines alike; a game with no pool deals none, and its deck is today's; a new card
+may be written and placed; today's game is byte for byte the same in both; and the untouched
+original's deck lacks them even with a pool, which is the control. `packages/content/src/packs.test.ts`
+refuses a new card also in today's deck, one marked novel and one with no route. Mutation controls
+`queue-q23-a-pack-deals-its-cards` and `queue-q23-todays-deck-has-no-new-card`.
+
 ---
 
 *Entries are appended as they are decided, never retroactively edited — if a decision is

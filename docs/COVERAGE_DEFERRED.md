@@ -55,14 +55,16 @@ because it is an engine change that deliberately re-baselines the corpus.
 - `simulate.ts:335` `cascadePct: lossTurns.length ? cascade / lossTurns.length : 0,`
 - `simulate.ts:368` `if (!n) return [];`
 
-## Uncategorised — still open (28 arms)
+## Uncategorised — still open (30 arms)
 
 Neither multiplayer nor bot-conditional. This is the honest remaining gap.
 
-- `schema.ts:667` `if (!carded.includes(c)) {`
-- `schema.ts:676` `if (!cells.includes(c)) {`
-- `schema.ts:692` `if (!placed.includes(o)) {`
-- `schema.ts:724` `if (!placedRoutes.includes(r)) {`
+- `schema.ts:412` `if (master.has(card.dz)) {`
+- `schema.ts:419` `if (card.novel || !(card.dz in p.TROPISM)) {`
+- `schema.ts:690` `if (!carded.includes(c)) {`
+- `schema.ts:699` `if (!cells.includes(c)) {`
+- `schema.ts:715` `if (!placed.includes(o)) {`
+- `schema.ts:747` `if (!placedRoutes.includes(r)) {`
 - `actions.ts:201` `if (g.phase !== 'command') return err('Not in command.');`
 - `actions.ts:272` `if (!c) return err('B-Cell is stationary.');`
 - `actions.ts:302` `if (!c) return err('B-Cell is stationary.');`
@@ -74,8 +76,8 @@ Neither multiplayer nor bot-conditional. This is the honest remaining gap.
 - `actions.ts:657` `if (!iv) return err('No such pathogen.');`
 - `actions.ts:662` `if (!attackable(iv)) return err('Cannot reach it in the bloodstream yet.');`
 - `actions.ts:665` `if (apNow(g) < MEMORY_RESPONSE_AP_HARD)`
-- `construct.ts:187` `default:`
-- `construct.ts:149` `if (!g.deck.length) g.deck = shuffle(g.discard.splice(0));`
+- `construct.ts:188` `default:`
+- `construct.ts:150` `if (!g.deck.length) g.deck = shuffle(g.discard.splice(0));`
 - `effects.ts:65` `if (/Cellulitis/.test(iv.disease) && by === 'antibody') s2.strepKilledByAntibody = true;`
 - `queries.ts:270` `const mod = g.fx ? (g.fx.apMod ?? 0) : 0;`
 - `queries.ts:298` `return [...FAM_KEYS, 'X'].reduce((n, f) => n + (g.ab[f] ?? 0), 0);`

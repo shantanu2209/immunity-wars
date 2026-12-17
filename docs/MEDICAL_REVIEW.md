@@ -6,9 +6,9 @@ and verdicts belong in [`MEDICAL_REVIEW_GUIDE.md`](MEDICAL_REVIEW_GUIDE.md)**, w
 by hand and which the generator never touches. What a reviewer receives is the .docx built from
 this same data.
 
-Generated 2026-12-06 from `packages/content/src` — pack `immunity-wars-core`, content `1.6.0`, rules `4.3.0`.
+Generated 2026-12-17 from `packages/content/src` — pack `immunity-wars-core`, content `1.6.0`, rules `4.3.0`.
 
-**810 claims.** Game mechanics are deliberately excluded: how a disease behaves on
+**882 claims.** Game mechanics are deliberately excluded: how a disease behaves on
 the board, how many hits it takes, its antigen class, its entry route and the four stat bars are
 design decisions rather than medical claims, and are not here to be reviewed. **One exception:**
 each card's "Can infect" line is included, labelled as a game simplification, so that a case
@@ -1232,6 +1232,126 @@ Every word of text the app shows on a disease card. **The two fields to check fi
 | `DISEASE/Pneumococcal pneumonia/Treat` | Treat | Antibiotics. |
 | `DISEASE/Pneumococcal pneumonia/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Lungs. |
 
+### Kyasanur forest disease
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Kyasanur forest disease/Discovered` | Discovered | Found in 1957 in Karnataka's Kyasanur forest, after monkeys there began to die. |
+| `DISEASE/Kyasanur forest disease/Causes` | Causes | Sudden fever, headache and bleeding; some people get a second phase that inflames the brain. |
+| `DISEASE/Kyasanur forest disease/Found` | Found | Forests of the Western Ghats in India, spread by tick bites; also called monkey fever. |
+| `DISEASE/Kyasanur forest disease/Prevent` | Prevent | Avoid tick bites in the forest with long clothes and repellent; better vaccines are being made. |
+| `DISEASE/Kyasanur forest disease/Treat` | Treat | No drug kills the virus; hospital care, fluids and support. |
+| `DISEASE/Kyasanur forest disease/Fact` | Card fact | Dead monkeys in the forest warn villagers that it is near. |
+| `DISEASE/Kyasanur forest disease/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Liver, Brain. |
+
+### Chandipura encephalitis
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Chandipura encephalitis/Discovered` | Discovered | Virus first found in 1965 in Chandipura, a village in Maharashtra. |
+| `DISEASE/Chandipura encephalitis/Causes` | Causes | High fever, vomiting and fits; it can kill a child within two or three days. |
+| `DISEASE/Chandipura encephalitis/Found` | Found | Central and western India, spread by sandfly bites; children under 15 are most at risk. |
+| `DISEASE/Chandipura encephalitis/Prevent` | Prevent | Keep sandflies out: fill cracks in mud walls, spray insecticide and sleep under nets. |
+| `DISEASE/Chandipura encephalitis/Treat` | Treat | No drug or vaccine yet; fast hospital care saves lives. |
+| `DISEASE/Chandipura encephalitis/Fact` | Card fact | Its 2024 outbreak in Gujarat was India's largest in 20 years. |
+| `DISEASE/Chandipura encephalitis/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Brain. |
+
+### MERS
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/MERS/Discovered` | Discovered | A new coronavirus, found in Saudi Arabia in 2012. |
+| `DISEASE/MERS/Causes` | Causes | Fever, cough and breathlessness; severe pneumonia, sometimes kidney failure. |
+| `DISEASE/MERS/Found` | Found | The Arabian Peninsula; it passes from camels to people, and between people in hospitals. |
+| `DISEASE/MERS/Prevent` | Prevent | Avoid raw camel milk and sick camels; hospitals keep patients apart. |
+| `DISEASE/MERS/Treat` | Treat | No drug or vaccine; hospital care for the lungs and kidneys. |
+| `DISEASE/MERS/Fact` | Card fact | About one in three people known to have caught it have died. |
+| `DISEASE/MERS/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Lungs, Kidneys. |
+
+### Human metapneumovirus
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Human metapneumovirus/Discovered` | Discovered | Found in the Netherlands in 2001, though it had been infecting people for decades. |
+| `DISEASE/Human metapneumovirus/Causes` | Causes | Cough, runny nose and fever; it can cause pneumonia in babies and older people. |
+| `DISEASE/Human metapneumovirus/Found` | Found | Worldwide, mostly in late winter and spring. |
+| `DISEASE/Human metapneumovirus/Prevent` | Prevent | Wash hands and cover coughs; there is no vaccine yet. |
+| `DISEASE/Human metapneumovirus/Treat` | Treat | Rest and fluids; oxygen in hospital if breathing is hard. |
+| `DISEASE/Human metapneumovirus/Fact` | Card fact | Nearly every child has caught it by the age of five. |
+| `DISEASE/Human metapneumovirus/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Lungs. |
+
+### Fifth disease
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Fifth disease/Discovered` | Discovered | Parvovirus B19 was found by chance in 1975, in a blood sample labelled B19. |
+| `DISEASE/Fifth disease/Causes` | Causes | Bright red cheeks and a lacy rash; it stops the marrow making red blood cells for a while. |
+| `DISEASE/Fifth disease/Found` | Found | Worldwide, mostly in school children in late winter and spring. |
+| `DISEASE/Fifth disease/Prevent` | Prevent | Wash hands; it can harm an unborn baby, so a pregnant woman who meets it should see a doctor. |
+| `DISEASE/Fifth disease/Treat` | Treat | Usually none is needed; a blood transfusion if red cells fall too low. |
+| `DISEASE/Fifth disease/Fact` | Card fact | Named because it was fifth on an old list of childhood rashes. |
+| `DISEASE/Fifth disease/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Bone Marrow. |
+
+### Walking pneumonia
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Walking pneumonia/Discovered` | Discovered | Mycoplasma pneumoniae was shown to be a bacterium in 1962. |
+| `DISEASE/Walking pneumonia/Causes` | Causes | A slow cough, sore throat and tiredness; people are ill but often still walking about. |
+| `DISEASE/Walking pneumonia/Found` | Found | Worldwide, spreading in schools and families, with outbreaks every few years. |
+| `DISEASE/Walking pneumonia/Prevent` | Prevent | Cover coughs and wash hands; there is no vaccine. |
+| `DISEASE/Walking pneumonia/Treat` | Treat | Antibiotics such as azithromycin. Penicillin does not work on it. |
+| `DISEASE/Walking pneumonia/Fact` | Card fact | It has no cell wall, so penicillin has nothing to attack. |
+| `DISEASE/Walking pneumonia/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Lungs. |
+
+### Q fever
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Q fever/Discovered` | Discovered | Named in Australia in 1935; Q stood for query, because its cause was unknown. |
+| `DISEASE/Q fever/Causes` | Causes | Fever, headache, pneumonia or hepatitis; a lasting infection can damage heart valves. |
+| `DISEASE/Q fever/Found` | Found | Worldwide, near cattle, sheep and goats; caught by breathing dust from their birth fluids. |
+| `DISEASE/Q fever/Prevent` | Prevent | Take care around animal births; a vaccine is used in Australia. |
+| `DISEASE/Q fever/Treat` | Treat | Antibiotics, mainly doxycycline; many months of them if the heart is infected. |
+| `DISEASE/Q fever/Fact` | Card fact | Breathing in just one bacterium may be enough to catch it. |
+| `DISEASE/Q fever/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Lungs, Liver, Heart. |
+
+### Melioidosis
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Melioidosis/Discovered` | Discovered | Described in 1911 in Rangoon, Burma, by Alfred Whitmore and C. S. Krishnaswami. |
+| `DISEASE/Melioidosis/Causes` | Causes | Fever, pneumonia and abscesses in the liver and spleen; it can lie hidden for years. |
+| `DISEASE/Melioidosis/Found` | Found | Wet soil and water across South and Southeast Asia, India included; cases rise after monsoon rains. |
+| `DISEASE/Melioidosis/Prevent` | Prevent | Wear boots and gloves in wet soil, above all if you have diabetes. |
+| `DISEASE/Melioidosis/Treat` | Treat | Weeks of strong antibiotics in hospital, then months of tablets. |
+| `DISEASE/Melioidosis/Fact` | Card fact | India is thought to have more cases than any other country. |
+| `DISEASE/Melioidosis/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Lungs, Liver, Spleen. |
+
+### Epidemic typhus
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Epidemic typhus/Discovered` | Discovered | Charles Nicolle showed in 1909 that body lice spread it, and won a Nobel Prize. |
+| `DISEASE/Epidemic typhus/Causes` | Causes | High fever, a rash and confusion; untreated, it can kill. |
+| `DISEASE/Epidemic typhus/Found` | Found | Cold, crowded places where clothes cannot be washed: wars, prisons and refugee camps. |
+| `DISEASE/Epidemic typhus/Prevent` | Prevent | Get rid of body lice: wash clothes in hot water; this stops an epidemic. |
+| `DISEASE/Epidemic typhus/Treat` | Treat | Antibiotics, mainly doxycycline, work fast. |
+| `DISEASE/Epidemic typhus/Fact` | Card fact | In some wars it killed more soldiers than the fighting did. |
+| `DISEASE/Epidemic typhus/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Brain, Heart. |
+
+### Chinese liver fluke
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Chinese liver fluke/Discovered` | Discovered | First found in 1874 in Calcutta, in the bile ducts of a man who had died. |
+| `DISEASE/Chinese liver fluke/Causes` | Causes | Lives in the bile ducts for decades; it can block them and lead to bile duct cancer. |
+| `DISEASE/Chinese liver fluke/Found` | Found | East Asia, in China, Korea and Vietnam; caught by eating raw or undercooked freshwater fish. |
+| `DISEASE/Chinese liver fluke/Prevent` | Prevent | Cook freshwater fish well. |
+| `DISEASE/Chinese liver fluke/Treat` | Treat | Praziquantel kills the worms. |
+| `DISEASE/Chinese liver fluke/Fact` | Card fact | The WHO's cancer agency lists it as a cause of cancer. |
+| `DISEASE/Chinese liver fluke/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Liver. |
+
 ## Part 2 — The pathogen types
 
 What the app tells a player about each kind of invader, and how it is beaten. These sentences name our playing pieces (Monocyte, Killer T-Cell) but they are making a claim about immunology, not about the rules.
@@ -1452,6 +1572,12 @@ Seven cells a player commands, each with a card, and seven resident macrophages 
 |---|---|---|
 | `CELL/resident/kidneys` | The name we use | The macrophage that lives in the Kidneys is called the Renal macrophage. |
 
+### Dermal macrophage
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `CELL/resident/skin` | The name we use | The macrophage that lives in the Skin is called the Dermal macrophage. |
+
 ## Part 4 — The antigen classes
 
 The app groups pathogens into six classes by what an antibody actually binds to, and shows this description of each. Which disease we put in which class is a game decision and is not included; whether the description of the class is true is not.
@@ -1539,6 +1665,12 @@ What the app says about how infection reaches each organ. The damage each organ 
 | Claim id | Field | What the app says |
 |---|---|---|
 | `ORGAN/kidneys` | How infection reaches it | Damaged kidneys leak antibodies into the urine. A real cause of secondary immunodeficiency. |
+
+### Skin
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `ORGAN/skin` | How infection reaches it | The skin is the body's first barrier. Broken or burned skin lets germs in faster and deeper, which is why burns so often become infected. |
 
 ## Part 6 — Why each event happens
 
@@ -1752,4 +1884,4 @@ Sentences from How to play that explain immunology in general rather than descri
 
 ---
 
-*810 claims: 672 diseases, 25 types, 65 cells, 6 classes, 7 organs, 16 events, 15 why, 4 elsewhere.*
+*882 claims: 742 diseases, 25 types, 66 cells, 6 classes, 8 organs, 16 events, 15 why, 4 elsewhere.*

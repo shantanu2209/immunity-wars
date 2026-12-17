@@ -6,9 +6,9 @@
  */
 import { describe, expect, it } from 'vitest';
 
-import { DECK_MASTER, DERIVED, DZINFO, TOXIN_MAKERS } from './load.js';
+import { DECK_MASTER, DECK_MORE, DERIVED, DZINFO, TOXIN_MAKERS } from './load.js';
 
-const deck = new Set(DECK_MASTER.map((c) => c.dz));
+const deck = new Set([...DECK_MASTER, ...DECK_MORE].map((c) => c.dz));
 const notCards = Object.keys(DZINFO).filter((dz) => !deck.has(dz));
 
 describe('DERIVED covers exactly the disease records that are not deck cards', () => {

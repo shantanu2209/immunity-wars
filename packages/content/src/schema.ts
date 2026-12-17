@@ -186,6 +186,12 @@ const CardS = z.strictObject({
 
 export const DeckS = z.strictObject({
   DECK_MASTER: z.array(CardS).min(1),
+  /**
+   * Queue Q23: the cards a pack brings beyond today's deck. The engine deals them only in a game
+   * whose pool names them, so a game of today's deck, which no pool or the core's names, is what
+   * it was. A card is in one table or the other, never both.
+   */
+  DECK_MORE: z.array(CardS),
 });
 
 /* ------------------------------------------------------------------ *
@@ -401,7 +407,24 @@ export const RulesPackS = z
   })
   .superRefine((p, ctx) => {
     const exempt = new Set(p.NOVEL_ANTIGENS);
-    for (const card of p.DECK_MASTER) {
+    const master = new Set(p.DECK_MASTER.map((c) => c.dz));
+    for (const card of p.DECK_MORE) {
+      if (master.has(card.dz)) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['DECK_MORE', card.dz],
+          message: `"${card.dz}" is a card in today's deck and in DECK_MORE: one table or the other`,
+        });
+      }
+      if (card.novel || !(card.dz in p.TROPISM)) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['DECK_MORE', card.dz],
+          message: `"${card.dz}" in DECK_MORE needs a TROPISM row, and may not be a novel pathogen`,
+        });
+      }
+    }
+    for (const card of [...p.DECK_MASTER, ...p.DECK_MORE]) {
       if (card.dz in p.FAMILY || exempt.has(card.dz)) continue;
       ctx.addIssue({
         code: 'custom',

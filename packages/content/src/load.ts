@@ -199,6 +199,8 @@ export const RESIDENT_NAME = pack['RESIDENT_NAME'] as Record<OrganKey, string>;
 
 /* --- deck --- */
 export const DECK_MASTER = pack['DECK_MASTER'] as readonly Card[];
+/** Queue Q23: the cards a pack brings beyond today's deck, dealt only where a pool names them. */
+export const DECK_MORE = pack['DECK_MORE'] as readonly Card[];
 
 /* --- events --- */
 export const EVENTS = pack['EVENTS'] as Record<string, EventDef>;

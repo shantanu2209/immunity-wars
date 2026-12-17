@@ -495,5 +495,57 @@
       "lane": "nose",
       "novel": true
     }
+  ],
+  "DECK_MORE": [
+    {
+      "dz": "Kyasanur forest disease",
+      "type": "virus",
+      "lane": "bite"
+    },
+    {
+      "dz": "Chandipura encephalitis",
+      "type": "virus",
+      "lane": "bite"
+    },
+    {
+      "dz": "MERS",
+      "type": "virus",
+      "lane": "nose"
+    },
+    {
+      "dz": "Human metapneumovirus",
+      "type": "virus",
+      "lane": "nose"
+    },
+    {
+      "dz": "Fifth disease",
+      "type": "virus",
+      "lane": "nose"
+    },
+    {
+      "dz": "Walking pneumonia",
+      "type": "bacteria",
+      "lane": "nose"
+    },
+    {
+      "dz": "Q fever",
+      "type": "bacteria",
+      "lane": "nose"
+    },
+    {
+      "dz": "Melioidosis",
+      "type": "bacteria",
+      "lane": "wound"
+    },
+    {
+      "dz": "Epidemic typhus",
+      "type": "bacteria",
+      "lane": "bite"
+    },
+    {
+      "dz": "Chinese liver fluke",
+      "type": "worm",
+      "lane": "gut"
+    }
   ]
 }
