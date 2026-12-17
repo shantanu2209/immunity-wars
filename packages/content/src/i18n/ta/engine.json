@@ -99,6 +99,7 @@
   "actions.strikeIsForWormsAndProtozoan": "தாக்குதல் புழுக்களுக்கும் புரோட்டோசோவா ஒட்டுண்ணிகளுக்கும் மட்டுமே: எளிதில் விழுங்க முடியாத அளவு பெரிய EUK இலக்குகள்.",
   "actions.struckTheForLeft": "<b>{cname}</b> {disease} ஐத் தாக்கியது, {dmg} சேதம்: {hp}/{maxhp} மீதம்.",
   "actions.theBloodRouteHasNoLymphatic": "இரத்த வழிக்கு நிணநீர் இணைப்பு இல்லை: ஊசி நேரடியாக இரத்த ஓட்டத்துக்குள் செல்கிறது, திசுக்களை முழுவதுமாகத் தவிர்க்கிறது. அது ஏன் இவ்வளவு ஆபத்தானது என்பதற்குச் சரியாக இதுவே காரணம்.",
+  "actions.theBrokenSkinLetsOneMore": "சேதமடைந்த தோல் இன்னொரு தொற்றை உள்ளே விடுகிறது.",
   "actions.theCaptainSApIsAlready": "தலைவரின் AP ஏற்கெனவே பகிரப்படாத தொகுப்பில்தான் உள்ளது.",
   "actions.theEosinophilAlreadyDegranulatedItIs": "இயோசினோஃபில் ஏற்கெனவே துகள் வெடிப்பு செய்துவிட்டது: அது மீண்டு வருகிறது.",
   "actions.theEosinophilIsRegeneratingAndCannot": "இயோசினோஃபில் மீண்டு வருகிறது, இன்னும் செயல்பட முடியாது.",

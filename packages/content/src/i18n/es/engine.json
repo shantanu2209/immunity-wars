@@ -99,6 +99,7 @@
   "actions.strikeIsForWormsAndProtozoan": "Golpear sirve para gusanos y parásitos protozoos: los objetivos EUK demasiado grandes para engullirlos sin más.",
   "actions.struckTheForLeft": "<b>{cname}</b> golpeó a {disease} con {dmg} de daño: le quedan {hp}/{maxhp}.",
   "actions.theBloodRouteHasNoLymphatic": "La ruta de la Sangre NO tiene conexión linfática: una aguja entra directamente en el torrente sanguíneo, sin pasar por los tejidos. Justo por eso es tan peligrosa.",
+  "actions.theBrokenSkinLetsOneMore": "La piel rota deja entrar una infección más.",
   "actions.theCaptainSApIsAlready": "Los AP del capitán ya son la reserva sin repartir.",
   "actions.theEosinophilAlreadyDegranulatedItIs": "El Eosinófilo ya se desgranuló: se está regenerando.",
   "actions.theEosinophilIsRegeneratingAndCannot": "El Eosinófilo se está regenerando y todavía no puede actuar.",

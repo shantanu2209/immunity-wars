@@ -378,8 +378,18 @@ describe('C3: the one place in the content with integer-like keys', () => {
  * keeping them equal is that nobody has edited one, which is not a mechanism.
  */
 describe('C3: the duplicated label tables agree', () => {
-  it('RNAME is byte-identical to RESIDENT_NAME', () => {
-    expect(canonical(content.RNAME)).toBe(canonical(content.RESIDENT_NAME));
+  it('RNAME is byte-identical to RESIDENT_NAME, for the organs the board draws', () => {
+    // RNAME is a label of the board, so it names the board's organs; RESIDENT_NAME also names an
+    // organ the engine plays before the board draws it (queue Q21: the Skin). Only that may differ.
+    const onBoard = Object.fromEntries(
+      Object.entries(content.RESIDENT_NAME).filter(([o]) =>
+        content.ALL_ORGANS.includes(o as never),
+      ),
+    );
+    expect(canonical(content.RNAME)).toBe(canonical(onBoard));
+    expect(
+      Object.keys(content.RESIDENT_NAME).filter((o) => !content.ALL_ORGANS.includes(o as never)),
+    ).toEqual(['skin']);
   });
 
   it('UM cell names agree with CNAME, for the six cells CNAME covers', () => {

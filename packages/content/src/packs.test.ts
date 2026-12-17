@@ -91,9 +91,13 @@ describe('the packs as they ship', () => {
     expect(() => parse(copy<Packs>(packsJson))).not.toThrow();
   });
 
-  it('are one pack, the core, free: today is the whole game and nothing is locked', () => {
-    expect(PACKS.map((p) => p.id)).toEqual(['core']);
+  it("are the core, free and today's whole game, and Skin, locked and played by no mode offered", () => {
+    expect(PACKS.map((p) => p.id)).toEqual(['core', 'skin']);
     expect(PACKS[0]?.access).toBe('free');
+    expect(PACKS[1]?.access).toBe('locked');
+    expect(PACKS[1]?.brings.organs).toEqual(['skin']);
+    const offered = MODES.filter((m) => m.choose).flatMap((m) => m.packs);
+    expect(offered).not.toContain('skin');
   });
 
   it('offer the standard game to choose, alone and together, and the lesson apart', () => {
@@ -256,7 +260,7 @@ describe('a pack of its own is accepted (the rules permit, as well as refuse)', 
     const tables: PackTables = {
       diseases: [...core(copy<Packs>(packsJson)).brings.diseases, 'Appendicitis'],
       cells: core(copy<Packs>(packsJson)).brings.cells,
-      organs: [...core(copy<Packs>(packsJson)).brings.organs, 'appendix'],
+      organs: [...core(copy<Packs>(packsJson)).brings.organs, 'skin', 'appendix'],
       routes: core(copy<Packs>(packsJson)).brings.routes,
       classes: core(copy<Packs>(packsJson)).brings.classes,
       events: core(copy<Packs>(packsJson)).brings.events,
@@ -275,7 +279,28 @@ describe('a pack of its own is accepted (the rules permit, as well as refuse)', 
       players: ['alone'],
       choose: true,
     });
-    expect(() => packsSchema(tables).parse({ packs: p, modes: m })).not.toThrow();
+    const board = [...core(copy<Packs>(packsJson)).brings.organs, 'appendix'];
+    expect(() => packsSchema(tables, undefined, board).parse({ packs: p, modes: m })).not.toThrow();
+  });
+
+  it('accepts an organ the board does not draw yet, in a mode not offered', () => {
+    expect(() =>
+      PacksAndModesS.parse({ packs: copy(packsJson), modes: copy(modesJson) }),
+    ).not.toThrow();
+  });
+});
+
+describe('an organ the board does not draw (queue Q21)', () => {
+  it('is refused in a mode offered to choose', () => {
+    expect(
+      corrupt((_p, m) => {
+        const full = m.MODES.find((x) => x.id === 'fullBody');
+        if (!full) throw new Error('there is no full body mode: this test is aimed at nothing');
+        full.choose = true;
+      }),
+    ).toMatch(
+      /mode "fullBody" is offered and plays the organ "skin", which the board does not draw yet/u,
+    );
   });
 });
 

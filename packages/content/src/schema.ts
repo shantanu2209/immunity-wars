@@ -57,6 +57,12 @@ import familiesRulesJson from './rules/families.json';
 import tuningRulesJson from './rules/tuning.json';
 
 const ORGANS_FOR_PARITY = boardRulesJson.ORGANS as Record<string, { branch: number }>;
+/** The organs the board draws (queue Q21): the rules' organs that are in `ALL_ORGANS`. */
+const BOARD_ORGANS_FOR_PARITY = Object.fromEntries(
+  Object.entries(ORGANS_FOR_PARITY).filter(([o]) =>
+    (boardRulesJson.ALL_ORGANS as readonly string[]).includes(o),
+  ),
+);
 const ROUTES_FOR_PARITY = boardRulesJson.ROUTES as Record<string, { len: number }>;
 const CELL_KEYS_FOR_PARITY = tuningRulesJson.CELL_KEYS as readonly string[];
 /** What the guided game's lesson is checked against: the cards, their classes, the crises. */
@@ -68,7 +74,23 @@ const EVENTS_FOR_LESSON = Object.keys(eventsRulesJson.EVENTS);
  * Key vocabularies — closed sets, mirroring the unions in types.ts
  * ------------------------------------------------------------------ */
 
-const OrganKeyS = z.enum(['heart', 'lungs', 'liver', 'marrow', 'brain', 'spleen', 'kidneys']);
+const OrganKeyS = z.enum([
+  'heart',
+  'lungs',
+  'liver',
+  'marrow',
+  'brain',
+  'spleen',
+  'kidneys',
+  'skin',
+]);
+/**
+ * The organs drawn on the board: today's body, the seven of `ALL_ORGANS` (queue Q21). An organ a
+ * pack adds beyond them (Skin, 17 December 2026) is played by the engine before the board has a
+ * place for it, so the board's tables, its geometry, the anatomy and the organ labels, name only
+ * these, and a mode that is offered to players may not play an organ that is not one of them.
+ */
+const BoardOrganKeyS = z.enum(['heart', 'lungs', 'liver', 'marrow', 'brain', 'spleen', 'kidneys']);
 const RouteKeyS = z.enum(['nose', 'gut', 'contact', 'wound', 'bite', 'blood']);
 const DifficultyS = z.enum(['training', 'normal', 'hard']);
 const FamilyKeyS = z.enum(['ENV', 'NAK', 'EXB', 'ICB', 'TOX', 'EUK']);
@@ -95,6 +117,8 @@ const InvaderTypeS = z.enum([
 
 /** Every organ key present, exactly once, nothing else. */
 const byOrgan = <T extends z.ZodTypeAny>(v: T) => z.record(OrganKeyS, v);
+/** Every organ ON THE BOARD present, exactly once, nothing else. */
+const byBoardOrgan = <T extends z.ZodTypeAny>(v: T) => z.record(BoardOrganKeyS, v);
 const byRoute = <T extends z.ZodTypeAny>(v: T) => z.record(RouteKeyS, v);
 const byDifficulty = <T extends z.ZodTypeAny>(v: T) => z.record(DifficultyS, v);
 
@@ -109,6 +133,11 @@ const OrganDefS = z.strictObject({
   branch: z.number().int().positive(),
   effect: z.string(),
   bio: z.string(),
+  /**
+   * The ways in that feed this organ straight, with no passage through the blood (queue Q21):
+   * Skin, from Contact and a Wound. Absent for an organ reached only from the bloodstream.
+   */
+  fedBy: z.array(RouteKeyS).min(1).optional(),
 });
 
 const RouteDefS = z.strictObject({
@@ -411,9 +440,9 @@ export const GeometryS = z.strictObject({
   VW: z.number().positive(),
   VH: z.number().positive(),
   HUB: Point,
-  ORGAN_POS: byOrgan(Point),
-  CHIP_POS: byOrgan(Point),
-  BRANCH: byOrgan(z.record(stepKey, Point)),
+  ORGAN_POS: byBoardOrgan(Point),
+  CHIP_POS: byBoardOrgan(Point),
+  BRANCH: byBoardOrgan(z.record(stepKey, Point)),
   ROUTE: byRoute(z.record(stepKey, Point)),
   ENTRY: byRoute(z.strictObject({ x: z.number(), y: z.number(), t: z.string() })),
   /**
@@ -469,7 +498,7 @@ export const AnatomyS = z.strictObject({
     w: z.number().int().positive(),
     h: z.number().int().positive(),
   }),
-  ANATOMY_POS: byOrgan(Point),
+  ANATOMY_POS: byBoardOrgan(Point),
   /**
    * The six entry lanes and the bloodstream have no anatomy of their own (step 4, ruled
    * 5 September 2026 — option A): each entry is a chip ON the outline at its point of entry,
@@ -570,9 +599,9 @@ export const LabelsS = z.strictObject({
    * against legacy like every other extracted table. Kartik's science; the diseases namespace.
    */
   BEAT_BY_TYPE: z.record(InvaderTypeS, z.string().min(1)),
-  RNAME: byOrgan(z.string().min(1)),
-  RGLYPH: byOrgan(z.string().min(1)),
-  ORGAN_ART: byOrgan(z.string().min(1)),
+  RNAME: byBoardOrgan(z.string().min(1)),
+  RGLYPH: byBoardOrgan(z.string().min(1)),
+  ORGAN_ART: byBoardOrgan(z.string().min(1)),
 });
 
 /**
@@ -587,7 +616,7 @@ export const LabelsS = z.strictObject({
  * the printed A2 board and the app were two independent copies of the same numbers.
  */
 export function boardPackSchema(
-  organs: Record<string, { branch: number }> = ORGANS_FOR_PARITY,
+  organs: Record<string, { branch: number }> = BOARD_ORGANS_FOR_PARITY,
   routes: Record<string, { len: number }> = ROUTES_FOR_PARITY,
   cells: readonly string[] = CELL_KEYS_FOR_PARITY,
 ) {
@@ -1080,7 +1109,7 @@ export interface PackTables {
 const TABLES_FOR_PACKS: PackTables = {
   diseases: [...new Set([...CARDS_FOR_LESSON, ...Object.keys(diseasesBoardJson.DZINFO)])],
   cells: CELL_KEYS_FOR_PARITY,
-  organs: boardRulesJson.ALL_ORGANS as readonly string[],
+  organs: Object.keys(boardRulesJson.ORGANS),
   routes: boardRulesJson.ROUTE_KEYS as readonly string[],
   classes: familiesRulesJson.FAM_KEYS as readonly string[],
   events: EVENTS_FOR_LESSON,
@@ -1155,6 +1184,7 @@ const newer = (a: string, b: string): boolean => versionNumber(a) > versionNumbe
 export function packsSchema(
   tables: PackTables = TABLES_FOR_PACKS,
   rulesVersion: string = (packStampJson as { rulesVersion: string }).rulesVersion,
+  boardOrgans: readonly string[] = boardRulesJson.ALL_ORGANS as readonly string[],
 ) {
   return z.strictObject({ packs: PacksS, modes: ModesS }).superRefine(({ packs, modes }, ctx) => {
     const ids = new Set<string>();
@@ -1273,6 +1303,19 @@ export function packsSchema(
             message: `mode "${m.id}" plays "${id}", which is no pack`,
           });
           return;
+        }
+        // An organ the board does not draw yet is played by the engine only (queue Q21): a mode
+        // that offers it to players would show them a board without it.
+        if (m.choose) {
+          p.brings.organs
+            .filter((o) => !boardOrgans.includes(o))
+            .forEach((o) => {
+              ctx.addIssue({
+                code: 'custom',
+                path: [...here, 'choose'],
+                message: `mode "${m.id}" is offered and plays the organ "${o}", which the board does not draw yet`,
+              });
+            });
         }
         p.needs.forEach((n) => {
           if (!m.packs.includes(n)) {

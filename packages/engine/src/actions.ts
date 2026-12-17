@@ -54,6 +54,7 @@ import {
   nkTargets,
   rateForFam,
   residentEatable,
+  barrierBroken,
   spawnCount,
   samePlace,
   snipeTargets,
@@ -826,6 +827,19 @@ function actionDraw(g: GameState, a: Action): ActionResult {
   // placing is the draw's own. A game with nothing written never reaches any of this.
   const written = g.written ? g.written[g.turn - 1] : undefined;
   let nSpawn = written ? written.length : spawnCount(g);
+  // A BROKEN BARRIER ON HARD (queue Q21, Shantanu, 17 December 2026): while the Skin is damaged,
+  // one more infection may arrive, on a roll of 1. Only rolled where a barrier is in the game and
+  // broken, so a game without one rolls exactly the dice it always did.
+  if (
+    !written &&
+    g.difficulty === 'hard' &&
+    g.turn <= g.maxTurn &&
+    barrierBroken(g) &&
+    d6() === 1
+  ) {
+    nSpawn += 1;
+    pushLog(g, `The broken skin lets one more infection in.`, 'bad');
+  }
   if (g.turn > g.maxTurn) nSpawn = 0; // after the onslaught window, no NEW infections arrive
 
   // POST-WINDOW: if the body is already clear that is a win right now. Otherwise mark the draw

@@ -36,7 +36,7 @@ import {
 } from '@immunity-wars/content';
 import { knobs } from './knobs.js';
 import { branchLen, organsFor, shuffle, uid } from './primitives.js';
-import { capFam, wormAllowed } from './queries.js';
+import { barrierBroken, capFam, surfaceOrgans, wormAllowed } from './queries.js';
 import type { Fx, GameState, Invader, LogEntry, RareState, Stats, Suppress } from './state.js';
 import type { Card, Difficulty, InvaderType, OrganKey, RouteKey } from './types.js';
 
@@ -293,8 +293,24 @@ export function makeInvader(g: GameState, c: Card): Invader {
       iv.wormClock = WORM_DAMAGE_EVERY;
     }
   } else {
-    iv.zone = 'route';
-    iv.step = ROUTES[c.lane].len;
+    // AN ORGAN FED STRAIGHT FROM ITS WAY IN (queue Q21, Shantanu, 17 December 2026): a germ that
+    // comes in by Contact or a Wound for the Skin lands on the Skin's branch and never passes
+    // through the blood. Decided here, with no die, from what the card declares.
+    const declared = c.forced ? [c.forced] : TROPISM[c.dz];
+    const surface = Array.isArray(declared)
+      ? surfaceOrgans(g, c.lane).find((o) => declared.includes(o))
+      : undefined;
+    if (surface) {
+      iv.zone = 'branch';
+      iv.organ = surface;
+      iv.step = branchLen(surface);
+    } else {
+      iv.zone = 'route';
+      iv.step = ROUTES[c.lane].len;
+    }
+    // A BROKEN BARRIER (queue Q21): while the organ that guards this way in is damaged, the germ
+    // starts one step further in. Never closer than one step from where it is going.
+    if (barrierBroken(g, c.lane)) iv.step = Math.max(1, iv.step - 1);
   }
   return iv;
 }
@@ -354,9 +370,14 @@ export function newGame(cfg: NewGameConfig): GameState {
   // THE POOL (queue Q20): only the organs and diseases the game is made of. Filtered, never
   // reordered, so a pool that names everything shuffles exactly as a game with no pool.
   const pool = cfg.pool;
+  // An organ beyond the difficulty's set (queue Q21: Skin, which no board draws yet) is in a game
+  // only when its pool names it, after the set, in the table's order.
+  const base = organsFor(diff, knobs.organOverride);
   const organList = pool
-    ? organsFor(diff, knobs.organOverride).filter((o) => pool.organs.includes(o))
-    : organsFor(diff, knobs.organOverride);
+    ? [...base, ...(Object.keys(ORGANS) as OrganKey[]).filter((o) => !base.includes(o))].filter(
+        (o) => pool.organs.includes(o),
+      )
+    : base;
   if (
     pool &&
     (!organList.length || !DECK_MASTER.some((c) => !c.novel && pool.diseases.includes(c.dz)))

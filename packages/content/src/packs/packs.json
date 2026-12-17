@@ -27,7 +27,8 @@
     "lymphSpread",
     "organRecovery",
     "fever",
-    "captaincy"
+    "captaincy",
+    "surfaceEntry"
   ],
   "MEDICINES": ["antitoxin", "antivenom", "vaccine"],
   "PACKS": [
@@ -199,6 +200,23 @@
           "fever",
           "captaincy"
         ]
+      }
+    },
+    {
+      "id": "skin",
+      "access": "locked",
+      "rules": "4.3.0",
+      "needs": ["core"],
+      "brings": {
+        "diseases": [],
+        "cells": [],
+        "organs": ["skin"],
+        "routes": [],
+        "classes": [],
+        "events": [],
+        "rareEvents": [],
+        "medicines": [],
+        "mechanics": ["surfaceEntry"]
       }
     }
   ]

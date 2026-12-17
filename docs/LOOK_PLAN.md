@@ -4975,3 +4975,32 @@ touching today's game.
 - **Control added, and fired:** `queue-q20-pool-limits-the-deal`.
 - **Nothing a player sees changed. Not deployed.**
 
+## 54. Ruled 17 December 2026: Skin, the first new organ
+
+Put to him with five questions, each with a recommendation, he answered:
+
+> *"S1 agree / S2 both. A) in all modes B) only in hard and up. / S3. B / S4. Yes where all organs are avialable (differnt difficulties or game modes or whatever) they attack the real organs. Where the real organs are not available they go for stand in organs. / s5. Don't worry about that right now. I would think the mode exclusive to premium mode."*
+
+| # | What was put | Ruled |
+|---|---|---|
+| S1 | Health 3, a branch of 3 steps | **Agreed** |
+| S2 | What a damaged Skin costs | **Both:** germs by Contact or a Wound start one step further in, in all modes; and on Hard and up one more infection may arrive |
+| S3 | How germs reach it | **Straight from the Contact and Wound ways in,** never through the blood |
+| S4 | The cards on a stand-in organ | **Their real organ where it is in play, the stand-in where it is not** |
+| S5 | Who may play it | **Not now;** he thinks it a premium mode |
+
+### Built: Skin in the engine (queue Q21)
+
+[`DEVIATIONS.md`](DEVIATIONS.md) #21 has the whole of it. Skin is an organ in the tables, in a
+`skin` pack, locked, played by a mode `fullBody` that is not offered; its names, its effect and its
+note are in all twenty catalogues, translated by Claude and read by no native speaker. Nothing a
+player sees changed, and the board does not draw it: a mode offered to a player may not play an
+organ the board does not draw, and the content refuses one when it loads.
+
+- **Unruled, and his to overrule:** the roll of 1 in 6 for the extra infection on Hard; *Dermal
+  macrophage* as its resident; rules 4.3.0 kept.
+- **Next:** S4, so that cards head for their real organ (`TODO.md` row 35).
+- **Controls, each fired:** `queue-q21-skin-is-fed-from-its-way-in`,
+  `queue-q21-broken-skin-lets-in-further`.
+- **Not deployed.**
+

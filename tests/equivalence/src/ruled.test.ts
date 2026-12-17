@@ -52,6 +52,6 @@ describe('the original, as ruled', () => {
     // both ruled to be done on 6 December 2026; Q19, a game handed what is already in the body,
     // for scenarios (section 52, the second foundation, 17 December 2026); Q20, a game made of
     // some of the diseases and organs, for modes that play some packs (section 53).
-    for (const r of RULED) expect(r.queue, r.name).toMatch(/^Q([1-9]|1[0-9]|20)$/);
+    for (const r of RULED) expect(r.queue, r.name).toMatch(/^Q([1-9]|1[0-9]|2[01])$/);
   });
 });

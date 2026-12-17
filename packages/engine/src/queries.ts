@@ -25,6 +25,7 @@ import {
   NEUTROPHIL_REGEN_HELPED,
   NK_RANGE,
   NOT_ALIVE,
+  ORGANS,
   PRESENT_TIER_BY_DIFF,
   RATE_CAP_BY_DIFF,
   ROUTE_KEYS,
@@ -50,7 +51,7 @@ import type {
   ProductionEffect,
   RegenBreakdown,
 } from './state.js';
-import type { CellKey, OrganKey } from './types.js';
+import type { CellKey, OrganKey, RouteKey } from './types.js';
 
 /* ------------------------------------------------------------------ *
  * position
@@ -114,6 +115,25 @@ export function marrowBroken(g: GameState): boolean {
 
 export function kidneyLeak(g: GameState): boolean {
   return !!(g.organs.kidneys && damaged(g, 'kidneys'));
+}
+
+/**
+ * THE ORGANS FED STRAIGHT FROM A WAY IN (queue Q21; Shantanu, 17 December 2026): Skin, from Contact
+ * and a Wound. A germ that comes in that way and targets one of them lands on it and never passes
+ * through the blood. None is in a game that does not play one.
+ */
+export function surfaceOrgans(g: GameState, lane: RouteKey): OrganKey[] {
+  return g.organList.filter((o) => (ORGANS[o].fedBy ?? []).includes(lane));
+}
+
+/**
+ * A BARRIER IS BROKEN (queue Q21): an organ fed straight from this way in is damaged. Broken skin
+ * lets germs in faster and deeper. With no way in named, any such organ.
+ */
+export function barrierBroken(g: GameState, lane?: RouteKey): boolean {
+  return g.organList.some(
+    (o) => (lane ? (ORGANS[o].fedBy ?? []).includes(lane) : !!ORGANS[o].fedBy) && damaged(g, o),
+  );
 }
 
 /** Immune privilege: the blood-brain barrier clamps every cell to speed 1 inside the brain. */

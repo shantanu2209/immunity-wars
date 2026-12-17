@@ -626,6 +626,7 @@
   "organ.brain.bio": "Privilège immunitaire : la barrière hémato-encéphalique garde les cellules immunitaires dehors, donc il est difficile à défendre et ne supporte pas beaucoup de dégâts.",
   "organ.spleen.bio": "La rate filtre du sang les bactéries à capsule. Sans elle, les infections bactériennes s'emballent.",
   "organ.kidneys.bio": "Des reins abîmés laissent fuir les anticorps dans l'urine. Une vraie cause de déficit immunitaire secondaire.",
+  "organ.skin.bio": "La peau est la première barrière du corps. Par une peau abîmée ou brûlée, les germes entrent plus vite et plus loin : c'est pourquoi les brûlures s'infectent si souvent.",
   "family.ENV.bio": "Enveloppé dans un morceau volé de la membrane de ta propre cellule, hérissé de protéines en pointe. Les anticorps visent ces pointes.",
   "family.NAK.bio": "Pas d'enveloppe : une simple coque de protéines. Résistant, il survit sur les surfaces, et les anticorps doivent s'accrocher à la capside elle-même.",
   "family.EXB.bio": "Vit en dehors de tes cellules, souvent derrière une capsule gluante. Les anticorps l'opsonisent pour que les phagocytes puissent l'attraper.",

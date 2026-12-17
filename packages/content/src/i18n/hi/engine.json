@@ -99,6 +99,7 @@
   "actions.strikeIsForWormsAndProtozoan": "वार कृमियों और प्रोटोज़ोआ परजीवियों के लिए है: वे EUK निशाने जो सीधे निगलने के लिए बहुत बड़े हैं।",
   "actions.struckTheForLeft": "<b>{cname}</b> ने {disease} पर {dmg} का वार किया: {hp}/{maxhp} बचा।",
   "actions.theBloodRouteHasNoLymphatic": "रक्त मार्ग का कोई लसीका जोड़ नहीं है: सुई सीधे रक्तधारा में जाती है, ऊतकों को पूरी तरह छोड़कर। ठीक इसीलिए यह इतना ख़तरनाक है।",
+  "actions.theBrokenSkinLetsOneMore": "टूटी हुई त्वचा एक और संक्रमण को अंदर आने देती है।",
   "actions.theCaptainSApIsAlready": "कप्तान के AP पहले से ही बिना बँटा पूल हैं।",
   "actions.theEosinophilAlreadyDegranulatedItIs": "इओसिनोफिल पहले ही ग्रैन्यूल छोड़ चुकी है: यह फिर बन रही है।",
   "actions.theEosinophilIsRegeneratingAndCannot": "इओसिनोफिल फिर बन रही है और अभी काम नहीं कर सकती।",
