@@ -59,12 +59,12 @@ because it is an engine change that deliberately re-baselines the corpus.
 
 Neither multiplayer nor bot-conditional. This is the honest remaining gap.
 
-- `schema.ts:413` `if (master.has(card.dz)) {`
-- `schema.ts:420` `if (card.novel || !(card.dz in p.TROPISM)) {`
-- `schema.ts:691` `if (!carded.includes(c)) {`
-- `schema.ts:700` `if (!cells.includes(c)) {`
-- `schema.ts:716` `if (!placed.includes(o)) {`
-- `schema.ts:748` `if (!placedRoutes.includes(r)) {`
+- `schema.ts:414` `if (master.has(card.dz)) {`
+- `schema.ts:421` `if (card.novel || !(card.dz in p.TROPISM)) {`
+- `schema.ts:692` `if (!carded.includes(c)) {`
+- `schema.ts:701` `if (!cells.includes(c)) {`
+- `schema.ts:717` `if (!placed.includes(o)) {`
+- `schema.ts:749` `if (!placedRoutes.includes(r)) {`
 - `actions.ts:202` `if (g.phase !== 'command') return err('Not in command.');`
 - `actions.ts:273` `if (!c) return err('B-Cell is stationary.');`
 - `actions.ts:303` `if (!c) return err('B-Cell is stationary.');`

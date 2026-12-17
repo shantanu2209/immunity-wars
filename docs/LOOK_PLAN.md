@@ -5091,3 +5091,36 @@ are in all twenty catalogues, translated by Claude and read by no native speaker
 - **Controls, each fired:** `queue-q24-real-organs-overrule-forced`,
   `queue-q24-the-gut-says-it-let-one-in`.
 - **Not deployed.** Nothing a player sees changed.
+
+
+## 58. Ruled 17 December 2026: the lymph nodes, and the urinary and reproductive tract
+
+Asked whether anything uses the lymphatic system, he was told what it does today: a lymph node at
+step 3 of every way in but the blood, where cells cross to the paired way in; germs riding it on
+Hard; Filariasis blocking it; lymphopenia among the crises. A node is a crossing, not a place, so
+the diseases that live in the nodes (Plague, Glandular fever, HIV, Filariasis) go to stand-ins. He
+answered *"Agree with recommendations on each"*:
+
+| Ruling | Ruled |
+|---|---|
+| L1 | **The lymph nodes become places** germs lodge in, damage and are fought at, as a pack of their own: a node that fills swells, slows the shortcut, and closes its lymph route until it clears; the node diseases go there where it is in play |
+| L2 | **After the urinary and reproductive tract** |
+
+Then, to five rulings for the tract, *"Agree with all of it"*: U1, one organ, *Urinary and
+reproductive tract*, health 3 and a branch of 3; U2, fed straight from Contact; U3, the Gut's
+penalties, with an infection climbing to the kidneys kept for when bladder infections arrive with
+the way in from the body's own flora; U4, Gonorrhoea, Chlamydia, Trichomoniasis and Human
+papillomavirus to it, Genital herpes to it and the brain, Syphilis to it, the brain and the heart;
+U5, *Mucosal macrophage* as its resident.
+
+### Built: queue Q25
+
+[`DEVIATIONS.md`](DEVIATIONS.md) #25 has the whole of it. The tract is an organ in the tables, in a
+locked `tract` pack, played by the hidden mode `fullBody` beside the Skin and the Gut. Its names,
+its effect, its note and its line in the log are in all twenty catalogues, translated by Claude and
+read by no native speaker.
+
+- **Controls, each fired:** `queue-q25-a-tract-card-lands-on-the-tract`,
+  `queue-q25-the-tract-says-it-let-one-in`; and `queue-q24-the-gut-says-it-let-one-in`, re-aimed
+  at the line as it now reads.
+- **Not deployed.** Nothing a player sees changed.

@@ -238,6 +238,23 @@
       }
     },
     {
+      "id": "tract",
+      "access": "locked",
+      "rules": "4.3.0",
+      "needs": ["core"],
+      "brings": {
+        "diseases": [],
+        "cells": [],
+        "organs": ["tract"],
+        "routes": [],
+        "classes": [],
+        "events": [],
+        "rareEvents": [],
+        "medicines": [],
+        "mechanics": []
+      }
+    },
+    {
       "id": "diseases1",
       "access": "free",
       "rules": "4.3.0",

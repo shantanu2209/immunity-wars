@@ -628,6 +628,7 @@
   "organ.kidneys.bio": "Unos riñones dañados pierden anticuerpos por la orina. Una causa real de inmunodeficiencia secundaria.",
   "organ.skin.bio": "La piel es la primera barrera del cuerpo. Por la piel rota o quemada los gérmenes entran más rápido y más hondo, y por eso las quemaduras se infectan tan a menudo.",
   "organ.gut.bio": "El revestimiento del intestino es una barrera. Cuando se daña, los gérmenes pasan más rápido, y las propias bacterias del intestino pueden pasar a la sangre, una causa real de sepsis.",
+  "organ.tract.bio": "El revestimiento de las vías urinarias y reproductoras es una barrera. Cuando está inflamado o con llagas, otros gérmenes lo atraviesan con más facilidad, y por eso una infección de transmisión sexual aumenta el riesgo de contraer otra.",
   "family.ENV.bio": "Envuelto en un trozo robado de la membrana de tus propias células, lleno de proteínas en forma de espiga. Los anticuerpos apuntan a las espigas.",
   "family.NAK.bio": "Sin envoltura. Una cubierta de proteínas desnuda. Resistente, sobrevive en las superficies, y los anticuerpos tienen que agarrarse a la propia cápside.",
   "family.EXB.bio": "Vive fuera de tus células, a menudo detrás de una cápsula viscosa. Los anticuerpos la opsonizan para que los fagocitos puedan agarrarla.",

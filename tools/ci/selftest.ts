@@ -3245,11 +3245,31 @@ const CONTROLS: readonly Control[] = [
     file: 'packages/engine/src/actions.ts',
     mutate: (t) =>
       t.replace(
-        "else pushLog(g, `The damaged gut lets one more infection in.`, 'bad');",
-        "else pushLog(g, `The broken skin lets one more infection in.`, 'bad');",
+        "else if (damaged(g, 'gut')) pushLog(g, `The damaged gut lets one more infection in.`, 'bad');",
+        "else if (damaged(g, 'gut')) pushLog(g, `The broken skin lets one more infection in.`, 'bad');",
       ),
     gate: 'pnpm --filter @immunity-wars/equivalence exec vitest run src/queue-rules.test.ts',
     expect: 'A DAMAGED GUT NEVER LET ONE MORE IN ON HARD',
+  },
+  {
+    id: 'queue-q25-a-tract-card-lands-on-the-tract',
+    why: 'Queue Q25 (docs/LOOK_PLAN.md section 58): the sexually transmitted cards go to the urinary and reproductive tract where it is in play. With Gonorrhoea’s real row taken out of the content, it walks the Contact route with the tract in play: the queue’s test must FAIL saying it passed through the blood.',
+    file: 'packages/content/src/rules/tropism.json',
+    mutate: (t) => t.replace('"Gonorrhoea": ["tract"],\n', ''),
+    gate: 'pnpm --filter @immunity-wars/equivalence exec vitest run src/queue-rules.test.ts',
+    expect: 'GONORRHOEA PASSED THROUGH THE BLOOD WITH THE TRACT IN PLAY',
+  },
+  {
+    id: 'queue-q25-the-tract-says-it-let-one-in',
+    why: 'Queue Q25: on Hard the extra infection says which barrier let it in. With the port saying the gut whatever was damaged, the queue’s test must FAIL saying a damaged tract never let one more in on Hard.',
+    file: 'packages/engine/src/actions.ts',
+    mutate: (t) =>
+      t.replace(
+        "else pushLog(g, `The inflamed tract lets one more infection in.`, 'bad');",
+        "else pushLog(g, `The damaged gut lets one more infection in.`, 'bad');",
+      ),
+    gate: 'pnpm --filter @immunity-wars/equivalence exec vitest run src/queue-rules.test.ts',
+    expect: 'A DAMAGED TRACT NEVER LET ONE MORE IN ON HARD',
   },
   {
     id: 'queue-q22-a-card-goes-to-its-real-organ',

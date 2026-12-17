@@ -101,6 +101,7 @@
   "actions.theBloodRouteHasNoLymphatic": "血液路线没有淋巴连接：针头直接扎进血流，完全绕过了组织。这正是它如此危险的原因。",
   "actions.theBrokenSkinLetsOneMore": "破损的皮肤让多一个感染进入。",
   "actions.theDamagedGutLetsOneMore": "受损的肠道让多一个感染进入。",
+  "actions.theInflamedTractLetsOneMore": "发炎的泌尿生殖道又放进了一个感染。",
   "actions.theCaptainSApIsAlready": "队长的AP本来就是未分配的总数。",
   "actions.theEosinophilAlreadyDegranulatedItIs": "嗜酸性粒细胞已经脱颗粒了：它正在再生。",
   "actions.theEosinophilIsRegeneratingAndCannot": "嗜酸性粒细胞正在再生，暂时不能行动。",

@@ -17,7 +17,16 @@
  */
 
 export type OrganKey =
-  'heart' | 'lungs' | 'liver' | 'marrow' | 'brain' | 'spleen' | 'kidneys' | 'skin' | 'gut';
+  | 'heart'
+  | 'lungs'
+  | 'liver'
+  | 'marrow'
+  | 'brain'
+  | 'spleen'
+  | 'kidneys'
+  | 'skin'
+  | 'gut'
+  | 'tract';
 
 /** "vital" = the body dies if it fails. "defence" = damaging it weakens the immune system. */
 export type OrganKind = 'vital' | 'defence';

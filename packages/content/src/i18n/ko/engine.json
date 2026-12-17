@@ -101,6 +101,7 @@
   "actions.theBloodRouteHasNoLymphatic": "혈액 경로에는 림프 연결이 없어요. 바늘은 조직을 완전히 건너뛰고 곧장 혈류로 들어가요. 그래서 이렇게 위험해요.",
   "actions.theBrokenSkinLetsOneMore": "손상된 피부로 감염이 하나 더 들어온다.",
   "actions.theDamagedGutLetsOneMore": "손상된 장으로 감염이 하나 더 들어온다.",
+  "actions.theInflamedTractLetsOneMore": "염증이 생긴 요로와 생식기로 감염이 하나 더 들어옵니다.",
   "actions.theCaptainSApIsAlready": "대장의 AP는 이미 나눠 주지 않은 몫이에요.",
   "actions.theEosinophilAlreadyDegranulatedItIs": "호산구는 이미 탈과립했어요. 회복 중이에요.",
   "actions.theEosinophilIsRegeneratingAndCannot": "호산구가 회복 중이라 아직 행동할 수 없어요.",
