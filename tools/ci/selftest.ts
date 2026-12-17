@@ -1843,6 +1843,26 @@ const CONTROLS: readonly Control[] = [
     expect: 'A SCREEN WITH ONE CHOICE IS SHOWN ON EVERY NEW GAME',
   },
   {
+    id: 'unlock-locked-pack-needs-the-record',
+    why: 'Section 52, the unlock layer: a locked pack is unlocked only when this device’s record names it. With every pack read as unlocked, the unlock test must FAIL saying a locked pack was unlocked without the record.',
+    file: 'packages/app/src/unlocks.ts',
+    mutate: (t) =>
+      t.replace(
+        "pack.access === 'free' || unlocks[pack.id] !== undefined",
+        "pack.access === 'free' || unlocks[pack.id] === undefined || true",
+      ),
+    gate: 'pnpm --filter @immunity-wars/app exec vitest run src/unlocks.test.ts',
+    expect: 'A LOCKED PACK WAS UNLOCKED WITHOUT THE RECORD',
+  },
+  {
+    id: 'mode-screen-locked-cannot-be-pressed',
+    why: 'Section 52, the unlock layer: a mode that plays a pack this device has not unlocked is listed flat and cannot be pressed. With it drawn as any other row, the mode screen’s test must FAIL saying a locked mode can be pressed.',
+    file: 'packages/ui/src/screens/ModeScreen.tsx',
+    mutate: (t) => t.replace('unavailable={!open}', 'unavailable={false}'),
+    gate: 'pnpm --filter @immunity-wars/ui exec vitest run src/screens/ModeScreen.test.ts',
+    expect: 'A LOCKED MODE CAN BE PRESSED',
+  },
+  {
     id: 'packs-every-row-in-a-pack',
     why: 'Section 52: every row of the shared tables belongs to exactly one pack, so that a disease, an organ or a cell added later cannot reach every game without a pack claiming it. With the check for a row no pack brings taken out, the packs’ test must FAIL on a disease that belongs to no pack.',
     file: 'packages/content/src/schema.ts',
