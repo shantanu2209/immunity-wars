@@ -4870,3 +4870,22 @@ four foundations: packs and modes, scenarios, an unlock layer, and a room that c
   The packs' test also requires the rules to accept a locked pack that brings a new organ and a
   new disease, with a mode that plays it, so they are not rules that refuse every pack but the core.
 - **Nothing a player sees changed. Not deployed.**
+
+### Built: the unlock layer (the third)
+
+| What | Where |
+|---|---|
+| **One question the app can ask:** is this pack unlocked on this device? A free pack always is; a locked one when this device's record names it; a pack the content does not have never is | `isUnlocked` in `packages/app/src/unlocks.ts` |
+| **The record,** under its own key: each unlocked pack's id and the kind of source that unlocked it (`play`, `code`, `school`, `test`). No account, purchase token, order number or time. Anything missing, malformed or refused reads as nothing unlocked | The same |
+| **Where payment plugs in:** an `UnlockSource` answers which packs it vouches for now. A source's answer replaces what that source unlocked before, so a refund taken back by the store is taken back here; a source that cannot be reached changes nothing, so a phone offline still plays what was bought | `refreshUnlocks`, the same file |
+| **A mode that plays a locked pack this device has not unlocked** is listed on the mode screen, drawn flat, says *Not unlocked on this phone yet*, and cannot be pressed | `modeIsOpen` and `ModeScreen` in `packages/ui/src/screens/ModeScreen.tsx` |
+
+- **No source is built.** Google Play's one-time purchase comes first, as ruled; it is its own piece
+  of work, with Play's billing library inside the Android shell, and its own ruling on what the app
+  shows and who presses Buy. Until then every locked pack reads as locked, and there is none.
+- **What a lock is, said plainly:** every pack ships inside the app so that it plays offline, so a
+  determined person can open one. The lock is for honest buyers.
+- **One sentence in all twenty catalogues,** translated by Claude and read by no native speaker. It
+  is shown only once a locked mode exists.
+- **Controls, each fired:** `unlock-locked-pack-needs-the-record`, `mode-screen-locked-cannot-be-pressed`.
+- **Nothing a player sees changed. Not deployed.**

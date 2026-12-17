@@ -834,5 +834,6 @@
   "mode.heading": "How do you want to play?",
   "mode.lead": "Each way to play uses its own set of cards.",
   "mode.standard.name": "The full game",
-  "mode.standard.line": "Defend the body against every infection, from the first turn to the last."
+  "mode.standard.line": "Defend the body against every infection, from the first turn to the last.",
+  "mode.locked": "Not unlocked on this phone yet."
 }

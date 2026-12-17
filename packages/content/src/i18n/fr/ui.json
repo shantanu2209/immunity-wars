@@ -834,5 +834,6 @@
   "mode.heading": "Comment veux-tu jouer ?",
   "mode.lead": "Chaque façon de jouer utilise son propre jeu de cartes.",
   "mode.standard.name": "Le jeu complet",
-  "mode.standard.line": "Défends le corps contre chaque infection, du premier tour au dernier."
+  "mode.standard.line": "Défends le corps contre chaque infection, du premier tour au dernier.",
+  "mode.locked": "Pas encore débloqué sur ce téléphone."
 }

@@ -33,6 +33,7 @@ import {
   CrashScreen,
   DifficultyScreen,
   ModeScreen,
+  modeIsOpen,
   shouldChooseMode,
   ErrorBoundary,
   HelpScreen,
@@ -94,6 +95,7 @@ import { clearRejoin, readRejoin, writeRejoin, type RejoinRecord } from './rejoi
 import { readPlayed, writePlayed } from './played';
 import { UsageCounts, countUrlOf, outcomeOf, type SendOutcome } from './usage';
 import { readChaptersDone, writeChaptersDone } from './lessonPlace';
+import { isUnlocked, readUnlocks } from './unlocks';
 import {
   browserUpdates,
   lookForNewer,
@@ -920,6 +922,10 @@ function App({
       return (
         <ModeScreen
           players="alone"
+          // The unlock layer (docs/LOOK_PLAN.md section 52): a mode that plays a locked pack this
+          // device has not unlocked is listed and cannot be pressed. No source fills the record
+          // yet, so every locked pack reads as locked; there is none today.
+          isOpen={(m) => modeIsOpen(m, (p) => isUnlocked(p, readUnlocks(prefStore)))}
           // The standard game is the only kind to choose so far, and it is started by its
           // difficulty. A mode of another kind is started here when one exists.
           onChoose={() => nav.push({ name: 'difficulty' })}

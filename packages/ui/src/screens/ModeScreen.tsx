@@ -11,11 +11,15 @@
  * `shouldChooseMode` says whether it is shown, and the shell goes straight to the difficulty
  * otherwise. So nothing a player sees changes until a second mode exists.
  *
+ * A MODE THAT PLAYS A LOCKED PACK THIS DEVICE HAS NOT UNLOCKED is still listed, drawn flat with
+ * a line that says so, and cannot be pressed (the third foundation, the unlock layer). Which packs
+ * are unlocked is the shell's to say (`packages/app/src/unlocks.ts`); this screen only asks.
+ *
  * Dumb by design: the shell says which way the player came in, and starts the mode pressed.
  */
 import type { CSSProperties, ReactElement } from 'react';
 
-import { MODES, type ModeDef } from '@immunity-wars/content';
+import { MODES, PACKS, type ModeDef, type PackDef } from '@immunity-wars/content';
 
 import { t } from '../i18n';
 import { KitButton } from '../kit/Button';
@@ -39,6 +43,21 @@ export function shouldChooseMode(
   return choosableModes(players, modes).length > 1;
 }
 
+/**
+ * Whether a mode may be played on this device: every pack it plays is free or unlocked here. A
+ * pack the content does not have keeps the mode shut.
+ */
+export function modeIsOpen(
+  mode: ModeDef,
+  isUnlocked: (pack: PackDef) => boolean,
+  packs: readonly PackDef[] = PACKS,
+): boolean {
+  return mode.packs.every((id) => {
+    const pack = packs.find((p) => p.id === id);
+    return pack !== undefined && isUnlocked(pack);
+  });
+}
+
 const ROW: CSSProperties = {
   ...STACK,
   flexDirection: 'column',
@@ -51,31 +70,43 @@ const ROW: CSSProperties = {
 export function ModeScreen({
   players,
   modes = MODES,
+  isOpen = () => true,
   onChoose,
 }: {
   players: 'alone' | 'together';
   /** The modes there are; the content's, but for a test. */
   modes?: readonly ModeDef[];
+  /** Whether a mode may be played on this device (`modeIsOpen`, with the shell's unlocks). */
+  isOpen?: (mode: ModeDef) => boolean;
   onChoose: (mode: string) => void;
 }): ReactElement {
   return (
     <div style={PAGE} data-screen="mode">
       <h1 style={TITLE}>{t('mode.heading')}</h1>
       <p style={LEAD}>{t('mode.lead')}</p>
-      {choosableModes(players, modes).map((m) => (
-        <KitButton
-          key={m.id}
-          kind="rest"
-          style={ROW}
-          onPress={() => onChoose(m.id)}
-          data-mode={m.id}
-        >
-          <span style={{ ...TYPE.action, fontSize: '1.0625rem', fontWeight: 900 }}>
-            {t(`mode.${m.id}.name`)}
-          </span>
-          <span style={{ ...TYPE.body, color: COLOUR.inkSoft }}>{t(`mode.${m.id}.line`)}</span>
-        </KitButton>
-      ))}
+      {choosableModes(players, modes).map((m) => {
+        const open = isOpen(m);
+        return (
+          <KitButton
+            key={m.id}
+            kind="rest"
+            style={ROW}
+            unavailable={!open}
+            onPress={() => {
+              if (open) onChoose(m.id);
+            }}
+            data-mode={m.id}
+            data-locked={open ? undefined : 'true'}
+          >
+            <span style={{ ...TYPE.action, fontSize: '1.0625rem', fontWeight: 900 }}>
+              {t(`mode.${m.id}.name`)}
+            </span>
+            <span style={{ ...TYPE.body, color: COLOUR.inkSoft }}>
+              {open ? t(`mode.${m.id}.line`) : t('mode.locked')}
+            </span>
+          </KitButton>
+        );
+      })}
     </div>
   );
 }

@@ -834,5 +834,6 @@
   "mode.heading": "어떻게 플레이할까요?",
   "mode.lead": "플레이 방식마다 자신만의 카드 세트를 사용합니다.",
   "mode.standard.name": "전체 게임",
-  "mode.standard.line": "첫 턴부터 마지막 턴까지 모든 감염으로부터 몸을 지키세요."
+  "mode.standard.line": "첫 턴부터 마지막 턴까지 모든 감염으로부터 몸을 지키세요.",
+  "mode.locked": "이 휴대폰에서 아직 잠금 해제되지 않았습니다."
 }

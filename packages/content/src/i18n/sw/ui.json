@@ -834,5 +834,6 @@
   "mode.heading": "Unataka kucheza vipi?",
   "mode.lead": "Kila njia ya kucheza ina seti yake ya kadi.",
   "mode.standard.name": "Mchezo kamili",
-  "mode.standard.line": "Linda mwili dhidi ya kila maambukizi, kuanzia zamu ya kwanza hadi ya mwisho."
+  "mode.standard.line": "Linda mwili dhidi ya kila maambukizi, kuanzia zamu ya kwanza hadi ya mwisho.",
+  "mode.locked": "Bado haijafunguliwa kwenye simu hii."
 }
