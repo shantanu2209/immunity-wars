@@ -927,6 +927,42 @@ reported and not gated: Easy 52.0% to 51.95%, Normal 0.15% as it was.
 **Decided by:** Shantanu, 26 November 2026 (left for the next store build), 4 December 2026 (9 or
 10 December) and 6 December 2026 (now).
 
+## 19. A game may be handed what is already in the body (queue Q19)
+
+**Legacy behaviour.** Every game begins with an empty body. Nothing is in it until turn 1's draw.
+
+**Port behaviour.** The same, for every game that is handed nothing. A game may instead be handed
+`placed`: invaders already in the body when it begins, each by its card's name, made as the draw
+makes it, and for anything but a worm standing at a given step of its own route. They carry the
+marks a draw leaves (the disease met, the body infected) and no line in the log. The deck is not
+touched. A name no card carries, Pathogen X, a step off the route and a step given to a worm are
+refused when the game is made.
+
+**Why.** Scenarios, the second of the four foundations of the build plan Shantanu agreed on
+17 December 2026 ([`LOOK_PLAN.md`](LOOK_PLAN.md) §52): a set starting position. With Q13's written
+arrivals, it is all a scenario needs from the engine; its goals and stars are read off the game
+when it ends, outside the engine.
+
+**What it does not change.**
+
+- **No rule.** What a placed invader does is what any invader does.
+- **No game that is not handed it.** Its state is what it was, key for key, and draws the same
+  random numbers. The corpus hands no game a placing, so it still compares the engines byte for
+  byte.
+- **No game played together.** A room makes its game from a difficulty and a mode, and refuses
+  every mode but the standard game.
+- **The rules version: it stays 4.3.0.** By the precedent of Q13; **not yet ruled by him.**
+
+**The oracle.** Made twice, in the port and as one edit to the original in
+`tests/equivalence/src/ruled.ts`.
+
+**Decided by:** not yet ruled; built under the build plan's agreement of 17 December 2026.
+**Test:** `tests/equivalence/src/queue-rules.test.ts`, the Q19 cases: what is placed is in the body
+from the start, where it was put, in the port and the original as ruled; the two hold the same game
+after every action; what cannot stand there is refused in the same words; a game handed nothing
+begins empty; and the untouched original, handed the same, begins empty, which is the control.
+Mutation control `queue-q19-placed-stands-where-put`.
+
 ---
 
 *Entries are appended as they are decided, never retroactively edited — if a decision is

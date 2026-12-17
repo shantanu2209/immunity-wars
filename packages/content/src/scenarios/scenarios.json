@@ -1,0 +1,20 @@
+{
+  "$meta": {
+    "note": "THE SCENARIOS (docs/LOOK_PLAN.md section 52, the second foundation): a set starting position (placed, queue Q19), set arrivals (written, queue Q13), its dice (seed), and up to three stars. Each is played in a mode of kind scenario. The one here is a sample that holds the machinery to the engine; its mode is not offered, and it has no sentences: a scenario a player is offered is its own ruling, with its words in the catalogues under scenario.<id>."
+  },
+  "SCENARIOS": [
+    {
+      "id": "sample",
+      "mode": "scenario",
+      "difficulty": "training",
+      "seed": 1,
+      "placed": [{ "dz": "Cholera", "step": 2 }, { "dz": "Influenza" }],
+      "written": [["Whooping cough"], ["Candida"]],
+      "stars": [
+        { "kind": "won" },
+        { "kind": "organsWhole", "atLeast": 6 },
+        { "kind": "wonBy", "turn": 17 }
+      ]
+    }
+  ]
+}

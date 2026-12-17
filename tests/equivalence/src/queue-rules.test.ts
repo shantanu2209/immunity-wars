@@ -860,3 +860,74 @@ describe('Q18 (Shantanu, 6 December 2026): transfusion malaria arrives in the bl
     }
   });
 });
+
+describe('Q19 (docs/LOOK_PLAN.md section 52, the second foundation): a game may be handed what is already in the body', () => {
+  // For scenarios. What is shown here is the engine's part only: that what is placed is in the body
+  // from the start, where it was put, the same in both engines; that the next turns play it as they
+  // play anything; and that what cannot stand there is refused in the same words.
+  const PLACED = [{ dz: 'Cholera', step: 2 }, { dz: 'Influenza' }, { dz: 'Roundworm' }] as const;
+  type Inv = { disease: string; step: number; zone: string; type: string };
+  const invs = (g: Game): Inv[] => g['invaders'] as unknown as Inv[];
+  function play(E: Engine, seed: number, cfg: Raw, n: number): { first: Inv[]; states: string[] } {
+    installRng(seed);
+    try {
+      const g = E.newGame({ difficulty: 'training', ...cfg }) as Game;
+      const first = invs(g).map((x) => ({ ...x }));
+      const states = [JSON.stringify(normalise(g))];
+      for (let t = 0; t < n && !g['lost']; t += 1)
+        for (const action of ['draw', 'beginCommand', 'endCommand']) {
+          expect(E.applyAction(g, { action } as never)).toMatchObject({ ok: true });
+          states.push(JSON.stringify(normalise(g)));
+        }
+      return { first, states };
+    } finally {
+      restoreRng();
+    }
+  }
+
+  it('what is placed is in the body from the start, where it was put, in the port and the original as ruled', () => {
+    for (const seed of SEEDS)
+      for (const [name, E] of ENGINES) {
+        const { first } = play(E, seed, { placed: PLACED }, 0);
+        expect(
+          first.map((x) => x.disease),
+          `${name}, seed ${String(seed)}: WHAT WAS PLACED IS NOT IN THE BODY`,
+        ).toEqual(['Cholera', 'Influenza', 'Roundworm']);
+        expect(first[0]?.step, `${name}: A PLACED INVADER IS NOT WHERE IT WAS PUT`).toBe(2);
+        expect(first[0]?.zone, name).toBe('route');
+        expect(first[2]?.zone, name).toBe('branch');
+      }
+  });
+
+  it('the two engines hold the same game after every action of it, byte for byte', () => {
+    for (const seed of SEEDS) {
+      const [a, b] = ENGINES.map(([, E]) => play(E, seed, { placed: PLACED }, 3));
+      expect(a?.states.length).toBeGreaterThan(3);
+      expect(a?.states, `seed ${String(seed)}`).toEqual(b?.states);
+    }
+  });
+
+  it('what cannot stand there is refused when the game is made, in the same words', () => {
+    const refused: [Raw, string][] = [
+      [
+        { placed: [{ dz: 'No such disease' }] },
+        'newGame: no card can be placed as "No such disease"',
+      ],
+      [{ placed: [{ dz: 'Pathogen X' }] }, 'newGame: no card can be placed as "Pathogen X"'],
+      [{ placed: [{ dz: 'Cholera', step: 0 }] }, 'newGame: "Cholera" cannot stand at step 0'],
+      [{ placed: [{ dz: 'Cholera', step: 99 }] }, 'newGame: "Cholera" cannot stand at step 99'],
+      [{ placed: [{ dz: 'Roundworm', step: 1 }] }, 'newGame: "Roundworm" cannot stand at step 1'],
+    ];
+    for (const [name, E] of ENGINES)
+      for (const [cfg, words] of refused)
+        expect(() => E.newGame({ difficulty: 'training', ...cfg }), name).toThrow(words);
+  });
+
+  it('a game handed nothing begins with an empty body, as it always did', () => {
+    for (const [name, E] of ENGINES) expect(play(E, 1, {}, 0).first, name).toEqual([]);
+  });
+
+  it('CONTROL: the original, untouched, is handed the same and begins with an empty body all the same', () => {
+    for (const seed of SEEDS) expect(play(ORIGINAL, seed, { placed: PLACED }, 0).first).toEqual([]);
+  });
+});

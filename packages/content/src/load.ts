@@ -42,6 +42,7 @@ import type {
   FrameDef,
   Lesson,
   ModeDef,
+  ScenarioDef,
   PackDef,
   InvaderLabel,
   InvaderType,
@@ -56,7 +57,7 @@ import type {
   RouteKey,
 } from './types.js';
 
-import { BoardPackS, GuidePackS, PacksAndModesS, RulesPackS } from './schema.js';
+import { BoardPackS, GuidePackS, PacksAndModesS, RulesPackS, scenariosSchema } from './schema.js';
 
 import engineI18nEnJson from './i18n/en/engine.json';
 import uiI18nEnJson from './i18n/en/ui.json';
@@ -86,6 +87,7 @@ import labelsJson from './labels/labels.json';
 import lessonJson from './guide/lesson.json';
 import modesJson from './packs/modes.json';
 import packsJson from './packs/packs.json';
+import scenariosJson from './scenarios/scenarios.json';
 
 /**
  * Assembled, validated, and returned UNCHANGED.
@@ -141,7 +143,19 @@ function parsePacks(): Record<string, unknown> {
   return { PACKS: packsJson.PACKS, MODES: modesJson.MODES };
 }
 
-const pack = { ...parseRules(), ...parseBoard(), ...parseGuide(), ...parsePacks() };
+/** The scenarios (section 52, the second foundation): validated against the cards and the modes. */
+function parseScenarios(): Record<string, unknown> {
+  scenariosSchema().parse(scenariosJson);
+  return { SCENARIOS: scenariosJson.SCENARIOS };
+}
+
+const pack = {
+  ...parseRules(),
+  ...parseBoard(),
+  ...parseGuide(),
+  ...parsePacks(),
+  ...parseScenarios(),
+};
 
 /**
  * The pack stamp. **Every network message carries `RULES_VERSION`** (P3.2: stamped by the
@@ -327,6 +341,8 @@ export const LESSON = pack['LESSON'] as Lesson;
 export const PACKS = pack['PACKS'] as readonly PackDef[];
 /** The ways to play, each a set of packs. */
 export const MODES = pack['MODES'] as readonly ModeDef[];
+/** The scenarios: a set start, set arrivals, its dice, and its stars. */
+export const SCENARIOS = pack['SCENARIOS'] as readonly ScenarioDef[];
 
 /* --- regions (the phone-size zoom targets) --- */
 export const REGIONS = pack['REGIONS'] as Record<RegionKey, Region>;

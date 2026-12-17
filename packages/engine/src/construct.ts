@@ -54,6 +54,14 @@ export interface NewGameConfig {
    * dealt as it always was.
    */
   written?: readonly (readonly string[])[];
+  /**
+   * WHAT IS ALREADY IN THE BODY (queue Q19, for scenarios; docs/DEVIATIONS.md #19): invaders placed
+   * before turn 1, each by its card's name, made as the draw makes it, on its own route. `step`, for
+   * anything but a worm, is how far along its route it stands, from 1 (by the bloodstream) to the
+   * route's length (where it came in). A worm is placed as a draw places it and takes no step.
+   * Absent, a game begins with an empty body, as it always did.
+   */
+  placed?: readonly { readonly dz: string; readonly step?: number }[];
 }
 
 /** Most recent first, capped at 60. */
@@ -456,6 +464,31 @@ export function newGame(cfg: NewGameConfig): GameState {
         return dz;
       }),
     );
+  }
+
+  // WHAT IS ALREADY IN THE BODY (queue Q19). Placed as the draw places a card, with the same marks
+  // the draw leaves (met, and the body infected), and no line in the log: a scenario says what it
+  // begins with in its own words. The deck is not touched. Refused here, loudly, as Q13 refuses: a
+  // name no card carries, Pathogen X, a step off the route, and a step given to a worm.
+  if (cfg.placed) {
+    for (const p of cfg.placed) {
+      const c = DECK_MASTER.find((x) => x.dz === p.dz);
+      if (!c || c.novel) throw new Error(`newGame: no card can be placed as "${p.dz}"`);
+      const iv = makeInvader(g, c);
+      if (p.step !== undefined) {
+        if (
+          c.type === 'worm' ||
+          !Number.isInteger(p.step) ||
+          p.step < 1 ||
+          p.step > ROUTES[c.lane].len
+        )
+          throw new Error(`newGame: "${p.dz}" cannot stand at step ${String(p.step)}`);
+        iv.step = p.step;
+      }
+      g.invaders.push(iv);
+      g.everInfected = true;
+      g.seen[c.dz] = true;
+    }
   }
 
   pushLog(

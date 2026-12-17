@@ -16,6 +16,13 @@
       "packs": ["core"],
       "players": ["alone"],
       "choose": false
+    },
+    {
+      "id": "scenario",
+      "kind": "scenario",
+      "packs": ["core"],
+      "players": ["alone"],
+      "choose": false
     }
   ]
 }

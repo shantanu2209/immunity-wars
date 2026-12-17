@@ -155,6 +155,11 @@ export interface NewGameConfig {
    * guided game's. A game played together never has it: a room makes its game from a difficulty.
    */
   readonly written?: readonly (readonly string[])[];
+  /**
+   * What is already in the body when the game begins (queue Q19), each by its card's name and,
+   * for anything but a worm, how far along its route it stands. A scenario's. Never a room's.
+   */
+  readonly placed?: readonly { readonly dz: string; readonly step?: number }[];
 }
 
 /**
