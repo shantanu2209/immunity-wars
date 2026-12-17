@@ -21,7 +21,7 @@
  * publishes and the rig pins byte for byte.
  */
 export interface RuledChange {
-  /** The queue's number for it, `Q1` to `Q25`. */
+  /** The queue's number for it, `Q1` to `Q26`. */
   readonly queue: string;
   /** What the edit does, in words, for a report that names it. */
   readonly name: string;
@@ -697,5 +697,112 @@ export const RULED: readonly RuledChange[] = [
     find: 'else pushLog(g,`The damaged gut lets one more infection in.`,"bad");',
     replace:
       'else if(damaged(g,"gut")) pushLog(g,`The damaged gut lets one more infection in.`,"bad"); else pushLog(g,`The inflamed tract lets one more infection in.`,"bad");',
+  },
+  // Q26, THE LYMPH NODES AS PLACES (Shantanu, 17 December 2026; docs/LOOK_PLAN.md §59;
+  // docs/DEVIATIONS.md #26): in a game whose pool brings the mechanic lymphNodes, the crossing of
+  // every way in that has one is a node with its own health and its own macrophage; the node
+  // diseases settle in it, wear it down, and close it when it is full or wrecked. Fourteen places in
+  // the original, as in the port, and none of them changes a game without the nodes.
+  {
+    queue: 'Q26',
+    name: "the lymph nodes' numbers, and the cards that settle in one",
+    find: 'const LYMPH_STEP = 3;',
+    replace:
+      'const LYMPH_STEP = 3;\nconst LYMPH_NODES = { integrity:2, holds:2, damageEvery:2, lodges:["Plague","Glandular fever","HIV","Filariasis"], resident:"Lymph node macrophage" };',
+  },
+  {
+    queue: 'Q26',
+    name: 'a game whose pool brings them has a lymph node at every crossing',
+    find: '  organList.forEach(o=>{ g.residents[o]={ organ:o, step:0, ate:false }; });  // step 0 = at the organ itself\n',
+    replace:
+      '  organList.forEach(o=>{ g.residents[o]={ organ:o, step:0, ate:false }; });  // step 0 = at the organ itself\n  if(pool && pool.mechanics && pool.mechanics.includes("lymphNodes")){ const nodes={}; ROUTE_KEYS.forEach(l=>{ if(LYMPH_GROUP[l] && ROUTES[l].len>=LYMPH_STEP) nodes[l]={ hp:LYMPH_NODES.integrity, max:LYMPH_NODES.integrity, clear:0, clock:LYMPH_NODES.damageEvery, ate:false }; }); g.nodes=nodes; }\n',
+  },
+  {
+    queue: 'Q26',
+    name: 'a card that lives in nodes settles in the node of its way in, while it has room',
+    find: '            novel:!!c.novel};\n  if(c.type==="worm"){',
+    replace:
+      '            novel:!!c.novel};\n  if(lodgesInNode(g,c.dz,c.lane)){ iv.zone="route"; iv.step=LYMPH_STEP; iv.inNode=true; pushLog(g,`<b>${c.dz}</b> settled in the lymph node of the ${ROUTES[c.lane].name} route, which swells.`,"bad"); return iv; }\n  if(c.type==="worm"){',
+  },
+  {
+    queue: 'Q26',
+    name: "where the nodes are places the worm blocks its node, not every crossing; the nodes' queries",
+    find: 'function lymphBlocked(g){ return g.flags.specials && g.invaders.some(iv=>iv.blocksLymph); }',
+    replace:
+      'function lymphBlocked(g){ return g.flags.specials && !g.nodes && g.invaders.some(iv=>iv.blocksLymph); }\nfunction inNode(g,lane){ return g.invaders.filter(iv=>iv.inNode && iv.lane===lane); }\nfunction lodgesInNode(g,dz,lane){ const node=g.nodes?g.nodes[lane]:undefined; if(!node || !LYMPH_NODES.lodges.includes(dz)) return false; return node.hp>0 && inNode(g,lane).length<LYMPH_NODES.holds; }\nfunction nodeClosed(g,lane){ const node=g.nodes?g.nodes[lane]:undefined; if(!node) return false; const held=inNode(g,lane); return node.hp<=0 || held.length>=LYMPH_NODES.holds || held.some(iv=>iv.blocksLymph); }\nfunction lymphCrossings(g,lane){ const partners=lymphPartners(lane); if(!g.nodes) return partners; if(nodeClosed(g,lane)) return []; return partners.filter(to=>!nodeClosed(g,to)); }\nfunction nodeEatable(g,lane){ const node=g.nodes?g.nodes[lane]:undefined; if(!node || node.hp<=0) return []; return inNode(g,lane).filter(iv=>iv.type==="virus" || (iv.type==="bacteria" && iv.tagged)); }',
+  },
+  {
+    queue: 'Q26',
+    name: 'a cell crosses only through open nodes',
+    find: '    lymphPartners(c.lane).forEach(to=>{',
+    replace: '    lymphCrossings(g,c.lane).forEach(to=>{',
+  },
+  {
+    queue: 'Q26',
+    name: 'the hop refuses a crossing through a closed node',
+    find: '      const opts=lymphPartners(c.lane);',
+    replace:
+      '      const opts=lymphCrossings(g,c.lane);\n      if(!opts.length && lymphPartners(c.lane).length) return err("That lymph node is swollen shut: nothing can cross through it until it clears.");',
+  },
+  {
+    queue: 'Q26',
+    name: "a node's own macrophage eats free",
+    find: '  if(apNow(g)<=0 && !freeNow && !resFree) return err("No Action Points.");',
+    replace:
+      '  const nodeFree = a.action==="nodeengulf" && !!g.nodes && !!g.nodes[a.lane] && !g.nodes[a.lane].ate;\n  if(apNow(g)<=0 && !freeNow && !resFree && !nodeFree) return err("No Action Points.");',
+  },
+  {
+    queue: 'Q26',
+    name: "the node's own macrophage engulfs one germ settled in its node",
+    find: '      pushLog(g,`<b>${RESIDENT_NAME[a.organ]}</b> engulfed ${iv.disease} in the ${ORGANS[a.organ].name}.`,"good"); return ok(); }\n  }\n  return err("Unknown action.");',
+    replace:
+      '      pushLog(g,`<b>${RESIDENT_NAME[a.organ]}</b> engulfed ${iv.disease} in the ${ORGANS[a.organ].name}.`,"good"); return ok(); }\n    case "nodeengulf": {\n      const node=g.nodes?g.nodes[a.lane]:undefined; if(!node) return err("There is no lymph node there.");\n      if(node.hp<=0) return err("This lymph node is wrecked, and its macrophages with it, until it recovers.");\n      if(node.ate) return err(`The ${LYMPH_NODES.resident} has already engulfed in this lymph node this turn.`);\n      const list=nodeEatable(g,a.lane);\n      const iv=list.find(x=>x.id===a.invaderId) || list[0];\n      if(!iv) return err("Nothing it can engulf in this lymph node: it eats a virus or a coated bacterium.");\n      killInvader(g,iv,"resident"); present(g,1); node.ate=true;\n      pushLog(g,`The <b>${LYMPH_NODES.resident}</b> engulfed ${iv.disease} in the lymph node of the ${ROUTES[a.lane].name} route.`,"good"); return ok(); }\n  }\n  return err("Unknown action.");',
+  },
+  {
+    queue: 'Q26',
+    name: 'what lives in a node wears it down, and a wrecked node spills it out',
+    find: '    if(bites.length) snap("Worms feed");\n  }\n',
+    replace:
+      '    if(bites.length) snap("Worms feed");\n  }\n  if(g.nodes){\n    for(const l of Object.keys(g.nodes)){ const node=g.nodes[l]; const held=inNode(g,l);\n      if(!node || !held.length) continue;\n      node.clear=0; node.clock-=1; if(node.clock>0) continue;\n      node.clock=LYMPH_NODES.damageEvery; node.hp=Math.max(0,node.hp-1);\n      if(node.hp>0) pushLog(g,`The lymph node of the ${ROUTES[l].name} route is worn down by what lives in it: ${node.hp}/${node.max}.`,"bad");\n      else { held.forEach(iv=>{ delete iv.inNode; }); pushLog(g,`The lymph node of the ${ROUTES[l].name} route is wrecked. What lived in it spills out, and nothing crosses there until it recovers.`,"bad"); }\n    }\n  }\n',
+  },
+  {
+    queue: 'Q26',
+    name: 'germs ride the lymph only through open nodes, and never out of one',
+    find: '&& !iv.lodged && iv.type!=="malaria" && lymphPartners(iv.lane).length);',
+    replace:
+      '&& !iv.lodged && !iv.inNode && iv.type!=="malaria" && lymphCrossings(g,iv.lane).length);',
+  },
+  {
+    queue: 'Q26',
+    name: 'a germ spreading along the lymph picks among the open crossings',
+    find: '        const partners=lymphPartners(iv.lane);',
+    replace: '        const partners=lymphCrossings(g,iv.lane);',
+  },
+  {
+    queue: 'Q26',
+    name: 'a germ settled in a node does not march',
+    find: '    if(iv.lodged) return;   // a lodged worm stays put and does chronic damage instead of marching\n',
+    replace:
+      '    if(iv.lodged) return;   // a lodged worm stays put and does chronic damage instead of marching\n    if(iv.inNode) return;\n',
+  },
+  {
+    queue: 'Q26',
+    name: 'a node that holds nothing recovers as an organ does, never on Hard',
+    find: '  });\n  const next=g.turn+1;',
+    replace:
+      '  });\n  if(g.nodes){\n    for(const l of Object.keys(g.nodes)){ const node=g.nodes[l];\n      if(!node || inNode(g,l).length) continue;\n      node.clock=LYMPH_NODES.damageEvery; node.clear+=1;\n      if(regrows && node.hp<node.max && node.clear>=HEAL_AFTER){ node.hp+=1; node.clear=0; pushLog(g,`The lymph node of the ${ROUTES[l].name} route recovered: ${node.hp}/${node.max}.`,"good"); }\n    }\n  }\n  const next=g.turn+1;',
+  },
+  {
+    queue: 'Q26',
+    name: "each node's macrophage may eat once a turn",
+    find: '  for(const o in g.residents){ g.residents[o].ate=false; }   // each resident may engulf once (free) per turn\n',
+    replace:
+      '  for(const o in g.residents){ g.residents[o].ate=false; }   // each resident may engulf once (free) per turn\n  if(g.nodes){ for(const l in g.nodes){ g.nodes[l].ate=false; } }\n',
+  },
+  {
+    queue: 'Q26',
+    name: 'the view carries the nodes, in a game that has them',
+    find: 'won:g.won, lost:g.lost };',
+    replace: 'won:g.won, lost:g.lost, ...(g.nodes?{nodes:clone(g.nodes)}:{}) };',
   },
 ];

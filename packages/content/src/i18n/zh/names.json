@@ -243,5 +243,6 @@
   "disease.Chinese liver fluke": "华支睾吸虫",
   "place.itself": "{organ}内部",
   "place.branch": "{organ}分支第{step}格",
-  "place.bloodstream": "血流"
+  "place.bloodstream": "血流",
+  "resident.lymphNode": "淋巴结巨噬细胞"
 }

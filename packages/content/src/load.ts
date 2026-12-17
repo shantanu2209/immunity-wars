@@ -195,6 +195,13 @@ export const ROUTE_KEYS = pack['ROUTE_KEYS'] as readonly RouteKey[];
 export const LYMPH_GROUP = pack['LYMPH_GROUP'] as Record<RouteKey, string | null>;
 export const PAIR = pack['PAIR'] as Record<string, RouteKey>;
 export const LYMPH_STEP = pack['LYMPH_STEP'] as number;
+export const LYMPH_NODES = pack['LYMPH_NODES'] as {
+  readonly integrity: number;
+  readonly holds: number;
+  readonly damageEvery: number;
+  readonly lodges: readonly string[];
+  readonly resident: string;
+};
 export const RESIDENT_NAME = pack['RESIDENT_NAME'] as Record<OrganKey, string>;
 
 /* --- deck --- */

@@ -91,8 +91,8 @@ describe('the packs as they ship', () => {
     expect(() => parse(copy<Packs>(packsJson))).not.toThrow();
   });
 
-  it("are the core, free and today's whole game, and Skin, the Gut and the tract, locked and played by no mode offered", () => {
-    expect(PACKS.map((p) => p.id)).toEqual(['core', 'skin', 'gut', 'tract', 'diseases1']);
+  it("are the core, free and today's whole game, and Skin, the Gut, the tract and the lymph nodes, locked and played by no mode offered", () => {
+    expect(PACKS.map((p) => p.id)).toEqual(['core', 'skin', 'gut', 'tract', 'lymph', 'diseases1']);
     expect(PACKS[0]?.access).toBe('free');
     expect(PACKS[1]?.access).toBe('locked');
     expect(PACKS[1]?.brings.organs).toEqual(['skin']);
@@ -106,10 +106,14 @@ describe('the packs as they ship', () => {
     expect(offered).not.toContain('skin');
     expect(offered).not.toContain('gut');
     expect(offered).not.toContain('tract');
+    // Queue Q26: the lymph nodes as places, a mechanic and no organ.
+    expect(PACKS[4]?.access).toBe('locked');
+    expect(PACKS[4]?.brings.mechanics).toEqual(['lymphNodes']);
+    expect(offered).not.toContain('lymph');
     // Queue Q23: the first batch of new cards, free as all science is, and played by no mode
     // offered, so today's game deals today's deck.
-    expect(PACKS[4]?.access).toBe('free');
-    expect(PACKS[4]?.brings.diseases).toEqual(DECK_MORE.map((c) => c.dz));
+    expect(PACKS[5]?.access).toBe('free');
+    expect(PACKS[5]?.brings.diseases).toEqual(DECK_MORE.map((c) => c.dz));
     expect(offered).not.toContain('diseases1');
   });
 

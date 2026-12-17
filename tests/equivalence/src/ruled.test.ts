@@ -53,8 +53,8 @@ describe('the original, as ruled', () => {
     // for scenarios (section 52, the second foundation, 17 December 2026); Q20, a game made of
     // some of the diseases and organs, for modes that play some packs (section 53); Q21, the Skin
     // (section 54); Q22, a card going to its real organ where it is in play (section 55); Q23, the
-    // first batch of new cards (section 56); Q24, the Gut (section 57); and Q25, the urinary and
-    // reproductive tract (section 58).
-    for (const r of RULED) expect(r.queue, r.name).toMatch(/^Q([1-9]|1[0-9]|2[0-5])$/);
+    // first batch of new cards (section 56); Q24, the Gut (section 57); Q25, the urinary and
+    // reproductive tract (section 58); and Q26, the lymph nodes as places (section 59).
+    for (const r of RULED) expect(r.queue, r.name).toMatch(/^Q([1-9]|1[0-9]|2[0-6])$/);
   });
 });

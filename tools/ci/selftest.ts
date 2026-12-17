@@ -2947,8 +2947,7 @@ const CONTROLS: readonly Control[] = [
     id: 'queue-q10-science-gone',
     why: 'Queue Q10 (Shantanu, 6 September 2026) removed the inert science field from the state and the view, in the port and in the original as ruled. A view that still carried it must disagree with the oracle.',
     file: 'packages/engine/src/view.ts',
-    mutate: (t) =>
-      t.replace('    lost: g.lost,\n  };', '    lost: g.lost,\n    science: false,\n  };'),
+    mutate: (t) => t.replace('    lost: g.lost,\n', '    lost: g.lost,\n    science: false,\n'),
     gate: 'pnpm --filter @immunity-wars/equivalence exec vitest run src/construct.test.ts',
     expect: 'projects identically across the whole B2 state corpus',
   },
@@ -2958,8 +2957,8 @@ const CONTROLS: readonly Control[] = [
     file: 'packages/engine/src/actions.ts',
     mutate: (t) =>
       t.replace(
-        "if (apNow(g) <= 0 && !freeNow && !resFree) return err('No Action Points.');",
-        "if (apNow(g) <= 0 && !freeNow && !resFree && !((g as unknown as { free?: Record<string, number> }).free?.[ck as string] ?? 0)) return err('No Action Points.');",
+        "if (apNow(g) <= 0 && !freeNow && !resFree && !nodeFree) return err('No Action Points.');",
+        "if (apNow(g) <= 0 && !freeNow && !resFree && !nodeFree && !((g as unknown as { free?: Record<string, number> }).free?.[ck as string] ?? 0)) return err('No Action Points.');",
       ),
     gate: 'pnpm --filter @immunity-wars/equivalence exec vitest run src/multiplayer-arms.test.ts',
     expect: 'is refused before anything is spent',
@@ -3270,6 +3269,23 @@ const CONTROLS: readonly Control[] = [
       ),
     gate: 'pnpm --filter @immunity-wars/equivalence exec vitest run src/queue-rules.test.ts',
     expect: 'A DAMAGED TRACT NEVER LET ONE MORE IN ON HARD',
+  },
+  {
+    id: 'queue-q26-a-node-disease-settles-in-its-node',
+    why: 'Queue Q26 (docs/LOOK_PLAN.md section 59): Plague, Glandular fever, HIV and Filariasis settle in the lymph node of their way in when the nodes are in play. With Plague taken off the content’s list of what lodges, it walks its route: the queue’s test must FAIL saying Plague did not settle in its node.',
+    file: 'packages/content/src/rules/board.json',
+    mutate: (t) => t.replace('"lodges": ["Plague", ', '"lodges": ['),
+    gate: 'pnpm --filter @immunity-wars/equivalence exec vitest run src/queue-rules.test.ts',
+    expect: 'PLAGUE DID NOT SETTLE IN ITS NODE',
+  },
+  {
+    id: 'queue-q26-a-full-node-closes-its-crossing',
+    why: 'Queue Q26: a node holding two germs is swollen shut, and no cell crosses through it. With the port no longer counting a full node as closed, a cell crosses a full node: the queue’s test must FAIL saying so.',
+    file: 'packages/engine/src/queries.ts',
+    mutate: (t) =>
+      t.replace('node.hp <= 0 || held.length >= LYMPH_NODES.holds ||', 'node.hp <= 0 ||'),
+    gate: 'pnpm --filter @immunity-wars/equivalence exec vitest run src/queue-rules.test.ts',
+    expect: 'A FULL NODE LET A CELL ACROSS',
   },
   {
     id: 'queue-q22-a-card-goes-to-its-real-organ',

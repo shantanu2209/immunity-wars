@@ -27,19 +27,31 @@ import {
   GOOD_POOL,
   GRACE_CLEAR,
   INV_HP,
+  LYMPH_GROUP,
+  LYMPH_NODES,
   LYMPH_STEP,
   MALARIA_LIVER_TURNS,
   ORGANS,
   RESIDENT_NAME,
   ROUTES,
+  ROUTE_KEYS,
   TROPISM,
   TROPISM_REAL,
   WORM_DAMAGE_EVERY,
 } from '@immunity-wars/content';
 import { knobs } from './knobs.js';
 import { branchLen, organsFor, shuffle, uid } from './primitives.js';
-import { barrierBroken, capFam, surfaceOrgans, wormAllowed } from './queries.js';
-import type { Fx, GameState, Invader, LogEntry, RareState, Stats, Suppress } from './state.js';
+import { barrierBroken, capFam, lodgesInNode, surfaceOrgans, wormAllowed } from './queries.js';
+import type {
+  Fx,
+  GameState,
+  Invader,
+  LogEntry,
+  LymphNode,
+  RareState,
+  Stats,
+  Suppress,
+} from './state.js';
 import type { Card, Difficulty, InvaderType, OrganKey, RouteKey } from './types.js';
 
 export interface NewGameConfig {
@@ -71,7 +83,12 @@ export interface NewGameConfig {
    * everything deals exactly the game no pool deals. Absent, a game holds everything, as it always
    * did. A pool that leaves no organ or nothing to deal is refused.
    */
-  pool?: { readonly diseases: readonly string[]; readonly organs: readonly string[] };
+  pool?: {
+    readonly diseases: readonly string[];
+    readonly organs: readonly string[];
+    /** The mechanics a pack adds beyond today's game (queue Q26: lymphNodes). */
+    readonly mechanics?: readonly string[];
+  };
 }
 
 /** Most recent first, capped at 60. */
@@ -301,6 +318,22 @@ export function makeInvader(g: GameState, c: Card): Invader {
     novel: !!c.novel,
   } as unknown as Invader;
 
+  // A CARD THAT SETTLES IN A LYMPH NODE (queue Q26): where the nodes are places, the plague
+  // bacterium, the glandular fever and HIV viruses and the filarial worm are carried to the node of
+  // their way in and stay there, while it has room. A full or wrecked node turns them away, and they
+  // go on as they always did.
+  if (lodgesInNode(g, c.dz, c.lane)) {
+    iv.zone = 'route';
+    iv.step = LYMPH_STEP;
+    iv.inNode = true;
+    pushLog(
+      g,
+      `<b>${c.dz}</b> settled in the lymph node of the ${ROUTES[c.lane].name} route, which swells.`,
+      'bad',
+    );
+    return iv;
+  }
+
   if (c.type === 'worm') {
     const targ = rollOrgan(g, iv);
     const L = branchLen(targ);
@@ -514,6 +547,25 @@ export function newGame(cfg: NewGameConfig): GameState {
   organList.forEach((o) => {
     g.residents[o] = { organ: o, step: 0, ate: false }; // step 0 = at the organ itself
   });
+
+  // THE LYMPH NODES AS PLACES (queue Q26, Shantanu, 17 December 2026; docs/DEVIATIONS.md #26): in a
+  // game whose pool brings them, the lymph crossing of every way in that has one is a node, with its
+  // own health and its own macrophage. A game handed no such pool has none, as it always had.
+  if (pool && pool.mechanics && pool.mechanics.includes('lymphNodes')) {
+    const nodes: Record<string, LymphNode> = {};
+    ROUTE_KEYS.forEach((l) => {
+      if (LYMPH_GROUP[l] && ROUTES[l].len >= LYMPH_STEP) {
+        nodes[l] = {
+          hp: LYMPH_NODES.integrity,
+          max: LYMPH_NODES.integrity,
+          clear: 0,
+          clock: LYMPH_NODES.damageEvery,
+          ate: false,
+        };
+      }
+    });
+    g.nodes = nodes;
+  }
 
   if (g.flags.crisisEvents) {
     scheduleEvents(g);

@@ -243,5 +243,6 @@
   "disease.Chinese liver fluke": "ଚାଇନିଜ ଲିଭର ଫ୍ଲୁକ",
   "place.itself": "{organ} ଭିତରେ",
   "place.branch": "{organ} ଶାଖା {step}",
-  "place.bloodstream": "ରକ୍ତସ୍ରୋତ"
+  "place.bloodstream": "ରକ୍ତସ୍ରୋତ",
+  "resident.lymphNode": "ଲସିକା ଗ୍ରନ୍ଥିର ମାକ୍ରୋଫେଜ"
 }

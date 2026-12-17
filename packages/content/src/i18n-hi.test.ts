@@ -91,6 +91,7 @@ describe('the Hindi edition is whole', () => {
     for (const k of Object.keys(FAMILIES as Record<string, unknown>)) expected[`family.${k}`] = '';
     for (const k of Object.keys(RESIDENT_NAME as Record<string, unknown>))
       expected[`resident.${k}`] = '';
+    expected['resident.lymphNode'] = '';
     for (const k of Object.keys(EVENTS as Record<string, unknown>)) {
       expected[`event.${k}.name`] = '';
       expected[`event.${k}.why`] = '';

@@ -243,5 +243,6 @@
   "disease.Chinese liver fluke": "சீனக் கல்லீரல் தட்டைப்புழு",
   "place.itself": "{organ} உள்ளே",
   "place.branch": "{organ} கிளை {step}",
-  "place.bloodstream": "இரத்த ஓட்டம்"
+  "place.bloodstream": "இரத்த ஓட்டம்",
+  "resident.lymphNode": "நிணநீர்க் கணு மேக்ரோபேஜ்"
 }

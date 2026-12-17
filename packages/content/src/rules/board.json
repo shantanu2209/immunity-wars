@@ -132,6 +132,13 @@
     "wound": "bite"
   },
   "LYMPH_STEP": 3,
+  "LYMPH_NODES": {
+    "integrity": 2,
+    "holds": 2,
+    "damageEvery": 2,
+    "lodges": ["Plague", "Glandular fever", "HIV", "Filariasis"],
+    "resident": "Lymph node macrophage"
+  },
   "RESIDENT_NAME": {
     "heart": "Cardiac macrophage",
     "lungs": "Alveolar macrophage",

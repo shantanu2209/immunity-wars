@@ -243,5 +243,6 @@
   "disease.Chinese liver fluke": "ചൈനീസ് കരൾ പരന്നവിര",
   "place.itself": "{organ} എന്ന അവയവത്തിനുള്ളിൽ",
   "place.branch": "{organ} ശാഖ, പടി {step}",
-  "place.bloodstream": "രക്തപ്രവാഹം"
+  "place.bloodstream": "രക്തപ്രവാഹം",
+  "resident.lymphNode": "ലിംഫ് ഗ്രന്ഥിയിലെ മാക്രോഫേജ്"
 }

@@ -243,5 +243,6 @@
   "disease.Chinese liver fluke": "চাইনিজ লিভার ফ্লুক",
   "place.itself": "{organ}-এর ভেতরে",
   "place.branch": "{organ} শাখা {step}",
-  "place.bloodstream": "রক্তস্রোত"
+  "place.bloodstream": "রক্তস্রোত",
+  "resident.lymphNode": "লসিকা গ্রন্থির ম্যাক্রোফেজ"
 }

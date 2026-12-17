@@ -66,6 +66,8 @@ export interface Invader {
 
   /** A worm that has settled into tissue. It stops marching and does chronic damage instead. */
   lodged?: boolean;
+  /** Settled in the lymph node of its way in (queue Q26), where it stays until it is killed or the node is wrecked. */
+  inNode?: boolean;
   wormClock?: number;
   /** Kala-azar living inside a resident macrophage. */
   inMac?: boolean;
@@ -183,6 +185,18 @@ export interface RareBanner {
   firedTurn: number;
 }
 
+/**
+ * A lymph node as a place (queue Q26): its health, the turns it has held nothing, the turns until
+ * what lives in it wears it down again, and whether its own macrophage has eaten this turn.
+ */
+export interface LymphNode {
+  hp: number;
+  max: number;
+  clear: number;
+  clock: number;
+  ate: boolean;
+}
+
 /** A snapshot pushed before each undoable action. */
 export interface UndoSnapshot {
   inv: Invader[];
@@ -226,6 +240,11 @@ export interface GameState {
   suppress: Suppress;
   undo: UndoSnapshot[];
   residents: Record<string, Resident>;
+  /**
+   * THE LYMPH NODES AS PLACES (queue Q26): one per way in with a lymph crossing, keyed by the way
+   * in. Only in a game whose pool brings the mechanic lymphNodes; absent in every other game.
+   */
+  nodes?: Record<string, LymphNode>;
   presentations: number;
   complement: number;
   antivenom: number;

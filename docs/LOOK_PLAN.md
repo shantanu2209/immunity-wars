@@ -5124,3 +5124,35 @@ read by no native speaker.
   `queue-q25-the-tract-says-it-let-one-in`; and `queue-q24-the-gut-says-it-let-one-in`, re-aimed
   at the line as it now reads.
 - **Not deployed.** Nothing a player sees changed.
+
+
+## 59. Ruled 17 December 2026: the lymph nodes as places
+
+Asked after the tract (§58) for the lymph nodes' numbers, each with a recommendation and, where
+there was one, the option closer to the science, he answered *"Agree with all as long as they are
+the options closest to real science."* So the truer option was taken wherever one was put:
+
+| Ruling | Ruled |
+|---|---|
+| N1 | **Five nodes,** one at each lymph crossing (nose, gut, contact, wound, bite); the blood has none |
+| N2 | **Only the node diseases lodge:** Plague, Glandular fever, HIV, Filariasis. Tuberculosis, Syphilis and Chlamydia as node cards of their own, later |
+| N3 | **The truer:** one germ swells a node with no penalty; a full node (two), a wrecked one or one holding a filarial worm closes its crossing |
+| N4 | **The truer:** a node has health 2, worn down 1 every 2 turns by what lives in it; wrecked at 0, it spills its germs to march on and closes; it recovers as an organ does, never on Hard; losing one never ends the game |
+| N5 | **The truer:** each node has its own macrophage, which eats one virus or coated bacterium in its node, free, once a turn, and never leaves |
+| N6 | **A locked pack `lymph`,** played by the hidden mode `fullBody`; rules 4.3.0 kept |
+
+### Built: queue Q26
+
+[`DEVIATIONS.md`](DEVIATIONS.md) #26 has the whole of it. The nodes are a mechanic, `lymphNodes`,
+brought by the locked `lymph` pack; the engine has them only when the pool it is given carries the
+mechanic, so the pool now carries the packs' mechanics as well as their diseases and organs. Their
+numbers are content (`LYMPH_NODES` in `board.json`). The engine's ten new sentences and the
+node's macrophage are in all twenty catalogues, translated by Claude and read by no native speaker.
+
+- **Known, and left:** a node can hold more than two by growth, and is closed then; the screens draw
+  no node and offer no `nodeengulf`; the node forms of Tuberculosis, Syphilis and Chlamydia are not
+  built.
+- **Controls, each fired:** `queue-q26-a-node-disease-settles-in-its-node`,
+  `queue-q26-a-full-node-closes-its-crossing`; and `queue-q2-no-free-actions` and
+  `queue-q10-science-gone`, re-aimed at the lines as they now read.
+- **Not deployed.** Nothing a player sees changed.

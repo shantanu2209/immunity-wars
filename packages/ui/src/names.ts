@@ -13,6 +13,7 @@ import {
   CNAME,
   EVENTS,
   FAMILIES,
+  LYMPH_NODES,
   ORGANS,
   RARE,
   REGION_LABEL,
@@ -213,6 +214,8 @@ function englishPairs(): [string, string, RegExp][] {
   add('cell.eosinophil.n', 'Eosinophil');
   for (const [k, v] of Object.entries(RESIDENT_NAME as Record<string, string>))
     add(`resident.${k}`, v);
+  // Queue Q26: the lymph node's own macrophage lives in no organ, so it has a key of its own.
+  add('resident.lymphNode', LYMPH_NODES.resident);
   for (const [k, v] of Object.entries(FAMILIES as Record<string, { name?: string }>))
     add(`family.${k}`, String(v.name ?? ''));
   for (const [k, v] of Object.entries(UI_ as Record<string, { n?: string }>))

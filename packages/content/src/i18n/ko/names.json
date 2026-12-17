@@ -243,5 +243,6 @@
   "disease.Chinese liver fluke": "간흡충",
   "place.itself": "{organ} 안",
   "place.branch": "{organ} 가지 {step}",
-  "place.bloodstream": "혈류"
+  "place.bloodstream": "혈류",
+  "resident.lymphNode": "림프절 대식세포"
 }

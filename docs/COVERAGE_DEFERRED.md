@@ -55,37 +55,41 @@ because it is an engine change that deliberately re-baselines the corpus.
 - `simulate.ts:335` `cascadePct: lossTurns.length ? cascade / lossTurns.length : 0,`
 - `simulate.ts:368` `if (!n) return [];`
 
-## Uncategorised — still open (30 arms)
+## Uncategorised — still open (34 arms)
 
 Neither multiplayer nor bot-conditional. This is the honest remaining gap.
 
-- `schema.ts:414` `if (master.has(card.dz)) {`
-- `schema.ts:421` `if (card.novel || !(card.dz in p.TROPISM)) {`
-- `schema.ts:692` `if (!carded.includes(c)) {`
-- `schema.ts:701` `if (!cells.includes(c)) {`
-- `schema.ts:717` `if (!placed.includes(o)) {`
-- `schema.ts:749` `if (!placedRoutes.includes(r)) {`
-- `actions.ts:202` `if (g.phase !== 'command') return err('Not in command.');`
-- `actions.ts:273` `if (!c) return err('B-Cell is stationary.');`
-- `actions.ts:303` `if (!c) return err('B-Cell is stationary.');`
-- `actions.ts:352` `if (apNow(g) < 1) return err('No Action Points.');`
-- `actions.ts:388` `if (g.memory[dz]) return err('You are already immune to that.');`
-- `actions.ts:390` `if (apNow(g) < 1) return err('No Action Points.');`
-- `actions.ts:504` `if (apNow(g) < 1) return err('No Action Points.');`
-- `actions.ts:534` `if (!['macrophage', 'eosinophil'].includes(ck as string)) {`
-- `actions.ts:658` `if (!iv) return err('No such pathogen.');`
-- `actions.ts:663` `if (!attackable(iv)) return err('Cannot reach it in the bloodstream yet.');`
-- `actions.ts:666` `if (apNow(g) < MEMORY_RESPONSE_AP_HARD)`
-- `construct.ts:188` `default:`
-- `construct.ts:150` `if (!g.deck.length) g.deck = shuffle(g.discard.splice(0));`
+- `schema.ts:427` `if (master.has(card.dz)) {`
+- `schema.ts:434` `if (card.novel || !(card.dz in p.TROPISM)) {`
+- `schema.ts:705` `if (!carded.includes(c)) {`
+- `schema.ts:714` `if (!cells.includes(c)) {`
+- `schema.ts:730` `if (!placed.includes(o)) {`
+- `schema.ts:762` `if (!placedRoutes.includes(r)) {`
+- `actions.ts:205` `if (g.phase !== 'command') return err('Not in command.');`
+- `actions.ts:282` `if (!c) return err('B-Cell is stationary.');`
+- `actions.ts:318` `if (!c) return err('B-Cell is stationary.');`
+- `actions.ts:367` `if (apNow(g) < 1) return err('No Action Points.');`
+- `actions.ts:403` `if (g.memory[dz]) return err('You are already immune to that.');`
+- `actions.ts:405` `if (apNow(g) < 1) return err('No Action Points.');`
+- `actions.ts:519` `if (apNow(g) < 1) return err('No Action Points.');`
+- `actions.ts:549` `if (!['macrophage', 'eosinophil'].includes(ck as string)) {`
+- `actions.ts:673` `if (!iv) return err('No such pathogen.');`
+- `actions.ts:678` `if (!attackable(iv)) return err('Cannot reach it in the bloodstream yet.');`
+- `actions.ts:681` `if (apNow(g) < MEMORY_RESPONSE_AP_HARD)`
+- `construct.ts:205` `default:`
+- `construct.ts:167` `if (!g.deck.length) g.deck = shuffle(g.discard.splice(0));`
 - `effects.ts:65` `if (/Cellulitis/.test(iv.disease) && by === 'antibody') s2.strepKilledByAntibody = true;`
-- `queries.ts:270` `const mod = g.fx ? (g.fx.apMod ?? 0) : 0;`
-- `queries.ts:298` `return [...FAM_KEYS, 'X'].reduce((n, f) => n + (g.ab[f] ?? 0), 0);`
-- `queries.ts:302` `return (g.ab[famOf(iv)] ?? 0) > 0;`
-- `queries.ts:349` `if (!g.flags.dendritic) {`
-- `queries.ts:440` `if (!attackable(iv)) return false;`
-- `queries.ts:455` `if (!attackable(iv)) return false;`
-- `queries.ts:559` `if (iv.zone === 'hub') return n.step <= NK_RANGE;`
-- `spread.ts:66` `if (!g.flags.rareEvents || !g.rare.armed || g.rare.fired) return false;`
-- `spread.ts:69` `if (!e) return false;`
-- `spread.ts:166` `default:`
+- `queries.ts:185` `const node = g.nodes ? g.nodes[lane] : undefined;`
+- `queries.ts:201` `const node = g.nodes ? g.nodes[lane] : undefined;`
+- `queries.ts:202` `if (!node || node.hp <= 0) return [];`
+- `queries.ts:320` `const mod = g.fx ? (g.fx.apMod ?? 0) : 0;`
+- `queries.ts:348` `return [...FAM_KEYS, 'X'].reduce((n, f) => n + (g.ab[f] ?? 0), 0);`
+- `queries.ts:352` `return (g.ab[famOf(iv)] ?? 0) > 0;`
+- `queries.ts:399` `if (!g.flags.dendritic) {`
+- `queries.ts:490` `if (!attackable(iv)) return false;`
+- `queries.ts:505` `if (!attackable(iv)) return false;`
+- `queries.ts:609` `if (iv.zone === 'hub') return n.step <= NK_RANGE;`
+- `spread.ts:70` `if (!g.flags.rareEvents || !g.rare.armed || g.rare.fired) return false;`
+- `spread.ts:73` `if (!e) return false;`
+- `spread.ts:170` `default:`
+- `spread.ts:879` `if (node) node.ate = false; // and so may each lymph node's own macrophage (queue Q26)`
