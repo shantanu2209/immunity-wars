@@ -627,6 +627,7 @@
   "organ.spleen.bio": "Wengu huchuja bakteria wenye kapsuli kutoka kwenye damu. Bila wengu, maambukizi ya bakteria huenea bila kizuizi.",
   "organ.kidneys.bio": "Figo zilizoharibika huvujisha kingamwili kwenye mkojo. Chanzo halisi cha upungufu wa kinga wa pili.",
   "organ.skin.bio": "Ngozi ni kizuizi cha kwanza cha mwili. Kupitia ngozi iliyochanika au kuungua, vijidudu huingia haraka zaidi na ndani zaidi, ndiyo sababu majeraha ya moto huambukizwa mara nyingi.",
+  "organ.gut.bio": "Utando wa ndani wa utumbo ni ukuta. Ukiharibika, vijidudu hupita haraka zaidi, na bakteria wa utumbo wa mwili wenyewe wanaweza kuvuja kwenye damu, chanzo halisi cha sepsisi.",
   "family.ENV.bio": "Imefunikwa kwa kipande kilichoibwa cha utando wa seli yako mwenyewe, chenye protini za miiba. Kingamwili hulenga miiba hiyo.",
   "family.NAK.bio": "Haina ganda. Ni gamba tupu la protini. Ni ngumu, huishi juu ya vitu, na kingamwili lazima zishike kapsidi yenyewe.",
   "family.EXB.bio": "Huishi nje ya seli zako, mara nyingi nyuma ya kapsuli inayoteleza. Kingamwili huifunika (opsonisheni) ili seli zinazomeza ziweze kuishika.",

@@ -627,6 +627,7 @@
   "organ.spleen.bio": "O baço filtra do sangue as bactérias com cápsula. Sem ele, a infecção por bactérias corre solta.",
   "organ.kidneys.bio": "Rins lesados deixam os anticorpos escaparem pela urina. Uma causa real de imunodeficiência secundária.",
   "organ.skin.bio": "A pele é a primeira barreira do corpo. Pela pele ferida ou queimada os germes entram mais depressa e mais fundo, e é por isso que as queimaduras infectam com tanta frequência.",
+  "organ.gut.bio": "O revestimento do intestino é uma barreira. Quando é ferido, os germes passam mais depressa, e as próprias bactérias do intestino podem vazar para o sangue, uma causa real de sepse.",
   "family.ENV.bio": "Envolto num pedaço roubado da membrana das suas próprias células, cheio de proteínas em forma de espícula. Os anticorpos miram nas espículas.",
   "family.NAK.bio": "Sem envelope. Uma casca de proteína nua. Resistente, sobrevive nas superfícies, e os anticorpos precisam agarrar o próprio capsídeo.",
   "family.EXB.bio": "Vive fora das suas células, muitas vezes atrás de uma cápsula gosmenta. Os anticorpos fazem a opsonização para os fagócitos conseguirem agarrá-la.",

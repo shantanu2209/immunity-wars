@@ -5055,3 +5055,39 @@ in a free pack `diseases1`, dealt only by the hidden mode `fullBody`; today's de
   `queue-q23-todays-deck-has-no-new-card`.
 - **Not deployed.** The library's ten new entries are what a player would see.
 
+
+
+## 57. Ruled 17 December 2026: nothing goes into the standard game; the Gut
+
+He answered the calls of §54 to §56:
+
+> *"Nothing goes into the standard game, we keep building each thing we have planned for a while making sure everything has the ability to be classifies as free (available for all) or restricted (basis the rules we decide later). Then at some point when we have a substantial portion built we deploy with whatever type of visiblilty we feel is appropriate. Skin calls cAn all be as recommended for now."*
+
+| What was put | Ruled |
+|---|---|
+| Whether the first batch of new cards (§56) joins the standard game | **No:** nothing does. Each thing planned is built so that it can be marked free or restricted, and deployed once a substantial part is built ([`TODO.md`](TODO.md) row 39) |
+| The Skin's open calls: the roll of 1 for the extra infection on Hard, *Dermal macrophage*, the cards sent to the Skin, rules 4.3.0 | **As recommended,** for now |
+
+The Gut was then put to him as four rulings, each with a recommendation, and he answered *"Looks
+good"*: G1, health 3 and a branch of 3; G2, while damaged its germs start one step further in, in
+all modes, and on Hard one more infection may arrive; G3, fed straight from the Gut way in; G4, the
+gut diseases sent to it where it is in play; with *Intestinal macrophage* as its resident and rules
+4.3.0. The choice and classification of the ten new cards of §56 stand with it.
+
+### Built: queue Q24
+
+[`DEVIATIONS.md`](DEVIATIONS.md) #24 has the whole of it. The Gut is an organ in the tables, in a
+locked `gut` pack, played by the hidden mode `fullBody` beside the Skin. Cholera, Dysentery, Food
+poisoning, Rotavirus, Norovirus, Giardia, Whipworm and the stomach ulcer go to it where it is in
+play; Amoebiasis to it and the liver, its real row overruling the liver it is forced to today;
+Typhoid to it, the liver and the spleen. Its names, its effect, its note and its line in the log
+are in all twenty catalogues, translated by Claude and read by no native speaker.
+
+- **Known, and left:** a germ whose real organs include its door always lands on the door, so
+  Typhoid and Amoebiasis never reach the liver or the spleen yet; and a germ sent from the hub may
+  reach the Gut or the Skin through the blood. Both are for when the way in from the body's own
+  flora is built.
+- **The mechanic `surfaceEntry` moved to the core pack:** both the Skin and the Gut use it.
+- **Controls, each fired:** `queue-q24-real-organs-overrule-forced`,
+  `queue-q24-the-gut-says-it-let-one-in`.
+- **Not deployed.** Nothing a player sees changed.

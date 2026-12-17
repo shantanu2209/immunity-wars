@@ -198,7 +198,8 @@
           "lymphSpread",
           "organRecovery",
           "fever",
-          "captaincy"
+          "captaincy",
+          "surfaceEntry"
         ]
       }
     },
@@ -216,7 +217,24 @@
         "events": [],
         "rareEvents": [],
         "medicines": [],
-        "mechanics": ["surfaceEntry"]
+        "mechanics": []
+      }
+    },
+    {
+      "id": "gut",
+      "access": "locked",
+      "rules": "4.3.0",
+      "needs": ["core"],
+      "brings": {
+        "diseases": [],
+        "cells": [],
+        "organs": ["gut"],
+        "routes": [],
+        "classes": [],
+        "events": [],
+        "rareEvents": [],
+        "medicines": [],
+        "mechanics": []
       }
     },
     {

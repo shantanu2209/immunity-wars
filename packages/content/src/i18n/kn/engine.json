@@ -100,6 +100,7 @@
   "actions.struckTheForLeft": "<b>{cname}</b> {disease} ಗೆ {dmg} ಹಾನಿ ಹೊಡೆಯಿತು: {hp}/{maxhp} ಉಳಿದಿದೆ.",
   "actions.theBloodRouteHasNoLymphatic": "ರಕ್ತ ಮಾರ್ಗಕ್ಕೆ ಯಾವ ದುಗ್ಧರಸ ಸಂಪರ್ಕವೂ ಇಲ್ಲ: ಸೂಜಿ ಅಂಗಾಂಶಗಳನ್ನು ಸಂಪೂರ್ಣವಾಗಿ ದಾಟಿ ನೇರವಾಗಿ ರಕ್ತಪ್ರವಾಹಕ್ಕೆ ಹೋಗುತ್ತದೆ. ಅದು ಅಷ್ಟು ಅಪಾಯಕಾರಿಯಾಗಿರುವುದು ನಿಖರವಾಗಿ ಅದಕ್ಕೇ.",
   "actions.theBrokenSkinLetsOneMore": "ಹಾನಿಗೊಳಗಾದ ಚರ್ಮ ಇನ್ನೊಂದು ಸೋಂಕನ್ನು ಒಳಗೆ ಬಿಡುತ್ತದೆ.",
+  "actions.theDamagedGutLetsOneMore": "ಹಾನಿಗೊಳಗಾದ ಕರುಳು ಇನ್ನೊಂದು ಸೋಂಕನ್ನು ಒಳಗೆ ಬಿಡುತ್ತದೆ.",
   "actions.theCaptainSApIsAlready": "ನಾಯಕನ AP ಈಗಾಗಲೇ ಹಂಚದ ಸಂಗ್ರಹವೇ ಆಗಿದೆ.",
   "actions.theEosinophilAlreadyDegranulatedItIs": "ಇಯೊಸಿನೋಫಿಲ್ ಈಗಾಗಲೇ ಕಣ ಸಿಡಿಸಿದೆ: ಅದು ಮತ್ತೆ ಸಿದ್ಧವಾಗುತ್ತಿದೆ.",
   "actions.theEosinophilIsRegeneratingAndCannot": "ಇಯೊಸಿನೋಫಿಲ್ ಮತ್ತೆ ಸಿದ್ಧವಾಗುತ್ತಿದೆ, ಇನ್ನೂ ಏನೂ ಮಾಡಲಾರದು.",

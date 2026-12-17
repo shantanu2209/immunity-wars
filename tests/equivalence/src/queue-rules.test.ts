@@ -1309,3 +1309,179 @@ describe('Q23 (docs/LOOK_PLAN.md section 56): the first batch of new cards, deal
     expect(deckOf(fresh(ORIGINAL, { pool }))).not.toContain('MERS');
   });
 });
+
+describe('Q24 (docs/LOOK_PLAN.md section 57): the Gut, an organ fed straight from the Gut way in', () => {
+  // The second organ beyond today's seven, built as the Skin was: in a game only when the pool names
+  // it; a germ that comes for it by the Gut lands on its branch and never passes the blood; while it
+  // is damaged such germs start one step further in; and on Hard a damaged Gut may let one more
+  // infection in, and says so. The gut diseases go to it where it is in play, and a real row
+  // overrules the organ a card is forced to. Both engines agree byte for byte.
+  const ALL_DISEASES = port.DECK_MASTER.map((c) => c.dz);
+  const FULL = { diseases: ALL_DISEASES, organs: [...BODY_TODAY, 'skin', 'gut'] };
+  const GUT_ONLY = { diseases: ALL_DISEASES, organs: [...BODY_TODAY, 'gut'] };
+  const card = (dz: string): Raw => {
+    const c = port.DECK_MASTER.find((x) => x.dz === dz);
+    if (!c) throw new Error(`there is no card "${dz}": this test is aimed at nothing`);
+    return { ...c };
+  };
+  type Inv = { zone: string; organ: string | null; step: number; forced: string | null };
+  const fresh = (E: Engine, cfg: Raw, diff = 'normal'): Game =>
+    E.newGame({ difficulty: diff, ...cfg }) as Game;
+  const hurt = (g: Game, organ: string): void => {
+    const o = (g['organs'] as unknown as Record<string, { hp: number }>)[organ];
+    if (!o) throw new Error(`the ${organ} is not in this game`);
+    o.hp = 2;
+  };
+  const place = (E: Engine, g: Game, c: Raw): Inv => E.makeInvader(g, c) as unknown as Inv;
+  const GUT_LEN = port.ROUTES.gut.len;
+
+  it('is in a game only when the pool names it, with its integrity, branch and resident', () => {
+    for (const [name, E] of ENGINES) {
+      const g = fresh(E, { pool: FULL });
+      expect(g['organList'], name).toEqual([...BODY_TODAY, 'skin', 'gut']);
+      expect((g['organs'] as unknown as Record<string, unknown>)['gut'], name).toMatchObject({
+        hp: 3,
+        max: 3,
+      });
+      expect((g['residents'] as unknown as Record<string, unknown>)['gut'], name).toBeTruthy();
+      expect(
+        fresh(E, {})['organList'],
+        `${name}: THE GUT IS IN A GAME NO POOL NAMED IT IN`,
+      ).not.toContain('gut');
+      expect(fresh(E, { pool: GUT_ONLY })['organList'], name).toEqual([...BODY_TODAY, 'gut']);
+    }
+    expect(port.ORGANS.gut.branch).toBe(3);
+  });
+
+  it('a gut disease lands on the Gut when it is in play, and walks its route when it is not', () => {
+    for (const dz of [
+      'Cholera',
+      'Dysentery',
+      'Food poisoning',
+      'Rotavirus',
+      'Norovirus',
+      'Giardia',
+      'Stomach ulcer (H. pylori)',
+      'Typhoid',
+    ])
+      for (const [name, E] of ENGINES) {
+        expect(
+          place(E, fresh(E, { pool: FULL }), card(dz)),
+          `${name}: ${dz.toUpperCase()} PASSED THROUGH THE BLOOD WITH THE GUT IN PLAY`,
+        ).toMatchObject({ zone: 'branch', organ: 'gut', step: 3 });
+        expect(place(E, fresh(E, {}), card(dz)), `${name}: ${dz}`).toMatchObject({
+          zone: 'route',
+          step: GUT_LEN,
+        });
+      }
+  });
+
+  it("a card's real organs overrule the organ it is forced to: Amoebiasis", () => {
+    for (const [name, E] of ENGINES) {
+      expect(
+        place(E, fresh(E, { pool: FULL }), card('Amoebiasis')),
+        `${name}: AMOEBIASIS WAS STILL FORCED TO THE LIVER WITH THE GUT IN PLAY`,
+      ).toMatchObject({ zone: 'branch', organ: 'gut', step: 3, forced: null });
+      // On today's board it is forced to the liver, as it always was.
+      expect(place(E, fresh(E, {}), card('Amoebiasis')), name).toMatchObject({
+        zone: 'route',
+        forced: 'liver',
+      });
+    }
+  });
+
+  it('a worm for the Gut starts on its branch: Whipworm', () => {
+    for (const [name, E] of ENGINES)
+      for (let i = 0; i < 10; i += 1) {
+        expect(
+          place(E, fresh(E, { pool: FULL }, 'hard'), card('Whipworm')),
+          `${name}: WHIPWORM WENT TO ITS STAND-IN WITH THE GUT IN PLAY`,
+        ).toMatchObject({ zone: 'branch', organ: 'gut' });
+        expect(place(E, fresh(E, {}, 'hard'), card('Whipworm')).organ, name).toBe('marrow');
+      }
+  });
+
+  it('a disease the gut is only the door for keeps its organ', () => {
+    for (const dz of ['Polio', 'Hepatitis A', 'Listeria'])
+      for (const [name, E] of ENGINES)
+        expect(place(E, fresh(E, { pool: FULL }), card(dz)), `${name}: ${dz}`).toMatchObject({
+          zone: 'route',
+          step: GUT_LEN,
+        });
+  });
+
+  it('while the Gut is damaged, germs by the Gut start one step further in, and no other', () => {
+    for (const [name, E] of ENGINES) {
+      const g = fresh(E, { pool: FULL });
+      hurt(g, 'gut');
+      expect(
+        place(E, g, card('Cholera')),
+        `${name}: A DAMAGED GUT LET NOTHING IN FURTHER`,
+      ).toMatchObject({ zone: 'branch', organ: 'gut', step: 2 });
+      expect(place(E, g, card('Polio')), name).toMatchObject({ zone: 'route', step: GUT_LEN - 1 });
+      expect(place(E, g, card('Influenza')), name).toMatchObject({
+        step: port.ROUTES.nose.len,
+      });
+    }
+  });
+
+  function play(
+    E: Engine,
+    seed: number,
+    diff: string,
+    broken: string[],
+    pool: Raw = FULL,
+  ): { states: string[]; log: string } {
+    installRng(seed);
+    try {
+      const g = fresh(E, { pool }, diff);
+      for (const o of broken) hurt(g, o);
+      const states = [JSON.stringify(normalise(g))];
+      for (let t = 0; t < 4 && !g['lost'] && !g['won']; t += 1)
+        for (const action of ['draw', 'beginCommand', 'endCommand']) {
+          expect(E.applyAction(g, { action } as never)).toMatchObject({ ok: true });
+          states.push(JSON.stringify(normalise(g)));
+        }
+      return { states, log: JSON.stringify(g['log']) };
+    } finally {
+      restoreRng();
+    }
+  }
+  const GUT_EXTRA = 'The damaged gut lets one more infection in.';
+  const SKIN_EXTRA = 'The broken skin lets one more infection in.';
+  const SEEDS30 = Array.from({ length: 30 }, (_, i) => i + 1);
+
+  it('on Hard a damaged Gut lets one more infection in, on a roll, and says so; never on Normal or Easy', () => {
+    const P = port as unknown as Engine;
+    const hard = SEEDS30.filter((s) =>
+      play(P, s, 'hard', ['gut'], GUT_ONLY).log.includes(GUT_EXTRA),
+    );
+    expect(hard.length, 'A DAMAGED GUT NEVER LET ONE MORE IN ON HARD').toBeGreaterThan(0);
+    expect(hard.length).toBeLessThan(SEEDS30.length);
+    for (const s of SEEDS30)
+      expect(play(P, s, 'hard', ['gut'], GUT_ONLY).log, 'THE GUT SPOKE AS THE SKIN').not.toContain(
+        SKIN_EXTRA,
+      );
+    for (const diff of ['normal', 'training'])
+      for (const s of SEEDS30.slice(0, 10))
+        expect(play(P, s, diff, ['gut'], GUT_ONLY).log, diff).not.toContain(GUT_EXTRA);
+  });
+
+  it('the two engines hold the same game with the Gut after every action of it, byte for byte', () => {
+    for (const diff of ['training', 'normal', 'hard'])
+      for (const seed of SEEDS)
+        for (const broken of [[], ['gut'], ['skin', 'gut']]) {
+          const [a, b] = ENGINES.map(([, E]) => play(E, seed, diff, broken));
+          expect(a?.states.length).toBeGreaterThan(3);
+          expect(a?.states, `${diff}, seed ${String(seed)}, broken ${broken.join('+')}`).toEqual(
+            b?.states,
+          );
+        }
+  });
+
+  it('CONTROL: the original, untouched, has no Gut, and Cholera walks its route', () => {
+    const g = fresh(ORIGINAL, { pool: FULL });
+    expect(g['organList']).not.toContain('gut');
+    expect(place(ORIGINAL, g, card('Cholera'))).toMatchObject({ zone: 'route', step: GUT_LEN });
+  });
+});

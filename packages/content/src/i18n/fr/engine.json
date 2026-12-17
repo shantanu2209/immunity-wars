@@ -100,6 +100,7 @@
   "actions.struckTheForLeft": "<b>{cname}</b> a frappé {disease} pour {dmg}. Il reste {hp}/{maxhp}.",
   "actions.theBloodRouteHasNoLymphatic": "La voie Sang n'a AUCUN lien lymphatique : une aiguille va directement dans la circulation sanguine, sans passer du tout par les tissus. C'est exactement pour cela qu'elle est si dangereuse.",
   "actions.theBrokenSkinLetsOneMore": "La peau abîmée laisse entrer une infection de plus.",
+  "actions.theDamagedGutLetsOneMore": "L'intestin abîmé laisse entrer une infection de plus.",
   "actions.theCaptainSApIsAlready": "Les AP du capitaine sont déjà la réserve non distribuée.",
   "actions.theEosinophilAlreadyDegranulatedItIs": "L'Éosinophile a déjà dégranulé : il se régénère.",
   "actions.theEosinophilIsRegeneratingAndCannot": "L'Éosinophile se régénère et ne peut pas encore agir.",

@@ -59,23 +59,23 @@ because it is an engine change that deliberately re-baselines the corpus.
 
 Neither multiplayer nor bot-conditional. This is the honest remaining gap.
 
-- `schema.ts:412` `if (master.has(card.dz)) {`
-- `schema.ts:419` `if (card.novel || !(card.dz in p.TROPISM)) {`
-- `schema.ts:690` `if (!carded.includes(c)) {`
-- `schema.ts:699` `if (!cells.includes(c)) {`
-- `schema.ts:715` `if (!placed.includes(o)) {`
-- `schema.ts:747` `if (!placedRoutes.includes(r)) {`
-- `actions.ts:201` `if (g.phase !== 'command') return err('Not in command.');`
-- `actions.ts:272` `if (!c) return err('B-Cell is stationary.');`
-- `actions.ts:302` `if (!c) return err('B-Cell is stationary.');`
-- `actions.ts:351` `if (apNow(g) < 1) return err('No Action Points.');`
-- `actions.ts:387` `if (g.memory[dz]) return err('You are already immune to that.');`
-- `actions.ts:389` `if (apNow(g) < 1) return err('No Action Points.');`
-- `actions.ts:503` `if (apNow(g) < 1) return err('No Action Points.');`
-- `actions.ts:533` `if (!['macrophage', 'eosinophil'].includes(ck as string)) {`
-- `actions.ts:657` `if (!iv) return err('No such pathogen.');`
-- `actions.ts:662` `if (!attackable(iv)) return err('Cannot reach it in the bloodstream yet.');`
-- `actions.ts:665` `if (apNow(g) < MEMORY_RESPONSE_AP_HARD)`
+- `schema.ts:413` `if (master.has(card.dz)) {`
+- `schema.ts:420` `if (card.novel || !(card.dz in p.TROPISM)) {`
+- `schema.ts:691` `if (!carded.includes(c)) {`
+- `schema.ts:700` `if (!cells.includes(c)) {`
+- `schema.ts:716` `if (!placed.includes(o)) {`
+- `schema.ts:748` `if (!placedRoutes.includes(r)) {`
+- `actions.ts:202` `if (g.phase !== 'command') return err('Not in command.');`
+- `actions.ts:273` `if (!c) return err('B-Cell is stationary.');`
+- `actions.ts:303` `if (!c) return err('B-Cell is stationary.');`
+- `actions.ts:352` `if (apNow(g) < 1) return err('No Action Points.');`
+- `actions.ts:388` `if (g.memory[dz]) return err('You are already immune to that.');`
+- `actions.ts:390` `if (apNow(g) < 1) return err('No Action Points.');`
+- `actions.ts:504` `if (apNow(g) < 1) return err('No Action Points.');`
+- `actions.ts:534` `if (!['macrophage', 'eosinophil'].includes(ck as string)) {`
+- `actions.ts:658` `if (!iv) return err('No such pathogen.');`
+- `actions.ts:663` `if (!attackable(iv)) return err('Cannot reach it in the bloodstream yet.');`
+- `actions.ts:666` `if (apNow(g) < MEMORY_RESPONSE_AP_HARD)`
 - `construct.ts:188` `default:`
 - `construct.ts:150` `if (!g.deck.length) g.deck = shuffle(g.discard.splice(0));`
 - `effects.ts:65` `if (/Cellulitis/.test(iv.disease) && by === 'antibody') s2.strepKilledByAntibody = true;`

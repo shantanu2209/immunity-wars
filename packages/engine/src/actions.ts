@@ -55,6 +55,7 @@ import {
   rateForFam,
   residentEatable,
   barrierBroken,
+  damaged,
   spawnCount,
   samePlace,
   snipeTargets,
@@ -838,7 +839,9 @@ function actionDraw(g: GameState, a: Action): ActionResult {
     d6() === 1
   ) {
     nSpawn += 1;
-    pushLog(g, `The broken skin lets one more infection in.`, 'bad');
+    // Which barrier let it in (queue Q24): the Skin when it is damaged, and otherwise the Gut.
+    if (damaged(g, 'skin')) pushLog(g, `The broken skin lets one more infection in.`, 'bad');
+    else pushLog(g, `The damaged gut lets one more infection in.`, 'bad');
   }
   if (g.turn > g.maxTurn) nSpawn = 0; // after the onslaught window, no NEW infections arrive
 

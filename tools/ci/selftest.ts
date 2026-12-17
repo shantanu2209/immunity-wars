@@ -3228,6 +3228,30 @@ const CONTROLS: readonly Control[] = [
     expect: "IS IN TODAY'S DECK",
   },
   {
+    id: 'queue-q24-real-organs-overrule-forced',
+    why: 'Queue Q24 (docs/LOOK_PLAN.md section 57): a card’s real organs, where they are in play, overrule the organ it is forced to, so Amoebiasis goes to the Gut with the Gut in play. With the port keeping the forced organ always, the queue’s test must FAIL saying Amoebiasis was still forced to the liver.',
+    file: 'packages/engine/src/construct.ts',
+    mutate: (t) =>
+      t.replace(
+        'forced: realOrgans(g, c.dz) ? null : c.forced || null,',
+        'forced: c.forced || null,',
+      ),
+    gate: 'pnpm --filter @immunity-wars/equivalence exec vitest run src/queue-rules.test.ts',
+    expect: 'AMOEBIASIS WAS STILL FORCED TO THE LIVER WITH THE GUT IN PLAY',
+  },
+  {
+    id: 'queue-q24-the-gut-says-it-let-one-in',
+    why: 'Queue Q24: on Hard the extra infection says which barrier let it in. With the port saying the skin whatever was damaged, the queue’s test must FAIL saying a damaged Gut never let one more in on Hard.',
+    file: 'packages/engine/src/actions.ts',
+    mutate: (t) =>
+      t.replace(
+        "else pushLog(g, `The damaged gut lets one more infection in.`, 'bad');",
+        "else pushLog(g, `The broken skin lets one more infection in.`, 'bad');",
+      ),
+    gate: 'pnpm --filter @immunity-wars/equivalence exec vitest run src/queue-rules.test.ts',
+    expect: 'A DAMAGED GUT NEVER LET ONE MORE IN ON HARD',
+  },
+  {
     id: 'queue-q22-a-card-goes-to-its-real-organ',
     why: 'Queue Q22 (docs/LOOK_PLAN.md section 55): a card on a stand-in organ goes to its real organs when every one of them is in play. With the port no longer reading the real row, Ringworm goes to its stand-in with the Skin in play: the queue’s test must FAIL saying so.',
     file: 'packages/engine/src/construct.ts',

@@ -126,6 +126,16 @@
     "Impetigo": ["skin"],
     "Cellulitis": ["skin"],
     "Guinea worm": ["skin"],
-    "Leprosy": ["skin", "brain"]
+    "Leprosy": ["skin", "brain"],
+    "Cholera": ["gut"],
+    "Dysentery": ["gut"],
+    "Food poisoning": ["gut"],
+    "Rotavirus": ["gut"],
+    "Norovirus": ["gut"],
+    "Giardia": ["gut"],
+    "Whipworm": ["gut"],
+    "Stomach ulcer (H. pylori)": ["gut"],
+    "Amoebiasis": ["gut", "liver"],
+    "Typhoid": ["gut", "liver", "spleen"]
   }
 }

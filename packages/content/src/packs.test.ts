@@ -91,17 +91,21 @@ describe('the packs as they ship', () => {
     expect(() => parse(copy<Packs>(packsJson))).not.toThrow();
   });
 
-  it("are the core, free and today's whole game, and Skin, locked and played by no mode offered", () => {
-    expect(PACKS.map((p) => p.id)).toEqual(['core', 'skin', 'diseases1']);
+  it("are the core, free and today's whole game, and Skin and the Gut, locked and played by no mode offered", () => {
+    expect(PACKS.map((p) => p.id)).toEqual(['core', 'skin', 'gut', 'diseases1']);
     expect(PACKS[0]?.access).toBe('free');
     expect(PACKS[1]?.access).toBe('locked');
     expect(PACKS[1]?.brings.organs).toEqual(['skin']);
+    // Queue Q24: the Gut, built as the Skin was.
+    expect(PACKS[2]?.access).toBe('locked');
+    expect(PACKS[2]?.brings.organs).toEqual(['gut']);
     const offered = MODES.filter((m) => m.choose).flatMap((m) => m.packs);
     expect(offered).not.toContain('skin');
+    expect(offered).not.toContain('gut');
     // Queue Q23: the first batch of new cards, free as all science is, and played by no mode
     // offered, so today's game deals today's deck.
-    expect(PACKS[2]?.access).toBe('free');
-    expect(PACKS[2]?.brings.diseases).toEqual(DECK_MORE.map((c) => c.dz));
+    expect(PACKS[3]?.access).toBe('free');
+    expect(PACKS[3]?.brings.diseases).toEqual(DECK_MORE.map((c) => c.dz));
     expect(offered).not.toContain('diseases1');
   });
 
@@ -268,7 +272,7 @@ describe('a pack of its own is accepted (the rules permit, as well as refuse)', 
         'Appendicitis',
       ],
       cells: core(copy<Packs>(packsJson)).brings.cells,
-      organs: [...core(copy<Packs>(packsJson)).brings.organs, 'skin', 'appendix'],
+      organs: [...core(copy<Packs>(packsJson)).brings.organs, 'skin', 'gut', 'appendix'],
       routes: core(copy<Packs>(packsJson)).brings.routes,
       classes: core(copy<Packs>(packsJson)).brings.classes,
       events: core(copy<Packs>(packsJson)).brings.events,
@@ -276,14 +280,14 @@ describe('a pack of its own is accepted (the rules permit, as well as refuse)', 
     };
     const p = copy<Packs>(packsJson);
     const m = copy<Modes>(modesJson);
-    const extra = emptyPack('gut');
+    const extra = emptyPack('appendix');
     extra.brings.diseases = ['Appendicitis'];
     extra.brings.organs = ['appendix'];
     p.PACKS.push(extra);
     m.MODES.push({
-      id: 'gutCampaign',
+      id: 'appendixCampaign',
       kind: 'scenario',
-      packs: ['core', 'gut'],
+      packs: ['core', 'appendix'],
       players: ['alone'],
       choose: true,
     });

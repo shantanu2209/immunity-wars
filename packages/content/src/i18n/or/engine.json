@@ -100,6 +100,7 @@
   "actions.struckTheForLeft": "<b>{cname}</b> {disease}କୁ {dmg} ଆଘାତ କଲା: {hp}/{maxhp} ବାକି।",
   "actions.theBloodRouteHasNoLymphatic": "ରକ୍ତ ପଥର କୌଣସି ଲସିକା ସଂଯୋଗ ନାହିଁ: ଛୁଞ୍ଚି ଟିସୁକୁ ପୂରା ଏଡ଼ାଇ ସିଧା ରକ୍ତସ୍ରୋତରେ ପଶେ। ଠିକ୍ ଏଥିପାଇଁ ଏହା ଏତେ ବିପଜ୍ଜନକ।",
   "actions.theBrokenSkinLetsOneMore": "କ୍ଷତିଗ୍ରସ୍ତ ଚର୍ମ ଆଉ ଗୋଟିଏ ସଂକ୍ରମଣକୁ ଭିତରକୁ ଆସିବାକୁ ଦିଏ।",
+  "actions.theDamagedGutLetsOneMore": "କ୍ଷତିଗ୍ରସ୍ତ ଅନ୍ତନଳୀ ଆଉ ଗୋଟିଏ ସଂକ୍ରମଣକୁ ଭିତରକୁ ଆସିବାକୁ ଦିଏ।",
   "actions.theCaptainSApIsAlready": "ଅଧିନାୟକଙ୍କ AP ପୂର୍ବରୁ ଅବଣ୍ଟିତ ପୁଞ୍ଜି।",
   "actions.theEosinophilAlreadyDegranulatedItIs": "ଇଓସିନୋଫିଲ ପୂର୍ବରୁ ଦାନା ଛାଡ଼ିସାରିଛି: ଏହା ପୁଣି ତିଆରି ହେଉଛି।",
   "actions.theEosinophilIsRegeneratingAndCannot": "ଇଓସିନୋଫିଲ ପୁଣି ତିଆରି ହେଉଛି ଏବଂ ଏବେ କାମ କରିପାରିବ ନାହିଁ।",

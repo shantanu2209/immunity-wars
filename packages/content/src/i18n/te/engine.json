@@ -100,6 +100,7 @@
   "actions.struckTheForLeft": "<b>{cname}</b> {disease} ను {dmg} దెబ్బ కొట్టింది: {hp}/{maxhp} మిగిలింది.",
   "actions.theBloodRouteHasNoLymphatic": "రక్తం దారికి శోషరస అనుసంధానం లేదు: సూది కణజాలాలను పూర్తిగా దాటి నేరుగా రక్తప్రవాహంలోకి వెళ్తుంది. అది అంత ప్రమాదకరం కావడానికి సరిగ్గా అదే కారణం.",
   "actions.theBrokenSkinLetsOneMore": "దెబ్బతిన్న చర్మం మరో సంక్రమణను లోపలికి రానిస్తుంది.",
+  "actions.theDamagedGutLetsOneMore": "దెబ్బతిన్న పేగు మరో సంక్రమణను లోపలికి రానిస్తుంది.",
   "actions.theCaptainSApIsAlready": "కెప్టెన్ AP ఇప్పటికే పంచని నిల్వలోనే ఉంది.",
   "actions.theEosinophilAlreadyDegranulatedItIs": "ఇయోసినోఫిల్ ఇప్పటికే కణికలు విడుదల చేసింది: అది కోలుకుంటోంది.",
   "actions.theEosinophilIsRegeneratingAndCannot": "ఇయోసినోఫిల్ కోలుకుంటోంది, ఇంకా పనిచేయలేదు.",
