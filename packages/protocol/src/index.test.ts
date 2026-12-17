@@ -29,6 +29,8 @@ const CLIENT: readonly ClientMessage[] = [
   { kind: 'assignSeat', seat: 'nk', to: 2 },
   { kind: 'assignSeat', seat: 'nk', to: null },
   { kind: 'start', difficulty: 'training' },
+  // The way to play (section 52): absent is the standard game, so both spellings travel.
+  { kind: 'start', difficulty: 'hard', mode: 'standard' },
   { kind: 'action', id: 7, action: { action: 'move', cell: 'neutrophil', to: 3 } },
   { kind: 'say', message: 'wait' },
 ];
@@ -156,6 +158,9 @@ describe('a malformed message is refused as malformed', () => {
       { kind: 'claimSeat', seat: 'pancreas' },
       { kind: 'join', code: 'ABC123', ref: 'p', name: '   ' },
       { kind: 'start', difficulty: 'impossible' },
+      // A mode is an id, not a sentence or a payload.
+      { kind: 'start', difficulty: 'training', mode: 'Drop table' },
+      { kind: 'start', difficulty: 'training', mode: 'x'.repeat(33) },
     ]) {
       const d = decodeClient(withHeader(PROTOCOL_VERSION, RULES_VERSION, body));
       expect(!d.ok && d.refusal.refused, JSON.stringify(body)).toBe('malformed');

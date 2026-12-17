@@ -89,6 +89,11 @@ export interface RoomState {
    * action, a committing one of their own included, ends it.
    */
   readonly undoRun: UndoRun | null;
+  /**
+   * The way this room plays, chosen by the captain at the start and kept for a rematch, or null
+   * before the first start (docs/LOOK_PLAN.md section 52). The captain's unlock covers the table.
+   */
+  readonly mode: string | null;
 }
 
 /** One member's moves at the end of the table's actions, which an undo may take back. */
@@ -130,7 +135,13 @@ export type Inbound =
        */
       readonly to: number | null;
     }
-  | { readonly kind: 'start'; readonly ref: string; readonly difficulty: string }
+  | {
+      readonly kind: 'start';
+      readonly ref: string;
+      readonly difficulty: string;
+      /** The way to play, from the content's modes; absent is the standard game (section 52). */
+      readonly mode?: string;
+    }
   /** Another game in the same room, once a game has ended: the captain's (protocol v5). */
   | { readonly kind: 'rematch'; readonly ref: string }
   /** One of the table's fixed messages, by id (protocol v3). */

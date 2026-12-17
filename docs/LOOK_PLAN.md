@@ -4889,3 +4889,23 @@ four foundations: packs and modes, scenarios, an unlock layer, and a room that c
   is shown only once a locked mode exists.
 - **Controls, each fired:** `unlock-locked-pack-needs-the-record`, `mode-screen-locked-cannot-be-pressed`.
 - **Nothing a player sees changed. Not deployed.**
+
+### Built: a room carries its mode (the fourth)
+
+| What | Where |
+|---|---|
+| **The captain's start may name a mode.** Absent is the standard game, so every app already on a phone starts exactly as before | `start` in `packages/protocol/src/messages.ts`; `RelaySession.start` sends a mode only when it is not the standard game |
+| **The room plays only a mode the content has,** offered to a table, of a kind the room builds: today only the standard game. Anything else is refused with `noSuchMode`, before anyone's seat is looked at | `step` in `packages/room/src/room.ts` |
+| **Every player is told the mode and the packs it plays,** in the room as each sees it, once the game has started; a rematch keeps it | `project` in the same file; `RoomProjectionSchema` |
+| **The captain's unlock covers the table.** The room keeps nobody's record of what is unlocked: the captain's app asks its own device before it sends, and the others play what the room was started with | |
+
+- **No protocol version moved.** The field is optional both ways: a relay from before this ignores
+  a mode, and an app from before ignores the room's. **What that leaves, said plainly:** an older
+  relay, sent a mode other than the standard game, plays the standard game without a word. There
+  is no other mode to send yet; when there is, the app reads the room's mode back and the relay is
+  deployed first.
+- **Seen, end to end,** by the relay's own test: two players on a real relay over a socket, the
+  captain naming none, and both told `standard` and `core`.
+- **Control added, and fired:** `room-refuses-a-mode-it-cannot-play`.
+- **The relay and the app go together when deployed,** as for any change to the room. **Nothing a
+  player sees changed. Not deployed.**
