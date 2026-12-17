@@ -99,6 +99,7 @@
   "actions.strikeIsForWormsAndProtozoan": "الضرب مخصص للديدان والطفيليات الأوالي: أهداف EUK الأكبر من أن تُبتلع ببساطة.",
   "actions.struckTheForLeft": "<b>{cname}</b> ضربت {disease} بضرر {dmg}: بقي {hp}/{maxhp}.",
   "actions.theBloodRouteHasNoLymphatic": "مسار الدم ليس له أي وصلة لمفية: الإبرة تدخل مباشرة إلى مجرى الدم، متجاوزة الأنسجة كليًا. ولهذا بالضبط هو خطير جدًا.",
+  "actions.theBrokenSkinLetsOneMore": "الجلد المتضرر يسمح بدخول عدوى إضافية.",
   "actions.theCaptainSApIsAlready": "نقاط AP الخاصة بالقائد هي أصلًا الرصيد غير الموزّع.",
   "actions.theEosinophilAlreadyDegranulatedItIs": "أطلقت الحمضة حبيباتها بالفعل: إنها تتجدد.",
   "actions.theEosinophilIsRegeneratingAndCannot": "الحمضة تتجدد ولا تستطيع التصرف بعد.",

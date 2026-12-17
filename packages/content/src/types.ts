@@ -16,7 +16,8 @@
  * rather than a runtime surprise.
  */
 
-export type OrganKey = 'heart' | 'lungs' | 'liver' | 'marrow' | 'brain' | 'spleen' | 'kidneys';
+export type OrganKey =
+  'heart' | 'lungs' | 'liver' | 'marrow' | 'brain' | 'spleen' | 'kidneys' | 'skin';
 
 /** "vital" = the body dies if it fails. "defence" = damaging it weakens the immune system. */
 export type OrganKind = 'vital' | 'defence';
@@ -28,6 +29,8 @@ export interface OrganDef {
   readonly branch: number;
   readonly effect: string;
   readonly bio: string;
+  /** The ways in that feed it straight, with no passage through the blood (queue Q21). */
+  readonly fedBy?: readonly RouteKey[];
 }
 
 export type RouteKey = 'nose' | 'gut' | 'contact' | 'wound' | 'bite' | 'blood';

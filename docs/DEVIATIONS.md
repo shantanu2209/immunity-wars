@@ -1000,6 +1000,57 @@ the two engines hold the same game after every action; a pool that leaves nothin
 same words; and the untouched original deals everything, which is the control. Mutation control
 `queue-q20-pool-limits-the-deal`.
 
+## 21. Skin, the first organ beyond today's seven (queue Q21)
+
+**Legacy behaviour.** The body has seven organs. Every germ, whatever way it comes in, starts at
+the outer end of its route and walks the blood before it reaches an organ's branch.
+
+**Port behaviour.** The same, for every game that is not handed Skin. Skin is an organ of its own,
+health 3, a branch of 3 steps, in a game only when its pool names it, so only in a mode that plays
+the `skin` pack. With Skin in play:
+
+- **Its branch is fed straight from the Contact and Wound ways in.** A germ by Contact or a Wound
+  whose card heads for the Skin starts on the Skin's branch, at its outer step, and never passes
+  through the blood. No die is rolled for it.
+- **While the Skin is damaged, every germ by Contact or a Wound starts one step further in,** in
+  every mode: on its route, or on the Skin's branch, never past step 1.
+- **On Hard, while the Skin is damaged,** one more infection may arrive each turn new infections
+  come: on a roll of 1, with a line in the log.
+- **Its resident is a dermal macrophage.**
+
+**Why.** Shantanu, 17 December 2026 ([`LOOK_PLAN.md`](LOOK_PLAN.md) §54): health 3 and branch 3
+(S1); both penalties, the first in all modes and the second on Hard and up (S2); fed straight from
+Contact and Wound, so skin germs never pass through the blood (S3). The skin is the body's first
+barrier, and broken skin lets germs in faster and deeper, which is why burns so often become
+infected.
+
+**What it does not change.**
+
+- **No game that is not handed Skin:** the corpus hands none, and the seven organs, their order
+  and the dice are what they were. The difficulty's organ sets are unchanged.
+- **No card yet heads for the Skin** in today's deck: the cards on a stand-in organ (Ringworm,
+  Scabies and the rest) move when ruling S4 is built ([`TODO.md`](TODO.md) row 35). Until then a
+  game with Skin in play deals germs that never land on it, and the test hands one its card.
+- **The board does not draw Skin.** A mode offered to a player may not play an organ the board
+  does not draw; the content refuses one when it loads. The one mode that plays Skin is not
+  offered.
+- **Not yet:** a seat for Skin's resident when played together ([`TODO.md`](TODO.md) row 34).
+- **The rules version: it stays 4.3.0,** as for Q13, Q19 and Q20: nothing changes for a game that
+  is not handed Skin. Not yet ruled on its own.
+
+**The oracle.** Made twice, in the port and as six edits to the original in
+`tests/equivalence/src/ruled.ts`.
+
+**Decided by:** Shantanu, 17 December 2026, rulings S1 to S3; the roll of 1 and the resident's name
+are Claude's, not yet ruled.
+**Test:** `tests/equivalence/src/queue-rules.test.ts`, the Q21 cases: Skin is in a game only
+through the pool; a germ for the Skin by Contact lands on its branch, by the nose walks its route;
+a damaged Skin lets Contact and Wound in one step further and the nose not; on Hard one more
+infection arrives in some games and never on Easy or Normal; the two engines hold the same game
+on every difficulty, Skin whole or broken; and the untouched original has no Skin, which is the
+control. Mutation controls `queue-q21-skin-is-fed-from-its-way-in` and
+`queue-q21-broken-skin-lets-in-further`.
+
 ---
 
 *Entries are appended as they are decided, never retroactively edited — if a decision is

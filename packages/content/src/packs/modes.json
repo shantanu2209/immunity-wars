@@ -1,6 +1,6 @@
 {
   "$meta": {
-    "note": "THE MODES (docs/LOOK_PLAN.md section 52): the ways to play. Each plays a set of packs, for players alone, together or both. A mode marked choose is offered on the screen that picks how to play; the guided lesson has its own way in from the title, and is not. A mode's name and line are in the catalogues under mode.<id>."
+    "note": "THE MODES (docs/LOOK_PLAN.md section 52): the ways to play. Each plays a set of packs, for players alone, together or both. A mode marked choose is offered on the screen that picks how to play; the guided lesson has its own way in from the title, and is not. A mode's name and line are in the catalogues under mode.<id>. The full body (section 53) plays the organs a pack adds beyond today's seven, one by one, before the board has a place for them, so it is not offered to choose."
   },
   "MODES": [
     {
@@ -22,6 +22,13 @@
       "kind": "scenario",
       "packs": ["core"],
       "players": ["alone"],
+      "choose": false
+    },
+    {
+      "id": "fullBody",
+      "kind": "standard",
+      "packs": ["core", "skin"],
+      "players": ["alone", "together"],
       "choose": false
     }
   ]

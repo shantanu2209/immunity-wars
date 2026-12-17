@@ -55,6 +55,15 @@
       "branch": 3,
       "effect": "Lose 1 antibody each turn",
       "bio": "Damaged kidneys leak antibodies into the urine. A real cause of secondary immunodeficiency."
+    },
+    "skin": {
+      "name": "Skin",
+      "kind": "defence",
+      "integrity": 3,
+      "branch": 3,
+      "effect": "Germs that enter by Contact or a Wound start one step further in. On Hard, one more infection may arrive",
+      "bio": "The skin is the body's first barrier. Broken or burned skin lets germs in faster and deeper, which is why burns so often become infected.",
+      "fedBy": ["contact", "wound"]
     }
   },
   "ALL_ORGANS": ["heart", "lungs", "liver", "marrow", "brain", "spleen", "kidneys"],
@@ -112,6 +121,7 @@
     "brain": "Microglia",
     "marrow": "Marrow macrophage",
     "spleen": "Splenic macrophage",
-    "kidneys": "Renal macrophage"
+    "kidneys": "Renal macrophage",
+    "skin": "Dermal macrophage"
   }
 }

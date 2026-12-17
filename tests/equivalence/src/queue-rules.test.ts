@@ -13,6 +13,7 @@
  */
 import { describe, expect, it } from 'vitest';
 
+import { ALL_ORGANS as BODY_TODAY } from '@immunity-wars/content';
 import * as port from '@immunity-wars/engine';
 
 import { loadLegacy, loadOriginalLegacy } from './engine.js';
@@ -938,7 +939,8 @@ describe('Q20 (docs/LOOK_PLAN.md section 53): a game may be handed the diseases 
   // plays only the organs it names; both engines agree byte for byte; and a pool that leaves
   // nothing is refused in the same words.
   const ALL_DISEASES = port.DECK_MASTER.map((c) => c.dz);
-  const ALL_ORGANS_HERE = Object.keys(port.ORGANS);
+  // Today's body: the organs a pool of the core names. Skin (queue Q21) is beyond it.
+  const ALL_ORGANS_HERE = [...BODY_TODAY];
   const SOME = {
     diseases: ['Cholera', 'Influenza', 'Whooping cough', 'Candida', 'Malaria'],
     organs: ['lungs', 'heart', 'liver'],
@@ -1017,5 +1019,133 @@ describe('Q20 (docs/LOOK_PLAN.md section 53): a game may be handed the diseases 
 
   it('CONTROL: the original, untouched, is handed the same pool and deals everything all the same', () => {
     expect(deal(ORIGINAL, 1, { pool: SOME }, 0).deck.length).toBeGreaterThan(SOME.diseases.length);
+  });
+});
+
+describe('Q21 (docs/LOOK_PLAN.md section 54): the Skin, an organ fed straight from Contact and a Wound', () => {
+  // The engine's part of the first organ beyond today's seven. It is in a game only when the pool
+  // names it; a germ that comes for it by Contact or a Wound lands on its branch and never passes
+  // the blood; while it is damaged such germs start one step further in; and on Hard a damaged
+  // Skin may let one more infection in. Both engines agree byte for byte.
+  const ALL_DISEASES = port.DECK_MASTER.map((c) => c.dz);
+  const FULL = { diseases: ALL_DISEASES, organs: [...BODY_TODAY, 'skin'] };
+  const CONTACT = port.DECK_MASTER.find((c) => c.lane === 'contact' && c.type !== 'worm');
+  if (!CONTACT)
+    throw new Error('there is no card that comes by Contact: this test is aimed at nothing');
+  const CONTACT_CARD: Raw = { ...CONTACT };
+  const FOR_SKIN: Raw = { ...CONTACT, forced: 'skin' };
+  type Inv = { zone: string; organ: string | null; step: number };
+  const fresh = (E: Engine, cfg: Raw, diff = 'normal'): Game =>
+    E.newGame({ difficulty: diff, ...cfg }) as Game;
+  const hurt = (g: Game): void => {
+    const o = (g['organs'] as unknown as Record<string, { hp: number }>)['skin'];
+    if (!o) throw new Error('the Skin is not in this game');
+    o.hp = 2;
+  };
+  const place = (E: Engine, g: Game, card: Raw): Inv => E.makeInvader(g, card) as unknown as Inv;
+
+  it('is in a game only when the pool names it, after the seven, with its integrity, branch and resident', () => {
+    for (const [name, E] of ENGINES) {
+      const g = fresh(E, { pool: FULL });
+      expect(g['organList'], name).toEqual([...BODY_TODAY, 'skin']);
+      expect((g['organs'] as unknown as Record<string, unknown>)['skin'], name).toMatchObject({
+        hp: 3,
+        max: 3,
+      });
+      expect((g['residents'] as unknown as Record<string, unknown>)['skin'], name).toBeTruthy();
+      expect(
+        fresh(E, {})['organList'],
+        `${name}: THE SKIN IS IN A GAME NO POOL NAMED IT IN`,
+      ).not.toContain('skin');
+      expect(port.ORGANS.skin.branch).toBe(3);
+    }
+  });
+
+  it('a germ for the Skin by Contact lands on its branch; by another way in it walks the route', () => {
+    for (const [name, E] of ENGINES) {
+      const g = fresh(E, { pool: FULL });
+      expect(
+        place(E, g, FOR_SKIN),
+        `${name}: A GERM FOR THE SKIN PASSED THROUGH THE BLOOD`,
+      ).toMatchObject({
+        zone: 'branch',
+        organ: 'skin',
+        step: 3,
+      });
+      expect(place(E, g, { ...FOR_SKIN, lane: 'nose' }), name).toMatchObject({
+        zone: 'route',
+        step: 5,
+      });
+      expect(place(E, g, CONTACT_CARD), name).toMatchObject({ zone: 'route', step: 5 });
+      // With no Skin in the game the same card walks its route, as it always did.
+      expect(place(E, fresh(E, {}), FOR_SKIN), name).toMatchObject({ zone: 'route', step: 5 });
+    }
+  });
+
+  it('while the Skin is damaged, germs by Contact or a Wound start one step further in, and no other', () => {
+    for (const [name, E] of ENGINES) {
+      const g = fresh(E, { pool: FULL });
+      hurt(g);
+      expect(place(E, g, FOR_SKIN), `${name}: A BROKEN SKIN LET NOTHING IN FURTHER`).toMatchObject({
+        zone: 'branch',
+        step: 2,
+      });
+      expect(place(E, g, CONTACT_CARD), name).toMatchObject({ zone: 'route', step: 4 });
+      expect(place(E, g, { ...CONTACT_CARD, lane: 'wound' }), name).toMatchObject({ step: 4 });
+      expect(place(E, g, { ...CONTACT_CARD, lane: 'nose' }), name).toMatchObject({ step: 5 });
+    }
+  });
+
+  function play(
+    E: Engine,
+    seed: number,
+    diff: string,
+    broken: boolean,
+  ): { states: string[]; log: string } {
+    installRng(seed);
+    try {
+      const g = fresh(E, { pool: FULL }, diff);
+      if (broken) hurt(g);
+      const states = [JSON.stringify(normalise(g))];
+      for (let t = 0; t < 4 && !g['lost'] && !g['won']; t += 1)
+        for (const action of ['draw', 'beginCommand', 'endCommand']) {
+          expect(E.applyAction(g, { action } as never)).toMatchObject({ ok: true });
+          states.push(JSON.stringify(normalise(g)));
+        }
+      return { states, log: JSON.stringify(g['log']) };
+    } finally {
+      restoreRng();
+    }
+  }
+  const EXTRA = 'The broken skin lets one more infection in.';
+  const SKIN_SEEDS = Array.from({ length: 30 }, (_, i) => i + 1);
+
+  it('on Hard a damaged Skin lets one more infection in, on a roll; never on Normal or Easy', () => {
+    const hard = SKIN_SEEDS.filter((s) =>
+      play(port as unknown as Engine, s, 'hard', true).log.includes(EXTRA),
+    );
+    expect(hard.length, 'A BROKEN SKIN NEVER LET ONE MORE IN ON HARD').toBeGreaterThan(0);
+    expect(hard.length).toBeLessThan(SKIN_SEEDS.length);
+    for (const diff of ['normal', 'training'])
+      for (const s of SKIN_SEEDS.slice(0, 10))
+        expect(play(port as unknown as Engine, s, diff, true).log, diff).not.toContain(EXTRA);
+  });
+
+  it('the two engines hold the same full-body game after every action of it, byte for byte', () => {
+    for (const diff of ['training', 'normal', 'hard'])
+      for (const seed of SEEDS)
+        for (const broken of [false, true]) {
+          const [a, b] = ENGINES.map(([, E]) => play(E, seed, diff, broken));
+          expect(a?.states.length).toBeGreaterThan(3);
+          expect(a?.states, `${diff}, seed ${String(seed)}, broken ${String(broken)}`).toEqual(
+            b?.states,
+          );
+        }
+  });
+
+  it('CONTROL: the original, untouched, has no Skin, and the same card walks its route', () => {
+    const g = fresh(ORIGINAL, { pool: FULL });
+    expect(g['organList']).not.toContain('skin');
+    expect(place(ORIGINAL, g, FOR_SKIN)).toMatchObject({ zone: 'route', step: 5 });
   });
 });

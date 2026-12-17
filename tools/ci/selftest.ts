@@ -3204,6 +3204,23 @@ const CONTROLS: readonly Control[] = [
     expect: 'A DISEASE NOT IN THE POOL CAN BE DEALT',
   },
   {
+    id: 'queue-q21-skin-is-fed-from-its-way-in',
+    why: 'Queue Q21 (docs/LOOK_PLAN.md section 54): a germ that comes for the Skin by Contact or a Wound lands on its branch and never passes the blood. With the port no longer looking for the organ its way in feeds, it walks the route: the queue’s test must FAIL saying a germ for the Skin passed through the blood.',
+    file: 'packages/engine/src/construct.ts',
+    mutate: (t) =>
+      t.replace('surfaceOrgans(g, c.lane).find((o) => declared.includes(o))', 'undefined'),
+    gate: 'pnpm --filter @immunity-wars/equivalence exec vitest run src/queue-rules.test.ts',
+    expect: 'A GERM FOR THE SKIN PASSED THROUGH THE BLOOD',
+  },
+  {
+    id: 'queue-q21-broken-skin-lets-in-further',
+    why: 'Queue Q21: while the Skin is damaged, germs by Contact or a Wound start one step further in. With the port no longer reading the broken barrier, they start where they always did: the queue’s test must FAIL saying a broken skin let nothing in further.',
+    file: 'packages/engine/src/construct.ts',
+    mutate: (t) => t.replace('if (barrierBroken(g, c.lane)) iv.step', 'if (false) iv.step'),
+    gate: 'pnpm --filter @immunity-wars/equivalence exec vitest run src/queue-rules.test.ts',
+    expect: 'A BROKEN SKIN LET NOTHING IN FURTHER',
+  },
+  {
     id: 'queue-q13-a-written-turn-brings-what-is-written',
     why: 'Queue Q13: on a written turn the card is taken by its name and the deck is left alone. With the port no longer taking it by name, as many arrive as were written but they come off the deck: the queue’s test must FAIL saying a written turn did not bring what was written.',
     file: 'packages/engine/src/actions.ts',

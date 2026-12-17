@@ -21,7 +21,7 @@
  * publishes and the rig pins byte for byte.
  */
 export interface RuledChange {
-  /** The queue's number for it, `Q1` to `Q20`. */
+  /** The queue's number for it, `Q1` to `Q21`. */
   readonly queue: string;
   /** What the edit does, in words, for a report that names it. */
   readonly name: string;
@@ -478,5 +478,51 @@ export const RULED: readonly RuledChange[] = [
     find: '      if(!g.drawn) g.drawn={dz:"(no new infection)",__sentinel:true};',
     replace:
       '      if(written && g.written && g.turn>=g.written.length) delete g.written;\n      if(!g.drawn) g.drawn={dz:"(no new infection)",__sentinel:true};',
+  },
+  // Q21, SKIN, THE FIRST ORGAN BEYOND TODAY'S SEVEN, AND IT CHANGES NO GAME THAT DOES NOT PLAY IT
+  // (Shantanu, 17 December 2026; docs/LOOK_PLAN.md §54; docs/DEVIATIONS.md #21): an organ fed straight
+  // from Contact and a Wound, whose damage lets germs in one step further and, on Hard, may let one
+  // more infection in. In a game whose pool names it, and no other. Six places in the original, as
+  // in the port.
+  {
+    queue: 'Q21',
+    name: 'the Skin, an organ fed straight from Contact and a Wound',
+    find: '  kidneys: { name:"Kidneys",     kind:"vital",   integrity:3, branch:3, effect:"Lose 1 antibody each turn",    bio:"Damaged kidneys leak antibodies into the urine — a real cause of secondary immunodeficiency." },\n',
+    replace:
+      '  kidneys: { name:"Kidneys",     kind:"vital",   integrity:3, branch:3, effect:"Lose 1 antibody each turn",    bio:"Damaged kidneys leak antibodies into the urine — a real cause of secondary immunodeficiency." },\n  skin:    { name:"Skin",        kind:"defence", integrity:3, branch:3, effect:"Germs that enter by Contact or a Wound start one step further in. On Hard, one more infection may arrive", bio:"The skin is the body\'s first barrier. Broken or burned skin lets germs in faster and deeper, which is why burns so often become infected.", fedBy:["contact","wound"] },\n',
+  },
+  {
+    queue: 'Q21',
+    name: "the Skin's resident",
+    find: 'kidneys:"Renal macrophage"};',
+    replace: 'kidneys:"Renal macrophage",skin:"Dermal macrophage"};',
+  },
+  {
+    queue: 'Q21',
+    name: "an organ beyond the difficulty's set is in a game only when its pool names it",
+    find: '  const organList = pool?organsFor(diff).filter(o=>pool.organs.includes(o)):organsFor(diff);\n',
+    replace:
+      '  const base=organsFor(diff);\n  const organList = pool?[...base,...Object.keys(ORGANS).filter(o=>!base.includes(o))].filter(o=>pool.organs.includes(o)):base;\n',
+  },
+  {
+    queue: 'Q21',
+    name: 'the organs fed straight from a way in, and a broken barrier',
+    find: 'function kidneyLeak(g){',
+    replace:
+      'function surfaceOrgans(g,lane){ return g.organList.filter(o=>(ORGANS[o].fedBy||[]).includes(lane)); }\nfunction barrierBroken(g,lane){ return g.organList.some(o=>(lane?(ORGANS[o].fedBy||[]).includes(lane):!!ORGANS[o].fedBy) && damaged(g,o)); }\nfunction kidneyLeak(g){',
+  },
+  {
+    queue: 'Q21',
+    name: 'a germ for the Skin by Contact or a Wound lands on it; a broken barrier lets it in one step further',
+    find: '  } else {\n    iv.zone="route"; iv.step=ROUTES[c.lane].len;\n  }\n  return iv;',
+    replace:
+      '  } else {\n    const declared=c.forced?[c.forced]:TROPISM[c.dz];\n    const surface=Array.isArray(declared)?surfaceOrgans(g,c.lane).find(o=>declared.includes(o)):undefined;\n    if(surface){ iv.zone="branch"; iv.organ=surface; iv.step=branchLen(surface); }\n    else { iv.zone="route"; iv.step=ROUTES[c.lane].len; }\n    if(barrierBroken(g,c.lane)) iv.step=Math.max(1,iv.step-1);\n  }\n  return iv;',
+  },
+  {
+    queue: 'Q21',
+    name: 'on Hard a broken barrier may let one more infection in',
+    find: '      let nSpawn=written?written.length:spawnCount(g);\n',
+    replace:
+      '      let nSpawn=written?written.length:spawnCount(g);\n      if(!written && g.difficulty==="hard" && g.turn<=g.maxTurn && barrierBroken(g) && d6()===1){ nSpawn+=1; pushLog(g,`The broken skin lets one more infection in.`,"bad"); }\n',
   },
 ];
