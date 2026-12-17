@@ -41,6 +41,8 @@ import type {
   Flags,
   FrameDef,
   Lesson,
+  ModeDef,
+  PackDef,
   InvaderLabel,
   InvaderType,
   OrganDef,
@@ -54,7 +56,7 @@ import type {
   RouteKey,
 } from './types.js';
 
-import { BoardPackS, GuidePackS, RulesPackS } from './schema.js';
+import { BoardPackS, GuidePackS, PacksAndModesS, RulesPackS } from './schema.js';
 
 import engineI18nEnJson from './i18n/en/engine.json';
 import uiI18nEnJson from './i18n/en/ui.json';
@@ -82,6 +84,8 @@ import derivedJson from './rules/derived.json';
 import cellsJson from './labels/cells.json';
 import labelsJson from './labels/labels.json';
 import lessonJson from './guide/lesson.json';
+import modesJson from './packs/modes.json';
+import packsJson from './packs/packs.json';
 
 /**
  * Assembled, validated, and returned UNCHANGED.
@@ -131,7 +135,13 @@ function parseGuide(): Record<string, unknown> {
   return raw;
 }
 
-const pack = { ...parseRules(), ...parseBoard(), ...parseGuide() };
+/** The packs and the modes (section 52): validated against the tables they share out. */
+function parsePacks(): Record<string, unknown> {
+  PacksAndModesS.parse({ packs: packsJson, modes: modesJson });
+  return { PACKS: packsJson.PACKS, MODES: modesJson.MODES };
+}
+
+const pack = { ...parseRules(), ...parseBoard(), ...parseGuide(), ...parsePacks() };
 
 /**
  * The pack stamp. **Every network message carries `RULES_VERSION`** (P3.2: stamped by the
@@ -311,6 +321,12 @@ export const ANATOMY_HUB = pack['ANATOMY_HUB'] as Point;
 /* --- the guided game --- */
 /** The lesson's turns, written (`docs/LOOK_PLAN.md` §19): what arrives, and what the player is led to. */
 export const LESSON = pack['LESSON'] as Lesson;
+
+/* --- packs and modes (docs/LOOK_PLAN.md section 52) --- */
+/** Every pack: what it brings, and whether it is free or locked. The core pack is today's game. */
+export const PACKS = pack['PACKS'] as readonly PackDef[];
+/** The ways to play, each a set of packs. */
+export const MODES = pack['MODES'] as readonly ModeDef[];
 
 /* --- regions (the phone-size zoom targets) --- */
 export const REGIONS = pack['REGIONS'] as Record<RegionKey, Region>;

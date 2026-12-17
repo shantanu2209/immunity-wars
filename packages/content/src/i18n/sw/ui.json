@@ -830,5 +830,9 @@
   "tutor.tag.medical": "Si ushauri wa kitabibu",
   "tutor.tag.other": "Si kuhusu mchezo",
   "tutor.disclaimer": "Mkufunzi huyu anatumia AI. Majibu yake yanaweza kuwa na makosa: kadi za mchezo ndizo marejeo.",
-  "tutor.privacy": "Maswali yako yanatumwa kwa Anthropic, kampuni inayotengeneza Claude, ili yajibiwe. Hakuna kinachohifadhiwa. Tafadhali usiandike jina lako wala chochote kukuhusu."
+  "tutor.privacy": "Maswali yako yanatumwa kwa Anthropic, kampuni inayotengeneza Claude, ili yajibiwe. Hakuna kinachohifadhiwa. Tafadhali usiandike jina lako wala chochote kukuhusu.",
+  "mode.heading": "Unataka kucheza vipi?",
+  "mode.lead": "Kila njia ya kucheza ina seti yake ya kadi.",
+  "mode.standard.name": "Mchezo kamili",
+  "mode.standard.line": "Linda mwili dhidi ya kila maambukizi, kuanzia zamu ya kwanza hadi ya mwisho."
 }

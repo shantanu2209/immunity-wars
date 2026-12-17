@@ -1,0 +1,21 @@
+{
+  "$meta": {
+    "note": "THE MODES (docs/LOOK_PLAN.md section 52): the ways to play. Each plays a set of packs, for players alone, together or both. A mode marked choose is offered on the screen that picks how to play; the guided lesson has its own way in from the title, and is not. A mode's name and line are in the catalogues under mode.<id>."
+  },
+  "MODES": [
+    {
+      "id": "standard",
+      "kind": "standard",
+      "packs": ["core"],
+      "players": ["alone", "together"],
+      "choose": true
+    },
+    {
+      "id": "lesson",
+      "kind": "lesson",
+      "packs": ["core"],
+      "players": ["alone"],
+      "choose": false
+    }
+  ]
+}

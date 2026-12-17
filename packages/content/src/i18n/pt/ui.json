@@ -830,5 +830,9 @@
   "tutor.tag.medical": "Não é orientação médica",
   "tutor.tag.other": "Não é sobre o jogo",
   "tutor.disclaimer": "Este tutor usa IA. As respostas dele podem estar erradas: as cartas do jogo são a referência.",
-  "tutor.privacy": "Suas perguntas são enviadas à Anthropic, a empresa que faz o Claude, para serem respondidas. Nada é guardado. Por favor, não digite seu nome nem nada sobre você."
+  "tutor.privacy": "Suas perguntas são enviadas à Anthropic, a empresa que faz o Claude, para serem respondidas. Nada é guardado. Por favor, não digite seu nome nem nada sobre você.",
+  "mode.heading": "Como você quer jogar?",
+  "mode.lead": "Cada forma de jogar usa seu próprio conjunto de cartas.",
+  "mode.standard.name": "O jogo completo",
+  "mode.standard.line": "Defenda o corpo de cada infecção, do primeiro turno ao último."
 }

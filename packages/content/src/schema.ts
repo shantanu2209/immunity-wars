@@ -1053,3 +1053,246 @@ export function guidePackSchema(
 }
 
 export const GuidePackS = guidePackSchema();
+
+/* ------------------------------------------------------------------ *
+ * packs and modes (docs/LOOK_PLAN.md section 52)
+ * ------------------------------------------------------------------ */
+
+import diseasesBoardJson from './diseases/diseases.json';
+import packStampJson from './rules/pack.json';
+
+/** The tables whose rows the packs share out. Each key is a list in a pack's `brings`. */
+export interface PackTables {
+  readonly diseases: readonly string[];
+  readonly cells: readonly string[];
+  readonly organs: readonly string[];
+  readonly routes: readonly string[];
+  readonly classes: readonly string[];
+  readonly events: readonly string[];
+  readonly rareEvents: readonly string[];
+}
+
+/**
+ * What the packs must share out between them (section 52): every row of these tables belongs to
+ * exactly one pack. A disease is a card in the deck or an entry in the library, which also holds
+ * what a card releases or turns into (a toxin, a reactivation).
+ */
+const TABLES_FOR_PACKS: PackTables = {
+  diseases: [...new Set([...CARDS_FOR_LESSON, ...Object.keys(diseasesBoardJson.DZINFO)])],
+  cells: CELL_KEYS_FOR_PARITY,
+  organs: boardRulesJson.ALL_ORGANS as readonly string[],
+  routes: boardRulesJson.ROUTE_KEYS as readonly string[],
+  classes: familiesRulesJson.FAM_KEYS as readonly string[],
+  events: EVENTS_FOR_LESSON,
+  rareEvents: Object.keys(eventsRulesJson.RARE),
+};
+
+const SemverS = z.string().regex(/^\d+\.\d+\.\d+$/u, 'a version is three numbers, as 4.3.0');
+const IdS = z
+  .string()
+  .regex(/^[a-z][a-zA-Z0-9]*$/u, 'an id is letters and digits, starting lower case');
+const NamesS = z.array(z.string().min(1));
+
+export const PacksS = z.strictObject({
+  $meta: z.strictObject({ note: z.string() }),
+  /** The mechanics this rules version can play. */
+  MECHANICS: z.array(IdS).min(1),
+  /** The medicines this rules version can play. */
+  MEDICINES: z.array(IdS),
+  PACKS: z
+    .array(
+      z.strictObject({
+        id: IdS,
+        /** Free, or locked until this device has it unlocked (the app's question). */
+        access: z.enum(['free', 'locked']),
+        /** The rules version the pack was written for: refused if newer than this one. */
+        rules: SemverS,
+        /** The packs it stands on: a mode that plays it must play them too. */
+        needs: z.array(IdS),
+        brings: z.strictObject({
+          diseases: NamesS,
+          cells: NamesS,
+          organs: NamesS,
+          routes: NamesS,
+          classes: NamesS,
+          events: NamesS,
+          rareEvents: NamesS,
+          medicines: NamesS,
+          mechanics: NamesS,
+        }),
+      }),
+    )
+    .min(1),
+});
+
+export const ModesS = z.strictObject({
+  $meta: z.strictObject({ note: z.string() }),
+  MODES: z
+    .array(
+      z.strictObject({
+        id: IdS,
+        /** What kind of game it starts. The app knows how to start each kind. */
+        kind: z.enum(['standard', 'lesson', 'scenario']),
+        packs: z.array(IdS).min(1),
+        players: z.array(z.enum(['alone', 'together'])).min(1),
+        /** Offered on the screen that picks how to play. */
+        choose: z.boolean(),
+      }),
+    )
+    .min(1),
+});
+
+/** A version as one number, so two compare: three parts of up to a thousand each. */
+const versionNumber = (v: string): number =>
+  v.split('.').reduce((n, part) => n * 1000 + Number(part), 0);
+const newer = (a: string, b: string): boolean => versionNumber(a) > versionNumber(b);
+
+/**
+ * The packs and the modes, bound to the tables and the rules version they must agree with.
+ * Parameters for the reason `guidePackSchema`'s are: so that each disagreement is reachable from
+ * a test.
+ */
+export function packsSchema(
+  tables: PackTables = TABLES_FOR_PACKS,
+  rulesVersion: string = (packStampJson as { rulesVersion: string }).rulesVersion,
+) {
+  return z.strictObject({ packs: PacksS, modes: ModesS }).superRefine(({ packs, modes }, ctx) => {
+    const ids = new Set<string>();
+    packs.PACKS.forEach((p, i) => {
+      const here = ['packs', 'PACKS', i];
+      if (ids.has(p.id)) {
+        ctx.addIssue({
+          code: 'custom',
+          path: [...here, 'id'],
+          message: `two packs are named "${p.id}"`,
+        });
+      }
+      ids.add(p.id);
+      if (newer(p.rules, rulesVersion)) {
+        ctx.addIssue({
+          code: 'custom',
+          path: [...here, 'rules'],
+          message: `pack "${p.id}" was written for rules ${p.rules}, newer than this game's ${rulesVersion}`,
+        });
+      }
+      p.brings.mechanics.forEach((m, k) => {
+        if (!packs.MECHANICS.includes(m)) {
+          ctx.addIssue({
+            code: 'custom',
+            path: [...here, 'brings', 'mechanics', k],
+            message: `pack "${p.id}" brings the mechanic "${m}", which this rules version cannot play`,
+          });
+        }
+      });
+      p.brings.medicines.forEach((m, k) => {
+        if (!packs.MEDICINES.includes(m)) {
+          ctx.addIssue({
+            code: 'custom',
+            path: [...here, 'brings', 'medicines', k],
+            message: `pack "${p.id}" brings the medicine "${m}", which this rules version cannot play`,
+          });
+        }
+      });
+    });
+    packs.PACKS.forEach((p, i) => {
+      p.needs.forEach((n, k) => {
+        if (!ids.has(n) || n === p.id) {
+          ctx.addIssue({
+            code: 'custom',
+            path: ['packs', 'PACKS', i, 'needs', k],
+            message: `pack "${p.id}" needs "${n}", which is no other pack`,
+          });
+        }
+      });
+    });
+    // Every row of every table belongs to exactly one pack, and a pack brings only rows there are.
+    (Object.keys(tables) as (keyof PackTables)[]).forEach((table) => {
+      const owner = new Map<string, string>();
+      packs.PACKS.forEach((p, i) => {
+        p.brings[table].forEach((row, k) => {
+          const path = ['packs', 'PACKS', i, 'brings', table, k];
+          if (!tables[table].includes(row)) {
+            ctx.addIssue({
+              code: 'custom',
+              path,
+              message: `pack "${p.id}" brings ${table} "${row}", which the game does not have`,
+            });
+          }
+          const before = owner.get(row);
+          if (before !== undefined) {
+            ctx.addIssue({
+              code: 'custom',
+              path,
+              message: `${table} "${row}" is brought by "${before}" and by "${p.id}"`,
+            });
+          }
+          owner.set(row, p.id);
+        });
+      });
+      tables[table].forEach((row) => {
+        if (!owner.has(row)) {
+          ctx.addIssue({
+            code: 'custom',
+            path: ['packs', 'PACKS'],
+            message: `${table} "${row}" belongs to no pack`,
+          });
+        }
+      });
+    });
+    // Every mechanic and medicine the rules version plays is in a pack, once.
+    (['mechanics', 'medicines'] as const).forEach((kind) => {
+      const all = kind === 'mechanics' ? packs.MECHANICS : packs.MEDICINES;
+      all.forEach((m) => {
+        const n = packs.PACKS.filter((p) => p.brings[kind].includes(m)).length;
+        if (n !== 1) {
+          ctx.addIssue({
+            code: 'custom',
+            path: ['packs', 'PACKS'],
+            message: `the ${kind === 'mechanics' ? 'mechanic' : 'medicine'} "${m}" is in ${String(n)} packs, where it must be in one`,
+          });
+        }
+      });
+    });
+    const modeIds = new Set<string>();
+    modes.MODES.forEach((m, i) => {
+      const here = ['modes', 'MODES', i];
+      if (modeIds.has(m.id)) {
+        ctx.addIssue({
+          code: 'custom',
+          path: [...here, 'id'],
+          message: `two modes are named "${m.id}"`,
+        });
+      }
+      modeIds.add(m.id);
+      m.packs.forEach((id, k) => {
+        const p = packs.PACKS.find((x) => x.id === id);
+        if (p === undefined) {
+          ctx.addIssue({
+            code: 'custom',
+            path: [...here, 'packs', k],
+            message: `mode "${m.id}" plays "${id}", which is no pack`,
+          });
+          return;
+        }
+        p.needs.forEach((n) => {
+          if (!m.packs.includes(n)) {
+            ctx.addIssue({
+              code: 'custom',
+              path: [...here, 'packs'],
+              message: `mode "${m.id}" plays "${id}", which needs "${n}", and does not play it`,
+            });
+          }
+        });
+      });
+    });
+    if (!modes.MODES.some((m) => m.choose)) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['modes', 'MODES'],
+        message: 'no mode is offered to choose',
+      });
+    }
+  });
+}
+
+export const PacksAndModesS = packsSchema();
