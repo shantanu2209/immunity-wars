@@ -21,7 +21,7 @@
  * publishes and the rig pins byte for byte.
  */
 export interface RuledChange {
-  /** The queue's number for it, `Q1` to `Q24`. */
+  /** The queue's number for it, `Q1` to `Q25`. */
   readonly queue: string;
   /** What the edit does, in words, for a report that names it. */
   readonly name: string;
@@ -667,5 +667,35 @@ export const RULED: readonly RuledChange[] = [
     find: 'pushLog(g,`The broken skin lets one more infection in.`,"bad");',
     replace:
       'if(damaged(g,"skin")) pushLog(g,`The broken skin lets one more infection in.`,"bad"); else pushLog(g,`The damaged gut lets one more infection in.`,"bad");',
+  },
+  // Q25, THE URINARY AND REPRODUCTIVE TRACT (Shantanu, 17 December 2026; docs/LOOK_PLAN.md §58;
+  // docs/DEVIATIONS.md #25): an organ fed straight from the Contact way in, built as the Gut was;
+  // the sexually transmitted cards' real organs; and the extra infection on Hard names the tract.
+  {
+    queue: 'Q25',
+    name: 'the urinary and reproductive tract, an organ fed straight from Contact',
+    find: 'fedBy:["gut"] },\n',
+    replace:
+      'fedBy:["gut"] },\n  tract:   { name:"Urinary and reproductive tract", kind:"defence", integrity:3, branch:3, effect:"Germs that enter by Contact start one step further in. On Hard, one more infection may arrive", bio:"The lining of the urinary and reproductive tract is a barrier. Once it is inflamed or sore, other germs get through it more easily, which is why one sexually transmitted infection raises the risk of catching another.", fedBy:["contact"] },\n',
+  },
+  {
+    queue: 'Q25',
+    name: "the tract's resident",
+    find: 'gut:"Intestinal macrophage"};',
+    replace: 'gut:"Intestinal macrophage",tract:"Mucosal macrophage"};',
+  },
+  {
+    queue: 'Q25',
+    name: 'where the sexually transmitted cards really go',
+    find: '"Typhoid":["gut","liver","spleen"]};',
+    replace:
+      '"Typhoid":["gut","liver","spleen"],"Gonorrhoea":["tract"],"Chlamydia":["tract"],"Trichomoniasis":["tract"],"Human papillomavirus":["tract"],"Genital herpes":["tract","brain"],"Syphilis":["tract","brain","heart"]};',
+  },
+  {
+    queue: 'Q25',
+    name: 'the extra infection on Hard names the tract',
+    find: 'else pushLog(g,`The damaged gut lets one more infection in.`,"bad");',
+    replace:
+      'else if(damaged(g,"gut")) pushLog(g,`The damaged gut lets one more infection in.`,"bad"); else pushLog(g,`The inflamed tract lets one more infection in.`,"bad");',
   },
 ];

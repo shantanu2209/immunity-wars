@@ -27,7 +27,7 @@
     {
       "id": "fullBody",
       "kind": "standard",
-      "packs": ["core", "skin", "gut", "diseases1"],
+      "packs": ["core", "skin", "gut", "tract", "diseases1"],
       "players": ["alone", "together"],
       "choose": false
     }

@@ -1220,3 +1220,57 @@ one step further and no others; on Hard a damaged Gut lets one more in, in some 
 its own words, and never on Easy or Normal; the two engines hold the same game with the Gut, whole,
 damaged, or damaged with the Skin; and the untouched original has no Gut, which is the control.
 Mutation controls `queue-q24-real-organs-overrule-forced` and `queue-q24-the-gut-says-it-let-one-in`.
+
+## 25. The urinary and reproductive tract, the third organ beyond today's seven (queue Q25)
+
+**Legacy behaviour.** The body has seven organs. The sexually transmitted cards come in by Contact
+and walk to a stand-in organ: the kidneys for Chlamydia and Trichomoniasis, the kidneys and the
+heart for Gonorrhoea, the liver for Human papillomavirus, the brain for Genital herpes, and the
+brain and the heart for Syphilis.
+
+**Port behaviour.** The same, for every game that is not handed the tract. The tract is an organ of
+its own, built as the Gut was (#24): health 3, a branch of 3 steps, in a game only when its pool
+names it, so only in a mode that plays the `tract` pack. With the tract in play:
+
+- **Its branch is fed straight from the Contact way in.** A germ by Contact whose card heads for
+  the tract starts on the tract's branch, at its outer step, and never passes through the blood. A
+  Contact card for the Skin still goes to the Skin.
+- **While the tract is damaged, every germ by Contact starts one step further in,** in every mode.
+  Contact feeds the Skin too, so a damaged Skin or a damaged tract each does this.
+- **On Hard, while the tract is damaged,** one more infection may arrive each turn new infections
+  come, on a roll of 1, one roll whichever barrier is broken. The log names the barrier: the skin
+  if it is damaged, else the gut, else the tract.
+- **Its resident is a mucosal macrophage.**
+- **The sexually transmitted cards go to their real organ** (#22): Gonorrhoea, Chlamydia,
+  Trichomoniasis and Human papillomavirus to the tract; Genital herpes to the tract and the brain;
+  Syphilis to the tract, the brain and the heart. Mumps, Schistosomiasis, Zika and Leptospirosis
+  keep their organs: for them the tract is a complication, not where the disease lives.
+
+**Why.** Shantanu, 17 December 2026 ([`LOOK_PLAN.md`](LOOK_PLAN.md) §58), *"Agree with all of it"*
+to rulings U1 to U5: one organ for the urinary and reproductive tract, fed straight from Contact,
+the Gut's penalties, the cards above, and its resident. An inflamed or sore lining lets other germs
+through more easily, which is why one sexually transmitted infection raises the risk of another.
+
+**What it does not change.**
+
+- **No game that is not handed the tract:** every new real row names it, and the corpus hands no
+  game the tract.
+- **A germ with several real organs that include its door lands on the door,** as for the Gut:
+  Genital herpes and Syphilis start on the tract and reach the brain and the heart no other way yet.
+- **An infection climbing from a damaged tract to the kidneys,** as bladder infections do, is not
+  built: ruled for when bladder infections arrive with the way in from the body's own flora.
+- **The board does not draw the tract,** and no mode a player is offered plays it.
+- **The rules version stays 4.3.0.**
+
+**The oracle.** Made twice, in the port and as four edits to the original in
+`tests/equivalence/src/ruled.ts`.
+
+**Decided by:** Shantanu, 17 December 2026, rulings U1 to U5.
+**Test:** `tests/equivalence/src/queue-rules.test.ts`, the Q25 cases: the tract is in a game only
+through the pool; each of the six cards lands on the tract with it in play and walks its route
+without it; a Contact card for the Skin still goes to the Skin; a damaged tract lets Contact germs
+in one step further and no others; on Hard a damaged tract lets one more in, in some games, in its
+own words, and never on Easy or Normal; the two engines hold the same game with the tract, whole
+and damaged alone or with the Skin or the Gut; and the untouched original has no tract, which is
+the control. Mutation controls `queue-q25-a-tract-card-lands-on-the-tract` and
+`queue-q25-the-tract-says-it-let-one-in`.

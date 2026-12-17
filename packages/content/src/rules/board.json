@@ -73,6 +73,15 @@
       "effect": "Germs that enter by the Gut start one step further in. On Hard, one more infection may arrive",
       "bio": "The gut lining is a barrier. When it is damaged, germs get through faster, and the body's own gut bacteria can leak into the blood, a real cause of sepsis.",
       "fedBy": ["gut"]
+    },
+    "tract": {
+      "name": "Urinary and reproductive tract",
+      "kind": "defence",
+      "integrity": 3,
+      "branch": 3,
+      "effect": "Germs that enter by Contact start one step further in. On Hard, one more infection may arrive",
+      "bio": "The lining of the urinary and reproductive tract is a barrier. Once it is inflamed or sore, other germs get through it more easily, which is why one sexually transmitted infection raises the risk of catching another.",
+      "fedBy": ["contact"]
     }
   },
   "ALL_ORGANS": ["heart", "lungs", "liver", "marrow", "brain", "spleen", "kidneys"],
@@ -132,6 +141,7 @@
     "spleen": "Splenic macrophage",
     "kidneys": "Renal macrophage",
     "skin": "Dermal macrophage",
-    "gut": "Intestinal macrophage"
+    "gut": "Intestinal macrophage",
+    "tract": "Mucosal macrophage"
   }
 }

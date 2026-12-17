@@ -839,9 +839,10 @@ function actionDraw(g: GameState, a: Action): ActionResult {
     d6() === 1
   ) {
     nSpawn += 1;
-    // Which barrier let it in (queue Q24): the Skin when it is damaged, and otherwise the Gut.
+    // Which barrier let it in (queue Q24, Q25): the Skin, the Gut or the tract, the first damaged.
     if (damaged(g, 'skin')) pushLog(g, `The broken skin lets one more infection in.`, 'bad');
-    else pushLog(g, `The damaged gut lets one more infection in.`, 'bad');
+    else if (damaged(g, 'gut')) pushLog(g, `The damaged gut lets one more infection in.`, 'bad');
+    else pushLog(g, `The inflamed tract lets one more infection in.`, 'bad');
   }
   if (g.turn > g.maxTurn) nSpawn = 0; // after the onslaught window, no NEW infections arrive
 

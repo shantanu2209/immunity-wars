@@ -6,7 +6,7 @@ Every branch arm excluded from the coverage denominator, with the rule that excl
 This list exists because a percentage cannot be reviewed and a list can.
 
 **It is a liability, not a convenience.** Everything here is a place the gate has stopped
-looking. It stays short; growth is a warning. The gate fails if it exceeds 204 entries (9.4% of the 2180 raw arms — a ratio, so a
+looking. It stays short; growth is a warning. The gate fails if it exceeds 205 entries (9.4% of the 2182 raw arms — a ratio, so a
 provider changing the arm universe moves the number visibly), or if any entry stops matching,
 or if an excluded arm turns out to be covered after all — which would mean it was never dead.
 
@@ -34,8 +34,8 @@ weaker than a demonstration and is labelled so deliberately.
 - `442` `const held = g.ab[f] ?? 0;`
 - `503` `const put = Math.max(1, Math.min((a.ap as number) || 1, apNow(g)));`
 - `614` `const heldForTag = g.ab[f] ?? 0;`
-- `891` `if (written) c = cardNamed(written[k] ?? '');`
-- `897` `if (!written) c = respectWormCap(g, c ?? undefined); // at most 1 worm a turn, 2 a game`
+- `892` `if (written) c = cardNamed(written[k] ?? '');`
+- `898` `if (!written) c = respectWormCap(g, c ?? undefined); // at most 1 worm a turn, 2 a game`
 
 ### ap.ts
 
@@ -275,7 +275,7 @@ the || fallback is dead by data: RESIDENT_NAME is total over OrganKey (Recall's 
 
 the || fallback is dead by data: RESIDENT_NAME is total over OrganKey. Demonstrated by data scan
 
-### actions.ts:866
+### actions.ts:867
 
 ```
 if (c) {
@@ -283,7 +283,7 @@ if (c) {
 
 the novel-injection find always succeeds: DECK_MASTER contains exactly one novel card. Demonstrated by data scan
 
-### actions.ts:886
+### actions.ts:887
 
 ```
 if (pool.length) {
@@ -291,7 +291,7 @@ if (pool.length) {
 
 pool is empty only when Pathogen X is the ONLY disease ever seen, and turn 1's spawn precedes novelTurn, so a non-X disease is always seen first. Demonstrated over 300 games
 
-### actions.ts:888
+### actions.ts:889
 
 ```
 c = cardNamed(dz ?? '') || null;
@@ -299,7 +299,7 @@ c = cardNamed(dz ?? '') || null;
 
 the || null arm is unreachable: g.seen is only ever written from a drawn card, so every key resolves. Demonstrated over 200 games x 25 turns with no unresolvable key
 
-### actions.ts:888
+### actions.ts:889
 
 ```
 c = cardNamed(dz ?? '') || null;
@@ -307,7 +307,7 @@ c = cardNamed(dz ?? '') || null;
 
 the || null arm is unreachable: g.seen is only ever written from a drawn card, so every key resolves. Demonstrated over 200 games x 25 turns with no unresolvable key
 
-### actions.ts:895
+### actions.ts:896
 
 ```
 if (c) g.discard.push(c as never);
@@ -315,7 +315,7 @@ if (c) g.discard.push(c as never);
 
 conservation: every drawn card is pushed to discard at draw time, so deck and discard cannot both be empty while cards remain drawable — the pop after reshuffle always yields. Demonstrated over 300 games
 
-### actions.ts:907
+### actions.ts:908
 
 ```
 if (c.novel) {

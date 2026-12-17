@@ -101,6 +101,7 @@
   "actions.theBloodRouteHasNoLymphatic": "A via do Sangue NÃO tem ligação linfática: uma agulha vai direto para a corrente sanguínea, pulando os tecidos. É exatamente por isso que ela é tão perigosa.",
   "actions.theBrokenSkinLetsOneMore": "A pele ferida deixa entrar mais uma infecção.",
   "actions.theDamagedGutLetsOneMore": "O intestino ferido deixa entrar mais uma infecção.",
+  "actions.theInflamedTractLetsOneMore": "As vias inflamadas deixam entrar mais uma infecção.",
   "actions.theCaptainSApIsAlready": "Os AP do capitão já são o total sem distribuir.",
   "actions.theEosinophilAlreadyDegranulatedItIs": "O Eosinófilo já degranulou: está se regenerando.",
   "actions.theEosinophilIsRegeneratingAndCannot": "O Eosinófilo está se regenerando e ainda não pode agir.",
