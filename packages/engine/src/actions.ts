@@ -37,7 +37,7 @@ import {
   VACCINE_COST,
 } from '@immunity-wars/content';
 import { apNow, spend, spendAP } from './ap.js';
-import { makeInvader, noteWorm, pushLog, respectWormCap } from './construct.js';
+import { cardNamed, makeInvader, noteWorm, pushLog, respectWormCap } from './construct.js';
 import { cname, killInvader, hurtInvader, placeName, present } from './effects.js';
 import { d6, famOf, shuffle } from './primitives.js';
 import {
@@ -379,7 +379,7 @@ export function applyAction(g: GameState, a: Action): ActionResult {
       // NO VACCINE AGAINST A VENOM (queue Q11; Shantanu, 30 September 2026, on FINDINGS #55's second
       // question, "do whatever is scientifically accurate"): venom acts in minutes, even a remembered
       // response takes days to make antibodies, and no vaccine against one is licensed for people.
-      if (DECK_MASTER.find((x) => x.dz === dz)?.type === 'venom') {
+      if (cardNamed(dz)?.type === 'venom') {
         return err(
           'There is no vaccine against venom: it acts in minutes, and even a remembered response takes days. Only antivenom works.',
         );
@@ -882,10 +882,10 @@ function actionDraw(g: GameState, a: Action): ActionResult {
       const pool = known.filter((dz) => dz !== 'Pathogen X');
       if (pool.length) {
         const dz = pool[Math.floor(Math.random() * pool.length)];
-        c = DECK_MASTER.find((x) => x.dz === dz) || null;
+        c = cardNamed(dz ?? '') || null;
       }
     }
-    if (written) c = DECK_MASTER.find((x) => x.dz === written[k]);
+    if (written) c = cardNamed(written[k] ?? '');
     if (!c) {
       if (!g.deck.length) g.deck = shuffle(g.discard.splice(0));
       c = g.deck.pop() as unknown as Card | undefined;

@@ -13,7 +13,7 @@
  */
 import { describe, expect, it } from 'vitest';
 
-import { ALL_ORGANS as BODY_TODAY } from '@immunity-wars/content';
+import { ALL_ORGANS as BODY_TODAY, DECK_MORE } from '@immunity-wars/content';
 import * as port from '@immunity-wars/engine';
 import * as internal from '@immunity-wars/engine/internal';
 
@@ -1233,5 +1233,79 @@ describe('Q22 (docs/LOOK_PLAN.md section 55): a card goes to its real organ wher
   it('CONTROL: the original, untouched, sends a skin disease to its stand-in even with the Skin named', () => {
     const g = fresh(ORIGINAL, { pool: FULL });
     expect(place(ORIGINAL, g, card('Ringworm'))).toMatchObject({ zone: 'route', step: 5 });
+  });
+});
+
+describe('Q23 (docs/LOOK_PLAN.md section 56): the first batch of new cards, dealt only by their pack', () => {
+  // Ten cards in DECK_MORE, dealt when a game is handed a pool that names them, and found by name
+  // wherever the engine looks a card up. A game handed no pool deals today's deck alone. Both
+  // engines agree byte for byte.
+  const MORE = DECK_MORE.map((c) => c.dz);
+  const TODAY = port.DECK_MASTER.filter((c) => !c.novel).map((c) => c.dz);
+  const fresh = (E: Engine, cfg: Raw, diff = 'normal'): Game =>
+    E.newGame({ difficulty: diff, ...cfg }) as Game;
+  const deckOf = (g: Game): string[] => (g['deck'] as { dz: string }[]).map((c) => c.dz).sort();
+
+  it('a game made of their pack deals the new cards, in both engines alike', () => {
+    const pool = { diseases: [...TODAY, ...MORE], organs: BODY_TODAY };
+    for (const [name, E] of ENGINES) {
+      const deck = deckOf(fresh(E, { pool }));
+      for (const dz of MORE)
+        expect(deck, `${name}: A NEW CARD IS NOT DEALT BY ITS PACK: ${dz}`).toContain(dz);
+    }
+    const [a, b] = ENGINES.map(([, E]) => deckOf(fresh(E, { pool })));
+    expect(a).toEqual(b);
+  });
+
+  it('a game handed no pool deals none of them', () => {
+    for (const [name, E] of ENGINES)
+      for (const diff of ['training', 'normal', 'hard']) {
+        const deck = deckOf(fresh(E, {}, diff));
+        for (const dz of MORE)
+          expect(deck, `${name}, ${diff}: ${dz} IS IN TODAY'S DECK`).not.toContain(dz);
+        expect(deck).toEqual([...TODAY].sort());
+      }
+  });
+
+  it('a new card may be written, placed and forced by name', () => {
+    for (const [name, E] of ENGINES) {
+      const g = fresh(E, { written: [['MERS']], placed: [{ dz: 'Q fever' }] });
+      expect(
+        (g['invaders'] as { disease: string }[]).map((i) => i.disease),
+        name,
+      ).toContain('Q fever');
+      E.applyAction(g, { action: 'draw' } as never);
+      expect(
+        (g['invaders'] as { disease: string }[]).map((i) => i.disease),
+        `${name}: A WRITTEN NEW CARD DID NOT ARRIVE`,
+      ).toContain('MERS');
+    }
+  });
+
+  it("today's game is untouched, byte for byte", () => {
+    for (const diff of ['training', 'normal', 'hard'])
+      for (const seed of SEEDS) {
+        const [a, b] = ENGINES.map(([, E]) => {
+          installRng(seed);
+          try {
+            const g = fresh(E, {}, diff);
+            const states = [JSON.stringify(normalise(g))];
+            for (let t = 0; t < 4 && !g['lost'] && !g['won']; t += 1)
+              for (const action of ['draw', 'beginCommand', 'endCommand']) {
+                E.applyAction(g, { action } as never);
+                states.push(JSON.stringify(normalise(g)));
+              }
+            return states;
+          } finally {
+            restoreRng();
+          }
+        });
+        expect(a, `${diff}, seed ${String(seed)}`).toEqual(b);
+      }
+  });
+
+  it('CONTROL: the original, untouched, deals no new card even when a pool names them', () => {
+    const pool = { diseases: [...TODAY, ...MORE], organs: BODY_TODAY };
+    expect(deckOf(fresh(ORIGINAL, { pool }))).not.toContain('MERS');
   });
 });

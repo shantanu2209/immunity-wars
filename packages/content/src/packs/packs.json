@@ -218,6 +218,34 @@
         "medicines": [],
         "mechanics": ["surfaceEntry"]
       }
+    },
+    {
+      "id": "diseases1",
+      "access": "free",
+      "rules": "4.3.0",
+      "needs": ["core"],
+      "brings": {
+        "diseases": [
+          "Kyasanur forest disease",
+          "Chandipura encephalitis",
+          "MERS",
+          "Human metapneumovirus",
+          "Fifth disease",
+          "Walking pneumonia",
+          "Q fever",
+          "Melioidosis",
+          "Epidemic typhus",
+          "Chinese liver fluke"
+        ],
+        "cells": [],
+        "organs": [],
+        "routes": [],
+        "classes": [],
+        "events": [],
+        "rareEvents": [],
+        "medicines": [],
+        "mechanics": []
+      }
     }
   ]
 }

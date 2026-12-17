@@ -10,7 +10,7 @@
  */
 import { describe, expect, it } from 'vitest';
 
-import { MODES, PACKS } from './index.js';
+import { DECK_MORE, MODES, PACKS } from './index.js';
 import uiEn from './i18n/en/ui.json';
 import modesJson from './packs/modes.json';
 import packsJson from './packs/packs.json';
@@ -92,12 +92,17 @@ describe('the packs as they ship', () => {
   });
 
   it("are the core, free and today's whole game, and Skin, locked and played by no mode offered", () => {
-    expect(PACKS.map((p) => p.id)).toEqual(['core', 'skin']);
+    expect(PACKS.map((p) => p.id)).toEqual(['core', 'skin', 'diseases1']);
     expect(PACKS[0]?.access).toBe('free');
     expect(PACKS[1]?.access).toBe('locked');
     expect(PACKS[1]?.brings.organs).toEqual(['skin']);
     const offered = MODES.filter((m) => m.choose).flatMap((m) => m.packs);
     expect(offered).not.toContain('skin');
+    // Queue Q23: the first batch of new cards, free as all science is, and played by no mode
+    // offered, so today's game deals today's deck.
+    expect(PACKS[2]?.access).toBe('free');
+    expect(PACKS[2]?.brings.diseases).toEqual(DECK_MORE.map((c) => c.dz));
+    expect(offered).not.toContain('diseases1');
   });
 
   it('offer the standard game to choose, alone and together, and the lesson apart', () => {
@@ -258,7 +263,10 @@ describe('the modes', () => {
 describe('a pack of its own is accepted (the rules permit, as well as refuse)', () => {
   it('accepts a locked pack that brings a new organ, a new disease and a mode that plays it', () => {
     const tables: PackTables = {
-      diseases: [...core(copy<Packs>(packsJson)).brings.diseases, 'Appendicitis'],
+      diseases: [
+        ...copy<Packs>(packsJson).PACKS.flatMap((pk) => pk.brings.diseases),
+        'Appendicitis',
+      ],
       cells: core(copy<Packs>(packsJson)).brings.cells,
       organs: [...core(copy<Packs>(packsJson)).brings.organs, 'skin', 'appendix'],
       routes: core(copy<Packs>(packsJson)).brings.routes,

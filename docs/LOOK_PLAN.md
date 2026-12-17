@@ -5027,3 +5027,31 @@ and the content refuses one that does not.
 - **Controls, each fired:** `queue-q22-a-card-goes-to-its-real-organ`,
   `queue-q22-real-row-leaves-todays-board`.
 - **Not deployed.** Nothing a player sees changed.
+
+
+## 56. Built 17 December 2026: the first batch of new cards, in the library and a pack
+
+Item 8 of §53: *"New cards with no rule change, in batches"*, agreed; and item 13, the library
+first.
+
+### Built: queue Q23
+
+[`DEVIATIONS.md`](DEVIATIONS.md) #23 has the whole of it. Ten diseases that need no new rule, each
+one of today's kinds by one of today's ways in to one of today's organs: Kyasanur forest disease,
+Chandipura encephalitis, MERS, Human metapneumovirus, Fifth disease, Walking pneumonia, Q fever,
+Melioidosis, Epidemic typhus and Chinese liver fluke. They are a table of their own, `DECK_MORE`,
+in a free pack `diseases1`, dealt only by the hidden mode `fullBody`; today's deck is unchanged.
+
+| Where | What |
+|---|---|
+| The library | Each of the ten, with its card's five sentences and its fact: the science is free whatever mode deals the cards |
+| The AI tutor | Knows them, as in the library and not yet dealt in the standard game |
+| The catalogues | Their names and library text in all twenty languages, translated by Claude and read by no native speaker |
+| The medical review | Regenerated: 882 claims |
+
+- **Unruled, and his to overrule:** the choice of the ten and their classification; that they are
+  dealt in no game a player is offered yet; rules 4.3.0 kept.
+- **Controls, each fired:** `queue-q23-a-pack-deals-its-cards`,
+  `queue-q23-todays-deck-has-no-new-card`.
+- **Not deployed.** The library's ten new entries are what a player would see.
+

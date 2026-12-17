@@ -98,8 +98,9 @@ const PROSE_TABLES = new Set(['FACT', 'DZINFO', 'BEAT_BY_TYPE']);
  *   relayed by the session working on the pitch: "Yes, all three" (docs/TODO.md row 24).
  *
  * AND A RECORD ADDED BY RULING, which legacy does not have at all: `Anthrax toxin`, which the
- * Anthrax bacterium releases since the same change. It is taken out before its table is compared,
- * and required to be in the pack and absent from legacy.
+ * Anthrax bacterium releases since the same change; and, since queue Q23 (Shantanu, 17 December
+ * 2026: "New cards with no rule change, in batches"), every card in `DECK_MORE`. Each is taken out
+ * before its table is compared, and required to be in the pack and absent from legacy.
  */
 const RULED_VALUES: readonly {
   table: string;
@@ -192,6 +193,11 @@ const RULED_VALUES: readonly {
 const RULED_ADDED: readonly { table: string; key: string }[] = [
   { table: 'DZINFO', key: 'Anthrax toxin' },
   { table: 'DZSTATS', key: 'Anthrax toxin' },
+  // Queue Q23 (17 December 2026): the cards a pack brings beyond today's deck, each with its
+  // library text, its fact and its stats. Legacy has none of them.
+  ...content.DECK_MORE.flatMap((c) =>
+    ['DZINFO', 'DZSTATS', 'FACT'].map((table) => ({ table, key: c.dz })),
+  ),
 ];
 /** A copy of a table without one of its keys. */
 function without(table: unknown, key: string): unknown {

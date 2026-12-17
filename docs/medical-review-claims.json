@@ -1,11 +1,11 @@
 {
-  "generated": "2026-12-06",
+  "generated": "2026-12-17",
   "pack": {
     "packId": "immunity-wars-core",
     "packVersion": "1.6.0",
     "rulesVersion": "4.3.0"
   },
-  "total": 810,
+  "total": 882,
   "parts": [
     {
       "key": "diseases",
@@ -4043,6 +4043,426 @@
           "subject": "Pneumococcal pneumonia",
           "label": "Can infect (game simplification)",
           "text": "In the game, this disease can damage only: Lungs."
+        },
+        {
+          "id": "DISEASE/Kyasanur forest disease/Discovered",
+          "subject": "Kyasanur forest disease",
+          "label": "Discovered",
+          "text": "Found in 1957 in Karnataka's Kyasanur forest, after monkeys there began to die."
+        },
+        {
+          "id": "DISEASE/Kyasanur forest disease/Causes",
+          "subject": "Kyasanur forest disease",
+          "label": "Causes",
+          "text": "Sudden fever, headache and bleeding; some people get a second phase that inflames the brain."
+        },
+        {
+          "id": "DISEASE/Kyasanur forest disease/Found",
+          "subject": "Kyasanur forest disease",
+          "label": "Found",
+          "text": "Forests of the Western Ghats in India, spread by tick bites; also called monkey fever."
+        },
+        {
+          "id": "DISEASE/Kyasanur forest disease/Prevent",
+          "subject": "Kyasanur forest disease",
+          "label": "Prevent",
+          "text": "Avoid tick bites in the forest with long clothes and repellent; better vaccines are being made."
+        },
+        {
+          "id": "DISEASE/Kyasanur forest disease/Treat",
+          "subject": "Kyasanur forest disease",
+          "label": "Treat",
+          "text": "No drug kills the virus; hospital care, fluids and support."
+        },
+        {
+          "id": "DISEASE/Kyasanur forest disease/Fact",
+          "subject": "Kyasanur forest disease",
+          "label": "Card fact",
+          "text": "Dead monkeys in the forest warn villagers that it is near."
+        },
+        {
+          "id": "DISEASE/Kyasanur forest disease/CanInfect",
+          "subject": "Kyasanur forest disease",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Liver, Brain."
+        },
+        {
+          "id": "DISEASE/Chandipura encephalitis/Discovered",
+          "subject": "Chandipura encephalitis",
+          "label": "Discovered",
+          "text": "Virus first found in 1965 in Chandipura, a village in Maharashtra."
+        },
+        {
+          "id": "DISEASE/Chandipura encephalitis/Causes",
+          "subject": "Chandipura encephalitis",
+          "label": "Causes",
+          "text": "High fever, vomiting and fits; it can kill a child within two or three days."
+        },
+        {
+          "id": "DISEASE/Chandipura encephalitis/Found",
+          "subject": "Chandipura encephalitis",
+          "label": "Found",
+          "text": "Central and western India, spread by sandfly bites; children under 15 are most at risk."
+        },
+        {
+          "id": "DISEASE/Chandipura encephalitis/Prevent",
+          "subject": "Chandipura encephalitis",
+          "label": "Prevent",
+          "text": "Keep sandflies out: fill cracks in mud walls, spray insecticide and sleep under nets."
+        },
+        {
+          "id": "DISEASE/Chandipura encephalitis/Treat",
+          "subject": "Chandipura encephalitis",
+          "label": "Treat",
+          "text": "No drug or vaccine yet; fast hospital care saves lives."
+        },
+        {
+          "id": "DISEASE/Chandipura encephalitis/Fact",
+          "subject": "Chandipura encephalitis",
+          "label": "Card fact",
+          "text": "Its 2024 outbreak in Gujarat was India's largest in 20 years."
+        },
+        {
+          "id": "DISEASE/Chandipura encephalitis/CanInfect",
+          "subject": "Chandipura encephalitis",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Brain."
+        },
+        {
+          "id": "DISEASE/MERS/Discovered",
+          "subject": "MERS",
+          "label": "Discovered",
+          "text": "A new coronavirus, found in Saudi Arabia in 2012."
+        },
+        {
+          "id": "DISEASE/MERS/Causes",
+          "subject": "MERS",
+          "label": "Causes",
+          "text": "Fever, cough and breathlessness; severe pneumonia, sometimes kidney failure."
+        },
+        {
+          "id": "DISEASE/MERS/Found",
+          "subject": "MERS",
+          "label": "Found",
+          "text": "The Arabian Peninsula; it passes from camels to people, and between people in hospitals."
+        },
+        {
+          "id": "DISEASE/MERS/Prevent",
+          "subject": "MERS",
+          "label": "Prevent",
+          "text": "Avoid raw camel milk and sick camels; hospitals keep patients apart."
+        },
+        {
+          "id": "DISEASE/MERS/Treat",
+          "subject": "MERS",
+          "label": "Treat",
+          "text": "No drug or vaccine; hospital care for the lungs and kidneys."
+        },
+        {
+          "id": "DISEASE/MERS/Fact",
+          "subject": "MERS",
+          "label": "Card fact",
+          "text": "About one in three people known to have caught it have died."
+        },
+        {
+          "id": "DISEASE/MERS/CanInfect",
+          "subject": "MERS",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Lungs, Kidneys."
+        },
+        {
+          "id": "DISEASE/Human metapneumovirus/Discovered",
+          "subject": "Human metapneumovirus",
+          "label": "Discovered",
+          "text": "Found in the Netherlands in 2001, though it had been infecting people for decades."
+        },
+        {
+          "id": "DISEASE/Human metapneumovirus/Causes",
+          "subject": "Human metapneumovirus",
+          "label": "Causes",
+          "text": "Cough, runny nose and fever; it can cause pneumonia in babies and older people."
+        },
+        {
+          "id": "DISEASE/Human metapneumovirus/Found",
+          "subject": "Human metapneumovirus",
+          "label": "Found",
+          "text": "Worldwide, mostly in late winter and spring."
+        },
+        {
+          "id": "DISEASE/Human metapneumovirus/Prevent",
+          "subject": "Human metapneumovirus",
+          "label": "Prevent",
+          "text": "Wash hands and cover coughs; there is no vaccine yet."
+        },
+        {
+          "id": "DISEASE/Human metapneumovirus/Treat",
+          "subject": "Human metapneumovirus",
+          "label": "Treat",
+          "text": "Rest and fluids; oxygen in hospital if breathing is hard."
+        },
+        {
+          "id": "DISEASE/Human metapneumovirus/Fact",
+          "subject": "Human metapneumovirus",
+          "label": "Card fact",
+          "text": "Nearly every child has caught it by the age of five."
+        },
+        {
+          "id": "DISEASE/Human metapneumovirus/CanInfect",
+          "subject": "Human metapneumovirus",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Lungs."
+        },
+        {
+          "id": "DISEASE/Fifth disease/Discovered",
+          "subject": "Fifth disease",
+          "label": "Discovered",
+          "text": "Parvovirus B19 was found by chance in 1975, in a blood sample labelled B19."
+        },
+        {
+          "id": "DISEASE/Fifth disease/Causes",
+          "subject": "Fifth disease",
+          "label": "Causes",
+          "text": "Bright red cheeks and a lacy rash; it stops the marrow making red blood cells for a while."
+        },
+        {
+          "id": "DISEASE/Fifth disease/Found",
+          "subject": "Fifth disease",
+          "label": "Found",
+          "text": "Worldwide, mostly in school children in late winter and spring."
+        },
+        {
+          "id": "DISEASE/Fifth disease/Prevent",
+          "subject": "Fifth disease",
+          "label": "Prevent",
+          "text": "Wash hands; it can harm an unborn baby, so a pregnant woman who meets it should see a doctor."
+        },
+        {
+          "id": "DISEASE/Fifth disease/Treat",
+          "subject": "Fifth disease",
+          "label": "Treat",
+          "text": "Usually none is needed; a blood transfusion if red cells fall too low."
+        },
+        {
+          "id": "DISEASE/Fifth disease/Fact",
+          "subject": "Fifth disease",
+          "label": "Card fact",
+          "text": "Named because it was fifth on an old list of childhood rashes."
+        },
+        {
+          "id": "DISEASE/Fifth disease/CanInfect",
+          "subject": "Fifth disease",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Bone Marrow."
+        },
+        {
+          "id": "DISEASE/Walking pneumonia/Discovered",
+          "subject": "Walking pneumonia",
+          "label": "Discovered",
+          "text": "Mycoplasma pneumoniae was shown to be a bacterium in 1962."
+        },
+        {
+          "id": "DISEASE/Walking pneumonia/Causes",
+          "subject": "Walking pneumonia",
+          "label": "Causes",
+          "text": "A slow cough, sore throat and tiredness; people are ill but often still walking about."
+        },
+        {
+          "id": "DISEASE/Walking pneumonia/Found",
+          "subject": "Walking pneumonia",
+          "label": "Found",
+          "text": "Worldwide, spreading in schools and families, with outbreaks every few years."
+        },
+        {
+          "id": "DISEASE/Walking pneumonia/Prevent",
+          "subject": "Walking pneumonia",
+          "label": "Prevent",
+          "text": "Cover coughs and wash hands; there is no vaccine."
+        },
+        {
+          "id": "DISEASE/Walking pneumonia/Treat",
+          "subject": "Walking pneumonia",
+          "label": "Treat",
+          "text": "Antibiotics such as azithromycin. Penicillin does not work on it."
+        },
+        {
+          "id": "DISEASE/Walking pneumonia/Fact",
+          "subject": "Walking pneumonia",
+          "label": "Card fact",
+          "text": "It has no cell wall, so penicillin has nothing to attack."
+        },
+        {
+          "id": "DISEASE/Walking pneumonia/CanInfect",
+          "subject": "Walking pneumonia",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Lungs."
+        },
+        {
+          "id": "DISEASE/Q fever/Discovered",
+          "subject": "Q fever",
+          "label": "Discovered",
+          "text": "Named in Australia in 1935; Q stood for query, because its cause was unknown."
+        },
+        {
+          "id": "DISEASE/Q fever/Causes",
+          "subject": "Q fever",
+          "label": "Causes",
+          "text": "Fever, headache, pneumonia or hepatitis; a lasting infection can damage heart valves."
+        },
+        {
+          "id": "DISEASE/Q fever/Found",
+          "subject": "Q fever",
+          "label": "Found",
+          "text": "Worldwide, near cattle, sheep and goats; caught by breathing dust from their birth fluids."
+        },
+        {
+          "id": "DISEASE/Q fever/Prevent",
+          "subject": "Q fever",
+          "label": "Prevent",
+          "text": "Take care around animal births; a vaccine is used in Australia."
+        },
+        {
+          "id": "DISEASE/Q fever/Treat",
+          "subject": "Q fever",
+          "label": "Treat",
+          "text": "Antibiotics, mainly doxycycline; many months of them if the heart is infected."
+        },
+        {
+          "id": "DISEASE/Q fever/Fact",
+          "subject": "Q fever",
+          "label": "Card fact",
+          "text": "Breathing in just one bacterium may be enough to catch it."
+        },
+        {
+          "id": "DISEASE/Q fever/CanInfect",
+          "subject": "Q fever",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Lungs, Liver, Heart."
+        },
+        {
+          "id": "DISEASE/Melioidosis/Discovered",
+          "subject": "Melioidosis",
+          "label": "Discovered",
+          "text": "Described in 1911 in Rangoon, Burma, by Alfred Whitmore and C. S. Krishnaswami."
+        },
+        {
+          "id": "DISEASE/Melioidosis/Causes",
+          "subject": "Melioidosis",
+          "label": "Causes",
+          "text": "Fever, pneumonia and abscesses in the liver and spleen; it can lie hidden for years."
+        },
+        {
+          "id": "DISEASE/Melioidosis/Found",
+          "subject": "Melioidosis",
+          "label": "Found",
+          "text": "Wet soil and water across South and Southeast Asia, India included; cases rise after monsoon rains."
+        },
+        {
+          "id": "DISEASE/Melioidosis/Prevent",
+          "subject": "Melioidosis",
+          "label": "Prevent",
+          "text": "Wear boots and gloves in wet soil, above all if you have diabetes."
+        },
+        {
+          "id": "DISEASE/Melioidosis/Treat",
+          "subject": "Melioidosis",
+          "label": "Treat",
+          "text": "Weeks of strong antibiotics in hospital, then months of tablets."
+        },
+        {
+          "id": "DISEASE/Melioidosis/Fact",
+          "subject": "Melioidosis",
+          "label": "Card fact",
+          "text": "India is thought to have more cases than any other country."
+        },
+        {
+          "id": "DISEASE/Melioidosis/CanInfect",
+          "subject": "Melioidosis",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Lungs, Liver, Spleen."
+        },
+        {
+          "id": "DISEASE/Epidemic typhus/Discovered",
+          "subject": "Epidemic typhus",
+          "label": "Discovered",
+          "text": "Charles Nicolle showed in 1909 that body lice spread it, and won a Nobel Prize."
+        },
+        {
+          "id": "DISEASE/Epidemic typhus/Causes",
+          "subject": "Epidemic typhus",
+          "label": "Causes",
+          "text": "High fever, a rash and confusion; untreated, it can kill."
+        },
+        {
+          "id": "DISEASE/Epidemic typhus/Found",
+          "subject": "Epidemic typhus",
+          "label": "Found",
+          "text": "Cold, crowded places where clothes cannot be washed: wars, prisons and refugee camps."
+        },
+        {
+          "id": "DISEASE/Epidemic typhus/Prevent",
+          "subject": "Epidemic typhus",
+          "label": "Prevent",
+          "text": "Get rid of body lice: wash clothes in hot water; this stops an epidemic."
+        },
+        {
+          "id": "DISEASE/Epidemic typhus/Treat",
+          "subject": "Epidemic typhus",
+          "label": "Treat",
+          "text": "Antibiotics, mainly doxycycline, work fast."
+        },
+        {
+          "id": "DISEASE/Epidemic typhus/Fact",
+          "subject": "Epidemic typhus",
+          "label": "Card fact",
+          "text": "In some wars it killed more soldiers than the fighting did."
+        },
+        {
+          "id": "DISEASE/Epidemic typhus/CanInfect",
+          "subject": "Epidemic typhus",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Brain, Heart."
+        },
+        {
+          "id": "DISEASE/Chinese liver fluke/Discovered",
+          "subject": "Chinese liver fluke",
+          "label": "Discovered",
+          "text": "First found in 1874 in Calcutta, in the bile ducts of a man who had died."
+        },
+        {
+          "id": "DISEASE/Chinese liver fluke/Causes",
+          "subject": "Chinese liver fluke",
+          "label": "Causes",
+          "text": "Lives in the bile ducts for decades; it can block them and lead to bile duct cancer."
+        },
+        {
+          "id": "DISEASE/Chinese liver fluke/Found",
+          "subject": "Chinese liver fluke",
+          "label": "Found",
+          "text": "East Asia, in China, Korea and Vietnam; caught by eating raw or undercooked freshwater fish."
+        },
+        {
+          "id": "DISEASE/Chinese liver fluke/Prevent",
+          "subject": "Chinese liver fluke",
+          "label": "Prevent",
+          "text": "Cook freshwater fish well."
+        },
+        {
+          "id": "DISEASE/Chinese liver fluke/Treat",
+          "subject": "Chinese liver fluke",
+          "label": "Treat",
+          "text": "Praziquantel kills the worms."
+        },
+        {
+          "id": "DISEASE/Chinese liver fluke/Fact",
+          "subject": "Chinese liver fluke",
+          "label": "Card fact",
+          "text": "The WHO's cancer agency lists it as a cause of cancer."
+        },
+        {
+          "id": "DISEASE/Chinese liver fluke/CanInfect",
+          "subject": "Chinese liver fluke",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Liver."
         }
       ]
     },
@@ -4597,6 +5017,12 @@
           "subject": "Renal macrophage",
           "label": "The name we use",
           "text": "The macrophage that lives in the Kidneys is called the Renal macrophage."
+        },
+        {
+          "id": "CELL/resident/skin",
+          "subject": "Dermal macrophage",
+          "label": "The name we use",
+          "text": "The macrophage that lives in the Skin is called the Dermal macrophage."
         }
       ]
     },
@@ -4689,6 +5115,12 @@
           "subject": "Kidneys",
           "label": "How infection reaches it",
           "text": "Damaged kidneys leak antibodies into the urine. A real cause of secondary immunodeficiency."
+        },
+        {
+          "id": "ORGAN/skin",
+          "subject": "Skin",
+          "label": "How infection reaches it",
+          "text": "The skin is the body's first barrier. Broken or burned skin lets germs in faster and deeper, which is why burns so often become infected."
         }
       ]
     },

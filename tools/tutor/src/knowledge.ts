@@ -113,6 +113,10 @@ export function buildKnowledge(): Knowledge {
     'rules/deck.json',
     'DECK_MASTER',
   );
+  const DECK_MORE = table<Array<{ dz: string; type: string; lane: string }>>(
+    'rules/deck.json',
+    'DECK_MORE',
+  );
   const DERIVED = table<Record<string, { from: string; type: string }>>(
     'rules/derived.json',
     'DERIVED',
@@ -155,9 +159,11 @@ export function buildKnowledge(): Knowledge {
     .join('\n');
 
   const deckByName = new Map(DECK.map((card) => [card.dz, card]));
+  const moreByName = new Map(DECK_MORE.map((card) => [card.dz, card]));
   const diseases = Object.entries(DZINFO)
     .map(([name, info]) => {
-      const card = deckByName.get(name);
+      const more = moreByName.get(name);
+      const card = deckByName.get(name) ?? more;
       const derived = DERIVED[name];
       const kind = card
         ? (KINDS[card.type]?.n ?? card.type)
@@ -169,6 +175,7 @@ export function buildKnowledge(): Knowledge {
       const family = FAMILY[name];
       if (family) facts.push(`antigen class: ${family} (${FAMILIES[family]?.name ?? family})`);
       if (card) facts.push(`way in: ${ROUTES[card.lane]?.name ?? card.lane}`);
+      if (more) facts.push('in the library, not dealt in the standard game yet');
       else if (derived)
         facts.push(`released in the body by ${derived.from}, not a card of the deck`);
       else facts.push('not dealt from the deck');

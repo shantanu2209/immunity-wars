@@ -32,6 +32,7 @@
  */
 import {
   DECK_MASTER,
+  DECK_MORE,
   DERIVED,
   FAMILIES,
   FAMILY,
@@ -109,9 +110,11 @@ interface Entry {
 }
 
 /** The index: every deck card that is not the masked novel pathogen, by type in the pack's
- *  order, alphabetical within; a card's derived records follow it, indented. */
+ *  order, alphabetical within; a card's derived records follow it, indented. The cards a pack
+ *  brings beyond today's deck (DECK_MORE, queue Q23) are in the library too: the science is
+ *  free, whatever mode deals them. */
 function buildIndex(): { type: string; entries: Entry[] }[] {
-  const cards = DECK_MASTER.filter((c) => c.novel !== true);
+  const cards = [...DECK_MASTER, ...DECK_MORE].filter((c) => c.novel !== true);
   const derived = Object.entries(DERIVED);
   const byType = new Map<string, Entry[]>();
   for (const ty of Object.keys(INV_HP)) byType.set(ty, []);
@@ -206,7 +209,7 @@ export function whyForDisease(disease: string, type: string): readonly string[] 
 /** The type a disease record is grouped and carded under: its deck card's, or its derived
  *  record's. */
 export function libraryType(disease: string): string {
-  const card = DECK_MASTER.find((c) => c.dz === disease);
+  const card = DECK_MASTER.find((c) => c.dz === disease) ?? DECK_MORE.find((c) => c.dz === disease);
   if (card) return card.type;
   return (DERIVED as Record<string, { type: string } | undefined>)[disease]?.type ?? 'virus';
 }

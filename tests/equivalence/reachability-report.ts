@@ -32,10 +32,14 @@ import { readFileSync, writeFileSync } from 'node:fs';
 
 import * as content from '@immunity-wars/content';
 
+/** Every card the engine can deal: today's deck, and the cards a pack brings beyond it (queue Q23),
+ *  which a game deals when it is made of that pack. */
+const CARDS = [...content.DECK_MASTER, ...content.DECK_MORE];
+
 /** Every optional flag a card may carry. Derived from the deck, not from a hand-kept list. */
 function flagNames(): string[] {
   const seen = new Set<string>();
-  for (const c of content.DECK_MASTER) {
+  for (const c of CARDS) {
     for (const k of Object.keys(c)) if (k !== 'dz' && k !== 'type' && k !== 'lane') seen.add(k);
   }
   return [...seen].sort();
@@ -50,7 +54,7 @@ interface Combo {
 
 function combos(): Combo[] {
   const out = new Map<string, Combo>();
-  for (const c of content.DECK_MASTER) {
+  for (const c of CARDS) {
     const card = c as unknown as Record<string, unknown>;
     for (const f of flagNames()) {
       if (!(f in card)) continue;
@@ -93,7 +97,7 @@ export function unproducible(toxinMakers: Record<string, string> = content.TOXIN
   tropism: string[];
 } {
   const producible = new Set<string>([
-    ...content.DECK_MASTER.map((c) => c.dz),
+    ...CARDS.map((c) => c.dz),
     ...Object.values(toxinMakers),
     ...Object.keys(ENGINE_MINTED),
   ]);
@@ -105,7 +109,7 @@ export function unproducible(toxinMakers: Record<string, string> = content.TOXIN
 
 /** The report as the content makes it today. Exported for the test that compares it (#104). */
 export function report(): string {
-  const deck = new Set(content.DECK_MASTER.map((c) => c.dz));
+  const deck = new Set(CARDS.map((c) => c.dz));
   /* --- §3: content nothing can produce --- */
   const { family: orphanFamily, tropism: orphanTropism } = unproducible();
 
@@ -119,7 +123,7 @@ export function report(): string {
     'guarding against states the content cannot produce, and the content declaring pathogens the',
     'engine cannot produce — and because neither side ever wrote its assumptions down.',
     '',
-    `Deck: **${deck.size} cards**. FAMILY: **${Object.keys(content.FAMILY).length} entries**.`,
+    `Cards: **${deck.size}**, today's deck (${content.DECK_MASTER.length}) and the cards packs bring beyond it (${content.DECK_MORE.length}). FAMILY: **${Object.keys(content.FAMILY).length} entries**.`,
     `TROPISM: **${Object.keys(content.TROPISM).length} entries**.`,
     '',
     '---',
@@ -137,7 +141,7 @@ export function report(): string {
   for (const c of combos()) L.push(`| \`${c.type}\` | \`${c.flag}\` | ${c.cards.join(', ')} |`);
 
   /* --- §2: combinations that do NOT exist --- */
-  const types = [...new Set(content.DECK_MASTER.map((c) => c.type))].sort();
+  const types = [...new Set(CARDS.map((c) => c.type))].sort();
   const present = new Set(combos().map((c) => `${c.type}|${c.flag}`));
   L.push(
     '',
@@ -186,8 +190,8 @@ export function report(): string {
   }
 
   /* --- §4: cards with no FAMILY entry --- */
-  const noFamily = content.DECK_MASTER.filter((c) => !(c.dz in content.FAMILY)).map((c) => c.dz);
-  const noTropism = content.DECK_MASTER.filter((c) => !(c.dz in content.TROPISM)).map((c) => c.dz);
+  const noFamily = CARDS.filter((c) => !(c.dz in content.FAMILY)).map((c) => c.dz);
+  const noTropism = CARDS.filter((c) => !(c.dz in content.TROPISM)).map((c) => c.dz);
   const unexempted = noFamily.filter((d) => !content.NOVEL_ANTIGENS.has(d));
   L.push(
     '',

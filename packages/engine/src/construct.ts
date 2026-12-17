@@ -19,6 +19,7 @@
 import {
   BAD_POOL,
   DECK_MASTER,
+  DECK_MORE,
   DIFF,
   EVENTS,
   FAM_KEYS,
@@ -358,7 +359,7 @@ export function forceInjectType(g: GameState, type: string): Invader {
 }
 
 export function forceInjectCard(g: GameState, dz: string): Invader | null {
-  const card = (g.deck || []).find((c) => c.dz === dz) ?? DECK_MASTER.find((c) => c.dz === dz);
+  const card = (g.deck || []).find((c) => c.dz === dz) ?? cardNamed(dz);
   if (!card) return null;
   const iv = makeInvader(g, card as Card);
   g.invaders.push(iv);
@@ -370,6 +371,15 @@ export function forceInjectCard(g: GameState, dz: string): Invader | null {
   }
   pushLog(g, `🧪 Forced <b>${dz}</b> into play (testing).`, 'big');
   return iv;
+}
+
+/**
+ * THE CARD OF A NAME (queue Q23): today's deck first, then the cards a pack brings beyond it. A name
+ * in today's deck is found exactly where it always was, so a game that never holds a card from
+ * beyond it finds every card it ever did.
+ */
+export function cardNamed(dz: string): Card | undefined {
+  return DECK_MASTER.find((c) => c.dz === dz) ?? DECK_MORE.find((c) => c.dz === dz);
 }
 
 /* ------------------------------------------------------------------ *
@@ -391,10 +401,10 @@ export function newGame(cfg: NewGameConfig): GameState {
         (o) => pool.organs.includes(o),
       )
     : base;
-  if (
-    pool &&
-    (!organList.length || !DECK_MASTER.some((c) => !c.novel && pool.diseases.includes(c.dz)))
-  ) {
+  // THE CARDS (queue Q23): a pool may name cards a pack brings beyond today's deck, after it, in the
+  // table's order. A game handed no pool deals today's deck, as it always did.
+  const cards = pool ? [...DECK_MASTER, ...DECK_MORE] : DECK_MASTER;
+  if (pool && (!organList.length || !cards.some((c) => !c.novel && pool.diseases.includes(c.dz)))) {
     throw new Error('newGame: the pool leaves no organ or nothing to deal');
   }
   const organs: GameState['organs'] = {};
@@ -464,9 +474,11 @@ export function newGame(cfg: NewGameConfig): GameState {
     invaders: [],
     // SECOND draw, and the next 95: the novel pathogen is injected, never drawn.
     deck: shuffle(
-      DECK_MASTER.filter((c) => !c.novel && (!pool || pool.diseases.includes(c.dz))).map((c) => ({
-        ...c,
-      })),
+      cards
+        .filter((c) => !c.novel && (!pool || pool.diseases.includes(c.dz)))
+        .map((c) => ({
+          ...c,
+        })),
     ),
     discard: [],
     drawn: null,
@@ -515,7 +527,7 @@ export function newGame(cfg: NewGameConfig): GameState {
   if (cfg.written) {
     g.written = cfg.written.map((turn) =>
       turn.map((dz) => {
-        if (!DECK_MASTER.some((c) => c.dz === dz)) {
+        if (!cardNamed(dz)) {
           throw new Error(`newGame: no card is named "${dz}"`);
         }
         return dz;
@@ -529,7 +541,7 @@ export function newGame(cfg: NewGameConfig): GameState {
   // name no card carries, Pathogen X, a step off the route, and a step given to a worm.
   if (cfg.placed) {
     for (const p of cfg.placed) {
-      const c = DECK_MASTER.find((x) => x.dz === p.dz);
+      const c = cardNamed(p.dz);
       if (!c || c.novel) throw new Error(`newGame: no card can be placed as "${p.dz}"`);
       const iv = makeInvader(g, c);
       if (p.step !== undefined) {

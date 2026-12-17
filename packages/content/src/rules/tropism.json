@@ -107,7 +107,17 @@
     "Malaria (relapse)": ["liver"],
     "Tuberculosis (reactivated)": ["lungs"],
     "Pneumococcal pneumonia": ["lungs"],
-    "Pathogen X": "any"
+    "Pathogen X": "any",
+    "Kyasanur forest disease": ["liver", "brain"],
+    "Chandipura encephalitis": ["brain"],
+    "MERS": ["lungs", "kidneys"],
+    "Human metapneumovirus": ["lungs"],
+    "Fifth disease": ["marrow"],
+    "Walking pneumonia": ["lungs"],
+    "Q fever": ["lungs", "liver", "heart"],
+    "Melioidosis": ["lungs", "liver", "spleen"],
+    "Epidemic typhus": ["brain", "heart"],
+    "Chinese liver fluke": ["liver"]
   },
   "TROPISM_REAL": {
     "Ringworm": ["skin"],
