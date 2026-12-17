@@ -5004,3 +5004,26 @@ organ the board does not draw, and the content refuses one when it loads.
   `queue-q21-broken-skin-lets-in-further`.
 - **Not deployed.**
 
+
+## 55. Built 17 December 2026: cards go to their real organ where it is in play (ruling S4)
+
+Ruling S4 of §54: *"where all organs are avialable [...] they attack the real organs. Where the
+real organs are not available they go for stand in organs."*
+
+### Built: queue Q22
+
+[`DEVIATIONS.md`](DEVIATIONS.md) #22 has the whole of it. A table beside `TROPISM`,
+`TROPISM_REAL`, names where a card on a stand-in organ really goes; the engine uses it when every
+organ it names is in play. Its first seven rows are the cards whose real organ is the Skin:
+Ringworm, Scabies, Molluscum contagiosum, Impetigo, Cellulitis and Guinea worm to the Skin, and
+Leprosy to the Skin and the brain. The other ten stand-in cards get their rows as their organs are
+built. Today's game reads `TROPISM` as before: every real row names an organ only a pack brings,
+and the content refuses one that does not.
+
+- **Unruled, and his to overrule:** which cards go to the Skin (Cellulitis was not on the list of
+  seventeen, and its real organ is the Skin; HPV stays for the reproductive organs, its card being
+  about the cervix); Leprosy to the Skin and the brain, the brain standing for its nerves; rules
+  4.3.0 kept.
+- **Controls, each fired:** `queue-q22-a-card-goes-to-its-real-organ`,
+  `queue-q22-real-row-leaves-todays-board`.
+- **Not deployed.** Nothing a player sees changed.

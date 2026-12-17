@@ -3204,6 +3204,24 @@ const CONTROLS: readonly Control[] = [
     expect: 'A DISEASE NOT IN THE POOL CAN BE DEALT',
   },
   {
+    id: 'queue-q22-a-card-goes-to-its-real-organ',
+    why: 'Queue Q22 (docs/LOOK_PLAN.md section 55): a card on a stand-in organ goes to its real organs when every one of them is in play. With the port no longer reading the real row, Ringworm goes to its stand-in with the Skin in play: the queue’s test must FAIL saying so.',
+    file: 'packages/engine/src/construct.ts',
+    mutate: (t) =>
+      t.replace('if (real && real.every((o) => g.organList.includes(o))) return real;', ''),
+    gate: 'pnpm --filter @immunity-wars/equivalence exec vitest run src/queue-rules.test.ts',
+    expect: 'RINGWORM WENT TO ITS STAND-IN WITH THE SKIN IN PLAY',
+  },
+  {
+    id: 'queue-q22-real-row-leaves-todays-board',
+    why: 'Queue Q22: a real row names an organ only a pack brings, so today’s game never reads it. With the content no longer refusing a row of board organs alone, the content’s test must FAIL saying such a row was accepted.',
+    file: 'packages/content/src/schema.ts',
+    mutate: (t) =>
+      t.replace('if (organs.every((o) => board.includes(o))) {', 'if (organs.length < 0) {'),
+    gate: 'pnpm --filter @immunity-wars/content exec vitest run src/load.test.ts',
+    expect: "would change today's game",
+  },
+  {
     id: 'queue-q21-skin-is-fed-from-its-way-in',
     why: 'Queue Q21 (docs/LOOK_PLAN.md section 54): a germ that comes for the Skin by Contact or a Wound lands on its branch and never passes the blood. With the port no longer looking for the organ its way in feeds, it walks the route: the queue’s test must FAIL saying a germ for the Skin passed through the blood.',
     file: 'packages/engine/src/construct.ts',
