@@ -1274,3 +1274,69 @@ own words, and never on Easy or Normal; the two engines hold the same game with 
 and damaged alone or with the Skin or the Gut; and the untouched original has no tract, which is
 the control. Mutation controls `queue-q25-a-tract-card-lands-on-the-tract` and
 `queue-q25-the-tract-says-it-let-one-in`.
+
+## 26. The lymph nodes as places (queue Q26)
+
+**Legacy behaviour.** A lymph node is a crossing, not a place. At step 3 of every way in but the
+blood a cell may cross along the lymph to the paired way in (nose and gut, contact and wound and
+bite as the board pairs them); on Hard an uncoated germ there may copy itself across; Filariasis
+blocks the crossings. Plague, Glandular fever, HIV and Filariasis walk their route to a stand-in
+organ like any other card.
+
+**Port behaviour.** The same, for every game that is not handed the nodes. The nodes are a mechanic,
+`lymphNodes`, in a game only when its pool brings it, so only in a mode that plays the `lymph` pack.
+With the nodes in play:
+
+- **Five nodes,** one at the crossing of each way in that has one: nose, gut, contact, wound and
+  bite. The blood has none. Each has health 2.
+- **Only the node diseases lodge:** Plague, Glandular fever, HIV and Filariasis, the four the
+  content's `LYMPH_NODES.lodges` names. Each arrives at step 3 of its way in, in the node, and the
+  log says it settled there and the node swells. A node holds two; with two in it, or wrecked, the
+  next one walks its route as it always did.
+- **One germ swells a node, with no penalty.** A node holding two, or a filarial worm, or wrecked,
+  is **closed**: nothing crosses the lymph through it, from it or to it, and a germ in it does not
+  copy itself along the lymph on Hard. Filariasis in the bite node closes the bite node alone; the
+  nose crossing stays open.
+- **A germ in a node does not march.** It wears the node down instead: 1 health every 2 turns while
+  anything lives in it. At 0 the node is **wrecked**: what lived in it spills out onto its route and
+  marches on from the next spread, the node holds nothing and closes its crossing. Losing a node
+  never ends the game.
+- **A wrecked node recovers like an organ:** 1 back after 2 clear turns in a row, on Easy and
+  Normal; never on Hard.
+- **Each node has its own macrophage,** a lymph node macrophage. Once a turn, free, it engulfs a
+  free virus or a coated bacterium lodged in its own node (`nodeengulf`). It never leaves the node,
+  never eats a hidden pathogen, and is gone while the node is wrecked. A bacterium that dies there is
+  presented, as any engulfed one is.
+- **A bacterium that divides in a node, or a virus that bursts out of a cell there,** stays in the
+  node, so a node can hold more than two by growth; it is closed then.
+
+**Why.** Shantanu, 17 December 2026 ([`LOOK_PLAN.md`](LOOK_PLAN.md) §59), *"Agree with all as long
+as they are the options closest to real science."* A lymph node is where germs carried in the lymph
+are caught and where the immune response starts: it swells when it is fighting (a swollen gland),
+some germs live in it (the plague's bubo, glandular fever, HIV in the lymph tissue), a node that is
+full or scarred lets less lymph through, and a filarial worm blocks the vessels, which is
+elephantiasis. A node is not an organ the body dies without.
+
+**What it does not change.**
+
+- **No game that is not handed the nodes:** the corpus hands no game the mechanic, and `lymphBlocked`
+  and the crossings read as before without it.
+- **Tuberculosis, Syphilis and Chlamydia also live in nodes,** in some of their forms; they do not
+  lodge here. Their node forms would be cards of their own, later.
+- **The screens do not draw a node,** and the session's and the room's lists of moves do not offer
+  `nodeengulf` yet. No mode a player is offered plays the nodes.
+- **`nodeengulf` cannot be undone,** like every kill.
+- **The rules version stays 4.3.0.**
+
+**The oracle.** Made twice, in the port and as fourteen edits to the original in
+`tests/equivalence/src/ruled.ts`.
+
+**Decided by:** Shantanu, 17 December 2026, rulings N1 to N6 with the truer N3, N4 and N5.
+**Test:** `tests/equivalence/src/queue-rules.test.ts`, the Q26 cases: the nodes are in a game only
+through the pool; each node disease settles in the node of its way in, and nothing else does; a
+node holds two and a full or wrecked one turns the next away; a full or worm-blocked node closes its
+crossing and the others stay open; a node is worn down every 2 turns and spills what it held when
+wrecked; its macrophage eats once a turn, free, never a hidden virus; a wrecked node recovers on
+Normal and never on Hard; the two engines hold the same game with the nodes after every action, on
+every difficulty; and the untouched original has no nodes, which is the control. Mutation controls
+`queue-q26-a-node-disease-settles-in-its-node` and `queue-q26-a-full-node-closes-its-crossing`.

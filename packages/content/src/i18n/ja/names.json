@@ -243,5 +243,6 @@
   "disease.Chinese liver fluke": "肝吸虫",
   "place.itself": "{organ}の中",
   "place.branch": "{organ}の枝 {step}",
-  "place.bloodstream": "血流"
+  "place.bloodstream": "血流",
+  "resident.lymphNode": "リンパ節のマクロファージ"
 }

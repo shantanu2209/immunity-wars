@@ -243,5 +243,6 @@
   "disease.Chinese liver fluke": "ચાઇનીઝ લિવર ફ્લૂક",
   "place.itself": "{organ}ની અંદર",
   "place.branch": "{organ} શાખા {step}",
-  "place.bloodstream": "રક્તપ્રવાહ"
+  "place.bloodstream": "રક્તપ્રવાહ",
+  "resident.lymphNode": "લસિકા ગાંઠનો મેક્રોફેજ"
 }

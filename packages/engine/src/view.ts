@@ -124,5 +124,7 @@ export function viewState(g: GameState): Record<string, unknown> {
     difficulty: g.difficulty,
     won: g.won,
     lost: g.lost,
+    // The lymph nodes as places (queue Q26), in a game that has them, and only then.
+    ...(g.nodes ? { nodes: clone(g.nodes) } : {}),
   };
 }

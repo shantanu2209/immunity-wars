@@ -28,7 +28,8 @@
     "organRecovery",
     "fever",
     "captaincy",
-    "surfaceEntry"
+    "surfaceEntry",
+    "lymphNodes"
   ],
   "MEDICINES": ["antitoxin", "antivenom", "vaccine"],
   "PACKS": [
@@ -252,6 +253,23 @@
         "rareEvents": [],
         "medicines": [],
         "mechanics": []
+      }
+    },
+    {
+      "id": "lymph",
+      "access": "locked",
+      "rules": "4.3.0",
+      "needs": ["core"],
+      "brings": {
+        "diseases": [],
+        "cells": [],
+        "organs": [],
+        "routes": [],
+        "classes": [],
+        "events": [],
+        "rareEvents": [],
+        "medicines": [],
+        "mechanics": ["lymphNodes"]
       }
     },
     {

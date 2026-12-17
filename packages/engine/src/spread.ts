@@ -20,23 +20,27 @@ import {
   GRACE_CLEAR,
   HEAL_AFTER,
   INFECT_ON,
+  LYMPH_NODES,
   LYMPH_STEP,
   MALARIA_LIVER_TURNS,
   ORGANS,
   RARE,
   RESIDENT_NAME,
+  ROUTES,
   SPACE_CAP,
   TOXIN_AFTER,
   TOXIN_MAKERS,
   WORM_DAMAGE_EVERY,
 } from '@immunity-wars/content';
 import { fireTurnStart, pushLog, rollOrgan } from './construct.js';
-import { branchLen, clone, d6, famOf, lymphPartners, uid } from './primitives.js';
+import { branchLen, clone, d6, famOf, uid } from './primitives.js';
 import {
   damaged,
   divideOn,
+  inNode,
   invSpeed,
   kidneyLeak,
+  lymphCrossings,
   marrowBroken,
   neutrophilReadyTurn,
 } from './queries.js';
@@ -485,6 +489,38 @@ export function resolveSpread(g: GameState): Frame[] {
     if (bites.length) snap('Worms feed');
   }
 
+  // 2d') THE LYMPH NODES (queue Q26, Shantanu, 17 December 2026; docs/DEVIATIONS.md #26). What lives
+  //      in a node wears it down, a point of its health every few turns. A node worn to nothing is
+  //      wrecked: what lived in it spills out onto its way in, and marches on with the rest.
+  if (g.nodes) {
+    for (const l of Object.keys(g.nodes)) {
+      const node = g.nodes[l];
+      const held = inNode(g, l);
+      if (!node || !held.length) continue;
+      node.clear = 0;
+      node.clock -= 1;
+      if (node.clock > 0) continue;
+      node.clock = LYMPH_NODES.damageEvery;
+      node.hp = Math.max(0, node.hp - 1);
+      if (node.hp > 0) {
+        pushLog(
+          g,
+          `The lymph node of the ${ROUTES[l as RouteKey].name} route is worn down by what lives in it: ${node.hp}/${node.max}.`,
+          'bad',
+        );
+      } else {
+        held.forEach((iv) => {
+          delete iv.inNode;
+        });
+        pushLog(
+          g,
+          `The lymph node of the ${ROUTES[l as RouteKey].name} route is wrecked. What lived in it spills out, and nothing crosses there until it recovers.`,
+          'bad',
+        );
+      }
+    }
+  }
+
   // 2e) LYMPHATIC SPREAD (HARD ONLY) — pathogens use the lymph system the way your cells do.
   //     NOTE this filter has no TYPE clause. Worms are safe from it only because makeInvader
   //     always places them on a branch — docs/FINDINGS.md #14, pinned in invariants.test.ts.
@@ -495,14 +531,15 @@ export function resolveSpread(g: GameState): Frame[] {
         iv.step === LYMPH_STEP &&
         !iv.tagged &&
         !iv.lodged &&
+        !iv.inNode &&
         iv.type !== 'malaria' &&
         iv.lane &&
-        lymphPartners(iv.lane).length,
+        lymphCrossings(g, iv.lane).length,
     );
     const seeded: Invader[] = [];
     hoppers.forEach((iv) => {
       if (d6() <= 2) {
-        const partners = lymphPartners(iv.lane as RouteKey);
+        const partners = lymphCrossings(g, iv.lane as RouteKey);
         const to = partners[Math.floor(Math.random() * partners.length)];
         seeded.push({ ...clone(iv), id: uid(g), lane: to, step: LYMPH_STEP } as Invader);
       }
@@ -527,6 +564,7 @@ export function resolveSpread(g: GameState): Frame[] {
     g.invaders.forEach((iv) => {
       if (iv.type === 'malaria' && iv.stage === 'liver' && (iv.embed ?? 0) > 0) return;
       if (iv.lodged) return; // a lodged worm stays put and does chronic damage instead
+      if (iv.inNode) return; // so does a germ settled in a lymph node (queue Q26)
       iv.justEnteredHub = false; // clear the arrival flag — this turn it may leave the blood
       const steps = invSpeed(g, iv);
       for (let k = 0; k < steps; k += 1) {
@@ -767,6 +805,26 @@ export function resolveSpread(g: GameState): Frame[] {
     }
   });
 
+  // A lymph node that holds nothing (queue Q26) recovers as an organ does: a point of health after
+  // a few clear turns, and never on Hard.
+  if (g.nodes) {
+    for (const l of Object.keys(g.nodes)) {
+      const node = g.nodes[l];
+      if (!node || inNode(g, l).length) continue;
+      node.clock = LYMPH_NODES.damageEvery;
+      node.clear += 1;
+      if (regrows && node.hp < node.max && node.clear >= HEAL_AFTER) {
+        node.hp += 1;
+        node.clear = 0;
+        pushLog(
+          g,
+          `The lymph node of the ${ROUTES[l as RouteKey].name} route recovered: ${node.hp}/${node.max}.`,
+          'good',
+        );
+      }
+    }
+  }
+
   const next = g.turn + 1;
   const eo = g.cells.eosinophil;
   if (eo && !eo.alive && next >= (eo.regenAt as number)) {
@@ -814,6 +872,12 @@ export function resolveSpread(g: GameState): Frame[] {
   for (const o in g.residents) {
     const r = g.residents[o];
     if (r) r.ate = false; // each resident may engulf once (free) per turn
+  }
+  if (g.nodes) {
+    for (const l in g.nodes) {
+      const node = g.nodes[l];
+      if (node) node.ate = false; // and so may each lymph node's own macrophage (queue Q26)
+    }
   }
   fireTurnStart(g);
   snap('Next turn');

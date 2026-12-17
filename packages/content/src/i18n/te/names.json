@@ -243,5 +243,6 @@
   "disease.Chinese liver fluke": "చైనీస్ కాలేయ ఫ్లూక్",
   "place.itself": "{organ} లోపల",
   "place.branch": "{organ} శాఖ {step}",
-  "place.bloodstream": "రక్తప్రవాహం"
+  "place.bloodstream": "రక్తప్రవాహం",
+  "resident.lymphNode": "శోషరస గ్రంథి మాక్రోఫేజ్"
 }

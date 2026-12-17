@@ -13,7 +13,7 @@
  */
 import { describe, expect, it } from 'vitest';
 
-import { ALL_ORGANS as BODY_TODAY, DECK_MORE } from '@immunity-wars/content';
+import { ALL_ORGANS as BODY_TODAY, DECK_MORE, LYMPH_STEP } from '@immunity-wars/content';
 import * as port from '@immunity-wars/engine';
 import * as internal from '@immunity-wars/engine/internal';
 
@@ -1635,6 +1635,255 @@ describe('Q25 (docs/LOOK_PLAN.md section 58): the urinary and reproductive tract
     expect(place(ORIGINAL, g, card('Gonorrhoea'))).toMatchObject({
       zone: 'route',
       step: CONTACT_LEN,
+    });
+  });
+});
+
+describe('Q26 (docs/LOOK_PLAN.md section 59): the lymph nodes as places', () => {
+  // In a game whose pool brings the mechanic lymphNodes, the crossing of every way in that has one is
+  // a node: 2 health, room for 2, its own macrophage. Plague, Glandular fever, HIV and the filarial
+  // worm settle in the node of their way in while it has room; what lives there wears it down a
+  // point every 2 turns; a wrecked node spills it out; a full, wrecked or worm-blocked node lets
+  // nothing cross; an empty node recovers as an organ does, never on Hard. Nothing of it reaches a
+  // game without the nodes. Both engines agree byte for byte.
+  const ALL_DISEASES = port.DECK_MASTER.map((c) => c.dz);
+  const ORGANS_TODAY = [...BODY_TODAY];
+  const NODES = { diseases: ALL_DISEASES, organs: ORGANS_TODAY, mechanics: ['lymphNodes'] };
+  const NO_NODES = { diseases: ALL_DISEASES, organs: ORGANS_TODAY, mechanics: [] };
+  const card = (dz: string): Raw => {
+    const c = port.DECK_MASTER.find((x) => x.dz === dz);
+    if (!c) throw new Error(`there is no card "${dz}": this test is aimed at nothing`);
+    return { ...c };
+  };
+  type Node = { hp: number; max: number; clear: number; clock: number; ate: boolean };
+  type Inv = Raw & { id: string; zone: string; lane: string; step: number; inNode?: boolean };
+  const fresh = (E: Engine, cfg: Raw, diff = 'normal'): Game =>
+    E.newGame({ difficulty: diff, ...cfg }) as Game;
+  const nodes = (g: Game): Record<string, Node> => g['nodes'] as unknown as Record<string, Node>;
+  const invs = (g: Game): Inv[] => g['invaders'] as unknown as Inv[];
+  /** Makes the card's invader as a draw does, and puts it in the body. */
+  const add = (E: Engine, g: Game, dz: string): Inv => {
+    const iv = E.makeInvader(g, card(dz)) as unknown as Inv;
+    invs(g).push(iv);
+    return iv;
+  };
+  /** A cell stood at the crossing of a way in, in the command phase. */
+  const standAt = (g: Game, lane: string): void => {
+    g['phase'] = 'command' as never;
+    Object.assign((g['cells'] as unknown as Record<string, Raw>)['macrophage'] as Raw, {
+      zone: 'route',
+      lane,
+      organ: null,
+      step: LYMPH_STEP,
+    });
+  };
+
+  it('a game has a node at every crossing only when its pool brings them', () => {
+    for (const [name, E] of ENGINES) {
+      const g = fresh(E, { pool: NODES });
+      expect(Object.keys(nodes(g)), name).toEqual(['nose', 'gut', 'contact', 'wound', 'bite']);
+      for (const n of Object.values(nodes(g)))
+        expect(n, name).toEqual({ hp: 2, max: 2, clear: 0, clock: 2, ate: false });
+      expect((E.viewState(g) as Raw)['nodes'], name).toEqual(nodes(g));
+      for (const cfg of [{}, { pool: NO_NODES }]) {
+        const h = fresh(E, cfg);
+        expect(h['nodes'], `${name}: A GAME WITHOUT THE NODES HAS THEM`).toBeUndefined();
+        expect(Object.keys(E.viewState(h) as Raw), name).not.toContain('nodes');
+      }
+    }
+  });
+
+  it('the node diseases settle in the node of their way in; nothing else does', () => {
+    const at: Record<string, string> = {
+      Plague: 'bite',
+      'Glandular fever': 'nose',
+      HIV: 'contact',
+      Filariasis: 'bite',
+    };
+    for (const [dz, lane] of Object.entries(at))
+      for (const [name, E] of ENGINES) {
+        const g = fresh(E, { pool: NODES });
+        expect(
+          add(E, g, dz),
+          `${name}: ${dz.toUpperCase()} DID NOT SETTLE IN ITS NODE`,
+        ).toMatchObject({
+          zone: 'route',
+          lane,
+          step: LYMPH_STEP,
+          inNode: true,
+        });
+        expect(JSON.stringify(g['log']), name).toContain('settled in the lymph node');
+        const h = fresh(E, { pool: NO_NODES });
+        expect(add(E, h, dz).inNode, `${name}: ${dz} SETTLED WITH NO NODES`).toBeUndefined();
+      }
+    for (const [name, E] of ENGINES)
+      expect(add(E, fresh(E, { pool: NODES }), 'Influenza').inNode, name).toBeUndefined();
+  });
+
+  it('a node holds two; a full or wrecked node turns the next away, and it goes on as it always did', () => {
+    for (const [name, E] of ENGINES) {
+      const g = fresh(E, { pool: NODES });
+      add(E, g, 'Plague');
+      add(E, g, 'Plague');
+      expect(add(E, g, 'Plague'), `${name}: A FULL NODE TOOK A THIRD`).toMatchObject({
+        zone: 'route',
+        step: port.ROUTES.bite.len,
+      });
+      const h = fresh(E, { pool: NODES });
+      (nodes(h)['bite'] as Node).hp = 0;
+      expect(add(E, h, 'Plague').inNode, `${name}: A WRECKED NODE TOOK ONE`).toBeUndefined();
+    }
+  });
+
+  it('nothing crosses through a full or worm-blocked node; the other crossings stay open', () => {
+    for (const [name, E] of ENGINES) {
+      const g = fresh(E, { pool: NODES });
+      standAt(g, 'wound');
+      const lymph = (): number =>
+        E.moveDestinations(g, 'macrophage').filter((d) => (d as unknown as Raw)['lymph']).length;
+      expect(lymph(), name).toBeGreaterThan(0);
+      add(E, g, 'Plague');
+      expect(lymph(), `${name}: ONE GERM CLOSED THE NODE`).toBeGreaterThan(0);
+      add(E, g, 'Plague');
+      expect(lymph(), `${name}: A FULL NODE LET A CELL ACROSS`).toBe(0);
+      expect(E.applyAction(g, { action: 'hop', cell: 'macrophage' } as never), name).toMatchObject({
+        ok: false,
+        error: 'That lymph node is swollen shut: nothing can cross through it until it clears.',
+      });
+      const h = fresh(E, { pool: NODES });
+      add(E, h, 'Filariasis');
+      standAt(h, 'wound');
+      expect(E.applyAction(h, { action: 'hop', cell: 'macrophage' } as never), name).toMatchObject({
+        ok: false,
+      });
+      standAt(h, 'nose');
+      expect(
+        E.applyAction(h, { action: 'hop', cell: 'macrophage' } as never),
+        `${name}: THE WORM CLOSED EVERY CROSSING IN THE BODY`,
+      ).toMatchObject({ ok: true });
+    }
+  });
+
+  it('what lives in a node wears it down every 2 turns, and a wrecked node spills it out to march', () => {
+    for (const [name, E] of ENGINES) {
+      installRng(7);
+      try {
+        const g = fresh(E, { pool: NODES });
+        const iv = add(E, g, 'HIV');
+        g['phase'] = 'command' as never;
+        E.resolveSpread(g);
+        expect(nodes(g)['contact'], name).toMatchObject({ hp: 2, clock: 1 });
+        expect(iv.step, `${name}: A GERM IN A NODE MARCHED`).toBe(LYMPH_STEP);
+        E.resolveSpread(g);
+        expect(nodes(g)['contact'], `${name}: THE NODE WAS NOT WORN DOWN`).toMatchObject({
+          hp: 1,
+          clock: 2,
+        });
+        E.resolveSpread(g);
+        E.resolveSpread(g);
+        expect(nodes(g)['contact']?.hp, name).toBe(0);
+        const spilled = invs(g).filter((x) => x.disease === 'HIV');
+        expect(spilled.length, name).toBeGreaterThan(0);
+        for (const x of spilled)
+          expect(x.inNode, `${name}: A WRECKED NODE KEPT ITS GERMS`).toBeUndefined();
+        expect(JSON.stringify(g['log']), name).toContain('is wrecked');
+      } finally {
+        restoreRng();
+      }
+    }
+  });
+
+  it("a node's own macrophage eats a coated bacterium in its node, free, once a turn; never a hidden virus", () => {
+    for (const [name, E] of ENGINES) {
+      const g = fresh(E, { pool: NODES });
+      g['phase'] = 'command' as never;
+      const plague = add(E, g, 'Plague');
+      plague['tagged'] = true;
+      const second = add(E, g, 'Plague');
+      second['tagged'] = true;
+      const ap = g['ap'];
+      expect(
+        E.applyAction(g, { action: 'nodeengulf', lane: 'bite', invaderId: plague.id } as never),
+        name,
+      ).toMatchObject({ ok: true });
+      expect(
+        invs(g).some((x) => x.id === plague.id),
+        `${name}: IT ATE NOTHING`,
+      ).toBe(false);
+      expect(g['ap'], `${name}: IT COST AN ACTION POINT`).toBe(ap);
+      expect(
+        E.applyAction(g, { action: 'nodeengulf', lane: 'bite' } as never),
+        `${name}: IT ATE TWICE IN A TURN`,
+      ).toMatchObject({ ok: false });
+      add(E, g, 'HIV');
+      expect(
+        E.applyAction(g, { action: 'nodeengulf', lane: 'contact' } as never),
+        `${name}: IT ATE A HIDDEN VIRUS`,
+      ).toMatchObject({
+        ok: false,
+        error: 'Nothing it can engulf in this lymph node: it eats a virus or a coated bacterium.',
+      });
+      const h = fresh(E, {});
+      h['phase'] = 'command' as never;
+      expect(E.applyAction(h, { action: 'nodeengulf', lane: 'bite' } as never), name).toMatchObject(
+        {
+          ok: false,
+          error: 'There is no lymph node there.',
+        },
+      );
+    }
+  });
+
+  it('an empty wrecked node recovers after 2 clear turns on Normal, and never on Hard', () => {
+    for (const [name, E] of ENGINES)
+      for (const diff of ['normal', 'hard']) {
+        installRng(3);
+        try {
+          const g = fresh(E, { pool: NODES }, diff);
+          (nodes(g)['gut'] as Node).hp = 0;
+          g['phase'] = 'command' as never;
+          E.resolveSpread(g);
+          E.resolveSpread(g);
+          expect(nodes(g)['gut']?.hp, `${name}, ${diff}`).toBe(diff === 'hard' ? 0 : 1);
+        } finally {
+          restoreRng();
+        }
+      }
+  });
+
+  function play(E: Engine, seed: number, diff: string): string[] {
+    installRng(seed);
+    try {
+      const g = fresh(E, { pool: NODES }, diff);
+      for (const dz of ['Plague', 'Glandular fever', 'HIV', 'Filariasis', 'Plague', 'Plague'])
+        add(E, g, dz);
+      const states = [JSON.stringify(normalise(g))];
+      for (let t = 0; t < 6 && !g['lost'] && !g['won']; t += 1)
+        for (const action of ['draw', 'beginCommand', 'nodeengulf', 'endCommand']) {
+          E.applyAction(g, { action, lane: 'bite' } as never);
+          states.push(JSON.stringify(normalise(g)), JSON.stringify(E.viewState(g)));
+        }
+      return states;
+    } finally {
+      restoreRng();
+    }
+  }
+
+  it('the two engines hold the same game with the nodes after every action of it, byte for byte', () => {
+    for (const diff of ['training', 'normal', 'hard'])
+      for (const seed of SEEDS) {
+        const [a, b] = ENGINES.map(([, E]) => play(E, seed, diff));
+        expect(a?.length).toBeGreaterThan(10);
+        expect(a, `${diff}, seed ${String(seed)}`).toEqual(b);
+      }
+  });
+
+  it('CONTROL: the original, untouched, has no nodes, and Plague walks its route', () => {
+    const g = fresh(ORIGINAL, { pool: NODES });
+    expect(g['nodes']).toBeUndefined();
+    expect(ORIGINAL.makeInvader(g, card('Plague'))).toMatchObject({
+      zone: 'route',
+      step: port.ROUTES.bite.len,
     });
   });
 });

@@ -158,6 +158,19 @@ export const BoardS = z.strictObject({
   /** Superseded by LYMPH_GROUP and unreferenced. Ported dead — docs/FINDINGS.md #11. */
   PAIR: z.record(z.string(), RouteKeyS),
   LYMPH_STEP: z.number().int().positive(),
+  /**
+   * THE LYMPH NODES AS PLACES (queue Q26; docs/LOOK_PLAN.md section 59). Played only in a game whose
+   * pool brings the mechanic lymphNodes: one node at the lymph crossing of every way in that has one.
+   * How much a node takes, how many germs it holds, how often a lodged germ wears it down, which
+   * cards settle in a node, and the name of the node's own macrophage.
+   */
+  LYMPH_NODES: z.strictObject({
+    integrity: z.number().int().positive(),
+    holds: z.number().int().positive(),
+    damageEvery: z.number().int().positive(),
+    lodges: z.array(z.string()).min(1),
+    resident: z.string(),
+  }),
   RESIDENT_NAME: byOrgan(z.string()),
 });
 

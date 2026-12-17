@@ -24,6 +24,7 @@ import {
   EOSINOPHIL_REGEN,
   FAM_KEYS,
   LYMPH_GROUP,
+  LYMPH_NODES,
   LYMPH_STEP,
   MEMORY_RESPONSE_AP_HARD,
   NEUTRALISE_TOXIN_AP,
@@ -47,11 +48,13 @@ import {
   canProduceFam,
   capFam,
   lymphBlocked,
+  lymphCrossings,
   macrophageEatable,
   memoryHit,
   moveDestinations,
   netTargets,
   nkTargets,
+  nodeEatable,
   rateForFam,
   residentEatable,
   barrierBroken,
@@ -226,7 +229,13 @@ export function applyAction(g: GameState, a: Action): ActionResult {
     a.action === 'resengulf' &&
     g.residents[a.organ as string] &&
     !g.residents[a.organ as string]?.ate;
-  if (apNow(g) <= 0 && !freeNow && !resFree) return err('No Action Points.');
+  // A lymph node's own macrophage (queue Q26) eats free, once a turn, as a resident does.
+  const nodeFree =
+    a.action === 'nodeengulf' &&
+    !!g.nodes &&
+    !!g.nodes[a.lane as string] &&
+    !g.nodes[a.lane as string]?.ate;
+  if (apNow(g) <= 0 && !freeNow && !resFree && !nodeFree) return err('No Action Points.');
 
   switch (a.action) {
     /* ---------------- B4b: movement and the B-cell ---------------- */
@@ -279,7 +288,13 @@ export function applyAction(g: GameState, a: Action): ActionResult {
       if (c.zone !== 'route' || c.step !== LYMPH_STEP) {
         return err(`The lymphatic crossing is at step ${LYMPH_STEP} of a route.`);
       }
-      const opts = lymphPartners(c.lane as RouteKey);
+      // A closed lymph node (queue Q26) lets nothing cross through it.
+      const opts = lymphCrossings(g, c.lane as RouteKey);
+      if (!opts.length && lymphPartners(c.lane as RouteKey).length) {
+        return err(
+          'That lymph node is swollen shut: nothing can cross through it until it clears.',
+        );
+      }
       const to = a.lane && opts.includes(a.lane as RouteKey) ? (a.lane as RouteKey) : opts[0];
       if (!to) return err('No lymphatic link from this route.');
       const from = c.lane as RouteKey;
@@ -802,6 +817,35 @@ export function applyAction(g: GameState, a: Action): ActionResult {
       pushLog(
         g,
         `<b>${RESIDENT_NAME[a.organ as OrganKey]}</b> engulfed ${iv.disease} in the ${ORGANS[a.organ as OrganKey].name}.`,
+        'good',
+      );
+      return ok();
+    }
+    case 'nodeengulf': {
+      // THE NODE'S OWN MACROPHAGE (queue Q26, Shantanu, 17 December 2026; docs/DEVIATIONS.md #26).
+      // It eats one germ settled in its node, free, once a turn, and never leaves the node.
+      const node = g.nodes ? g.nodes[a.lane as string] : undefined;
+      if (!node) return err('There is no lymph node there.');
+      if (node.hp <= 0) {
+        return err('This lymph node is wrecked, and its macrophages with it, until it recovers.');
+      }
+      if (node.ate)
+        return err(
+          `The ${LYMPH_NODES.resident} has already engulfed in this lymph node this turn.`,
+        );
+      const list = nodeEatable(g, a.lane as string);
+      const iv = list.find((x) => x.id === a.invaderId) || list[0];
+      if (!iv) {
+        return err(
+          'Nothing it can engulf in this lymph node: it eats a virus or a coated bacterium.',
+        );
+      }
+      killInvader(g, iv, 'resident');
+      present(g, 1);
+      node.ate = true; // free
+      pushLog(
+        g,
+        `The <b>${LYMPH_NODES.resident}</b> engulfed ${iv.disease} in the lymph node of the ${ROUTES[a.lane as RouteKey].name} route.`,
         'good',
       );
       return ok();

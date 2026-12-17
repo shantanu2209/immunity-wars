@@ -243,5 +243,6 @@
   "disease.Chinese liver fluke": "चिनी यकृत फ्ल्यूक",
   "place.itself": "{organ} च्या आत",
   "place.branch": "{organ} फांदी {step}",
-  "place.bloodstream": "रक्तप्रवाह"
+  "place.bloodstream": "रक्तप्रवाह",
+  "resident.lymphNode": "लसीका ग्रंथीचा मॅक्रोफेज"
 }

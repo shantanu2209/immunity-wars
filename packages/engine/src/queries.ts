@@ -20,6 +20,7 @@ import {
   FAM_KEYS,
   FAST_DISEASE,
   INV_SPEED,
+  LYMPH_NODES,
   LYMPH_STEP,
   NEUTROPHIL_REGEN,
   NEUTROPHIL_REGEN_HELPED,
@@ -152,7 +153,56 @@ export function hivActive(g: GameState): boolean {
 
 /** Filarial worms block the lymphatic vessels outright. This is what causes elephantiasis. */
 export function lymphBlocked(g: GameState): boolean {
-  return g.flags.specials && g.invaders.some((iv) => iv.blocksLymph);
+  // Where the lymph nodes are places (queue Q26), the worm blocks the node it lives in, not every
+  // crossing in the body at once: that is `nodeClosed`.
+  return g.flags.specials && !g.nodes && g.invaders.some((iv) => iv.blocksLymph);
+}
+
+/* ------------------------------------------------------------------ *
+ * the lymph nodes as places (queue Q26; docs/DEVIATIONS.md #26)
+ * ------------------------------------------------------------------ */
+
+/** What is settled in the lymph node of a way in. */
+export function inNode(g: GameState, lane: string): Invader[] {
+  return g.invaders.filter((iv) => iv.inNode && iv.lane === lane);
+}
+
+/**
+ * Whether a card settles in the node of its way in when it arrives: the nodes are places, the card
+ * is one that lives in nodes, its way in has a node, and the node is neither wrecked nor full.
+ */
+export function lodgesInNode(g: GameState, dz: string, lane: string): boolean {
+  const node = g.nodes ? g.nodes[lane] : undefined;
+  if (!node || !LYMPH_NODES.lodges.includes(dz)) return false;
+  return node.hp > 0 && inNode(g, lane).length < LYMPH_NODES.holds;
+}
+
+/**
+ * A node nothing crosses through: wrecked, full, or holding a filarial worm, which blocks the
+ * vessels it lives in. Never true in a game without the nodes.
+ */
+export function nodeClosed(g: GameState, lane: string): boolean {
+  const node = g.nodes ? g.nodes[lane] : undefined;
+  if (!node) return false;
+  const held = inNode(g, lane);
+  return node.hp <= 0 || held.length >= LYMPH_NODES.holds || held.some((iv) => iv.blocksLymph);
+}
+
+/** The ways in a crossing at this way in leads to: its partners, less any through a closed node. */
+export function lymphCrossings(g: GameState, lane: RouteKey): RouteKey[] {
+  const partners = lymphPartners(lane);
+  if (!g.nodes) return partners;
+  if (nodeClosed(g, lane)) return [];
+  return partners.filter((to) => !nodeClosed(g, to));
+}
+
+/** What a node's own macrophage can eat in its node: a virus or a coated bacterium, as a resident. */
+export function nodeEatable(g: GameState, lane: string): Invader[] {
+  const node = g.nodes ? g.nodes[lane] : undefined;
+  if (!node || node.hp <= 0) return [];
+  return inNode(g, lane).filter(
+    (iv) => iv.type === 'virus' || (iv.type === 'bacteria' && iv.tagged),
+  );
 }
 
 /** A resident with a parasite living inside it cannot eat anything. */
@@ -658,7 +708,7 @@ export function moveDestinations(g: GameState, ck: CellKey): MoveDestination[] {
   // Lymphatic crossing. Crossing is not a separate action — it uses 1 of the cell's movement,
   // so a speed-2 cell can cross AND continue up to (sp-1) further steps in the new lane.
   if (g.flags.lymph && !lymphBlocked(g) && c.zone === 'route' && c.step === LYMPH_STEP && c.lane) {
-    lymphPartners(c.lane).forEach((to) => {
+    lymphCrossings(g, c.lane).forEach((to) => {
       const L = ROUTES[to].len;
       out.push({ zone: 'route', lane: to, step: LYMPH_STEP, lymph: true });
       for (let extra = 1; extra <= sp - 1; extra += 1) {

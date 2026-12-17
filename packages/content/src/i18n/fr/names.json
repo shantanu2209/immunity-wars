@@ -243,5 +243,6 @@
   "disease.Chinese liver fluke": "Douve du foie chinoise",
   "place.itself": "dans l'organe : {organ}",
   "place.branch": "{organ}, branche {step}",
-  "place.bloodstream": "la circulation sanguine"
+  "place.bloodstream": "la circulation sanguine",
+  "resident.lymphNode": "Macrophage du ganglion lymphatique"
 }

@@ -240,5 +240,6 @@
   "disease.Q fever": "क्यू बुखार",
   "disease.Melioidosis": "मेलियोइडोसिस",
   "disease.Epidemic typhus": "महामारी टाइफस",
-  "disease.Chinese liver fluke": "चीनी लिवर फ्लूक"
+  "disease.Chinese liver fluke": "चीनी लिवर फ्लूक",
+  "resident.lymphNode": "लसीका गाँठ का मैक्रोफेज"
 }

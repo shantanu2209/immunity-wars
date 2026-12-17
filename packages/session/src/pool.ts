@@ -12,6 +12,8 @@ import { PACKS } from '@immunity-wars/content';
 export interface Pool {
   readonly diseases: readonly string[];
   readonly organs: readonly string[];
+  /** The mechanics the packs bring (queue Q26: a pack that makes the lymph nodes places). */
+  readonly mechanics: readonly string[];
 }
 
 /** Every pack named and every pack they need, once each. A name no pack carries is refused. */
@@ -33,9 +35,11 @@ export function poolFor(packIds: readonly string[]): Pool {
   const packs = withNeeds(packIds);
   const diseases = new Set<string>();
   const organs = new Set<string>();
+  const mechanics = new Set<string>();
   for (const p of packs) {
     p.brings.diseases.forEach((d) => diseases.add(d));
     p.brings.organs.forEach((o) => organs.add(o));
+    p.brings.mechanics.forEach((m) => mechanics.add(m));
   }
-  return { diseases: [...diseases], organs: [...organs] };
+  return { diseases: [...diseases], organs: [...organs], mechanics: [...mechanics] };
 }

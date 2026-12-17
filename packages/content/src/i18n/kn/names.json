@@ -243,5 +243,6 @@
   "disease.Chinese liver fluke": "ಚೀನೀ ಯಕೃತ್ ಚಪ್ಪಟೆಹುಳು",
   "place.itself": "{organ} ಒಳಗೆ",
   "place.branch": "{organ} ಶಾಖೆ {step}",
-  "place.bloodstream": "ರಕ್ತಪ್ರವಾಹ"
+  "place.bloodstream": "ರಕ್ತಪ್ರವಾಹ",
+  "resident.lymphNode": "ದುಗ್ಧರಸ ಗ್ರಂಥಿಯ ಮ್ಯಾಕ್ರೋಫೇಜ್"
 }
