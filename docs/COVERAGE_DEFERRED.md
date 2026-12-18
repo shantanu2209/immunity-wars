@@ -55,7 +55,7 @@ because it is an engine change that deliberately re-baselines the corpus.
 - `simulate.ts:335` `cascadePct: lossTurns.length ? cascade / lossTurns.length : 0,`
 - `simulate.ts:368` `if (!n) return [];`
 
-## Uncategorised — still open (51 arms)
+## Uncategorised — still open (49 arms)
 
 Neither multiplayer nor bot-conditional. This is the honest remaining gap.
 
@@ -86,7 +86,6 @@ Neither multiplayer nor bot-conditional. This is the honest remaining gap.
 - `construct.ts:406` `? [iv.forced as OrganKey]`
 - `construct.ts:727` `if (!c) continue;`
 - `construct.ts:737` `if (card && pool.diseases.includes(dz)) extra.push({ ...card });`
-- `construct.ts:741` `if (extra.length) g.deck = shuffle(g.deck.concat(extra));`
 - `construct.ts:756` `if (picked.length) {`
 - `effects.ts:66` `if (/Cellulitis/.test(iv.disease) && by === 'antibody') s2.strepKilledByAntibody = true;`
 - `queries.ts:166` `return home === 'mouth' || g.organList.includes(home) ? home : null;`
@@ -105,7 +104,6 @@ Neither multiplayer nor bot-conditional. This is the honest remaining gap.
 - `spread.ts:74` `if (!g.flags.rareEvents || !g.rare.armed || g.rare.fired) return false;`
 - `spread.ts:77` `if (!e) return false;`
 - `spread.ts:174` `default:`
-- `spread.ts:288` `const triple = r <= (g.organs.spleen?.chronic ? 4 : 3);`
 - `spread.ts:767` `if (fromDeck.length) {`
 - `spread.ts:772` `if (memoryHit(g, c.dz) && c.type !== 'venom') iv.remembered = true;`
 - `spread.ts:772` `if (memoryHit(g, c.dz) && c.type !== 'venom') iv.remembered = true;`
