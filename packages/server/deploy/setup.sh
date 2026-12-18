@@ -3,7 +3,7 @@
 #
 #   sudo bash setup.sh <hostname> [<old hostname>]
 #
-# The hostname is the game's own, play.flameofprometheus.com since 18 December 2026. The old
+# The hostname is the game's own, immunity-wars.flameofprometheus.com since 18 December 2026. The old
 # hostname, immunity-wars.kartikchaudhary.com, is given so that what still names it keeps working:
 # see the block written for it below, and deploy/README.md, "The move to flameofprometheus.com".
 #

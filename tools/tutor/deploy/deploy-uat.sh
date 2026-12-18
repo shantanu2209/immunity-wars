@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Builds the game for UAT (the web app with the AI tutor inside it; docs/LOOK_PLAN.md §49) and puts
-# it on the server at uat.flameofprometheus.com, behind the tutor's Google sign-in. Run
+# it on the server at uat.immunity-wars.flameofprometheus.com, behind the tutor's Google sign-in. Run
 # on the development PC, from the repository root, AFTER the tutor itself is deployed with a release
 # that answers /api/gate and /signin (tools/tutor/deploy/deploy.sh):
 #
@@ -22,7 +22,7 @@ pnpm --filter @immunity-wars/app build:uat
 DIST=packages/app/dist
 MAIN="$(ls "$DIST"/assets/main-*.js)"
 grep -q "/api/ask" "$MAIN" || { echo "REFUSED: the build has no tutor in it" >&2; exit 1; }
-grep -q "wss://play.flameofprometheus.com/relay" "$MAIN" || { echo "REFUSED: the build does not talk to the public relay" >&2; exit 1; }
+grep -q "wss://immunity-wars.flameofprometheus.com/relay" "$MAIN" || { echo "REFUSED: the build does not talk to the public relay" >&2; exit 1; }
 [ ! -e "$DIST/sw.js" ] || { echo "REFUSED: the UAT build has a service worker" >&2; exit 1; }
 pnpm -s start:check "$DIST" || { echo "REFUSED: the build does not start" >&2; exit 1; }
 
@@ -44,6 +44,6 @@ install -m 0755 /tmp/uat-site.sh /usr/local/sbin/iw-uat-site
 rm -f /tmp/uat.tgz /tmp/uat-site.sh
 /usr/local/sbin/iw-uat-site
 ls -1dt "$BASE"/releases/* | tail -n +4 | xargs -r rm -rf
-echo "gate, signed out (want 302 to /signin): $(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' -H 'Host: uat.flameofprometheus.com' http://127.0.0.1:8789/api/gate)"
+echo "gate, signed out (want 302 to /signin): $(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' -H 'Host: uat.immunity-wars.flameofprometheus.com' http://127.0.0.1:8789/api/gate)"
 REMOTE
-echo "Deployed ${VERSION} to https://uat.flameofprometheus.com"
+echo "Deployed ${VERSION} to https://uat.immunity-wars.flameofprometheus.com"

@@ -15,7 +15,7 @@
 # by `/api/gate`), and otherwise goes to `/signin`. Then the files are served from the build.
 set -euo pipefail
 [ "$(id -u)" = 0 ] || { echo "Run it with sudo."; exit 1; }
-NAME=uat.flameofprometheus.com
+NAME=uat.immunity-wars.flameofprometheus.com
 SETTINGS=/etc/immunity-wars/tutor.env
 CADDY=/etc/caddy/Caddyfile
 
@@ -38,7 +38,7 @@ cat >> "$NEW" <<'BLOCK'
 # The Immunity Wars, UAT build (docs/LOOK_PLAN.md §49, 15 December 2026): the web app with the AI
 # tutor inside it, for our own demo machines, behind the tutor's Google sign-in for our own accounts.
 # Not the public app, not linked from it, and not to be indexed. Its relay is the public one.
-uat.flameofprometheus.com {
+uat.immunity-wars.flameofprometheus.com {
 	header {
 		X-Robots-Tag "noindex, nofollow"
 		X-Content-Type-Options nosniff

@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # Puts the school pilot on the server (docs/LOOK_PLAN.md §50): the class service, and the student
-# build at class.flameofprometheus.com. Run on the development PC, from the repository
+# build at class.immunity-wars.flameofprometheus.com. Run on the development PC, from the repository
 # root, with the UAT build deployed too (tools/tutor/deploy/deploy-uat.sh), since the teacher's side
 # is the UAT build and its address hands /class to this service:
 #
 #   SERVER=deploy@<server address> bash tools/school/deploy/deploy-school.sh
 #
-# The DNS record for class.flameofprometheus.com must point at the server first, or
+# The DNS record for class.immunity-wars.flameofprometheus.com must point at the server first, or
 # Caddy cannot obtain its certificate. The public app and the relay are not touched. The service is
 # restarted, which ends nothing but open classes' memory: run it when no class is open.
 set -euo pipefail
@@ -70,7 +70,7 @@ echo "class service (want 404 for no such class): $(curl -s -o /dev/null -w '%{h
 REMOTE
 # Asked from here and not from the server: on 15 December the same request made on the server, to
 # its own address, got no answer at all ("000"), while from the PC it got the 404.
-N=class.flameofprometheus.com
+N=class.immunity-wars.flameofprometheus.com
 echo "the open address answers (want 200): $(curl -s -o /dev/null -w '%{http_code}' "https://$N/" || echo unreachable)"
 echo "opening a class from the open address (want 404): $(curl -s -o /dev/null -w '%{http_code}' -X POST "https://$N/class" || echo unreachable)"
-echo "Deployed ${VERSION}: https://class.flameofprometheus.com, and /class on the UAT address"
+echo "Deployed ${VERSION}: https://class.immunity-wars.flameofprometheus.com, and /class on the UAT address"
