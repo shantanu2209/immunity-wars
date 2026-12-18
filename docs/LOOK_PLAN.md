@@ -5353,9 +5353,13 @@ four new sentences and each condition's name and what it does are in all twenty 
 translated by Claude and read by no native speaker, and the screens find them by the English the
 engine wrote.
 
-- **Unruled, and his to overrule:** that without a spleen a bacterium on Hard divides a second time
-  on 1 to 4; that nothing falls below one; that no working spleen and malnutrition deal no
-  opportunists of their own (the pneumococcus, which a missing spleen lets in, is not yet a card).
+- **Put to him, and ruled the same evening** (*"so where does spleen go, ok with the rest"*): that
+  nothing falls below one, and that malnutrition deals no opportunists, stand. **Corrected:** this
+  said the pneumococcus a missing spleen lets in is not yet a card. It is: the deck's Pneumonia card
+  is *Streptococcus pneumoniae*, and its Meningitis card is the meningococcus, the two bacteria a
+  body without a spleen clears worst. No working spleen now deals those two a second time. That
+  without a spleen a bacterium on Hard divides a second time on 1 to 4 was explained to him, and he
+  agreed to all of it: *"ok agree with all please proceed"*.
 - **Known, and left:** nothing makes a game from the mode yet; the screens show no condition but the
   log line.
 - **Controls, each fired:** `queue-q31-a-weakened-body-starts-with-a-condition`,

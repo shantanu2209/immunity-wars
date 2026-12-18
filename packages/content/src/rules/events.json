@@ -124,7 +124,7 @@
         "name": "No working spleen",
         "tell": "The Spleen is damaged for the whole game, and bacteria divide more easily.",
         "chronic": "spleen",
-        "opportunists": []
+        "opportunists": ["Pneumonia", "Meningitis"]
       },
       "diabetes": {
         "name": "Diabetes",

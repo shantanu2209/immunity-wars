@@ -1585,7 +1585,7 @@ and each lasts the whole game:
 | Chemotherapy | The Neutrophil is spent twice as long after a NET | Aspergillosis, Candida |
 | Advanced HIV | The Helper T-Cell helps no one, as when HIV has destroyed it; the Killer T-Cell reaches one step less | Pneumocystis pneumonia, Cryptococcus, Toxoplasmosis, Cytomegalovirus, Tuberculosis |
 | Transplant medicines | Each Produce makes one fewer antibody; no memory forms, and a vaccine will not take | Cytomegalovirus, Aspergillosis |
-| No working spleen | The Spleen starts damaged and never recovers; on Hard, where a damaged Spleen otherwise does nothing, a bacterium divides a second time on 1 to 4, not 1 to 3 | None |
+| No working spleen | The Spleen starts damaged and never recovers; on Hard, where a damaged Spleen otherwise does nothing, a bacterium divides a second time on 1 to 4, not 1 to 3 | Pneumonia (the pneumococcus), Meningitis (the meningococcus) |
 | Diabetes | Organs take twice as long to recover; a germ by Contact or a Wound starts one step further in | Mucormycosis |
 | Malnutrition | One fewer Action Point every turn; each antibody store holds one fewer | None |
 | Old age | One fewer Action Point every turn; no memory forms | Listeria, Tuberculosis |
