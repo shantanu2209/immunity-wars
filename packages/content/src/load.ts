@@ -247,6 +247,18 @@ export const TROPISM = pack['TROPISM'] as Record<string, readonly OrganKey[] | '
 export const TROPISM_REAL = pack['TROPISM_REAL'] as Record<string, readonly OrganKey[]>;
 /** Queue Q27: where a germ of the body's own flora lives, harmlessly: an organ, or the mouth. */
 export const FLORA = pack['FLORA'] as Record<string, OrganKey | 'mouth'>;
+/** Queue Q30: the cards a newborn catches from its mother, and how. */
+export const MOTHER = pack['MOTHER'] as {
+  readonly turns: number;
+  readonly cards: Record<
+    string,
+    {
+      readonly route: 'placenta' | 'birth';
+      readonly organs?: readonly OrganKey[];
+      readonly only?: true;
+    }
+  >;
+};
 
 /* --- tuning --- */
 export const CELL_KEYS = pack['CELL_KEYS'] as readonly CellKey[];

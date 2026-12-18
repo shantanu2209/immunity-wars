@@ -13,7 +13,7 @@
  */
 import { describe, expect, it } from 'vitest';
 
-import { ALL_ORGANS as BODY_TODAY, DECK_MORE, LYMPH_STEP } from '@immunity-wars/content';
+import { ALL_ORGANS as BODY_TODAY, DECK_MORE, LYMPH_STEP, MOTHER } from '@immunity-wars/content';
 import * as port from '@immunity-wars/engine';
 import * as internal from '@immunity-wars/engine/internal';
 
@@ -1240,7 +1240,8 @@ describe('Q23 (docs/LOOK_PLAN.md section 56): the first batch of new cards, deal
   // Ten cards in DECK_MORE, dealt when a game is handed a pool that names them, and found by name
   // wherever the engine looks a card up. A game handed no pool deals today's deck alone. Both
   // engines agree byte for byte.
-  const MORE = DECK_MORE.map((c) => c.dz);
+  // A card that comes only from the mother (queue Q30) is never dealt, so it is not looked for here.
+  const MORE = DECK_MORE.map((c) => c.dz).filter((dz) => !MOTHER.cards[dz]?.only);
   const TODAY = port.DECK_MASTER.filter((c) => !c.novel).map((c) => c.dz);
   const fresh = (E: Engine, cfg: Raw, diff = 'normal'): Game =>
     E.newGame({ difficulty: diff, ...cfg }) as Game;
@@ -2427,5 +2428,178 @@ describe('Q29 (docs/LOOK_PLAN.md section 63): bones and joints', () => {
     const g = fresh(ORIGINAL, { pool: WITH_BONES });
     expect(organs(g)['bones']).toBeUndefined();
     expect(ORIGINAL.makeInvader(g, card('Osteomyelitis'))).toMatchObject({ zone: 'route' });
+  });
+});
+
+describe('Q30 (docs/LOOK_PLAN.md section 64): from mother to baby', () => {
+  // In a game whose pool brings the mechanic newborn, the body is a newborn. Every antibody store
+  // starts full with its mother's antibodies, and her cards arrive on the first turns, one a turn:
+  // across the placenta into the blood, or during birth by Contact, onto the Eyes or the Skin where
+  // they go there. Three cards come only from her, and are never dealt or come back. Nothing of it
+  // reaches a game without the mechanic. Both engines agree byte for byte.
+  const ALL_DISEASES = [...port.DECK_MASTER, ...DECK_MORE].filter((c) => !c.novel).map((c) => c.dz);
+  const ORGANS_FULL = [...BODY_TODAY, 'skin', 'eyes', 'bones'];
+  const NEWBORN = { diseases: ALL_DISEASES, organs: ORGANS_FULL, mechanics: ['newborn'] };
+  const ADULT = { diseases: ALL_DISEASES, organs: ORGANS_FULL, mechanics: [] };
+  const NO_EYES = { diseases: ALL_DISEASES, organs: [...BODY_TODAY], mechanics: ['newborn'] };
+  const HERS_ONLY = ['Group B strep sepsis', 'Neonatal herpes', 'Newborn eye infection'];
+  const FAMS = ['ENV', 'NAK', 'EXB', 'ICB', 'TOX', 'EUK'];
+  const card = (dz: string): Raw => {
+    const c = [...port.DECK_MASTER, ...DECK_MORE].find((x) => x.dz === dz);
+    if (!c) throw new Error(`there is no card "${dz}": this test is aimed at nothing`);
+    return { ...c };
+  };
+  type Inv = Raw & { zone: string; lane: string | null; organ: string | null; step: number };
+  const fresh = (E: Engine, cfg: Raw, diff = 'normal'): Game =>
+    E.newGame({ difficulty: diff, ...cfg }) as Game;
+  const from = (E: Engine, g: Game, dz: string, route: string): Inv =>
+    (E.makeInvader as (g: Game, c: Raw, m: string) => unknown)(g, card(dz), route) as Inv;
+
+  it('a newborn carries its mother’s antibodies: every store starts full', () => {
+    for (const [name, E] of ENGINES)
+      for (const diff of ['training', 'normal', 'hard']) {
+        const g = fresh(E, { pool: NEWBORN }, diff);
+        expect(g['newborn'], name).toBe(true);
+        const ab = g['ab'] as unknown as Record<string, number>;
+        for (const f of FAMS)
+          expect(ab[f], `${name}, ${diff}: THE ${f} STORE IS NOT FULL`).toBe(
+            port.capFam(g as never, f as never),
+          );
+        expect(JSON.stringify(g['log']), name).toContain('carries its mother');
+      }
+  });
+
+  it('her cards arrive on the first turns, one a turn, each by her route', () => {
+    for (const [name, E] of ENGINES)
+      for (const seed of SEEDS) {
+        installRng(seed);
+        try {
+          const g = fresh(E, { pool: NEWBORN });
+          const written = g['written'] as unknown as string[][];
+          expect(written, name).toHaveLength(3);
+          expect(g['mother'], name).toBe(3);
+          for (let t = 0; t < 3; t += 1) {
+            const before = new Set((g['invaders'] as unknown as Inv[]).map((x) => x['id']));
+            E.applyAction(g, { action: 'draw' } as never);
+            const arrived = (g['invaders'] as unknown as Inv[]).filter(
+              (x) => !before.has(x['id']) && !x['novel'],
+            );
+            expect(
+              arrived.map((x) => x['disease']),
+              name,
+            ).toEqual(written[t]);
+            expect(arrived[0]?.['mother'], `${name}: SHE DID NOT PASS IT ON`).toBeTruthy();
+            expect(JSON.stringify(g['log']), name).toContain('passed from the mother to the baby');
+            for (const action of ['beginCommand', 'endCommand'])
+              E.applyAction(g, { action } as never);
+            if (g['lost']) break;
+          }
+          if (!g['lost'])
+            expect(
+              g['mother'],
+              `${name}, seed ${String(seed)}: THE MOTHER'S TURNS DID NOT END`,
+            ).toBeUndefined();
+        } finally {
+          restoreRng();
+        }
+      }
+  });
+
+  it('across the placenta it is in the blood; during birth it lands on the Eyes or the Skin', () => {
+    for (const [name, E] of ENGINES) {
+      const g = fresh(E, { pool: NEWBORN });
+      expect(from(E, g, 'Rubella', 'placenta'), name).toMatchObject({
+        lane: 'blood',
+        zone: 'hub',
+        step: 0,
+        mother: 'placenta',
+      });
+      expect(
+        from(E, g, 'Gonorrhoea', 'birth'),
+        `${name}: GONORRHOEA MISSED THE EYES`,
+      ).toMatchObject({
+        lane: 'contact',
+        zone: 'branch',
+        organ: 'eyes',
+        step: port.branchLen('eyes'),
+      });
+      expect(from(E, g, 'Neonatal herpes', 'birth'), name).toMatchObject({ organ: 'skin' });
+      expect(from(E, g, 'Hepatitis B', 'birth'), name).toMatchObject({
+        lane: 'contact',
+        zone: 'route',
+      });
+      const blind = fresh(E, { pool: NO_EYES });
+      expect(from(E, blind, 'Gonorrhoea', 'birth'), name).toMatchObject({
+        lane: 'contact',
+        zone: 'route',
+      });
+    }
+  });
+
+  it('a germ from the mother heads for where it goes in a newborn', () => {
+    const g = fresh(port as unknown as Engine, { pool: NEWBORN });
+    const iv = from(port as unknown as Engine, g, 'Rubella', 'placenta');
+    const seen = new Set<string>();
+    for (let i = 0; i < 80; i += 1) seen.add(internal.rollOrgan(g as never, iv as never));
+    expect([...seen].sort(), 'RUBELLA WENT WHERE IT GOES IN AN ADULT').toEqual([
+      'brain',
+      'eyes',
+      'heart',
+    ]);
+  });
+
+  it('her own cards are never dealt, and nothing of it reaches a game without the mechanic', () => {
+    for (const [name, E] of ENGINES) {
+      for (const cfg of [{ pool: NEWBORN }, { pool: ADULT }]) {
+        const g = fresh(E, cfg);
+        const deck = (g['deck'] as unknown as Raw[]).map((c) => c['dz']);
+        for (const dz of HERS_ONLY) expect(deck, `${name}: ${dz} IS IN THE DECK`).not.toContain(dz);
+      }
+      for (const cfg of [{}, { pool: ADULT }]) {
+        const g = fresh(E, cfg);
+        expect(g['newborn'], `${name}: AN ADULT IS A NEWBORN`).toBeUndefined();
+        expect(g['written'], name).toBeUndefined();
+        expect((g['ab'] as unknown as Record<string, number>)['EXB'], name).toBe(0);
+      }
+    }
+  });
+
+  it('a game handed turns of its own keeps them', () => {
+    for (const [name, E] of ENGINES) {
+      const g = fresh(E, { pool: NEWBORN, written: [['Influenza']] });
+      expect(g['written'], name).toEqual([['Influenza']]);
+      expect(g['mother'], name).toBeUndefined();
+    }
+  });
+
+  function play(E: Engine, seed: number, diff: string): string[] {
+    installRng(seed);
+    try {
+      const g = fresh(E, { pool: NEWBORN }, diff);
+      const states = [JSON.stringify(normalise(g))];
+      for (let t = 0; t < 8 && !g['lost'] && !g['won']; t += 1)
+        for (const action of ['draw', 'beginCommand', 'endCommand']) {
+          E.applyAction(g, { action } as never);
+          states.push(JSON.stringify(normalise(g)), JSON.stringify(E.viewState(g)));
+        }
+      return states;
+    } finally {
+      restoreRng();
+    }
+  }
+
+  it('the two engines hold the same newborn after every action, byte for byte', () => {
+    for (const diff of ['training', 'normal', 'hard'])
+      for (const seed of SEEDS) {
+        const [a, b] = ENGINES.map(([, E]) => play(E, seed, diff));
+        expect(a?.length).toBeGreaterThan(3);
+        expect(a, `${diff}, seed ${String(seed)}`).toEqual(b);
+      }
+  });
+
+  it('CONTROL: the original, untouched, has no newborn', () => {
+    const g = fresh(ORIGINAL, { pool: NEWBORN });
+    expect(g['newborn']).toBeUndefined();
+    expect((g['ab'] as unknown as Record<string, number>)['EXB']).toBe(0);
   });
 });

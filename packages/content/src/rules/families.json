@@ -167,7 +167,10 @@
     "Acanthamoeba keratitis": "EUK",
     "Septic arthritis": "EXB",
     "Osteomyelitis": "EXB",
-    "Mycetoma": "EUK"
+    "Mycetoma": "EUK",
+    "Group B strep sepsis": "EXB",
+    "Neonatal herpes": "ENV",
+    "Newborn eye infection": "EXB"
   },
   "NOVEL_ANTIGENS": ["Pathogen X"]
 }

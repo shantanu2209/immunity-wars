@@ -1,6 +1,6 @@
 {
   "$meta": {
-    "note": "THE MODES (docs/LOOK_PLAN.md section 52): the ways to play. Each plays a set of packs, for players alone, together or both. A mode marked choose is offered on the screen that picks how to play; the guided lesson has its own way in from the title, and is not. A mode's name and line are in the catalogues under mode.<id>. The full body (section 53) plays the organs a pack adds beyond today's seven, one by one, before the board has a place for them, so it is not offered to choose."
+    "note": "THE MODES (docs/LOOK_PLAN.md section 52): the ways to play. Each plays a set of packs, for players alone, together or both. A mode marked choose is offered on the screen that picks how to play; the guided lesson has its own way in from the title, and is not. A mode's name and line are in the catalogues under mode.<id>. The full body (section 53) plays the organs a pack adds beyond today's seven, one by one, before the board has a place for them, so it is not offered to choose. The newborn (section 64) is the full body as a baby just born: the mother's cards arrive on its first turns and it starts with her antibodies; not offered either."
   },
   "MODES": [
     {
@@ -28,6 +28,24 @@
       "id": "fullBody",
       "kind": "standard",
       "packs": ["core", "skin", "gut", "tract", "lymph", "diseases1", "flora", "eyes", "bones"],
+      "players": ["alone", "together"],
+      "choose": false
+    },
+    {
+      "id": "newborn",
+      "kind": "standard",
+      "packs": [
+        "core",
+        "skin",
+        "gut",
+        "tract",
+        "lymph",
+        "diseases1",
+        "flora",
+        "eyes",
+        "bones",
+        "newborn"
+      ],
       "players": ["alone", "together"],
       "choose": false
     }

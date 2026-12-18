@@ -3121,7 +3121,7 @@ const CONTROLS: readonly Control[] = [
     id: 'reachability-report-whole',
     why: "FINDINGS #104: the reachability report's currency check sampled two numbers, so when queue Q3 declared Pathogen X's tropism the report went on saying it had none, and the check passed. It compares the whole report now.",
     file: 'docs/CONTENT_REACHABILITY.md',
-    mutate: (t) => t.replace('TROPISM: **130 entries**', 'TROPISM: **129 entries**'),
+    mutate: (t) => t.replace('TROPISM: **133 entries**', 'TROPISM: **132 entries**'),
     gate: 'pnpm --filter @immunity-wars/equivalence exec vitest run src/content-reachability.test.ts',
     expect: 'is up to date with the content it describes',
   },
@@ -3198,7 +3198,11 @@ const CONTROLS: readonly Control[] = [
     id: 'queue-q20-pool-limits-the-deal',
     why: 'Queue Q20 (docs/LOOK_PLAN.md section 53): a mode that plays some packs deals only their diseases. With the port ignoring the pool when it builds the deck, every disease can be dealt: the queue’s test must FAIL saying a disease not in the pool can be dealt.',
     file: 'packages/engine/src/construct.ts',
-    mutate: (t) => t.replace('!c.novel && (!pool || pool.diseases.includes(c.dz))', '!c.novel'),
+    mutate: (t) =>
+      t.replace(
+        '!c.novel && !MOTHER.cards[c.dz]?.only && (!pool || pool.diseases.includes(c.dz))',
+        '!c.novel && !MOTHER.cards[c.dz]?.only',
+      ),
     gate: 'pnpm --filter @immunity-wars/equivalence exec vitest run src/queue-rules.test.ts',
     expect: 'A DISEASE NOT IN THE POOL CAN BE DEALT',
   },
@@ -3347,6 +3351,30 @@ const CONTROLS: readonly Control[] = [
     mutate: (t) => t.replace("ORGANS[o].kind === 'defence' &&", "ORGANS[o].kind !== 'sense' &&"),
     gate: 'pnpm --filter @immunity-wars/equivalence exec vitest run src/queue-rules.test.ts',
     expect: 'DAMAGED BONES LET A GERM IN',
+  },
+  {
+    id: 'queue-q30-a-newborn-catches-from-its-mother',
+    why: 'Queue Q30 (docs/LOOK_PLAN.md section 64): a germ the mother passes on during birth lands on the Eyes or the Skin where it goes there. With the port placing it on its own way in, the queue’s test must FAIL saying Gonorrhoea missed the eyes.',
+    file: 'packages/engine/src/construct.ts',
+    mutate: (t) =>
+      t.replace(
+        "? surfaceOrgans(g, 'contact').find((o) => declared.includes(o))\n      : undefined;\n    if (surface) {",
+        "? surfaceOrgans(g, 'contact').find((o) => declared.includes(o))\n      : undefined;\n    if (surface && false) {",
+      ),
+    gate: 'pnpm --filter @immunity-wars/equivalence exec vitest run src/queue-rules.test.ts',
+    expect: 'GONORRHOEA MISSED THE EYES',
+  },
+  {
+    id: 'queue-q30-the-mother-passes-her-antibodies',
+    why: 'Queue Q30: a newborn carries its mother’s antibodies, so every store starts full. With the port leaving the stores empty, the queue’s test must FAIL saying a store is not full.',
+    file: 'packages/engine/src/construct.ts',
+    mutate: (t) =>
+      t.replace(
+        '      g.ab[f] = capFam(g, f);\n    });\n    pushLog(',
+        '      g.ab[f] = 0;\n    });\n    pushLog(',
+      ),
+    gate: 'pnpm --filter @immunity-wars/equivalence exec vitest run src/queue-rules.test.ts',
+    expect: 'STORE IS NOT FULL',
   },
   {
     id: 'queue-q22-a-card-goes-to-its-real-organ',

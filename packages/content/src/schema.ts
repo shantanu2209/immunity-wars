@@ -309,6 +309,25 @@ export const TropismS = z.strictObject({
    * is in play. Every other game never reads this table.
    */
   FLORA: z.record(z.string(), z.union([OrganKeyS, z.literal('mouth')])),
+  /**
+   * QUEUE Q30 (Shantanu, 18 December 2026; docs/DEVIATIONS.md #30): FROM MOTHER TO BABY. The cards
+   * a newborn may catch from its mother, and how: across the placenta before birth, into the
+   * blood, or during birth, by Contact or straight onto the Eyes or the Skin. `organs` is where the
+   * germ goes in a newborn, where that differs from an adult; `only` marks a card that comes from
+   * the mother and is never dealt. `turns`: her cards arrive on the game's first turns, one a
+   * turn, and on no others. Read only in a game whose pool brings the mechanic newborn.
+   */
+  MOTHER: z.strictObject({
+    turns: z.number().int().positive(),
+    cards: z.record(
+      z.string(),
+      z.strictObject({
+        route: z.enum(['placenta', 'birth']),
+        organs: z.array(OrganKeyS).min(1).optional(),
+        only: z.literal(true).optional(),
+      }),
+    ),
+  }),
 });
 
 /* ------------------------------------------------------------------ *
@@ -512,6 +531,27 @@ export const RulesPackS = z
           code: 'custom',
           path: ['FLORA', dz],
           message: `"${dz}"'s flora home, ${home}, is not an organ a germ lives on`,
+        });
+      }
+    }
+    /*
+     * Queue Q30: a card a newborn catches from its mother is a card. One that comes only from the
+     * mother is a card a pack brings, never one of today's deck, which a game with no newborn
+     * would then never deal.
+     */
+    for (const [dz, m] of Object.entries(p.MOTHER.cards)) {
+      if (!cards.has(dz)) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['MOTHER', dz],
+          message: `"${dz}" comes from the mother but is no card`,
+        });
+      }
+      if (m.only && p.DECK_MASTER.some((c) => c.dz === dz)) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['MOTHER', dz],
+          message: `"${dz}" comes only from the mother but is in today's deck`,
         });
       }
     }

@@ -30,7 +30,8 @@
     "captaincy",
     "surfaceEntry",
     "lymphNodes",
-    "ownFlora"
+    "ownFlora",
+    "newborn"
   ],
   "MEDICINES": ["antitoxin", "antivenom", "vaccine"],
   "PACKS": [
@@ -357,6 +358,23 @@
         "rareEvents": [],
         "medicines": [],
         "mechanics": []
+      }
+    },
+    {
+      "id": "newborn",
+      "access": "locked",
+      "rules": "4.3.0",
+      "needs": ["core", "skin", "eyes"],
+      "brings": {
+        "diseases": ["Group B strep sepsis", "Neonatal herpes", "Newborn eye infection"],
+        "cells": [],
+        "organs": [],
+        "routes": [],
+        "classes": [],
+        "events": [],
+        "rareEvents": [],
+        "medicines": [],
+        "mechanics": ["newborn"]
       }
     }
   ]

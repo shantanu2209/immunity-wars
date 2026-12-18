@@ -102,6 +102,7 @@ describe('the packs as they ship', () => {
       'flora',
       'eyes',
       'bones',
+      'newborn',
     ]);
     expect(PACKS[0]?.access).toBe('free');
     expect(PACKS[1]?.access).toBe('locked');
@@ -126,9 +127,11 @@ describe('the packs as they ship', () => {
     const flora = PACKS[6]?.brings.diseases ?? [];
     const eyes = PACKS[7]?.brings.diseases ?? [];
     const bones = PACKS[8]?.brings.diseases ?? [];
+    const newborn = PACKS[9]?.brings.diseases ?? [];
     expect(PACKS[5]?.brings.diseases).toEqual(
       DECK_MORE.map((c) => c.dz).filter(
-        (dz) => !flora.includes(dz) && !eyes.includes(dz) && !bones.includes(dz),
+        (dz) =>
+          !flora.includes(dz) && !eyes.includes(dz) && !bones.includes(dz) && !newborn.includes(dz),
       ),
     );
     expect(offered).not.toContain('diseases1');
@@ -148,6 +151,14 @@ describe('the packs as they ship', () => {
     expect(PACKS[8]?.brings.organs).toEqual(['bones']);
     expect(bones).toEqual(['Septic arthritis', 'Osteomyelitis', 'Mycetoma']);
     expect(offered).not.toContain('bones');
+    // Queue Q30: from mother to baby, a mechanic and three cards that come only from the mother,
+    // played by a hidden mode of its own, never by the full body: an adult has no mother's cards.
+    expect(PACKS[9]?.access).toBe('locked');
+    expect(PACKS[9]?.brings.mechanics).toEqual(['newborn']);
+    expect(newborn).toEqual(['Group B strep sepsis', 'Neonatal herpes', 'Newborn eye infection']);
+    expect(offered).not.toContain('newborn');
+    expect(MODES.find((m) => m.id === 'fullBody')?.packs).not.toContain('newborn');
+    expect(MODES.find((m) => m.id === 'newborn')?.packs).toContain('newborn');
   });
 
   it('offer the standard game to choose, alone and together, and the lesson apart', () => {

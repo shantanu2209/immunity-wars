@@ -259,5 +259,8 @@
   "disease.Septic arthritis": "सेप्टिक आर्थराइटिस (जोड़ में मवाद)",
   "disease.Osteomyelitis": "ऑस्टियोमाइलाइटिस (हड्डी का संक्रमण)",
   "disease.Mycetoma": "मायसेटोमा (मदुरा फ़ुट)",
+  "disease.Group B strep sepsis": "ग्रुप बी स्ट्रेप सेप्सिस",
+  "disease.Neonatal herpes": "नवजात हर्पीज़",
+  "disease.Newborn eye infection": "नवजात शिशु का आँख संक्रमण",
   "resident.lymphNode": "लसीका गाँठ का मैक्रोफेज"
 }
