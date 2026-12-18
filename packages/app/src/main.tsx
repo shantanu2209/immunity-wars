@@ -126,7 +126,8 @@ const storage = new IndexedDbStorage();
  * store build code 5 has wss://immunity-wars.kartikchaudhary.com/relay built in, and that name is
  * kept on the same relay (packages/server/deploy/README.md, "The move to flameofprometheus.com").
  */
-const RELAY_URL = import.meta.env.VITE_RELAY_URL ?? 'wss://immunity-wars.flameofprometheus.com/relay';
+const RELAY_URL =
+  import.meta.env.VITE_RELAY_URL ?? 'wss://immunity-wars.flameofprometheus.com/relay';
 
 /** Why something to do with a room was refused, as the relay's code and, for some, a name. */
 interface Refusal {
