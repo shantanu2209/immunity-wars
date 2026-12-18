@@ -6,7 +6,7 @@ Every branch arm excluded from the coverage denominator, with the rule that excl
 This list exists because a percentage cannot be reviewed and a list can.
 
 **It is a liability, not a convenience.** Everything here is a place the gate has stopped
-looking. It stays short; growth is a warning. The gate fails if it exceeds 222 entries (9.4% of the 2371 raw arms — a ratio, so a
+looking. It stays short; growth is a warning. The gate fails if it exceeds 223 entries (9.4% of the 2373 raw arms — a ratio, so a
 provider changing the arm universe moves the number visibly), or if any entry stops matching,
 or if an excluded arm turns out to be covered after all — which would mean it was never dead.
 
@@ -71,35 +71,35 @@ weaker than a demonstration and is labelled so deliberately.
 - `91` `if (a.zone === 'route' && a.lane === b.lane) return Math.abs((a.step ?? 0) - (b.step ?? 0));`
 - `92` `if (a.zone === 'branch' && a.organ === b.organ) return Math.abs((a.step ?? 0) - (b.step ?? 0));`
 - `92` `if (a.zone === 'branch' && a.organ === b.organ) return Math.abs((a.step ?? 0) - (b.step ?? 0));`
-- `258` `return INV_SPEED[iv.type] || 1;`
-- `347` `const mod = g.fx ? (g.fx.apMod ?? 0) : 0;`
-- `361` `let c = AB_CAP_FAM_BY_DIFF[g.difficulty] ?? AB_CAP_FAM;`
-- `375` `return [...FAM_KEYS, 'X'].reduce((n, f) => n + (g.ab[f] ?? 0), 0);`
-- `379` `return (g.ab[famOf(iv)] ?? 0) > 0;`
-- `400` `const tier = PRESENT_TIER_BY_DIFF[g.difficulty] ?? PRESENT_TIER_BY_DIFF.normal;`
-- `401` `base = p >= (tier[2] ?? 0) ? 3 : p >= (tier[1] ?? 0) ? 2 : 1;`
-- `401` `base = p >= (tier[2] ?? 0) ? 3 : p >= (tier[1] ?? 0) ? 2 : 1;`
-- `404` `const capRate = RATE_CAP_BY_DIFF[g.difficulty] ?? RATE_CAP_BY_DIFF.normal;`
-- `411` `if (g.difficulty === 'training' && (g.made[f] ?? 0) >= AFFINITY_AT) r += 1;`
-- `432` `const tier = PRESENT_TIER_BY_DIFF[g.difficulty] ?? PRESENT_TIER_BY_DIFF.normal;`
-- `433` `base = p >= (tier[2] ?? 0) ? 3 : p >= (tier[1] ?? 0) ? 2 : 1;`
-- `433` `base = p >= (tier[2] ?? 0) ? 3 : p >= (tier[1] ?? 0) ? 2 : 1;`
-- `453` `const capRate = RATE_CAP_BY_DIFF[g.difficulty] ?? RATE_CAP_BY_DIFF.normal;`
-- `464` `if (g.difficulty === 'training' && (g.made[f] ?? 0) >= AFFINITY_AT) {`
-- `471` `const have = g.ab[f] ?? 0;`
-- `473` `const baseCap = AB_CAP_FAM_BY_DIFF[g.difficulty] ?? AB_CAP_FAM;`
-- `537` `return (g.invaders ?? []).some((iv) => canNeutralise(g, iv));`
-- `541` `return (g.invaders ?? []).some((iv) => canTag(g, iv));`
-- `573` `const R = (SNIPE_RANGE_BY_DIFF[g.difficulty] ?? SNIPE_RANGE) + (helperWith(g, 'tcell') ? 1 : 0);`
-- `801` `readyTurn: e.regenAt ?? null,`
-- `824` `const t = SPAWN_TABLE[g.difficulty] ?? SPAWN_TABLE.normal;`
-- `825` `return t[d6() - 1] ?? 1;`
-- `843` `return (g.wormsSpawned ?? 0) < WORM_MAX_PER_GAME && (g.wormsThisTurn ?? 0) < WORM_MAX_PER_TURN;`
-- `843` `return (g.wormsSpawned ?? 0) < WORM_MAX_PER_GAME && (g.wormsThisTurn ?? 0) < WORM_MAX_PER_TURN;`
+- `259` `return INV_SPEED[iv.type] || 1;`
+- `348` `const mod = g.fx ? (g.fx.apMod ?? 0) : 0;`
+- `362` `let c = AB_CAP_FAM_BY_DIFF[g.difficulty] ?? AB_CAP_FAM;`
+- `376` `return [...FAM_KEYS, 'X'].reduce((n, f) => n + (g.ab[f] ?? 0), 0);`
+- `380` `return (g.ab[famOf(iv)] ?? 0) > 0;`
+- `401` `const tier = PRESENT_TIER_BY_DIFF[g.difficulty] ?? PRESENT_TIER_BY_DIFF.normal;`
+- `402` `base = p >= (tier[2] ?? 0) ? 3 : p >= (tier[1] ?? 0) ? 2 : 1;`
+- `402` `base = p >= (tier[2] ?? 0) ? 3 : p >= (tier[1] ?? 0) ? 2 : 1;`
+- `405` `const capRate = RATE_CAP_BY_DIFF[g.difficulty] ?? RATE_CAP_BY_DIFF.normal;`
+- `412` `if (g.difficulty === 'training' && (g.made[f] ?? 0) >= AFFINITY_AT) r += 1;`
+- `433` `const tier = PRESENT_TIER_BY_DIFF[g.difficulty] ?? PRESENT_TIER_BY_DIFF.normal;`
+- `434` `base = p >= (tier[2] ?? 0) ? 3 : p >= (tier[1] ?? 0) ? 2 : 1;`
+- `434` `base = p >= (tier[2] ?? 0) ? 3 : p >= (tier[1] ?? 0) ? 2 : 1;`
+- `454` `const capRate = RATE_CAP_BY_DIFF[g.difficulty] ?? RATE_CAP_BY_DIFF.normal;`
+- `465` `if (g.difficulty === 'training' && (g.made[f] ?? 0) >= AFFINITY_AT) {`
+- `472` `const have = g.ab[f] ?? 0;`
+- `474` `const baseCap = AB_CAP_FAM_BY_DIFF[g.difficulty] ?? AB_CAP_FAM;`
+- `538` `return (g.invaders ?? []).some((iv) => canNeutralise(g, iv));`
+- `542` `return (g.invaders ?? []).some((iv) => canTag(g, iv));`
+- `574` `const R = (SNIPE_RANGE_BY_DIFF[g.difficulty] ?? SNIPE_RANGE) + (helperWith(g, 'tcell') ? 1 : 0);`
+- `802` `readyTurn: e.regenAt ?? null,`
+- `825` `const t = SPAWN_TABLE[g.difficulty] ?? SPAWN_TABLE.normal;`
+- `826` `return t[d6() - 1] ?? 1;`
+- `844` `return (g.wormsSpawned ?? 0) < WORM_MAX_PER_GAME && (g.wormsThisTurn ?? 0) < WORM_MAX_PER_TURN;`
+- `844` `return (g.wormsSpawned ?? 0) < WORM_MAX_PER_GAME && (g.wormsThisTurn ?? 0) < WORM_MAX_PER_TURN;`
 
 ### schema.ts
 
-- `502` `if (home !== 'mouth' && !(p.ORGANS[home]?.fedBy ?? []).length) {`
+- `510` `if (home !== 'mouth' && !(p.ORGANS[home]?.fedBy ?? []).length) {`
 
 ### simulate.ts
 
@@ -164,12 +164,12 @@ report as rule A: every arm that leaves this list is named.
 
 ### queries.ts
 
-- `550` `if (!m) return [];`
-- `572` `if (!t) return [];`
-- `584` `if (iv.zone === 'branch') return iv.step <= R;`
-- `625` `if (!n) return [];`
-- `632` `if (iv.zone === 'route' || iv.zone === 'branch') return iv.step <= NK_RANGE;`
-- `724` `} else if (c.zone === 'branch' && c.organ) {`
+- `551` `if (!m) return [];`
+- `573` `if (!t) return [];`
+- `585` `if (iv.zone === 'branch') return iv.step <= R;`
+- `626` `if (!n) return [];`
+- `633` `if (iv.zone === 'route' || iv.zone === 'branch') return iv.step <= NK_RANGE;`
+- `725` `} else if (c.zone === 'branch' && c.organ) {`
 
 ### simulate.ts
 
@@ -183,10 +183,10 @@ report as rule A: every arm that leaves this list is named.
 - `648` `if (i >= 0) arrivals.splice(i, 1);`
 - `672` `if (i >= 0) arrivals.splice(i, 1);`
 - `690` `if (i >= 0) arrivals.splice(i, 1); // remove from the one-time-hit list`
-- `897` `if (g.fx) {`
-- `912` `if (g.cells.macrophage) g.cells.macrophage.freeEngulf = true;`
-- `919` `if (g.cells.helper) g.cells.helper.usedThisTurn = false;`
-- `924` `if (r) r.ate = false; // each resident may engulf once (free) per turn`
+- `899` `if (g.fx) {`
+- `914` `if (g.cells.macrophage) g.cells.macrophage.freeEngulf = true;`
+- `921` `if (g.cells.helper) g.cells.helper.usedThisTurn = false;`
+- `926` `if (r) r.ate = false; // each resident may engulf once (free) per turn`
 
 ## Rule B — individually demonstrated dead arms
 
@@ -408,7 +408,7 @@ if (i in a && j in a) {
 
 Fisher-Yates over dense arrays: the comment above the line is the argument, and the demonstration shuffles 10,000 dense arrays without one skipped swap
 
-### queries.ts:279
+### queries.ts:280
 
 ```
 if (!helper || !target) return false;
@@ -416,7 +416,7 @@ if (!helper || !target) return false;
 
 helper is roster-total (constructed at newGame, never deleted), and target is read with keys callers draw from CELL_KEYS. Demonstrated over 300 games
 
-### queries.ts:648
+### queries.ts:649
 
 ```
 if (!c) return [];
@@ -424,7 +424,7 @@ if (!c) return [];
 
 roster-total lookup: wormStrikeable is called with keys from CELL_KEYS and g.cells is total over them. Demonstrated over 300 games
 
-### queries.ts:713
+### queries.ts:714
 
 ```
 if (st >= 0) out.push({ zone: 'branch', organ: o, step: st });
@@ -432,7 +432,7 @@ if (st >= 0) out.push({ zone: 'branch', organ: o, step: st });
 
 dead by data: every branch is at least 2 steps (schema-enforced against the drawn board) and speed tops out at 3, so st = L - k >= 0 always. Demonstrated by data scan
 
-### queries.ts:743
+### queries.ts:744
 
 ```
 if (ns >= 1 && ns <= L) out.push({ zone: 'route', lane: to, step: ns, lymph: true });
@@ -440,7 +440,7 @@ if (ns >= 1 && ns <= L) out.push({ zone: 'route', lane: to, step: ns, lymph: tru
 
 dead by data: every route is 5 steps, the lymph crossing is step 3, and extra <= 2, so ns is always within [1, 5]. Demonstrated by data scan
 
-### queries.ts:744
+### queries.ts:745
 
 ```
 if (ns === 0) out.push({ zone: 'hub', lymph: true });
@@ -448,7 +448,7 @@ if (ns === 0) out.push({ zone: 'hub', lymph: true });
 
 unreachable: ns === 0 needs extra === LYMPH_STEP (3), and extra runs to sp-1, so it needs speed >= 4. The fastest cell is speed 2, or 3 with a primed helper
 
-### queries.ts:374
+### queries.ts:375
 
 ```
 export function abTotal(g: GameState): number {
@@ -456,7 +456,7 @@ export function abTotal(g: GameState): number {
 
 dead function. Legacy contains exactly one reference — the definition. docs/FINDINGS.md #11
 
-### queries.ts:378
+### queries.ts:379
 
 ```
 export function hasAb(g: GameState, iv: Invader): boolean {

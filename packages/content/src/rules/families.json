@@ -164,7 +164,10 @@
     "Endocarditis from mouth bacteria": "EXB",
     "River blindness": "EUK",
     "Fungal keratitis": "EUK",
-    "Acanthamoeba keratitis": "EUK"
+    "Acanthamoeba keratitis": "EUK",
+    "Septic arthritis": "EXB",
+    "Osteomyelitis": "EXB",
+    "Mycetoma": "EUK"
   },
   "NOVEL_ANTIGENS": ["Pathogen X"]
 }

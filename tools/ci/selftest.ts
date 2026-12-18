@@ -3121,7 +3121,7 @@ const CONTROLS: readonly Control[] = [
     id: 'reachability-report-whole',
     why: "FINDINGS #104: the reachability report's currency check sampled two numbers, so when queue Q3 declared Pathogen X's tropism the report went on saying it had none, and the check passed. It compares the whole report now.",
     file: 'docs/CONTENT_REACHABILITY.md',
-    mutate: (t) => t.replace('TROPISM: **127 entries**', 'TROPISM: **126 entries**'),
+    mutate: (t) => t.replace('TROPISM: **130 entries**', 'TROPISM: **129 entries**'),
     gate: 'pnpm --filter @immunity-wars/equivalence exec vitest run src/content-reachability.test.ts',
     expect: 'is up to date with the content it describes',
   },
@@ -3306,7 +3306,7 @@ const CONTROLS: readonly Control[] = [
   },
   {
     id: 'queue-q28-damaged-eyes-hide-an-arrival',
-    why: 'Queue Q28 (docs/LOOK_PLAN.md section 61): while the Eyes are damaged, a new infection arrives unseen. With the port no longer marking it, the queue’s test must FAIL saying an infection was seen with damaged eyes.',
+    why: 'Queue Q28 (docs/LOOK_PLAN.md section 62): while the Eyes are damaged, a new infection arrives unseen. With the port no longer marking it, the queue’s test must FAIL saying an infection was seen with damaged eyes.',
     file: 'packages/engine/src/actions.ts',
     mutate: (t) =>
       t.replace(
@@ -3327,6 +3327,26 @@ const CONTROLS: readonly Control[] = [
       ),
     gate: 'pnpm --filter @immunity-wars/equivalence exec vitest run src/queue-rules.test.ts',
     expect: 'A NET IN THE EYES LEFT THEM WHOLE',
+  },
+  {
+    id: 'queue-q29-bones-heal-slowly',
+    why: 'Queue Q29 (docs/LOOK_PLAN.md section 63): bone heals slowly, after 4 clear turns. With the port reading the rule’s own 2 for every organ, the queue’s test must FAIL saying bone healed as fast as the lungs.',
+    file: 'packages/engine/src/spread.ts',
+    mutate: (t) =>
+      t.replace(
+        'const healAfter = ORGANS[o].healAfter ?? HEAL_AFTER;',
+        'const healAfter = HEAL_AFTER;',
+      ),
+    gate: 'pnpm --filter @immunity-wars/equivalence exec vitest run src/queue-rules.test.ts',
+    expect: 'BONE HEALED AS FAST AS THE LUNGS',
+  },
+  {
+    id: 'queue-q29-bones-are-no-barrier',
+    why: 'Queue Q29: bones and joints are fed straight from a Wound and are no barrier. With the port counting every organ but the Eyes as a barrier, the queue’s test must FAIL saying damaged bones let a germ in.',
+    file: 'packages/engine/src/queries.ts',
+    mutate: (t) => t.replace("ORGANS[o].kind === 'defence' &&", "ORGANS[o].kind !== 'sense' &&"),
+    gate: 'pnpm --filter @immunity-wars/equivalence exec vitest run src/queue-rules.test.ts',
+    expect: 'DAMAGED BONES LET A GERM IN',
   },
   {
     id: 'queue-q22-a-card-goes-to-its-real-organ',

@@ -21,7 +21,7 @@
  * publishes and the rig pins byte for byte.
  */
 export interface RuledChange {
-  /** The queue's number for it, `Q1` to `Q28`. */
+  /** The queue's number for it, `Q1` to `Q29`. */
   readonly queue: string;
   /** What the edit does, in words, for a report that names it. */
   readonly name: string;
@@ -873,7 +873,7 @@ export const RULED: readonly RuledChange[] = [
     replace:
       '    if(org.hp===0 && !org.failed){ org.failed=true; g.stats.failures.push(iv.organ); }\n    if(climbs){ iv.organ="kidneys"; iv.zone="branch"; iv.step=branchLen("kidneys");\n      pushLog(g,`<b>${iv.disease}</b> climbed from the ${ORGANS.tract.name} toward the <b>${ORGANS.kidneys.name}</b>.`,"bad"); }\n  });\n  if(arrivals.length) snap("Organ damage");\n  if(g.flora && g.turn<=g.maxTurn && !g.organList.some(o=>g.organs[o].hp<=0)){\n    const dice=[];\n    g.organList.forEach(o=>{ if(!damaged(g,o)) return;\n      const fromDeck=g.deck.filter(c=>floraHome(g,c.dz)===o); const fromDiscard=g.discard.filter(c=>floraHome(g,c.dz)===o);\n      const pool=fromDeck.length?fromDeck:fromDiscard; if(!pool.length) return;\n      const r=d6(); const hit=r===1; dice.push({label:ORGANS[o].name,face:r,hit}); if(!hit) return;\n      const c=pool[Math.floor(Math.random()*pool.length)];\n      if(fromDeck.length){ g.deck.splice(g.deck.indexOf(c),1); g.discard.push(c); }\n      const iv=makeInvader(g,c); if(memoryHit(g,c.dz) && c.type!=="venom") iv.remembered=true;\n      g.invaders.push(iv); g.everInfected=true; g.seen[c.dz]=true;\n      pushLog(g,`The damaged <b>${ORGANS[o].name}</b> let one of its own germs out: <b>${c.dz}</b>.`,"bad");\n    });\n    if(dice.length) snap("Own germs get out",dice);\n  }\n',
   },
-  // Q28, THE EYES (Shantanu, 18 December 2026; docs/LOOK_PLAN.md §61; docs/DEVIATIONS.md #28): an
+  // Q28, THE EYES (Shantanu, 18 December 2026; docs/LOOK_PLAN.md §62; docs/DEVIATIONS.md #28): an
   // organ fed straight from Contact, a Bite and a Wound, of a kind of its own, sense, so no barrier.
   // While damaged, a new infection arrives unseen until a cell reaches it; inflammation there (a
   // granule blast or a NET on its branch) scars it. Three cards, and Trachoma, Conjunctivitis and
@@ -960,5 +960,71 @@ export const RULED: readonly RuledChange[] = [
     find: '      here.forEach(iv=>killInvader(g,iv,"net")); present(g,1);\n',
     replace:
       '      here.forEach(iv=>killInvader(g,iv,"net"));\n      if(n.zone==="branch" && n.organ==="eyes" && g.organs.eyes) privilegeScar(g);\n      present(g,1);\n',
+  },
+  // Q29, BONES AND JOINTS (Shantanu, 18 December 2026; docs/LOOK_PLAN.md §63; docs/DEVIATIONS.md
+  // #29): an organ of a kind of its own, structure, fed from the blood and straight from a Wound, and
+  // no barrier. Damaged, it costs nothing but time: it recovers after 4 clear turns, not 2. Three
+  // cards, and Chikungunya, Lyme disease and Brucellosis go to it where it is in play. None of it
+  // changes a game without bones and joints.
+  {
+    queue: 'Q29',
+    name: 'bones and joints, an organ fed from the blood and a Wound, slow to heal, and no barrier',
+    find: 'fedBy:["contact","bite","wound"] },\n',
+    replace:
+      'fedBy:["contact","bite","wound"] },\n  bones:   { name:"Bones and joints", kind:"structure", integrity:3, branch:3, effect:"Slow to heal: it recovers only after 4 clear turns, not 2", bio:"Bone and the inside of a joint have a poor blood supply, so the body\'s defences reach them slowly and an infection there is hard to clear. Bone also heals slowly: a broken or infected bone takes weeks or months to mend.", fedBy:["wound"], healAfter:4 },\n',
+  },
+  {
+    queue: 'Q29',
+    name: "bones and joints' resident",
+    find: 'eyes:"Ocular macrophage"};',
+    replace: 'eyes:"Ocular macrophage",bones:"Osteal macrophage"};',
+  },
+  {
+    queue: 'Q29',
+    name: 'three cards the bones pack brings',
+    find: '{dz:"Acanthamoeba keratitis",type:"parasite",lane:"contact"},\n];\n',
+    replace:
+      '{dz:"Acanthamoeba keratitis",type:"parasite",lane:"contact"},\n{dz:"Septic arthritis",type:"bacteria",lane:"blood"},\n{dz:"Osteomyelitis",type:"bacteria",lane:"wound"},\n{dz:"Mycetoma",type:"fungus",lane:"wound"},\n];\n',
+  },
+  {
+    queue: 'Q29',
+    name: 'where the bone cards head for',
+    find: '"Acanthamoeba keratitis":["eyes"],\n};',
+    replace:
+      '"Acanthamoeba keratitis":["eyes"],\n"Septic arthritis":["bones"],"Osteomyelitis":["bones"],"Mycetoma":["bones"],\n};',
+  },
+  {
+    queue: 'Q29',
+    name: "the bone cards' antigen classes",
+    find: '"Acanthamoeba keratitis":"EUK",\n};',
+    replace:
+      '"Acanthamoeba keratitis":"EUK",\n"Septic arthritis":"EXB","Osteomyelitis":"EXB","Mycetoma":"EUK",\n};',
+  },
+  {
+    queue: 'Q29',
+    name: 'where the bone and joint diseases really go',
+    find: '"Toxoplasmosis":["brain","eyes"]};',
+    replace:
+      '"Toxoplasmosis":["brain","eyes"],"Chikungunya":["bones"],"Lyme disease":["bones","brain","heart"],"Brucellosis":["bones","spleen","liver"]};',
+  },
+  {
+    queue: 'Q29',
+    name: 'only a defence organ is a barrier',
+    find: 'g.organList.some(o=>ORGANS[o].kind!=="sense" && (lane?',
+    replace: 'g.organList.some(o=>ORGANS[o].kind==="defence" && (lane?',
+  },
+  {
+    queue: 'Q29',
+    name: 'an organ may name the clear turns it needs to heal',
+    find: '    org.clear=(org.clear||0)+1;\n    if(regrows && org.hp<org.max && org.clear>=HEAL_AFTER){',
+    replace:
+      '    org.clear=(org.clear||0)+1;\n    const healAfter=ORGANS[o].healAfter||HEAL_AFTER;\n    if(regrows && org.hp<org.max && org.clear>=healAfter){',
+  },
+  {
+    queue: 'Q29',
+    name: 'on Hard, it compensates after as many',
+    find: '    } else if(!regrows && org.hp<org.max && !org.compensated && org.clear>=HEAL_AFTER){',
+    replace:
+      '    } else if(!regrows && org.hp<org.max && !org.compensated && org.clear>=healAfter){',
   },
 ];

@@ -8,7 +8,7 @@ this same data.
 
 Generated 2026-12-18 from `packages/content/src` — pack `immunity-wars-core`, content `1.6.0`, rules `4.3.0`.
 
-**951 claims.** Game mechanics are deliberately excluded: how a disease behaves on
+**974 claims.** Game mechanics are deliberately excluded: how a disease behaves on
 the board, how many hits it takes, its antigen class, its entry route and the four stat bars are
 design decisions rather than medical claims, and are not here to be reviewed. **One exception:**
 each card's "Can infect" line is included, labelled as a game simplification, so that a case
@@ -1460,6 +1460,42 @@ Every word of text the app shows on a disease card. **The two fields to check fi
 | `DISEASE/Acanthamoeba keratitis/Fact` | Card fact | It hurts far more than the eye looks like it should, a clue doctors use to spot it. |
 | `DISEASE/Acanthamoeba keratitis/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Eyes. |
 
+### Septic arthritis
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Septic arthritis/Discovered` | Discovered | Staphylococcus aureus, most often. The Scottish surgeon Alexander Ogston found and named Staphylococcus in pus in the early 1880s. |
+| `DISEASE/Septic arthritis/Causes` | Causes | Bacteria carried by the blood settle inside a joint, most often a knee or a hip. The joint swells, turns hot and hurts so much that a child will not move it or walk on it, and pus inside it can destroy the joint's smooth lining in days. |
+| `DISEASE/Septic arthritis/Found` | Found | Worldwide, most often in children under 5 and in older adults. |
+| `DISEASE/Septic arthritis/Prevent` | Prevent | Clean and cover cuts and boils. A child with a fever who suddenly will not use a leg or an arm needs a doctor the same day. |
+| `DISEASE/Septic arthritis/Treat` | Treat | The pus is drained from the joint, with a needle or by surgery, and antibiotics are given into a vein and then by mouth for weeks. |
+| `DISEASE/Septic arthritis/Fact` | Card fact | It is an emergency: a joint full of pus can be damaged for life within a few days. |
+| `DISEASE/Septic arthritis/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Bones and joints. |
+
+### Osteomyelitis
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Osteomyelitis/Discovered` | Discovered | Staphylococcus aureus, most often. The French surgeon Auguste Nélaton gave it its name, which means inflammation of the bone and its marrow, in 1844. |
+| `DISEASE/Osteomyelitis/Causes` | Causes | Bacteria get into bone through an open fracture, an operation or a deep wound, or arrive through the blood. The bone becomes painful, swollen and hot, and a piece of it can die and keep the germs hidden from the body's defences. |
+| `DISEASE/Osteomyelitis/Found` | Found | Worldwide. In children it most often starts from the blood in the long bones of the leg; in adults, after injuries and in the feet of people with diabetes. |
+| `DISEASE/Osteomyelitis/Prevent` | Prevent | Clean deep wounds well and get open fractures treated quickly. People with diabetes should check their feet every day. |
+| `DISEASE/Osteomyelitis/Treat` | Treat | Antibiotics for 4 to 6 weeks or longer, and sometimes surgery to remove dead bone. |
+| `DISEASE/Osteomyelitis/Fact` | Card fact | A piece of dead bone in an infection is called a sequestrum. Germs hide in it where antibiotics cannot reach, which is why surgery is sometimes needed to cure it. |
+| `DISEASE/Osteomyelitis/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Bones and joints. |
+
+### Mycetoma
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Mycetoma/Discovered` | Discovered | Fungi such as Madurella mycetomatis, and some bacteria. John Gill described it in Madurai, in India, in 1842, which is why it is also called Madura foot. |
+| `DISEASE/Mycetoma/Causes` | Causes | A thorn or a splinter pushes the fungus under the skin of the foot. Over months and years a painless lump grows, opens into small holes that leak grains, and spreads into the bone. |
+| `DISEASE/Mycetoma/Found` | Found | Hot, dry places in a band across Africa, the Middle East, India and Latin America, called the mycetoma belt. Most patients are young men who work barefoot on farms. |
+| `DISEASE/Mycetoma/Prevent` | Prevent | Wear shoes or sandals when walking or working in fields. |
+| `DISEASE/Mycetoma/Treat` | Treat | Antifungal medicines taken for a year or more, often with surgery to remove the lump. Found late, the foot may have to be amputated. |
+| `DISEASE/Mycetoma/Fact` | Card fact | In 2016 the World Health Organization added mycetoma to its list of neglected tropical diseases. |
+| `DISEASE/Mycetoma/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Bones and joints. |
+
 ## Part 2 — The pathogen types
 
 What the app tells a player about each kind of invader, and how it is beaten. These sentences name our playing pieces (Monocyte, Killer T-Cell) but they are making a claim about immunology, not about the rules.
@@ -1704,6 +1740,12 @@ Seven cells a player commands, each with a card, and seven resident macrophages 
 |---|---|---|
 | `CELL/resident/eyes` | The name we use | The macrophage that lives in the Eyes is called the Ocular macrophage. |
 
+### Osteal macrophage
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `CELL/resident/bones` | The name we use | The macrophage that lives in the Bones and joints is called the Osteal macrophage. |
+
 ## Part 4 — The antigen classes
 
 The app groups pathogens into six classes by what an antibody actually binds to, and shows this description of each. Which disease we put in which class is a game decision and is not included; whether the description of the class is true is not.
@@ -1815,6 +1857,12 @@ What the app says about how infection reaches each organ. The damage each organ 
 | Claim id | Field | What the app says |
 |---|---|---|
 | `ORGAN/eyes` | How infection reaches it | The eye is a window the body keeps clear. To protect it, the body holds back inflammation there, which is called immune privilege, because inflammation scars the eye. A scarred eye sees less, and that is how trachoma and river blindness blind people. |
+
+### Bones and joints
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `ORGAN/bones` | How infection reaches it | Bone and the inside of a joint have a poor blood supply, so the body's defences reach them slowly and an infection there is hard to clear. Bone also heals slowly: a broken or infected bone takes weeks or months to mend. |
 
 ## Part 6 — Why each event happens
 
@@ -2028,4 +2076,4 @@ Sentences from How to play that explain immunology in general rather than descri
 
 ---
 
-*951 claims: 805 diseases, 25 types, 69 cells, 6 classes, 11 organs, 16 events, 15 why, 4 elsewhere.*
+*974 claims: 826 diseases, 25 types, 70 cells, 6 classes, 12 organs, 16 events, 15 why, 4 elsewhere.*

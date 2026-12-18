@@ -101,6 +101,7 @@ describe('the packs as they ship', () => {
       'diseases1',
       'flora',
       'eyes',
+      'bones',
     ]);
     expect(PACKS[0]?.access).toBe('free');
     expect(PACKS[1]?.access).toBe('locked');
@@ -124,8 +125,11 @@ describe('the packs as they ship', () => {
     expect(PACKS[5]?.access).toBe('free');
     const flora = PACKS[6]?.brings.diseases ?? [];
     const eyes = PACKS[7]?.brings.diseases ?? [];
+    const bones = PACKS[8]?.brings.diseases ?? [];
     expect(PACKS[5]?.brings.diseases).toEqual(
-      DECK_MORE.map((c) => c.dz).filter((dz) => !flora.includes(dz) && !eyes.includes(dz)),
+      DECK_MORE.map((c) => c.dz).filter(
+        (dz) => !flora.includes(dz) && !eyes.includes(dz) && !bones.includes(dz),
+      ),
     );
     expect(offered).not.toContain('diseases1');
     // Queue Q27: the body's own flora, six new cards and a mechanic, needing every home organ.
@@ -139,6 +143,11 @@ describe('the packs as they ship', () => {
     expect(PACKS[7]?.brings.organs).toEqual(['eyes']);
     expect(eyes).toEqual(['River blindness', 'Fungal keratitis', 'Acanthamoeba keratitis']);
     expect(offered).not.toContain('eyes');
+    // Queue Q29: bones and joints, an organ and three cards of their own.
+    expect(PACKS[8]?.access).toBe('locked');
+    expect(PACKS[8]?.brings.organs).toEqual(['bones']);
+    expect(bones).toEqual(['Septic arthritis', 'Osteomyelitis', 'Mycetoma']);
+    expect(offered).not.toContain('bones');
   });
 
   it('offer the standard game to choose, alone and together, and the lesson apart', () => {
@@ -310,6 +319,7 @@ describe('a pack of its own is accepted (the rules permit, as well as refuse)', 
         'gut',
         'tract',
         'eyes',
+        'bones',
         'appendix',
       ],
       routes: core(copy<Packs>(packsJson)).brings.routes,

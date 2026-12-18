@@ -1455,3 +1455,55 @@ NET or a granule blast in the Eyes scars them, and a NET on the Skin costs it no
 hold the same game with the Eyes after every action, on every difficulty; and the untouched original
 has no Eyes, which is the control. Mutation controls `queue-q28-damaged-eyes-hide-an-arrival` and
 `queue-q28-inflammation-scars-the-eyes`.
+
+## 29. Bones and joints (queue Q29)
+
+**Legacy behaviour.** The body has seven organs, and none of them is a bone or a joint. Chikungunya
+is aimed at the heart and the liver, Lyme disease at its stand-ins, and Brucellosis at the spleen and
+the liver.
+
+**Port behaviour.** The same, for every game that is not handed the bones. Bones and joints are an
+organ in the tables, of a kind of their own, `structure`, brought by the locked `bones` pack and in a
+game only when its pool carries them, so only in the hidden mode `fullBody`. With them in play:
+
+- **An organ of health 3 and a branch of 3,** separate from the Marrow, fed from the blood as every
+  organ is and straight from a Wound, with an *Osteal macrophage* as its resident.
+- **Slow to heal.** An organ recovers 1 health after 2 clear turns in a row; the bones after 4. On
+  Hard, where no organ recovers, the bones' penalty stops after 4 clear turns and not 2. The number is
+  the organ's own, `healAfter` in the content, and the engine reads it; every other organ keeps 2.
+- **No other penalty.** Damaged bones are no barrier: only an organ of kind `defence` (the Skin, the
+  Gut and the tract) lets germs in further when damaged. The barrier rule now asks for that kind,
+  where it asked for any kind but `sense`.
+- **Chikungunya goes to the bones, Lyme disease to the bones, the brain and the heart, and
+  Brucellosis to the bones, the spleen and the liver,** where the bones are in play (queue Q22's real
+  rows).
+- **Three cards of their own,** in the pack: Septic arthritis, a bacterium by the blood; Osteomyelitis,
+  a bacterium by a Wound; and Mycetoma, a fungus by a Wound.
+
+**Why.** Shantanu, 18 December 2026 ([`LOOK_PLAN.md`](LOOK_PLAN.md) §63), B1 to B6, *"yes to all"*.
+Bone and the inside of a joint have a poor blood supply, so defences reach them slowly and an
+infection there is hard to clear, and bone mends over weeks or months. A damaged bone does not let a
+germ through to the rest of the body, so it costs nothing else.
+
+**What it does not change.**
+
+- **No game that is not handed the bones:** the corpus hands no game the organ, today's deck carries
+  none of the three cards, and Chikungunya, Lyme disease and Brucellosis go where they went.
+- **Brucellosis is a Wound card,** and the bones are fed from a Wound, so where they are in play it
+  lands on them straight from its door. In life bone brucellosis comes through the blood after the
+  germ is eaten or drunk. That is for when a card can name more than one way in.
+- **Spinal tuberculosis is left for later.**
+- **Losing the bones loses the game,** as losing any organ does.
+- **The rules version stays 4.3.0.**
+
+**The oracle.** Made twice, in the port and as nine edits to the original in
+`tests/equivalence/src/ruled.ts`.
+
+**Decided by:** Shantanu, 18 December 2026, rulings B1 to B6.
+**Test:** `tests/equivalence/src/queue-rules.test.ts`, the Q29 cases: a Wound card lands on the
+bones, and Septic arthritis and Chikungunya walk their routes; the real rows reach the bones, and
+without them Chikungunya goes where it went; damaged bones are no barrier; with every germ cleared
+each turn the lungs recover after 2 clear turns and the bones after 4; on Hard the bones' penalty
+stops after 4; the two engines hold the same game with the bones after every action, on every
+difficulty; and the untouched original has no bones, which is the control. Mutation controls
+`queue-q29-bones-heal-slowly` and `queue-q29-bones-are-no-barrier`.

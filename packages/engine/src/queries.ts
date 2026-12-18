@@ -133,11 +133,12 @@ export function surfaceOrgans(g: GameState, lane: RouteKey): OrganKey[] {
  * lets germs in faster and deeper. With no way in named, any such organ.
  */
 export function barrierBroken(g: GameState, lane?: RouteKey): boolean {
-  // The Eyes (queue Q28) are fed straight from their ways in, and are no barrier: damaged, they
-  // cost what you can see, not how far a germ gets in.
+  // The Eyes (queue Q28) and bones and joints (queue Q29) are fed straight from their ways in, and
+  // are no barrier: damaged, they cost what you can see or how fast they heal, not how far a germ
+  // gets in. Only an organ of the kind "defence" is a barrier.
   return g.organList.some(
     (o) =>
-      ORGANS[o].kind !== 'sense' &&
+      ORGANS[o].kind === 'defence' &&
       (lane ? (ORGANS[o].fedBy ?? []).includes(lane) : !!ORGANS[o].fedBy) &&
       damaged(g, o),
   );
