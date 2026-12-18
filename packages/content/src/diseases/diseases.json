@@ -58,7 +58,9 @@
     "Campylobacter": "It is one of the most common causes of bacterial diarrhoea in the world.",
     "C. difficile colitis": "When it keeps coming back, doctors can cure it by giving healthy gut bacteria from a donor's stool.",
     "Cryptosporidiosis": "It can survive for days in properly chlorinated pool water.",
-    "Brain-eating amoeba": "It does not spread from person to person, and drinking water cannot give it to you."
+    "Brain-eating amoeba": "It does not spread from person to person, and drinking water cannot give it to you.",
+    "Rocky Mountain spotted fever": "Before antibiotics about one in four people who caught it died.",
+    "Tick-borne relapsing fever": "Each relapse is a new coat: the same trick the sleeping sickness parasite plays."
   },
   "DZINFO": {
     "Influenza": {
@@ -1124,6 +1126,146 @@
       "w": "South and South East Asia, India included; from water plants such as water chestnut.",
       "p": "Peel or boil water plants before eating them.",
       "r": "Praziquantel kills it."
+    },
+    "Rocky Mountain spotted fever": {
+      "d": "Howard Ricketts showed in 1906 that a tick carries it; the Rickettsia bacteria are named after him.",
+      "c": "High fever, headache and a spotted rash that starts on the wrists and ankles. The bacteria live inside the cells lining the blood vessels, which leak.",
+      "w": "The Americas; from dog ticks and wood ticks.",
+      "p": "Check the skin for ticks after being outdoors, and pull one off with tweezers as soon as it is found.",
+      "r": "The antibiotic doxycycline, started early, even in children. Waiting for a test can cost a life."
+    },
+    "Indian tick typhus": {
+      "d": "A spotted fever caused by Rickettsia conorii, described in Tunisia in 1910.",
+      "c": "Fever, a rash and often a small black scab where the tick bit, called an eschar.",
+      "w": "India, around the Mediterranean and in Africa; from dog ticks.",
+      "p": "Keep ticks off dogs and check for ticks after being in grass or bushes.",
+      "r": "The antibiotic doxycycline."
+    },
+    "Ehrlichiosis": {
+      "d": "First found in dogs in 1935, and in people only in 1986.",
+      "c": "Fever, aches and tiredness. The bacteria live inside white blood cells, so blood counts drop.",
+      "w": "Mostly the United States; from the lone star tick.",
+      "p": "Check for ticks after being outdoors and remove them quickly.",
+      "r": "The antibiotic doxycycline."
+    },
+    "Anaplasmosis": {
+      "d": "Found in people in 1994, in Minnesota and Wisconsin.",
+      "c": "Fever, chills and aches. The bacteria grow inside neutrophils, the white cells that should fight them.",
+      "w": "North America, Europe and Asia; from the same ticks that carry Lyme disease.",
+      "p": "Avoid tick bites and remove ticks quickly.",
+      "r": "The antibiotic doxycycline."
+    },
+    "Babesiosis": {
+      "d": "A tiny parasite found by Victor Babeș in cattle's blood in 1888; first seen in a person in 1957.",
+      "c": "It hides inside red blood cells and bursts them, like malaria: fever, tiredness and dark urine.",
+      "w": "The north-east United States and Europe; from ticks, and rarely from blood transfusions.",
+      "p": "Avoid tick bites; blood banks test donors where it is common.",
+      "r": "Two medicines together, usually atovaquone and azithromycin. It is worst for people with no spleen."
+    },
+    "Tick-borne encephalitis": {
+      "d": "Described in the far east of Russia in the 1930s.",
+      "c": "A flu-like illness, then for some a second fever with swelling of the brain and its coverings.",
+      "w": "Forests from central Europe to Japan; from ticks, and from raw milk of infected goats.",
+      "p": "A vaccine; avoid tick bites; drink pasteurised milk.",
+      "r": "No drug kills the virus; hospital care."
+    },
+    "Tick-borne relapsing fever": {
+      "d": "Spiral bacteria, Borrelia, like those of Lyme disease, carried by soft ticks.",
+      "c": "Fever for a few days, then gone, then back again, several times. Each time the bacteria change their coat, so the antibodies made last time miss.",
+      "w": "Africa, Asia, the Mediterranean and the western Americas; from soft ticks that bite at night, often in old huts and cabins.",
+      "p": "Keep huts free of rodents and ticks; sleep off the floor.",
+      "r": "Antibiotics such as doxycycline."
+    },
+    "Tularemia": {
+      "d": "Named after Tulare County in California, where it was found in ground squirrels in 1911.",
+      "c": "An ulcer where the tick bit and swollen lymph nodes nearby; breathed in, a pneumonia.",
+      "w": "The northern half of the world; from ticks and deer flies, and from handling sick rabbits.",
+      "p": "Avoid tick bites; wear gloves to handle wild rabbits and hares.",
+      "r": "Antibiotics such as streptomycin or gentamicin."
+    },
+    "Powassan virus disease": {
+      "d": "Named after Powassan in Canada, where a boy died of it in 1958.",
+      "c": "Fever, then often swelling of the brain. A tick can pass it on within minutes of starting to feed.",
+      "w": "North America and far-eastern Russia; from deer ticks and others.",
+      "p": "Avoid tick bites.",
+      "r": "No drug and no vaccine; hospital care."
+    },
+    "Eastern equine encephalitis": {
+      "d": "Found in horses in Massachusetts in 1831; the virus was isolated in 1933.",
+      "c": "Fever and headache, then sudden swelling of the brain. About a third of people who get the brain illness die.",
+      "w": "The eastern United States, the Caribbean and South America; from mosquitoes that bite birds and then people.",
+      "p": "Avoid mosquito bites, especially at dusk; horses can be vaccinated.",
+      "r": "No drug; hospital care."
+    },
+    "St. Louis encephalitis": {
+      "d": "Named after an outbreak in St. Louis in 1933.",
+      "c": "Most people have no illness; older people may get fever and swelling of the brain.",
+      "w": "The Americas; from mosquitoes that also bite birds.",
+      "p": "Avoid mosquito bites.",
+      "r": "No drug; hospital care."
+    },
+    "La Crosse encephalitis": {
+      "d": "Named after La Crosse in Wisconsin, where a girl died of it in 1960.",
+      "c": "Fever and headache; in children it can bring seizures.",
+      "w": "The eastern United States; from a mosquito that breeds in tree holes and old tyres.",
+      "p": "Empty water from old tyres and containers; avoid mosquito bites.",
+      "r": "No drug; hospital care. Most children recover."
+    },
+    "Ross River fever": {
+      "d": "Named after the Ross River in Queensland, where the virus was found in mosquitoes in 1959.",
+      "c": "Painful, swollen joints, a rash and tiredness that can last for months.",
+      "w": "Australia and the Pacific islands; from mosquitoes.",
+      "p": "Avoid mosquito bites.",
+      "r": "Rest and pain relief; no drug kills the virus."
+    },
+    "Mayaro fever": {
+      "d": "A cousin of the chikungunya virus, found in Trinidad in 1954.",
+      "c": "Fever and painful joints, like chikungunya, that can last for months.",
+      "w": "The Amazon and the Caribbean; from forest mosquitoes.",
+      "p": "Avoid mosquito bites.",
+      "r": "Rest and pain relief; no drug kills the virus."
+    },
+    "Cutaneous leishmaniasis": {
+      "d": "The same family of parasite as kala-azar, found in 1903; old names include the Delhi boil and the Baghdad boil.",
+      "c": "A sore where the sandfly bit, which grows into an open ulcer and heals over months, leaving a scar. The parasite lives inside macrophages.",
+      "w": "South Asia, the Middle East, Africa and Latin America; from sandflies.",
+      "p": "Bed nets and insect repellent; sandflies bite at night.",
+      "r": "Many sores heal by themselves; others are treated with medicines injected into the sore or given by mouth."
+    },
+    "Sandfly fever": {
+      "d": "Known to soldiers around the Mediterranean as the three-day fever; the viruses were found in the 1940s.",
+      "c": "A sudden fever for about three days; one kind, the Toscana virus, can swell the coverings of the brain.",
+      "w": "Around the Mediterranean, the Middle East and South Asia; from sandflies.",
+      "p": "Bed nets and insect repellent.",
+      "r": "Rest; it goes by itself."
+    },
+    "Murine typhus": {
+      "d": "A Rickettsia carried by rat fleas, told apart from epidemic typhus in the 1920s.",
+      "c": "Fever, headache and a rash, milder than epidemic typhus.",
+      "w": "Warm ports and cities worldwide, India among them; from the droppings of fleas on rats.",
+      "p": "Control rats and their fleas.",
+      "r": "The antibiotic doxycycline."
+    },
+    "Trench fever": {
+      "d": "Hundreds of thousands of soldiers in the trenches of the First World War caught it from body lice.",
+      "c": "A fever that comes back every five days, and pain in the shins. Years later it can infect the heart's valves.",
+      "w": "Today among people who are homeless, where body lice spread; from the lice's droppings rubbed into a bite.",
+      "p": "Clean clothes and washing, which get rid of body lice.",
+      "r": "Antibiotics such as doxycycline."
+    },
+    "Loiasis": {
+      "d": "Called the African eye worm: an adult worm can be seen crawling across the white of the eye.",
+      "c": "Itchy swellings that come and go under the skin as the worm moves, and sometimes the worm in the eye.",
+      "w": "The rainforests of West and Central Africa; from deer flies that bite in the day.",
+      "p": "Long sleeves and repellent; a weekly medicine for those who stay long.",
+      "r": "Medicines that kill the worms, given with care; a worm in the eye can be taken out."
+    },
+    "Oropouche fever": {
+      "d": "Found in Trinidad in 1955 and named after the Oropouche River.",
+      "c": "Fever, headache and aches; it often comes back a week or two later, and rarely swells the coverings of the brain.",
+      "w": "The Amazon, Central America and the Caribbean; from tiny biting midges.",
+      "p": "Repellent and fine nets; midges pass through ordinary mosquito nets.",
+      "r": "Rest; no drug kills the virus."
     }
   },
   "DZSTATS": {
@@ -1278,6 +1420,26 @@
     "Rat lungworm meningitis": [1, 4, 2, 3, "Rare"],
     "Brain-eating amoeba": [1, 5, 5, 3, "Legendary"],
     "Balantidiasis": [1, 2, 2, 2, "Rare"],
-    "Giant intestinal fluke": [2, 2, 1, 3, "Rare"]
+    "Giant intestinal fluke": [2, 2, 1, 3, "Rare"],
+    "Rocky Mountain spotted fever": [1, 5, 4, 3, "Rare"],
+    "Indian tick typhus": [1, 3, 3, 3, "Common"],
+    "Ehrlichiosis": [1, 3, 3, 4, "Rare"],
+    "Anaplasmosis": [1, 3, 3, 4, "Rare"],
+    "Babesiosis": [1, 3, 3, 4, "Rare"],
+    "Tick-borne encephalitis": [1, 4, 3, 3, "Rare"],
+    "Tick-borne relapsing fever": [1, 3, 4, 4, "Rare"],
+    "Tularemia": [1, 4, 3, 3, "Rare"],
+    "Powassan virus disease": [1, 5, 4, 2, "Rare"],
+    "Eastern equine encephalitis": [1, 5, 4, 2, "Rare"],
+    "St. Louis encephalitis": [1, 3, 3, 2, "Rare"],
+    "La Crosse encephalitis": [1, 3, 3, 2, "Rare"],
+    "Ross River fever": [2, 2, 3, 2, "Common"],
+    "Mayaro fever": [2, 2, 3, 2, "Rare"],
+    "Cutaneous leishmaniasis": [2, 2, 2, 4, "Common"],
+    "Sandfly fever": [2, 2, 4, 2, "Common"],
+    "Murine typhus": [1, 3, 3, 3, "Common"],
+    "Trench fever": [2, 2, 3, 4, "Rare"],
+    "Loiasis": [1, 2, 1, 4, "Rare"],
+    "Oropouche fever": [2, 2, 4, 2, "Common"]
   }
 }

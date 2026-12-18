@@ -721,6 +721,106 @@
       "dz": "Giant intestinal fluke",
       "type": "worm",
       "lane": "gut"
+    },
+    {
+      "dz": "Rocky Mountain spotted fever",
+      "type": "bacteria",
+      "lane": "bite"
+    },
+    {
+      "dz": "Indian tick typhus",
+      "type": "bacteria",
+      "lane": "bite"
+    },
+    {
+      "dz": "Ehrlichiosis",
+      "type": "bacteria",
+      "lane": "bite"
+    },
+    {
+      "dz": "Anaplasmosis",
+      "type": "bacteria",
+      "lane": "bite"
+    },
+    {
+      "dz": "Babesiosis",
+      "type": "hidden",
+      "lane": "bite"
+    },
+    {
+      "dz": "Tick-borne encephalitis",
+      "type": "virus",
+      "lane": "bite"
+    },
+    {
+      "dz": "Tick-borne relapsing fever",
+      "type": "bacteria",
+      "lane": "bite"
+    },
+    {
+      "dz": "Tularemia",
+      "type": "bacteria",
+      "lane": "bite"
+    },
+    {
+      "dz": "Powassan virus disease",
+      "type": "virus",
+      "lane": "bite"
+    },
+    {
+      "dz": "Eastern equine encephalitis",
+      "type": "virus",
+      "lane": "bite"
+    },
+    {
+      "dz": "St. Louis encephalitis",
+      "type": "virus",
+      "lane": "bite"
+    },
+    {
+      "dz": "La Crosse encephalitis",
+      "type": "virus",
+      "lane": "bite"
+    },
+    {
+      "dz": "Ross River fever",
+      "type": "virus",
+      "lane": "bite"
+    },
+    {
+      "dz": "Mayaro fever",
+      "type": "virus",
+      "lane": "bite"
+    },
+    {
+      "dz": "Cutaneous leishmaniasis",
+      "type": "parasite",
+      "lane": "bite"
+    },
+    {
+      "dz": "Sandfly fever",
+      "type": "virus",
+      "lane": "bite"
+    },
+    {
+      "dz": "Murine typhus",
+      "type": "bacteria",
+      "lane": "bite"
+    },
+    {
+      "dz": "Trench fever",
+      "type": "bacteria",
+      "lane": "bite"
+    },
+    {
+      "dz": "Loiasis",
+      "type": "worm",
+      "lane": "bite"
+    },
+    {
+      "dz": "Oropouche fever",
+      "type": "virus",
+      "lane": "bite"
     }
   ]
 }

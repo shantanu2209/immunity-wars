@@ -21,7 +21,7 @@
  * publishes and the rig pins byte for byte.
  */
 export interface RuledChange {
-  /** The queue's number for it, `Q1` to `Q32`. */
+  /** The queue's number for it, `Q1` to `Q33`. */
   readonly queue: string;
   /** What the edit does, in words, for a report that names it. */
   readonly name: string;
@@ -1256,5 +1256,29 @@ export const RULED: readonly RuledChange[] = [
     find: '"Newborn eye infection":"EXB",\n};',
     replace:
       '"Newborn eye infection":"EXB",\n"Salmonella food poisoning":"ICB","Campylobacter":"EXB","Yersiniosis":"EXB","Seafood poisoning (Vibrio)":"EXB","C. difficile colitis":"EXB","Cryptosporidiosis":"EUK","Cyclosporiasis":"EUK","Adenovirus diarrhoea":"NAK","Astrovirus diarrhoea":"NAK","Pinworm":"EUK","Hydatid disease":"EUK","Sheep liver fluke":"EUK","Lung fluke":"EUK","Anisakiasis":"EUK","Strongyloidiasis":"EUK","Fish tapeworm":"EUK","Rat lungworm meningitis":"EUK","Brain-eating amoeba":"EUK","Balantidiasis":"EUK","Giant intestinal fluke":"EUK",\n};',
+  },
+  // Q33, THE TICKS AND MOSQUITOES PACK: TWENTY CARDS BY A BITE, AND NO GAME CHANGES THAT IS NOT MADE
+  // OF IT (Shantanu, 18 December 2026, filling the deck: "agree with all (for now)"; docs/LOOK_PLAN.md
+  // section 67; docs/DEVIATIONS.md #33). Three tables in the original, as in the content.
+  {
+    queue: 'Q33',
+    name: 'the twenty cards the ticks and mosquitoes pack brings',
+    find: '{dz:"Giant intestinal fluke",type:"worm",lane:"gut"},\n];\n',
+    replace:
+      '{dz:"Giant intestinal fluke",type:"worm",lane:"gut"},\n{dz:"Rocky Mountain spotted fever",type:"bacteria",lane:"bite"},\n{dz:"Indian tick typhus",type:"bacteria",lane:"bite"},\n{dz:"Ehrlichiosis",type:"bacteria",lane:"bite"},\n{dz:"Anaplasmosis",type:"bacteria",lane:"bite"},\n{dz:"Babesiosis",type:"hidden",lane:"bite"},\n{dz:"Tick-borne encephalitis",type:"virus",lane:"bite"},\n{dz:"Tick-borne relapsing fever",type:"bacteria",lane:"bite"},\n{dz:"Tularemia",type:"bacteria",lane:"bite"},\n{dz:"Powassan virus disease",type:"virus",lane:"bite"},\n{dz:"Eastern equine encephalitis",type:"virus",lane:"bite"},\n{dz:"St. Louis encephalitis",type:"virus",lane:"bite"},\n{dz:"La Crosse encephalitis",type:"virus",lane:"bite"},\n{dz:"Ross River fever",type:"virus",lane:"bite"},\n{dz:"Mayaro fever",type:"virus",lane:"bite"},\n{dz:"Cutaneous leishmaniasis",type:"parasite",lane:"bite"},\n{dz:"Sandfly fever",type:"virus",lane:"bite"},\n{dz:"Murine typhus",type:"bacteria",lane:"bite"},\n{dz:"Trench fever",type:"bacteria",lane:"bite"},\n{dz:"Loiasis",type:"worm",lane:"bite"},\n{dz:"Oropouche fever",type:"virus",lane:"bite"},\n];\n',
+  },
+  {
+    queue: 'Q33',
+    name: 'where the ticks and mosquitoes cards head for',
+    find: '"Giant intestinal fluke":["gut"],\n};',
+    replace:
+      '"Giant intestinal fluke":["gut"],\n"Rocky Mountain spotted fever":["skin","brain"],"Indian tick typhus":["skin","liver"],"Ehrlichiosis":["marrow","liver"],"Anaplasmosis":["marrow","spleen"],"Babesiosis":["spleen","kidneys"],"Tick-borne encephalitis":["brain"],"Tick-borne relapsing fever":["brain","spleen"],"Tularemia":["skin","lungs"],"Powassan virus disease":["brain"],"Eastern equine encephalitis":["brain"],"St. Louis encephalitis":["brain"],"La Crosse encephalitis":["brain"],"Ross River fever":["bones"],"Mayaro fever":["bones"],"Cutaneous leishmaniasis":["skin"],"Sandfly fever":["brain"],"Murine typhus":["brain","liver"],"Trench fever":["bones","heart"],"Loiasis":["eyes","skin"],"Oropouche fever":["brain"],\n};',
+  },
+  {
+    queue: 'Q33',
+    name: "the ticks and mosquitoes cards' antigen classes",
+    find: '"Giant intestinal fluke":"EUK",\n};',
+    replace:
+      '"Giant intestinal fluke":"EUK",\n"Rocky Mountain spotted fever":"ICB","Indian tick typhus":"ICB","Ehrlichiosis":"ICB","Anaplasmosis":"ICB","Babesiosis":"EUK","Tick-borne encephalitis":"ENV","Tick-borne relapsing fever":"EXB","Tularemia":"ICB","Powassan virus disease":"ENV","Eastern equine encephalitis":"ENV","St. Louis encephalitis":"ENV","La Crosse encephalitis":"ENV","Ross River fever":"ENV","Mayaro fever":"ENV","Cutaneous leishmaniasis":"EUK","Sandfly fever":"ENV","Murine typhus":"ICB","Trench fever":"ICB","Loiasis":"EUK","Oropouche fever":"ENV",\n};',
   },
 ];

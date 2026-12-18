@@ -58,6 +58,6 @@ describe('the original, as ruled', () => {
     // body's own flora (section 60); Q28, the Eyes (section 62); Q29, bones and joints
     // (section 63); Q30, from mother to baby (section 64); Q31, the weakened body (section 65); and
     // Q32, the food and water pack (section 66).
-    for (const r of RULED) expect(r.queue, r.name).toMatch(/^Q([1-9]|1[0-9]|2[0-9]|3[0-2])$/);
+    for (const r of RULED) expect(r.queue, r.name).toMatch(/^Q([1-9]|1[0-9]|2[0-9]|3[0-3])$/);
   });
 });

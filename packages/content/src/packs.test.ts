@@ -105,6 +105,7 @@ describe('the packs as they ship', () => {
       'newborn',
       'weakened',
       'food',
+      'bites',
     ]);
     expect(PACKS[0]?.access).toBe('free');
     expect(PACKS[1]?.access).toBe('locked');
@@ -131,6 +132,7 @@ describe('the packs as they ship', () => {
     const bones = PACKS[8]?.brings.diseases ?? [];
     const newborn = PACKS[9]?.brings.diseases ?? [];
     const food = PACKS[11]?.brings.diseases ?? [];
+    const bites = PACKS[12]?.brings.diseases ?? [];
     expect(PACKS[5]?.brings.diseases).toEqual(
       DECK_MORE.map((c) => c.dz).filter(
         (dz) =>
@@ -138,7 +140,8 @@ describe('the packs as they ship', () => {
           !eyes.includes(dz) &&
           !bones.includes(dz) &&
           !newborn.includes(dz) &&
-          !food.includes(dz),
+          !food.includes(dz) &&
+          !bites.includes(dz),
       ),
     );
     expect(offered).not.toContain('diseases1');
@@ -186,6 +189,14 @@ describe('the packs as they ship', () => {
     expect(offered).not.toContain('food');
     for (const id of ['fullBody', 'newborn', 'weakened'])
       expect(MODES.find((m) => m.id === id)?.packs, id).toContain('food');
+    // Queue Q33: the ticks and mosquitoes pack, twenty cards by a bite and nothing else, free,
+    // needing the organs its cards head for, and dealt as the food and water pack is.
+    expect(PACKS[12]?.access).toBe('free');
+    expect(PACKS[12]?.needs).toEqual(['core', 'skin', 'eyes', 'bones']);
+    expect(bites).toHaveLength(20);
+    expect(offered).not.toContain('bites');
+    for (const id of ['fullBody', 'newborn', 'weakened'])
+      expect(MODES.find((m) => m.id === id)?.packs, id).toContain('bites');
   });
 
   it('offer the standard game to choose, alone and together, and the lesson apart', () => {

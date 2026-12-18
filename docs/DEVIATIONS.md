@@ -1680,3 +1680,60 @@ difficulty, the two engines holding the same game after; and Q23's cases hold th
 no pool deals none. `packages/content/src/packs.test.ts` holds the pack free, needing the Gut, and
 dealt by every hidden mode of the whole body and by no mode offered. Mutation controls
 `queue-q32-both-engines-deal-the-food-pack` and `food-pack-dealt-by-every-whole-body`.
+
+## 33. The ticks and mosquitoes pack (queue Q33)
+
+**Legacy behaviour.** The deck is today's cards and no other.
+
+**Port behaviour.** The same, for every game that is not handed a pool that names these cards. Twenty
+more cards are in `DECK_MORE`, brought by the free pack `bites`, which needs the Skin, the Eyes and
+the bones and joints, the organs its cards head for; it is played by every hidden mode of the whole
+body (`fullBody`, `newborn`, `weakened`) and by no mode offered, so today's game deals today's deck.
+Every card comes in by a Bite, is one of today's kinds, and heads for organs the whole body has, so
+**no rule changed**: only three tables, the deck, where each heads for and its antigen class.
+
+| Card | Kind | Way in | Heads for | Class |
+|---|---|---|---|---|
+| Rocky Mountain spotted fever | bacterium | Bite | the Skin, the brain | ICB |
+| Indian tick typhus | bacterium | Bite | the Skin, the liver | ICB |
+| Ehrlichiosis | bacterium | Bite | the marrow, the liver | ICB |
+| Anaplasmosis | bacterium | Bite | the marrow, the spleen | ICB |
+| Babesiosis | hidden pathogen | Bite | the spleen, the kidneys | EUK |
+| Tick-borne encephalitis | virus | Bite | the brain | ENV |
+| Tick-borne relapsing fever | bacterium | Bite | the brain, the spleen | EXB |
+| Tularemia | bacterium | Bite | the Skin, the lungs | ICB |
+| Powassan virus disease | virus | Bite | the brain | ENV |
+| Eastern equine encephalitis | virus | Bite | the brain | ENV |
+| St. Louis encephalitis | virus | Bite | the brain | ENV |
+| La Crosse encephalitis | virus | Bite | the brain | ENV |
+| Ross River fever | virus | Bite | the bones and joints | ENV |
+| Mayaro fever | virus | Bite | the bones and joints | ENV |
+| Cutaneous leishmaniasis | parasite | Bite | the Skin | EUK |
+| Sandfly fever | virus | Bite | the brain | ENV |
+| Murine typhus | bacterium | Bite | the brain, the liver | ICB |
+| Trench fever | bacterium | Bite | the bones and joints, the heart | ICB |
+| Loiasis | worm | Bite | the Eyes, the Skin | EUK |
+| Oropouche fever | virus | Bite | the brain | ENV |
+
+**Why.** Shantanu, 18 December 2026 ([`LOOK_PLAN.md`](LOOK_PLAN.md) §67), filling the deck, D1 to
+D6, *"agree with all (for now)"*: the second themed pack, Ticks and mosquitoes, after Food and
+water. Each card's organ, kind and way in was checked against what WHO and CDC say of it. Left
+out: O'nyong-nyong fever, whose name the original's tables cannot carry as written, and which is
+Chikungunya's near twin; and the bite-borne diseases already in the deck.
+
+**What it does not change.** No game that is not handed the pack: the corpus hands no game a pool.
+Babesiosis is a hidden pathogen, because it lives inside red blood cells, and it heads for the
+spleen, which clears them, and the kidneys, which its burst cells harm. Tick-borne relapsing fever is
+a bacterium of class EXB: it changes its coat at each relapse, which the game does not play. **The
+rules version stays 4.3.0.**
+
+**The oracle.** Made twice, in the content and as three edits to the original in
+`tests/equivalence/src/ruled.ts`.
+
+**Decided by:** Shantanu, 18 December 2026, D1 to D6.
+**Test:** `tests/equivalence/src/queue-rules.test.ts`, the Q33 cases: the pack is twenty cards the
+engine has, each by a Bite; a whole body deals every one, in both engines; each arrives when
+written, on every difficulty, the two engines holding the same game after. `packages/content/src/packs.test.ts`
+holds the pack free, needing the Skin, the Eyes and the bones, and dealt by every hidden mode of the
+whole body and by no mode offered. Mutation controls `queue-q33-both-engines-deal-the-bites-pack`
+and `bites-pack-dealt-by-every-whole-body`.

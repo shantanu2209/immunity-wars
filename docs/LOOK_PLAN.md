@@ -5396,3 +5396,22 @@ regenerated.
 - **Controls, each fired:** `queue-q32-both-engines-deal-the-food-pack`,
   `food-pack-dealt-by-every-whole-body`.
 - **Not deployed.** Nothing a player sees changed but twenty entries in the library.
+
+## 67. Built 18 December 2026: the ticks and mosquitoes pack
+
+The second of the themed packs ruled in §66 (D2 and D5), built as the first was.
+
+### Built: queue Q33
+
+[`DEVIATIONS.md`](DEVIATIONS.md) #33 has the whole of it: twenty cards, all by a Bite, from Rocky
+Mountain spotted fever to Oropouche fever, in the free pack `bites`, which needs the Skin, the Eyes
+and the bones and joints and is dealt by the three hidden modes of the whole body. Their names and
+library text, with a fact for two of them, are in all twenty languages, translated by Claude and
+read by no native speaker. The medical review is regenerated: 1,241 claims.
+
+- **Unruled, and his to overrule:** the choice of the twenty and each one's kind, organs and class;
+  Babesiosis as a hidden pathogen, where malaria, which it resembles, is a kind of its own.
+- **Controls, each fired:** `queue-q33-both-engines-deal-the-bites-pack`,
+  `bites-pack-dealt-by-every-whole-body`; and `food-pack-dealt-by-every-whole-body` and
+  `reachability-report-whole`, re-aimed at the files as they now read.
+- **Not deployed.** Nothing a player sees changed but twenty entries in the library.

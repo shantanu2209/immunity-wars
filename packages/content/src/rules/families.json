@@ -190,7 +190,27 @@
     "Rat lungworm meningitis": "EUK",
     "Brain-eating amoeba": "EUK",
     "Balantidiasis": "EUK",
-    "Giant intestinal fluke": "EUK"
+    "Giant intestinal fluke": "EUK",
+    "Rocky Mountain spotted fever": "ICB",
+    "Indian tick typhus": "ICB",
+    "Ehrlichiosis": "ICB",
+    "Anaplasmosis": "ICB",
+    "Babesiosis": "EUK",
+    "Tick-borne encephalitis": "ENV",
+    "Tick-borne relapsing fever": "EXB",
+    "Tularemia": "ICB",
+    "Powassan virus disease": "ENV",
+    "Eastern equine encephalitis": "ENV",
+    "St. Louis encephalitis": "ENV",
+    "La Crosse encephalitis": "ENV",
+    "Ross River fever": "ENV",
+    "Mayaro fever": "ENV",
+    "Cutaneous leishmaniasis": "EUK",
+    "Sandfly fever": "ENV",
+    "Murine typhus": "ICB",
+    "Trench fever": "ICB",
+    "Loiasis": "EUK",
+    "Oropouche fever": "ENV"
   },
   "NOVEL_ANTIGENS": ["Pathogen X"]
 }

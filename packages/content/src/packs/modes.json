@@ -37,7 +37,8 @@
         "flora",
         "eyes",
         "bones",
-        "food"
+        "food",
+        "bites"
       ],
       "players": ["alone", "together"],
       "choose": false
@@ -56,6 +57,7 @@
         "eyes",
         "bones",
         "food",
+        "bites",
         "newborn"
       ],
       "players": ["alone", "together"],
@@ -75,6 +77,7 @@
         "eyes",
         "bones",
         "food",
+        "bites",
         "weakened"
       ],
       "players": ["alone", "together"],

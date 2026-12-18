@@ -5,7 +5,7 @@
     "packVersion": "1.6.0",
     "rulesVersion": "4.3.0"
   },
-  "total": 1119,
+  "total": 1241,
   "parts": [
     {
       "key": "diseases",
@@ -5837,6 +5837,738 @@
           "subject": "Giant intestinal fluke",
           "label": "Can infect (game simplification)",
           "text": "In the game, this disease can damage only: Gut."
+        },
+        {
+          "id": "DISEASE/Rocky Mountain spotted fever/Discovered",
+          "subject": "Rocky Mountain spotted fever",
+          "label": "Discovered",
+          "text": "Howard Ricketts showed in 1906 that a tick carries it; the Rickettsia bacteria are named after him."
+        },
+        {
+          "id": "DISEASE/Rocky Mountain spotted fever/Causes",
+          "subject": "Rocky Mountain spotted fever",
+          "label": "Causes",
+          "text": "High fever, headache and a spotted rash that starts on the wrists and ankles. The bacteria live inside the cells lining the blood vessels, which leak."
+        },
+        {
+          "id": "DISEASE/Rocky Mountain spotted fever/Found",
+          "subject": "Rocky Mountain spotted fever",
+          "label": "Found",
+          "text": "The Americas; from dog ticks and wood ticks."
+        },
+        {
+          "id": "DISEASE/Rocky Mountain spotted fever/Prevent",
+          "subject": "Rocky Mountain spotted fever",
+          "label": "Prevent",
+          "text": "Check the skin for ticks after being outdoors, and pull one off with tweezers as soon as it is found."
+        },
+        {
+          "id": "DISEASE/Rocky Mountain spotted fever/Treat",
+          "subject": "Rocky Mountain spotted fever",
+          "label": "Treat",
+          "text": "The antibiotic doxycycline, started early, even in children. Waiting for a test can cost a life."
+        },
+        {
+          "id": "DISEASE/Rocky Mountain spotted fever/Fact",
+          "subject": "Rocky Mountain spotted fever",
+          "label": "Card fact",
+          "text": "Before antibiotics about one in four people who caught it died."
+        },
+        {
+          "id": "DISEASE/Rocky Mountain spotted fever/CanInfect",
+          "subject": "Rocky Mountain spotted fever",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Skin, Brain."
+        },
+        {
+          "id": "DISEASE/Indian tick typhus/Discovered",
+          "subject": "Indian tick typhus",
+          "label": "Discovered",
+          "text": "A spotted fever caused by Rickettsia conorii, described in Tunisia in 1910."
+        },
+        {
+          "id": "DISEASE/Indian tick typhus/Causes",
+          "subject": "Indian tick typhus",
+          "label": "Causes",
+          "text": "Fever, a rash and often a small black scab where the tick bit, called an eschar."
+        },
+        {
+          "id": "DISEASE/Indian tick typhus/Found",
+          "subject": "Indian tick typhus",
+          "label": "Found",
+          "text": "India, around the Mediterranean and in Africa; from dog ticks."
+        },
+        {
+          "id": "DISEASE/Indian tick typhus/Prevent",
+          "subject": "Indian tick typhus",
+          "label": "Prevent",
+          "text": "Keep ticks off dogs and check for ticks after being in grass or bushes."
+        },
+        {
+          "id": "DISEASE/Indian tick typhus/Treat",
+          "subject": "Indian tick typhus",
+          "label": "Treat",
+          "text": "The antibiotic doxycycline."
+        },
+        {
+          "id": "DISEASE/Indian tick typhus/CanInfect",
+          "subject": "Indian tick typhus",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Skin, Liver."
+        },
+        {
+          "id": "DISEASE/Ehrlichiosis/Discovered",
+          "subject": "Ehrlichiosis",
+          "label": "Discovered",
+          "text": "First found in dogs in 1935, and in people only in 1986."
+        },
+        {
+          "id": "DISEASE/Ehrlichiosis/Causes",
+          "subject": "Ehrlichiosis",
+          "label": "Causes",
+          "text": "Fever, aches and tiredness. The bacteria live inside white blood cells, so blood counts drop."
+        },
+        {
+          "id": "DISEASE/Ehrlichiosis/Found",
+          "subject": "Ehrlichiosis",
+          "label": "Found",
+          "text": "Mostly the United States; from the lone star tick."
+        },
+        {
+          "id": "DISEASE/Ehrlichiosis/Prevent",
+          "subject": "Ehrlichiosis",
+          "label": "Prevent",
+          "text": "Check for ticks after being outdoors and remove them quickly."
+        },
+        {
+          "id": "DISEASE/Ehrlichiosis/Treat",
+          "subject": "Ehrlichiosis",
+          "label": "Treat",
+          "text": "The antibiotic doxycycline."
+        },
+        {
+          "id": "DISEASE/Ehrlichiosis/CanInfect",
+          "subject": "Ehrlichiosis",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Bone Marrow, Liver."
+        },
+        {
+          "id": "DISEASE/Anaplasmosis/Discovered",
+          "subject": "Anaplasmosis",
+          "label": "Discovered",
+          "text": "Found in people in 1994, in Minnesota and Wisconsin."
+        },
+        {
+          "id": "DISEASE/Anaplasmosis/Causes",
+          "subject": "Anaplasmosis",
+          "label": "Causes",
+          "text": "Fever, chills and aches. The bacteria grow inside neutrophils, the white cells that should fight them."
+        },
+        {
+          "id": "DISEASE/Anaplasmosis/Found",
+          "subject": "Anaplasmosis",
+          "label": "Found",
+          "text": "North America, Europe and Asia; from the same ticks that carry Lyme disease."
+        },
+        {
+          "id": "DISEASE/Anaplasmosis/Prevent",
+          "subject": "Anaplasmosis",
+          "label": "Prevent",
+          "text": "Avoid tick bites and remove ticks quickly."
+        },
+        {
+          "id": "DISEASE/Anaplasmosis/Treat",
+          "subject": "Anaplasmosis",
+          "label": "Treat",
+          "text": "The antibiotic doxycycline."
+        },
+        {
+          "id": "DISEASE/Anaplasmosis/CanInfect",
+          "subject": "Anaplasmosis",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Bone Marrow, Spleen."
+        },
+        {
+          "id": "DISEASE/Babesiosis/Discovered",
+          "subject": "Babesiosis",
+          "label": "Discovered",
+          "text": "A tiny parasite found by Victor Babeș in cattle's blood in 1888; first seen in a person in 1957."
+        },
+        {
+          "id": "DISEASE/Babesiosis/Causes",
+          "subject": "Babesiosis",
+          "label": "Causes",
+          "text": "It hides inside red blood cells and bursts them, like malaria: fever, tiredness and dark urine."
+        },
+        {
+          "id": "DISEASE/Babesiosis/Found",
+          "subject": "Babesiosis",
+          "label": "Found",
+          "text": "The north-east United States and Europe; from ticks, and rarely from blood transfusions."
+        },
+        {
+          "id": "DISEASE/Babesiosis/Prevent",
+          "subject": "Babesiosis",
+          "label": "Prevent",
+          "text": "Avoid tick bites; blood banks test donors where it is common."
+        },
+        {
+          "id": "DISEASE/Babesiosis/Treat",
+          "subject": "Babesiosis",
+          "label": "Treat",
+          "text": "Two medicines together, usually atovaquone and azithromycin. It is worst for people with no spleen."
+        },
+        {
+          "id": "DISEASE/Babesiosis/CanInfect",
+          "subject": "Babesiosis",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Spleen, Kidneys."
+        },
+        {
+          "id": "DISEASE/Tick-borne encephalitis/Discovered",
+          "subject": "Tick-borne encephalitis",
+          "label": "Discovered",
+          "text": "Described in the far east of Russia in the 1930s."
+        },
+        {
+          "id": "DISEASE/Tick-borne encephalitis/Causes",
+          "subject": "Tick-borne encephalitis",
+          "label": "Causes",
+          "text": "A flu-like illness, then for some a second fever with swelling of the brain and its coverings."
+        },
+        {
+          "id": "DISEASE/Tick-borne encephalitis/Found",
+          "subject": "Tick-borne encephalitis",
+          "label": "Found",
+          "text": "Forests from central Europe to Japan; from ticks, and from raw milk of infected goats."
+        },
+        {
+          "id": "DISEASE/Tick-borne encephalitis/Prevent",
+          "subject": "Tick-borne encephalitis",
+          "label": "Prevent",
+          "text": "A vaccine; avoid tick bites; drink pasteurised milk."
+        },
+        {
+          "id": "DISEASE/Tick-borne encephalitis/Treat",
+          "subject": "Tick-borne encephalitis",
+          "label": "Treat",
+          "text": "No drug kills the virus; hospital care."
+        },
+        {
+          "id": "DISEASE/Tick-borne encephalitis/CanInfect",
+          "subject": "Tick-borne encephalitis",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Brain."
+        },
+        {
+          "id": "DISEASE/Tick-borne relapsing fever/Discovered",
+          "subject": "Tick-borne relapsing fever",
+          "label": "Discovered",
+          "text": "Spiral bacteria, Borrelia, like those of Lyme disease, carried by soft ticks."
+        },
+        {
+          "id": "DISEASE/Tick-borne relapsing fever/Causes",
+          "subject": "Tick-borne relapsing fever",
+          "label": "Causes",
+          "text": "Fever for a few days, then gone, then back again, several times. Each time the bacteria change their coat, so the antibodies made last time miss."
+        },
+        {
+          "id": "DISEASE/Tick-borne relapsing fever/Found",
+          "subject": "Tick-borne relapsing fever",
+          "label": "Found",
+          "text": "Africa, Asia, the Mediterranean and the western Americas; from soft ticks that bite at night, often in old huts and cabins."
+        },
+        {
+          "id": "DISEASE/Tick-borne relapsing fever/Prevent",
+          "subject": "Tick-borne relapsing fever",
+          "label": "Prevent",
+          "text": "Keep huts free of rodents and ticks; sleep off the floor."
+        },
+        {
+          "id": "DISEASE/Tick-borne relapsing fever/Treat",
+          "subject": "Tick-borne relapsing fever",
+          "label": "Treat",
+          "text": "Antibiotics such as doxycycline."
+        },
+        {
+          "id": "DISEASE/Tick-borne relapsing fever/Fact",
+          "subject": "Tick-borne relapsing fever",
+          "label": "Card fact",
+          "text": "Each relapse is a new coat: the same trick the sleeping sickness parasite plays."
+        },
+        {
+          "id": "DISEASE/Tick-borne relapsing fever/CanInfect",
+          "subject": "Tick-borne relapsing fever",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Brain, Spleen."
+        },
+        {
+          "id": "DISEASE/Tularemia/Discovered",
+          "subject": "Tularemia",
+          "label": "Discovered",
+          "text": "Named after Tulare County in California, where it was found in ground squirrels in 1911."
+        },
+        {
+          "id": "DISEASE/Tularemia/Causes",
+          "subject": "Tularemia",
+          "label": "Causes",
+          "text": "An ulcer where the tick bit and swollen lymph nodes nearby; breathed in, a pneumonia."
+        },
+        {
+          "id": "DISEASE/Tularemia/Found",
+          "subject": "Tularemia",
+          "label": "Found",
+          "text": "The northern half of the world; from ticks and deer flies, and from handling sick rabbits."
+        },
+        {
+          "id": "DISEASE/Tularemia/Prevent",
+          "subject": "Tularemia",
+          "label": "Prevent",
+          "text": "Avoid tick bites; wear gloves to handle wild rabbits and hares."
+        },
+        {
+          "id": "DISEASE/Tularemia/Treat",
+          "subject": "Tularemia",
+          "label": "Treat",
+          "text": "Antibiotics such as streptomycin or gentamicin."
+        },
+        {
+          "id": "DISEASE/Tularemia/CanInfect",
+          "subject": "Tularemia",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Skin, Lungs."
+        },
+        {
+          "id": "DISEASE/Powassan virus disease/Discovered",
+          "subject": "Powassan virus disease",
+          "label": "Discovered",
+          "text": "Named after Powassan in Canada, where a boy died of it in 1958."
+        },
+        {
+          "id": "DISEASE/Powassan virus disease/Causes",
+          "subject": "Powassan virus disease",
+          "label": "Causes",
+          "text": "Fever, then often swelling of the brain. A tick can pass it on within minutes of starting to feed."
+        },
+        {
+          "id": "DISEASE/Powassan virus disease/Found",
+          "subject": "Powassan virus disease",
+          "label": "Found",
+          "text": "North America and far-eastern Russia; from deer ticks and others."
+        },
+        {
+          "id": "DISEASE/Powassan virus disease/Prevent",
+          "subject": "Powassan virus disease",
+          "label": "Prevent",
+          "text": "Avoid tick bites."
+        },
+        {
+          "id": "DISEASE/Powassan virus disease/Treat",
+          "subject": "Powassan virus disease",
+          "label": "Treat",
+          "text": "No drug and no vaccine; hospital care."
+        },
+        {
+          "id": "DISEASE/Powassan virus disease/CanInfect",
+          "subject": "Powassan virus disease",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Brain."
+        },
+        {
+          "id": "DISEASE/Eastern equine encephalitis/Discovered",
+          "subject": "Eastern equine encephalitis",
+          "label": "Discovered",
+          "text": "Found in horses in Massachusetts in 1831; the virus was isolated in 1933."
+        },
+        {
+          "id": "DISEASE/Eastern equine encephalitis/Causes",
+          "subject": "Eastern equine encephalitis",
+          "label": "Causes",
+          "text": "Fever and headache, then sudden swelling of the brain. About a third of people who get the brain illness die."
+        },
+        {
+          "id": "DISEASE/Eastern equine encephalitis/Found",
+          "subject": "Eastern equine encephalitis",
+          "label": "Found",
+          "text": "The eastern United States, the Caribbean and South America; from mosquitoes that bite birds and then people."
+        },
+        {
+          "id": "DISEASE/Eastern equine encephalitis/Prevent",
+          "subject": "Eastern equine encephalitis",
+          "label": "Prevent",
+          "text": "Avoid mosquito bites, especially at dusk; horses can be vaccinated."
+        },
+        {
+          "id": "DISEASE/Eastern equine encephalitis/Treat",
+          "subject": "Eastern equine encephalitis",
+          "label": "Treat",
+          "text": "No drug; hospital care."
+        },
+        {
+          "id": "DISEASE/Eastern equine encephalitis/CanInfect",
+          "subject": "Eastern equine encephalitis",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Brain."
+        },
+        {
+          "id": "DISEASE/St. Louis encephalitis/Discovered",
+          "subject": "St. Louis encephalitis",
+          "label": "Discovered",
+          "text": "Named after an outbreak in St. Louis in 1933."
+        },
+        {
+          "id": "DISEASE/St. Louis encephalitis/Causes",
+          "subject": "St. Louis encephalitis",
+          "label": "Causes",
+          "text": "Most people have no illness; older people may get fever and swelling of the brain."
+        },
+        {
+          "id": "DISEASE/St. Louis encephalitis/Found",
+          "subject": "St. Louis encephalitis",
+          "label": "Found",
+          "text": "The Americas; from mosquitoes that also bite birds."
+        },
+        {
+          "id": "DISEASE/St. Louis encephalitis/Prevent",
+          "subject": "St. Louis encephalitis",
+          "label": "Prevent",
+          "text": "Avoid mosquito bites."
+        },
+        {
+          "id": "DISEASE/St. Louis encephalitis/Treat",
+          "subject": "St. Louis encephalitis",
+          "label": "Treat",
+          "text": "No drug; hospital care."
+        },
+        {
+          "id": "DISEASE/St. Louis encephalitis/CanInfect",
+          "subject": "St. Louis encephalitis",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Brain."
+        },
+        {
+          "id": "DISEASE/La Crosse encephalitis/Discovered",
+          "subject": "La Crosse encephalitis",
+          "label": "Discovered",
+          "text": "Named after La Crosse in Wisconsin, where a girl died of it in 1960."
+        },
+        {
+          "id": "DISEASE/La Crosse encephalitis/Causes",
+          "subject": "La Crosse encephalitis",
+          "label": "Causes",
+          "text": "Fever and headache; in children it can bring seizures."
+        },
+        {
+          "id": "DISEASE/La Crosse encephalitis/Found",
+          "subject": "La Crosse encephalitis",
+          "label": "Found",
+          "text": "The eastern United States; from a mosquito that breeds in tree holes and old tyres."
+        },
+        {
+          "id": "DISEASE/La Crosse encephalitis/Prevent",
+          "subject": "La Crosse encephalitis",
+          "label": "Prevent",
+          "text": "Empty water from old tyres and containers; avoid mosquito bites."
+        },
+        {
+          "id": "DISEASE/La Crosse encephalitis/Treat",
+          "subject": "La Crosse encephalitis",
+          "label": "Treat",
+          "text": "No drug; hospital care. Most children recover."
+        },
+        {
+          "id": "DISEASE/La Crosse encephalitis/CanInfect",
+          "subject": "La Crosse encephalitis",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Brain."
+        },
+        {
+          "id": "DISEASE/Ross River fever/Discovered",
+          "subject": "Ross River fever",
+          "label": "Discovered",
+          "text": "Named after the Ross River in Queensland, where the virus was found in mosquitoes in 1959."
+        },
+        {
+          "id": "DISEASE/Ross River fever/Causes",
+          "subject": "Ross River fever",
+          "label": "Causes",
+          "text": "Painful, swollen joints, a rash and tiredness that can last for months."
+        },
+        {
+          "id": "DISEASE/Ross River fever/Found",
+          "subject": "Ross River fever",
+          "label": "Found",
+          "text": "Australia and the Pacific islands; from mosquitoes."
+        },
+        {
+          "id": "DISEASE/Ross River fever/Prevent",
+          "subject": "Ross River fever",
+          "label": "Prevent",
+          "text": "Avoid mosquito bites."
+        },
+        {
+          "id": "DISEASE/Ross River fever/Treat",
+          "subject": "Ross River fever",
+          "label": "Treat",
+          "text": "Rest and pain relief; no drug kills the virus."
+        },
+        {
+          "id": "DISEASE/Ross River fever/CanInfect",
+          "subject": "Ross River fever",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Bones and joints."
+        },
+        {
+          "id": "DISEASE/Mayaro fever/Discovered",
+          "subject": "Mayaro fever",
+          "label": "Discovered",
+          "text": "A cousin of the chikungunya virus, found in Trinidad in 1954."
+        },
+        {
+          "id": "DISEASE/Mayaro fever/Causes",
+          "subject": "Mayaro fever",
+          "label": "Causes",
+          "text": "Fever and painful joints, like chikungunya, that can last for months."
+        },
+        {
+          "id": "DISEASE/Mayaro fever/Found",
+          "subject": "Mayaro fever",
+          "label": "Found",
+          "text": "The Amazon and the Caribbean; from forest mosquitoes."
+        },
+        {
+          "id": "DISEASE/Mayaro fever/Prevent",
+          "subject": "Mayaro fever",
+          "label": "Prevent",
+          "text": "Avoid mosquito bites."
+        },
+        {
+          "id": "DISEASE/Mayaro fever/Treat",
+          "subject": "Mayaro fever",
+          "label": "Treat",
+          "text": "Rest and pain relief; no drug kills the virus."
+        },
+        {
+          "id": "DISEASE/Mayaro fever/CanInfect",
+          "subject": "Mayaro fever",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Bones and joints."
+        },
+        {
+          "id": "DISEASE/Cutaneous leishmaniasis/Discovered",
+          "subject": "Cutaneous leishmaniasis",
+          "label": "Discovered",
+          "text": "The same family of parasite as kala-azar, found in 1903; old names include the Delhi boil and the Baghdad boil."
+        },
+        {
+          "id": "DISEASE/Cutaneous leishmaniasis/Causes",
+          "subject": "Cutaneous leishmaniasis",
+          "label": "Causes",
+          "text": "A sore where the sandfly bit, which grows into an open ulcer and heals over months, leaving a scar. The parasite lives inside macrophages."
+        },
+        {
+          "id": "DISEASE/Cutaneous leishmaniasis/Found",
+          "subject": "Cutaneous leishmaniasis",
+          "label": "Found",
+          "text": "South Asia, the Middle East, Africa and Latin America; from sandflies."
+        },
+        {
+          "id": "DISEASE/Cutaneous leishmaniasis/Prevent",
+          "subject": "Cutaneous leishmaniasis",
+          "label": "Prevent",
+          "text": "Bed nets and insect repellent; sandflies bite at night."
+        },
+        {
+          "id": "DISEASE/Cutaneous leishmaniasis/Treat",
+          "subject": "Cutaneous leishmaniasis",
+          "label": "Treat",
+          "text": "Many sores heal by themselves; others are treated with medicines injected into the sore or given by mouth."
+        },
+        {
+          "id": "DISEASE/Cutaneous leishmaniasis/CanInfect",
+          "subject": "Cutaneous leishmaniasis",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Skin."
+        },
+        {
+          "id": "DISEASE/Sandfly fever/Discovered",
+          "subject": "Sandfly fever",
+          "label": "Discovered",
+          "text": "Known to soldiers around the Mediterranean as the three-day fever; the viruses were found in the 1940s."
+        },
+        {
+          "id": "DISEASE/Sandfly fever/Causes",
+          "subject": "Sandfly fever",
+          "label": "Causes",
+          "text": "A sudden fever for about three days; one kind, the Toscana virus, can swell the coverings of the brain."
+        },
+        {
+          "id": "DISEASE/Sandfly fever/Found",
+          "subject": "Sandfly fever",
+          "label": "Found",
+          "text": "Around the Mediterranean, the Middle East and South Asia; from sandflies."
+        },
+        {
+          "id": "DISEASE/Sandfly fever/Prevent",
+          "subject": "Sandfly fever",
+          "label": "Prevent",
+          "text": "Bed nets and insect repellent."
+        },
+        {
+          "id": "DISEASE/Sandfly fever/Treat",
+          "subject": "Sandfly fever",
+          "label": "Treat",
+          "text": "Rest; it goes by itself."
+        },
+        {
+          "id": "DISEASE/Sandfly fever/CanInfect",
+          "subject": "Sandfly fever",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Brain."
+        },
+        {
+          "id": "DISEASE/Murine typhus/Discovered",
+          "subject": "Murine typhus",
+          "label": "Discovered",
+          "text": "A Rickettsia carried by rat fleas, told apart from epidemic typhus in the 1920s."
+        },
+        {
+          "id": "DISEASE/Murine typhus/Causes",
+          "subject": "Murine typhus",
+          "label": "Causes",
+          "text": "Fever, headache and a rash, milder than epidemic typhus."
+        },
+        {
+          "id": "DISEASE/Murine typhus/Found",
+          "subject": "Murine typhus",
+          "label": "Found",
+          "text": "Warm ports and cities worldwide, India among them; from the droppings of fleas on rats."
+        },
+        {
+          "id": "DISEASE/Murine typhus/Prevent",
+          "subject": "Murine typhus",
+          "label": "Prevent",
+          "text": "Control rats and their fleas."
+        },
+        {
+          "id": "DISEASE/Murine typhus/Treat",
+          "subject": "Murine typhus",
+          "label": "Treat",
+          "text": "The antibiotic doxycycline."
+        },
+        {
+          "id": "DISEASE/Murine typhus/CanInfect",
+          "subject": "Murine typhus",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Brain, Liver."
+        },
+        {
+          "id": "DISEASE/Trench fever/Discovered",
+          "subject": "Trench fever",
+          "label": "Discovered",
+          "text": "Hundreds of thousands of soldiers in the trenches of the First World War caught it from body lice."
+        },
+        {
+          "id": "DISEASE/Trench fever/Causes",
+          "subject": "Trench fever",
+          "label": "Causes",
+          "text": "A fever that comes back every five days, and pain in the shins. Years later it can infect the heart's valves."
+        },
+        {
+          "id": "DISEASE/Trench fever/Found",
+          "subject": "Trench fever",
+          "label": "Found",
+          "text": "Today among people who are homeless, where body lice spread; from the lice's droppings rubbed into a bite."
+        },
+        {
+          "id": "DISEASE/Trench fever/Prevent",
+          "subject": "Trench fever",
+          "label": "Prevent",
+          "text": "Clean clothes and washing, which get rid of body lice."
+        },
+        {
+          "id": "DISEASE/Trench fever/Treat",
+          "subject": "Trench fever",
+          "label": "Treat",
+          "text": "Antibiotics such as doxycycline."
+        },
+        {
+          "id": "DISEASE/Trench fever/CanInfect",
+          "subject": "Trench fever",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Bones and joints, Heart."
+        },
+        {
+          "id": "DISEASE/Loiasis/Discovered",
+          "subject": "Loiasis",
+          "label": "Discovered",
+          "text": "Called the African eye worm: an adult worm can be seen crawling across the white of the eye."
+        },
+        {
+          "id": "DISEASE/Loiasis/Causes",
+          "subject": "Loiasis",
+          "label": "Causes",
+          "text": "Itchy swellings that come and go under the skin as the worm moves, and sometimes the worm in the eye."
+        },
+        {
+          "id": "DISEASE/Loiasis/Found",
+          "subject": "Loiasis",
+          "label": "Found",
+          "text": "The rainforests of West and Central Africa; from deer flies that bite in the day."
+        },
+        {
+          "id": "DISEASE/Loiasis/Prevent",
+          "subject": "Loiasis",
+          "label": "Prevent",
+          "text": "Long sleeves and repellent; a weekly medicine for those who stay long."
+        },
+        {
+          "id": "DISEASE/Loiasis/Treat",
+          "subject": "Loiasis",
+          "label": "Treat",
+          "text": "Medicines that kill the worms, given with care; a worm in the eye can be taken out."
+        },
+        {
+          "id": "DISEASE/Loiasis/CanInfect",
+          "subject": "Loiasis",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Eyes, Skin."
+        },
+        {
+          "id": "DISEASE/Oropouche fever/Discovered",
+          "subject": "Oropouche fever",
+          "label": "Discovered",
+          "text": "Found in Trinidad in 1955 and named after the Oropouche River."
+        },
+        {
+          "id": "DISEASE/Oropouche fever/Causes",
+          "subject": "Oropouche fever",
+          "label": "Causes",
+          "text": "Fever, headache and aches; it often comes back a week or two later, and rarely swells the coverings of the brain."
+        },
+        {
+          "id": "DISEASE/Oropouche fever/Found",
+          "subject": "Oropouche fever",
+          "label": "Found",
+          "text": "The Amazon, Central America and the Caribbean; from tiny biting midges."
+        },
+        {
+          "id": "DISEASE/Oropouche fever/Prevent",
+          "subject": "Oropouche fever",
+          "label": "Prevent",
+          "text": "Repellent and fine nets; midges pass through ordinary mosquito nets."
+        },
+        {
+          "id": "DISEASE/Oropouche fever/Treat",
+          "subject": "Oropouche fever",
+          "label": "Treat",
+          "text": "Rest; no drug kills the virus."
+        },
+        {
+          "id": "DISEASE/Oropouche fever/CanInfect",
+          "subject": "Oropouche fever",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Brain."
         }
       ]
     },
