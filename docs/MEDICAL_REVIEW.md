@@ -8,7 +8,7 @@ this same data.
 
 Generated 2026-12-18 from `packages/content/src` — pack `immunity-wars-core`, content `1.6.0`, rules `4.3.0`.
 
-**995 claims.** Game mechanics are deliberately excluded: how a disease behaves on
+**1241 claims.** Game mechanics are deliberately excluded: how a disease behaves on
 the board, how many hits it takes, its antigen class, its entry route and the four stat bars are
 design decisions rather than medical claims, and are not here to be reviewed. **One exception:**
 each card's "Can infect" line is included, labelled as a game simplification, so that a case
@@ -1532,6 +1532,452 @@ Every word of text the app shows on a disease card. **The two fields to check fi
 | `DISEASE/Newborn eye infection/Fact` | Card fact | In 1881 the German doctor Carl Credé showed that a drop of silver nitrate in every newborn's eyes almost ended this blindness in his hospital in Leipzig. |
 | `DISEASE/Newborn eye infection/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Eyes. |
 
+### Salmonella food poisoning
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Salmonella food poisoning/Discovered` | Discovered | Named after Daniel Salmon; his assistant Theobald Smith found it in pigs in 1885. |
+| `DISEASE/Salmonella food poisoning/Causes` | Causes | Fever, cramps and diarrhoea a day or two after eating; in babies and old people it can reach the blood. |
+| `DISEASE/Salmonella food poisoning/Found` | Found | Worldwide; from undercooked eggs and chicken, and from pet reptiles. |
+| `DISEASE/Salmonella food poisoning/Prevent` | Prevent | Cook eggs and chicken well; wash hands after touching raw meat or reptiles. |
+| `DISEASE/Salmonella food poisoning/Treat` | Treat | Fluids; most people are better within a week. Antibiotics only when it is severe. |
+| `DISEASE/Salmonella food poisoning/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Gut. |
+
+### Campylobacter
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Campylobacter/Discovered` | Discovered | Grown from stool only in the 1970s, once labs learned it needs little oxygen. |
+| `DISEASE/Campylobacter/Causes` | Causes | Cramps, fever and often bloody diarrhoea. Rarely it is followed by a nerve paralysis, Guillain-Barré syndrome. |
+| `DISEASE/Campylobacter/Found` | Found | Worldwide; mostly from undercooked chicken and unpasteurised milk. |
+| `DISEASE/Campylobacter/Prevent` | Prevent | Cook chicken well, and keep raw chicken away from other food. |
+| `DISEASE/Campylobacter/Treat` | Treat | Fluids; it usually clears within a week. |
+| `DISEASE/Campylobacter/Fact` | Card fact | It is one of the most common causes of bacterial diarrhoea in the world. |
+| `DISEASE/Campylobacter/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Gut. |
+
+### Yersiniosis
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Yersiniosis/Discovered` | Discovered | A cousin of the plague bacterium, first described in 1939. |
+| `DISEASE/Yersiniosis/Causes` | Causes | Fever and belly pain that can look like appendicitis. |
+| `DISEASE/Yersiniosis/Found` | Found | Mostly in cooler countries; from undercooked pork. It can grow even in the fridge. |
+| `DISEASE/Yersiniosis/Prevent` | Prevent | Cook pork well; drink pasteurised milk. |
+| `DISEASE/Yersiniosis/Treat` | Treat | It usually clears by itself; antibiotics when it is severe. |
+| `DISEASE/Yersiniosis/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Gut. |
+
+### Seafood poisoning (Vibrio)
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Seafood poisoning (Vibrio)/Discovered` | Discovered | Found by Tsunesaburo Fujino in Osaka in 1950, after a meal of semi dried sardines made hundreds ill. |
+| `DISEASE/Seafood poisoning (Vibrio)/Causes` | Causes | Watery diarrhoea and cramps within a day of eating. |
+| `DISEASE/Seafood poisoning (Vibrio)/Found` | Found | Coastal waters worldwide, more in warm months; from raw or undercooked shellfish. |
+| `DISEASE/Seafood poisoning (Vibrio)/Prevent` | Prevent | Cook shellfish well, especially oysters. |
+| `DISEASE/Seafood poisoning (Vibrio)/Treat` | Treat | Fluids; it usually clears in about three days. |
+| `DISEASE/Seafood poisoning (Vibrio)/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Gut. |
+
+### C. difficile colitis
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/C. difficile colitis/Discovered` | Discovered | Named difficile, difficult, in 1935, because it was so hard to grow. |
+| `DISEASE/C. difficile colitis/Causes` | Causes | When antibiotics kill the gut's helpful bacteria, it takes over and its toxins inflame the colon. |
+| `DISEASE/C. difficile colitis/Found` | Found | Worldwide, mostly in hospitals; its spores survive on surfaces for months. |
+| `DISEASE/C. difficile colitis/Prevent` | Prevent | Use antibiotics only when they are needed; wash hands with soap and water, because alcohol gel does not kill the spores. |
+| `DISEASE/C. difficile colitis/Treat` | Treat | Antibiotics that work on it stop it. |
+| `DISEASE/C. difficile colitis/Fact` | Card fact | When it keeps coming back, doctors can cure it by giving healthy gut bacteria from a donor's stool. |
+| `DISEASE/C. difficile colitis/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Gut. |
+
+### Cryptosporidiosis
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Cryptosporidiosis/Discovered` | Discovered | Found in mice in 1907; known to make people ill only from 1976. |
+| `DISEASE/Cryptosporidiosis/Causes` | Causes | Lives inside the cells lining the gut; weeks of watery diarrhoea, far worse in a weakened body. |
+| `DISEASE/Cryptosporidiosis/Found` | Found | Worldwide, in water from pools and lakes. In 1993 it made about 400,000 people ill in one city, Milwaukee. |
+| `DISEASE/Cryptosporidiosis/Prevent` | Prevent | Do not swallow pool or lake water; boil or filter drinking water. |
+| `DISEASE/Cryptosporidiosis/Treat` | Treat | Fluids; a medicine called nitazoxanide helps some people. |
+| `DISEASE/Cryptosporidiosis/Fact` | Card fact | It can survive for days in properly chlorinated pool water. |
+| `DISEASE/Cryptosporidiosis/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Gut. |
+
+### Cyclosporiasis
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Cyclosporiasis/Discovered` | Discovered | Described in people in the 1990s; outbreaks in 1996 were traced to imported raspberries. |
+| `DISEASE/Cyclosporiasis/Causes` | Causes | Lives inside the cells of the gut; long watery diarrhoea and tiredness. |
+| `DISEASE/Cyclosporiasis/Found` | Found | Tropical countries, and on fresh produce sent around the world. |
+| `DISEASE/Cyclosporiasis/Prevent` | Prevent | Wash fresh fruit and vegetables; drink safe water. |
+| `DISEASE/Cyclosporiasis/Treat` | Treat | An antibiotic, co-trimoxazole, cures it. |
+| `DISEASE/Cyclosporiasis/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Gut. |
+
+### Adenovirus diarrhoea
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Adenovirus diarrhoea/Discovered` | Discovered | Adenoviruses were found in adenoid tissue in 1953; two of their types infect the gut. |
+| `DISEASE/Adenovirus diarrhoea/Causes` | Causes | Diarrhoea in young children that can last a week or more. |
+| `DISEASE/Adenovirus diarrhoea/Found` | Found | Worldwide, mostly in children under two. |
+| `DISEASE/Adenovirus diarrhoea/Prevent` | Prevent | Wash hands and clean surfaces. |
+| `DISEASE/Adenovirus diarrhoea/Treat` | Treat | Fluids; it clears by itself. |
+| `DISEASE/Adenovirus diarrhoea/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Gut. |
+
+### Astrovirus diarrhoea
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Astrovirus diarrhoea/Discovered` | Discovered | Seen under the electron microscope in 1975, and named for its star shape. |
+| `DISEASE/Astrovirus diarrhoea/Causes` | Causes | Mild watery diarrhoea, mostly in young children and the elderly. |
+| `DISEASE/Astrovirus diarrhoea/Found` | Found | Worldwide. |
+| `DISEASE/Astrovirus diarrhoea/Prevent` | Prevent | Wash hands; eat safe food and drink safe water. |
+| `DISEASE/Astrovirus diarrhoea/Treat` | Treat | Fluids; it clears in a few days. |
+| `DISEASE/Astrovirus diarrhoea/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Gut. |
+
+### Pinworm
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Pinworm/Discovered` | Discovered | Known since ancient times; its eggs have been found in human remains thousands of years old. |
+| `DISEASE/Pinworm/Causes` | Causes | The females crawl out at night to lay eggs around the bottom, which itches. |
+| `DISEASE/Pinworm/Found` | Found | Worldwide; in many countries the commonest worm in children. |
+| `DISEASE/Pinworm/Prevent` | Prevent | Wash hands, keep nails short, wash bedding. |
+| `DISEASE/Pinworm/Treat` | Treat | One deworming tablet, repeated after two weeks, for the whole family. |
+| `DISEASE/Pinworm/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Gut. |
+
+### Hydatid disease
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Hydatid disease/Discovered` | Discovered | Hippocrates described livers filled with water, which were its cysts. |
+| `DISEASE/Hydatid disease/Causes` | Causes | Larvae grow into slowly swelling cysts in the liver and lungs over years. |
+| `DISEASE/Hydatid disease/Found` | Found | Where dogs live alongside sheep and cattle; caught from eggs in dog faeces. |
+| `DISEASE/Hydatid disease/Prevent` | Prevent | Deworm dogs, do not feed them raw offal, and wash hands. |
+| `DISEASE/Hydatid disease/Treat` | Treat | Surgery and antiparasitic drugs. |
+| `DISEASE/Hydatid disease/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Liver, Lungs. |
+
+### Sheep liver fluke
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Sheep liver fluke/Discovered` | Discovered | The first fluke whose life cycle was worked out, through a snail, in the 1880s. |
+| `DISEASE/Sheep liver fluke/Causes` | Causes | Young flukes burrow through the liver to reach the bile ducts. |
+| `DISEASE/Sheep liver fluke/Found` | Found | Where sheep and cattle graze; from watercress and other plants grown in water. |
+| `DISEASE/Sheep liver fluke/Prevent` | Prevent | Do not eat raw watercress from fields where animals graze. |
+| `DISEASE/Sheep liver fluke/Treat` | Treat | Triclabendazole kills them. |
+| `DISEASE/Sheep liver fluke/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Liver. |
+
+### Lung fluke
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Lung fluke/Discovered` | Discovered | Found in a human lung in Taiwan in 1879. |
+| `DISEASE/Lung fluke/Causes` | Causes | Lives in the lungs; the cough brings up blood and can be mistaken for tuberculosis. |
+| `DISEASE/Lung fluke/Found` | Found | Asia, Africa and the Americas, India's north east among them; from raw crabs and crayfish. |
+| `DISEASE/Lung fluke/Prevent` | Prevent | Cook crabs and crayfish well. |
+| `DISEASE/Lung fluke/Treat` | Treat | Praziquantel kills them. |
+| `DISEASE/Lung fluke/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Lungs. |
+
+### Anisakiasis
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Anisakiasis/Discovered` | Discovered | Recognised in the Netherlands in 1960, from lightly salted herring. |
+| `DISEASE/Anisakiasis/Causes` | Causes | Larvae burrow into the stomach wall within hours, causing sharp pain. |
+| `DISEASE/Anisakiasis/Found` | Found | Where raw or lightly cooked sea fish is eaten, as in sushi. |
+| `DISEASE/Anisakiasis/Prevent` | Prevent | Cook fish, or freeze it first, which kills the larvae. |
+| `DISEASE/Anisakiasis/Treat` | Treat | Doctors pull the larva out with a camera tube passed down the throat. |
+| `DISEASE/Anisakiasis/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Gut. |
+
+### Strongyloidiasis
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Strongyloidiasis/Discovered` | Discovered | Found in French soldiers in Vietnam in 1876. |
+| `DISEASE/Strongyloidiasis/Causes` | Causes | It can reinfect the same person for decades, and grow out of control in a weakened body. |
+| `DISEASE/Strongyloidiasis/Found` | Found | Warm, damp places; larvae in the soil burrow through bare skin. |
+| `DISEASE/Strongyloidiasis/Prevent` | Prevent | Wear shoes; use toilets. |
+| `DISEASE/Strongyloidiasis/Treat` | Treat | Ivermectin kills it. |
+| `DISEASE/Strongyloidiasis/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Gut, Lungs. |
+
+### Fish tapeworm
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Fish tapeworm/Discovered` | Discovered | The longest tapeworm of people; it can grow over 10 metres. |
+| `DISEASE/Fish tapeworm/Causes` | Causes | Lives in the gut and can take the body's vitamin B12, causing anaemia. |
+| `DISEASE/Fish tapeworm/Found` | Found | Where raw freshwater fish is eaten, around lakes in cooler countries. |
+| `DISEASE/Fish tapeworm/Prevent` | Prevent | Cook fish, or deep freeze it first. |
+| `DISEASE/Fish tapeworm/Treat` | Treat | Praziquantel kills it. |
+| `DISEASE/Fish tapeworm/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Gut. |
+
+### Rat lungworm meningitis
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Rat lungworm meningitis/Discovered` | Discovered | Found in rats in Canton, China, in 1935, and first seen in a person in 1945. |
+| `DISEASE/Rat lungworm meningitis/Causes` | Causes | Larvae wander into the brain and cause meningitis. |
+| `DISEASE/Rat lungworm meningitis/Found` | Found | Asia and the Pacific; from raw snails and slugs, or vegetables they have crawled on. |
+| `DISEASE/Rat lungworm meningitis/Prevent` | Prevent | Do not eat raw snails; wash vegetables. |
+| `DISEASE/Rat lungworm meningitis/Treat` | Treat | Medicines to ease the swelling; the larvae usually die by themselves. |
+| `DISEASE/Rat lungworm meningitis/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Brain. |
+
+### Brain-eating amoeba
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Brain-eating amoeba/Discovered` | Discovered | First described in Australia in 1965, by Malcolm Fowler. |
+| `DISEASE/Brain-eating amoeba/Causes` | Causes | Swims up the nose to the brain; it kills almost everyone it infects. |
+| `DISEASE/Brain-eating amoeba/Found` | Found | Warm fresh water worldwide: lakes, hot springs, poorly kept pools. |
+| `DISEASE/Brain-eating amoeba/Prevent` | Prevent | Keep your head above warm fresh water or use a nose clip; rinse your nose only with boiled or sterile water. |
+| `DISEASE/Brain-eating amoeba/Treat` | Treat | Very few have survived, with a mix of medicines started early. |
+| `DISEASE/Brain-eating amoeba/Fact` | Card fact | It does not spread from person to person, and drinking water cannot give it to you. |
+| `DISEASE/Brain-eating amoeba/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Brain. |
+
+### Balantidiasis
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Balantidiasis/Discovered` | Discovered | The largest single celled parasite of people, described in 1857. |
+| `DISEASE/Balantidiasis/Causes` | Causes | Diarrhoea, and sometimes ulcers in the colon. |
+| `DISEASE/Balantidiasis/Found` | Found | Where people live close to pigs. |
+| `DISEASE/Balantidiasis/Prevent` | Prevent | Drink clean water; keep pig dung away from food and water. |
+| `DISEASE/Balantidiasis/Treat` | Treat | An antibiotic, tetracycline, cures it. |
+| `DISEASE/Balantidiasis/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Gut. |
+
+### Giant intestinal fluke
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Giant intestinal fluke/Discovered` | Discovered | The largest fluke of people, up to 7.5 cm long, first described in 1843. |
+| `DISEASE/Giant intestinal fluke/Causes` | Causes | Clings to the gut wall; heavy infections cause pain and swelling. |
+| `DISEASE/Giant intestinal fluke/Found` | Found | South and South East Asia, India included; from water plants such as water chestnut. |
+| `DISEASE/Giant intestinal fluke/Prevent` | Prevent | Peel or boil water plants before eating them. |
+| `DISEASE/Giant intestinal fluke/Treat` | Treat | Praziquantel kills it. |
+| `DISEASE/Giant intestinal fluke/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Gut. |
+
+### Rocky Mountain spotted fever
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Rocky Mountain spotted fever/Discovered` | Discovered | Howard Ricketts showed in 1906 that a tick carries it; the Rickettsia bacteria are named after him. |
+| `DISEASE/Rocky Mountain spotted fever/Causes` | Causes | High fever, headache and a spotted rash that starts on the wrists and ankles. The bacteria live inside the cells lining the blood vessels, which leak. |
+| `DISEASE/Rocky Mountain spotted fever/Found` | Found | The Americas; from dog ticks and wood ticks. |
+| `DISEASE/Rocky Mountain spotted fever/Prevent` | Prevent | Check the skin for ticks after being outdoors, and pull one off with tweezers as soon as it is found. |
+| `DISEASE/Rocky Mountain spotted fever/Treat` | Treat | The antibiotic doxycycline, started early, even in children. Waiting for a test can cost a life. |
+| `DISEASE/Rocky Mountain spotted fever/Fact` | Card fact | Before antibiotics about one in four people who caught it died. |
+| `DISEASE/Rocky Mountain spotted fever/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Skin, Brain. |
+
+### Indian tick typhus
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Indian tick typhus/Discovered` | Discovered | A spotted fever caused by Rickettsia conorii, described in Tunisia in 1910. |
+| `DISEASE/Indian tick typhus/Causes` | Causes | Fever, a rash and often a small black scab where the tick bit, called an eschar. |
+| `DISEASE/Indian tick typhus/Found` | Found | India, around the Mediterranean and in Africa; from dog ticks. |
+| `DISEASE/Indian tick typhus/Prevent` | Prevent | Keep ticks off dogs and check for ticks after being in grass or bushes. |
+| `DISEASE/Indian tick typhus/Treat` | Treat | The antibiotic doxycycline. |
+| `DISEASE/Indian tick typhus/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Skin, Liver. |
+
+### Ehrlichiosis
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Ehrlichiosis/Discovered` | Discovered | First found in dogs in 1935, and in people only in 1986. |
+| `DISEASE/Ehrlichiosis/Causes` | Causes | Fever, aches and tiredness. The bacteria live inside white blood cells, so blood counts drop. |
+| `DISEASE/Ehrlichiosis/Found` | Found | Mostly the United States; from the lone star tick. |
+| `DISEASE/Ehrlichiosis/Prevent` | Prevent | Check for ticks after being outdoors and remove them quickly. |
+| `DISEASE/Ehrlichiosis/Treat` | Treat | The antibiotic doxycycline. |
+| `DISEASE/Ehrlichiosis/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Bone Marrow, Liver. |
+
+### Anaplasmosis
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Anaplasmosis/Discovered` | Discovered | Found in people in 1994, in Minnesota and Wisconsin. |
+| `DISEASE/Anaplasmosis/Causes` | Causes | Fever, chills and aches. The bacteria grow inside neutrophils, the white cells that should fight them. |
+| `DISEASE/Anaplasmosis/Found` | Found | North America, Europe and Asia; from the same ticks that carry Lyme disease. |
+| `DISEASE/Anaplasmosis/Prevent` | Prevent | Avoid tick bites and remove ticks quickly. |
+| `DISEASE/Anaplasmosis/Treat` | Treat | The antibiotic doxycycline. |
+| `DISEASE/Anaplasmosis/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Bone Marrow, Spleen. |
+
+### Babesiosis
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Babesiosis/Discovered` | Discovered | A tiny parasite found by Victor Babeș in cattle's blood in 1888; first seen in a person in 1957. |
+| `DISEASE/Babesiosis/Causes` | Causes | It hides inside red blood cells and bursts them, like malaria: fever, tiredness and dark urine. |
+| `DISEASE/Babesiosis/Found` | Found | The north-east United States and Europe; from ticks, and rarely from blood transfusions. |
+| `DISEASE/Babesiosis/Prevent` | Prevent | Avoid tick bites; blood banks test donors where it is common. |
+| `DISEASE/Babesiosis/Treat` | Treat | Two medicines together, usually atovaquone and azithromycin. It is worst for people with no spleen. |
+| `DISEASE/Babesiosis/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Spleen, Kidneys. |
+
+### Tick-borne encephalitis
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Tick-borne encephalitis/Discovered` | Discovered | Described in the far east of Russia in the 1930s. |
+| `DISEASE/Tick-borne encephalitis/Causes` | Causes | A flu-like illness, then for some a second fever with swelling of the brain and its coverings. |
+| `DISEASE/Tick-borne encephalitis/Found` | Found | Forests from central Europe to Japan; from ticks, and from raw milk of infected goats. |
+| `DISEASE/Tick-borne encephalitis/Prevent` | Prevent | A vaccine; avoid tick bites; drink pasteurised milk. |
+| `DISEASE/Tick-borne encephalitis/Treat` | Treat | No drug kills the virus; hospital care. |
+| `DISEASE/Tick-borne encephalitis/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Brain. |
+
+### Tick-borne relapsing fever
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Tick-borne relapsing fever/Discovered` | Discovered | Spiral bacteria, Borrelia, like those of Lyme disease, carried by soft ticks. |
+| `DISEASE/Tick-borne relapsing fever/Causes` | Causes | Fever for a few days, then gone, then back again, several times. Each time the bacteria change their coat, so the antibodies made last time miss. |
+| `DISEASE/Tick-borne relapsing fever/Found` | Found | Africa, Asia, the Mediterranean and the western Americas; from soft ticks that bite at night, often in old huts and cabins. |
+| `DISEASE/Tick-borne relapsing fever/Prevent` | Prevent | Keep huts free of rodents and ticks; sleep off the floor. |
+| `DISEASE/Tick-borne relapsing fever/Treat` | Treat | Antibiotics such as doxycycline. |
+| `DISEASE/Tick-borne relapsing fever/Fact` | Card fact | Each relapse is a new coat: the same trick the sleeping sickness parasite plays. |
+| `DISEASE/Tick-borne relapsing fever/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Brain, Spleen. |
+
+### Tularemia
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Tularemia/Discovered` | Discovered | Named after Tulare County in California, where it was found in ground squirrels in 1911. |
+| `DISEASE/Tularemia/Causes` | Causes | An ulcer where the tick bit and swollen lymph nodes nearby; breathed in, a pneumonia. |
+| `DISEASE/Tularemia/Found` | Found | The northern half of the world; from ticks and deer flies, and from handling sick rabbits. |
+| `DISEASE/Tularemia/Prevent` | Prevent | Avoid tick bites; wear gloves to handle wild rabbits and hares. |
+| `DISEASE/Tularemia/Treat` | Treat | Antibiotics such as streptomycin or gentamicin. |
+| `DISEASE/Tularemia/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Skin, Lungs. |
+
+### Powassan virus disease
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Powassan virus disease/Discovered` | Discovered | Named after Powassan in Canada, where a boy died of it in 1958. |
+| `DISEASE/Powassan virus disease/Causes` | Causes | Fever, then often swelling of the brain. A tick can pass it on within minutes of starting to feed. |
+| `DISEASE/Powassan virus disease/Found` | Found | North America and far-eastern Russia; from deer ticks and others. |
+| `DISEASE/Powassan virus disease/Prevent` | Prevent | Avoid tick bites. |
+| `DISEASE/Powassan virus disease/Treat` | Treat | No drug and no vaccine; hospital care. |
+| `DISEASE/Powassan virus disease/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Brain. |
+
+### Eastern equine encephalitis
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Eastern equine encephalitis/Discovered` | Discovered | Found in horses in Massachusetts in 1831; the virus was isolated in 1933. |
+| `DISEASE/Eastern equine encephalitis/Causes` | Causes | Fever and headache, then sudden swelling of the brain. About a third of people who get the brain illness die. |
+| `DISEASE/Eastern equine encephalitis/Found` | Found | The eastern United States, the Caribbean and South America; from mosquitoes that bite birds and then people. |
+| `DISEASE/Eastern equine encephalitis/Prevent` | Prevent | Avoid mosquito bites, especially at dusk; horses can be vaccinated. |
+| `DISEASE/Eastern equine encephalitis/Treat` | Treat | No drug; hospital care. |
+| `DISEASE/Eastern equine encephalitis/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Brain. |
+
+### St. Louis encephalitis
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/St. Louis encephalitis/Discovered` | Discovered | Named after an outbreak in St. Louis in 1933. |
+| `DISEASE/St. Louis encephalitis/Causes` | Causes | Most people have no illness; older people may get fever and swelling of the brain. |
+| `DISEASE/St. Louis encephalitis/Found` | Found | The Americas; from mosquitoes that also bite birds. |
+| `DISEASE/St. Louis encephalitis/Prevent` | Prevent | Avoid mosquito bites. |
+| `DISEASE/St. Louis encephalitis/Treat` | Treat | No drug; hospital care. |
+| `DISEASE/St. Louis encephalitis/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Brain. |
+
+### La Crosse encephalitis
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/La Crosse encephalitis/Discovered` | Discovered | Named after La Crosse in Wisconsin, where a girl died of it in 1960. |
+| `DISEASE/La Crosse encephalitis/Causes` | Causes | Fever and headache; in children it can bring seizures. |
+| `DISEASE/La Crosse encephalitis/Found` | Found | The eastern United States; from a mosquito that breeds in tree holes and old tyres. |
+| `DISEASE/La Crosse encephalitis/Prevent` | Prevent | Empty water from old tyres and containers; avoid mosquito bites. |
+| `DISEASE/La Crosse encephalitis/Treat` | Treat | No drug; hospital care. Most children recover. |
+| `DISEASE/La Crosse encephalitis/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Brain. |
+
+### Ross River fever
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Ross River fever/Discovered` | Discovered | Named after the Ross River in Queensland, where the virus was found in mosquitoes in 1959. |
+| `DISEASE/Ross River fever/Causes` | Causes | Painful, swollen joints, a rash and tiredness that can last for months. |
+| `DISEASE/Ross River fever/Found` | Found | Australia and the Pacific islands; from mosquitoes. |
+| `DISEASE/Ross River fever/Prevent` | Prevent | Avoid mosquito bites. |
+| `DISEASE/Ross River fever/Treat` | Treat | Rest and pain relief; no drug kills the virus. |
+| `DISEASE/Ross River fever/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Bones and joints. |
+
+### Mayaro fever
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Mayaro fever/Discovered` | Discovered | A cousin of the chikungunya virus, found in Trinidad in 1954. |
+| `DISEASE/Mayaro fever/Causes` | Causes | Fever and painful joints, like chikungunya, that can last for months. |
+| `DISEASE/Mayaro fever/Found` | Found | The Amazon and the Caribbean; from forest mosquitoes. |
+| `DISEASE/Mayaro fever/Prevent` | Prevent | Avoid mosquito bites. |
+| `DISEASE/Mayaro fever/Treat` | Treat | Rest and pain relief; no drug kills the virus. |
+| `DISEASE/Mayaro fever/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Bones and joints. |
+
+### Cutaneous leishmaniasis
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Cutaneous leishmaniasis/Discovered` | Discovered | The same family of parasite as kala-azar, found in 1903; old names include the Delhi boil and the Baghdad boil. |
+| `DISEASE/Cutaneous leishmaniasis/Causes` | Causes | A sore where the sandfly bit, which grows into an open ulcer and heals over months, leaving a scar. The parasite lives inside macrophages. |
+| `DISEASE/Cutaneous leishmaniasis/Found` | Found | South Asia, the Middle East, Africa and Latin America; from sandflies. |
+| `DISEASE/Cutaneous leishmaniasis/Prevent` | Prevent | Bed nets and insect repellent; sandflies bite at night. |
+| `DISEASE/Cutaneous leishmaniasis/Treat` | Treat | Many sores heal by themselves; others are treated with medicines injected into the sore or given by mouth. |
+| `DISEASE/Cutaneous leishmaniasis/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Skin. |
+
+### Sandfly fever
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Sandfly fever/Discovered` | Discovered | Known to soldiers around the Mediterranean as the three-day fever; the viruses were found in the 1940s. |
+| `DISEASE/Sandfly fever/Causes` | Causes | A sudden fever for about three days; one kind, the Toscana virus, can swell the coverings of the brain. |
+| `DISEASE/Sandfly fever/Found` | Found | Around the Mediterranean, the Middle East and South Asia; from sandflies. |
+| `DISEASE/Sandfly fever/Prevent` | Prevent | Bed nets and insect repellent. |
+| `DISEASE/Sandfly fever/Treat` | Treat | Rest; it goes by itself. |
+| `DISEASE/Sandfly fever/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Brain. |
+
+### Murine typhus
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Murine typhus/Discovered` | Discovered | A Rickettsia carried by rat fleas, told apart from epidemic typhus in the 1920s. |
+| `DISEASE/Murine typhus/Causes` | Causes | Fever, headache and a rash, milder than epidemic typhus. |
+| `DISEASE/Murine typhus/Found` | Found | Warm ports and cities worldwide, India among them; from the droppings of fleas on rats. |
+| `DISEASE/Murine typhus/Prevent` | Prevent | Control rats and their fleas. |
+| `DISEASE/Murine typhus/Treat` | Treat | The antibiotic doxycycline. |
+| `DISEASE/Murine typhus/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Brain, Liver. |
+
+### Trench fever
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Trench fever/Discovered` | Discovered | Hundreds of thousands of soldiers in the trenches of the First World War caught it from body lice. |
+| `DISEASE/Trench fever/Causes` | Causes | A fever that comes back every five days, and pain in the shins. Years later it can infect the heart's valves. |
+| `DISEASE/Trench fever/Found` | Found | Today among people who are homeless, where body lice spread; from the lice's droppings rubbed into a bite. |
+| `DISEASE/Trench fever/Prevent` | Prevent | Clean clothes and washing, which get rid of body lice. |
+| `DISEASE/Trench fever/Treat` | Treat | Antibiotics such as doxycycline. |
+| `DISEASE/Trench fever/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Bones and joints, Heart. |
+
+### Loiasis
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Loiasis/Discovered` | Discovered | Called the African eye worm: an adult worm can be seen crawling across the white of the eye. |
+| `DISEASE/Loiasis/Causes` | Causes | Itchy swellings that come and go under the skin as the worm moves, and sometimes the worm in the eye. |
+| `DISEASE/Loiasis/Found` | Found | The rainforests of West and Central Africa; from deer flies that bite in the day. |
+| `DISEASE/Loiasis/Prevent` | Prevent | Long sleeves and repellent; a weekly medicine for those who stay long. |
+| `DISEASE/Loiasis/Treat` | Treat | Medicines that kill the worms, given with care; a worm in the eye can be taken out. |
+| `DISEASE/Loiasis/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Eyes, Skin. |
+
+### Oropouche fever
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Oropouche fever/Discovered` | Discovered | Found in Trinidad in 1955 and named after the Oropouche River. |
+| `DISEASE/Oropouche fever/Causes` | Causes | Fever, headache and aches; it often comes back a week or two later, and rarely swells the coverings of the brain. |
+| `DISEASE/Oropouche fever/Found` | Found | The Amazon, Central America and the Caribbean; from tiny biting midges. |
+| `DISEASE/Oropouche fever/Prevent` | Prevent | Repellent and fine nets; midges pass through ordinary mosquito nets. |
+| `DISEASE/Oropouche fever/Treat` | Treat | Rest; no drug kills the virus. |
+| `DISEASE/Oropouche fever/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Brain. |
+
 ## Part 2 — The pathogen types
 
 What the app tells a player about each kind of invader, and how it is beaten. These sentences name our playing pieces (Monocyte, Killer T-Cell) but they are making a claim about immunology, not about the rules.
@@ -2112,4 +2558,4 @@ Sentences from How to play that explain immunology in general rather than descri
 
 ---
 
-*995 claims: 847 diseases, 25 types, 70 cells, 6 classes, 12 organs, 16 events, 15 why, 4 elsewhere.*
+*1241 claims: 1093 diseases, 25 types, 70 cells, 6 classes, 12 organs, 16 events, 15 why, 4 elsewhere.*

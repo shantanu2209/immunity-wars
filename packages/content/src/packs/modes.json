@@ -27,7 +27,19 @@
     {
       "id": "fullBody",
       "kind": "standard",
-      "packs": ["core", "skin", "gut", "tract", "lymph", "diseases1", "flora", "eyes", "bones"],
+      "packs": [
+        "core",
+        "skin",
+        "gut",
+        "tract",
+        "lymph",
+        "diseases1",
+        "flora",
+        "eyes",
+        "bones",
+        "food",
+        "bites"
+      ],
       "players": ["alone", "together"],
       "choose": false
     },
@@ -44,6 +56,8 @@
         "flora",
         "eyes",
         "bones",
+        "food",
+        "bites",
         "newborn"
       ],
       "players": ["alone", "together"],
@@ -62,6 +76,8 @@
         "flora",
         "eyes",
         "bones",
+        "food",
+        "bites",
         "weakened"
       ],
       "players": ["alone", "together"],

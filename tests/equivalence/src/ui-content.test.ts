@@ -195,8 +195,13 @@ const RULED_ADDED: readonly { table: string; key: string }[] = [
   { table: 'DZSTATS', key: 'Anthrax toxin' },
   // Queue Q23 (17 December 2026): the cards a pack brings beyond today's deck, each with its
   // library text, its fact and its stats. Legacy has none of them.
+  // A fact is optional: since queue Q32 (18 December 2026) a card has one only where there is a
+  // fact worth telling, as Anthrax toxin has none.
   ...content.DECK_MORE.flatMap((c) =>
-    ['DZINFO', 'DZSTATS', 'FACT'].map((table) => ({ table, key: c.dz })),
+    ['DZINFO', 'DZSTATS', ...(c.dz in content.FACT ? ['FACT'] : [])].map((table) => ({
+      table,
+      key: c.dz,
+    })),
   ),
 ];
 /** A copy of a table without one of its keys. */

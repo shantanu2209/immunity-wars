@@ -54,7 +54,13 @@
     "Mycetoma": "In 2016 the World Health Organization added mycetoma to its list of neglected tropical diseases.",
     "Group B strep sepsis": "Giving antibiotics during labour to mothers who carry it cut early group B strep disease in American newborns by about 80%.",
     "Neonatal herpes": "A baby is at greatest risk when the mother catches herpes for the first time near the end of pregnancy, before her body has made antibodies to pass on.",
-    "Newborn eye infection": "In 1881 the German doctor Carl Credé showed that a drop of silver nitrate in every newborn's eyes almost ended this blindness in his hospital in Leipzig."
+    "Newborn eye infection": "In 1881 the German doctor Carl Credé showed that a drop of silver nitrate in every newborn's eyes almost ended this blindness in his hospital in Leipzig.",
+    "Campylobacter": "It is one of the most common causes of bacterial diarrhoea in the world.",
+    "C. difficile colitis": "When it keeps coming back, doctors can cure it by giving healthy gut bacteria from a donor's stool.",
+    "Cryptosporidiosis": "It can survive for days in properly chlorinated pool water.",
+    "Brain-eating amoeba": "It does not spread from person to person, and drinking water cannot give it to you.",
+    "Rocky Mountain spotted fever": "Before antibiotics about one in four people who caught it died.",
+    "Tick-borne relapsing fever": "Each relapse is a new coat: the same trick the sleeping sickness parasite plays."
   },
   "DZINFO": {
     "Influenza": {
@@ -980,6 +986,286 @@
       "w": "Worldwide, and most common where mothers are not tested or treated for sexually transmitted infections.",
       "p": "Testing and treating mothers during pregnancy, and, where it is the custom, antibiotic ointment in every newborn's eyes at birth.",
       "r": "Antibiotics, by injection or by mouth, and the eyes washed clean. A baby with sticky, swollen eyes needs a doctor the same day."
+    },
+    "Salmonella food poisoning": {
+      "d": "Named after Daniel Salmon; his assistant Theobald Smith found it in pigs in 1885.",
+      "c": "Fever, cramps and diarrhoea a day or two after eating; in babies and old people it can reach the blood.",
+      "w": "Worldwide; from undercooked eggs and chicken, and from pet reptiles.",
+      "p": "Cook eggs and chicken well; wash hands after touching raw meat or reptiles.",
+      "r": "Fluids; most people are better within a week. Antibiotics only when it is severe."
+    },
+    "Campylobacter": {
+      "d": "Grown from stool only in the 1970s, once labs learned it needs little oxygen.",
+      "c": "Cramps, fever and often bloody diarrhoea. Rarely it is followed by a nerve paralysis, Guillain-Barré syndrome.",
+      "w": "Worldwide; mostly from undercooked chicken and unpasteurised milk.",
+      "p": "Cook chicken well, and keep raw chicken away from other food.",
+      "r": "Fluids; it usually clears within a week."
+    },
+    "Yersiniosis": {
+      "d": "A cousin of the plague bacterium, first described in 1939.",
+      "c": "Fever and belly pain that can look like appendicitis.",
+      "w": "Mostly in cooler countries; from undercooked pork. It can grow even in the fridge.",
+      "p": "Cook pork well; drink pasteurised milk.",
+      "r": "It usually clears by itself; antibiotics when it is severe."
+    },
+    "Seafood poisoning (Vibrio)": {
+      "d": "Found by Tsunesaburo Fujino in Osaka in 1950, after a meal of semi dried sardines made hundreds ill.",
+      "c": "Watery diarrhoea and cramps within a day of eating.",
+      "w": "Coastal waters worldwide, more in warm months; from raw or undercooked shellfish.",
+      "p": "Cook shellfish well, especially oysters.",
+      "r": "Fluids; it usually clears in about three days."
+    },
+    "C. difficile colitis": {
+      "d": "Named difficile, difficult, in 1935, because it was so hard to grow.",
+      "c": "When antibiotics kill the gut's helpful bacteria, it takes over and its toxins inflame the colon.",
+      "w": "Worldwide, mostly in hospitals; its spores survive on surfaces for months.",
+      "p": "Use antibiotics only when they are needed; wash hands with soap and water, because alcohol gel does not kill the spores.",
+      "r": "Antibiotics that work on it stop it."
+    },
+    "Cryptosporidiosis": {
+      "d": "Found in mice in 1907; known to make people ill only from 1976.",
+      "c": "Lives inside the cells lining the gut; weeks of watery diarrhoea, far worse in a weakened body.",
+      "w": "Worldwide, in water from pools and lakes. In 1993 it made about 400,000 people ill in one city, Milwaukee.",
+      "p": "Do not swallow pool or lake water; boil or filter drinking water.",
+      "r": "Fluids; a medicine called nitazoxanide helps some people."
+    },
+    "Cyclosporiasis": {
+      "d": "Described in people in the 1990s; outbreaks in 1996 were traced to imported raspberries.",
+      "c": "Lives inside the cells of the gut; long watery diarrhoea and tiredness.",
+      "w": "Tropical countries, and on fresh produce sent around the world.",
+      "p": "Wash fresh fruit and vegetables; drink safe water.",
+      "r": "An antibiotic, co-trimoxazole, cures it."
+    },
+    "Adenovirus diarrhoea": {
+      "d": "Adenoviruses were found in adenoid tissue in 1953; two of their types infect the gut.",
+      "c": "Diarrhoea in young children that can last a week or more.",
+      "w": "Worldwide, mostly in children under two.",
+      "p": "Wash hands and clean surfaces.",
+      "r": "Fluids; it clears by itself."
+    },
+    "Astrovirus diarrhoea": {
+      "d": "Seen under the electron microscope in 1975, and named for its star shape.",
+      "c": "Mild watery diarrhoea, mostly in young children and the elderly.",
+      "w": "Worldwide.",
+      "p": "Wash hands; eat safe food and drink safe water.",
+      "r": "Fluids; it clears in a few days."
+    },
+    "Pinworm": {
+      "d": "Known since ancient times; its eggs have been found in human remains thousands of years old.",
+      "c": "The females crawl out at night to lay eggs around the bottom, which itches.",
+      "w": "Worldwide; in many countries the commonest worm in children.",
+      "p": "Wash hands, keep nails short, wash bedding.",
+      "r": "One deworming tablet, repeated after two weeks, for the whole family."
+    },
+    "Hydatid disease": {
+      "d": "Hippocrates described livers filled with water, which were its cysts.",
+      "c": "Larvae grow into slowly swelling cysts in the liver and lungs over years.",
+      "w": "Where dogs live alongside sheep and cattle; caught from eggs in dog faeces.",
+      "p": "Deworm dogs, do not feed them raw offal, and wash hands.",
+      "r": "Surgery and antiparasitic drugs."
+    },
+    "Sheep liver fluke": {
+      "d": "The first fluke whose life cycle was worked out, through a snail, in the 1880s.",
+      "c": "Young flukes burrow through the liver to reach the bile ducts.",
+      "w": "Where sheep and cattle graze; from watercress and other plants grown in water.",
+      "p": "Do not eat raw watercress from fields where animals graze.",
+      "r": "Triclabendazole kills them."
+    },
+    "Lung fluke": {
+      "d": "Found in a human lung in Taiwan in 1879.",
+      "c": "Lives in the lungs; the cough brings up blood and can be mistaken for tuberculosis.",
+      "w": "Asia, Africa and the Americas, India's north east among them; from raw crabs and crayfish.",
+      "p": "Cook crabs and crayfish well.",
+      "r": "Praziquantel kills them."
+    },
+    "Anisakiasis": {
+      "d": "Recognised in the Netherlands in 1960, from lightly salted herring.",
+      "c": "Larvae burrow into the stomach wall within hours, causing sharp pain.",
+      "w": "Where raw or lightly cooked sea fish is eaten, as in sushi.",
+      "p": "Cook fish, or freeze it first, which kills the larvae.",
+      "r": "Doctors pull the larva out with a camera tube passed down the throat."
+    },
+    "Strongyloidiasis": {
+      "d": "Found in French soldiers in Vietnam in 1876.",
+      "c": "It can reinfect the same person for decades, and grow out of control in a weakened body.",
+      "w": "Warm, damp places; larvae in the soil burrow through bare skin.",
+      "p": "Wear shoes; use toilets.",
+      "r": "Ivermectin kills it."
+    },
+    "Fish tapeworm": {
+      "d": "The longest tapeworm of people; it can grow over 10 metres.",
+      "c": "Lives in the gut and can take the body's vitamin B12, causing anaemia.",
+      "w": "Where raw freshwater fish is eaten, around lakes in cooler countries.",
+      "p": "Cook fish, or deep freeze it first.",
+      "r": "Praziquantel kills it."
+    },
+    "Rat lungworm meningitis": {
+      "d": "Found in rats in Canton, China, in 1935, and first seen in a person in 1945.",
+      "c": "Larvae wander into the brain and cause meningitis.",
+      "w": "Asia and the Pacific; from raw snails and slugs, or vegetables they have crawled on.",
+      "p": "Do not eat raw snails; wash vegetables.",
+      "r": "Medicines to ease the swelling; the larvae usually die by themselves."
+    },
+    "Brain-eating amoeba": {
+      "d": "First described in Australia in 1965, by Malcolm Fowler.",
+      "c": "Swims up the nose to the brain; it kills almost everyone it infects.",
+      "w": "Warm fresh water worldwide: lakes, hot springs, poorly kept pools.",
+      "p": "Keep your head above warm fresh water or use a nose clip; rinse your nose only with boiled or sterile water.",
+      "r": "Very few have survived, with a mix of medicines started early."
+    },
+    "Balantidiasis": {
+      "d": "The largest single celled parasite of people, described in 1857.",
+      "c": "Diarrhoea, and sometimes ulcers in the colon.",
+      "w": "Where people live close to pigs.",
+      "p": "Drink clean water; keep pig dung away from food and water.",
+      "r": "An antibiotic, tetracycline, cures it."
+    },
+    "Giant intestinal fluke": {
+      "d": "The largest fluke of people, up to 7.5 cm long, first described in 1843.",
+      "c": "Clings to the gut wall; heavy infections cause pain and swelling.",
+      "w": "South and South East Asia, India included; from water plants such as water chestnut.",
+      "p": "Peel or boil water plants before eating them.",
+      "r": "Praziquantel kills it."
+    },
+    "Rocky Mountain spotted fever": {
+      "d": "Howard Ricketts showed in 1906 that a tick carries it; the Rickettsia bacteria are named after him.",
+      "c": "High fever, headache and a spotted rash that starts on the wrists and ankles. The bacteria live inside the cells lining the blood vessels, which leak.",
+      "w": "The Americas; from dog ticks and wood ticks.",
+      "p": "Check the skin for ticks after being outdoors, and pull one off with tweezers as soon as it is found.",
+      "r": "The antibiotic doxycycline, started early, even in children. Waiting for a test can cost a life."
+    },
+    "Indian tick typhus": {
+      "d": "A spotted fever caused by Rickettsia conorii, described in Tunisia in 1910.",
+      "c": "Fever, a rash and often a small black scab where the tick bit, called an eschar.",
+      "w": "India, around the Mediterranean and in Africa; from dog ticks.",
+      "p": "Keep ticks off dogs and check for ticks after being in grass or bushes.",
+      "r": "The antibiotic doxycycline."
+    },
+    "Ehrlichiosis": {
+      "d": "First found in dogs in 1935, and in people only in 1986.",
+      "c": "Fever, aches and tiredness. The bacteria live inside white blood cells, so blood counts drop.",
+      "w": "Mostly the United States; from the lone star tick.",
+      "p": "Check for ticks after being outdoors and remove them quickly.",
+      "r": "The antibiotic doxycycline."
+    },
+    "Anaplasmosis": {
+      "d": "Found in people in 1994, in Minnesota and Wisconsin.",
+      "c": "Fever, chills and aches. The bacteria grow inside neutrophils, the white cells that should fight them.",
+      "w": "North America, Europe and Asia; from the same ticks that carry Lyme disease.",
+      "p": "Avoid tick bites and remove ticks quickly.",
+      "r": "The antibiotic doxycycline."
+    },
+    "Babesiosis": {
+      "d": "A tiny parasite found by Victor Babeș in cattle's blood in 1888; first seen in a person in 1957.",
+      "c": "It hides inside red blood cells and bursts them, like malaria: fever, tiredness and dark urine.",
+      "w": "The north-east United States and Europe; from ticks, and rarely from blood transfusions.",
+      "p": "Avoid tick bites; blood banks test donors where it is common.",
+      "r": "Two medicines together, usually atovaquone and azithromycin. It is worst for people with no spleen."
+    },
+    "Tick-borne encephalitis": {
+      "d": "Described in the far east of Russia in the 1930s.",
+      "c": "A flu-like illness, then for some a second fever with swelling of the brain and its coverings.",
+      "w": "Forests from central Europe to Japan; from ticks, and from raw milk of infected goats.",
+      "p": "A vaccine; avoid tick bites; drink pasteurised milk.",
+      "r": "No drug kills the virus; hospital care."
+    },
+    "Tick-borne relapsing fever": {
+      "d": "Spiral bacteria, Borrelia, like those of Lyme disease, carried by soft ticks.",
+      "c": "Fever for a few days, then gone, then back again, several times. Each time the bacteria change their coat, so the antibodies made last time miss.",
+      "w": "Africa, Asia, the Mediterranean and the western Americas; from soft ticks that bite at night, often in old huts and cabins.",
+      "p": "Keep huts free of rodents and ticks; sleep off the floor.",
+      "r": "Antibiotics such as doxycycline."
+    },
+    "Tularemia": {
+      "d": "Named after Tulare County in California, where it was found in ground squirrels in 1911.",
+      "c": "An ulcer where the tick bit and swollen lymph nodes nearby; breathed in, a pneumonia.",
+      "w": "The northern half of the world; from ticks and deer flies, and from handling sick rabbits.",
+      "p": "Avoid tick bites; wear gloves to handle wild rabbits and hares.",
+      "r": "Antibiotics such as streptomycin or gentamicin."
+    },
+    "Powassan virus disease": {
+      "d": "Named after Powassan in Canada, where a boy died of it in 1958.",
+      "c": "Fever, then often swelling of the brain. A tick can pass it on within minutes of starting to feed.",
+      "w": "North America and far-eastern Russia; from deer ticks and others.",
+      "p": "Avoid tick bites.",
+      "r": "No drug and no vaccine; hospital care."
+    },
+    "Eastern equine encephalitis": {
+      "d": "Found in horses in Massachusetts in 1831; the virus was isolated in 1933.",
+      "c": "Fever and headache, then sudden swelling of the brain. About a third of people who get the brain illness die.",
+      "w": "The eastern United States, the Caribbean and South America; from mosquitoes that bite birds and then people.",
+      "p": "Avoid mosquito bites, especially at dusk; horses can be vaccinated.",
+      "r": "No drug; hospital care."
+    },
+    "St. Louis encephalitis": {
+      "d": "Named after an outbreak in St. Louis in 1933.",
+      "c": "Most people have no illness; older people may get fever and swelling of the brain.",
+      "w": "The Americas; from mosquitoes that also bite birds.",
+      "p": "Avoid mosquito bites.",
+      "r": "No drug; hospital care."
+    },
+    "La Crosse encephalitis": {
+      "d": "Named after La Crosse in Wisconsin, where a girl died of it in 1960.",
+      "c": "Fever and headache; in children it can bring seizures.",
+      "w": "The eastern United States; from a mosquito that breeds in tree holes and old tyres.",
+      "p": "Empty water from old tyres and containers; avoid mosquito bites.",
+      "r": "No drug; hospital care. Most children recover."
+    },
+    "Ross River fever": {
+      "d": "Named after the Ross River in Queensland, where the virus was found in mosquitoes in 1959.",
+      "c": "Painful, swollen joints, a rash and tiredness that can last for months.",
+      "w": "Australia and the Pacific islands; from mosquitoes.",
+      "p": "Avoid mosquito bites.",
+      "r": "Rest and pain relief; no drug kills the virus."
+    },
+    "Mayaro fever": {
+      "d": "A cousin of the chikungunya virus, found in Trinidad in 1954.",
+      "c": "Fever and painful joints, like chikungunya, that can last for months.",
+      "w": "The Amazon and the Caribbean; from forest mosquitoes.",
+      "p": "Avoid mosquito bites.",
+      "r": "Rest and pain relief; no drug kills the virus."
+    },
+    "Cutaneous leishmaniasis": {
+      "d": "The same family of parasite as kala-azar, found in 1903; old names include the Delhi boil and the Baghdad boil.",
+      "c": "A sore where the sandfly bit, which grows into an open ulcer and heals over months, leaving a scar. The parasite lives inside macrophages.",
+      "w": "South Asia, the Middle East, Africa and Latin America; from sandflies.",
+      "p": "Bed nets and insect repellent; sandflies bite at night.",
+      "r": "Many sores heal by themselves; others are treated with medicines injected into the sore or given by mouth."
+    },
+    "Sandfly fever": {
+      "d": "Known to soldiers around the Mediterranean as the three-day fever; the viruses were found in the 1940s.",
+      "c": "A sudden fever for about three days; one kind, the Toscana virus, can swell the coverings of the brain.",
+      "w": "Around the Mediterranean, the Middle East and South Asia; from sandflies.",
+      "p": "Bed nets and insect repellent.",
+      "r": "Rest; it goes by itself."
+    },
+    "Murine typhus": {
+      "d": "A Rickettsia carried by rat fleas, told apart from epidemic typhus in the 1920s.",
+      "c": "Fever, headache and a rash, milder than epidemic typhus.",
+      "w": "Warm ports and cities worldwide, India among them; from the droppings of fleas on rats.",
+      "p": "Control rats and their fleas.",
+      "r": "The antibiotic doxycycline."
+    },
+    "Trench fever": {
+      "d": "Hundreds of thousands of soldiers in the trenches of the First World War caught it from body lice.",
+      "c": "A fever that comes back every five days, and pain in the shins. Years later it can infect the heart's valves.",
+      "w": "Today among people who are homeless, where body lice spread; from the lice's droppings rubbed into a bite.",
+      "p": "Clean clothes and washing, which get rid of body lice.",
+      "r": "Antibiotics such as doxycycline."
+    },
+    "Loiasis": {
+      "d": "Called the African eye worm: an adult worm can be seen crawling across the white of the eye.",
+      "c": "Itchy swellings that come and go under the skin as the worm moves, and sometimes the worm in the eye.",
+      "w": "The rainforests of West and Central Africa; from deer flies that bite in the day.",
+      "p": "Long sleeves and repellent; a weekly medicine for those who stay long.",
+      "r": "Medicines that kill the worms, given with care; a worm in the eye can be taken out."
+    },
+    "Oropouche fever": {
+      "d": "Found in Trinidad in 1955 and named after the Oropouche River.",
+      "c": "Fever, headache and aches; it often comes back a week or two later, and rarely swells the coverings of the brain.",
+      "w": "The Amazon, Central America and the Caribbean; from tiny biting midges.",
+      "p": "Repellent and fine nets; midges pass through ordinary mosquito nets.",
+      "r": "Rest; no drug kills the virus."
     }
   },
   "DZSTATS": {
@@ -1114,6 +1400,46 @@
     "Mycetoma": [1, 3, 1, 3, "Rare"],
     "Group B strep sepsis": [2, 5, 3, 2, "Common"],
     "Neonatal herpes": [2, 5, 1, 4, "Rare"],
-    "Newborn eye infection": [2, 4, 2, 1, "Common"]
+    "Newborn eye infection": [2, 4, 2, 1, "Common"],
+    "Salmonella food poisoning": [3, 2, 4, 3, "Common"],
+    "Campylobacter": [4, 2, 4, 3, "Common"],
+    "Yersiniosis": [2, 2, 3, 3, "Rare"],
+    "Seafood poisoning (Vibrio)": [2, 2, 4, 2, "Common"],
+    "C. difficile colitis": [3, 4, 3, 4, "Rare"],
+    "Cryptosporidiosis": [4, 2, 3, 4, "Common"],
+    "Cyclosporiasis": [2, 2, 2, 3, "Rare"],
+    "Adenovirus diarrhoea": [4, 2, 3, 2, "Common"],
+    "Astrovirus diarrhoea": [4, 1, 4, 2, "Common"],
+    "Pinworm": [5, 1, 2, 2, "Common"],
+    "Hydatid disease": [2, 4, 1, 5, "Rare"],
+    "Sheep liver fluke": [2, 3, 1, 4, "Rare"],
+    "Lung fluke": [2, 3, 1, 4, "Rare"],
+    "Anisakiasis": [1, 2, 4, 2, "Rare"],
+    "Strongyloidiasis": [3, 3, 2, 5, "Rare"],
+    "Fish tapeworm": [2, 2, 1, 4, "Rare"],
+    "Rat lungworm meningitis": [1, 4, 2, 3, "Rare"],
+    "Brain-eating amoeba": [1, 5, 5, 3, "Legendary"],
+    "Balantidiasis": [1, 2, 2, 2, "Rare"],
+    "Giant intestinal fluke": [2, 2, 1, 3, "Rare"],
+    "Rocky Mountain spotted fever": [1, 5, 4, 3, "Rare"],
+    "Indian tick typhus": [1, 3, 3, 3, "Common"],
+    "Ehrlichiosis": [1, 3, 3, 4, "Rare"],
+    "Anaplasmosis": [1, 3, 3, 4, "Rare"],
+    "Babesiosis": [1, 3, 3, 4, "Rare"],
+    "Tick-borne encephalitis": [1, 4, 3, 3, "Rare"],
+    "Tick-borne relapsing fever": [1, 3, 4, 4, "Rare"],
+    "Tularemia": [1, 4, 3, 3, "Rare"],
+    "Powassan virus disease": [1, 5, 4, 2, "Rare"],
+    "Eastern equine encephalitis": [1, 5, 4, 2, "Rare"],
+    "St. Louis encephalitis": [1, 3, 3, 2, "Rare"],
+    "La Crosse encephalitis": [1, 3, 3, 2, "Rare"],
+    "Ross River fever": [2, 2, 3, 2, "Common"],
+    "Mayaro fever": [2, 2, 3, 2, "Rare"],
+    "Cutaneous leishmaniasis": [2, 2, 2, 4, "Common"],
+    "Sandfly fever": [2, 2, 4, 2, "Common"],
+    "Murine typhus": [1, 3, 3, 3, "Common"],
+    "Trench fever": [2, 2, 3, 4, "Rare"],
+    "Loiasis": [1, 2, 1, 4, "Rare"],
+    "Oropouche fever": [2, 2, 4, 2, "Common"]
   }
 }

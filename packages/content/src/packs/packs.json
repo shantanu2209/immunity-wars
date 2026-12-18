@@ -394,6 +394,82 @@
         "medicines": [],
         "mechanics": ["weakened"]
       }
+    },
+    {
+      "id": "food",
+      "access": "free",
+      "rules": "4.3.0",
+      "needs": ["core", "gut"],
+      "brings": {
+        "diseases": [
+          "Salmonella food poisoning",
+          "Campylobacter",
+          "Yersiniosis",
+          "Seafood poisoning (Vibrio)",
+          "C. difficile colitis",
+          "Cryptosporidiosis",
+          "Cyclosporiasis",
+          "Adenovirus diarrhoea",
+          "Astrovirus diarrhoea",
+          "Pinworm",
+          "Hydatid disease",
+          "Sheep liver fluke",
+          "Lung fluke",
+          "Anisakiasis",
+          "Strongyloidiasis",
+          "Fish tapeworm",
+          "Rat lungworm meningitis",
+          "Brain-eating amoeba",
+          "Balantidiasis",
+          "Giant intestinal fluke"
+        ],
+        "cells": [],
+        "organs": [],
+        "routes": [],
+        "classes": [],
+        "events": [],
+        "rareEvents": [],
+        "medicines": [],
+        "mechanics": []
+      }
+    },
+    {
+      "id": "bites",
+      "access": "free",
+      "rules": "4.3.0",
+      "needs": ["core", "skin", "eyes", "bones"],
+      "brings": {
+        "diseases": [
+          "Rocky Mountain spotted fever",
+          "Indian tick typhus",
+          "Ehrlichiosis",
+          "Anaplasmosis",
+          "Babesiosis",
+          "Tick-borne encephalitis",
+          "Tick-borne relapsing fever",
+          "Tularemia",
+          "Powassan virus disease",
+          "Eastern equine encephalitis",
+          "St. Louis encephalitis",
+          "La Crosse encephalitis",
+          "Ross River fever",
+          "Mayaro fever",
+          "Cutaneous leishmaniasis",
+          "Sandfly fever",
+          "Murine typhus",
+          "Trench fever",
+          "Loiasis",
+          "Oropouche fever"
+        ],
+        "cells": [],
+        "organs": [],
+        "routes": [],
+        "classes": [],
+        "events": [],
+        "rareEvents": [],
+        "medicines": [],
+        "mechanics": []
+      }
     }
   ]
 }
