@@ -65,8 +65,9 @@ describe('#13 FIXED: the antibody pool no longer depends on the novel flag survi
     // which added three cards of the bones and joints; 132 since queue Q30 (the same day), which
     // added three cards a newborn catches from its mother; 152 since queue Q32 (the same day), which
     // added the twenty cards of the food and water pack; 172 since queue Q33 (the same day), which
-    // added the twenty cards of the ticks and mosquitoes pack.
-    expect(Object.keys(content.FAMILY)).toHaveLength(172);
+    // added the twenty cards of the ticks and mosquitoes pack; 231 since queues Q34 to Q36 (the
+    // same day), which added the breathing, skin and touch, and haemorrhagic fevers packs.
+    expect(Object.keys(content.FAMILY)).toHaveLength(231);
   });
 
   it('every OTHER card is unaffected — the deviation is one card wide', () => {

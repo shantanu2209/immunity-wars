@@ -60,7 +60,16 @@
     "Cryptosporidiosis": "It can survive for days in properly chlorinated pool water.",
     "Brain-eating amoeba": "It does not spread from person to person, and drinking water cannot give it to you.",
     "Rocky Mountain spotted fever": "Before antibiotics about one in four people who caught it died.",
-    "Tick-borne relapsing fever": "Each relapse is a new coat: the same trick the sleeping sickness parasite plays."
+    "Tick-borne relapsing fever": "Each relapse is a new coat: the same trick the sleeping sickness parasite plays.",
+    "Bird flu (H5N1)": "Since 2024 it has spread among dairy cows in the United States, which scientists are watching closely.",
+    "SARS": "It is a cousin of the virus that causes COVID-19.",
+    "Hib disease": "Its name is a mistake that stuck: the flu is caused by a virus, found in 1933.",
+    "Hendra virus": "It is a close cousin of the Nipah virus.",
+    "Mpox": "The WHO renamed it from monkeypox in 2022. Its main animal hosts are thought to be rodents, not monkeys.",
+    "Yaws": "In 2016 India became the first country the WHO declared free of yaws.",
+    "Lassa fever": "About a third of the people who survive it lose some of their hearing.",
+    "Marburg virus disease": "It is a cousin of Ebola.",
+    "Crimean-Congo haemorrhagic fever": "In India it was first found in Gujarat in 2011."
   },
   "DZINFO": {
     "Influenza": {
@@ -1266,6 +1275,419 @@
       "w": "The Amazon, Central America and the Caribbean; from tiny biting midges.",
       "p": "Repellent and fine nets; midges pass through ordinary mosquito nets.",
       "r": "Rest; no drug kills the virus."
+    },
+    "Croup": {
+      "d": "The parainfluenza viruses behind most croup were found in the late 1950s.",
+      "c": "A barking cough and a harsh sound when breathing in, as the windpipe below the voice box swells. Mostly in children under five.",
+      "w": "Everywhere; spread by coughs and sneezes, most in autumn and winter.",
+      "p": "Wash hands and keep sick children home. There is no vaccine.",
+      "r": "A dose of steroid medicine brings the swelling down; most children are better in a few days."
+    },
+    "Bird flu (H5N1)": {
+      "d": "Found in geese in China in 1996; it first killed people in Hong Kong in 1997.",
+      "c": "A severe pneumonia. So far it rarely passes from one person to another.",
+      "w": "Wherever infected wild birds and poultry are; caught by close contact with sick birds.",
+      "p": "Keep away from sick or dead birds, and cook poultry and eggs well.",
+      "r": "Antiviral medicines such as oseltamivir, given early, and hospital care."
+    },
+    "SARS": {
+      "d": "Appeared in southern China in 2002; Carlo Urbani, the doctor who raised the alarm, died of it.",
+      "c": "Fever, then a pneumonia that put many in hospital; about one in ten people who caught it died.",
+      "w": "It reached about 30 countries in 2003 and was stopped that year; there has been none since 2004.",
+      "p": "It was stopped by finding cases, isolating them and tracing the people they had met. There is no vaccine.",
+      "r": "Hospital care; no drug was shown to kill the virus."
+    },
+    "Hantavirus pulmonary syndrome": {
+      "d": "Found in 1993 in the Four Corners region of the United States, after young, healthy people died suddenly.",
+      "c": "Fever and aches, then the lungs fill with fluid and the heart weakens. More than a third of people who get it die.",
+      "w": "The Americas; from breathing in dust from the droppings of wild mice and rats.",
+      "p": "Keep rodents out of homes; wet droppings with disinfectant before cleaning, and never sweep them dry.",
+      "r": "Intensive care; no drug kills the virus."
+    },
+    "Psittacosis": {
+      "d": "Also called parrot fever; in 1929 and 1930 imported parrots spread it to several countries.",
+      "c": "Fever, headache and a dry cough, sometimes a pneumonia. The bacteria live inside cells.",
+      "w": "Worldwide; from breathing in dust from the droppings of infected parrots, pigeons and poultry.",
+      "p": "Keep bird cages clean, and buy birds that a vet has checked.",
+      "r": "The antibiotic doxycycline."
+    },
+    "Hib disease": {
+      "d": "Named Haemophilus influenzae because in 1892 it was wrongly thought to cause the flu.",
+      "c": "Meningitis, pneumonia, and a swollen epiglottis that can block a young child's airway.",
+      "w": "Everywhere; spread by coughs and sneezes, mostly to children under five.",
+      "p": "The Hib vaccine for babies, which has made it rare where it is used. In India it is part of the pentavalent vaccine.",
+      "r": "Antibiotics, in hospital."
+    },
+    "Valley fever": {
+      "d": "Coccidioides, a fungus of desert soil, named after the San Joaquin Valley in California, where it was common.",
+      "c": "Most people have a cough like the flu; a few get a long lung illness, or it spreads to the skin, bones or brain.",
+      "w": "Dry soils of the south-western United States, Mexico and parts of Central and South America; from breathing in dust.",
+      "p": "Stay indoors in dust storms, and wet the soil before digging.",
+      "r": "Most get better alone; antifungal medicines such as fluconazole for the rest."
+    },
+    "Blastomycosis": {
+      "d": "A fungus of damp soil and rotting wood, described by Thomas Gilchrist in 1894.",
+      "c": "A cough and fever like pneumonia; it can spread to the skin, where it makes crusted sores.",
+      "w": "Near the Great Lakes and the Mississippi and Ohio rivers of North America; from breathing in spores from soil.",
+      "p": "No simple way to avoid it where it lives; know the signs.",
+      "r": "Antifungal medicines such as itraconazole."
+    },
+    "Enterovirus D68": {
+      "d": "First found in California in 1962; a large outbreak in 2014 put many children in hospital.",
+      "c": "A cold that can turn into wheezing and trouble breathing, worst in children with asthma. Rarely, a sudden weakness of an arm or a leg.",
+      "w": "Everywhere; spread by coughs and sneezes, mostly in late summer and autumn.",
+      "p": "Wash hands, cover coughs, and keep sick children home.",
+      "r": "Care for the breathing; no drug kills the virus."
+    },
+    "Scarlet fever": {
+      "d": "Caused by the same Streptococcus bacteria as strep throat, making a toxin that gives the rash.",
+      "c": "A sore throat, fever, a red rash that feels like sandpaper, and a bright red tongue.",
+      "w": "Everywhere, mostly in children aged 5 to 15; spread by coughs, sneezes and shared cups.",
+      "p": "Wash hands and do not share cups; children stay home until a day after antibiotics start.",
+      "r": "Antibiotics such as penicillin, which also prevent rheumatic fever, which can harm the heart."
+    },
+    "Glanders": {
+      "d": "A disease of horses known since ancient Greece; the bacteria were found in 1882.",
+      "c": "Fever and pneumonia, or sores where it got in through the skin; without treatment it is often deadly.",
+      "w": "Gone from most of the world; still in horses, mules and donkeys in parts of Asia, the Middle East, Africa and South America.",
+      "p": "Testing horses and putting down sick ones; there is no vaccine.",
+      "r": "Long courses of antibiotics."
+    },
+    "Lymphocytic choriomeningitis": {
+      "d": "One of the first viruses found to cause meningitis, in 1933.",
+      "c": "An illness like the flu, then for some a swelling of the coverings of the brain. In pregnancy it can harm the baby.",
+      "w": "Worldwide; from house mice, by breathing in dust from their droppings or urine.",
+      "p": "Keep mice out of the home, and clean droppings wet, never by sweeping.",
+      "r": "Hospital care; most people recover."
+    },
+    "Roseola": {
+      "d": "Caused by human herpesvirus 6, found in 1986; most children have had it by the age of two.",
+      "c": "Three days of high fever, then a pink rash as the fever goes. The fever can bring a seizure.",
+      "w": "Everywhere; from the saliva of people who carry the virus without being ill.",
+      "p": "Wash hands; nearly every child catches it, and it is usually mild.",
+      "r": "Rest, drinks and medicine for the fever."
+    },
+    "Hendra virus": {
+      "d": "Found in 1994 in Hendra, a suburb of Brisbane, after horses and their trainer died.",
+      "c": "Fever and a cough, then pneumonia or swelling of the brain. More than half the people who have caught it died.",
+      "w": "Australia; fruit bats pass it to horses, and sick horses to people.",
+      "p": "A vaccine for horses, and protective clothing when caring for a sick horse.",
+      "r": "Hospital care; no drug kills the virus."
+    },
+    "Paracoccidioidomycosis": {
+      "d": "Described by Adolfo Lutz in Brazil in 1908.",
+      "c": "Slow damage to the lungs, and sores in the mouth and on the skin, often years after the fungus was breathed in.",
+      "w": "Latin America, most in Brazil; caught by farm workers from breathing in soil dust.",
+      "p": "No simple prevention; not smoking lowers the risk of the lung disease.",
+      "r": "Antifungal medicines such as itraconazole, for months."
+    },
+    "Pontiac fever": {
+      "d": "Named after Pontiac in Michigan, where in 1968 it made 144 people at a health department ill.",
+      "c": "Fever, aches and headache for a few days, with no pneumonia. It is the mild illness of the Legionnaires' bacteria.",
+      "w": "Worldwide; from breathing in fine water droplets from hot tubs, cooling towers and showers.",
+      "p": "Clean and look after water systems.",
+      "r": "It goes by itself in a few days."
+    },
+    "Adenovirus pneumonia": {
+      "d": "Adenoviruses were found in 1953 in tissue from children's adenoids, which gave them their name.",
+      "c": "Sore throat, fever and a cough, sometimes red eyes, and in some children a pneumonia.",
+      "w": "Everywhere; spread by coughs, by touch, and in swimming pools that are not kept clean.",
+      "p": "Wash hands and keep pools properly cleaned. The United States army vaccinates its recruits.",
+      "r": "Most get better alone; care for the breathing."
+    },
+    "Parechovirus infection": {
+      "d": "Parechoviruses were first found in 1956, and counted as echoviruses until 1999.",
+      "c": "In babies under three months, fever, fussiness and sometimes swelling of the brain; older children have a cold or no illness.",
+      "w": "Everywhere; spread by coughs and from stools, most in summer.",
+      "p": "Wash hands, especially around newborn babies.",
+      "r": "Hospital care; no drug kills the virus."
+    },
+    "Meningococcal septicaemia": {
+      "d": "The same bacterium as meningococcal meningitis, Neisseria meningitidis, found in 1887.",
+      "c": "The bacteria multiply in the blood: fever, then a rash of dark spots that do not fade when pressed, and shock within hours.",
+      "w": "Everywhere, most in the meningitis belt of Africa; spread by close contact with the saliva of people who carry it.",
+      "p": "Meningococcal vaccines, and antibiotics for people who were close to a case.",
+      "r": "Antibiotics and intensive care at once; every hour counts."
+    },
+    "C. pneumoniae infection": {
+      "d": "First taken from a child's eye in Taiwan in 1965, and named as its own kind of bacterium in 1989.",
+      "c": "A sore throat, a long dry cough and sometimes a mild pneumonia. It lives inside cells, so many antibiotics miss it.",
+      "w": "Everywhere; spread by coughs. Most adults have had it at some time.",
+      "p": "Wash hands and cover coughs.",
+      "r": "Antibiotics that work inside cells, such as azithromycin or doxycycline."
+    },
+    "Mpox": {
+      "d": "First seen in laboratory monkeys in Denmark in 1958; the first human case was a child in the Democratic Republic of the Congo in 1970.",
+      "c": "Fever and swollen lymph nodes, then a rash that turns into firm blisters and scabs.",
+      "w": "Central and West Africa, and since 2022 many other countries; caught by close skin contact and from infected animals.",
+      "p": "A vaccine first made against smallpox, given to people at high risk.",
+      "r": "Most people get better in two to four weeks; antivirals are used for severe cases."
+    },
+    "Sporotrichosis": {
+      "d": "Described by Benjamin Schenck in Baltimore in 1898.",
+      "c": "A painless bump where a thorn or splinter went in, then a line of sores up the arm.",
+      "w": "Worldwide in soil and plants, so it is called rose gardener's disease. In Brazil infected cats spread it by scratches.",
+      "p": "Wear gloves when gardening with roses, moss or hay.",
+      "r": "The antifungal itraconazole, for months."
+    },
+    "Chromoblastomycosis": {
+      "d": "First described in Brazil by Alexandre Pedroso in 1911.",
+      "c": "Slow, warty, crusted growths on the feet or legs that spread over years.",
+      "w": "Tropical countries, India included; fungi in soil and wood enter through small cuts, mostly in barefoot farm workers.",
+      "p": "Wear shoes and protect the skin when working outdoors.",
+      "r": "Antifungals such as itraconazole for a long time; small patches are cut out or frozen."
+    },
+    "Yaws": {
+      "d": "Caused by a close cousin of the bacterium of syphilis, Treponema pallidum pertenue.",
+      "c": "Sores on the skin and later damage to bones, mostly in children.",
+      "w": "Warm, humid places in Africa, Asia and the Pacific; spread when skin touches an open sore.",
+      "p": "Treating whole communities with one dose of an antibiotic, and washing with soap and water.",
+      "r": "A single dose of the antibiotic azithromycin."
+    },
+    "Buruli ulcer": {
+      "d": "First described in Australia in 1948, and named after Buruli in Uganda, where many cases were seen in the 1960s.",
+      "c": "A painless lump that becomes a large, deep ulcer, because the bacteria release a toxin that kills skin.",
+      "w": "West and Central Africa and Australia, near wetlands; how it is caught is not fully known.",
+      "p": "There is no vaccine; finding and treating it early stops the damage.",
+      "r": "Eight weeks of antibiotics such as rifampicin and clarithromycin."
+    },
+    "Erysipelas": {
+      "d": "Known since ancient times; Hippocrates wrote about it.",
+      "c": "A bright red, raised, hot patch of skin with a sharp edge, often on a leg or the face, with fever.",
+      "w": "Everywhere; streptococcus bacteria enter through small breaks in the skin.",
+      "p": "Look after cuts and cracked skin, and treat athlete's foot.",
+      "r": "Antibiotics such as penicillin."
+    },
+    "Necrotising fasciitis": {
+      "d": "Described in soldiers in the American Civil War, and given its name in 1952.",
+      "c": "Pain far worse than the wound looks, then tissue under the skin dies fast, and shock follows.",
+      "w": "Everywhere but rare; streptococcus and other bacteria enter through a wound.",
+      "p": "Clean and cover wounds, and see a doctor quickly for pain that keeps getting worse.",
+      "r": "Emergency surgery to remove dead tissue, with antibiotics; every hour counts."
+    },
+    "Staphylococcal scalded skin syndrome": {
+      "d": "Described in babies by the doctor Gottfried Ritter von Rittershain in Prague in 1878.",
+      "c": "Fever, then the skin turns red and its top layer peels off in sheets, as if scalded, because of a bacterial toxin.",
+      "w": "Everywhere, mostly in babies and young children; caused by Staphylococcus aureus.",
+      "p": "Hand washing in nurseries, and treating skin infections early.",
+      "r": "Antibiotics in hospital and care like that for a burn; the skin heals without scars."
+    },
+    "Orf": {
+      "d": "A disease of sheep and goats known for centuries; its virus is a poxvirus.",
+      "c": "A firm, sometimes painful lump on a finger or hand that heals by itself.",
+      "w": "Wherever sheep and goats are kept; caught by touching the sores on their mouths.",
+      "p": "Wear gloves when handling lambs, kids and the mouths of sheep and goats.",
+      "r": "It heals by itself in about six weeks."
+    },
+    "Common warts": {
+      "d": "Caused by human papillomaviruses; in 1907 Giuseppe Ciuffo showed warts were passed on by something smaller than bacteria.",
+      "c": "Small, rough, harmless bumps on the skin, often on hands and feet.",
+      "w": "Everywhere; caught by touch, and from wet floors around pools.",
+      "p": "Do not share towels, and wear sandals in shared showers.",
+      "r": "Many go away by themselves; others are frozen or treated with salicylic acid."
+    },
+    "Herpetic whitlow": {
+      "d": "Caused by the herpes simplex virus, the same virus as cold sores.",
+      "c": "A painful, swollen fingertip with small blisters.",
+      "w": "Everywhere; caught when a finger touches a cold sore, so it is seen in children who suck their fingers and in health workers.",
+      "p": "Do not touch cold sores, and wear gloves when caring for patients.",
+      "r": "It heals by itself in two to three weeks; antivirals such as aciclovir help if given early. It must not be cut open."
+    },
+    "Cat-scratch disease": {
+      "d": "Its bacterium, Bartonella henselae, was identified in the early 1990s.",
+      "c": "A small bump where a cat scratched, then swollen, tender lymph nodes and fever.",
+      "w": "Everywhere; kittens carry the bacteria, and fleas spread them between cats.",
+      "p": "Wash scratches and bites, keep cats free of fleas, and do not let cats lick open wounds.",
+      "r": "Most people get better by themselves; antibiotics such as azithromycin help."
+    },
+    "Rat-bite fever": {
+      "d": "Two bacteria cause it: Streptobacillus moniliformis, and Spirillum minus, whose form is called sodoku in Japan.",
+      "c": "Fever, a rash and painful, swollen joints, a few days after a rat bite or scratch.",
+      "w": "Everywhere rats live; also from food or water soiled by rats.",
+      "p": "Keep rats away, wear gloves when handling pet rats, and wash any bite.",
+      "r": "Antibiotics such as penicillin."
+    },
+    "Erysipeloid": {
+      "d": "Its bacterium, Erysipelothrix, was found by Robert Koch in 1876; it also causes a disease of pigs.",
+      "c": "A painful, purple-red swelling on a finger or hand that spreads slowly.",
+      "w": "Worldwide; in people who handle fish, meat or poultry, through small cuts.",
+      "p": "Wear gloves when handling raw fish and meat.",
+      "r": "The antibiotic penicillin."
+    },
+    "Fish tank granuloma": {
+      "d": "Caused by Mycobacterium marinum, first found in dead fish at an aquarium in Philadelphia in 1926.",
+      "c": "A slow bump or sore on a hand or finger, sometimes with more bumps up the arm.",
+      "w": "Worldwide; from fish tanks, pools and fish, through cuts. It is a cousin of the tuberculosis bacterium.",
+      "p": "Wear gloves when cleaning a fish tank.",
+      "r": "Months of antibiotics such as clarithromycin."
+    },
+    "Cutaneous larva migrans": {
+      "d": "Described in 1874 and called creeping eruption; the larvae of dog and cat hookworms cause it.",
+      "c": "An itchy, wavy red line that moves a little each day, as a larva wanders under the skin.",
+      "w": "Warm sandy beaches and soil where dogs and cats have left their droppings; the larvae enter bare skin.",
+      "p": "Wear shoes on beaches, sit on a towel, and deworm pets.",
+      "r": "Antiworm medicines such as albendazole or ivermectin."
+    },
+    "Hot tub folliculitis": {
+      "d": "Linked to the bacterium Pseudomonas aeruginosa in hot tubs in the 1970s.",
+      "c": "Itchy red bumps around hairs, mostly where a swimsuit sat, a day or two after a hot tub.",
+      "w": "Everywhere; from hot tubs and pools with too little chlorine.",
+      "p": "Keep hot tubs clean and properly chlorinated, and shower after using one.",
+      "r": "It goes away by itself in a week or two."
+    },
+    "Vibrio wound infection": {
+      "d": "Its bacterium, Vibrio vulnificus, was named in 1979.",
+      "c": "A wound swells, blisters and darkens fast; the bacteria can enter the blood and cause shock.",
+      "w": "Warm coastal seawater; through cuts, most dangerous for people with liver disease.",
+      "p": "Keep cuts out of warm seawater, and cover them.",
+      "r": "Antibiotics such as doxycycline, and surgery; it can kill within days."
+    },
+    "Toxic shock syndrome": {
+      "d": "Named in 1978; an outbreak around 1980 was linked to very absorbent tampons.",
+      "c": "Sudden high fever, a rash like sunburn and a dangerous fall in blood pressure, caused by a bacterial toxin.",
+      "w": "Everywhere but rare; from Staphylococcus aureus or streptococcus, after a wound, surgery, or a tampon left in too long.",
+      "p": "Change tampons often, and keep wounds clean.",
+      "r": "Hospital care, antibiotics, and removing the source of the infection."
+    },
+    "Pasteurella bite infection": {
+      "d": "Pasteurella is named after Louis Pasteur, who studied chicken cholera, which one kind causes.",
+      "c": "Within a day of a dog or cat bite, red, painful swelling; it can spread to joints and bone.",
+      "w": "Everywhere; it lives in the mouths of most cats and many dogs.",
+      "p": "Wash any bite at once with soap and water and see a doctor, above all for a cat bite.",
+      "r": "Antibiotics such as amoxicillin with clavulanate."
+    },
+    "Lassa fever": {
+      "d": "First found in 1969 in the town of Lassa in Nigeria, after two missionary nurses died.",
+      "c": "Most people have a mild fever; some bleed, swell and go into shock.",
+      "w": "West Africa; from food and homes soiled by the urine of multimammate rats, and from sick people's body fluids.",
+      "p": "Store food in containers rats cannot get into, and keep homes clean.",
+      "r": "The antiviral ribavirin, given early, and hospital care."
+    },
+    "Marburg virus disease": {
+      "d": "Found in 1967 in Marburg, Germany, when laboratory workers fell ill from monkeys brought from Uganda.",
+      "c": "Sudden fever, then vomiting, diarrhoea and bleeding; half or more of those who get it die.",
+      "w": "Africa; from Egyptian fruit bats in caves and mines, and from sick people's body fluids.",
+      "p": "Stay out of bat caves, and isolate patients with careful infection control.",
+      "r": "Hospital care; no approved medicine kills the virus."
+    },
+    "Crimean-Congo haemorrhagic fever": {
+      "d": "Described in Crimea in 1944; the same virus was found in the Congo in 1956.",
+      "c": "Sudden fever and aches, then bruising and bleeding.",
+      "w": "Africa, the Balkans, the Middle East and Asia; from tick bites and from the blood of slaughtered animals.",
+      "p": "Use tick repellent, and wear gloves when slaughtering animals.",
+      "r": "Hospital care; ribavirin is sometimes used."
+    },
+    "Rift Valley fever": {
+      "d": "Found in 1931 in sheep in the Rift Valley of Kenya.",
+      "c": "Most people have a mild fever; a few get eye damage, swelling of the brain, or bleeding.",
+      "w": "Africa and Arabia; from mosquito bites and from the blood of sick livestock.",
+      "p": "Vaccinate livestock, and avoid mosquito bites.",
+      "r": "Hospital care; no medicine kills the virus."
+    },
+    "Haemorrhagic fever with renal syndrome": {
+      "d": "Thousands of soldiers caught it in the Korean War; its virus, Hantaan, was found by Ho Wang Lee in 1976.",
+      "c": "Fever, then low blood pressure, kidney failure and small bleeds.",
+      "w": "East Asia and Europe; from breathing dust from the droppings of field mice.",
+      "p": "Keep rodents out of homes, and wet droppings before cleaning.",
+      "r": "Hospital care, sometimes dialysis; ribavirin given early helps."
+    },
+    "Nephropathia epidemica": {
+      "d": "A milder form of the same disease, described in Sweden in 1934 and caused by the Puumala virus.",
+      "c": "Fever, back pain and a short spell of weak kidneys; most people recover fully.",
+      "w": "Northern and Central Europe; from the droppings of bank voles.",
+      "p": "Avoid dust from vole droppings in sheds and cabins.",
+      "r": "Rest and hospital care; most recover within weeks."
+    },
+    "Seoul virus infection": {
+      "d": "Found in rats in Seoul, South Korea, in the early 1980s.",
+      "c": "Fever, then trouble with the kidneys and liver; milder than Hantaan.",
+      "w": "Worldwide, wherever brown rats live, pet rats included.",
+      "p": "Keep rats out of homes, and wash hands after handling pet rats.",
+      "r": "Hospital care."
+    },
+    "Omsk haemorrhagic fever": {
+      "d": "Described in Omsk, in Siberia, in the 1940s.",
+      "c": "Fever and bleeding, sometimes with lung trouble, and in some a second phase that affects the brain.",
+      "w": "Western Siberia; from tick bites and from muskrats.",
+      "p": "Avoid tick bites, and wear gloves when handling muskrats.",
+      "r": "Hospital care."
+    },
+    "Alkhurma haemorrhagic fever": {
+      "d": "Found in Saudi Arabia in 1995; it is a close cousin of Kyasanur forest disease.",
+      "c": "Fever, then bleeding, and in some swelling of the brain.",
+      "w": "Saudi Arabia and Egypt; from tick bites, the blood of sheep and goats, and raw camel milk.",
+      "p": "Avoid ticks, wear gloves with livestock, and drink only boiled milk.",
+      "r": "Hospital care."
+    },
+    "Argentine haemorrhagic fever": {
+      "d": "Described among farm workers in Argentina in 1955; its virus, Junín, was found in 1958.",
+      "c": "Fever and aches, then bleeding and trouble with the nerves.",
+      "w": "The farmland of Argentina; from breathing dust from the droppings of field mice.",
+      "p": "A vaccine given to farm workers in Argentina.",
+      "r": "Plasma from people who have recovered, given early."
+    },
+    "Bolivian haemorrhagic fever": {
+      "d": "Broke out in Bolivia in 1962; its virus is called Machupo.",
+      "c": "Fever, then bleeding, shaking and shock.",
+      "w": "Bolivia; from the droppings of a wild mouse, the large vesper mouse.",
+      "p": "Trapping the mice in towns ended the first big outbreaks.",
+      "r": "Hospital care; ribavirin may help."
+    },
+    "Venezuelan haemorrhagic fever": {
+      "d": "First seen in Venezuela in 1989; its virus is called Guanarito.",
+      "c": "Fever and a sore throat, then bleeding.",
+      "w": "Venezuela; from the droppings of cane mice.",
+      "p": "Keep rodents away from homes and stored grain.",
+      "r": "Hospital care; ribavirin may help."
+    },
+    "Brazilian haemorrhagic fever": {
+      "d": "Its virus, Sabiá, was found in 1990 after a woman near São Paulo died; only a few cases are known.",
+      "c": "Fever, then damage to the liver and bleeding.",
+      "w": "Brazil; the rodent that carries it is not known. Two laboratory workers have also caught it.",
+      "p": "Strict safety in laboratories.",
+      "r": "Hospital care; ribavirin may help."
+    },
+    "Chapare haemorrhagic fever": {
+      "d": "First found in 2003 in the Chapare region of Bolivia; in 2019 it spread from patients to health workers.",
+      "c": "Fever and aches, then bleeding and sometimes trouble with the brain.",
+      "w": "Bolivia; from rodents, and from the body fluids of patients.",
+      "p": "Careful infection control in hospitals.",
+      "r": "Hospital care."
+    },
+    "Lujo haemorrhagic fever": {
+      "d": "Found in 2008, when a patient from Lusaka in Zambia was flown to Johannesburg and health workers caught it; its name joins the two cities.",
+      "c": "Fever and a rash, then bleeding and shock; four of the five people known to have had it died.",
+      "w": "Zambia; spread in hospital through body fluids. Its animal host is not known.",
+      "p": "Careful infection control in hospitals.",
+      "r": "Hospital care; the one survivor was given ribavirin."
+    },
+    "Severe fever with thrombocytopenia syndrome": {
+      "d": "Found in China in 2009.",
+      "c": "Fever, vomiting, and too few platelets, the cells that stop bleeding.",
+      "w": "China, Korea and Japan; from tick bites, and sometimes from the blood of patients.",
+      "p": "Avoid tick bites.",
+      "r": "Hospital care."
+    },
+    "Sudan virus disease": {
+      "d": "First seen in South Sudan in 1976, the same year as Ebola in Zaire; it is a separate virus of the same family.",
+      "c": "Fever, then vomiting, diarrhoea and bleeding; about half of those who get it die.",
+      "w": "East Africa, with an outbreak in Uganda in 2022; from sick people's body fluids.",
+      "p": "Isolating patients and tracing their contacts; the Ebola vaccine does not protect against it.",
+      "r": "Hospital care; there is no approved medicine."
+    },
+    "Bundibugyo virus disease": {
+      "d": "Found in 2007 in Bundibugyo, in Uganda.",
+      "c": "Like Ebola, but fewer die: about a third.",
+      "w": "Uganda and the Democratic Republic of the Congo; from sick people's body fluids.",
+      "p": "Isolating patients and tracing their contacts.",
+      "r": "Hospital care."
+    },
+    "Taï Forest virus disease": {
+      "d": "Only one person is known to have had it: a scientist in Côte d'Ivoire in 1994, who had examined a dead chimpanzee.",
+      "c": "Fever, diarrhoea and a rash; she recovered.",
+      "w": "The Taï Forest of Côte d'Ivoire, in chimpanzees.",
+      "p": "Gloves and protective clothing when handling sick or dead wild animals.",
+      "r": "Hospital care; she survived."
     }
   },
   "DZSTATS": {
@@ -1440,6 +1862,65 @@
     "Murine typhus": [1, 3, 3, 3, "Common"],
     "Trench fever": [2, 2, 3, 4, "Rare"],
     "Loiasis": [1, 2, 1, 4, "Rare"],
-    "Oropouche fever": [2, 2, 4, 2, "Common"]
+    "Oropouche fever": [2, 2, 4, 2, "Common"],
+    "Croup": [4, 2, 4, 2, "Common"],
+    "Bird flu (H5N1)": [1, 5, 4, 4, "Legendary"],
+    "SARS": [3, 4, 3, 3, "Legendary"],
+    "Hantavirus pulmonary syndrome": [1, 5, 4, 3, "Rare"],
+    "Psittacosis": [1, 3, 3, 3, "Rare"],
+    "Hib disease": [3, 4, 3, 3, "Common"],
+    "Valley fever": [1, 2, 2, 3, "Rare"],
+    "Blastomycosis": [1, 3, 2, 3, "Rare"],
+    "Enterovirus D68": [3, 3, 3, 2, "Rare"],
+    "Scarlet fever": [4, 2, 4, 3, "Common"],
+    "Glanders": [1, 5, 3, 3, "Rare"],
+    "Lymphocytic choriomeningitis": [1, 3, 3, 3, "Rare"],
+    "Roseola": [4, 1, 3, 3, "Common"],
+    "Hendra virus": [1, 5, 4, 3, "Rare"],
+    "Paracoccidioidomycosis": [1, 3, 1, 3, "Rare"],
+    "Pontiac fever": [2, 1, 4, 3, "Rare"],
+    "Adenovirus pneumonia": [3, 2, 3, 2, "Common"],
+    "Parechovirus infection": [3, 3, 3, 2, "Rare"],
+    "Meningococcal septicaemia": [2, 5, 5, 3, "Rare"],
+    "C. pneumoniae infection": [3, 2, 2, 4, "Common"],
+    "Mpox": [3, 3, 3, 2, "Rare"],
+    "Sporotrichosis": [1, 2, 1, 2, "Rare"],
+    "Chromoblastomycosis": [1, 2, 1, 3, "Rare"],
+    "Yaws": [3, 3, 1, 3, "Rare"],
+    "Buruli ulcer": [1, 3, 1, 3, "Rare"],
+    "Erysipelas": [2, 2, 3, 1, "Common"],
+    "Necrotising fasciitis": [1, 5, 5, 3, "Rare"],
+    "Staphylococcal scalded skin syndrome": [2, 3, 3, 2, "Rare"],
+    "Orf": [1, 1, 2, 1, "Common"],
+    "Common warts": [3, 1, 1, 3, "Common"],
+    "Herpetic whitlow": [2, 2, 2, 3, "Common"],
+    "Cat-scratch disease": [2, 2, 2, 3, "Common"],
+    "Rat-bite fever": [1, 3, 3, 2, "Rare"],
+    "Erysipeloid": [1, 1, 2, 1, "Common"],
+    "Fish tank granuloma": [1, 1, 1, 3, "Common"],
+    "Cutaneous larva migrans": [2, 1, 1, 2, "Common"],
+    "Hot tub folliculitis": [2, 1, 2, 1, "Common"],
+    "Vibrio wound infection": [1, 4, 5, 2, "Rare"],
+    "Toxic shock syndrome": [1, 5, 5, 2, "Rare"],
+    "Pasteurella bite infection": [1, 2, 4, 1, "Common"],
+    "Lassa fever": [2, 4, 3, 3, "Rare"],
+    "Marburg virus disease": [2, 5, 4, 3, "Legendary"],
+    "Crimean-Congo haemorrhagic fever": [2, 4, 4, 3, "Rare"],
+    "Rift Valley fever": [2, 3, 4, 2, "Rare"],
+    "Haemorrhagic fever with renal syndrome": [1, 4, 3, 3, "Rare"],
+    "Nephropathia epidemica": [1, 2, 3, 2, "Common"],
+    "Seoul virus infection": [1, 3, 3, 2, "Rare"],
+    "Omsk haemorrhagic fever": [1, 3, 3, 2, "Rare"],
+    "Alkhurma haemorrhagic fever": [1, 4, 3, 2, "Rare"],
+    "Argentine haemorrhagic fever": [1, 4, 3, 2, "Rare"],
+    "Bolivian haemorrhagic fever": [1, 4, 3, 2, "Rare"],
+    "Venezuelan haemorrhagic fever": [1, 4, 3, 2, "Rare"],
+    "Brazilian haemorrhagic fever": [1, 5, 3, 2, "Legendary"],
+    "Chapare haemorrhagic fever": [1, 4, 3, 3, "Legendary"],
+    "Lujo haemorrhagic fever": [1, 5, 4, 2, "Legendary"],
+    "Severe fever with thrombocytopenia syndrome": [1, 4, 3, 2, "Rare"],
+    "Sudan virus disease": [2, 5, 4, 3, "Legendary"],
+    "Bundibugyo virus disease": [2, 4, 4, 3, "Legendary"],
+    "Taï Forest virus disease": [1, 4, 3, 3, "Legendary"]
   }
 }

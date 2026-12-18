@@ -106,6 +106,9 @@ describe('the packs as they ship', () => {
       'weakened',
       'food',
       'bites',
+      'breathing',
+      'touch',
+      'haemorrhagic',
     ]);
     expect(PACKS[0]?.access).toBe('free');
     expect(PACKS[1]?.access).toBe('locked');
@@ -133,6 +136,7 @@ describe('the packs as they ship', () => {
     const newborn = PACKS[9]?.brings.diseases ?? [];
     const food = PACKS[11]?.brings.diseases ?? [];
     const bites = PACKS[12]?.brings.diseases ?? [];
+    const themed = [13, 14, 15].flatMap((i) => PACKS[i]?.brings.diseases ?? []);
     expect(PACKS[5]?.brings.diseases).toEqual(
       DECK_MORE.map((c) => c.dz).filter(
         (dz) =>
@@ -141,7 +145,8 @@ describe('the packs as they ship', () => {
           !bones.includes(dz) &&
           !newborn.includes(dz) &&
           !food.includes(dz) &&
-          !bites.includes(dz),
+          !bites.includes(dz) &&
+          !themed.includes(dz),
       ),
     );
     expect(offered).not.toContain('diseases1');
@@ -197,6 +202,22 @@ describe('the packs as they ship', () => {
     expect(offered).not.toContain('bites');
     for (const id of ['fullBody', 'newborn', 'weakened'])
       expect(MODES.find((m) => m.id === id)?.packs, id).toContain('bites');
+    // Queues Q34 to Q36: the breathing, the skin and touch, and the haemorrhagic fevers packs,
+    // each its cards and nothing else, free, needing the organs its cards head for, and dealt as
+    // the food and water pack is.
+    for (const [i, id, needs, n] of [
+      [13, 'breathing', ['core', 'skin', 'eyes'], 20],
+      [14, 'touch', ['core', 'skin', 'bones'], 20],
+      [15, 'haemorrhagic', ['core', 'eyes'], 19],
+    ] as const) {
+      expect(PACKS[i]?.id).toBe(id);
+      expect(PACKS[i]?.access).toBe('free');
+      expect(PACKS[i]?.needs).toEqual(needs);
+      expect(PACKS[i]?.brings.diseases, id).toHaveLength(n);
+      expect(offered).not.toContain(id);
+      for (const m of ['fullBody', 'newborn', 'weakened'])
+        expect(MODES.find((x) => x.id === m)?.packs, m).toContain(id);
+    }
   });
 
   it('offer the standard game to choose, alone and together, and the lesson apart', () => {

@@ -2927,3 +2927,63 @@ describe('Q33 (docs/LOOK_PLAN.md section 67): the ticks and mosquitoes pack', ()
       }
   });
 });
+
+describe('Q34 to Q36 (docs/LOOK_PLAN.md sections 68 to 70): the breathing, skin and touch, and haemorrhagic fevers packs', () => {
+  // Three more packs of cards that need no new rule, each made as Q33's was: in the content and as
+  // three edits to the original. Both engines agree byte for byte.
+  const PACKS_HERE = [
+    ['Q34', 'breathing', 20],
+    ['Q35', 'touch', 20],
+    ['Q36', 'haemorrhagic', 19],
+  ] as const;
+  const ALL_DISEASES = [...port.DECK_MASTER, ...DECK_MORE].filter((c) => !c.novel).map((c) => c.dz);
+  const ORGANS_FULL = [...BODY_TODAY, 'skin', 'gut', 'tract', 'eyes', 'bones'];
+  const FULL = { diseases: ALL_DISEASES, organs: ORGANS_FULL, mechanics: [] };
+  const fresh = (E: Engine, cfg: Raw, diff = 'normal'): Game =>
+    E.newGame({ difficulty: diff, ...cfg }) as Game;
+  const deckOf = (g: Game): string[] => (g['deck'] as { dz: string }[]).map((c) => c.dz);
+
+  for (const [queue, id, n] of PACKS_HERE) {
+    const CARDS = PACKS.find((p) => p.id === id)?.brings.diseases ?? [];
+
+    it(`${queue}: the ${id} pack is ${n} cards, each a card the engine has`, () => {
+      expect(CARDS).toHaveLength(n);
+      for (const dz of CARDS)
+        expect(
+          DECK_MORE.map((c) => c.dz),
+          dz,
+        ).toContain(dz);
+    });
+
+    it(`${queue}: a whole body deals every one of them, in both engines alike`, () => {
+      for (const [name, E] of ENGINES) {
+        const deck = deckOf(fresh(E, { pool: FULL }));
+        for (const dz of CARDS) {
+          const what = name === 'the port' ? 'THE PORT' : 'THE ORIGINAL';
+          expect(deck, `${what} DOES NOT DEAL ${dz}`).toContain(dz);
+        }
+      }
+    });
+
+    it(`${queue}: each arrives when it is written on a whole body, the same in both engines`, () => {
+      for (const diff of ['training', 'normal', 'hard'])
+        for (const dz of CARDS) {
+          const [a, b] = ENGINES.map(([name, E]) => {
+            installRng(7);
+            try {
+              const g = fresh(E, { pool: FULL, written: [[dz]] }, diff);
+              E.applyAction(g, { action: 'draw' } as never);
+              expect(
+                (g['invaders'] as { disease: string }[]).map((i) => i.disease),
+                `${name}, ${diff}: ${dz} DID NOT ARRIVE`,
+              ).toContain(dz);
+              return JSON.stringify(normalise(g));
+            } finally {
+              restoreRng();
+            }
+          });
+          expect(a, `${diff}: ${dz}`).toEqual(b);
+        }
+    });
+  }
+});
