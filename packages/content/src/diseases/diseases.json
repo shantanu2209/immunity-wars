@@ -48,7 +48,10 @@
     "Endocarditis from mouth bacteria": "Even brushing your teeth puts a few mouth bacteria into your blood for a few minutes.",
     "River blindness": "The drug that treats it, ivermectin, won its discoverers the 2015 Nobel Prize in Physiology or Medicine.",
     "Fungal keratitis": "In South India, fungi cause between a third and a half of all infected sores on the cornea.",
-    "Acanthamoeba keratitis": "It hurts far more than the eye looks like it should, a clue doctors use to spot it."
+    "Acanthamoeba keratitis": "It hurts far more than the eye looks like it should, a clue doctors use to spot it.",
+    "Septic arthritis": "It is an emergency: a joint full of pus can be damaged for life within a few days.",
+    "Osteomyelitis": "A piece of dead bone in an infection is called a sequestrum. Germs hide in it where antibiotics cannot reach, which is why surgery is sometimes needed to cure it.",
+    "Mycetoma": "In 2016 the World Health Organization added mycetoma to its list of neglected tropical diseases."
   },
   "DZINFO": {
     "Influenza": {
@@ -932,6 +935,27 @@
       "w": "Worldwide, almost always in people who wear contact lenses.",
       "p": "Never rinse or store contact lenses in tap water, and never swim or shower in them.",
       "r": "Antiseptic eye drops, used very often for weeks or months. Some eyes need a corneal transplant."
+    },
+    "Septic arthritis": {
+      "d": "Staphylococcus aureus, most often. The Scottish surgeon Alexander Ogston found and named Staphylococcus in pus in the early 1880s.",
+      "c": "Bacteria carried by the blood settle inside a joint, most often a knee or a hip. The joint swells, turns hot and hurts so much that a child will not move it or walk on it, and pus inside it can destroy the joint's smooth lining in days.",
+      "w": "Worldwide, most often in children under 5 and in older adults.",
+      "p": "Clean and cover cuts and boils. A child with a fever who suddenly will not use a leg or an arm needs a doctor the same day.",
+      "r": "The pus is drained from the joint, with a needle or by surgery, and antibiotics are given into a vein and then by mouth for weeks."
+    },
+    "Osteomyelitis": {
+      "d": "Staphylococcus aureus, most often. The French surgeon Auguste Nélaton gave it its name, which means inflammation of the bone and its marrow, in 1844.",
+      "c": "Bacteria get into bone through an open fracture, an operation or a deep wound, or arrive through the blood. The bone becomes painful, swollen and hot, and a piece of it can die and keep the germs hidden from the body's defences.",
+      "w": "Worldwide. In children it most often starts from the blood in the long bones of the leg; in adults, after injuries and in the feet of people with diabetes.",
+      "p": "Clean deep wounds well and get open fractures treated quickly. People with diabetes should check their feet every day.",
+      "r": "Antibiotics for 4 to 6 weeks or longer, and sometimes surgery to remove dead bone."
+    },
+    "Mycetoma": {
+      "d": "Fungi such as Madurella mycetomatis, and some bacteria. John Gill described it in Madurai, in India, in 1842, which is why it is also called Madura foot.",
+      "c": "A thorn or a splinter pushes the fungus under the skin of the foot. Over months and years a painless lump grows, opens into small holes that leak grains, and spreads into the bone.",
+      "w": "Hot, dry places in a band across Africa, the Middle East, India and Latin America, called the mycetoma belt. Most patients are young men who work barefoot on farms.",
+      "p": "Wear shoes or sandals when walking or working in fields.",
+      "r": "Antifungal medicines taken for a year or more, often with surgery to remove the lump. Found late, the foot may have to be amputated."
     }
   },
   "DZSTATS": {
@@ -1060,6 +1084,9 @@
     "Endocarditis from mouth bacteria": [1, 4, 1, 4, "Rare"],
     "River blindness": [2, 4, 2, 5, "Rare"],
     "Fungal keratitis": [1, 4, 1, 4, "Common"],
-    "Acanthamoeba keratitis": [1, 4, 1, 5, "Rare"]
+    "Acanthamoeba keratitis": [1, 4, 1, 5, "Rare"],
+    "Septic arthritis": [1, 4, 4, 1, "Common"],
+    "Osteomyelitis": [1, 4, 2, 3, "Common"],
+    "Mycetoma": [1, 3, 1, 3, "Rare"]
   }
 }

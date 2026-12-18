@@ -591,6 +591,21 @@
       "dz": "Acanthamoeba keratitis",
       "type": "parasite",
       "lane": "contact"
+    },
+    {
+      "dz": "Septic arthritis",
+      "type": "bacteria",
+      "lane": "blood"
+    },
+    {
+      "dz": "Osteomyelitis",
+      "type": "bacteria",
+      "lane": "wound"
+    },
+    {
+      "dz": "Mycetoma",
+      "type": "fungus",
+      "lane": "wound"
     }
   ]
 }

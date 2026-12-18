@@ -91,6 +91,16 @@
       "effect": "While the eyes are damaged, new infections arrive unseen: you cannot tell what one is until a cell reaches it",
       "bio": "The eye is a window the body keeps clear. To protect it, the body holds back inflammation there, which is called immune privilege, because inflammation scars the eye. A scarred eye sees less, and that is how trachoma and river blindness blind people.",
       "fedBy": ["contact", "bite", "wound"]
+    },
+    "bones": {
+      "name": "Bones and joints",
+      "kind": "structure",
+      "integrity": 3,
+      "branch": 3,
+      "effect": "Slow to heal: it recovers only after 4 clear turns, not 2",
+      "bio": "Bone and the inside of a joint have a poor blood supply, so the body's defences reach them slowly and an infection there is hard to clear. Bone also heals slowly: a broken or infected bone takes weeks or months to mend.",
+      "fedBy": ["wound"],
+      "healAfter": 4
     }
   },
   "ALL_ORGANS": ["heart", "lungs", "liver", "marrow", "brain", "spleen", "kidneys"],
@@ -159,6 +169,7 @@
     "skin": "Dermal macrophage",
     "gut": "Intestinal macrophage",
     "tract": "Mucosal macrophage",
-    "eyes": "Ocular macrophage"
+    "eyes": "Ocular macrophage",
+    "bones": "Osteal macrophage"
   }
 }

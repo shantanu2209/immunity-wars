@@ -5,7 +5,7 @@
     "packVersion": "1.6.0",
     "rulesVersion": "4.3.0"
   },
-  "total": 951,
+  "total": 974,
   "parts": [
     {
       "key": "diseases",
@@ -4841,6 +4841,132 @@
           "subject": "Acanthamoeba keratitis",
           "label": "Can infect (game simplification)",
           "text": "In the game, this disease can damage only: Eyes."
+        },
+        {
+          "id": "DISEASE/Septic arthritis/Discovered",
+          "subject": "Septic arthritis",
+          "label": "Discovered",
+          "text": "Staphylococcus aureus, most often. The Scottish surgeon Alexander Ogston found and named Staphylococcus in pus in the early 1880s."
+        },
+        {
+          "id": "DISEASE/Septic arthritis/Causes",
+          "subject": "Septic arthritis",
+          "label": "Causes",
+          "text": "Bacteria carried by the blood settle inside a joint, most often a knee or a hip. The joint swells, turns hot and hurts so much that a child will not move it or walk on it, and pus inside it can destroy the joint's smooth lining in days."
+        },
+        {
+          "id": "DISEASE/Septic arthritis/Found",
+          "subject": "Septic arthritis",
+          "label": "Found",
+          "text": "Worldwide, most often in children under 5 and in older adults."
+        },
+        {
+          "id": "DISEASE/Septic arthritis/Prevent",
+          "subject": "Septic arthritis",
+          "label": "Prevent",
+          "text": "Clean and cover cuts and boils. A child with a fever who suddenly will not use a leg or an arm needs a doctor the same day."
+        },
+        {
+          "id": "DISEASE/Septic arthritis/Treat",
+          "subject": "Septic arthritis",
+          "label": "Treat",
+          "text": "The pus is drained from the joint, with a needle or by surgery, and antibiotics are given into a vein and then by mouth for weeks."
+        },
+        {
+          "id": "DISEASE/Septic arthritis/Fact",
+          "subject": "Septic arthritis",
+          "label": "Card fact",
+          "text": "It is an emergency: a joint full of pus can be damaged for life within a few days."
+        },
+        {
+          "id": "DISEASE/Septic arthritis/CanInfect",
+          "subject": "Septic arthritis",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Bones and joints."
+        },
+        {
+          "id": "DISEASE/Osteomyelitis/Discovered",
+          "subject": "Osteomyelitis",
+          "label": "Discovered",
+          "text": "Staphylococcus aureus, most often. The French surgeon Auguste Nélaton gave it its name, which means inflammation of the bone and its marrow, in 1844."
+        },
+        {
+          "id": "DISEASE/Osteomyelitis/Causes",
+          "subject": "Osteomyelitis",
+          "label": "Causes",
+          "text": "Bacteria get into bone through an open fracture, an operation or a deep wound, or arrive through the blood. The bone becomes painful, swollen and hot, and a piece of it can die and keep the germs hidden from the body's defences."
+        },
+        {
+          "id": "DISEASE/Osteomyelitis/Found",
+          "subject": "Osteomyelitis",
+          "label": "Found",
+          "text": "Worldwide. In children it most often starts from the blood in the long bones of the leg; in adults, after injuries and in the feet of people with diabetes."
+        },
+        {
+          "id": "DISEASE/Osteomyelitis/Prevent",
+          "subject": "Osteomyelitis",
+          "label": "Prevent",
+          "text": "Clean deep wounds well and get open fractures treated quickly. People with diabetes should check their feet every day."
+        },
+        {
+          "id": "DISEASE/Osteomyelitis/Treat",
+          "subject": "Osteomyelitis",
+          "label": "Treat",
+          "text": "Antibiotics for 4 to 6 weeks or longer, and sometimes surgery to remove dead bone."
+        },
+        {
+          "id": "DISEASE/Osteomyelitis/Fact",
+          "subject": "Osteomyelitis",
+          "label": "Card fact",
+          "text": "A piece of dead bone in an infection is called a sequestrum. Germs hide in it where antibiotics cannot reach, which is why surgery is sometimes needed to cure it."
+        },
+        {
+          "id": "DISEASE/Osteomyelitis/CanInfect",
+          "subject": "Osteomyelitis",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Bones and joints."
+        },
+        {
+          "id": "DISEASE/Mycetoma/Discovered",
+          "subject": "Mycetoma",
+          "label": "Discovered",
+          "text": "Fungi such as Madurella mycetomatis, and some bacteria. John Gill described it in Madurai, in India, in 1842, which is why it is also called Madura foot."
+        },
+        {
+          "id": "DISEASE/Mycetoma/Causes",
+          "subject": "Mycetoma",
+          "label": "Causes",
+          "text": "A thorn or a splinter pushes the fungus under the skin of the foot. Over months and years a painless lump grows, opens into small holes that leak grains, and spreads into the bone."
+        },
+        {
+          "id": "DISEASE/Mycetoma/Found",
+          "subject": "Mycetoma",
+          "label": "Found",
+          "text": "Hot, dry places in a band across Africa, the Middle East, India and Latin America, called the mycetoma belt. Most patients are young men who work barefoot on farms."
+        },
+        {
+          "id": "DISEASE/Mycetoma/Prevent",
+          "subject": "Mycetoma",
+          "label": "Prevent",
+          "text": "Wear shoes or sandals when walking or working in fields."
+        },
+        {
+          "id": "DISEASE/Mycetoma/Treat",
+          "subject": "Mycetoma",
+          "label": "Treat",
+          "text": "Antifungal medicines taken for a year or more, often with surgery to remove the lump. Found late, the foot may have to be amputated."
+        },
+        {
+          "id": "DISEASE/Mycetoma/Fact",
+          "subject": "Mycetoma",
+          "label": "Card fact",
+          "text": "In 2016 the World Health Organization added mycetoma to its list of neglected tropical diseases."
+        },
+        {
+          "id": "DISEASE/Mycetoma/CanInfect",
+          "subject": "Mycetoma",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Bones and joints."
         }
       ]
     },
@@ -5419,6 +5545,12 @@
           "subject": "Ocular macrophage",
           "label": "The name we use",
           "text": "The macrophage that lives in the Eyes is called the Ocular macrophage."
+        },
+        {
+          "id": "CELL/resident/bones",
+          "subject": "Osteal macrophage",
+          "label": "The name we use",
+          "text": "The macrophage that lives in the Bones and joints is called the Osteal macrophage."
         }
       ]
     },
@@ -5535,6 +5667,12 @@
           "subject": "Eyes",
           "label": "How infection reaches it",
           "text": "The eye is a window the body keeps clear. To protect it, the body holds back inflammation there, which is called immune privilege, because inflammation scars the eye. A scarred eye sees less, and that is how trachoma and river blindness blind people."
+        },
+        {
+          "id": "ORGAN/bones",
+          "subject": "Bones and joints",
+          "label": "How infection reaches it",
+          "text": "Bone and the inside of a joint have a poor blood supply, so the body's defences reach them slowly and an infection there is hard to clear. Bone also heals slowly: a broken or infected bone takes weeks or months to mend."
         }
       ]
     },

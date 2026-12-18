@@ -837,7 +837,9 @@ export function resolveSpread(g: GameState): Frame[] {
       return;
     }
     org.clear = (org.clear || 0) + 1;
-    if (regrows && org.hp < org.max && org.clear >= HEAL_AFTER) {
+    // Bone heals slowly (queue Q29): an organ may name the clear turns it needs.
+    const healAfter = ORGANS[o].healAfter ?? HEAL_AFTER;
+    if (regrows && org.hp < org.max && org.clear >= healAfter) {
       org.hp += 1;
       org.clear = 0;
       pushLog(
@@ -845,7 +847,7 @@ export function resolveSpread(g: GameState): Frame[] {
         `The <b>${ORGANS[o].name}</b> recovered — integrity ${org.hp}/${org.max}.`,
         'good',
       );
-    } else if (!regrows && org.hp < org.max && !org.compensated && org.clear >= HEAL_AFTER) {
+    } else if (!regrows && org.hp < org.max && !org.compensated && org.clear >= healAfter) {
       org.compensated = true; // the damage stays, but the body adapts around it
       pushLog(
         g,

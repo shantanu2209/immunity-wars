@@ -27,13 +27,15 @@ export type OrganKey =
   | 'skin'
   | 'gut'
   | 'tract'
-  | 'eyes';
+  | 'eyes'
+  | 'bones';
 
 /**
  * "vital" = the body dies if it fails. "defence" = damaging it weakens the immune system. "sense"
- * (queue Q28, the Eyes) = damaging it costs what you can see; it is no barrier.
+ * (queue Q28, the Eyes) = damaging it costs what you can see; it is no barrier. "structure" (queue
+ * Q29, bones and joints) = it holds the body up; damaging it costs the immune system nothing.
  */
-export type OrganKind = 'vital' | 'defence' | 'sense';
+export type OrganKind = 'vital' | 'defence' | 'sense' | 'structure';
 
 export interface OrganDef {
   readonly name: string;
@@ -44,6 +46,8 @@ export interface OrganDef {
   readonly bio: string;
   /** The ways in that feed it straight, with no passage through the blood (queue Q21). */
   readonly fedBy?: readonly RouteKey[];
+  /** Clear turns to recover a point of integrity (queue Q29). Absent: the rule's own, 2. */
+  readonly healAfter?: number;
 }
 
 export type RouteKey = 'nose' | 'gut' | 'contact' | 'wound' | 'bite' | 'blood';

@@ -341,6 +341,23 @@
         "medicines": [],
         "mechanics": []
       }
+    },
+    {
+      "id": "bones",
+      "access": "locked",
+      "rules": "4.3.0",
+      "needs": ["core"],
+      "brings": {
+        "diseases": ["Septic arthritis", "Osteomyelitis", "Mycetoma"],
+        "cells": [],
+        "organs": ["bones"],
+        "routes": [],
+        "classes": [],
+        "events": [],
+        "rareEvents": [],
+        "medicines": [],
+        "mechanics": []
+      }
     }
   ]
 }

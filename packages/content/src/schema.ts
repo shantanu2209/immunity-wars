@@ -86,6 +86,7 @@ const OrganKeyS = z.enum([
   'gut',
   'tract',
   'eyes',
+  'bones',
 ]);
 /**
  * The organs drawn on the board: today's body, the seven of `ALL_ORGANS` (queue Q21). An organ a
@@ -134,8 +135,10 @@ const OrganDefS = z.strictObject({
   /**
    * "vital": the body dies if it fails. "defence": a barrier, and damaging it weakens the immune
    * system. "sense" (queue Q28, the Eyes): damaging it costs what you can see, and it is no barrier.
+   * "structure" (queue Q29, bones and joints): it holds the body up; damaging it costs nothing of
+   * the immune system, and it is no barrier.
    */
-  kind: z.enum(['vital', 'defence', 'sense']),
+  kind: z.enum(['vital', 'defence', 'sense', 'structure']),
   integrity: z.number().int().positive(),
   branch: z.number().int().positive(),
   effect: z.string(),
@@ -145,6 +148,11 @@ const OrganDefS = z.strictObject({
    * Skin, from Contact and a Wound. Absent for an organ reached only from the bloodstream.
    */
   fedBy: z.array(RouteKeyS).min(1).optional(),
+  /**
+   * Clear turns it takes to recover a point of integrity, or on Hard to compensate (queue Q29):
+   * bone heals slowly. Absent: the rule's own number, 2.
+   */
+  healAfter: z.number().int().positive().optional(),
 });
 
 const RouteDefS = z.strictObject({

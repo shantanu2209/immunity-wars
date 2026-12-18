@@ -2067,7 +2067,7 @@ describe("Q27 (docs/LOOK_PLAN.md section 60): the body's own flora", () => {
   });
 });
 
-describe('Q28 (docs/LOOK_PLAN.md section 61): the Eyes', () => {
+describe('Q28 (docs/LOOK_PLAN.md section 62): the Eyes', () => {
   // An organ fed straight from Contact, a Bite and a Wound, and no barrier: damaged, the Eyes do not
   // let a germ in further, but a new infection arrives unseen, face down, until one of your cells
   // stands where it is. Inflammation there scars them: a granule blast or a NET on their branch costs
@@ -2292,5 +2292,140 @@ describe('Q28 (docs/LOOK_PLAN.md section 61): the Eyes', () => {
     const g = fresh(ORIGINAL, { pool: WITH_EYES });
     expect(organs(g)['eyes']).toBeUndefined();
     expect(ORIGINAL.makeInvader(g, card('Trachoma'))).toMatchObject({ zone: 'route', organ: null });
+  });
+});
+
+describe('Q29 (docs/LOOK_PLAN.md section 63): bones and joints', () => {
+  // An organ of a kind of its own, structure, fed from the blood and straight from a Wound, and no
+  // barrier: damaged, it lets no germ in further. It costs only time: it recovers after 4 clear
+  // turns, not 2, and on Hard compensates after as many. Chikungunya, Lyme disease and Brucellosis
+  // go to it where it is in play, with three cards of its own. Both engines agree.
+  const ALL_DISEASES = [...port.DECK_MASTER, ...DECK_MORE].filter((c) => !c.novel).map((c) => c.dz);
+  const WITH_BONES = { diseases: ALL_DISEASES, organs: [...BODY_TODAY, 'bones'], mechanics: [] };
+  const QUIET = { diseases: ['Influenza'], organs: [...BODY_TODAY, 'bones'], mechanics: [] };
+  const card = (dz: string): Raw => {
+    const c = [...port.DECK_MASTER, ...DECK_MORE].find((x) => x.dz === dz);
+    if (!c) throw new Error(`there is no card "${dz}": this test is aimed at nothing`);
+    return { ...c };
+  };
+  type Inv = Raw & { zone: string; lane: string | null; organ: string | null; step: number };
+  const fresh = (E: Engine, cfg: Raw, diff = 'normal'): Game =>
+    E.newGame({ difficulty: diff, ...cfg }) as Game;
+  const place = (E: Engine, g: Game, dz: string): Inv =>
+    E.makeInvader(g, card(dz)) as unknown as Inv;
+  const organs = (g: Game): Record<string, { hp: number; max: number; compensated?: boolean }> =>
+    g['organs'] as unknown as Record<string, { hp: number; max: number; compensated?: boolean }>;
+  const LEN = port.branchLen('bones');
+
+  it('a bone disease by a Wound lands on bones and joints; by the blood, it walks the blood', () => {
+    for (const [name, E] of ENGINES) {
+      const g = fresh(E, { pool: WITH_BONES });
+      expect(organs(g)['bones'], name).toMatchObject({ hp: 3, max: 3 });
+      for (const dz of ['Osteomyelitis', 'Mycetoma'])
+        expect(place(E, g, dz), `${name}: ${dz} DID NOT LAND ON THE BONES`).toMatchObject({
+          zone: 'branch',
+          organ: 'bones',
+          step: LEN,
+        });
+      expect(place(E, g, 'Septic arthritis'), name).toMatchObject({ zone: 'route', lane: 'blood' });
+      expect(place(E, g, 'Chikungunya'), name).toMatchObject({ zone: 'route', lane: 'bite' });
+    }
+  });
+
+  it('from the blood, the joint diseases go to their real organs, and without the bones as before', () => {
+    const g = fresh(port as unknown as Engine, { pool: WITH_BONES });
+    const reach = (game: Game, dz: string): string[] => {
+      const iv = place(port as unknown as Engine, game, dz);
+      const seen = new Set<string>();
+      for (let i = 0; i < 80; i += 1) seen.add(internal.rollOrgan(game as never, iv as never));
+      return [...seen].sort();
+    };
+    expect(reach(g, 'Chikungunya'), 'CHIKUNGUNYA DID NOT GO TO THE JOINTS').toEqual(['bones']);
+    expect(reach(g, 'Lyme disease')).toEqual(['bones', 'brain', 'heart']);
+    expect(reach(g, 'Brucellosis')).toEqual(['bones', 'liver', 'spleen']);
+    expect(reach(g, 'Septic arthritis')).toEqual(['bones']);
+    const today = fresh(port as unknown as Engine, {});
+    expect(reach(today, 'Chikungunya')).toEqual(['heart', 'liver']);
+  });
+
+  it('damaged bones and joints are no barrier: a germ by a Wound starts where it would', () => {
+    for (const [name, E] of ENGINES) {
+      const g = fresh(E, { pool: WITH_BONES });
+      (organs(g)['bones'] as { hp: number }).hp = 1;
+      expect(place(E, g, 'Osteomyelitis').step, `${name}: DAMAGED BONES LET A GERM IN`).toBe(LEN);
+      expect(place(E, g, 'Tetanus'), name).toMatchObject({ zone: 'route', step: 5 });
+    }
+  });
+
+  function heal(E: Engine, diff: string): { bones: number[]; lungs: number[]; comp: boolean } {
+    installRng(7);
+    try {
+      const g = fresh(E, { pool: QUIET }, diff);
+      (organs(g)['bones'] as { hp: number }).hp = 2;
+      (organs(g)['lungs'] as { hp: number }).hp = 2;
+      const bones: number[] = [];
+      const lungs: number[] = [];
+      for (let t = 0; t < 4; t += 1) {
+        g['invaders'] = [] as never;
+        for (const action of ['draw', 'beginCommand']) E.applyAction(g, { action } as never);
+        g['invaders'] = [] as never;
+        E.applyAction(g, { action: 'endCommand' } as never);
+        bones.push(organs(g)['bones']?.hp ?? -1);
+        lungs.push(organs(g)['lungs']?.hp ?? -1);
+      }
+      return { bones, lungs, comp: !!organs(g)['bones']?.compensated };
+    } finally {
+      restoreRng();
+    }
+  }
+
+  it('bones and joints heal after 4 clear turns, where the lungs heal after 2', () => {
+    for (const [name, E] of ENGINES) {
+      const r = heal(E, 'normal');
+      expect(r.lungs, name).toEqual([2, 3, 3, 3]);
+      expect(r.bones, `${name}: BONE HEALED AS FAST AS THE LUNGS`).toEqual([2, 2, 2, 3]);
+    }
+  });
+
+  it('on Hard they never heal, and compensate after 4 clear turns', () => {
+    for (const [name, E] of ENGINES) {
+      const r = heal(E, 'hard');
+      expect(r.bones, name).toEqual([2, 2, 2, 2]);
+      expect(r.comp, `${name}: BONES DID NOT COMPENSATE`).toBe(true);
+    }
+  });
+
+  function play(E: Engine, seed: number, diff: string): string[] {
+    installRng(seed);
+    try {
+      const g = fresh(E, { pool: WITH_BONES }, diff);
+      (organs(g)['bones'] as { hp: number }).hp = 2;
+      for (const dz of ['Osteomyelitis', 'Mycetoma', 'Septic arthritis', 'Chikungunya'])
+        (g['invaders'] as unknown as Raw[]).push(E.makeInvader(g, card(dz)) as unknown as Raw);
+      const states = [JSON.stringify(normalise(g))];
+      for (let t = 0; t < 8 && !g['lost'] && !g['won']; t += 1)
+        for (const action of ['draw', 'beginCommand', 'endCommand']) {
+          E.applyAction(g, { action } as never);
+          states.push(JSON.stringify(normalise(g)), JSON.stringify(E.viewState(g)));
+        }
+      return states;
+    } finally {
+      restoreRng();
+    }
+  }
+
+  it('the two engines hold the same game with bones and joints after every action, byte for byte', () => {
+    for (const diff of ['training', 'normal', 'hard'])
+      for (const seed of SEEDS) {
+        const [a, b] = ENGINES.map(([, E]) => play(E, seed, diff));
+        expect(a?.length).toBeGreaterThan(3);
+        expect(a, `${diff}, seed ${String(seed)}`).toEqual(b);
+      }
+  });
+
+  it('CONTROL: the original, untouched, has no bones and joints', () => {
+    const g = fresh(ORIGINAL, { pool: WITH_BONES });
+    expect(organs(g)['bones']).toBeUndefined();
+    expect(ORIGINAL.makeInvader(g, card('Osteomyelitis'))).toMatchObject({ zone: 'route' });
   });
 });

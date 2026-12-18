@@ -49,6 +49,8 @@
   "organ.tract.effect": "संपर्क से आए कीटाणु एक कदम और अंदर से शुरू होते हैं। कठिन स्तर पर एक और संक्रमण आ सकता है",
   "organ.eyes.name": "आँखें",
   "organ.eyes.effect": "जब तक आँखें क्षतिग्रस्त हैं, नए संक्रमण अनदेखे आते हैं: जब तक कोई कोशिका उन तक न पहुँचे, आप नहीं जान सकते कि वह क्या है",
+  "organ.bones.name": "हड्डियाँ और जोड़",
+  "organ.bones.effect": "धीरे भरती हैं: ये 2 नहीं, 4 साफ़ बारियों के बाद ही ठीक होती हैं",
   "route.nose": "नाक",
   "route.gut": "आँत",
   "route.contact": "स्पर्श",
@@ -73,6 +75,7 @@
   "resident.gut": "आँत का मैक्रोफेज",
   "resident.tract": "श्लेष्मा का मैक्रोफेज",
   "resident.eyes": "आँख का मैक्रोफेज",
+  "resident.bones": "हड्डी का मैक्रोफेज",
   "event.immunosuppression.name": "प्रतिरक्षा-दमन",
   "event.immunosuppression.why": "तनाव या कुपोषण प्रतिक्रिया को कुंद कर देता है।",
   "event.immunosuppression.tell": "अगली बारी कोई एंटीबॉडी नहीं बन सकती।",
@@ -253,5 +256,8 @@
   "disease.River blindness": "रिवर ब्लाइंडनेस",
   "disease.Fungal keratitis": "आँख का फंगल संक्रमण (फंगल केराटाइटिस)",
   "disease.Acanthamoeba keratitis": "एकैंथअमीबा केराटाइटिस",
+  "disease.Septic arthritis": "सेप्टिक आर्थराइटिस (जोड़ में मवाद)",
+  "disease.Osteomyelitis": "ऑस्टियोमाइलाइटिस (हड्डी का संक्रमण)",
+  "disease.Mycetoma": "मायसेटोमा (मदुरा फ़ुट)",
   "resident.lymphNode": "लसीका गाँठ का मैक्रोफेज"
 }

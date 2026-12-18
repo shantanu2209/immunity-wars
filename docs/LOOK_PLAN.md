@@ -5261,3 +5261,34 @@ regenerated.
 - **Controls, each fired:** `queue-q28-damaged-eyes-hide-an-arrival`,
   `queue-q28-inflammation-scars-the-eyes`.
 - **Not deployed.** Nothing a player sees changed but three entries in the library.
+
+
+## 63. Ruled 18 December 2026: bones and joints
+
+Asked for the next piece after the Eyes (§62), he answered *"whatever you recommend"*, and bones and
+joints were recommended. Put to him as six rulings, each with a recommendation and the option
+closest to the science, he answered *"yes to all"*:
+
+| Ruling | Ruled |
+|---|---|
+| B1 | **One organ, Bones and joints,** apart from the Marrow, health 3 and a branch of 3 |
+| B2 | **It heals slowly:** it recovers only after 4 clear turns, not 2, and costs nothing else. On Hard its penalty stops after 4 |
+| B3 | **Fed from the blood,** as every organ is, **and straight from a Wound** |
+| B4 | **Chikungunya to the bones; Lyme disease to the bones, the brain and the heart; Brucellosis to the bones, the spleen and the liver;** three new cards, Septic arthritis, Osteomyelitis and Mycetoma. Spinal tuberculosis later |
+| B5 | **An *Osteal macrophage*** as its resident |
+| B6 | **A locked pack `bones`,** in the hidden mode `fullBody`; rules 4.3.0 kept |
+
+### Built: queue Q29
+
+[`DEVIATIONS.md`](DEVIATIONS.md) #29 has the whole of it. The bones are an organ of a new kind,
+`structure`; the barrier rule now asks for kind `defence`, so neither the Eyes nor the bones let germs
+in further. How long an organ takes to recover is its own number in the content, `healAfter`, which
+only the bones set. The organ's names, effect, note and resident, and the three cards' names and
+library text, are in all twenty catalogues, translated by Claude and read by no native speaker. The
+medical review is regenerated: 974 claims.
+
+- **Known, and left:** Brucellosis is a Wound card, so it lands on the bones straight from its door,
+  where in life bone brucellosis comes through the blood; spinal tuberculosis is later.
+- **Controls, each fired:** `queue-q29-bones-heal-slowly`, `queue-q29-bones-are-no-barrier`; and
+  `reachability-report-whole`, re-aimed at the report as it now reads.
+- **Not deployed.** Nothing a player sees changed but three entries in the library.

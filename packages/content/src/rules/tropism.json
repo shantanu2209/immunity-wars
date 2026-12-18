@@ -126,7 +126,10 @@
     "Endocarditis from mouth bacteria": ["heart"],
     "River blindness": ["eyes"],
     "Fungal keratitis": ["eyes"],
-    "Acanthamoeba keratitis": ["eyes"]
+    "Acanthamoeba keratitis": ["eyes"],
+    "Septic arthritis": ["bones"],
+    "Osteomyelitis": ["bones"],
+    "Mycetoma": ["bones"]
   },
   "TROPISM_REAL": {
     "Ringworm": ["skin"],
@@ -155,7 +158,10 @@
     "Urinary infection (E. coli)": ["tract"],
     "Trachoma": ["eyes"],
     "Conjunctivitis": ["eyes"],
-    "Toxoplasmosis": ["brain", "eyes"]
+    "Toxoplasmosis": ["brain", "eyes"],
+    "Chikungunya": ["bones"],
+    "Lyme disease": ["bones", "brain", "heart"],
+    "Brucellosis": ["bones", "spleen", "liver"]
   },
   "FLORA": {
     "Urinary infection (E. coli)": "gut",
