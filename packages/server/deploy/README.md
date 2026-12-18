@@ -2,7 +2,7 @@
 
 The relay runs on a Google Cloud `e2-micro` in Mumbai (paid, about ₹1,000 a month once the trial
 credit expires), behind Caddy, at
-`wss://play.flameofprometheus.com/relay` (until 18 December 2026,
+`wss://immunity-wars.flameofprometheus.com/relay` (until 18 December 2026,
 `wss://immunity-wars.kartikchaudhary.com/relay`, which stays: see "The move to flameofprometheus.com"
 below). Why Google, what it costs, and why not Oracle, whose
 sign-up refused us: [`docs/for-P3.md`](../../../docs/for-P3.md) §5 and
@@ -103,8 +103,9 @@ one means changing the DNS record in step 4.
 
 ### 4. The DNS records
 
-At Hostinger, for `flameofprometheus.com`, A records to the server's External IP for `play` (the
-game and the relay), `tutor`, `uat` and `class`. At Squarespace, for `kartikchaudhary.com`, one A
+At Hostinger, for `flameofprometheus.com`, A records to the server's External IP for
+`immunity-wars` (the game and the relay), `uat.immunity-wars`, `class.immunity-wars`, `tutor` (shared
+by every game) and `play` (a redirect to the game, kept free for a page of all the games). At Squarespace, for `kartikchaudhary.com`, one A
 record to the same address for `immunity-wars`, the old name (below). Nothing else changes: the
 other records of both domains are left exactly as they are.
 
@@ -119,7 +120,7 @@ key you have):
 
    ```bash
    scp packages/server/deploy/setup.sh deploy@<ip>:/tmp/
-   ssh deploy@<ip> "sudo bash /tmp/setup.sh play.flameofprometheus.com immunity-wars.kartikchaudhary.com"
+   ssh deploy@<ip> "sudo bash /tmp/setup.sh immunity-wars.flameofprometheus.com immunity-wars.kartikchaudhary.com"
    ```
 
    The second name is the old one, kept for what still names it (below). It sets India time, adds a 1 GB swap file, installs Node and Caddy from their signed
@@ -130,22 +131,22 @@ key you have):
 2. **Deploy**:
 
    ```bash
-   SERVER=deploy@<ip> HOST_NAME=play.flameofprometheus.com bash packages/server/deploy/deploy.sh
+   SERVER=deploy@<ip> HOST_NAME=immunity-wars.flameofprometheus.com bash packages/server/deploy/deploy.sh
    ```
 
    It runs the relay's tests, including the one that plays against the bundle itself, builds the
    bundle, installs it as a new version, restarts the relay **only if nobody is connected**, and
-   checks that `https://play.flameofprometheus.com/relay` answers.
+   checks that `https://immunity-wars.flameofprometheus.com/relay` answers.
 
 3. **Measure, for Gate B**: the lag from a phone, the relay's time per action on the server itself,
    the data a game uses, and Google's free allowance re-read that day.
 
 4. **The app** (P3.6, ruled 25 September 2026: served from this server, beside the relay, at
-   `https://play.flameofprometheus.com/`). Needs `setup.sh` from P3.6 or later on the server
+   `https://immunity-wars.flameofprometheus.com/`). Needs `setup.sh` from P3.6 or later on the server
    (step 1 again), which serves it; then:
 
    ```bash
-   SERVER=deploy@<ip> HOST_NAME=play.flameofprometheus.com bash packages/server/deploy/deploy-app.sh
+   SERVER=deploy@<ip> HOST_NAME=immunity-wars.flameofprometheus.com bash packages/server/deploy/deploy-app.sh
    ```
 
    It builds the app as players get it and **refuses a build that does not talk to this server's
@@ -157,14 +158,14 @@ key you have):
    the usual place).
 
 5. **The version check, for P3.6 only** (ruled the same day): a build that claims the protocol
-   version before the current one, at `https://play.flameofprometheus.com/old/`, to be
+   version before the current one, at `https://immunity-wars.flameofprometheus.com/old/`, to be
    opened in a **private tab** and refused with the words *"Update the app"*. It is built from HEAD
    and must start, served at `/old/`, before it is copied. Put it for the check, and take it away
    after:
 
    ```bash
-   SERVER=deploy@<ip> HOST_NAME=play.flameofprometheus.com bash packages/server/deploy/old-build.sh put
-   SERVER=deploy@<ip> HOST_NAME=play.flameofprometheus.com bash packages/server/deploy/old-build.sh remove
+   SERVER=deploy@<ip> HOST_NAME=immunity-wars.flameofprometheus.com bash packages/server/deploy/old-build.sh put
+   SERVER=deploy@<ip> HOST_NAME=immunity-wars.flameofprometheus.com bash packages/server/deploy/old-build.sh remove
    ```
 
 ## The counts of play
@@ -221,9 +222,16 @@ last read from it.
 ## The move to flameofprometheus.com (18 December 2026)
 
 Ruled by Shantanu on 18 December 2026: the game moves from `immunity-wars.kartikchaudhary.com` to
-**`play.flameofprometheus.com`**, on the same server, with nothing copied. The tutor, the UAT build
-and the school pilot move with it, to `tutor.`, `uat.` and `class.flameofprometheus.com`, and are not
+**`immunity-wars.flameofprometheus.com`**, on the same server, with nothing copied. The tutor, the UAT build
+and the school pilot move with it, to `tutor.flameofprometheus.com` (a service every game may use),
+`uat.immunity-wars.flameofprometheus.com` and `class.immunity-wars.flameofprometheus.com`, and are not
 kept on their old names: nobody outside the family uses them.
+
+*Corrected the same day, on his word:* the game was first moved to `play.flameofprometheus.com`, with
+`uat.` and `class.` straight under the domain. A game took the name every other game would need, so
+each game has a name of its own, and its UAT and class addresses sit under it. `play.` is kept as a
+302 to the game (and `/sw.js` there as the worker that removes itself), until a page of all the games
+takes it. `rename-host.sh` made that change on the live server.
 
 **What stays on the old name, and why.**
 

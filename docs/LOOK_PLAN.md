@@ -5213,3 +5213,20 @@ redirect instead of keeping the old version (`packages/server/deploy/README.md`,
 flameofprometheus.com"). **His word is asked before each DNS change, each change on the server, each
 Play Console change and the Android release.**
 
+
+### Corrected the same day: each game has a name of its own
+
+Done that afternoon: the DNS records, the sign-in's origins and the server moved to the names above
+(`move-host.sh`), and checked live. Then he asked: *"why did we do play.flameofprometheus.com then
+where will the other games go?"* Put three ways with a recommendation, he answered *"agree with all
+your recommendations/suggestions"*:
+
+| | Now |
+|---|---|
+| The game | **`immunity-wars.flameofprometheus.com`**: a name of its own, so its saves, its offline copy and its settings are its own. A path under one shared name was not chosen: the whole app and its worker assume the root of an address, and games under one address would share one storage |
+| The tutor | `tutor.flameofprometheus.com`, unchanged: a service every game may use (§53) |
+| UAT and the school pilot | `uat.immunity-wars.` and `class.immunity-wars.flameofprometheus.com`: they are this game's |
+| `play.flameofprometheus.com` | A 302 to the game, with the worker that removes itself at `/sw.js`, kept free for a page of all the games |
+
+Nothing had been released with `play.` built in: the app was not redeployed, and store build code 5
+was not built. `rename-host.sh` makes the change on the live server, as `move-host.sh` did.

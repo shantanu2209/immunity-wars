@@ -290,8 +290,8 @@ describe('the stored record', () => {
 
 describe('where increments go', () => {
   it('is the count path beside the relay, by the same host', () => {
-    expect(countUrlOf('wss://play.flameofprometheus.com/relay')).toBe(
-      'https://play.flameofprometheus.com/count',
+    expect(countUrlOf('wss://immunity-wars.flameofprometheus.com/relay')).toBe(
+      'https://immunity-wars.flameofprometheus.com/count',
     );
     // The old name, which every Android app before store build code 5 still counts to.
     expect(countUrlOf('wss://immunity-wars.kartikchaudhary.com/relay')).toBe(

@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # The move to flameofprometheus.com (docs/LOOK_PLAN.md §61, ruled 18 December 2026), ON THE LIVE
-# SERVER, once. Run from the PC:
+# SERVER, once. RUN ON 18 DECEMBER 2026, and not to be run again: the same day the game was given a
+# name of its own, immunity-wars.flameofprometheus.com, by rename-host.sh. Run from the PC:
 #
 #   SERVER=deploy@<server address> bash packages/server/deploy/move-host.sh
 #
