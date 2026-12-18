@@ -265,5 +265,19 @@
   "place.itself": "{organ} ਦੇ ਅੰਦਰ",
   "place.branch": "{organ} ਸ਼ਾਖ਼ਾ {step}",
   "place.bloodstream": "ਖ਼ੂਨ ਦਾ ਵਹਾਅ",
-  "resident.lymphNode": "ਲਸੀਕਾ ਗੰਢ ਦਾ ਮੈਕਰੋਫੇਜ"
+  "resident.lymphNode": "ਲਸੀਕਾ ਗੰਢ ਦਾ ਮੈਕਰੋਫੇਜ",
+  "condition.chemotherapy.name": "ਕੀਮੋਥੈਰੇਪੀ",
+  "condition.chemotherapy.tell": "ਘੱਟ ਨਿਊਟ੍ਰੋਫਿਲ: ਨਿਊਟ੍ਰੋਫਿਲ ਨੂੰ ਵਾਪਸ ਆਉਣ ਵਿੱਚ ਦੁੱਗਣਾ ਸਮਾਂ ਲੱਗਦਾ ਹੈ।",
+  "condition.hiv.name": "ਐਡਵਾਂਸਡ ਐੱਚਆਈਵੀ",
+  "condition.hiv.tell": "ਘੱਟ ਹੈਲਪਰ ਟੀ-ਸੈੱਲ: ਹੈਲਪਰ ਟੀ-ਸੈੱਲ ਕਿਸੇ ਦੀ ਮਦਦ ਨਹੀਂ ਕਰਦਾ, ਅਤੇ ਕਿੱਲਰ ਟੀ-ਸੈੱਲ ਇੱਕ ਕਦਮ ਘੱਟ ਪਹੁੰਚਦਾ ਹੈ।",
+  "condition.transplant.name": "ਟ੍ਰਾਂਸਪਲਾਂਟ ਦੀਆਂ ਦਵਾਈਆਂ",
+  "condition.transplant.tell": "ਇਹ ਸਰੀਰ ਨੂੰ ਨਵਾਂ ਅੰਗ ਠੁਕਰਾਉਣ ਤੋਂ ਰੋਕਦੀਆਂ ਹਨ: ਹਰ ਵਾਰ ਬਣਾਉਣ ਤੇ ਇੱਕ ਐਂਟੀਬਾਡੀ ਘੱਟ ਬਣਦੀ ਹੈ, ਅਤੇ ਕੋਈ ਯਾਦ ਨਹੀਂ ਬਣ ਸਕਦੀ।",
+  "condition.noSpleen.name": "ਕੰਮ ਕਰਦੀ ਤਿੱਲੀ ਨਹੀਂ",
+  "condition.noSpleen.tell": "ਸਾਰੀ ਖੇਡ ਦੌਰਾਨ ਤਿੱਲੀ ਖ਼ਰਾਬ ਰਹਿੰਦੀ ਹੈ, ਅਤੇ ਬੈਕਟੀਰੀਆ ਆਸਾਨੀ ਨਾਲ ਵੰਡੇ ਜਾਂਦੇ ਹਨ।",
+  "condition.diabetes.name": "ਸ਼ੂਗਰ",
+  "condition.diabetes.tell": "ਅੰਗ ਦੁੱਗਣੀ ਹੌਲੀ ਰਫ਼ਤਾਰ ਨਾਲ ਠੀਕ ਹੁੰਦੇ ਹਨ, ਅਤੇ ਚਮੜੀ ਰਾਹੀਂ ਆਉਣ ਵਾਲੇ ਕੀਟਾਣੂ ਇੱਕ ਕਦਮ ਹੋਰ ਅੰਦਰੋਂ ਸ਼ੁਰੂ ਕਰਦੇ ਹਨ।",
+  "condition.malnutrition.name": "ਕੁਪੋਸ਼ਣ",
+  "condition.malnutrition.tell": "ਹਰ ਵਾਰੀ ਇੱਕ ਐਕਸ਼ਨ ਪੁਆਇੰਟ ਘੱਟ, ਅਤੇ ਹਰ ਐਂਟੀਬਾਡੀ ਭੰਡਾਰ ਵਿੱਚ ਇੱਕ ਘੱਟ ਸਮਾਉਂਦੀ ਹੈ।",
+  "condition.oldAge.name": "ਬੁਢਾਪਾ",
+  "condition.oldAge.tell": "ਰੋਗ ਪ੍ਰਤੀਰੋਧਕ ਪ੍ਰਣਾਲੀ ਬੁੱਢੀ ਹੋ ਗਈ ਹੈ: ਹਰ ਵਾਰੀ ਇੱਕ ਐਕਸ਼ਨ ਪੁਆਇੰਟ ਘੱਟ, ਅਤੇ ਕੋਈ ਯਾਦ ਨਹੀਂ ਬਣ ਸਕਦੀ।"
 }

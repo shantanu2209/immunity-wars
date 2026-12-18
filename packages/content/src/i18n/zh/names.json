@@ -265,5 +265,19 @@
   "place.itself": "{organ}内部",
   "place.branch": "{organ}分支第{step}格",
   "place.bloodstream": "血流",
-  "resident.lymphNode": "淋巴结巨噬细胞"
+  "resident.lymphNode": "淋巴结巨噬细胞",
+  "condition.chemotherapy.name": "化疗",
+  "condition.chemotherapy.tell": "中性粒细胞少：中性粒细胞要花两倍时间才能回来。",
+  "condition.hiv.name": "晚期艾滋病毒感染",
+  "condition.hiv.tell": "辅助T细胞少：辅助T细胞帮不了任何细胞，杀伤T细胞的射程少一步。",
+  "condition.transplant.name": "移植药物",
+  "condition.transplant.tell": "它们阻止身体排斥新器官：每次制造少产生一个抗体，也无法形成记忆。",
+  "condition.noSpleen.name": "没有正常的脾脏",
+  "condition.noSpleen.tell": "脾脏整局都处于受损状态，细菌更容易分裂。",
+  "condition.diabetes.name": "糖尿病",
+  "condition.diabetes.tell": "器官恢复慢一倍，经皮肤进入的病菌从更深一步处开始。",
+  "condition.malnutrition.name": "营养不良",
+  "condition.malnutrition.tell": "每回合少一个行动点，每个抗体库少装一个。",
+  "condition.oldAge.name": "衰老",
+  "condition.oldAge.tell": "免疫系统已经衰老：每回合少一个行动点，也无法形成记忆。"
 }

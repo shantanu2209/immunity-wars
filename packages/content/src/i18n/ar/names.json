@@ -265,5 +265,19 @@
   "place.itself": "داخل {organ}",
   "place.branch": "فرع {organ} {step}",
   "place.bloodstream": "مجرى الدم",
-  "resident.lymphNode": "بلعم العقدة اللمفية"
+  "resident.lymphNode": "بلعم العقدة اللمفية",
+  "condition.chemotherapy.name": "العلاج الكيميائي",
+  "condition.chemotherapy.tell": "عدلات قليلة: تحتاج العدلة إلى ضعف الوقت لتعود.",
+  "condition.hiv.name": "فيروس نقص المناعة المتقدم",
+  "condition.hiv.tell": "خلايا تائية مساعدة قليلة: الخلية التائية المساعدة لا تساعد أحدًا، والخلية التائية القاتلة تصل خطوة أقل.",
+  "condition.transplant.name": "أدوية زراعة الأعضاء",
+  "condition.transplant.tell": "تمنع الجسم من رفض عضو جديد: كل إنتاج يصنع جسمًا مضادًا أقل، ولا يمكن أن تتكون ذاكرة.",
+  "condition.noSpleen.name": "لا طحال يعمل",
+  "condition.noSpleen.tell": "يبقى الطحال متضررًا طوال اللعبة، وتنقسم البكتيريا بسهولة أكبر.",
+  "condition.diabetes.name": "السكري",
+  "condition.diabetes.tell": "تتعافى الأعضاء أبطأ بمرتين، والجراثيم التي تدخل من الجلد تبدأ خطوة أعمق.",
+  "condition.malnutrition.name": "سوء التغذية",
+  "condition.malnutrition.tell": "نقطة عمل أقل في كل دور، وكل مخزون أجسام مضادة يتسع لواحد أقل.",
+  "condition.oldAge.name": "الشيخوخة",
+  "condition.oldAge.tell": "شاخ الجهاز المناعي: نقطة عمل أقل في كل دور، ولا يمكن أن تتكون ذاكرة."
 }

@@ -31,7 +31,8 @@
     "surfaceEntry",
     "lymphNodes",
     "ownFlora",
-    "newborn"
+    "newborn",
+    "weakened"
   ],
   "MEDICINES": ["antitoxin", "antivenom", "vaccine"],
   "PACKS": [
@@ -375,6 +376,23 @@
         "rareEvents": [],
         "medicines": [],
         "mechanics": ["newborn"]
+      }
+    },
+    {
+      "id": "weakened",
+      "access": "locked",
+      "rules": "4.3.0",
+      "needs": ["core"],
+      "brings": {
+        "diseases": [],
+        "cells": [],
+        "organs": [],
+        "routes": [],
+        "classes": [],
+        "events": [],
+        "rareEvents": [],
+        "medicines": [],
+        "mechanics": ["weakened"]
       }
     }
   ]

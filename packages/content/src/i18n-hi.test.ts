@@ -20,6 +20,7 @@ import {
   DZSTATS,
   ENGINE_I18N_EN,
   ENGINE_I18N_HI,
+  CONDITIONS,
   EVENTS,
   FAMILIES,
   GLOSSARY_I18N_EN,
@@ -96,6 +97,11 @@ describe('the Hindi edition is whole', () => {
       expected[`event.${k}.name`] = '';
       expected[`event.${k}.why`] = '';
       expected[`event.${k}.tell`] = '';
+    }
+    // Queue Q31: the long-term conditions a weakened body may start with, said in the log.
+    for (const k of Object.keys(CONDITIONS.list)) {
+      expected[`condition.${k}.name`] = '';
+      expected[`condition.${k}.tell`] = '';
     }
     for (const k of Object.keys(RARE as Record<string, unknown>)) {
       expected[`rare.${k}.name`] = '';

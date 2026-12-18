@@ -32,6 +32,7 @@ import {
   LYMPH_STEP,
   MALARIA_LIVER_TURNS,
   MOTHER,
+  CONDITIONS,
   ORGANS,
   RESIDENT_NAME,
   ROUTES,
@@ -49,6 +50,7 @@ import {
   lodgesInNode,
   surfaceOrgans,
   wormAllowed,
+  conditionFurtherIn,
 } from './queries.js';
 import type {
   Fx,
@@ -434,7 +436,9 @@ export function makeInvader(g: GameState, c: Card, mother?: 'placenta' | 'birth'
     }
     // A BROKEN BARRIER (queue Q21): while the organ that guards this way in is damaged, the germ
     // starts one step further in. Never closer than one step from where it is going.
-    if (barrierBroken(g, c.lane)) iv.step = Math.max(1, iv.step - 1);
+    // Diabetes (queue Q31) breaks the skin's defence in the same way, all game.
+    if (barrierBroken(g, c.lane) || conditionFurtherIn(g, c.lane))
+      iv.step = Math.max(1, iv.step - 1);
   }
   return iv;
 }
@@ -707,6 +711,35 @@ export function newGame(cfg: NewGameConfig): GameState {
   // every store starts full, as the Passive antibodies crisis fills it. And her cards arrive on the
   // first turns, one a turn, written as the lesson's arrivals are, so the deck is not touched; a
   // game handed turns of its own keeps them. Every other game draws nothing more here.
+  // THE WEAKENED BODY (queue Q31, Shantanu, 18 December 2026; docs/DEVIATIONS.md #31): only in a
+  // game whose pool brings the mechanic weakened. The body starts with one long-term condition, or
+  // up to CONDITIONS.most, drawn at random and kept all game. Each weakens a real part of the
+  // immune system, read where that part is (`conditionHas` and its kin), and deals its own
+  // opportunists a second time: the deck is shuffled again with them in it. A condition that
+  // damages an organ damages it now, for good.
+  if (pool && pool.mechanics && pool.mechanics.includes('weakened')) {
+    const ids = Object.keys(CONDITIONS.list);
+    const n = 1 + Math.floor(Math.random() * Math.min(CONDITIONS.most, ids.length));
+    g.conditions = shuffle(ids).slice(0, n);
+    const extra: Card[] = [];
+    for (const k of g.conditions) {
+      const c = CONDITIONS.list[k];
+      if (!c) continue;
+      g.apMax = Math.max(1, g.apMax - (c.apLess ?? 0));
+      g.ap = Math.max(1, g.ap - (c.apLess ?? 0));
+      const o = c.chronic ? g.organs[c.chronic] : undefined;
+      if (o) {
+        o.hp = Math.max(1, o.max - 1);
+        o.chronic = true;
+      }
+      for (const dz of c.opportunists) {
+        const card = cards.find((x) => x.dz === dz);
+        if (card && pool.diseases.includes(dz)) extra.push({ ...card });
+      }
+      pushLog(g, `A weakened body: <b>${c.name}</b>. ${c.tell}`, 'bad');
+    }
+    if (extra.length) g.deck = shuffle(g.deck.concat(extra));
+  }
   if (pool && pool.mechanics && pool.mechanics.includes('newborn')) {
     g.newborn = true;
     FAM_KEYS.forEach((f) => {

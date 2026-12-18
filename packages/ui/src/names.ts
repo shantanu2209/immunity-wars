@@ -11,6 +11,7 @@
 import {
   BEAT_BY_TYPE,
   CNAME,
+  CONDITIONS,
   EVENTS,
   FAMILIES,
   LYMPH_NODES,
@@ -224,6 +225,11 @@ function englishPairs(): [string, string, RegExp][] {
     add(`event.${k}.name`, String(v.name ?? ''));
   for (const [k, v] of Object.entries(RARE as Record<string, { name?: string }>))
     add(`rare.${k}.name`, String(v.name ?? ''));
+  // Queue Q31: a weakened body's conditions, which the engine's log line names and explains.
+  for (const [k, v] of Object.entries(CONDITIONS.list)) {
+    add(`condition.${k}.name`, v.name);
+    add(`condition.${k}.tell`, v.tell);
+  }
   for (const k of Object.keys(names)) {
     if (k.startsWith('disease.')) add(k, k.slice('disease.'.length));
   }

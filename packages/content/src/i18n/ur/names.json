@@ -265,5 +265,19 @@
   "place.itself": "{organ} کے اندر",
   "place.branch": "{organ} شاخ {step}",
   "place.bloodstream": "خون کا دھارا",
-  "resident.lymphNode": "لمفی غدود کا میکروفیج"
+  "resident.lymphNode": "لمفی غدود کا میکروفیج",
+  "condition.chemotherapy.name": "کیموتھراپی",
+  "condition.chemotherapy.tell": "کم نیوٹروفل: نیوٹروفل کو واپس آنے میں دگنا وقت لگتا ہے۔",
+  "condition.hiv.name": "ایڈوانسڈ ایچ آئی وی",
+  "condition.hiv.tell": "کم ہیلپر ٹی سیل: ہیلپر ٹی سیل کسی کی مدد نہیں کرتا، اور کلر ٹی سیل ایک قدم کم دور تک پہنچتا ہے۔",
+  "condition.transplant.name": "پیوندکاری کی دوائیں",
+  "condition.transplant.tell": "یہ جسم کو نئے عضو کو رد کرنے سے روکتی ہیں: ہر بار بنانے پر ایک اینٹی باڈی کم بنتی ہے، اور کوئی یادداشت نہیں بن سکتی۔",
+  "condition.noSpleen.name": "کام کرنے والی تلی نہیں",
+  "condition.noSpleen.tell": "تلی پورے کھیل میں خراب رہتی ہے، اور بیکٹیریا آسانی سے تقسیم ہوتے ہیں۔",
+  "condition.diabetes.name": "ذیابیطس",
+  "condition.diabetes.tell": "اعضا دگنی سست رفتار سے ٹھیک ہوتے ہیں، اور جلد سے داخل ہونے والے جراثیم ایک قدم مزید اندر سے شروع ہوتے ہیں۔",
+  "condition.malnutrition.name": "غذائی قلت",
+  "condition.malnutrition.tell": "ہر باری ایک ایکشن پوائنٹ کم، اور ہر اینٹی باڈی ذخیرے میں ایک کم سماتی ہے۔",
+  "condition.oldAge.name": "بڑھاپا",
+  "condition.oldAge.tell": "مدافعتی نظام بوڑھا ہو گیا ہے: ہر باری ایک ایکشن پوائنٹ کم، اور کوئی یادداشت نہیں بن سکتی۔"
 }

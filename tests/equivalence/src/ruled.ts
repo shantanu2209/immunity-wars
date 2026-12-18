@@ -21,7 +21,7 @@
  * publishes and the rig pins byte for byte.
  */
 export interface RuledChange {
-  /** The queue's number for it, `Q1` to `Q30`. */
+  /** The queue's number for it, `Q1` to `Q31`. */
   readonly queue: string;
   /** What the edit does, in words, for a report that names it. */
   readonly name: string;
@@ -1121,5 +1121,114 @@ export const RULED: readonly RuledChange[] = [
     find: 'if(written && g.written && g.turn>=g.written.length) delete g.written;',
     replace:
       'if(written && g.written && g.turn>=g.written.length){ delete g.written; delete g.mother; }',
+  },
+  // Q31, THE WEAKENED BODY (Shantanu, 18 December 2026; docs/LOOK_PLAN.md §65; docs/DEVIATIONS.md
+  // #31): in a game whose pool brings the mechanic weakened, the body starts with one or two
+  // long-term conditions drawn at random, each weakening a real part of the immune system all game
+  // and dealing its opportunists a second time. None of it changes a game without the mechanic.
+  {
+    queue: 'Q31',
+    name: 'the long-term conditions a weakened body may start with',
+    find: '"Newborn eye infection":{"route":"birth","organs":["eyes"],"only":true}}};',
+    replace:
+      '"Newborn eye infection":{"route":"birth","organs":["eyes"],"only":true}}};\nconst CONDITIONS={"most":2,"list":{"chemotherapy":{"name":"Chemotherapy","tell":"Few neutrophils: the Neutrophil takes twice as long to come back.","neutrophilWait":2,"opportunists":["Aspergillosis","Candida"]},"hiv":{"name":"Advanced HIV","tell":"Few helper T-cells: the Helper T-Cell helps no one, and the Killer T-Cell reaches one step less.","noHelper":true,"killerRangeLess":1,"opportunists":["Pneumocystis pneumonia","Cryptococcus","Toxoplasmosis","Cytomegalovirus","Tuberculosis"]},"transplant":{"name":"Transplant medicines","tell":"They stop the body rejecting a new organ: each Produce makes one fewer antibody, and no memory can form.","produceLess":1,"noMemory":true,"opportunists":["Cytomegalovirus","Aspergillosis"]},"noSpleen":{"name":"No working spleen","tell":"The Spleen is damaged for the whole game, and bacteria divide more easily.","chronic":"spleen","opportunists":[]},"diabetes":{"name":"Diabetes","tell":"Organs recover twice as slowly, and germs that enter through the skin start one step further in.","healSlower":2,"furtherIn":["contact","wound"],"opportunists":["Mucormycosis"]},"malnutrition":{"name":"Malnutrition","tell":"One fewer Action Point every turn, and each antibody store holds one fewer.","apLess":1,"capLess":1,"opportunists":[]},"oldAge":{"name":"Old age","tell":"The immune system has aged: one fewer Action Point every turn, and no memory can form.","apLess":1,"noMemory":true,"opportunists":["Listeria","Tuberculosis"]}}};',
+  },
+  {
+    queue: 'Q31',
+    name: 'advanced HIV has destroyed the helper T-cells before the game began, and what each condition does',
+    find: 'function hivActive(g){ return g.flags.specials',
+    replace:
+      'function conditionsOf(g){ return (g.conditions||[]).map(k=>CONDITIONS.list[k]).filter(Boolean); }\nfunction conditionHas(g,k){ return conditionsOf(g).some(c=>!!c[k]); }\nfunction conditionLess(g,k){ return conditionsOf(g).reduce((n,c)=>n+(c[k]||0),0); }\nfunction conditionTimes(g,k){ return conditionsOf(g).reduce((n,c)=>n*(c[k]||1),1); }\nfunction conditionFurtherIn(g,lane){ return conditionsOf(g).some(c=>(c.furtherIn||[]).includes(lane)); }\nfunction hivActive(g){ if(conditionHas(g,"noHelper")) return true; return g.flags.specials',
+  },
+  {
+    queue: 'Q31',
+    name: 'malnutrition: a store holds fewer',
+    find: 'function capFam(g,f){ let c=(AB_CAP_FAM_BY_DIFF[g.difficulty]||AB_CAP_FAM);',
+    replace:
+      'function capFam(g,f){ let c=(AB_CAP_FAM_BY_DIFF[g.difficulty]||AB_CAP_FAM); c=Math.max(1,c-conditionLess(g,"capLess"));',
+  },
+  {
+    queue: 'Q31',
+    name: 'transplant medicines: one fewer a Produce',
+    find: '  return Math.min(base, capRate); }',
+    replace: '  return Math.max(1, Math.min(base, capRate)-conditionLess(g,"produceLess")); }',
+  },
+  {
+    queue: 'Q31',
+    name: 'the breakdown says a condition made fewer',
+    find: 'r=capRate; capped=true; }\n',
+    replace:
+      'r=capRate; capped=true; }\n  { const less=Math.min(conditionLess(g,"produceLess"),r-1); if(less>0){ r-=less; effects.push({label:"A long-term condition", delta:-less, kind:"penalty"}); } }\n',
+  },
+  {
+    queue: 'Q31',
+    name: 'the breakdown says a condition holds fewer',
+    find: 'if(g.fx&&g.fx.capTurns>0) capReasons.push("a temporary effect"); }',
+    replace:
+      'if(g.fx&&g.fx.capTurns>0) capReasons.push("a temporary effect"); if(conditionLess(g,"capLess")>0) capReasons.push("a long-term condition"); }',
+  },
+  {
+    queue: 'Q31',
+    name: 'advanced HIV: the Killer T-Cell reaches less',
+    find: '+ (helperWith(g,"tcell")?1:0);',
+    replace: '+ (helperWith(g,"tcell")?1:0) - conditionLess(g,"killerRangeLess");',
+  },
+  {
+    queue: 'Q31',
+    name: 'chemotherapy: the Neutrophil takes longer to come back',
+    find: '  const wait = helperInBlood(g) ? NEUTROPHIL_REGEN_HELPED : NEUTROPHIL_REGEN;\n',
+    replace:
+      '  const wait = (helperInBlood(g) ? NEUTROPHIL_REGEN_HELPED : NEUTROPHIL_REGEN) * conditionTimes(g,"neutrophilWait");\n',
+  },
+  {
+    queue: 'Q31',
+    name: 'chemotherapy: the Neutrophil spent for longer',
+    find: 'n.regenAt=g.turn+NEUTROPHIL_REGEN;',
+    replace: 'n.regenAt=g.turn+NEUTROPHIL_REGEN*conditionTimes(g,"neutrophilWait");',
+  },
+  {
+    queue: 'Q31',
+    name: 'no memory forms: a vaccine will not take',
+    find: '      if(g.memory[dz]) return err("You are already immune to that.");\n',
+    replace:
+      '      if(g.memory[dz]) return err("You are already immune to that.");\n      if(conditionHas(g,"noMemory")) return err("This body cannot form memory: a vaccine will not take.");\n',
+  },
+  {
+    queue: 'Q31',
+    name: 'no memory forms: a beaten disease is not remembered',
+    find: 'by!=="antivenom" && g.memory &&',
+    replace: 'by!=="antivenom" && !conditionHas(g,"noMemory") && g.memory &&',
+  },
+  {
+    queue: 'Q31',
+    name: 'no working spleen: a second copy on 1 to 4 on Hard',
+    find: 'const triple=r<=3;',
+    replace: 'const triple=r<=(g.organs.spleen&&g.organs.spleen.chronic?4:3);',
+  },
+  {
+    queue: 'Q31',
+    name: 'an organ a condition damaged never recovers',
+    find: 'g.organList.forEach(o=>{ const org=g.organs[o];\n    const dirty=',
+    replace:
+      'g.organList.forEach(o=>{ const org=g.organs[o];\n    if(org.chronic) return;\n    const dirty=',
+  },
+  {
+    queue: 'Q31',
+    name: 'diabetes: organs recover more slowly',
+    find: 'const healAfter=ORGANS[o].healAfter||HEAL_AFTER;',
+    replace: 'const healAfter=(ORGANS[o].healAfter||HEAL_AFTER)*conditionTimes(g,"healSlower");',
+  },
+  {
+    queue: 'Q31',
+    name: 'diabetes: germs through the skin start further in',
+    find: 'if(barrierBroken(g,c.lane)) iv.step=',
+    replace: 'if(barrierBroken(g,c.lane)||conditionFurtherIn(g,c.lane)) iv.step=',
+  },
+  {
+    queue: 'Q31',
+    name: 'a weakened body starts with its conditions, and its opportunists dealt twice',
+    find: '  if(pool && pool.mechanics && pool.mechanics.includes("newborn")){',
+    replace:
+      '  if(pool && pool.mechanics && pool.mechanics.includes("weakened")){\n    const ids=Object.keys(CONDITIONS.list); const n=1+Math.floor(Math.random()*Math.min(CONDITIONS.most,ids.length));\n    g.conditions=shuffle(ids).slice(0,n); const extra=[];\n    for(const k of g.conditions){ const c=CONDITIONS.list[k]; if(!c) continue;\n      g.apMax=Math.max(1,g.apMax-(c.apLess||0)); g.ap=Math.max(1,g.ap-(c.apLess||0));\n      const o=c.chronic?g.organs[c.chronic]:undefined; if(o){ o.hp=Math.max(1,o.max-1); o.chronic=true; }\n      for(const dz of c.opportunists){ const card=[...DECK_MASTER,...DECK_MORE].find(x=>x.dz===dz); if(card && pool.diseases.includes(dz)) extra.push({...card}); }\n      pushLog(g,`A weakened body: <b>${c.name}</b>. ${c.tell}`,"bad");\n    }\n    if(extra.length) g.deck=shuffle(g.deck.concat(extra));\n  }\n  if(pool && pool.mechanics && pool.mechanics.includes("newborn")){',
   },
 ];

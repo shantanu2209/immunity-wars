@@ -265,5 +265,19 @@
   "place.itself": "{organ}-এর ভেতরে",
   "place.branch": "{organ} শাখা {step}",
   "place.bloodstream": "রক্তস্রোত",
-  "resident.lymphNode": "লসিকা গ্রন্থির ম্যাক্রোফেজ"
+  "resident.lymphNode": "লসিকা গ্রন্থির ম্যাক্রোফেজ",
+  "condition.chemotherapy.name": "কেমোথেরাপি",
+  "condition.chemotherapy.tell": "কম নিউট্রোফিল: নিউট্রোফিল ফিরে আসতে দ্বিগুণ সময় নেয়।",
+  "condition.hiv.name": "অ্যাডভান্সড এইচআইভি",
+  "condition.hiv.tell": "কম হেল্পার টি-কোষ: হেল্পার টি-কোষ কাউকে সাহায্য করে না, আর কিলার টি-কোষ এক ধাপ কম পৌঁছায়।",
+  "condition.transplant.name": "প্রতিস্থাপনের ওষুধ",
+  "condition.transplant.tell": "এগুলো শরীরকে নতুন অঙ্গ প্রত্যাখ্যান করা থেকে আটকায়: প্রতিবার তৈরি করলে একটি অ্যান্টিবডি কম হয়, আর কোনো স্মৃতি তৈরি হতে পারে না।",
+  "condition.noSpleen.name": "কার্যকর প্লীহা নেই",
+  "condition.noSpleen.tell": "পুরো খেলা জুড়ে প্লীহা ক্ষতিগ্রস্ত থাকে, আর ব্যাকটেরিয়া সহজে বিভক্ত হয়।",
+  "condition.diabetes.name": "ডায়াবেটিস",
+  "condition.diabetes.tell": "অঙ্গ দ্বিগুণ ধীরে সেরে ওঠে, আর ত্বক দিয়ে ঢোকা জীবাণু এক ধাপ আরও ভেতর থেকে শুরু করে।",
+  "condition.malnutrition.name": "অপুষ্টি",
+  "condition.malnutrition.tell": "প্রতি পালায় একটি অ্যাকশন পয়েন্ট কম, আর প্রতিটি অ্যান্টিবডি ভাণ্ডারে একটি কম ধরে।",
+  "condition.oldAge.name": "বার্ধক্য",
+  "condition.oldAge.tell": "রোগ প্রতিরোধ ব্যবস্থা বুড়িয়ে গেছে: প্রতি পালায় একটি অ্যাকশন পয়েন্ট কম, আর কোনো স্মৃতি তৈরি হতে পারে না।"
 }

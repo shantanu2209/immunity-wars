@@ -243,6 +243,44 @@ export const EventsS = z.strictObject({
   BAD_POOL: z.array(z.string()),
   GOOD_POOL: z.array(z.string()),
   RARE: z.record(z.string(), RareDefS),
+  /**
+   * QUEUE Q31 (Shantanu, 18 December 2026; docs/DEVIATIONS.md #31): THE WEAKENED BODY. Long-term
+   * conditions a body may start with, one to `most` drawn at random, each weakening a real part of
+   * the immune system for the whole game, and each dealing its own opportunists a second time.
+   * Read only in a game whose pool brings the mechanic weakened.
+   */
+  CONDITIONS: z.strictObject({
+    most: z.number().int().positive(),
+    list: z.record(
+      z.string(),
+      z.strictObject({
+        name: z.string(),
+        tell: z.string(),
+        /** Action Points fewer every turn. */
+        apLess: z.number().int().positive().optional(),
+        /** Antibodies fewer in every store. */
+        capLess: z.number().int().positive().optional(),
+        /** Antibodies fewer from each Produce, never below one. */
+        produceLess: z.number().int().positive().optional(),
+        /** No memory forms: a vaccine will not take, and a beaten disease is not remembered. */
+        noMemory: z.literal(true).optional(),
+        /** The Helper T-Cell helps no one, as when HIV has destroyed it. */
+        noHelper: z.literal(true).optional(),
+        /** Steps fewer the Killer T-Cell reaches. */
+        killerRangeLess: z.number().int().positive().optional(),
+        /** How many times as long a spent Neutrophil takes to come back. */
+        neutrophilWait: z.number().int().min(2).optional(),
+        /** How many times as many clear turns an organ needs to recover. */
+        healSlower: z.number().int().min(2).optional(),
+        /** Ways in whose germs start one step further in, as through broken skin. */
+        furtherIn: z.array(RouteKeyS).min(1).optional(),
+        /** An organ damaged from the start that never recovers. */
+        chronic: OrganKeyS.optional(),
+        /** Cards dealt a second time, the germs that take advantage of it. */
+        opportunists: z.array(z.string()),
+      }),
+    ),
+  }),
 });
 
 /* ------------------------------------------------------------------ *
@@ -532,6 +570,18 @@ export const RulesPackS = z
           path: ['FLORA', dz],
           message: `"${dz}"'s flora home, ${home}, is not an organ a germ lives on`,
         });
+      }
+    }
+    /* Queue Q31: an opportunist a condition deals a second time is a card. */
+    for (const [id, c] of Object.entries(p.CONDITIONS.list)) {
+      for (const dz of c.opportunists) {
+        if (!cards.has(dz)) {
+          ctx.addIssue({
+            code: 'custom',
+            path: ['CONDITIONS', 'list', id],
+            message: `the condition "${id}" deals "${dz}", which is no card`,
+          });
+        }
       }
     }
     /*
@@ -1317,6 +1367,8 @@ export const ModesS = z.strictObject({
         players: z.array(z.enum(['alone', 'together'])).min(1),
         /** Offered on the screen that picks how to play. */
         choose: z.boolean(),
+        /** The difficulty the mode is played on, where it is played on one only (queue Q31). */
+        difficulty: z.enum(['training', 'normal', 'hard']).optional(),
       }),
     )
     .min(1),

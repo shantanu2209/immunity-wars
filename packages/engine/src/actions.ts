@@ -64,6 +64,8 @@ import {
   spawnCount,
   samePlace,
   snipeTargets,
+  conditionHas,
+  conditionTimes,
 } from './queries.js';
 import { branchLen, lymphPartners } from './primitives.js';
 import { pushUndo, undo, viewState } from './view.js';
@@ -425,6 +427,10 @@ function act(g: GameState, a: Action): ActionResult {
         );
       }
       if (g.memory[dz]) return err('You are already immune to that.');
+      // THE WEAKENED BODY (queue Q31): transplant medicines and old age leave a body that cannot form
+      // memory, so a vaccine does not take.
+      if (conditionHas(g, 'noMemory'))
+        return err('This body cannot form memory: a vaccine will not take.');
       const put = Math.max(1, Math.min((a.ap as number) || 1, apNow(g)));
       if (apNow(g) < 1) return err('No Action Points.');
       spendAP(g, g._actingPid, put);
@@ -744,7 +750,7 @@ function act(g: GameState, a: Action): ActionResult {
       present(g, 1);
       n.alive = false;
       n.spentAt = g.turn;
-      n.regenAt = g.turn + NEUTROPHIL_REGEN;
+      n.regenAt = g.turn + NEUTROPHIL_REGEN * conditionTimes(g, 'neutrophilWait');
       n.zone = 'hub';
       n.lane = null;
       n.organ = null;

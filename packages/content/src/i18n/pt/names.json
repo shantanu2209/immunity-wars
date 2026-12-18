@@ -265,5 +265,19 @@
   "place.itself": "dentro do órgão {organ}",
   "place.branch": "{organ}, ramo {step}",
   "place.bloodstream": "a corrente sanguínea",
-  "resident.lymphNode": "Macrófago do linfonodo"
+  "resident.lymphNode": "Macrófago do linfonodo",
+  "condition.chemotherapy.name": "Quimioterapia",
+  "condition.chemotherapy.tell": "Poucos neutrófilos: o Neutrófilo leva o dobro do tempo para voltar.",
+  "condition.hiv.name": "HIV avançado",
+  "condition.hiv.tell": "Poucas células T auxiliares: a Célula T auxiliar não ajuda ninguém, e a Célula T matadora alcança um passo a menos.",
+  "condition.transplant.name": "Remédios de transplante",
+  "condition.transplant.tell": "Eles impedem o corpo de rejeitar um órgão novo: cada Produzir faz um anticorpo a menos, e nenhuma memória pode se formar.",
+  "condition.noSpleen.name": "Sem baço funcional",
+  "condition.noSpleen.tell": "O Baço fica danificado o jogo todo, e as bactérias se dividem com mais facilidade.",
+  "condition.diabetes.name": "Diabetes",
+  "condition.diabetes.tell": "Os órgãos se recuperam duas vezes mais devagar, e os germes que entram pela pele começam um passo mais para dentro.",
+  "condition.malnutrition.name": "Desnutrição",
+  "condition.malnutrition.tell": "Um Ponto de Ação a menos a cada turno, e cada estoque de anticorpos guarda um a menos.",
+  "condition.oldAge.name": "Velhice",
+  "condition.oldAge.tell": "O sistema imunológico envelheceu: um Ponto de Ação a menos a cada turno, e nenhuma memória pode se formar."
 }

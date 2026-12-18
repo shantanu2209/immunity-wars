@@ -90,5 +90,63 @@
       "name": "Cytokine storm",
       "why": "Your immune response went into overdrive and the inflammation itself burned an organ. This is what killed young, healthy people in COVID and in 1918 — the response, not the germ."
     }
+  },
+  "CONDITIONS": {
+    "most": 2,
+    "list": {
+      "chemotherapy": {
+        "name": "Chemotherapy",
+        "tell": "Few neutrophils: the Neutrophil takes twice as long to come back.",
+        "neutrophilWait": 2,
+        "opportunists": ["Aspergillosis", "Candida"]
+      },
+      "hiv": {
+        "name": "Advanced HIV",
+        "tell": "Few helper T-cells: the Helper T-Cell helps no one, and the Killer T-Cell reaches one step less.",
+        "noHelper": true,
+        "killerRangeLess": 1,
+        "opportunists": [
+          "Pneumocystis pneumonia",
+          "Cryptococcus",
+          "Toxoplasmosis",
+          "Cytomegalovirus",
+          "Tuberculosis"
+        ]
+      },
+      "transplant": {
+        "name": "Transplant medicines",
+        "tell": "They stop the body rejecting a new organ: each Produce makes one fewer antibody, and no memory can form.",
+        "produceLess": 1,
+        "noMemory": true,
+        "opportunists": ["Cytomegalovirus", "Aspergillosis"]
+      },
+      "noSpleen": {
+        "name": "No working spleen",
+        "tell": "The Spleen is damaged for the whole game, and bacteria divide more easily.",
+        "chronic": "spleen",
+        "opportunists": []
+      },
+      "diabetes": {
+        "name": "Diabetes",
+        "tell": "Organs recover twice as slowly, and germs that enter through the skin start one step further in.",
+        "healSlower": 2,
+        "furtherIn": ["contact", "wound"],
+        "opportunists": ["Mucormycosis"]
+      },
+      "malnutrition": {
+        "name": "Malnutrition",
+        "tell": "One fewer Action Point every turn, and each antibody store holds one fewer.",
+        "apLess": 1,
+        "capLess": 1,
+        "opportunists": []
+      },
+      "oldAge": {
+        "name": "Old age",
+        "tell": "The immune system has aged: one fewer Action Point every turn, and no memory can form.",
+        "apLess": 1,
+        "noMemory": true,
+        "opportunists": ["Listeria", "Tuberculosis"]
+      }
+    }
   }
 }

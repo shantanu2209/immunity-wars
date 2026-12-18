@@ -5327,3 +5327,37 @@ translated by Claude and read by no native speaker. The medical review is regene
   `queue-q30-the-mother-passes-her-antibodies`; and `reachability-report-whole` and
   `queue-q20-pool-limits-the-deal`, re-aimed at the report and the line as they now read.
 - **Not deployed.** Nothing a player sees changed but three entries in the library.
+
+
+## 65. Ruled 18 December 2026: the weakened body
+
+After mother to baby (§64) he answered *"you can continue with weakened body or whichever one feels
+right"*, and the weakened body was chosen: most of the pathogens that harm people are opportunists.
+Put to him as six rulings, each with a recommendation and the option closest to the science, he
+answered *"yes to all"*:
+
+| Ruling | Ruled |
+|---|---|
+| W1 | **Hard's numbers and the conditions on top,** on the full body; a hidden mode with a locked pack |
+| W2 | **One or two conditions,** drawn at random at the start and said on the first turn |
+| W3 | **Seven conditions:** chemotherapy, advanced HIV, transplant medicines, no working spleen, diabetes, malnutrition, old age, each weakening the part of the immune system it weakens in life |
+| W4 | **Each deals its opportunists a second time** |
+| W5 | **They last the whole game** |
+| W6 | **A locked pack `weakened`,** a hidden mode `weakened`; rules 4.3.0 kept; no change to the standard game |
+
+### Built: queue Q31
+
+[`DEVIATIONS.md`](DEVIATIONS.md) #31 has the whole of it, with what each condition does. The
+conditions are the content's `CONDITIONS` table; the mode records its difficulty, Hard. The engine's
+four new sentences and each condition's name and what it does are in all twenty catalogues,
+translated by Claude and read by no native speaker, and the screens find them by the English the
+engine wrote.
+
+- **Unruled, and his to overrule:** that without a spleen a bacterium on Hard divides a second time
+  on 1 to 4; that nothing falls below one; that no working spleen and malnutrition deal no
+  opportunists of their own (the pneumococcus, which a missing spleen lets in, is not yet a card).
+- **Known, and left:** nothing makes a game from the mode yet; the screens show no condition but the
+  log line.
+- **Controls, each fired:** `queue-q31-a-weakened-body-starts-with-a-condition`,
+  `queue-q31-a-condition-weakens-the-body`, `condition-said-in-the-language`.
+- **Not deployed.** Nothing a player sees changed.

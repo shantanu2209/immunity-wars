@@ -14,6 +14,7 @@ import {
   AB_CAP_FAM,
   AB_CAP_FAM_BY_DIFF,
   AFFINITY_AT,
+  CONDITIONS,
   ANTIBODY_CAP,
   ANTIBODY_RATE,
   EOSINOPHIL_REGEN,
@@ -174,9 +175,47 @@ export function brainSlow(_g: GameState, cell: Placed): boolean {
  * special pathogens
  * ------------------------------------------------------------------ */
 
-/** HIV has destroyed your helper T-cells — but only once it is out of the entry route. */
+/**
+ * HIV has destroyed your helper T-cells — but only once it is out of the entry route. In a weakened
+ * body (queue Q31) advanced HIV has done so before the game began.
+ */
 export function hivActive(g: GameState): boolean {
+  if (conditionHas(g, 'noHelper')) return true;
   return g.flags.specials && g.invaders.some((iv) => iv.killsHelper && iv.zone !== 'route');
+}
+
+/* ------------------------------------------------------------------ *
+ * the weakened body (queue Q31; docs/DEVIATIONS.md #31)
+ * ------------------------------------------------------------------ */
+
+type ConditionDef = (typeof CONDITIONS.list)[string];
+
+/** The long-term conditions this body started with. None in a game that is not a weakened body. */
+function conditionsOf(g: GameState): ConditionDef[] {
+  return (g.conditions ?? []).map((k) => CONDITIONS.list[k]).filter((c): c is ConditionDef => !!c);
+}
+
+/** Whether any condition of this body says so. */
+export function conditionHas(g: GameState, k: 'noMemory' | 'noHelper'): boolean {
+  return conditionsOf(g).some((c) => !!c[k]);
+}
+
+/** How much the body's conditions take away, together. */
+export function conditionLess(
+  g: GameState,
+  k: 'apLess' | 'capLess' | 'produceLess' | 'killerRangeLess',
+): number {
+  return conditionsOf(g).reduce((n, c) => n + (c[k] ?? 0), 0);
+}
+
+/** How many times as long the body's conditions make something take, together. */
+export function conditionTimes(g: GameState, k: 'neutrophilWait' | 'healSlower'): number {
+  return conditionsOf(g).reduce((n, c) => n * (c[k] ?? 1), 1);
+}
+
+/** A germ by this way in starts one step further in, as through broken skin. */
+export function conditionFurtherIn(g: GameState, lane: RouteKey): boolean {
+  return conditionsOf(g).some((c) => (c.furtherIn ?? []).includes(lane));
 }
 
 /** Filarial worms block the lymphatic vessels outright. This is what causes elephantiasis. */
@@ -360,6 +399,8 @@ export function apBreakdown(g: GameState): ApBreakdown {
 /** Per-class antibody storage cap. A damaged liver cannot support the same protein output. */
 export function capFam(g: GameState, _f: AbPoolKey): number {
   let c = AB_CAP_FAM_BY_DIFF[g.difficulty] ?? AB_CAP_FAM;
+  // A long-term condition (queue Q31): malnutrition, a store that holds fewer. Never below one.
+  c = Math.max(1, c - conditionLess(g, 'capLess'));
   if (g.organs.liver && damaged(g, 'liver')) c = Math.min(c, 2);
   if (g.fx && g.fx.capTurns > 0) c = Math.min(c, 2);
   return c;
@@ -403,7 +444,8 @@ export function rateFor(g: GameState): number {
   }
   if (helperWith(g, 'bcell')) base += 1;
   const capRate = RATE_CAP_BY_DIFF[g.difficulty] ?? RATE_CAP_BY_DIFF.normal;
-  return Math.min(base, capRate);
+  // A long-term condition (queue Q31): transplant medicines, one fewer a Produce. Never below one.
+  return Math.max(1, Math.min(base, capRate) - conditionLess(g, 'produceLess'));
 }
 
 /** Affinity maturation is Training-only: practice against one class improves your antibodies. */
@@ -462,6 +504,11 @@ export function productionBreakdown(g: GameState, f: AbPoolKey): ProductionBreak
     r = capRate;
     capped = true;
   }
+  const less = Math.min(conditionLess(g, 'produceLess'), r - 1);
+  if (less > 0) {
+    r -= less;
+    effects.push({ label: 'A long-term condition', delta: -less, kind: 'penalty' });
+  }
   if (g.difficulty === 'training' && (g.made[f] ?? 0) >= AFFINITY_AT) {
     r += 1;
     effects.push({ label: 'Affinity maturation', delta: +1, kind: 'boost' });
@@ -476,6 +523,7 @@ export function productionBreakdown(g: GameState, f: AbPoolKey): ProductionBreak
   if (scap < baseCap) {
     if (g.organs.liver && damaged(g, 'liver')) capReasons.push('liver damaged');
     if (g.fx && g.fx.capTurns > 0) capReasons.push('a temporary effect');
+    if (conditionLess(g, 'capLess') > 0) capReasons.push('a long-term condition');
   }
   const net = blocked ? 0 : r;
   return {
@@ -571,7 +619,10 @@ export function macrophageEatable(g: GameState): Invader[] {
 export function snipeTargets(g: GameState): Invader[] {
   const t = g.cells.tcell;
   if (!t) return [];
-  const R = (SNIPE_RANGE_BY_DIFF[g.difficulty] ?? SNIPE_RANGE) + (helperWith(g, 'tcell') ? 1 : 0);
+  const R =
+    (SNIPE_RANGE_BY_DIFF[g.difficulty] ?? SNIPE_RANGE) +
+    (helperWith(g, 'tcell') ? 1 : 0) -
+    conditionLess(g, 'killerRangeLess');
   return g.invaders.filter((iv) => {
     if (
       !(iv.type === 'hidden' || iv.inMac || (iv.type === 'malaria' && iv.stage === 'liver')) ||
@@ -766,7 +817,9 @@ export function moveDestinations(g: GameState, ck: CellKey): MoveDestination[] {
 export function neutrophilReadyTurn(g: GameState): number | null {
   const n = g.cells.neutrophil;
   if (!n || n.alive) return null;
-  const wait = helperInBlood(g) ? NEUTROPHIL_REGEN_HELPED : NEUTROPHIL_REGEN;
+  const wait =
+    (helperInBlood(g) ? NEUTROPHIL_REGEN_HELPED : NEUTROPHIL_REGEN) *
+    conditionTimes(g, 'neutrophilWait');
   return n.spentAt != null ? n.spentAt + wait : (n.regenAt ?? null);
 }
 
@@ -790,7 +843,8 @@ export function regenBreakdown(
     const broken = marrowBroken(g);
     neutrophil = {
       readyTurn: broken ? null : neutrophilReadyTurn(g),
-      wait: helped ? NEUTROPHIL_REGEN_HELPED : NEUTROPHIL_REGEN,
+      wait:
+        (helped ? NEUTROPHIL_REGEN_HELPED : NEUTROPHIL_REGEN) * conditionTimes(g, 'neutrophilWait'),
       helped,
       marrowBroken: broken,
     };

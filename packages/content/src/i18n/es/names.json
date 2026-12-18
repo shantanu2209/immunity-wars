@@ -265,5 +265,19 @@
   "place.itself": "dentro de {organ}",
   "place.branch": "rama de {organ}, {step}",
   "place.bloodstream": "el torrente sanguíneo",
-  "resident.lymphNode": "Macrófago del ganglio linfático"
+  "resident.lymphNode": "Macrófago del ganglio linfático",
+  "condition.chemotherapy.name": "Quimioterapia",
+  "condition.chemotherapy.tell": "Pocos neutrófilos: el Neutrófilo tarda el doble en volver.",
+  "condition.hiv.name": "VIH avanzado",
+  "condition.hiv.tell": "Pocos linfocitos T colaboradores: el Linfocito T colaborador no ayuda a nadie, y el Linfocito T citotóxico llega un paso menos.",
+  "condition.transplant.name": "Medicamentos de trasplante",
+  "condition.transplant.tell": "Impiden que el cuerpo rechace un órgano nuevo: cada Producir hace un anticuerpo menos, y no se puede formar memoria.",
+  "condition.noSpleen.name": "Sin bazo funcional",
+  "condition.noSpleen.tell": "El Bazo está dañado toda la partida, y las bacterias se dividen con más facilidad.",
+  "condition.diabetes.name": "Diabetes",
+  "condition.diabetes.tell": "Los órganos se recuperan el doble de lento, y los gérmenes que entran por la piel empiezan un paso más adentro.",
+  "condition.malnutrition.name": "Desnutrición",
+  "condition.malnutrition.tell": "Un Punto de Acción menos cada turno, y cada reserva de anticuerpos guarda uno menos.",
+  "condition.oldAge.name": "Vejez",
+  "condition.oldAge.tell": "El sistema inmunitario ha envejecido: un Punto de Acción menos cada turno, y no se puede formar memoria."
 }

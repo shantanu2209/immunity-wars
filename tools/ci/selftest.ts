@@ -3338,8 +3338,8 @@ const CONTROLS: readonly Control[] = [
     file: 'packages/engine/src/spread.ts',
     mutate: (t) =>
       t.replace(
-        'const healAfter = ORGANS[o].healAfter ?? HEAL_AFTER;',
-        'const healAfter = HEAL_AFTER;',
+        'const healAfter = (ORGANS[o].healAfter ?? HEAL_AFTER) *',
+        'const healAfter = HEAL_AFTER *',
       ),
     gate: 'pnpm --filter @immunity-wars/equivalence exec vitest run src/queue-rules.test.ts',
     expect: 'BONE HEALED AS FAST AS THE LUNGS',
@@ -3377,6 +3377,38 @@ const CONTROLS: readonly Control[] = [
     expect: 'STORE IS NOT FULL',
   },
   {
+    id: 'queue-q31-a-weakened-body-starts-with-a-condition',
+    why: 'Queue Q31 (docs/LOOK_PLAN.md section 65): a game whose pool brings the mechanic weakened starts with one or two long-term conditions. With the port drawing none, the queue’s test must FAIL saying a weakened body starts with no condition.',
+    file: 'packages/engine/src/construct.ts',
+    mutate: (t) =>
+      t.replace(
+        'g.conditions = shuffle(ids).slice(0, n);',
+        'g.conditions = shuffle(ids).slice(0, n * 0);',
+      ),
+    gate: 'pnpm --filter @immunity-wars/equivalence exec vitest run src/queue-rules.test.ts',
+    expect: 'A WEAKENED BODY STARTS WITH NO CONDITION',
+  },
+  {
+    id: 'queue-q31-a-condition-weakens-the-body',
+    why: 'Queue Q31: diabetes lets a germ through the skin start a step further in. With the port no longer reading the condition, the queue’s test must FAIL saying diabetes let it in no further.',
+    file: 'packages/engine/src/construct.ts',
+    mutate: (t) =>
+      t.replace(
+        'if (barrierBroken(g, c.lane) || conditionFurtherIn(g, c.lane))',
+        'if (barrierBroken(g, c.lane))',
+      ),
+    gate: 'pnpm --filter @immunity-wars/equivalence exec vitest run src/queue-rules.test.ts',
+    expect: 'DIABETES LET IT IN NO FURTHER',
+  },
+  {
+    id: 'condition-said-in-the-language',
+    why: 'Queue Q31: a weakened body’s log line names its condition and says what it does, in the language the game is shown in. With the screens no longer pairing what a condition does with its translation, the test must FAIL saying what it does is in English.',
+    file: 'packages/ui/src/names.ts',
+    mutate: (t) => t.replace('    add(`condition.${k}.tell`, v.tell);\n', ''),
+    gate: 'pnpm --filter @immunity-wars/ui exec vitest run src/engineText.test.ts',
+    expect: 'WHAT IT DOES IS IN ENGLISH',
+  },
+  {
     id: 'queue-q22-a-card-goes-to-its-real-organ',
     why: 'Queue Q22 (docs/LOOK_PLAN.md section 55): a card on a stand-in organ goes to its real organs when every one of them is in play. With the port no longer reading the real row, Ringworm goes to its stand-in with the Skin in play: the queue’s test must FAIL saying so.',
     file: 'packages/engine/src/construct.ts',
@@ -3407,7 +3439,11 @@ const CONTROLS: readonly Control[] = [
     id: 'queue-q21-broken-skin-lets-in-further',
     why: 'Queue Q21: while the Skin is damaged, germs by Contact or a Wound start one step further in. With the port no longer reading the broken barrier, they start where they always did: the queue’s test must FAIL saying a broken skin let nothing in further.',
     file: 'packages/engine/src/construct.ts',
-    mutate: (t) => t.replace('if (barrierBroken(g, c.lane)) iv.step', 'if (false) iv.step'),
+    mutate: (t) =>
+      t.replace(
+        'if (barrierBroken(g, c.lane) || conditionFurtherIn(g, c.lane))',
+        'if (conditionFurtherIn(g, c.lane))',
+      ),
     gate: 'pnpm --filter @immunity-wars/equivalence exec vitest run src/queue-rules.test.ts',
     expect: 'A BROKEN SKIN LET NOTHING IN FURTHER',
   },
