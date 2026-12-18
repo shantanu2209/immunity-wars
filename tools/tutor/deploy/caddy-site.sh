@@ -7,7 +7,7 @@
 set -euo pipefail
 [ "$(id -u)" = 0 ] || { echo "Run it with sudo."; exit 1; }
 CADDY=/etc/caddy/Caddyfile
-NAME=tutor.immunity-wars.kartikchaudhary.com
+NAME=tutor.flameofprometheus.com
 if grep -q "^$NAME {" "$CADDY"; then echo "The tutor's site is already in Caddy's file."; exit 0; fi
 
 NEW="$(mktemp /etc/caddy/Caddyfile.tutor.XXXXXX)"
@@ -18,7 +18,7 @@ cat >> "$NEW" <<'BLOCK'
 # our own demo machines, behind a Google sign-in for our own accounts. Not the app, not linked from it,
 # and not to be indexed. The global log filter at the top of this file strips visitors' addresses and
 # headers from every log Caddy writes; the service itself logs no question and no answer.
-tutor.immunity-wars.kartikchaudhary.com {
+tutor.flameofprometheus.com {
 	header {
 		X-Robots-Tag "noindex, nofollow"
 		X-Content-Type-Options nosniff

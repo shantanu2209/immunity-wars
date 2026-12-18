@@ -121,8 +121,12 @@ const storage = new IndexedDbStorage();
 /**
  * WHERE THE RELAY IS (P3.5): the deployed one, unless a build names another. A development relay is
  * `ws://127.0.0.1:8787`, named with `VITE_RELAY_URL` when the dev server is started.
+ *
+ * The game's name is play.flameofprometheus.com since 18 December 2026. Every Android app before
+ * store build code 5 has wss://immunity-wars.kartikchaudhary.com/relay built in, and that name is
+ * kept on the same relay (packages/server/deploy/README.md, "The move to flameofprometheus.com").
  */
-const RELAY_URL = import.meta.env.VITE_RELAY_URL ?? 'wss://immunity-wars.kartikchaudhary.com/relay';
+const RELAY_URL = import.meta.env.VITE_RELAY_URL ?? 'wss://play.flameofprometheus.com/relay';
 
 /** Why something to do with a room was refused, as the relay's code and, for some, a name. */
 interface Refusal {

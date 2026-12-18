@@ -5187,3 +5187,29 @@ and read by no native speaker. The medical review is regenerated: 928 claims.
 - **Controls, each fired:** `queue-q27-an-own-germ-comes-through-no-door`,
   `queue-q27-an-own-germ-climbs-to-the-kidneys`.
 - **Not deployed.** Nothing a player sees changed but six entries in the library.
+
+
+## 61. Ruled 18 December 2026: the game moves to flameofprometheus.com
+
+He wrote the plan himself: the game to `play.flameofprometheus.com`, the school pilot to `class.`,
+the tutor to `tutor.`, on the same server with nothing copied; the DNS at Hostinger, where
+`flameofprometheus.com` is registered; `kartikchaudhary.com` kept paid, its `immunity-wars` record
+kept, for the Android apps that have the old relay built in and for what is printed. Told what a
+redirect costs a web player, he answered:
+
+> *"uat, tutor and any of the other stuff is not with anyone else? so they don't need to stay in two places. only the app itself [...] If its just abnout old players saves I would rather redirect. Like I said its not some great insall base. Please move uat too"*
+
+| What | Ruled |
+|---|---|
+| The game | `play.flameofprometheus.com`; the old name redirects with a 301, but for `/relay`, `/count` and `/play` |
+| The tutor, UAT and the school pilot | `tutor.`, `uat.` and `class.flameofprometheus.com`, and not kept on their old names |
+| A web player's saved game and lesson progress | Not carried across: a browser keeps them per address. Accepted |
+| The Android app | The next store build, code 5, talks to the new relay. The id never changes |
+
+**Built, and deployed nowhere:** the app's relay, the deploy scripts of the tutor, UAT and school
+pilot, and `setup.sh`, which writes the old name's block beside the game's when given it. On the old
+name `/sw.js` is a worker that removes itself, so a phone that had installed the web app reaches the
+redirect instead of keeping the old version (`packages/server/deploy/README.md`, "The move to
+flameofprometheus.com"). **His word is asked before each DNS change, each change on the server, each
+Play Console change and the Android release.**
+
