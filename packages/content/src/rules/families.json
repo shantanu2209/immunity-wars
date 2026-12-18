@@ -161,7 +161,10 @@
     "Klebsiella pneumonia": "EXB",
     "Abdominal abscess": "EXB",
     "Line infection (Staph epidermidis)": "EXB",
-    "Endocarditis from mouth bacteria": "EXB"
+    "Endocarditis from mouth bacteria": "EXB",
+    "River blindness": "EUK",
+    "Fungal keratitis": "EUK",
+    "Acanthamoeba keratitis": "EUK"
   },
   "NOVEL_ANTIGENS": ["Pathogen X"]
 }

@@ -45,7 +45,10 @@
     "Klebsiella pneumonia": "Some hospital strains resist carbapenems, among the strongest antibiotics we have.",
     "Abdominal abscess": "Most are caused by several kinds of gut bacteria at once, many of which cannot live in oxygen.",
     "Line infection (Staph epidermidis)": "Its slimy coat, a biofilm, shields it from antibodies and antibiotics alike.",
-    "Endocarditis from mouth bacteria": "Even brushing your teeth puts a few mouth bacteria into your blood for a few minutes."
+    "Endocarditis from mouth bacteria": "Even brushing your teeth puts a few mouth bacteria into your blood for a few minutes.",
+    "River blindness": "The drug that treats it, ivermectin, won its discoverers the 2015 Nobel Prize in Physiology or Medicine.",
+    "Fungal keratitis": "In South India, fungi cause between a third and a half of all infected sores on the cornea.",
+    "Acanthamoeba keratitis": "It hurts far more than the eye looks like it should, a clue doctors use to spot it."
   },
   "DZINFO": {
     "Influenza": {
@@ -908,6 +911,27 @@
       "w": "Worldwide, more likely with bad teeth and gums, or a valve already damaged by rheumatic fever.",
       "p": "Brush, clean between your teeth and see a dentist. People with damaged valves may be given antibiotics before dental work.",
       "r": "Weeks of intravenous antibiotics, and sometimes surgery on the valve."
+    },
+    "River blindness": {
+      "d": "Onchocerca volvulus, a roundworm. Robert Blacklock showed in 1926 that blackflies carry it.",
+      "c": "Blackflies that breed by fast rivers bite and leave larvae in the skin. The adult worms live in lumps under the skin and release millions of tiny young worms, which cause terrible itching and, when they die in the eye, scarring and blindness.",
+      "w": "Mostly in Africa, near fast-flowing rivers, with small pockets in Yemen and South America. It is not found in India.",
+      "p": "Whole communities take ivermectin once or twice a year, which stops the young worms. Long sleeves and repellent keep blackflies off.",
+      "r": "Ivermectin kills the young worms. Doxycycline slowly kills the adults, by killing the bacteria they need to live."
+    },
+    "Fungal keratitis": {
+      "d": "Fusarium and Aspergillus moulds. Theodor Leber described the first case in 1879.",
+      "c": "A scratch on the eye from a leaf, a stalk or crop dust lets mould in. It grows into the clear front of the eye, the cornea, and leaves a white scar that blocks sight.",
+      "w": "Worldwide in warm, damp places, and very common in India, above all among farmers at harvest time.",
+      "p": "Protect the eyes when harvesting, and see an eye doctor at once after any eye injury instead of using home remedies or steroid drops.",
+      "r": "Antifungal eye drops, such as natamycin, for weeks. If the cornea is badly damaged, a corneal transplant."
+    },
+    "Acanthamoeba keratitis": {
+      "d": "Acanthamoeba, a single-celled amoeba that lives freely in water and soil. The first cases were reported in the 1970s.",
+      "c": "It gets under a contact lens and eats into the cornea, causing severe pain, redness and blurred sight, and can leave the eye scarred.",
+      "w": "Worldwide, almost always in people who wear contact lenses.",
+      "p": "Never rinse or store contact lenses in tap water, and never swim or shower in them.",
+      "r": "Antiseptic eye drops, used very often for weeks or months. Some eyes need a corneal transplant."
     }
   },
   "DZSTATS": {
@@ -1033,6 +1057,9 @@
     "Klebsiella pneumonia": [2, 4, 3, 4, "Rare"],
     "Abdominal abscess": [1, 4, 2, 3, "Rare"],
     "Line infection (Staph epidermidis)": [1, 2, 2, 4, "Common"],
-    "Endocarditis from mouth bacteria": [1, 4, 1, 4, "Rare"]
+    "Endocarditis from mouth bacteria": [1, 4, 1, 4, "Rare"],
+    "River blindness": [2, 4, 2, 5, "Rare"],
+    "Fungal keratitis": [1, 4, 1, 4, "Common"],
+    "Acanthamoeba keratitis": [1, 4, 1, 5, "Rare"]
   }
 }

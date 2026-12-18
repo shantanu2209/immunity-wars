@@ -21,7 +21,7 @@
  * publishes and the rig pins byte for byte.
  */
 export interface RuledChange {
-  /** The queue's number for it, `Q1` to `Q27`. */
+  /** The queue's number for it, `Q1` to `Q28`. */
   readonly queue: string;
   /** What the edit does, in words, for a report that names it. */
   readonly name: string;
@@ -872,5 +872,93 @@ export const RULED: readonly RuledChange[] = [
     find: '    if(org.hp===0 && !org.failed){ org.failed=true; g.stats.failures.push(iv.organ); }\n  });\n  if(arrivals.length) snap("Organ damage");\n',
     replace:
       '    if(org.hp===0 && !org.failed){ org.failed=true; g.stats.failures.push(iv.organ); }\n    if(climbs){ iv.organ="kidneys"; iv.zone="branch"; iv.step=branchLen("kidneys");\n      pushLog(g,`<b>${iv.disease}</b> climbed from the ${ORGANS.tract.name} toward the <b>${ORGANS.kidneys.name}</b>.`,"bad"); }\n  });\n  if(arrivals.length) snap("Organ damage");\n  if(g.flora && g.turn<=g.maxTurn && !g.organList.some(o=>g.organs[o].hp<=0)){\n    const dice=[];\n    g.organList.forEach(o=>{ if(!damaged(g,o)) return;\n      const fromDeck=g.deck.filter(c=>floraHome(g,c.dz)===o); const fromDiscard=g.discard.filter(c=>floraHome(g,c.dz)===o);\n      const pool=fromDeck.length?fromDeck:fromDiscard; if(!pool.length) return;\n      const r=d6(); const hit=r===1; dice.push({label:ORGANS[o].name,face:r,hit}); if(!hit) return;\n      const c=pool[Math.floor(Math.random()*pool.length)];\n      if(fromDeck.length){ g.deck.splice(g.deck.indexOf(c),1); g.discard.push(c); }\n      const iv=makeInvader(g,c); if(memoryHit(g,c.dz) && c.type!=="venom") iv.remembered=true;\n      g.invaders.push(iv); g.everInfected=true; g.seen[c.dz]=true;\n      pushLog(g,`The damaged <b>${ORGANS[o].name}</b> let one of its own germs out: <b>${c.dz}</b>.`,"bad");\n    });\n    if(dice.length) snap("Own germs get out",dice);\n  }\n',
+  },
+  // Q28, THE EYES (Shantanu, 18 December 2026; docs/LOOK_PLAN.md §61; docs/DEVIATIONS.md #28): an
+  // organ fed straight from Contact, a Bite and a Wound, of a kind of its own, sense, so no barrier.
+  // While damaged, a new infection arrives unseen until a cell reaches it; inflammation there (a
+  // granule blast or a NET on its branch) scars it. Three cards, and Trachoma, Conjunctivitis and
+  // Toxoplasmosis go to it where it is in play. None of it changes a game without the Eyes.
+  {
+    queue: 'Q28',
+    name: 'the Eyes, an organ fed straight from Contact, a Bite and a Wound, and no barrier',
+    find: 'fedBy:["contact"] },\n',
+    replace:
+      'fedBy:["contact"] },\n  eyes:    { name:"Eyes", kind:"sense", integrity:2, branch:2, effect:"While the eyes are damaged, new infections arrive unseen: you cannot tell what one is until a cell reaches it", bio:"The eye is a window the body keeps clear. To protect it, the body holds back inflammation there, which is called immune privilege, because inflammation scars the eye. A scarred eye sees less, and that is how trachoma and river blindness blind people.", fedBy:["contact","bite","wound"] },\n',
+  },
+  {
+    queue: 'Q28',
+    name: "the Eyes' resident",
+    find: 'tract:"Mucosal macrophage"};',
+    replace: 'tract:"Mucosal macrophage",eyes:"Ocular macrophage"};',
+  },
+  {
+    queue: 'Q28',
+    name: 'three cards the eyes pack brings',
+    find: '{dz:"Endocarditis from mouth bacteria",type:"bacteria",lane:"blood"},\n];\n',
+    replace:
+      '{dz:"Endocarditis from mouth bacteria",type:"bacteria",lane:"blood"},\n{dz:"River blindness",type:"worm",lane:"bite"},\n{dz:"Fungal keratitis",type:"fungus",lane:"wound"},\n{dz:"Acanthamoeba keratitis",type:"parasite",lane:"contact"},\n];\n',
+  },
+  {
+    queue: 'Q28',
+    name: 'where the eye cards head for',
+    find: '"Endocarditis from mouth bacteria":["heart"],\n};',
+    replace:
+      '"Endocarditis from mouth bacteria":["heart"],\n"River blindness":["eyes"],"Fungal keratitis":["eyes"],"Acanthamoeba keratitis":["eyes"],\n};',
+  },
+  {
+    queue: 'Q28',
+    name: "the eye cards' antigen classes",
+    find: '"Endocarditis from mouth bacteria":"EXB",\n};',
+    replace:
+      '"Endocarditis from mouth bacteria":"EXB",\n"River blindness":"EUK","Fungal keratitis":"EUK","Acanthamoeba keratitis":"EUK",\n};',
+  },
+  {
+    queue: 'Q28',
+    name: 'where the eye diseases really go',
+    find: '"Urinary infection (E. coli)":["tract"]};',
+    replace:
+      '"Urinary infection (E. coli)":["tract"],"Trachoma":["eyes"],"Conjunctivitis":["eyes"],"Toxoplasmosis":["brain","eyes"]};',
+  },
+  {
+    queue: 'Q28',
+    name: 'the Eyes are no barrier, and whether they are damaged',
+    find: 'function barrierBroken(g,lane){ return g.organList.some(o=>(lane?',
+    replace:
+      'function eyesDamaged(g){ return !!g.organs.eyes && damaged(g,"eyes"); }\nfunction barrierBroken(g,lane){ return g.organList.some(o=>ORGANS[o].kind!=="sense" && (lane?',
+  },
+  {
+    queue: 'Q28',
+    name: 'after anything is done, a cell that stands with an unseen infection sees it',
+    find: 'function applyAction(g,a){\n  if(g.won||g.lost) return err("Game over.");\n',
+    replace:
+      'function applyAction(g,a){ const result=actRaw(g,a); if(g.organs.eyes) revealBySight(g); return result; }\nfunction revealBySight(g){ g.invaders.forEach(iv=>{ if(!iv.unseen) return; const near=Object.values(g.cells).some(c=>c.alive && samePlace(iv,c)); if(!near) return; delete iv.unseen; pushLog(g,`Up close, your cells can see it: <b>${iv.disease}</b>.`,"good"); }); }\nfunction privilegeScar(g){ const org=g.organs.eyes; if(!org) return; org.hp=Math.max(0,org.hp-1); org.clear=0; pushLog(g,`Inflammation scarred the <b>${ORGANS.eyes.name}</b>, where the body tries to keep it calm: integrity ${org.hp}/${org.max}.`,"bad"); }\nfunction actRaw(g,a){\n  if(g.won||g.lost) return err("Game over.");\n',
+  },
+  {
+    queue: 'Q28',
+    name: 'with the eyes damaged a new infection arrives unseen, and its line says so',
+    find: '        const iv=makeInvader(g, c);\n        if(iv.type==="worm") noteWorm(g);\n        const entryMsg = iv.flora\n',
+    replace:
+      '        const iv=makeInvader(g, c);\n        if(iv.type==="worm") noteWorm(g);\n        if(eyesDamaged(g) && !(memoryHit(g,c.dz) && c.type!=="venom")) iv.unseen=true;\n        const entryMsg = iv.unseen\n          ? `An unseen infection entered. With your eyes damaged, you cannot see what it is.`\n          : iv.flora\n',
+  },
+  {
+    queue: 'Q28',
+    name: "an unseen infection's card is drawn face down",
+    find: '        if(k===0) g.drawn=c; g.drawnList.push(c);\n',
+    replace:
+      '        const shown=iv.unseen?{...c,unseen:true}:c;\n        if(k===0) g.drawn=shown; g.drawnList.push(shown);\n',
+  },
+  {
+    queue: 'Q28',
+    name: "a granule blast on the Eyes' branch scars them",
+    find: '        pushLog(g,`The granule blast also burned the <b>${ORGANS[iv.organ].name}</b> \u2014 integrity ${org.hp}/${org.max}.`,"bad");\n      }\n',
+    replace:
+      '        pushLog(g,`The granule blast also burned the <b>${ORGANS[iv.organ].name}</b> \u2014 integrity ${org.hp}/${org.max}.`,"bad");\n      }\n      else if(iv.zone==="branch" && iv.organ==="eyes" && g.organs.eyes) privilegeScar(g);\n',
+  },
+  {
+    queue: 'Q28',
+    name: "a NET cast on the Eyes' branch scars them",
+    find: '      here.forEach(iv=>killInvader(g,iv,"net")); present(g,1);\n',
+    replace:
+      '      here.forEach(iv=>killInvader(g,iv,"net"));\n      if(n.zone==="branch" && n.organ==="eyes" && g.organs.eyes) privilegeScar(g);\n      present(g,1);\n',
   },
 ];

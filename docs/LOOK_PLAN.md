@@ -5230,3 +5230,34 @@ your recommendations/suggestions"*:
 
 Nothing had been released with `play.` built in: the app was not redeployed, and store build code 5
 was not built. `rename-host.sh` makes the change on the live server, as `move-host.sh` did.
+
+
+## 62. Ruled 18 December 2026: the Eyes
+
+Asked to go on after own flora (§60), with *"Eyes next?"*, he was put six rulings, each with a
+recommendation and the option closest to the science, and answered *"yes to all"*:
+
+| Ruling | Ruled |
+|---|---|
+| E1 | **One organ, the Eyes,** health 2 and a branch of 2 |
+| E2 | **While the Eyes are damaged, new infections arrive unseen** until a cell reaches them. No barrier penalty: a damaged eye costs sight, not a way into the body |
+| E3 | **Fed straight from Contact;** River blindness by a Bite, Fungal keratitis by a Wound |
+| E4 | **Immune privilege:** a granule blast or a NET in the Eyes costs them 1 health. Coating, engulfing and the Killer T-Cell stay free |
+| E5 | **Trachoma and Conjunctivitis to the Eyes, Toxoplasmosis to the brain and the Eyes;** three new cards, River blindness, Fungal keratitis and Acanthamoeba keratitis. CMV retinitis and a newborn's eye infection left for later |
+| E6 | **A locked pack `eyes`,** in the hidden mode `fullBody`, with an *Ocular macrophage* as its resident; rules 4.3.0 kept |
+
+### Built: queue Q28
+
+[`DEVIATIONS.md`](DEVIATIONS.md) #28 has the whole of it. The Eyes are an organ of a new kind,
+`sense`, which no barrier rule reads; an unseen invader is marked on the invader and on its drawn
+card, and any action that leaves a living cell where it stands makes it seen. The Eyes' names, effect,
+note and resident, the three cards' names and library text, and the engine's three new sentences are
+in all twenty catalogues, translated by Claude and read by no native speaker. The medical review is
+regenerated.
+
+- **Known, and left:** an invader in the bloodstream is seen at once, since your cells start there;
+  the view still carries an unseen invader's disease, which the screens must hide when they draw the
+  Eyes; CMV retinitis and a newborn's eye infection wait for the weakened body and mother to baby.
+- **Controls, each fired:** `queue-q28-damaged-eyes-hide-an-arrival`,
+  `queue-q28-inflammation-scars-the-eyes`.
+- **Not deployed.** Nothing a player sees changed but three entries in the library.

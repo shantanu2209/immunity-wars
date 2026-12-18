@@ -8,7 +8,7 @@ this same data.
 
 Generated 2026-12-18 from `packages/content/src` — pack `immunity-wars-core`, content `1.6.0`, rules `4.3.0`.
 
-**928 claims.** Game mechanics are deliberately excluded: how a disease behaves on
+**951 claims.** Game mechanics are deliberately excluded: how a disease behaves on
 the board, how many hits it takes, its antigen class, its entry route and the four stat bars are
 design decisions rather than medical claims, and are not here to be reviewed. **One exception:**
 each card's "Can infect" line is included, labelled as a game simplification, so that a case
@@ -1424,6 +1424,42 @@ Every word of text the app shows on a disease card. **The two fields to check fi
 | `DISEASE/Endocarditis from mouth bacteria/Fact` | Card fact | Even brushing your teeth puts a few mouth bacteria into your blood for a few minutes. |
 | `DISEASE/Endocarditis from mouth bacteria/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Heart. |
 
+### River blindness
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/River blindness/Discovered` | Discovered | Onchocerca volvulus, a roundworm. Robert Blacklock showed in 1926 that blackflies carry it. |
+| `DISEASE/River blindness/Causes` | Causes | Blackflies that breed by fast rivers bite and leave larvae in the skin. The adult worms live in lumps under the skin and release millions of tiny young worms, which cause terrible itching and, when they die in the eye, scarring and blindness. |
+| `DISEASE/River blindness/Found` | Found | Mostly in Africa, near fast-flowing rivers, with small pockets in Yemen and South America. It is not found in India. |
+| `DISEASE/River blindness/Prevent` | Prevent | Whole communities take ivermectin once or twice a year, which stops the young worms. Long sleeves and repellent keep blackflies off. |
+| `DISEASE/River blindness/Treat` | Treat | Ivermectin kills the young worms. Doxycycline slowly kills the adults, by killing the bacteria they need to live. |
+| `DISEASE/River blindness/Fact` | Card fact | The drug that treats it, ivermectin, won its discoverers the 2015 Nobel Prize in Physiology or Medicine. |
+| `DISEASE/River blindness/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Eyes. |
+
+### Fungal keratitis
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Fungal keratitis/Discovered` | Discovered | Fusarium and Aspergillus moulds. Theodor Leber described the first case in 1879. |
+| `DISEASE/Fungal keratitis/Causes` | Causes | A scratch on the eye from a leaf, a stalk or crop dust lets mould in. It grows into the clear front of the eye, the cornea, and leaves a white scar that blocks sight. |
+| `DISEASE/Fungal keratitis/Found` | Found | Worldwide in warm, damp places, and very common in India, above all among farmers at harvest time. |
+| `DISEASE/Fungal keratitis/Prevent` | Prevent | Protect the eyes when harvesting, and see an eye doctor at once after any eye injury instead of using home remedies or steroid drops. |
+| `DISEASE/Fungal keratitis/Treat` | Treat | Antifungal eye drops, such as natamycin, for weeks. If the cornea is badly damaged, a corneal transplant. |
+| `DISEASE/Fungal keratitis/Fact` | Card fact | In South India, fungi cause between a third and a half of all infected sores on the cornea. |
+| `DISEASE/Fungal keratitis/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Eyes. |
+
+### Acanthamoeba keratitis
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Acanthamoeba keratitis/Discovered` | Discovered | Acanthamoeba, a single-celled amoeba that lives freely in water and soil. The first cases were reported in the 1970s. |
+| `DISEASE/Acanthamoeba keratitis/Causes` | Causes | It gets under a contact lens and eats into the cornea, causing severe pain, redness and blurred sight, and can leave the eye scarred. |
+| `DISEASE/Acanthamoeba keratitis/Found` | Found | Worldwide, almost always in people who wear contact lenses. |
+| `DISEASE/Acanthamoeba keratitis/Prevent` | Prevent | Never rinse or store contact lenses in tap water, and never swim or shower in them. |
+| `DISEASE/Acanthamoeba keratitis/Treat` | Treat | Antiseptic eye drops, used very often for weeks or months. Some eyes need a corneal transplant. |
+| `DISEASE/Acanthamoeba keratitis/Fact` | Card fact | It hurts far more than the eye looks like it should, a clue doctors use to spot it. |
+| `DISEASE/Acanthamoeba keratitis/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Eyes. |
+
 ## Part 2 — The pathogen types
 
 What the app tells a player about each kind of invader, and how it is beaten. These sentences name our playing pieces (Monocyte, Killer T-Cell) but they are making a claim about immunology, not about the rules.
@@ -1662,6 +1698,12 @@ Seven cells a player commands, each with a card, and seven resident macrophages 
 |---|---|---|
 | `CELL/resident/tract` | The name we use | The macrophage that lives in the Urinary and reproductive tract is called the Mucosal macrophage. |
 
+### Ocular macrophage
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `CELL/resident/eyes` | The name we use | The macrophage that lives in the Eyes is called the Ocular macrophage. |
+
 ## Part 4 — The antigen classes
 
 The app groups pathogens into six classes by what an antibody actually binds to, and shows this description of each. Which disease we put in which class is a game decision and is not included; whether the description of the class is true is not.
@@ -1767,6 +1809,12 @@ What the app says about how infection reaches each organ. The damage each organ 
 | Claim id | Field | What the app says |
 |---|---|---|
 | `ORGAN/tract` | How infection reaches it | The lining of the urinary and reproductive tract is a barrier. Once it is inflamed or sore, other germs get through it more easily, which is why one sexually transmitted infection raises the risk of catching another. |
+
+### Eyes
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `ORGAN/eyes` | How infection reaches it | The eye is a window the body keeps clear. To protect it, the body holds back inflammation there, which is called immune privilege, because inflammation scars the eye. A scarred eye sees less, and that is how trachoma and river blindness blind people. |
 
 ## Part 6 — Why each event happens
 
@@ -1980,4 +2028,4 @@ Sentences from How to play that explain immunology in general rather than descri
 
 ---
 
-*928 claims: 784 diseases, 25 types, 68 cells, 6 classes, 10 organs, 16 events, 15 why, 4 elsewhere.*
+*951 claims: 805 diseases, 25 types, 69 cells, 6 classes, 11 organs, 16 events, 15 why, 4 elsewhere.*

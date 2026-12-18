@@ -1399,3 +1399,59 @@ climbs to the kidneys and a coated one does not; a damaged home lets its germs o
 hold the same game with the flora after every action, on every difficulty; and the untouched original
 has no flora, which is the control. Mutation controls `queue-q27-an-own-germ-comes-through-no-door`
 and `queue-q27-an-own-germ-climbs-to-the-kidneys`.
+
+## 28. The Eyes (queue Q28)
+
+**Legacy behaviour.** The body has seven organs, and none of them is the eye. Trachoma and
+Conjunctivitis are aimed at the brain, a stand-in, and Toxoplasmosis at the brain alone.
+
+**Port behaviour.** The same, for every game that is not handed the Eyes. The Eyes are an organ in
+the tables, of a kind of their own, `sense`, brought by the locked `eyes` pack and in a game only when
+its pool carries them, so only in the hidden mode `fullBody`. With the Eyes in play:
+
+- **An organ of health 2 and a branch of 2**, fed straight from Contact, a Bite and a Wound, with an
+  *Ocular macrophage* as its resident.
+- **Damaged, the Eyes are no barrier.** The Skin, the Gut and the tract let germs in one step
+  further, and on Hard one more infection may arrive; the Eyes do neither.
+- **Damaged, the Eyes do not see.** While they are below full health, a new infection arrives
+  unseen: the invader and the drawn card are marked `unseen`, and the log says an unseen infection
+  entered without naming it. A disease the body remembers is never unseen: memory needs no eyes.
+  After any action, an unseen invader standing where one of your living cells stands is seen, and
+  the log names it.
+- **Immune privilege.** A granule blast that lands on the Eyes' branch, or a NET cast there, costs
+  the Eyes 1 health, and the log says the inflammation scarred them. Coating, engulfing and the
+  Killer T-Cell stay free.
+- **Trachoma and Conjunctivitis go to the Eyes, and Toxoplasmosis to the brain and the Eyes**, where
+  the Eyes are in play (queue Q22's real rows).
+- **Three cards of their own,** in the pack: River blindness, a worm by a Bite; Fungal keratitis, a
+  fungus by a Wound; and Acanthamoeba keratitis, a parasite by Contact.
+
+**Why.** Shantanu, 18 December 2026 ([`LOOK_PLAN.md`](LOOK_PLAN.md) §62), E1 to E6, *"yes to all"*.
+The eye is kept clear by holding inflammation back there, which is called immune privilege, because
+inflammation scars the cornea and a scarred eye sees less: that is how trachoma and river blindness
+blind people. A damaged eye does not let a germ through to the rest of the body as broken skin or a
+broken gut lining does; what it costs is sight, which the game draws as not seeing what arrives.
+
+**What it does not change.**
+
+- **No game that is not handed the Eyes:** the corpus hands no game the organ, today's deck carries
+  none of the three cards, and Trachoma, Conjunctivitis and Toxoplasmosis go where they went.
+- **An invader in the bloodstream is seen at once,** since your cells start there.
+- **The view still carries an unseen invader's disease.** The screens must hide it, as they hide a
+  hidden pathogen's; they do not draw the Eyes yet, and no mode a player is offered plays them.
+- **Losing the Eyes loses the game,** as losing any organ does.
+- **Cytomegalovirus retinitis and a newborn's eye infection are left for later:** the first needs the
+  weakened body, the second the way in from mother to baby.
+- **The rules version stays 4.3.0.**
+
+**The oracle.** Made twice, in the port and as twelve edits to the original in
+`tests/equivalence/src/ruled.ts`.
+
+**Decided by:** Shantanu, 18 December 2026, rulings E1 to E6.
+**Test:** `tests/equivalence/src/queue-rules.test.ts`, the Q28 cases: the eye diseases land on the
+Eyes, and Trachoma on its stand-in without them; damaged Eyes are no barrier; with the Eyes damaged a
+new infection arrives unseen, and whole Eyes or memory see it; a cell that stands with it sees it; a
+NET or a granule blast in the Eyes scars them, and a NET on the Skin costs it nothing; the two engines
+hold the same game with the Eyes after every action, on every difficulty; and the untouched original
+has no Eyes, which is the control. Mutation controls `queue-q28-damaged-eyes-hide-an-arrival` and
+`queue-q28-inflammation-scars-the-eyes`.

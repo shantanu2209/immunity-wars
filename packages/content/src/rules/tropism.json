@@ -123,7 +123,10 @@
     "Klebsiella pneumonia": ["lungs"],
     "Abdominal abscess": ["liver"],
     "Line infection (Staph epidermidis)": ["heart"],
-    "Endocarditis from mouth bacteria": ["heart"]
+    "Endocarditis from mouth bacteria": ["heart"],
+    "River blindness": ["eyes"],
+    "Fungal keratitis": ["eyes"],
+    "Acanthamoeba keratitis": ["eyes"]
   },
   "TROPISM_REAL": {
     "Ringworm": ["skin"],
@@ -149,7 +152,10 @@
     "Human papillomavirus": ["tract"],
     "Genital herpes": ["tract", "brain"],
     "Syphilis": ["tract", "brain", "heart"],
-    "Urinary infection (E. coli)": ["tract"]
+    "Urinary infection (E. coli)": ["tract"],
+    "Trachoma": ["eyes"],
+    "Conjunctivitis": ["eyes"],
+    "Toxoplasmosis": ["brain", "eyes"]
   },
   "FLORA": {
     "Urinary infection (E. coli)": "gut",

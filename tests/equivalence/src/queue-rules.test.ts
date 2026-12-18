@@ -2066,3 +2066,231 @@ describe("Q27 (docs/LOOK_PLAN.md section 60): the body's own flora", () => {
     expect(ORIGINAL.makeInvader(g, card('Endocarditis'))).toMatchObject({ zone: 'route' });
   });
 });
+
+describe('Q28 (docs/LOOK_PLAN.md section 61): the Eyes', () => {
+  // An organ fed straight from Contact, a Bite and a Wound, and no barrier: damaged, the Eyes do not
+  // let a germ in further, but a new infection arrives unseen, face down, until one of your cells
+  // stands where it is. Inflammation there scars them: a granule blast or a NET on their branch costs
+  // them 1. Trachoma, Conjunctivitis and Toxoplasmosis go to them where they are in play, with three
+  // cards of their own. Nothing of it reaches a game without the Eyes. Both engines agree.
+  const ALL_DISEASES = [...port.DECK_MASTER, ...DECK_MORE].filter((c) => !c.novel).map((c) => c.dz);
+  const WITH_EYES = {
+    diseases: ALL_DISEASES,
+    organs: [...BODY_TODAY, 'skin', 'eyes'],
+    mechanics: [],
+  };
+  const NO_EYES = { diseases: ALL_DISEASES, organs: [...BODY_TODAY, 'skin'], mechanics: [] };
+  const card = (dz: string): Raw => {
+    const c = [...port.DECK_MASTER, ...DECK_MORE].find((x) => x.dz === dz);
+    if (!c) throw new Error(`there is no card "${dz}": this test is aimed at nothing`);
+    return { ...c };
+  };
+  type Inv = Raw & {
+    id: string;
+    disease: string;
+    zone: string;
+    lane: string | null;
+    organ: string | null;
+    step: number;
+    unseen?: boolean;
+    tagged?: boolean;
+  };
+  const fresh = (E: Engine, cfg: Raw, diff = 'normal'): Game =>
+    E.newGame({ difficulty: diff, ...cfg }) as Game;
+  const invs = (g: Game): Inv[] => g['invaders'] as unknown as Inv[];
+  const add = (E: Engine, g: Game, dz: string): Inv => {
+    const iv = E.makeInvader(g, card(dz)) as unknown as Inv;
+    invs(g).push(iv);
+    return iv;
+  };
+  const organs = (g: Game): Record<string, { hp: number; max: number }> =>
+    g['organs'] as unknown as Record<string, { hp: number; max: number }>;
+  const cells = (g: Game): Record<string, Raw> => g['cells'] as unknown as Record<string, Raw>;
+  const LEN = port.branchLen('eyes');
+
+  it('the eye diseases land on the Eyes, by Contact, a Bite or a Wound', () => {
+    for (const [name, E] of ENGINES) {
+      const g = fresh(E, { pool: WITH_EYES });
+      expect(organs(g)['eyes'], name).toMatchObject({ hp: 2, max: 2 });
+      for (const dz of ['Trachoma', 'Conjunctivitis', 'Fungal keratitis', 'Acanthamoeba keratitis'])
+        expect(add(E, g, dz), `${name}: ${dz} DID NOT LAND ON THE EYES`).toMatchObject({
+          zone: 'branch',
+          organ: 'eyes',
+          step: LEN,
+        });
+      // A worm starts by difficulty, as every worm does: halfway along its branch on Normal.
+      expect(add(E, g, 'River blindness'), name).toMatchObject({ zone: 'branch', organ: 'eyes' });
+    }
+  });
+
+  it('without the Eyes, Trachoma goes to its stand-in, as it always has', () => {
+    for (const [name, E] of ENGINES) {
+      const g = fresh(E, { pool: NO_EYES });
+      expect(organs(g)['eyes'], name).toBeUndefined();
+      // It comes in by its way in and heads for the brain, its stand-in, as it always has.
+      expect(add(E, g, 'Trachoma'), name).toMatchObject({ zone: 'route', lane: 'contact' });
+    }
+  });
+
+  it('damaged Eyes are no barrier: a germ by Contact starts where it would', () => {
+    for (const [name, E] of ENGINES) {
+      const g = fresh(E, { pool: WITH_EYES });
+      (organs(g)['eyes'] as { hp: number }).hp = 1;
+      expect(add(E, g, 'Conjunctivitis').step, `${name}: DAMAGED EYES LET A GERM IN FURTHER`).toBe(
+        LEN,
+      );
+      expect(add(E, g, 'Ringworm').step, name).toBe(port.branchLen('skin'));
+    }
+  });
+
+  function drawWith(E: Engine, eyesHp: number, remembered: boolean): Game {
+    installRng(4);
+    try {
+      const g = fresh(E, { pool: WITH_EYES, written: [['Influenza']] });
+      (organs(g)['eyes'] as { hp: number }).hp = eyesHp;
+      if (remembered) (g['memory'] as unknown as Record<string, boolean>)['Influenza'] = true;
+      E.applyAction(g, { action: 'draw' } as never);
+      return g;
+    } finally {
+      restoreRng();
+    }
+  }
+
+  it('with the Eyes damaged, a new infection arrives unseen, and its card and line say so', () => {
+    for (const [name, E] of ENGINES) {
+      const g = drawWith(E, 1, false);
+      const iv = invs(g).find((x) => x.disease === 'Influenza');
+      expect(iv?.unseen, `${name}: AN INFECTION WAS SEEN WITH DAMAGED EYES`).toBe(true);
+      expect((g['drawn'] as unknown as Raw)['unseen'], name).toBe(true);
+      const log = JSON.stringify(g['log']);
+      expect(log, name).toContain('An unseen infection entered.');
+      expect(log, name).not.toContain('<b>Influenza</b> entered via');
+    }
+  });
+
+  it('whole Eyes see it, and so does memory, which needs no eyes', () => {
+    for (const [name, E] of ENGINES)
+      for (const [hp, remembered] of [
+        [2, false],
+        [1, true],
+      ] as const) {
+        const g = drawWith(E, hp, remembered);
+        const iv = invs(g).find((x) => x.disease === 'Influenza');
+        expect(iv?.unseen, name).toBeUndefined();
+        expect((g['drawn'] as unknown as Raw)['unseen'], name).toBeUndefined();
+      }
+  });
+
+  it('a cell that stands with an unseen infection sees it', () => {
+    for (const [name, E] of ENGINES) {
+      const g = drawWith(E, 1, false);
+      const iv = invs(g).find((x) => x.disease === 'Influenza') as Inv;
+      expect(iv.unseen, name).toBe(true);
+      Object.assign(cells(g)['neutrophil'] as Raw, {
+        zone: iv.zone,
+        lane: iv.lane,
+        organ: iv.organ,
+        step: iv.step,
+        alive: true,
+      });
+      E.applyAction(g, { action: 'activate' } as never);
+      expect(iv.unseen, `${name}: A CELL STOOD WITH IT AND DID NOT SEE IT`).toBeUndefined();
+      expect(JSON.stringify(g['log']), name).toContain(
+        'Up close, your cells can see it: <b>Influenza</b>.',
+      );
+    }
+  });
+
+  it('a NET cast on the Eyes scars them; a granule blast there does too', () => {
+    for (const [name, E] of ENGINES) {
+      const g = fresh(E, { pool: WITH_EYES });
+      g['phase'] = 'command' as never;
+      g['ap'] = 6 as never;
+      const f = add(E, g, 'Fungal keratitis');
+      Object.assign(cells(g)['neutrophil'] as Raw, {
+        zone: 'branch',
+        lane: null,
+        organ: 'eyes',
+        step: f.step,
+        alive: true,
+      });
+      expect(E.applyAction(g, { action: 'net', cell: 'neutrophil' } as never), name).toEqual({
+        ok: true,
+      });
+      expect(organs(g)['eyes']?.hp, `${name}: A NET IN THE EYES LEFT THEM WHOLE`).toBe(1);
+      expect(JSON.stringify(g['log']), name).toContain('Inflammation scarred the <b>Eyes</b>');
+
+      const h = fresh(E, { pool: WITH_EYES });
+      h['phase'] = 'command' as never;
+      h['ap'] = 6 as never;
+      const a = add(E, h, 'Acanthamoeba keratitis');
+      Object.assign(a, { step: 1, tagged: true });
+      Object.assign(cells(h)['eosinophil'] as Raw, {
+        zone: 'branch',
+        lane: null,
+        organ: 'eyes',
+        step: 1,
+        alive: true,
+      });
+      expect(
+        E.applyAction(h, { action: 'degranulate', invaderId: a.id } as never),
+        name,
+      ).toMatchObject({ ok: true });
+      expect(organs(h)['eyes']?.hp, `${name}: A GRANULE BLAST IN THE EYES LEFT THEM WHOLE`).toBe(1);
+    }
+  });
+
+  it('a NET on the Skin costs it nothing, as before', () => {
+    for (const [name, E] of ENGINES) {
+      const g = fresh(E, { pool: WITH_EYES });
+      g['phase'] = 'command' as never;
+      g['ap'] = 6 as never;
+      const r = add(E, g, 'Ringworm');
+      Object.assign(cells(g)['neutrophil'] as Raw, {
+        zone: 'branch',
+        lane: null,
+        organ: 'skin',
+        step: r.step,
+        alive: true,
+      });
+      expect(E.applyAction(g, { action: 'net', cell: 'neutrophil' } as never), name).toEqual({
+        ok: true,
+      });
+      expect(organs(g)['skin']?.hp, name).toBe(3);
+    }
+  });
+
+  function play(E: Engine, seed: number, diff: string): string[] {
+    installRng(seed);
+    try {
+      const g = fresh(E, { pool: WITH_EYES }, diff);
+      (organs(g)['eyes'] as { hp: number }).hp = 1;
+      for (const dz of ['Trachoma', 'Conjunctivitis', 'River blindness', 'Fungal keratitis'])
+        add(E, g, dz);
+      const states = [JSON.stringify(normalise(g))];
+      for (let t = 0; t < 8 && !g['lost'] && !g['won']; t += 1)
+        for (const action of ['draw', 'beginCommand', 'endCommand']) {
+          E.applyAction(g, { action } as never);
+          states.push(JSON.stringify(normalise(g)), JSON.stringify(E.viewState(g)));
+        }
+      return states;
+    } finally {
+      restoreRng();
+    }
+  }
+
+  it('the two engines hold the same game with the Eyes after every action of it, byte for byte', () => {
+    for (const diff of ['training', 'normal', 'hard'])
+      for (const seed of SEEDS) {
+        const [a, b] = ENGINES.map(([, E]) => play(E, seed, diff));
+        expect(a?.length).toBeGreaterThan(3);
+        expect(a, `${diff}, seed ${String(seed)}`).toEqual(b);
+      }
+  });
+
+  it('CONTROL: the original, untouched, has no Eyes, and Trachoma goes to its stand-in', () => {
+    const g = fresh(ORIGINAL, { pool: WITH_EYES });
+    expect(organs(g)['eyes']).toBeUndefined();
+    expect(ORIGINAL.makeInvader(g, card('Trachoma'))).toMatchObject({ zone: 'route', organ: null });
+  });
+});

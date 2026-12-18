@@ -59,6 +59,7 @@ import {
   residentEatable,
   barrierBroken,
   damaged,
+  eyesDamaged,
   spawnCount,
   samePlace,
   snipeTargets,
@@ -90,6 +91,28 @@ const UNDOABLE = new Set([
 ]);
 
 export function applyAction(g: GameState, a: Action): ActionResult {
+  const result = act(g, a);
+  // UP CLOSE, YOUR CELLS CAN SEE IT (queue Q28): after anything is done, an infection that arrived
+  // unseen is seen once one of your cells stands where it is. Only a game with the Eyes has one.
+  if (g.organs.eyes) revealBySight(g);
+  return result;
+}
+
+/**
+ * Name every unseen infection one of your living cells stands with (queue Q28; docs/DEVIATIONS.md
+ * #28). Damaged eyes cannot see it from afar; a cell that reaches it can.
+ */
+function revealBySight(g: GameState): void {
+  g.invaders.forEach((iv) => {
+    if (!iv.unseen) return;
+    const near = Object.values(g.cells).some((c) => c.alive && samePlace(iv, c));
+    if (!near) return;
+    delete iv.unseen;
+    pushLog(g, `Up close, your cells can see it: <b>${iv.disease}</b>.`, 'good');
+  });
+}
+
+function act(g: GameState, a: Action): ActionResult {
   if (g.won || g.lost) return err('Game over.');
   g._actingPid = (a.pid as string) || null;
   if (a.action === 'undo') return undo(g) as ActionResult;
@@ -596,6 +619,10 @@ export function applyAction(g: GameState, a: Action): ActionResult {
           );
         }
       }
+      // IMMUNE PRIVILEGE (queue Q28, Shantanu, 18 December 2026): the body holds back inflammation
+      // in the eye, because inflammation scars it. A blast anywhere on the Eyes' branch scars them;
+      // in the eye itself, at step 0, the burn above already has.
+      else if (iv.zone === 'branch' && iv.organ === 'eyes' && g.organs.eyes) privilegeScar(g);
       e.alive = false;
       e.regenAt = g.turn + EOSINOPHIL_REGEN;
       e.zone = 'hub';
@@ -711,6 +738,8 @@ export function applyAction(g: GameState, a: Action): ActionResult {
         );
       }
       here.forEach((iv) => killInvader(g, iv, 'net'));
+      // IMMUNE PRIVILEGE (queue Q28): a NET cast on the Eyes' branch inflames the eye, and scars it.
+      if (n.zone === 'branch' && n.organ === 'eyes' && g.organs.eyes) privilegeScar(g);
       present(g, 1);
       n.alive = false;
       n.spentAt = g.turn;
@@ -944,10 +973,14 @@ function actionDraw(g: GameState, a: Action): ActionResult {
 
     const iv = makeInvader(g, c);
     if (iv.type === 'worm') noteWorm(g);
+    // DAMAGED EYES (queue Q28, Shantanu, 18 December 2026): a new infection arrives unseen, face
+    // down, unless the body's memory knows it, which needs no eyes.
+    if (eyesDamaged(g) && !(memoryHit(g, c.dz) && c.type !== 'venom')) iv.unseen = true;
     g.invaders.push(iv);
     g.everInfected = true;
-    if (k === 0) g.drawn = c;
-    g.drawnList?.push(c);
+    const shown = iv.unseen ? ({ ...c, unseen: true } as Card) : c;
+    if (k === 0) g.drawn = shown;
+    g.drawnList?.push(shown);
     g.seen[c.dz] = true;
     if (c.novel) {
       g.novelSeen = true;
@@ -956,7 +989,13 @@ function actionDraw(g: GameState, a: Action): ActionResult {
     // The entry line, one literal per sentence (queue Q8). Nothing between here and the draw
     // changes the card's name, its route or the invader's organ, so it reads what it always read.
     // The body's own flora (queue Q27) came through no door, and its line says so.
-    if (iv.flora)
+    if (iv.unseen)
+      pushLog(
+        g,
+        `An unseen infection entered. With your eyes damaged, you cannot see what it is.`,
+        'big',
+      );
+    else if (iv.flora)
       pushLog(
         g,
         `Infection: <b>${c.dz}</b> got out of place. It lives harmlessly on your own body.`,
@@ -994,6 +1033,19 @@ function actionDraw(g: GameState, a: Action): ActionResult {
   // Every slot may have been skipped by the worm cap — the turn must still be playable.
   if (!g.drawn) g.drawn = { dz: '(no new infection)', __sentinel: true };
   return ok();
+}
+
+/** The Eyes lose 1 to their own inflammation (queue Q28, immune privilege). */
+function privilegeScar(g: GameState): void {
+  const org = g.organs.eyes;
+  if (!org) return;
+  org.hp = Math.max(0, org.hp - 1);
+  org.clear = 0;
+  pushLog(
+    g,
+    `Inflammation scarred the <b>${ORGANS.eyes.name}</b>, where the body tries to keep it calm: integrity ${org.hp}/${org.max}.`,
+    'bad',
+  );
 }
 
 export { viewState };

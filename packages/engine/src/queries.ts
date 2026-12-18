@@ -133,9 +133,22 @@ export function surfaceOrgans(g: GameState, lane: RouteKey): OrganKey[] {
  * lets germs in faster and deeper. With no way in named, any such organ.
  */
 export function barrierBroken(g: GameState, lane?: RouteKey): boolean {
+  // The Eyes (queue Q28) are fed straight from their ways in, and are no barrier: damaged, they
+  // cost what you can see, not how far a germ gets in.
   return g.organList.some(
-    (o) => (lane ? (ORGANS[o].fedBy ?? []).includes(lane) : !!ORGANS[o].fedBy) && damaged(g, o),
+    (o) =>
+      ORGANS[o].kind !== 'sense' &&
+      (lane ? (ORGANS[o].fedBy ?? []).includes(lane) : !!ORGANS[o].fedBy) &&
+      damaged(g, o),
   );
+}
+
+/**
+ * THE EYES ARE DAMAGED (queue Q28; Shantanu, 18 December 2026; docs/DEVIATIONS.md #28): in a game
+ * that plays them, a new infection arrives unseen. False in every game without the Eyes.
+ */
+export function eyesDamaged(g: GameState): boolean {
+  return !!g.organs.eyes && damaged(g, 'eyes');
 }
 
 /**

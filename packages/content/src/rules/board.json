@@ -82,6 +82,15 @@
       "effect": "Germs that enter by Contact start one step further in. On Hard, one more infection may arrive",
       "bio": "The lining of the urinary and reproductive tract is a barrier. Once it is inflamed or sore, other germs get through it more easily, which is why one sexually transmitted infection raises the risk of catching another.",
       "fedBy": ["contact"]
+    },
+    "eyes": {
+      "name": "Eyes",
+      "kind": "sense",
+      "integrity": 2,
+      "branch": 2,
+      "effect": "While the eyes are damaged, new infections arrive unseen: you cannot tell what one is until a cell reaches it",
+      "bio": "The eye is a window the body keeps clear. To protect it, the body holds back inflammation there, which is called immune privilege, because inflammation scars the eye. A scarred eye sees less, and that is how trachoma and river blindness blind people.",
+      "fedBy": ["contact", "bite", "wound"]
     }
   },
   "ALL_ORGANS": ["heart", "lungs", "liver", "marrow", "brain", "spleen", "kidneys"],
@@ -149,6 +158,7 @@
     "kidneys": "Renal macrophage",
     "skin": "Dermal macrophage",
     "gut": "Intestinal macrophage",
-    "tract": "Mucosal macrophage"
+    "tract": "Mucosal macrophage",
+    "eyes": "Ocular macrophage"
   }
 }
