@@ -26,7 +26,7 @@ umask 027
 cat > "$SETTINGS.new" <<SETTINGS_END
 PORT=8789
 HOST=127.0.0.1
-PUBLIC_ORIGIN=https://tutor.immunity-wars.kartikchaudhary.com
+PUBLIC_ORIGIN=https://tutor.flameofprometheus.com
 GOOGLE_CLIENT_ID=$CLIENT_ID
 ALLOWED_EMAILS=$EMAILS
 SESSION_SECRET=$SECRET

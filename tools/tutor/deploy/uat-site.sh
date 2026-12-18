@@ -15,12 +15,15 @@
 # by `/api/gate`), and otherwise goes to `/signin`. Then the files are served from the build.
 set -euo pipefail
 [ "$(id -u)" = 0 ] || { echo "Run it with sudo."; exit 1; }
-NAME=uat.immunity-wars.kartikchaudhary.com
+NAME=uat.immunity-wars.flameofprometheus.com
 SETTINGS=/etc/immunity-wars/tutor.env
 CADDY=/etc/caddy/Caddyfile
 
-if ! grep -q "^UAT_ORIGIN=" "$SETTINGS"; then
+# A settings file from before the move to flameofprometheus.com (18 December 2026) names the old
+# address: it is corrected, not left beside the new one.
+if ! grep -qx "UAT_ORIGIN=https://$NAME" "$SETTINGS"; then
   cp -p "$SETTINGS" "$SETTINGS.before-uat-$(date +%Y%m%d-%H%M%S)"
+  sed -i '/^UAT_ORIGIN=/d' "$SETTINGS"
   printf 'UAT_ORIGIN=https://%s\n' "$NAME" >> "$SETTINGS"
   systemctl restart immunity-wars-tutor
   echo "The tutor now accepts the UAT game's page (UAT_ORIGIN=https://$NAME)."
@@ -35,7 +38,7 @@ cat >> "$NEW" <<'BLOCK'
 # The Immunity Wars, UAT build (docs/LOOK_PLAN.md §49, 15 December 2026): the web app with the AI
 # tutor inside it, for our own demo machines, behind the tutor's Google sign-in for our own accounts.
 # Not the public app, not linked from it, and not to be indexed. Its relay is the public one.
-uat.immunity-wars.kartikchaudhary.com {
+uat.immunity-wars.flameofprometheus.com {
 	header {
 		X-Robots-Tag "noindex, nofollow"
 		X-Content-Type-Options nosniff

@@ -1,7 +1,11 @@
 #!/usr/bin/env bash
 # THE RELAY'S SERVER, SET UP FROM NOTHING (P3.5). Run ON the server, once, and again after a rebuild:
 #
-#   sudo bash setup.sh <hostname>
+#   sudo bash setup.sh <hostname> [<old hostname>]
+#
+# The hostname is the game's own, immunity-wars.flameofprometheus.com since 18 December 2026. The old
+# hostname, immunity-wars.kartikchaudhary.com, is given so that what still names it keeps working:
+# see the block written for it below, and deploy/README.md, "The move to flameofprometheus.com".
 #
 # Written for Ubuntu 24.04 or later, and first run on Ubuntu 26.04 on Google Cloud's e2-micro in
 # Mumbai (brief v1.5). Nothing in it is Google's. Safe to run twice: every step checks before it
@@ -23,7 +27,8 @@
 # It does not deploy the relay itself: deploy.sh does, from the development PC.
 set -euo pipefail
 
-HOST_NAME="${1:?usage: sudo bash setup.sh <hostname>}"
+HOST_NAME="${1:?usage: sudo bash setup.sh <hostname> [<old hostname>]}"
+OLD_HOST="${2:-}"
 if [[ $EUID -ne 0 ]]; then
   echo "run with sudo" >&2
   exit 1
@@ -35,7 +40,7 @@ fi
 # kept beside the new file.
 if [[ -f /etc/caddy/Caddyfile ]]; then
   others=$(grep -E '^[^[:space:]#{}][^{]*\{[[:space:]]*$' /etc/caddy/Caddyfile |
-    grep -v -x -F "${HOST_NAME} {" || true)
+    grep -v -x -F -e "${HOST_NAME} {" ${OLD_HOST:+-e "${OLD_HOST} {"} || true)
   if [[ -n "$others" ]]; then
     echo "Caddy's file has a site this script does not write, and would delete:" >&2
     echo "$others" >&2
@@ -168,6 +173,54 @@ systemctl enable immunity-wars-relay
 echo "== Caddy in front: the certificate, no access log, and no addresses in its other logs"
 # Written beside the live file and validated BEFORE it replaces it: a file that failed validation
 # left in place would stop Caddy at the next restart, which the 03:30 update window makes certain.
+# THE OLD NAME (18 December 2026, on Shantanu's word). The game moved from
+# immunity-wars.kartikchaudhary.com to the name above. What may never move stays here: the relay and
+# the counts of play, because every Android app before store build code 5 has this name built in, and
+# the stand's link, /play, because it is printed. Everything else is sent to the new name with a 301.
+# Not /sw.js: a browser refuses a worker that redirects, and a phone that had installed the web app
+# would keep the old version for ever, served by its worker without asking the server. So /sw.js
+# here is a worker that empties its caches, removes itself and reloads its pages, which then meet
+# the redirect. To be kept at least a year from 18 December 2026, and while kartikchaudhary.com is paid.
+OLD_BLOCK=""
+if [[ -n "$OLD_HOST" ]]; then
+  OLD_BLOCK=$(cat <<OLDEOF
+
+${OLD_HOST} {
+	@playAndroid {
+		path /play /play/
+		header_regexp User-Agent (?i)android
+	}
+	redir @playAndroid https://play.google.com/store/apps/details?id=com.kartikchaudhary.immunitywars 302
+	@playOther {
+		path /play /play/
+		not header_regexp User-Agent (?i)android
+	}
+	redir @playOther https://${HOST_NAME}/ 302
+	handle /relay {
+		reverse_proxy 127.0.0.1:8787
+	}
+	handle /count {
+		reverse_proxy 127.0.0.1:8787
+	}
+	handle /sw.js {
+		header Content-Type "text/javascript; charset=utf-8"
+		header Cache-Control "no-cache"
+		respond <<JS
+			self.addEventListener('install', () => self.skipWaiting());
+			self.addEventListener('activate', (event) => event.waitUntil((async () => {
+				for (const key of await caches.keys()) await caches.delete(key);
+				await self.registration.unregister();
+				for (const page of await self.clients.matchAll({ type: 'window' })) page.navigate(page.url);
+			})()));
+			JS 200
+	}
+	handle {
+		redir https://${HOST_NAME}{uri} 301
+	}
+}
+OLDEOF
+)
+fi
 cat >/etc/caddy/Caddyfile.new <<EOF
 # The Immunity Wars: the relay, and the app beside it. Caddy obtains and renews the certificate for
 # this name by itself.
@@ -247,6 +300,7 @@ ${HOST_NAME} {
 		file_server
 	}
 }
+${OLD_BLOCK}
 EOF
 caddy validate --config /etc/caddy/Caddyfile.new --adapter caddyfile
 if [[ -f /etc/caddy/Caddyfile ]]; then

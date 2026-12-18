@@ -5189,7 +5189,50 @@ and read by no native speaker. The medical review is regenerated: 928 claims.
 - **Not deployed.** Nothing a player sees changed but six entries in the library.
 
 
-## 61. Ruled 18 December 2026: the Eyes
+## 61. Ruled 18 December 2026: the game moves to flameofprometheus.com
+
+He wrote the plan himself: the game to `play.flameofprometheus.com`, the school pilot to `class.`,
+the tutor to `tutor.`, on the same server with nothing copied; the DNS at Hostinger, where
+`flameofprometheus.com` is registered; `kartikchaudhary.com` kept paid, its `immunity-wars` record
+kept, for the Android apps that have the old relay built in and for what is printed. Told what a
+redirect costs a web player, he answered:
+
+> *"uat, tutor and any of the other stuff is not with anyone else? so they don't need to stay in two places. only the app itself [...] If its just abnout old players saves I would rather redirect. Like I said its not some great insall base. Please move uat too"*
+
+| What | Ruled |
+|---|---|
+| The game | `play.flameofprometheus.com`; the old name redirects with a 301, but for `/relay`, `/count` and `/play` |
+| The tutor, UAT and the school pilot | `tutor.`, `uat.` and `class.flameofprometheus.com`, and not kept on their old names |
+| A web player's saved game and lesson progress | Not carried across: a browser keeps them per address. Accepted |
+| The Android app | The next store build, code 5, talks to the new relay. The id never changes |
+
+**Built, and deployed nowhere:** the app's relay, the deploy scripts of the tutor, UAT and school
+pilot, and `setup.sh`, which writes the old name's block beside the game's when given it. On the old
+name `/sw.js` is a worker that removes itself, so a phone that had installed the web app reaches the
+redirect instead of keeping the old version (`packages/server/deploy/README.md`, "The move to
+flameofprometheus.com"). **His word is asked before each DNS change, each change on the server, each
+Play Console change and the Android release.**
+
+
+### Corrected the same day: each game has a name of its own
+
+Done that afternoon: the DNS records, the sign-in's origins and the server moved to the names above
+(`move-host.sh`), and checked live. Then he asked: *"why did we do play.flameofprometheus.com then
+where will the other games go?"* Put three ways with a recommendation, he answered *"agree with all
+your recommendations/suggestions"*:
+
+| | Now |
+|---|---|
+| The game | **`immunity-wars.flameofprometheus.com`**: a name of its own, so its saves, its offline copy and its settings are its own. A path under one shared name was not chosen: the whole app and its worker assume the root of an address, and games under one address would share one storage |
+| The tutor | `tutor.flameofprometheus.com`, unchanged: a service every game may use (§53) |
+| UAT and the school pilot | `uat.immunity-wars.` and `class.immunity-wars.flameofprometheus.com`: they are this game's |
+| `play.flameofprometheus.com` | A 302 to the game, with the worker that removes itself at `/sw.js`, kept free for a page of all the games |
+
+Nothing had been released with `play.` built in: the app was not redeployed, and store build code 5
+was not built. `rename-host.sh` makes the change on the live server, as `move-host.sh` did.
+
+
+## 62. Ruled 18 December 2026: the Eyes
 
 Asked to go on after own flora (§60), with *"Eyes next?"*, he was put six rulings, each with a
 recommendation and the option closest to the science, and answered *"yes to all"*:

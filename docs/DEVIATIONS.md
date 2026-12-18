@@ -1426,7 +1426,7 @@ its pool carries them, so only in the hidden mode `fullBody`. With the Eyes in p
 - **Three cards of their own,** in the pack: River blindness, a worm by a Bite; Fungal keratitis, a
   fungus by a Wound; and Acanthamoeba keratitis, a parasite by Contact.
 
-**Why.** Shantanu, 18 December 2026 ([`LOOK_PLAN.md`](LOOK_PLAN.md) §61), E1 to E6, *"yes to all"*.
+**Why.** Shantanu, 18 December 2026 ([`LOOK_PLAN.md`](LOOK_PLAN.md) §62), E1 to E6, *"yes to all"*.
 The eye is kept clear by holding inflammation back there, which is called immune privilege, because
 inflammation scars the cornea and a scarred eye sees less: that is how trachoma and river blindness
 blind people. A damaged eye does not let a germ through to the rest of the body as broken skin or a
