@@ -10,8 +10,9 @@
 #   class.flameofprometheus.com  -> class.immunity-wars.flameofprometheus.com
 # tutor.flameofprometheus.com stays: it is a service every game may use. The old kartikchaudhary.com
 # block now sends its pages to the new name. play.flameofprometheus.com gets a block of its own: a 302
-# to the game, and at /sw.js the worker that removes itself, for a browser that opened the game there
-# in the hour it lived at that name. A 302 and not a 301, so that a page of all the games can take it.
+# to the company's page of all the games (flameofprometheus.com/games.html, on his word, 18 December
+# 2026), and at /sw.js the worker that removes itself, for a browser that opened the game there in the
+# hour it lived at that name. A 302 and not a 301, so that where it leads can change.
 #
 # As move-host.sh: Caddy's file holds other sites of ours, so it is copied, changed only where those
 # names stand, required to differ by exactly those lines plus the appended block, validated, kept
@@ -45,7 +46,7 @@ else
   cat >> "$COPY" <<'BLOCK'
 
 # play.flameofprometheus.com (18 December 2026): the game's name for an hour, kept free for a page of
-# all the games. Until then a 302 to the game, and a worker at /sw.js that removes itself, so a
+# all the games: a 302 to the company's games page, and a worker at /sw.js that removes itself, so a
 # browser that opened the game here reaches the redirect.
 play.flameofprometheus.com {
 	handle /sw.js {
@@ -61,7 +62,7 @@ play.flameofprometheus.com {
 			JS 200
 	}
 	handle {
-		redir https://immunity-wars.flameofprometheus.com{uri} 302
+		redir https://flameofprometheus.com/games.html 302
 	}
 }
 BLOCK
