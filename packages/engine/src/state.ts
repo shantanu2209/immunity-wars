@@ -71,6 +71,11 @@ export interface Invader {
   /** The body's own flora (queue Q27): where it lived harmlessly before it got out of place. */
   flora?: OrganKey | 'mouth';
   /**
+   * From the mother (queue Q30): how a newborn caught it, across the placenta before birth or
+   * during birth. Where it goes is where it goes in a newborn.
+   */
+  mother?: 'placenta' | 'birth';
+  /**
    * Arrived while the Eyes were damaged (queue Q28): what it is cannot be seen until one of your
    * cells stands where it is. The screens hide its name while this is set.
    */
@@ -257,6 +262,13 @@ export interface GameState {
    * absent in every other game.
    */
   flora?: true;
+  /**
+   * FROM MOTHER TO BABY (queue Q30): true only in a game whose pool brings the mechanic newborn;
+   * absent in every other game. The body is a newborn's.
+   */
+  newborn?: true;
+  /** Queue Q30: how many of the game's first turns are written with the mother's cards. */
+  mother?: number;
   presentations: number;
   complement: number;
   antivenom: number;

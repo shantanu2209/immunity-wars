@@ -31,6 +31,7 @@ import {
   LYMPH_NODES,
   LYMPH_STEP,
   MALARIA_LIVER_TURNS,
+  MOTHER,
   ORGANS,
   RESIDENT_NAME,
   ROUTES,
@@ -239,7 +240,8 @@ export function realOrgans(g: GameState, dz: string): readonly OrganKey[] | unde
 /** Pick an organ at the hub, honouring tropism and which organs are in play. */
 export function rollOrgan(g: GameState, iv: Invader): OrganKey {
   if (iv.forced && g.organs[iv.forced]) return iv.forced;
-  const declared = tropismOf(g, iv.disease);
+  // From the mother (queue Q30): a newborn's germ goes where it goes in a newborn.
+  const declared = (iv.mother && MOTHER.cards[iv.disease]?.organs) || tropismOf(g, iv.disease);
   let list: OrganKey[];
   if (declared === 'any' || !declared) {
     // Pathogen X is declared 'any', a generalist ON PURPOSE (queue Q3, ruled by Kartik; FINDINGS
@@ -298,7 +300,7 @@ export function respectWormCap(g: GameState, c: Card | undefined): Card | null {
  * FIELD ORDER IS LEGACY'S. `zone` and `step` are assigned afterwards and so land at the end;
  * `organ` is already present from the literal and keeps its position.
  */
-export function makeInvader(g: GameState, c: Card): Invader {
+export function makeInvader(g: GameState, c: Card, mother?: 'placenta' | 'birth'): Invader {
   const iv = {
     id: uid(g),
     type: c.type,
@@ -324,6 +326,45 @@ export function makeInvader(g: GameState, c: Card): Invader {
     forced: realOrgans(g, c.dz) ? null : c.forced || null,
     novel: !!c.novel,
   } as unknown as Invader;
+
+  // FROM MOTHER TO BABY (queue Q30, Shantanu, 18 December 2026; docs/DEVIATIONS.md #30): a newborn
+  // catches it from its mother, by no way in of its own. Across the placenta it is in the blood
+  // before birth. During birth it comes by Contact: onto the Eyes or the Skin where it goes there
+  // and they are in play, into the lymph node of Contact where it settles in one, and otherwise onto
+  // the Contact route. Where it goes is where it goes in a newborn, so no forced organ holds it.
+  if (mother) {
+    iv.mother = mother;
+    iv.forced = null;
+    if (mother === 'placenta') {
+      iv.lane = 'blood';
+      iv.zone = 'hub';
+      iv.step = 0;
+      return iv;
+    }
+    iv.lane = 'contact';
+    const declared = MOTHER.cards[c.dz]?.organs ?? tropismOf(g, c.dz);
+    const surface = Array.isArray(declared)
+      ? surfaceOrgans(g, 'contact').find((o) => declared.includes(o))
+      : undefined;
+    if (surface) {
+      iv.zone = 'branch';
+      iv.organ = surface;
+      iv.step = branchLen(surface);
+    } else if (lodgesInNode(g, c.dz, 'contact')) {
+      iv.zone = 'route';
+      iv.step = LYMPH_STEP;
+      iv.inNode = true;
+      pushLog(
+        g,
+        `<b>${c.dz}</b> settled in the lymph node of the ${ROUTES.contact.name} route, which swells.`,
+        'bad',
+      );
+    } else {
+      iv.zone = 'route';
+      iv.step = ROUTES.contact.len;
+    }
+    return iv;
+  }
 
   // A CARD THAT SETTLES IN A LYMPH NODE (queue Q26): where the nodes are places, the plague
   // bacterium, the glandular fever and HIV viruses and the filarial worm are carried to the node of
@@ -544,7 +585,10 @@ export function newGame(cfg: NewGameConfig): GameState {
     // SECOND draw, and the next 95: the novel pathogen is injected, never drawn.
     deck: shuffle(
       cards
-        .filter((c) => !c.novel && (!pool || pool.diseases.includes(c.dz)))
+        // A card that comes only from the mother (queue Q30) is never dealt.
+        .filter(
+          (c) => !c.novel && !MOTHER.cards[c.dz]?.only && (!pool || pool.diseases.includes(c.dz)),
+        )
         .map((c) => ({
           ...c,
         })),
@@ -657,6 +701,31 @@ export function newGame(cfg: NewGameConfig): GameState {
     `Game start · ${DIFF[diff].ap} AP · ${organList.length} organs. New infections arrive until turn ${g.maxTurn}; then clear the body of every pathogen to win (by turn ${g.maxTurn + GRACE_CLEAR} or the body is lost).`,
     'big',
   );
+
+  // FROM MOTHER TO BABY (queue Q30, Shantanu, 18 December 2026; docs/DEVIATIONS.md #30): only in
+  // a game whose pool brings the mechanic newborn. The baby carries its mother's antibodies, so
+  // every store starts full, as the Passive antibodies crisis fills it. And her cards arrive on the
+  // first turns, one a turn, written as the lesson's arrivals are, so the deck is not touched; a
+  // game handed turns of its own keeps them. Every other game draws nothing more here.
+  if (pool && pool.mechanics && pool.mechanics.includes('newborn')) {
+    g.newborn = true;
+    FAM_KEYS.forEach((f) => {
+      g.ab[f] = capFam(g, f);
+    });
+    pushLog(
+      g,
+      `A newborn: the baby carries its mother's antibodies, so every store is full.`,
+      'good',
+    );
+    if (!cfg.written) {
+      const hers = Object.keys(MOTHER.cards).filter((dz) => pool.diseases.includes(dz));
+      const picked = shuffle(hers).slice(0, MOTHER.turns);
+      if (picked.length) {
+        g.written = picked.map((dz) => [dz]);
+        g.mother = picked.length;
+      }
+    }
+  }
   return g;
 }
 

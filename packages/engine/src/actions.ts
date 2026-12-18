@@ -27,6 +27,7 @@ import {
   LYMPH_NODES,
   LYMPH_STEP,
   MEMORY_RESPONSE_AP_HARD,
+  MOTHER,
   NEUTRALISE_TOXIN_AP,
   NEUTROPHIL_REGEN,
   NK_HITS,
@@ -956,7 +957,8 @@ function actionDraw(g: GameState, a: Action): ActionResult {
     let c: Card | null | undefined;
     const known = written ? [] : Object.keys(g.seen);
     if (g.turn <= g.maxTurn && known.length && Math.random() < REINFECT_PC) {
-      const pool = known.filter((dz) => dz !== 'Pathogen X');
+      // A card that comes only from the mother (queue Q30) never comes back.
+      const pool = known.filter((dz) => dz !== 'Pathogen X' && !MOTHER.cards[dz]?.only);
       if (pool.length) {
         const dz = pool[Math.floor(Math.random() * pool.length)];
         c = cardNamed(dz ?? '') || null;
@@ -971,7 +973,10 @@ function actionDraw(g: GameState, a: Action): ActionResult {
     if (!written) c = respectWormCap(g, c ?? undefined); // at most 1 worm a turn, 2 a game
     if (!c) continue; // capped and nothing else to send: a quiet slot
 
-    const iv = makeInvader(g, c);
+    // FROM MOTHER TO BABY (queue Q30): on the mother's written turns, her cards come her way.
+    const fromMother =
+      written && g.mother && g.turn <= g.mother ? MOTHER.cards[c.dz]?.route : undefined;
+    const iv = makeInvader(g, c, fromMother);
     if (iv.type === 'worm') noteWorm(g);
     // DAMAGED EYES (queue Q28, Shantanu, 18 December 2026): a new infection arrives unseen, face
     // down, unless the body's memory knows it, which needs no eyes.
@@ -993,6 +998,18 @@ function actionDraw(g: GameState, a: Action): ActionResult {
       pushLog(
         g,
         `An unseen infection entered. With your eyes damaged, you cannot see what it is.`,
+        'big',
+      );
+    else if (iv.mother === 'placenta')
+      pushLog(
+        g,
+        `Infection: <b>${c.dz}</b> passed from the mother to the baby, across the placenta.`,
+        'big',
+      );
+    else if (iv.mother)
+      pushLog(
+        g,
+        `Infection: <b>${c.dz}</b> passed from the mother to the baby during birth.`,
         'big',
       );
     else if (iv.flora)
@@ -1029,7 +1046,10 @@ function actionDraw(g: GameState, a: Action): ActionResult {
   }
 
   // The last written turn has been placed: the game is an ordinary one from here, state and all.
-  if (written && g.written && g.turn >= g.written.length) delete g.written;
+  if (written && g.written && g.turn >= g.written.length) {
+    delete g.written;
+    delete g.mother;
+  }
   // Every slot may have been skipped by the worm cap — the turn must still be playable.
   if (!g.drawn) g.drawn = { dz: '(no new infection)', __sentinel: true };
   return ok();

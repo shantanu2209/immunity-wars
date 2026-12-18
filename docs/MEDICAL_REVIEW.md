@@ -8,7 +8,7 @@ this same data.
 
 Generated 2026-12-18 from `packages/content/src` — pack `immunity-wars-core`, content `1.6.0`, rules `4.3.0`.
 
-**974 claims.** Game mechanics are deliberately excluded: how a disease behaves on
+**995 claims.** Game mechanics are deliberately excluded: how a disease behaves on
 the board, how many hits it takes, its antigen class, its entry route and the four stat bars are
 design decisions rather than medical claims, and are not here to be reviewed. **One exception:**
 each card's "Can infect" line is included, labelled as a game simplification, so that a case
@@ -1496,6 +1496,42 @@ Every word of text the app shows on a disease card. **The two fields to check fi
 | `DISEASE/Mycetoma/Fact` | Card fact | In 2016 the World Health Organization added mycetoma to its list of neglected tropical diseases. |
 | `DISEASE/Mycetoma/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Bones and joints. |
 
+### Group B strep sepsis
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Group B strep sepsis/Discovered` | Discovered | Group B Streptococcus, Streptococcus agalactiae. In 1933 the American scientist Rebecca Lancefield sorted streptococci into groups by the sugars on their surface, and this one fell in group B. |
+| `DISEASE/Group B strep sepsis/Causes` | Causes | Between one and three pregnant women in ten carry it harmlessly in the gut and the birth canal. A baby can breathe it in or swallow it while being born, and within hours or days it can cause sepsis, pneumonia or meningitis. |
+| `DISEASE/Group B strep sepsis/Found` | Found | Worldwide. It is one of the leading causes of serious infection in newborns in their first week of life. |
+| `DISEASE/Group B strep sepsis/Prevent` | Prevent | Where mothers are tested late in pregnancy, those who carry it are given antibiotics into a vein during labour, which protects the baby. |
+| `DISEASE/Group B strep sepsis/Treat` | Treat | Antibiotics such as penicillin, given into a vein in hospital, often with care in a newborn intensive care unit. |
+| `DISEASE/Group B strep sepsis/Fact` | Card fact | Giving antibiotics during labour to mothers who carry it cut early group B strep disease in American newborns by about 80%. |
+| `DISEASE/Group B strep sepsis/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Lungs, Brain. |
+
+### Neonatal herpes
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Neonatal herpes/Discovered` | Discovered | Herpes simplex virus, type 2 or type 1: the viruses of genital herpes and of cold sores. The two types were told apart in the 1960s. |
+| `DISEASE/Neonatal herpes/Causes` | Causes | A baby catches it while being born, most often from a mother who caught genital herpes late in pregnancy. It can stay on the skin, the eyes and the mouth, or spread to the brain or through the whole body, which can kill without fast treatment. |
+| `DISEASE/Neonatal herpes/Found` | Found | Worldwide, and rare: about 1 baby in 10,000. |
+| `DISEASE/Neonatal herpes/Prevent` | Prevent | A mother with herpes sores when labour starts may be advised to give birth by caesarean section, and antiviral medicine late in pregnancy can prevent an outbreak. |
+| `DISEASE/Neonatal herpes/Treat` | Treat | Aciclovir, an antiviral, given into a vein for two to three weeks. |
+| `DISEASE/Neonatal herpes/Fact` | Card fact | A baby is at greatest risk when the mother catches herpes for the first time near the end of pregnancy, before her body has made antibodies to pass on. |
+| `DISEASE/Neonatal herpes/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Skin, Eyes, Brain. |
+
+### Newborn eye infection
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Newborn eye infection/Discovered` | Discovered | Bacteria a baby meets in the birth canal, most often the gonorrhoea and chlamydia bacteria. Doctors call it ophthalmia neonatorum. |
+| `DISEASE/Newborn eye infection/Causes` | Causes | In the first weeks of life the eyelids swell and the eyes ooze pus. The gonorrhoea kind can eat through the clear front of the eye, the cornea, in days and blind the baby. |
+| `DISEASE/Newborn eye infection/Found` | Found | Worldwide, and most common where mothers are not tested or treated for sexually transmitted infections. |
+| `DISEASE/Newborn eye infection/Prevent` | Prevent | Testing and treating mothers during pregnancy, and, where it is the custom, antibiotic ointment in every newborn's eyes at birth. |
+| `DISEASE/Newborn eye infection/Treat` | Treat | Antibiotics, by injection or by mouth, and the eyes washed clean. A baby with sticky, swollen eyes needs a doctor the same day. |
+| `DISEASE/Newborn eye infection/Fact` | Card fact | In 1881 the German doctor Carl Credé showed that a drop of silver nitrate in every newborn's eyes almost ended this blindness in his hospital in Leipzig. |
+| `DISEASE/Newborn eye infection/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Eyes. |
+
 ## Part 2 — The pathogen types
 
 What the app tells a player about each kind of invader, and how it is beaten. These sentences name our playing pieces (Monocyte, Killer T-Cell) but they are making a claim about immunology, not about the rules.
@@ -2076,4 +2112,4 @@ Sentences from How to play that explain immunology in general rather than descri
 
 ---
 
-*974 claims: 826 diseases, 25 types, 70 cells, 6 classes, 12 organs, 16 events, 15 why, 4 elsewhere.*
+*995 claims: 847 diseases, 25 types, 70 cells, 6 classes, 12 organs, 16 events, 15 why, 4 elsewhere.*

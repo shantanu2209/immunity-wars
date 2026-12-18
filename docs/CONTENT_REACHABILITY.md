@@ -7,8 +7,8 @@ What the content can actually produce, and what it declares but cannot. This exi
 guarding against states the content cannot produce, and the content declaring pathogens the
 engine cannot produce — and because neither side ever wrote its assumptions down.
 
-Cards: **119**, today's deck (97) and the cards packs bring beyond it (22). FAMILY: **129 entries**.
-TROPISM: **130 entries**.
+Cards: **122**, today's deck (97) and the cards packs bring beyond it (25). FAMILY: **132 entries**.
+TROPISM: **133 entries**.
 
 ---
 

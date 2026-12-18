@@ -1507,3 +1507,64 @@ each turn the lungs recover after 2 clear turns and the bones after 4; on Hard t
 stops after 4; the two engines hold the same game with the bones after every action, on every
 difficulty; and the untouched original has no bones, which is the control. Mutation controls
 `queue-q29-bones-heal-slowly` and `queue-q29-bones-are-no-barrier`.
+
+## 30. From mother to baby (queue Q30)
+
+**Legacy behaviour.** Every germ comes in by one of the six ways in, or from the body's own flora
+where that is in play (queue Q27). No game is a newborn, and no germ is passed from a mother.
+
+**Port behaviour.** The same, for every game that is not handed the newborn. Mother to baby is a
+mechanic, `newborn`, brought by the locked `newborn` pack, which needs the Skin and the Eyes, and in a
+game only when its pool carries the mechanic, so only in the hidden mode `newborn`: the full body as
+a baby just born. In such a game:
+
+- **The baby carries its mother's antibodies.** Every antibody store starts at its cap, as the
+  Passive antibodies crisis fills it.
+- **Her cards arrive on its first three turns,** one a turn, written as the lesson's arrivals are, so
+  the deck is not touched and nothing else arrives on those turns. Which three is drawn at random from
+  the mother's cards in the pool, each at most once. A game handed turns of its own keeps them.
+- **Across the placenta** (Rubella, Cytomegalovirus, Toxoplasmosis, Syphilis, Zika, Listeria), the
+  germ is in the bloodstream when the baby is born, and heads for the organs it harms in a newborn:
+  Rubella the heart, the brain and the eyes; Cytomegalovirus the brain, the liver and the eyes;
+  Toxoplasmosis and Zika the brain and the eyes; Syphilis the bones, the liver, the skin and the brain;
+  Listeria the brain and the lungs.
+- **During birth** (HIV, Hepatitis B, Gonorrhoea, Chlamydia, and the three new cards), the germ comes
+  by Contact: onto the Eyes or the Skin where it goes there and they are in play; into the lymph node
+  of Contact where it settles in one (HIV, where the nodes are places); and otherwise onto the Contact
+  route. Hepatitis B heads for the liver, Gonorrhoea for the eyes, Chlamydia for the eyes and the lungs.
+- **Three cards of their own,** which come only from the mother and are never dealt: Group B strep
+  sepsis, a bacterium, for the lungs and the brain; Neonatal herpes, a hidden pathogen, for the skin,
+  the eyes and the brain; and Newborn eye infection, a bacterium, for the eyes.
+- **Where a mother's card goes is the content's `MOTHER` table,** beside `TROPISM`; the content
+  refuses a card in it the deck does not have, an organ that is not one, and a placenta card with no
+  organ.
+
+**Why.** Shantanu, 18 December 2026 ([`LOOK_PLAN.md`](LOOK_PLAN.md) §64), M1 to M6, *"yes to all"*.
+A baby is protected by its mother's IgG, which crosses the placenta in the last weeks of pregnancy,
+and is put at risk by what she carries: some germs cross the placenta and harm the baby before it is
+born, and others meet it in the birth canal.
+
+**What it does not change.**
+
+- **No game that is not handed the mechanic:** the corpus hands no game the newborn, the three new
+  cards are never in a deck, and every mother's card that is in today's deck is dealt and goes where
+  it went.
+- **A newborn's own defences are not made weaker.** In life a newborn's cells are slower and its
+  first antibodies come late; that goes with the weakened body.
+- **Her cards are written with no regard to the difficulty's draw:** on Hard, where a turn may bring
+  up to three, the first three turns bring one each.
+- **Losing an organ loses the game,** as in any game.
+- **The rules version stays 4.3.0.**
+
+**The oracle.** Made twice, in the port and as twelve edits to the original in
+`tests/equivalence/src/ruled.ts`.
+
+**Decided by:** Shantanu, 18 December 2026, rulings M1 to M6.
+**Test:** `tests/equivalence/src/queue-rules.test.ts`, the Q30 cases: a newborn's stores start full;
+the mother's cards arrive on the first three turns and the writing ends there; a placenta card is in
+the blood and a birth card on the Eyes, or on the Contact route where the Eyes are not in play;
+Rubella from the mother heads for the heart, the brain or the eyes; her own cards are never dealt,
+and a game that is not a newborn is not one; turns handed to a newborn are kept; the two engines hold
+the same newborn game after every action, on every difficulty; and the untouched original has no
+newborn, which is the control. Mutation controls `queue-q30-a-newborn-catches-from-its-mother` and
+`queue-q30-the-mother-passes-her-antibodies`.

@@ -129,7 +129,10 @@
     "Acanthamoeba keratitis": ["eyes"],
     "Septic arthritis": ["bones"],
     "Osteomyelitis": ["bones"],
-    "Mycetoma": ["bones"]
+    "Mycetoma": ["bones"],
+    "Group B strep sepsis": ["lungs", "brain"],
+    "Neonatal herpes": ["skin", "eyes", "brain"],
+    "Newborn eye infection": ["eyes"]
   },
   "TROPISM_REAL": {
     "Ringworm": ["skin"],
@@ -172,5 +175,64 @@
     "Endocarditis from mouth bacteria": "mouth",
     "Endocarditis": "skin",
     "Candida": "gut"
+  },
+  "MOTHER": {
+    "turns": 3,
+    "cards": {
+      "Rubella": {
+        "route": "placenta",
+        "organs": ["heart", "brain", "eyes"]
+      },
+      "Cytomegalovirus": {
+        "route": "placenta",
+        "organs": ["brain", "liver", "eyes"]
+      },
+      "Toxoplasmosis": {
+        "route": "placenta",
+        "organs": ["brain", "eyes"]
+      },
+      "Syphilis": {
+        "route": "placenta",
+        "organs": ["bones", "liver", "skin", "brain"]
+      },
+      "Zika": {
+        "route": "placenta",
+        "organs": ["brain", "eyes"]
+      },
+      "Listeria": {
+        "route": "placenta",
+        "organs": ["brain", "lungs"]
+      },
+      "HIV": {
+        "route": "birth"
+      },
+      "Hepatitis B": {
+        "route": "birth",
+        "organs": ["liver"]
+      },
+      "Gonorrhoea": {
+        "route": "birth",
+        "organs": ["eyes"]
+      },
+      "Chlamydia": {
+        "route": "birth",
+        "organs": ["eyes", "lungs"]
+      },
+      "Group B strep sepsis": {
+        "route": "birth",
+        "organs": ["lungs", "brain"],
+        "only": true
+      },
+      "Neonatal herpes": {
+        "route": "birth",
+        "organs": ["skin", "eyes", "brain"],
+        "only": true
+      },
+      "Newborn eye infection": {
+        "route": "birth",
+        "organs": ["eyes"],
+        "only": true
+      }
+    }
   }
 }

@@ -62,8 +62,9 @@ describe('#13 FIXED: the antibody pool no longer depends on the novel flag survi
     // (17 December 2026), which added the first ten cards a pack brings beyond today's deck; 123
     // since queue Q27 (18 December 2026), which added six of the body's own flora; 126 since queue
     // Q28 (the same day), which added three cards of the Eyes; 129 since queue Q29 (the same day),
-    // which added three cards of the bones and joints.
-    expect(Object.keys(content.FAMILY)).toHaveLength(129);
+    // which added three cards of the bones and joints; 132 since queue Q30 (the same day), which
+    // added three cards a newborn catches from its mother.
+    expect(Object.keys(content.FAMILY)).toHaveLength(132);
   });
 
   it('every OTHER card is unaffected — the deviation is one card wide', () => {

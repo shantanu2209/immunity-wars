@@ -55,8 +55,8 @@ describe('the original, as ruled', () => {
     // (section 54); Q22, a card going to its real organ where it is in play (section 55); Q23, the
     // first batch of new cards (section 56); Q24, the Gut (section 57); Q25, the urinary and
     // reproductive tract (section 58); Q26, the lymph nodes as places (section 59); Q27, the
-    // body's own flora (section 60); Q28, the Eyes (section 62); and Q29, bones and joints
-    // (section 63).
-    for (const r of RULED) expect(r.queue, r.name).toMatch(/^Q([1-9]|1[0-9]|2[0-9])$/);
+    // body's own flora (section 60); Q28, the Eyes (section 62); Q29, bones and joints
+    // (section 63); and Q30, from mother to baby (section 64).
+    for (const r of RULED) expect(r.queue, r.name).toMatch(/^Q([1-9]|1[0-9]|2[0-9]|30)$/);
   });
 });

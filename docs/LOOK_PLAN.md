@@ -5292,3 +5292,38 @@ medical review is regenerated: 974 claims.
 - **Controls, each fired:** `queue-q29-bones-heal-slowly`, `queue-q29-bones-are-no-barrier`; and
   `reachability-report-whole`, re-aimed at the report as it now reads.
 - **Not deployed.** Nothing a player sees changed but three entries in the library.
+
+
+## 64. Ruled 18 December 2026: from mother to baby
+
+Asked what came after bones and joints (§63), he answered *"whatever you recommend"*, and mother to
+baby, the way in the catalogue says 22 diseases use, was recommended. Put to him as six rulings, each
+with a recommendation and the option closest to the science, he answered *"yes to all"*:
+
+| Ruling | Ruled |
+|---|---|
+| M1 | **A newborn is a body of its own,** played in a hidden mode |
+| M2 | **Two routes:** across the placenta the germ is in the blood at birth (Rubella, Cytomegalovirus, Toxoplasmosis, Syphilis, Zika, Listeria); during birth it comes by Contact, onto the Eyes or the Skin where those are in play (Group B strep, herpes, Gonorrhoea, Chlamydia, Hepatitis B, HIV) |
+| M3 | **The mother's cards arrive only on the first 3 turns,** written as the lesson's arrivals are |
+| M4 | **The newborn starts with every antibody store at its cap:** its mother's antibodies |
+| M5 | **Three new cards:** Group B strep sepsis, Neonatal herpes, Newborn eye infection |
+| M6 | **A locked pack `newborn`,** played only in the hidden mode; rules 4.3.0 kept |
+
+### Built: queue Q30
+
+[`DEVIATIONS.md`](DEVIATIONS.md) #30 has the whole of it. The newborn is a mechanic, `newborn`,
+brought by the locked `newborn` pack, which needs the Skin and the Eyes; it is played by a hidden mode
+of its own, `newborn`, the full body's packs and this one, so that the full body is not a newborn.
+Where each of the mother's cards goes in a newborn is the content's `MOTHER` table. The three cards'
+names and library text, and the engine's three new sentences, are in all twenty catalogues,
+translated by Claude and read by no native speaker. The medical review is regenerated: 995 claims.
+
+- **Unruled, and his to overrule:** that which three of her cards arrive is drawn at random from
+  those in play, one a turn and none twice; the organs each of her cards heads for in a newborn; that
+  on Hard her three turns bring one card each.
+- **Known, and left:** a newborn's own defences are not made weaker, which goes with the weakened
+  body; Cytomegalovirus and Listeria, being in the deck, may also arrive later as an adult's card.
+- **Controls, each fired:** `queue-q30-a-newborn-catches-from-its-mother`,
+  `queue-q30-the-mother-passes-her-antibodies`; and `reachability-report-whole` and
+  `queue-q20-pool-limits-the-deal`, re-aimed at the report and the line as they now read.
+- **Not deployed.** Nothing a player sees changed but three entries in the library.

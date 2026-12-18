@@ -606,6 +606,21 @@
       "dz": "Mycetoma",
       "type": "fungus",
       "lane": "wound"
+    },
+    {
+      "dz": "Group B strep sepsis",
+      "type": "bacteria",
+      "lane": "contact"
+    },
+    {
+      "dz": "Neonatal herpes",
+      "type": "hidden",
+      "lane": "contact"
+    },
+    {
+      "dz": "Newborn eye infection",
+      "type": "bacteria",
+      "lane": "contact"
     }
   ]
 }

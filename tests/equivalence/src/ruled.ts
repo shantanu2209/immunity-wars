@@ -21,7 +21,7 @@
  * publishes and the rig pins byte for byte.
  */
 export interface RuledChange {
-  /** The queue's number for it, `Q1` to `Q29`. */
+  /** The queue's number for it, `Q1` to `Q30`. */
   readonly queue: string;
   /** What the edit does, in words, for a report that names it. */
   readonly name: string;
@@ -1026,5 +1026,100 @@ export const RULED: readonly RuledChange[] = [
     find: '    } else if(!regrows && org.hp<org.max && !org.compensated && org.clear>=HEAL_AFTER){',
     replace:
       '    } else if(!regrows && org.hp<org.max && !org.compensated && org.clear>=healAfter){',
+  },
+  // Q30, FROM MOTHER TO BABY (Shantanu, 18 December 2026; docs/LOOK_PLAN.md §64; docs/DEVIATIONS.md
+  // #30): in a game whose pool brings the mechanic newborn, the body is a newborn. Every antibody
+  // store starts full with its mother's antibodies, and her cards arrive on the first turns, one a
+  // turn, across the placenta into the blood or during birth by Contact. Three cards come only from
+  // her. None of it changes a game without the mechanic.
+  {
+    queue: 'Q30',
+    name: 'three cards the newborn pack brings',
+    find: '{dz:"Mycetoma",type:"fungus",lane:"wound"},\n];\n',
+    replace:
+      '{dz:"Mycetoma",type:"fungus",lane:"wound"},\n{dz:"Group B strep sepsis",type:"bacteria",lane:"contact"},\n{dz:"Neonatal herpes",type:"hidden",lane:"contact"},\n{dz:"Newborn eye infection",type:"bacteria",lane:"contact"},\n];\n',
+  },
+  {
+    queue: 'Q30',
+    name: "where the newborn's cards head for",
+    find: '"Septic arthritis":["bones"],"Osteomyelitis":["bones"],"Mycetoma":["bones"],\n};',
+    replace:
+      '"Septic arthritis":["bones"],"Osteomyelitis":["bones"],"Mycetoma":["bones"],\n"Group B strep sepsis":["lungs","brain"],"Neonatal herpes":["skin","eyes","brain"],"Newborn eye infection":["eyes"],\n};',
+  },
+  {
+    queue: 'Q30',
+    name: "the newborn's cards' antigen classes",
+    find: '"Septic arthritis":"EXB","Osteomyelitis":"EXB","Mycetoma":"EUK",\n};',
+    replace:
+      '"Septic arthritis":"EXB","Osteomyelitis":"EXB","Mycetoma":"EUK",\n"Group B strep sepsis":"EXB","Neonatal herpes":"ENV","Newborn eye infection":"EXB",\n};',
+  },
+  {
+    queue: 'Q30',
+    name: 'what the mother passes on, and how',
+    find: 'return home==="mouth"||g.organList.includes(home)?home:null; }',
+    replace:
+      'return home==="mouth"||g.organList.includes(home)?home:null; }\nconst MOTHER={"turns":3,"cards":{"Rubella":{"route":"placenta","organs":["heart","brain","eyes"]},"Cytomegalovirus":{"route":"placenta","organs":["brain","liver","eyes"]},"Toxoplasmosis":{"route":"placenta","organs":["brain","eyes"]},"Syphilis":{"route":"placenta","organs":["bones","liver","skin","brain"]},"Zika":{"route":"placenta","organs":["brain","eyes"]},"Listeria":{"route":"placenta","organs":["brain","lungs"]},"HIV":{"route":"birth"},"Hepatitis B":{"route":"birth","organs":["liver"]},"Gonorrhoea":{"route":"birth","organs":["eyes"]},"Chlamydia":{"route":"birth","organs":["eyes","lungs"]},"Group B strep sepsis":{"route":"birth","organs":["lungs","brain"],"only":true},"Neonatal herpes":{"route":"birth","organs":["skin","eyes","brain"],"only":true},"Newborn eye infection":{"route":"birth","organs":["eyes"],"only":true}}};',
+  },
+  {
+    queue: 'Q30',
+    name: 'a germ from the mother heads for where it goes in a newborn',
+    find: '  let list = tropismOf(g,iv.disease);\n',
+    replace:
+      '  let list = (iv.mother && MOTHER.cards[iv.disease] && MOTHER.cards[iv.disease].organs) || tropismOf(g,iv.disease);\n',
+  },
+  {
+    queue: 'Q30',
+    name: 'a germ from the mother comes by no way in of its own',
+    find: 'function makeInvader(g, c){',
+    replace: 'function makeInvader(g, c, mother){',
+  },
+  {
+    queue: 'Q30',
+    name: 'across the placenta into the blood, or during birth by Contact',
+    find: '            novel:!!c.novel};\n  if(lodgesInNode(g,c.dz,c.lane))',
+    replace:
+      '            novel:!!c.novel};\n  if(mother){\n    iv.mother=mother; iv.forced=null;\n    if(mother==="placenta"){ iv.lane="blood"; iv.zone="hub"; iv.step=0; return iv; }\n    iv.lane="contact";\n    const declared=(MOTHER.cards[c.dz]&&MOTHER.cards[c.dz].organs)||tropismOf(g,c.dz);\n    const surface=Array.isArray(declared)?surfaceOrgans(g,"contact").find(o=>declared.includes(o)):undefined;\n    if(surface){ iv.zone="branch"; iv.organ=surface; iv.step=branchLen(surface); }\n    else if(lodgesInNode(g,c.dz,"contact")){ iv.zone="route"; iv.step=LYMPH_STEP; iv.inNode=true; pushLog(g,`<b>${c.dz}</b> settled in the lymph node of the ${ROUTES.contact.name} route, which swells.`,"bad"); }\n    else { iv.zone="route"; iv.step=ROUTES.contact.len; }\n    return iv;\n  }\n  if(lodgesInNode(g,c.dz,c.lane))',
+  },
+  {
+    queue: 'Q30',
+    name: 'a card that comes only from the mother is never dealt',
+    find: '.filter(c=>!c.novel&&(!pool||pool.diseases.includes(c.dz)))',
+    replace:
+      '.filter(c=>!c.novel&&!(MOTHER.cards[c.dz]&&MOTHER.cards[c.dz].only)&&(!pool||pool.diseases.includes(c.dz)))',
+  },
+  {
+    queue: 'Q30',
+    name: "a newborn carries its mother's antibodies, and her cards arrive first",
+    find: 'or the body is lost).`,"big");\n  return g;\n}',
+    replace:
+      'or the body is lost).`,"big");\n  if(pool && pool.mechanics && pool.mechanics.includes("newborn")){\n    g.newborn=true;\n    FAM_KEYS.forEach(f=>{ g.ab[f]=capFam(g,f); });\n    pushLog(g,`A newborn: the baby carries its mother\'s antibodies, so every store is full.`,"good");\n    if(!cfg.written){ const hers=Object.keys(MOTHER.cards).filter(dz=>pool.diseases.includes(dz)); const picked=shuffle(hers).slice(0,MOTHER.turns); if(picked.length){ g.written=picked.map(dz=>[dz]); g.mother=picked.length; } }\n  }\n  return g;\n}',
+  },
+  {
+    queue: 'Q30',
+    name: 'a card that comes only from the mother never comes back',
+    find: 'const pool=known.filter(dz=>dz!=="Pathogen X");',
+    replace:
+      'const pool=known.filter(dz=>dz!=="Pathogen X"&&!(MOTHER.cards[dz]&&MOTHER.cards[dz].only));',
+  },
+  {
+    queue: 'Q30',
+    name: "on the mother's written turns, her cards come her way",
+    find: '        const iv=makeInvader(g, c);\n        if(iv.type==="worm") noteWorm(g);',
+    replace:
+      '        const fromMother=(written && g.mother && g.turn<=g.mother && MOTHER.cards[c.dz])?MOTHER.cards[c.dz].route:undefined;\n        const iv=makeInvader(g, c, fromMother);\n        if(iv.type==="worm") noteWorm(g);',
+  },
+  {
+    queue: 'Q30',
+    name: 'the draw says the baby caught it from its mother',
+    find: '          : iv.flora\n          ? ',
+    replace:
+      '          : iv.mother==="placenta"\n          ? `Infection: <b>${c.dz}</b> passed from the mother to the baby, across the placenta.`\n          : iv.mother\n          ? `Infection: <b>${c.dz}</b> passed from the mother to the baby during birth.`\n          : iv.flora\n          ? ',
+  },
+  {
+    queue: 'Q30',
+    name: "the mother's turns end with the writing",
+    find: 'if(written && g.written && g.turn>=g.written.length) delete g.written;',
+    replace:
+      'if(written && g.written && g.turn>=g.written.length){ delete g.written; delete g.mother; }',
   },
 ];
