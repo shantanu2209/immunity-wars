@@ -2,7 +2,9 @@
 
 The relay runs on a Google Cloud `e2-micro` in Mumbai (paid, about ₹1,000 a month once the trial
 credit expires), behind Caddy, at
-`wss://immunity-wars.kartikchaudhary.com/relay`. Why Google, what it costs, and why not Oracle, whose
+`wss://play.flameofprometheus.com/relay` (until 18 December 2026,
+`wss://immunity-wars.kartikchaudhary.com/relay`, which stays: see "The move to flameofprometheus.com"
+below). Why Google, what it costs, and why not Oracle, whose
 sign-up refused us: [`docs/for-P3.md`](../../../docs/for-P3.md) §5 and
 [`docs/PHASE3_BRIEF.md`](../../../docs/PHASE3_BRIEF.md) §6.
 
@@ -99,16 +101,12 @@ After it is created, tell Claude its **External IP**.
 **Restart it if you ever need to, but do not Stop it.** Stopping gives up its public address, and a new
 one means changing the DNS record in step 4.
 
-### 4. The DNS record at Squarespace
+### 4. The DNS records
 
-In Squarespace: Domains, `kartikchaudhary.com`, **DNS** (DNS Settings), then under **Custom records**,
-add one record:
-
-| Host | Type | Data |
-|---|---|---|
-| `immunity-wars` | A | the server's External IP |
-
-Nothing else changes: the competitions dashboard's records are left exactly as they are.
+At Hostinger, for `flameofprometheus.com`, A records to the server's External IP for `play` (the
+game and the relay), `tutor`, `uat` and `class`. At Squarespace, for `kartikchaudhary.com`, one A
+record to the same address for `immunity-wars`, the old name (below). Nothing else changes: the
+other records of both domains are left exactly as they are.
 
 ---
 
@@ -121,10 +119,10 @@ key you have):
 
    ```bash
    scp packages/server/deploy/setup.sh deploy@<ip>:/tmp/
-   ssh deploy@<ip> "sudo bash /tmp/setup.sh immunity-wars.kartikchaudhary.com"
+   ssh deploy@<ip> "sudo bash /tmp/setup.sh play.flameofprometheus.com immunity-wars.kartikchaudhary.com"
    ```
 
-   It sets India time, adds a 1 GB swap file, installs Node and Caddy from their signed
+   The second name is the old one, kept for what still names it (below). It sets India time, adds a 1 GB swap file, installs Node and Caddy from their signed
    repositories, turns on automatic security updates with a restart at 03:30 IST only when one
    needs it, creates the `relay` user and service, puts Caddy in front with no access log, and opens
    ports 80 and 443. Every step checks before it changes anything, so running it twice is safe.
@@ -132,22 +130,22 @@ key you have):
 2. **Deploy**:
 
    ```bash
-   SERVER=deploy@<ip> HOST_NAME=immunity-wars.kartikchaudhary.com bash packages/server/deploy/deploy.sh
+   SERVER=deploy@<ip> HOST_NAME=play.flameofprometheus.com bash packages/server/deploy/deploy.sh
    ```
 
    It runs the relay's tests, including the one that plays against the bundle itself, builds the
    bundle, installs it as a new version, restarts the relay **only if nobody is connected**, and
-   checks that `https://immunity-wars.kartikchaudhary.com/relay` answers.
+   checks that `https://play.flameofprometheus.com/relay` answers.
 
 3. **Measure, for Gate B**: the lag from a phone, the relay's time per action on the server itself,
    the data a game uses, and Google's free allowance re-read that day.
 
 4. **The app** (P3.6, ruled 25 September 2026: served from this server, beside the relay, at
-   `https://immunity-wars.kartikchaudhary.com/`). Needs `setup.sh` from P3.6 or later on the server
+   `https://play.flameofprometheus.com/`). Needs `setup.sh` from P3.6 or later on the server
    (step 1 again), which serves it; then:
 
    ```bash
-   SERVER=deploy@<ip> HOST_NAME=immunity-wars.kartikchaudhary.com bash packages/server/deploy/deploy-app.sh
+   SERVER=deploy@<ip> HOST_NAME=play.flameofprometheus.com bash packages/server/deploy/deploy-app.sh
    ```
 
    It builds the app as players get it and **refuses a build that does not talk to this server's
@@ -159,14 +157,14 @@ key you have):
    the usual place).
 
 5. **The version check, for P3.6 only** (ruled the same day): a build that claims the protocol
-   version before the current one, at `https://immunity-wars.kartikchaudhary.com/old/`, to be
+   version before the current one, at `https://play.flameofprometheus.com/old/`, to be
    opened in a **private tab** and refused with the words *"Update the app"*. It is built from HEAD
    and must start, served at `/old/`, before it is copied. Put it for the check, and take it away
    after:
 
    ```bash
-   SERVER=deploy@<ip> HOST_NAME=immunity-wars.kartikchaudhary.com bash packages/server/deploy/old-build.sh put
-   SERVER=deploy@<ip> HOST_NAME=immunity-wars.kartikchaudhary.com bash packages/server/deploy/old-build.sh remove
+   SERVER=deploy@<ip> HOST_NAME=play.flameofprometheus.com bash packages/server/deploy/old-build.sh put
+   SERVER=deploy@<ip> HOST_NAME=play.flameofprometheus.com bash packages/server/deploy/old-build.sh remove
    ```
 
 ## The counts of play
@@ -219,3 +217,29 @@ Step 3 again, then step 4 with the new address, then Claude's steps 1 and 2. Not
 because nothing needed keeping, **but for the counts of play**: the weekly totals are the one thing
 the server holds that is nowhere else, and a lost server loses them. What survives is whatever was
 last read from it.
+
+## The move to flameofprometheus.com (18 December 2026)
+
+Ruled by Shantanu on 18 December 2026: the game moves from `immunity-wars.kartikchaudhary.com` to
+**`play.flameofprometheus.com`**, on the same server, with nothing copied. The tutor, the UAT build
+and the school pilot move with it, to `tutor.`, `uat.` and `class.flameofprometheus.com`, and are not
+kept on their old names: nobody outside the family uses them.
+
+**What stays on the old name, and why.**
+
+| Path | On `immunity-wars.kartikchaudhary.com` | Why |
+|---|---|---|
+| `/relay`, `/count` | The same relay as the new name | Every Android app before store build code 5 has the old relay built in. Old and new apps reach one relay, so they still play together |
+| `/play` | Android to Google Play, anything else to the new name, 302 | It is printed on cards and QR codes |
+| `/sw.js` | A worker that empties its caches, removes itself and reloads its pages | A browser refuses a worker that redirects, so a phone that had installed the web app would keep the old version for ever |
+| Everything else | 301 to the same path on the new name | Ruled: a browser keeps saves per address, so a web player's saved game and lesson progress do not follow. Accepted, the install base being the family's own phones |
+
+**Keep the old name at least a year from 18 December 2026,** and `kartikchaudhary.com` paid
+(Squarespace, renews 1 March 2027), with its `immunity-wars` record.
+
+**On the server that is already running, in place,** as for the counts of play: Caddy's file there
+holds other sites of ours. Copy it beside itself; rename the game's block to the new name and add the
+old name's block as `setup.sh` writes it; rename the tutor's, UAT's and class blocks to their new
+names; `caddy validate`; keep the old file under a dated name; `sudo systemctl reload caddy`. In the
+tutor's settings (`/etc/immunity-wars/tutor.env`), `PUBLIC_ORIGIN` and `UAT_ORIGIN` take the new
+names, and the tutor is restarted. The Google sign-in client takes the new names as origins.

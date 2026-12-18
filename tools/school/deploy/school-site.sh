@@ -14,7 +14,7 @@
 # kept under a dated name, and Caddy reloaded, not restarted.
 set -euo pipefail
 [ "$(id -u)" = 0 ] || { echo "Run it with sudo."; exit 1; }
-NAME=class.immunity-wars.kartikchaudhary.com
+NAME=class.flameofprometheus.com
 CADDY=/etc/caddy/Caddyfile
 
 if grep -q "^$NAME {" "$CADDY"; then echo "The class address is already in Caddy's file."; exit 0; fi
@@ -26,7 +26,7 @@ cat >> "$NEW" <<'BLOCK'
 # The Immunity Wars school pilot, the students' address (docs/LOOK_PLAN.md §50, 15 December 2026):
 # the game without the tutor, open to any phone, and of the class service only reading a class and
 # sending one event to it. Opening and ending a class are on the UAT address, behind the sign-in.
-class.immunity-wars.kartikchaudhary.com {
+class.flameofprometheus.com {
 	header {
 		X-Robots-Tag "noindex, nofollow"
 		X-Content-Type-Options nosniff
