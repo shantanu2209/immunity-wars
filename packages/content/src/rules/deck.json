@@ -546,6 +546,36 @@
       "dz": "Chinese liver fluke",
       "type": "worm",
       "lane": "gut"
+    },
+    {
+      "dz": "Urinary infection (E. coli)",
+      "type": "bacteria",
+      "lane": "gut"
+    },
+    {
+      "dz": "Enterococcal infection",
+      "type": "bacteria",
+      "lane": "gut"
+    },
+    {
+      "dz": "Klebsiella pneumonia",
+      "type": "bacteria",
+      "lane": "gut"
+    },
+    {
+      "dz": "Abdominal abscess",
+      "type": "bacteria",
+      "lane": "gut"
+    },
+    {
+      "dz": "Line infection (Staph epidermidis)",
+      "type": "bacteria",
+      "lane": "contact"
+    },
+    {
+      "dz": "Endocarditis from mouth bacteria",
+      "type": "bacteria",
+      "lane": "blood"
     }
   ]
 }

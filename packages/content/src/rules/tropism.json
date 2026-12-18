@@ -117,7 +117,13 @@
     "Q fever": ["lungs", "liver", "heart"],
     "Melioidosis": ["lungs", "liver", "spleen"],
     "Epidemic typhus": ["brain", "heart"],
-    "Chinese liver fluke": ["liver"]
+    "Chinese liver fluke": ["liver"],
+    "Urinary infection (E. coli)": ["kidneys"],
+    "Enterococcal infection": ["kidneys", "heart"],
+    "Klebsiella pneumonia": ["lungs"],
+    "Abdominal abscess": ["liver"],
+    "Line infection (Staph epidermidis)": ["heart"],
+    "Endocarditis from mouth bacteria": ["heart"]
   },
   "TROPISM_REAL": {
     "Ringworm": ["skin"],
@@ -142,6 +148,17 @@
     "Trichomoniasis": ["tract"],
     "Human papillomavirus": ["tract"],
     "Genital herpes": ["tract", "brain"],
-    "Syphilis": ["tract", "brain", "heart"]
+    "Syphilis": ["tract", "brain", "heart"],
+    "Urinary infection (E. coli)": ["tract"]
+  },
+  "FLORA": {
+    "Urinary infection (E. coli)": "gut",
+    "Enterococcal infection": "gut",
+    "Klebsiella pneumonia": "gut",
+    "Abdominal abscess": "gut",
+    "Line infection (Staph epidermidis)": "skin",
+    "Endocarditis from mouth bacteria": "mouth",
+    "Endocarditis": "skin",
+    "Candida": "gut"
   }
 }

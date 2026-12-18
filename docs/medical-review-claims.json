@@ -1,11 +1,11 @@
 {
-  "generated": "2026-12-17",
+  "generated": "2026-12-18",
   "pack": {
     "packId": "immunity-wars-core",
     "packVersion": "1.6.0",
     "rulesVersion": "4.3.0"
   },
-  "total": 882,
+  "total": 928,
   "parts": [
     {
       "key": "diseases",
@@ -4463,6 +4463,258 @@
           "subject": "Chinese liver fluke",
           "label": "Can infect (game simplification)",
           "text": "In the game, this disease can damage only: Liver."
+        },
+        {
+          "id": "DISEASE/Urinary infection (E. coli)/Discovered",
+          "subject": "Urinary infection (E. coli)",
+          "label": "Discovered",
+          "text": "Theodor Escherich described E. coli in 1885. It is the commonest cause of urinary infection."
+        },
+        {
+          "id": "DISEASE/Urinary infection (E. coli)/Causes",
+          "subject": "Urinary infection (E. coli)",
+          "label": "Causes",
+          "text": "Gut bacteria that reach the urinary tract cause burning and the need to pass urine often. Left alone, they can climb to the kidneys."
+        },
+        {
+          "id": "DISEASE/Urinary infection (E. coli)/Found",
+          "subject": "Urinary infection (E. coli)",
+          "label": "Found",
+          "text": "Worldwide and very common, above all in women and girls, whose urethra is short."
+        },
+        {
+          "id": "DISEASE/Urinary infection (E. coli)/Prevent",
+          "subject": "Urinary infection (E. coli)",
+          "label": "Prevent",
+          "text": "Drink enough water, do not hold urine in, and wipe from front to back."
+        },
+        {
+          "id": "DISEASE/Urinary infection (E. coli)/Treat",
+          "subject": "Urinary infection (E. coli)",
+          "label": "Treat",
+          "text": "A short course of antibiotics, chosen by a doctor. Resistance is rising."
+        },
+        {
+          "id": "DISEASE/Urinary infection (E. coli)/Fact",
+          "subject": "Urinary infection (E. coli)",
+          "label": "Card fact",
+          "text": "About half of all women have at least one urinary infection in their lifetime."
+        },
+        {
+          "id": "DISEASE/Urinary infection (E. coli)/CanInfect",
+          "subject": "Urinary infection (E. coli)",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Kidneys."
+        },
+        {
+          "id": "DISEASE/Enterococcal infection/Discovered",
+          "subject": "Enterococcal infection",
+          "label": "Discovered",
+          "text": "Enterococci were first described in 1899, from the human gut."
+        },
+        {
+          "id": "DISEASE/Enterococcal infection/Causes",
+          "subject": "Enterococcal infection",
+          "label": "Causes",
+          "text": "Harmless in the gut, they cause urinary, wound and bloodstream infections, and can settle on heart valves."
+        },
+        {
+          "id": "DISEASE/Enterococcal infection/Found",
+          "subject": "Enterococcal infection",
+          "label": "Found",
+          "text": "Worldwide, mostly in hospitals, in people who are already ill."
+        },
+        {
+          "id": "DISEASE/Enterococcal infection/Prevent",
+          "subject": "Enterococcal infection",
+          "label": "Prevent",
+          "text": "Hand washing in hospitals, and careful use of antibiotics and catheters."
+        },
+        {
+          "id": "DISEASE/Enterococcal infection/Treat",
+          "subject": "Enterococcal infection",
+          "label": "Treat",
+          "text": "Antibiotics. Some strains, called VRE, resist even vancomycin, a drug kept for when others fail."
+        },
+        {
+          "id": "DISEASE/Enterococcal infection/Fact",
+          "subject": "Enterococcal infection",
+          "label": "Card fact",
+          "text": "It is tough enough to survive for days on hospital surfaces."
+        },
+        {
+          "id": "DISEASE/Enterococcal infection/CanInfect",
+          "subject": "Enterococcal infection",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Kidneys, Heart."
+        },
+        {
+          "id": "DISEASE/Klebsiella pneumonia/Discovered",
+          "subject": "Klebsiella pneumonia",
+          "label": "Discovered",
+          "text": "Described by Carl Friedländer in 1882, and named after Edwin Klebs."
+        },
+        {
+          "id": "DISEASE/Klebsiella pneumonia/Causes",
+          "subject": "Klebsiella pneumonia",
+          "label": "Causes",
+          "text": "It lives in the gut and the throat. In the lungs it causes a severe pneumonia with thick, dark red sputum."
+        },
+        {
+          "id": "DISEASE/Klebsiella pneumonia/Found",
+          "subject": "Klebsiella pneumonia",
+          "label": "Found",
+          "text": "Worldwide, above all in hospitals, and in people with diabetes or who drink heavily."
+        },
+        {
+          "id": "DISEASE/Klebsiella pneumonia/Prevent",
+          "subject": "Klebsiella pneumonia",
+          "label": "Prevent",
+          "text": "Hand washing, clean equipment in hospitals, and careful antibiotic use."
+        },
+        {
+          "id": "DISEASE/Klebsiella pneumonia/Treat",
+          "subject": "Klebsiella pneumonia",
+          "label": "Treat",
+          "text": "Antibiotics. Some strains now resist nearly all of them, so the WHO lists it as a priority."
+        },
+        {
+          "id": "DISEASE/Klebsiella pneumonia/Fact",
+          "subject": "Klebsiella pneumonia",
+          "label": "Card fact",
+          "text": "Some hospital strains resist carbapenems, among the strongest antibiotics we have."
+        },
+        {
+          "id": "DISEASE/Klebsiella pneumonia/CanInfect",
+          "subject": "Klebsiella pneumonia",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Lungs."
+        },
+        {
+          "id": "DISEASE/Abdominal abscess/Discovered",
+          "subject": "Abdominal abscess",
+          "label": "Discovered",
+          "text": "A pocket of pus inside the belly, made by the gut's own bacteria."
+        },
+        {
+          "id": "DISEASE/Abdominal abscess/Causes",
+          "subject": "Abdominal abscess",
+          "label": "Causes",
+          "text": "When the gut is torn or bursts, as with a burst appendix, its bacteria escape and wall themselves off in a pocket of pus, in the belly or the liver."
+        },
+        {
+          "id": "DISEASE/Abdominal abscess/Found",
+          "subject": "Abdominal abscess",
+          "label": "Found",
+          "text": "Worldwide, after a burst appendix, bowel surgery or an injury."
+        },
+        {
+          "id": "DISEASE/Abdominal abscess/Prevent",
+          "subject": "Abdominal abscess",
+          "label": "Prevent",
+          "text": "Treat appendicitis early, before the appendix bursts."
+        },
+        {
+          "id": "DISEASE/Abdominal abscess/Treat",
+          "subject": "Abdominal abscess",
+          "label": "Treat",
+          "text": "The pus is drained, often with a needle guided by a scan, and antibiotics are given."
+        },
+        {
+          "id": "DISEASE/Abdominal abscess/Fact",
+          "subject": "Abdominal abscess",
+          "label": "Card fact",
+          "text": "Most are caused by several kinds of gut bacteria at once, many of which cannot live in oxygen."
+        },
+        {
+          "id": "DISEASE/Abdominal abscess/CanInfect",
+          "subject": "Abdominal abscess",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Liver."
+        },
+        {
+          "id": "DISEASE/Line infection (Staph epidermidis)/Discovered",
+          "subject": "Line infection (Staph epidermidis)",
+          "label": "Discovered",
+          "text": "Staphylococcus epidermidis lives on everyone's skin. Friedrich Rosenbach told it apart from Staphylococcus aureus in 1884."
+        },
+        {
+          "id": "DISEASE/Line infection (Staph epidermidis)/Causes",
+          "subject": "Line infection (Staph epidermidis)",
+          "label": "Causes",
+          "text": "Harmless on the skin, it rides a drip line or an implant into the body, coats it in a slimy film, and reaches the blood and the heart valves."
+        },
+        {
+          "id": "DISEASE/Line infection (Staph epidermidis)/Found",
+          "subject": "Line infection (Staph epidermidis)",
+          "label": "Found",
+          "text": "Worldwide, and one of the commonest causes of infection from hospital drips and implants."
+        },
+        {
+          "id": "DISEASE/Line infection (Staph epidermidis)/Prevent",
+          "subject": "Line infection (Staph epidermidis)",
+          "label": "Prevent",
+          "text": "Clean the skin and hands before a line goes in, and take lines out when they are no longer needed."
+        },
+        {
+          "id": "DISEASE/Line infection (Staph epidermidis)/Treat",
+          "subject": "Line infection (Staph epidermidis)",
+          "label": "Treat",
+          "text": "Antibiotics, and often taking out the infected line or implant."
+        },
+        {
+          "id": "DISEASE/Line infection (Staph epidermidis)/Fact",
+          "subject": "Line infection (Staph epidermidis)",
+          "label": "Card fact",
+          "text": "Its slimy coat, a biofilm, shields it from antibodies and antibiotics alike."
+        },
+        {
+          "id": "DISEASE/Line infection (Staph epidermidis)/CanInfect",
+          "subject": "Line infection (Staph epidermidis)",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Heart."
+        },
+        {
+          "id": "DISEASE/Endocarditis from mouth bacteria/Discovered",
+          "subject": "Endocarditis from mouth bacteria",
+          "label": "Discovered",
+          "text": "Streptococci that live in everyone's mouth, such as Streptococcus mitis and Streptococcus sanguinis."
+        },
+        {
+          "id": "DISEASE/Endocarditis from mouth bacteria/Causes",
+          "subject": "Endocarditis from mouth bacteria",
+          "label": "Causes",
+          "text": "Bleeding gums let mouth bacteria into the blood. Most are cleared, but on a damaged heart valve they settle and grow slowly."
+        },
+        {
+          "id": "DISEASE/Endocarditis from mouth bacteria/Found",
+          "subject": "Endocarditis from mouth bacteria",
+          "label": "Found",
+          "text": "Worldwide, more likely with bad teeth and gums, or a valve already damaged by rheumatic fever."
+        },
+        {
+          "id": "DISEASE/Endocarditis from mouth bacteria/Prevent",
+          "subject": "Endocarditis from mouth bacteria",
+          "label": "Prevent",
+          "text": "Brush, clean between your teeth and see a dentist. People with damaged valves may be given antibiotics before dental work."
+        },
+        {
+          "id": "DISEASE/Endocarditis from mouth bacteria/Treat",
+          "subject": "Endocarditis from mouth bacteria",
+          "label": "Treat",
+          "text": "Weeks of intravenous antibiotics, and sometimes surgery on the valve."
+        },
+        {
+          "id": "DISEASE/Endocarditis from mouth bacteria/Fact",
+          "subject": "Endocarditis from mouth bacteria",
+          "label": "Card fact",
+          "text": "Even brushing your teeth puts a few mouth bacteria into your blood for a few minutes."
+        },
+        {
+          "id": "DISEASE/Endocarditis from mouth bacteria/CanInfect",
+          "subject": "Endocarditis from mouth bacteria",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Heart."
         }
       ]
     },
@@ -5023,6 +5275,18 @@
           "subject": "Dermal macrophage",
           "label": "The name we use",
           "text": "The macrophage that lives in the Skin is called the Dermal macrophage."
+        },
+        {
+          "id": "CELL/resident/gut",
+          "subject": "Intestinal macrophage",
+          "label": "The name we use",
+          "text": "The macrophage that lives in the Gut is called the Intestinal macrophage."
+        },
+        {
+          "id": "CELL/resident/tract",
+          "subject": "Mucosal macrophage",
+          "label": "The name we use",
+          "text": "The macrophage that lives in the Urinary and reproductive tract is called the Mucosal macrophage."
         }
       ]
     },
@@ -5121,6 +5385,18 @@
           "subject": "Skin",
           "label": "How infection reaches it",
           "text": "The skin is the body's first barrier. Broken or burned skin lets germs in faster and deeper, which is why burns so often become infected."
+        },
+        {
+          "id": "ORGAN/gut",
+          "subject": "Gut",
+          "label": "How infection reaches it",
+          "text": "The gut lining is a barrier. When it is damaged, germs get through faster, and the body's own gut bacteria can leak into the blood, a real cause of sepsis."
+        },
+        {
+          "id": "ORGAN/tract",
+          "subject": "Urinary and reproductive tract",
+          "label": "How infection reaches it",
+          "text": "The lining of the urinary and reproductive tract is a barrier. Once it is inflamed or sore, other germs get through it more easily, which is why one sexually transmitted infection raises the risk of catching another."
         }
       ]
     },

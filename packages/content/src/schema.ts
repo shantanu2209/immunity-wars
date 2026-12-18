@@ -288,6 +288,14 @@ export const TropismS = z.strictObject({
    * names an organ only a pack brings, so no game of today's board ever reads it.
    */
   TROPISM_REAL: z.record(z.string(), z.array(OrganKeyS).min(1)),
+  /**
+   * QUEUE Q27 (Shantanu, 18 December 2026; docs/DEVIATIONS.md #27): THE BODY'S OWN FLORA. Where a
+   * germ normally lives, harmlessly, on or in the body: an organ fed straight from a way in (the
+   * Skin, the Gut, the tract), or the mouth, which no board has. In a game whose pool brings the
+   * mechanic ownFlora, such a card comes through no door: it gets out of its home, where that home
+   * is in play. Every other game never reads this table.
+   */
+  FLORA: z.record(z.string(), z.union([OrganKeyS, z.literal('mouth')])),
 });
 
 /* ------------------------------------------------------------------ *
@@ -469,6 +477,28 @@ export const RulesPackS = z
           message:
             `"${dz}"'s real organs are all on today's board, so they would change today's game. ` +
             `Change its TROPISM row instead, the queue's way.`,
+        });
+      }
+    }
+    /*
+     * Queue Q27: a card's flora home is a card's, and is the mouth or an organ a germ lives on,
+     * one fed straight from a way in. Anywhere else, a germ that lives there harmlessly is not
+     * what the table says.
+     */
+    const cards = new Set([...p.DECK_MASTER, ...p.DECK_MORE].map((c) => c.dz));
+    for (const [dz, home] of Object.entries(p.FLORA)) {
+      if (!cards.has(dz)) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['FLORA', dz],
+          message: `"${dz}" has a flora home but no card`,
+        });
+      }
+      if (home !== 'mouth' && !(p.ORGANS[home]?.fedBy ?? []).length) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['FLORA', dz],
+          message: `"${dz}"'s flora home, ${home}, is not an organ a germ lives on`,
         });
       }
     }

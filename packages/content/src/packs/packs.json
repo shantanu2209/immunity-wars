@@ -29,7 +29,8 @@
     "fever",
     "captaincy",
     "surfaceEntry",
-    "lymphNodes"
+    "lymphNodes",
+    "ownFlora"
   ],
   "MEDICINES": ["antitoxin", "antivenom", "vaccine"],
   "PACKS": [
@@ -298,6 +299,30 @@
         "rareEvents": [],
         "medicines": [],
         "mechanics": []
+      }
+    },
+    {
+      "id": "flora",
+      "access": "locked",
+      "rules": "4.3.0",
+      "needs": ["core", "skin", "gut", "tract"],
+      "brings": {
+        "diseases": [
+          "Urinary infection (E. coli)",
+          "Enterococcal infection",
+          "Klebsiella pneumonia",
+          "Abdominal abscess",
+          "Line infection (Staph epidermidis)",
+          "Endocarditis from mouth bacteria"
+        ],
+        "cells": [],
+        "organs": [],
+        "routes": [],
+        "classes": [],
+        "events": [],
+        "rareEvents": [],
+        "medicines": [],
+        "mechanics": ["ownFlora"]
       }
     }
   ]
