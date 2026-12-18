@@ -70,6 +70,11 @@ export interface Invader {
   inNode?: boolean;
   /** The body's own flora (queue Q27): where it lived harmlessly before it got out of place. */
   flora?: OrganKey | 'mouth';
+  /**
+   * Arrived while the Eyes were damaged (queue Q28): what it is cannot be seen until one of your
+   * cells stands where it is. The screens hide its name while this is set.
+   */
+  unseen?: true;
   wormClock?: number;
   /** Kala-azar living inside a resident macrophage. */
   inMac?: boolean;

@@ -26,10 +26,14 @@ export type OrganKey =
   | 'kidneys'
   | 'skin'
   | 'gut'
-  | 'tract';
+  | 'tract'
+  | 'eyes';
 
-/** "vital" = the body dies if it fails. "defence" = damaging it weakens the immune system. */
-export type OrganKind = 'vital' | 'defence';
+/**
+ * "vital" = the body dies if it fails. "defence" = damaging it weakens the immune system. "sense"
+ * (queue Q28, the Eyes) = damaging it costs what you can see; it is no barrier.
+ */
+export type OrganKind = 'vital' | 'defence' | 'sense';
 
 export interface OrganDef {
   readonly name: string;

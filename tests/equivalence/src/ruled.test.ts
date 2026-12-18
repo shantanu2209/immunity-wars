@@ -54,8 +54,8 @@ describe('the original, as ruled', () => {
     // some of the diseases and organs, for modes that play some packs (section 53); Q21, the Skin
     // (section 54); Q22, a card going to its real organ where it is in play (section 55); Q23, the
     // first batch of new cards (section 56); Q24, the Gut (section 57); Q25, the urinary and
-    // reproductive tract (section 58); Q26, the lymph nodes as places (section 59); and Q27, the
-    // body's own flora (section 60).
-    for (const r of RULED) expect(r.queue, r.name).toMatch(/^Q([1-9]|1[0-9]|2[0-7])$/);
+    // reproductive tract (section 58); Q26, the lymph nodes as places (section 59); Q27, the
+    // body's own flora (section 60); and Q28, the Eyes (section 61).
+    for (const r of RULED) expect(r.queue, r.name).toMatch(/^Q([1-9]|1[0-9]|2[0-8])$/);
   });
 });

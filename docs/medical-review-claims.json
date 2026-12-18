@@ -5,7 +5,7 @@
     "packVersion": "1.6.0",
     "rulesVersion": "4.3.0"
   },
-  "total": 928,
+  "total": 951,
   "parts": [
     {
       "key": "diseases",
@@ -4715,6 +4715,132 @@
           "subject": "Endocarditis from mouth bacteria",
           "label": "Can infect (game simplification)",
           "text": "In the game, this disease can damage only: Heart."
+        },
+        {
+          "id": "DISEASE/River blindness/Discovered",
+          "subject": "River blindness",
+          "label": "Discovered",
+          "text": "Onchocerca volvulus, a roundworm. Robert Blacklock showed in 1926 that blackflies carry it."
+        },
+        {
+          "id": "DISEASE/River blindness/Causes",
+          "subject": "River blindness",
+          "label": "Causes",
+          "text": "Blackflies that breed by fast rivers bite and leave larvae in the skin. The adult worms live in lumps under the skin and release millions of tiny young worms, which cause terrible itching and, when they die in the eye, scarring and blindness."
+        },
+        {
+          "id": "DISEASE/River blindness/Found",
+          "subject": "River blindness",
+          "label": "Found",
+          "text": "Mostly in Africa, near fast-flowing rivers, with small pockets in Yemen and South America. It is not found in India."
+        },
+        {
+          "id": "DISEASE/River blindness/Prevent",
+          "subject": "River blindness",
+          "label": "Prevent",
+          "text": "Whole communities take ivermectin once or twice a year, which stops the young worms. Long sleeves and repellent keep blackflies off."
+        },
+        {
+          "id": "DISEASE/River blindness/Treat",
+          "subject": "River blindness",
+          "label": "Treat",
+          "text": "Ivermectin kills the young worms. Doxycycline slowly kills the adults, by killing the bacteria they need to live."
+        },
+        {
+          "id": "DISEASE/River blindness/Fact",
+          "subject": "River blindness",
+          "label": "Card fact",
+          "text": "The drug that treats it, ivermectin, won its discoverers the 2015 Nobel Prize in Physiology or Medicine."
+        },
+        {
+          "id": "DISEASE/River blindness/CanInfect",
+          "subject": "River blindness",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Eyes."
+        },
+        {
+          "id": "DISEASE/Fungal keratitis/Discovered",
+          "subject": "Fungal keratitis",
+          "label": "Discovered",
+          "text": "Fusarium and Aspergillus moulds. Theodor Leber described the first case in 1879."
+        },
+        {
+          "id": "DISEASE/Fungal keratitis/Causes",
+          "subject": "Fungal keratitis",
+          "label": "Causes",
+          "text": "A scratch on the eye from a leaf, a stalk or crop dust lets mould in. It grows into the clear front of the eye, the cornea, and leaves a white scar that blocks sight."
+        },
+        {
+          "id": "DISEASE/Fungal keratitis/Found",
+          "subject": "Fungal keratitis",
+          "label": "Found",
+          "text": "Worldwide in warm, damp places, and very common in India, above all among farmers at harvest time."
+        },
+        {
+          "id": "DISEASE/Fungal keratitis/Prevent",
+          "subject": "Fungal keratitis",
+          "label": "Prevent",
+          "text": "Protect the eyes when harvesting, and see an eye doctor at once after any eye injury instead of using home remedies or steroid drops."
+        },
+        {
+          "id": "DISEASE/Fungal keratitis/Treat",
+          "subject": "Fungal keratitis",
+          "label": "Treat",
+          "text": "Antifungal eye drops, such as natamycin, for weeks. If the cornea is badly damaged, a corneal transplant."
+        },
+        {
+          "id": "DISEASE/Fungal keratitis/Fact",
+          "subject": "Fungal keratitis",
+          "label": "Card fact",
+          "text": "In South India, fungi cause between a third and a half of all infected sores on the cornea."
+        },
+        {
+          "id": "DISEASE/Fungal keratitis/CanInfect",
+          "subject": "Fungal keratitis",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Eyes."
+        },
+        {
+          "id": "DISEASE/Acanthamoeba keratitis/Discovered",
+          "subject": "Acanthamoeba keratitis",
+          "label": "Discovered",
+          "text": "Acanthamoeba, a single-celled amoeba that lives freely in water and soil. The first cases were reported in the 1970s."
+        },
+        {
+          "id": "DISEASE/Acanthamoeba keratitis/Causes",
+          "subject": "Acanthamoeba keratitis",
+          "label": "Causes",
+          "text": "It gets under a contact lens and eats into the cornea, causing severe pain, redness and blurred sight, and can leave the eye scarred."
+        },
+        {
+          "id": "DISEASE/Acanthamoeba keratitis/Found",
+          "subject": "Acanthamoeba keratitis",
+          "label": "Found",
+          "text": "Worldwide, almost always in people who wear contact lenses."
+        },
+        {
+          "id": "DISEASE/Acanthamoeba keratitis/Prevent",
+          "subject": "Acanthamoeba keratitis",
+          "label": "Prevent",
+          "text": "Never rinse or store contact lenses in tap water, and never swim or shower in them."
+        },
+        {
+          "id": "DISEASE/Acanthamoeba keratitis/Treat",
+          "subject": "Acanthamoeba keratitis",
+          "label": "Treat",
+          "text": "Antiseptic eye drops, used very often for weeks or months. Some eyes need a corneal transplant."
+        },
+        {
+          "id": "DISEASE/Acanthamoeba keratitis/Fact",
+          "subject": "Acanthamoeba keratitis",
+          "label": "Card fact",
+          "text": "It hurts far more than the eye looks like it should, a clue doctors use to spot it."
+        },
+        {
+          "id": "DISEASE/Acanthamoeba keratitis/CanInfect",
+          "subject": "Acanthamoeba keratitis",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Eyes."
         }
       ]
     },
@@ -5287,6 +5413,12 @@
           "subject": "Mucosal macrophage",
           "label": "The name we use",
           "text": "The macrophage that lives in the Urinary and reproductive tract is called the Mucosal macrophage."
+        },
+        {
+          "id": "CELL/resident/eyes",
+          "subject": "Ocular macrophage",
+          "label": "The name we use",
+          "text": "The macrophage that lives in the Eyes is called the Ocular macrophage."
         }
       ]
     },
@@ -5397,6 +5529,12 @@
           "subject": "Urinary and reproductive tract",
           "label": "How infection reaches it",
           "text": "The lining of the urinary and reproductive tract is a barrier. Once it is inflamed or sore, other germs get through it more easily, which is why one sexually transmitted infection raises the risk of catching another."
+        },
+        {
+          "id": "ORGAN/eyes",
+          "subject": "Eyes",
+          "label": "How infection reaches it",
+          "text": "The eye is a window the body keeps clear. To protect it, the body holds back inflammation there, which is called immune privilege, because inflammation scars the eye. A scarred eye sees less, and that is how trachoma and river blindness blind people."
         }
       ]
     },

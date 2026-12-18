@@ -91,7 +91,7 @@ describe('the packs as they ship', () => {
     expect(() => parse(copy<Packs>(packsJson))).not.toThrow();
   });
 
-  it("are the core, free and today's whole game, and Skin, the Gut, the tract, the lymph nodes and the body's own flora, locked and played by no mode offered", () => {
+  it("are the core, free and today's whole game, and Skin, the Gut, the tract, the lymph nodes, the body's own flora and the Eyes, locked and played by no mode offered", () => {
     expect(PACKS.map((p) => p.id)).toEqual([
       'core',
       'skin',
@@ -100,6 +100,7 @@ describe('the packs as they ship', () => {
       'lymph',
       'diseases1',
       'flora',
+      'eyes',
     ]);
     expect(PACKS[0]?.access).toBe('free');
     expect(PACKS[1]?.access).toBe('locked');
@@ -122,8 +123,9 @@ describe('the packs as they ship', () => {
     // offered, so today's game deals today's deck.
     expect(PACKS[5]?.access).toBe('free');
     const flora = PACKS[6]?.brings.diseases ?? [];
+    const eyes = PACKS[7]?.brings.diseases ?? [];
     expect(PACKS[5]?.brings.diseases).toEqual(
-      DECK_MORE.map((c) => c.dz).filter((dz) => !flora.includes(dz)),
+      DECK_MORE.map((c) => c.dz).filter((dz) => !flora.includes(dz) && !eyes.includes(dz)),
     );
     expect(offered).not.toContain('diseases1');
     // Queue Q27: the body's own flora, six new cards and a mechanic, needing every home organ.
@@ -132,6 +134,11 @@ describe('the packs as they ship', () => {
     expect(flora).toHaveLength(6);
     expect(PACKS[6]?.needs).toEqual(['core', 'skin', 'gut', 'tract']);
     expect(offered).not.toContain('flora');
+    // Queue Q28: the Eyes, an organ and three cards of their own.
+    expect(PACKS[7]?.access).toBe('locked');
+    expect(PACKS[7]?.brings.organs).toEqual(['eyes']);
+    expect(eyes).toEqual(['River blindness', 'Fungal keratitis', 'Acanthamoeba keratitis']);
+    expect(offered).not.toContain('eyes');
   });
 
   it('offer the standard game to choose, alone and together, and the lesson apart', () => {
@@ -297,7 +304,14 @@ describe('a pack of its own is accepted (the rules permit, as well as refuse)', 
         'Appendicitis',
       ],
       cells: core(copy<Packs>(packsJson)).brings.cells,
-      organs: [...core(copy<Packs>(packsJson)).brings.organs, 'skin', 'gut', 'tract', 'appendix'],
+      organs: [
+        ...core(copy<Packs>(packsJson)).brings.organs,
+        'skin',
+        'gut',
+        'tract',
+        'eyes',
+        'appendix',
+      ],
       routes: core(copy<Packs>(packsJson)).brings.routes,
       classes: core(copy<Packs>(packsJson)).brings.classes,
       events: core(copy<Packs>(packsJson)).brings.events,

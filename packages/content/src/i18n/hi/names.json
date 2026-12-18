@@ -47,6 +47,8 @@
   "organ.gut.effect": "आँत से आए कीटाणु एक कदम और अंदर से शुरू होते हैं। कठिन स्तर पर एक और संक्रमण आ सकता है",
   "organ.tract.name": "मूत्र और प्रजनन मार्ग",
   "organ.tract.effect": "संपर्क से आए कीटाणु एक कदम और अंदर से शुरू होते हैं। कठिन स्तर पर एक और संक्रमण आ सकता है",
+  "organ.eyes.name": "आँखें",
+  "organ.eyes.effect": "जब तक आँखें क्षतिग्रस्त हैं, नए संक्रमण अनदेखे आते हैं: जब तक कोई कोशिका उन तक न पहुँचे, आप नहीं जान सकते कि वह क्या है",
   "route.nose": "नाक",
   "route.gut": "आँत",
   "route.contact": "स्पर्श",
@@ -70,6 +72,7 @@
   "resident.skin": "त्वचा का मैक्रोफेज",
   "resident.gut": "आँत का मैक्रोफेज",
   "resident.tract": "श्लेष्मा का मैक्रोफेज",
+  "resident.eyes": "आँख का मैक्रोफेज",
   "event.immunosuppression.name": "प्रतिरक्षा-दमन",
   "event.immunosuppression.why": "तनाव या कुपोषण प्रतिक्रिया को कुंद कर देता है।",
   "event.immunosuppression.tell": "अगली बारी कोई एंटीबॉडी नहीं बन सकती।",
@@ -247,5 +250,8 @@
   "disease.Abdominal abscess": "पेट का फोड़ा",
   "disease.Line infection (Staph epidermidis)": "ड्रिप लाइन का संक्रमण (स्टैफ़ एपिडर्मिडिस)",
   "disease.Endocarditis from mouth bacteria": "मुँह के बैक्टीरिया से एंडोकार्डाइटिस",
+  "disease.River blindness": "रिवर ब्लाइंडनेस",
+  "disease.Fungal keratitis": "आँख का फंगल संक्रमण (फंगल केराटाइटिस)",
+  "disease.Acanthamoeba keratitis": "एकैंथअमीबा केराटाइटिस",
   "resident.lymphNode": "लसीका गाँठ का मैक्रोफेज"
 }

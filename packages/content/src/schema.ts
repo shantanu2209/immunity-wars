@@ -85,6 +85,7 @@ const OrganKeyS = z.enum([
   'skin',
   'gut',
   'tract',
+  'eyes',
 ]);
 /**
  * The organs drawn on the board: today's body, the seven of `ALL_ORGANS` (queue Q21). An organ a
@@ -130,7 +131,11 @@ const byDifficulty = <T extends z.ZodTypeAny>(v: T) => z.record(DifficultyS, v);
 
 const OrganDefS = z.strictObject({
   name: z.string(),
-  kind: z.enum(['vital', 'defence']),
+  /**
+   * "vital": the body dies if it fails. "defence": a barrier, and damaging it weakens the immune
+   * system. "sense" (queue Q28, the Eyes): damaging it costs what you can see, and it is no barrier.
+   */
+  kind: z.enum(['vital', 'defence', 'sense']),
   integrity: z.number().int().positive(),
   branch: z.number().int().positive(),
   effect: z.string(),

@@ -324,6 +324,23 @@
         "medicines": [],
         "mechanics": ["ownFlora"]
       }
+    },
+    {
+      "id": "eyes",
+      "access": "locked",
+      "rules": "4.3.0",
+      "needs": ["core"],
+      "brings": {
+        "diseases": ["River blindness", "Fungal keratitis", "Acanthamoeba keratitis"],
+        "cells": [],
+        "organs": ["eyes"],
+        "routes": [],
+        "classes": [],
+        "events": [],
+        "rareEvents": [],
+        "medicines": [],
+        "mechanics": []
+      }
     }
   ]
 }

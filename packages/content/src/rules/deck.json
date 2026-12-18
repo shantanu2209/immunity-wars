@@ -576,6 +576,21 @@
       "dz": "Endocarditis from mouth bacteria",
       "type": "bacteria",
       "lane": "blood"
+    },
+    {
+      "dz": "River blindness",
+      "type": "worm",
+      "lane": "bite"
+    },
+    {
+      "dz": "Fungal keratitis",
+      "type": "fungus",
+      "lane": "wound"
+    },
+    {
+      "dz": "Acanthamoeba keratitis",
+      "type": "parasite",
+      "lane": "contact"
     }
   ]
 }

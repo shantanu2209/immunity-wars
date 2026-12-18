@@ -60,8 +60,9 @@ describe('#13 FIXED: the antibody pool no longer depends on the novel flag survi
     expect('Pathogen X' in content.FAMILY).toBe(false);
     // 106 until queue Q15 (2 October 2026), which added Anthrax toxin; 117 since queue Q23
     // (17 December 2026), which added the first ten cards a pack brings beyond today's deck; 123
-    // since queue Q27 (18 December 2026), which added six of the body's own flora.
-    expect(Object.keys(content.FAMILY)).toHaveLength(123);
+    // since queue Q27 (18 December 2026), which added six of the body's own flora; 126 since queue
+    // Q28 (the same day), which added three cards of the Eyes.
+    expect(Object.keys(content.FAMILY)).toHaveLength(126);
   });
 
   it('every OTHER card is unaffected — the deviation is one card wide', () => {
