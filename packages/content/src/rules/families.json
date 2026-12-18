@@ -170,7 +170,27 @@
     "Mycetoma": "EUK",
     "Group B strep sepsis": "EXB",
     "Neonatal herpes": "ENV",
-    "Newborn eye infection": "EXB"
+    "Newborn eye infection": "EXB",
+    "Salmonella food poisoning": "ICB",
+    "Campylobacter": "EXB",
+    "Yersiniosis": "EXB",
+    "Seafood poisoning (Vibrio)": "EXB",
+    "C. difficile colitis": "EXB",
+    "Cryptosporidiosis": "EUK",
+    "Cyclosporiasis": "EUK",
+    "Adenovirus diarrhoea": "NAK",
+    "Astrovirus diarrhoea": "NAK",
+    "Pinworm": "EUK",
+    "Hydatid disease": "EUK",
+    "Sheep liver fluke": "EUK",
+    "Lung fluke": "EUK",
+    "Anisakiasis": "EUK",
+    "Strongyloidiasis": "EUK",
+    "Fish tapeworm": "EUK",
+    "Rat lungworm meningitis": "EUK",
+    "Brain-eating amoeba": "EUK",
+    "Balantidiasis": "EUK",
+    "Giant intestinal fluke": "EUK"
   },
   "NOVEL_ANTIGENS": ["Pathogen X"]
 }

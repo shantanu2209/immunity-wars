@@ -5365,3 +5365,34 @@ engine wrote.
 - **Controls, each fired:** `queue-q31-a-weakened-body-starts-with-a-condition`,
   `queue-q31-a-condition-weakens-the-body`, `condition-said-in-the-language`.
 - **Not deployed.** Nothing a player sees changed.
+
+
+## 66. Ruled 18 December 2026: filling the deck; the food and water pack
+
+After the weakened body (§65) he asked for the deck to be filled before the screens: *"let's fill the
+deck next, then get to screens"*. Put to him as six rulings, each with a recommendation, he answered
+*"agree with all (for now)"*, and asked for fewer pull requests: *"each PR runs though that entire
+suite which takes roughly 10 minutes"*.
+
+| Ruling | Ruled |
+|---|---|
+| D1 | **One card for each named disease;** an umbrella of many diseases is a library line, not a card |
+| D2 | **Themed packs of 20 to 40 cards:** Food and water, Ticks and mosquitoes, Breathing, Skin and touch, Haemorrhagic fevers, Sexual and urinary, Hospital |
+| D3 | **Opportunists only in a locked hospital pack,** dealt by the weakened body |
+| D4 | **The library is free; the themed packs are free too, and dealt only in hidden modes** for now |
+| D5 | **Food and water first** |
+| D6 | **About twenty cards a batch,** all twenty languages translated by Claude, each card's organ, kind and way in checked against WHO and CDC; rules 4.3.0; not deployed |
+
+### Built: queue Q32
+
+[`DEVIATIONS.md`](DEVIATIONS.md) #32 has the whole of it: twenty cards, from Salmonella to the
+brain-eating amoeba, in the free pack `food`, which needs the Gut and is dealt by the three hidden
+modes of the whole body. Their names and library text, with a fact for four of them, are in all
+twenty languages, translated by Claude and read by no native speaker. The medical review is
+regenerated.
+
+- **Unruled, and his to overrule:** the choice of the twenty and each one's kind, way in, organs and
+  class; the hidden pathogen for Cryptosporidium and Cyclospora, which live inside gut cells.
+- **Controls, each fired:** `queue-q32-both-engines-deal-the-food-pack`,
+  `food-pack-dealt-by-every-whole-body`.
+- **Not deployed.** Nothing a player sees changed but twenty entries in the library.

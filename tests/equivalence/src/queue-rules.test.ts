@@ -19,6 +19,7 @@ import {
   DECK_MORE,
   LYMPH_STEP,
   MOTHER,
+  PACKS,
 } from '@immunity-wars/content';
 import * as port from '@immunity-wars/engine';
 import * as internal from '@immunity-wars/engine/internal';
@@ -2817,5 +2818,59 @@ describe('Q31 (docs/LOOK_PLAN.md section 65): the weakened body', () => {
   it('CONTROL: the original, untouched, has no weakened body', () => {
     const g = fresh(ORIGINAL, { pool: WEAK });
     expect(g['conditions']).toBeUndefined();
+  });
+});
+
+describe('Q32 (docs/LOOK_PLAN.md section 66): the food and water pack', () => {
+  // Twenty cards in DECK_MORE, each one of today's kinds by one of today's ways in, to organs of
+  // the whole body. A game made of a pool that names them deals them, and each arrives when it is
+  // written; a game handed no pool deals none (Q23's test holds that for every card a pack
+  // brings). Both engines agree byte for byte.
+  const FOOD = PACKS.find((p) => p.id === 'food')?.brings.diseases ?? [];
+  const ALL_DISEASES = [...port.DECK_MASTER, ...DECK_MORE].filter((c) => !c.novel).map((c) => c.dz);
+  const ORGANS_FULL = [...BODY_TODAY, 'skin', 'gut', 'tract', 'eyes', 'bones'];
+  const FULL = { diseases: ALL_DISEASES, organs: ORGANS_FULL, mechanics: [] };
+  const fresh = (E: Engine, cfg: Raw, diff = 'normal'): Game =>
+    E.newGame({ difficulty: diff, ...cfg }) as Game;
+  const deckOf = (g: Game): string[] => (g['deck'] as { dz: string }[]).map((c) => c.dz);
+
+  it('is twenty cards, each a card the engine has', () => {
+    expect(FOOD).toHaveLength(20);
+    for (const dz of FOOD)
+      expect(
+        DECK_MORE.map((c) => c.dz),
+        dz,
+      ).toContain(dz);
+  });
+
+  it('a whole body deals every one of them, in both engines alike', () => {
+    for (const [name, E] of ENGINES) {
+      const deck = deckOf(fresh(E, { pool: FULL }));
+      for (const dz of FOOD) {
+        const what = name === 'the port' ? 'THE PORT' : 'THE ORIGINAL';
+        expect(deck, `${what} DOES NOT DEAL ${dz}`).toContain(dz);
+      }
+    }
+  });
+
+  it('each arrives when it is written on a whole body, the same in both engines', () => {
+    for (const diff of ['training', 'normal', 'hard'])
+      for (const dz of FOOD) {
+        const [a, b] = ENGINES.map(([name, E]) => {
+          installRng(7);
+          try {
+            const g = fresh(E, { pool: FULL, written: [[dz]] }, diff);
+            E.applyAction(g, { action: 'draw' } as never);
+            expect(
+              (g['invaders'] as { disease: string }[]).map((i) => i.disease),
+              `${name}, ${diff}: ${dz} DID NOT ARRIVE`,
+            ).toContain(dz);
+            return JSON.stringify(normalise(g));
+          } finally {
+            restoreRng();
+          }
+        });
+        expect(a, `${diff}: ${dz}`).toEqual(b);
+      }
   });
 });

@@ -104,6 +104,7 @@ describe('the packs as they ship', () => {
       'bones',
       'newborn',
       'weakened',
+      'food',
     ]);
     expect(PACKS[0]?.access).toBe('free');
     expect(PACKS[1]?.access).toBe('locked');
@@ -129,10 +130,15 @@ describe('the packs as they ship', () => {
     const eyes = PACKS[7]?.brings.diseases ?? [];
     const bones = PACKS[8]?.brings.diseases ?? [];
     const newborn = PACKS[9]?.brings.diseases ?? [];
+    const food = PACKS[11]?.brings.diseases ?? [];
     expect(PACKS[5]?.brings.diseases).toEqual(
       DECK_MORE.map((c) => c.dz).filter(
         (dz) =>
-          !flora.includes(dz) && !eyes.includes(dz) && !bones.includes(dz) && !newborn.includes(dz),
+          !flora.includes(dz) &&
+          !eyes.includes(dz) &&
+          !bones.includes(dz) &&
+          !newborn.includes(dz) &&
+          !food.includes(dz),
       ),
     );
     expect(offered).not.toContain('diseases1');
@@ -172,6 +178,14 @@ describe('the packs as they ship', () => {
       ...(MODES.find((m) => m.id === 'fullBody')?.packs ?? []),
       'weakened',
     ]);
+    // Queue Q32: the food and water pack, twenty cards and nothing else, free as all science is,
+    // needing the Gut and dealt by every hidden mode of the whole body and by no mode offered.
+    expect(PACKS[11]?.access).toBe('free');
+    expect(PACKS[11]?.needs).toEqual(['core', 'gut']);
+    expect(food).toHaveLength(20);
+    expect(offered).not.toContain('food');
+    for (const id of ['fullBody', 'newborn', 'weakened'])
+      expect(MODES.find((m) => m.id === id)?.packs, id).toContain('food');
   });
 
   it('offer the standard game to choose, alone and together, and the lesson apart', () => {

@@ -5,7 +5,7 @@
     "packVersion": "1.6.0",
     "rulesVersion": "4.3.0"
   },
-  "total": 995,
+  "total": 1119,
   "parts": [
     {
       "key": "diseases",
@@ -5093,6 +5093,750 @@
           "subject": "Newborn eye infection",
           "label": "Can infect (game simplification)",
           "text": "In the game, this disease can damage only: Eyes."
+        },
+        {
+          "id": "DISEASE/Salmonella food poisoning/Discovered",
+          "subject": "Salmonella food poisoning",
+          "label": "Discovered",
+          "text": "Named after Daniel Salmon; his assistant Theobald Smith found it in pigs in 1885."
+        },
+        {
+          "id": "DISEASE/Salmonella food poisoning/Causes",
+          "subject": "Salmonella food poisoning",
+          "label": "Causes",
+          "text": "Fever, cramps and diarrhoea a day or two after eating; in babies and old people it can reach the blood."
+        },
+        {
+          "id": "DISEASE/Salmonella food poisoning/Found",
+          "subject": "Salmonella food poisoning",
+          "label": "Found",
+          "text": "Worldwide; from undercooked eggs and chicken, and from pet reptiles."
+        },
+        {
+          "id": "DISEASE/Salmonella food poisoning/Prevent",
+          "subject": "Salmonella food poisoning",
+          "label": "Prevent",
+          "text": "Cook eggs and chicken well; wash hands after touching raw meat or reptiles."
+        },
+        {
+          "id": "DISEASE/Salmonella food poisoning/Treat",
+          "subject": "Salmonella food poisoning",
+          "label": "Treat",
+          "text": "Fluids; most people are better within a week. Antibiotics only when it is severe."
+        },
+        {
+          "id": "DISEASE/Salmonella food poisoning/CanInfect",
+          "subject": "Salmonella food poisoning",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Gut."
+        },
+        {
+          "id": "DISEASE/Campylobacter/Discovered",
+          "subject": "Campylobacter",
+          "label": "Discovered",
+          "text": "Grown from stool only in the 1970s, once labs learned it needs little oxygen."
+        },
+        {
+          "id": "DISEASE/Campylobacter/Causes",
+          "subject": "Campylobacter",
+          "label": "Causes",
+          "text": "Cramps, fever and often bloody diarrhoea. Rarely it is followed by a nerve paralysis, Guillain-Barré syndrome."
+        },
+        {
+          "id": "DISEASE/Campylobacter/Found",
+          "subject": "Campylobacter",
+          "label": "Found",
+          "text": "Worldwide; mostly from undercooked chicken and unpasteurised milk."
+        },
+        {
+          "id": "DISEASE/Campylobacter/Prevent",
+          "subject": "Campylobacter",
+          "label": "Prevent",
+          "text": "Cook chicken well, and keep raw chicken away from other food."
+        },
+        {
+          "id": "DISEASE/Campylobacter/Treat",
+          "subject": "Campylobacter",
+          "label": "Treat",
+          "text": "Fluids; it usually clears within a week."
+        },
+        {
+          "id": "DISEASE/Campylobacter/Fact",
+          "subject": "Campylobacter",
+          "label": "Card fact",
+          "text": "It is one of the most common causes of bacterial diarrhoea in the world."
+        },
+        {
+          "id": "DISEASE/Campylobacter/CanInfect",
+          "subject": "Campylobacter",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Gut."
+        },
+        {
+          "id": "DISEASE/Yersiniosis/Discovered",
+          "subject": "Yersiniosis",
+          "label": "Discovered",
+          "text": "A cousin of the plague bacterium, first described in 1939."
+        },
+        {
+          "id": "DISEASE/Yersiniosis/Causes",
+          "subject": "Yersiniosis",
+          "label": "Causes",
+          "text": "Fever and belly pain that can look like appendicitis."
+        },
+        {
+          "id": "DISEASE/Yersiniosis/Found",
+          "subject": "Yersiniosis",
+          "label": "Found",
+          "text": "Mostly in cooler countries; from undercooked pork. It can grow even in the fridge."
+        },
+        {
+          "id": "DISEASE/Yersiniosis/Prevent",
+          "subject": "Yersiniosis",
+          "label": "Prevent",
+          "text": "Cook pork well; drink pasteurised milk."
+        },
+        {
+          "id": "DISEASE/Yersiniosis/Treat",
+          "subject": "Yersiniosis",
+          "label": "Treat",
+          "text": "It usually clears by itself; antibiotics when it is severe."
+        },
+        {
+          "id": "DISEASE/Yersiniosis/CanInfect",
+          "subject": "Yersiniosis",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Gut."
+        },
+        {
+          "id": "DISEASE/Seafood poisoning (Vibrio)/Discovered",
+          "subject": "Seafood poisoning (Vibrio)",
+          "label": "Discovered",
+          "text": "Found by Tsunesaburo Fujino in Osaka in 1950, after a meal of semi dried sardines made hundreds ill."
+        },
+        {
+          "id": "DISEASE/Seafood poisoning (Vibrio)/Causes",
+          "subject": "Seafood poisoning (Vibrio)",
+          "label": "Causes",
+          "text": "Watery diarrhoea and cramps within a day of eating."
+        },
+        {
+          "id": "DISEASE/Seafood poisoning (Vibrio)/Found",
+          "subject": "Seafood poisoning (Vibrio)",
+          "label": "Found",
+          "text": "Coastal waters worldwide, more in warm months; from raw or undercooked shellfish."
+        },
+        {
+          "id": "DISEASE/Seafood poisoning (Vibrio)/Prevent",
+          "subject": "Seafood poisoning (Vibrio)",
+          "label": "Prevent",
+          "text": "Cook shellfish well, especially oysters."
+        },
+        {
+          "id": "DISEASE/Seafood poisoning (Vibrio)/Treat",
+          "subject": "Seafood poisoning (Vibrio)",
+          "label": "Treat",
+          "text": "Fluids; it usually clears in about three days."
+        },
+        {
+          "id": "DISEASE/Seafood poisoning (Vibrio)/CanInfect",
+          "subject": "Seafood poisoning (Vibrio)",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Gut."
+        },
+        {
+          "id": "DISEASE/C. difficile colitis/Discovered",
+          "subject": "C. difficile colitis",
+          "label": "Discovered",
+          "text": "Named difficile, difficult, in 1935, because it was so hard to grow."
+        },
+        {
+          "id": "DISEASE/C. difficile colitis/Causes",
+          "subject": "C. difficile colitis",
+          "label": "Causes",
+          "text": "When antibiotics kill the gut's helpful bacteria, it takes over and its toxins inflame the colon."
+        },
+        {
+          "id": "DISEASE/C. difficile colitis/Found",
+          "subject": "C. difficile colitis",
+          "label": "Found",
+          "text": "Worldwide, mostly in hospitals; its spores survive on surfaces for months."
+        },
+        {
+          "id": "DISEASE/C. difficile colitis/Prevent",
+          "subject": "C. difficile colitis",
+          "label": "Prevent",
+          "text": "Use antibiotics only when they are needed; wash hands with soap and water, because alcohol gel does not kill the spores."
+        },
+        {
+          "id": "DISEASE/C. difficile colitis/Treat",
+          "subject": "C. difficile colitis",
+          "label": "Treat",
+          "text": "Antibiotics that work on it stop it."
+        },
+        {
+          "id": "DISEASE/C. difficile colitis/Fact",
+          "subject": "C. difficile colitis",
+          "label": "Card fact",
+          "text": "When it keeps coming back, doctors can cure it by giving healthy gut bacteria from a donor's stool."
+        },
+        {
+          "id": "DISEASE/C. difficile colitis/CanInfect",
+          "subject": "C. difficile colitis",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Gut."
+        },
+        {
+          "id": "DISEASE/Cryptosporidiosis/Discovered",
+          "subject": "Cryptosporidiosis",
+          "label": "Discovered",
+          "text": "Found in mice in 1907; known to make people ill only from 1976."
+        },
+        {
+          "id": "DISEASE/Cryptosporidiosis/Causes",
+          "subject": "Cryptosporidiosis",
+          "label": "Causes",
+          "text": "Lives inside the cells lining the gut; weeks of watery diarrhoea, far worse in a weakened body."
+        },
+        {
+          "id": "DISEASE/Cryptosporidiosis/Found",
+          "subject": "Cryptosporidiosis",
+          "label": "Found",
+          "text": "Worldwide, in water from pools and lakes. In 1993 it made about 400,000 people ill in one city, Milwaukee."
+        },
+        {
+          "id": "DISEASE/Cryptosporidiosis/Prevent",
+          "subject": "Cryptosporidiosis",
+          "label": "Prevent",
+          "text": "Do not swallow pool or lake water; boil or filter drinking water."
+        },
+        {
+          "id": "DISEASE/Cryptosporidiosis/Treat",
+          "subject": "Cryptosporidiosis",
+          "label": "Treat",
+          "text": "Fluids; a medicine called nitazoxanide helps some people."
+        },
+        {
+          "id": "DISEASE/Cryptosporidiosis/Fact",
+          "subject": "Cryptosporidiosis",
+          "label": "Card fact",
+          "text": "It can survive for days in properly chlorinated pool water."
+        },
+        {
+          "id": "DISEASE/Cryptosporidiosis/CanInfect",
+          "subject": "Cryptosporidiosis",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Gut."
+        },
+        {
+          "id": "DISEASE/Cyclosporiasis/Discovered",
+          "subject": "Cyclosporiasis",
+          "label": "Discovered",
+          "text": "Described in people in the 1990s; outbreaks in 1996 were traced to imported raspberries."
+        },
+        {
+          "id": "DISEASE/Cyclosporiasis/Causes",
+          "subject": "Cyclosporiasis",
+          "label": "Causes",
+          "text": "Lives inside the cells of the gut; long watery diarrhoea and tiredness."
+        },
+        {
+          "id": "DISEASE/Cyclosporiasis/Found",
+          "subject": "Cyclosporiasis",
+          "label": "Found",
+          "text": "Tropical countries, and on fresh produce sent around the world."
+        },
+        {
+          "id": "DISEASE/Cyclosporiasis/Prevent",
+          "subject": "Cyclosporiasis",
+          "label": "Prevent",
+          "text": "Wash fresh fruit and vegetables; drink safe water."
+        },
+        {
+          "id": "DISEASE/Cyclosporiasis/Treat",
+          "subject": "Cyclosporiasis",
+          "label": "Treat",
+          "text": "An antibiotic, co-trimoxazole, cures it."
+        },
+        {
+          "id": "DISEASE/Cyclosporiasis/CanInfect",
+          "subject": "Cyclosporiasis",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Gut."
+        },
+        {
+          "id": "DISEASE/Adenovirus diarrhoea/Discovered",
+          "subject": "Adenovirus diarrhoea",
+          "label": "Discovered",
+          "text": "Adenoviruses were found in adenoid tissue in 1953; two of their types infect the gut."
+        },
+        {
+          "id": "DISEASE/Adenovirus diarrhoea/Causes",
+          "subject": "Adenovirus diarrhoea",
+          "label": "Causes",
+          "text": "Diarrhoea in young children that can last a week or more."
+        },
+        {
+          "id": "DISEASE/Adenovirus diarrhoea/Found",
+          "subject": "Adenovirus diarrhoea",
+          "label": "Found",
+          "text": "Worldwide, mostly in children under two."
+        },
+        {
+          "id": "DISEASE/Adenovirus diarrhoea/Prevent",
+          "subject": "Adenovirus diarrhoea",
+          "label": "Prevent",
+          "text": "Wash hands and clean surfaces."
+        },
+        {
+          "id": "DISEASE/Adenovirus diarrhoea/Treat",
+          "subject": "Adenovirus diarrhoea",
+          "label": "Treat",
+          "text": "Fluids; it clears by itself."
+        },
+        {
+          "id": "DISEASE/Adenovirus diarrhoea/CanInfect",
+          "subject": "Adenovirus diarrhoea",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Gut."
+        },
+        {
+          "id": "DISEASE/Astrovirus diarrhoea/Discovered",
+          "subject": "Astrovirus diarrhoea",
+          "label": "Discovered",
+          "text": "Seen under the electron microscope in 1975, and named for its star shape."
+        },
+        {
+          "id": "DISEASE/Astrovirus diarrhoea/Causes",
+          "subject": "Astrovirus diarrhoea",
+          "label": "Causes",
+          "text": "Mild watery diarrhoea, mostly in young children and the elderly."
+        },
+        {
+          "id": "DISEASE/Astrovirus diarrhoea/Found",
+          "subject": "Astrovirus diarrhoea",
+          "label": "Found",
+          "text": "Worldwide."
+        },
+        {
+          "id": "DISEASE/Astrovirus diarrhoea/Prevent",
+          "subject": "Astrovirus diarrhoea",
+          "label": "Prevent",
+          "text": "Wash hands; eat safe food and drink safe water."
+        },
+        {
+          "id": "DISEASE/Astrovirus diarrhoea/Treat",
+          "subject": "Astrovirus diarrhoea",
+          "label": "Treat",
+          "text": "Fluids; it clears in a few days."
+        },
+        {
+          "id": "DISEASE/Astrovirus diarrhoea/CanInfect",
+          "subject": "Astrovirus diarrhoea",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Gut."
+        },
+        {
+          "id": "DISEASE/Pinworm/Discovered",
+          "subject": "Pinworm",
+          "label": "Discovered",
+          "text": "Known since ancient times; its eggs have been found in human remains thousands of years old."
+        },
+        {
+          "id": "DISEASE/Pinworm/Causes",
+          "subject": "Pinworm",
+          "label": "Causes",
+          "text": "The females crawl out at night to lay eggs around the bottom, which itches."
+        },
+        {
+          "id": "DISEASE/Pinworm/Found",
+          "subject": "Pinworm",
+          "label": "Found",
+          "text": "Worldwide; in many countries the commonest worm in children."
+        },
+        {
+          "id": "DISEASE/Pinworm/Prevent",
+          "subject": "Pinworm",
+          "label": "Prevent",
+          "text": "Wash hands, keep nails short, wash bedding."
+        },
+        {
+          "id": "DISEASE/Pinworm/Treat",
+          "subject": "Pinworm",
+          "label": "Treat",
+          "text": "One deworming tablet, repeated after two weeks, for the whole family."
+        },
+        {
+          "id": "DISEASE/Pinworm/CanInfect",
+          "subject": "Pinworm",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Gut."
+        },
+        {
+          "id": "DISEASE/Hydatid disease/Discovered",
+          "subject": "Hydatid disease",
+          "label": "Discovered",
+          "text": "Hippocrates described livers filled with water, which were its cysts."
+        },
+        {
+          "id": "DISEASE/Hydatid disease/Causes",
+          "subject": "Hydatid disease",
+          "label": "Causes",
+          "text": "Larvae grow into slowly swelling cysts in the liver and lungs over years."
+        },
+        {
+          "id": "DISEASE/Hydatid disease/Found",
+          "subject": "Hydatid disease",
+          "label": "Found",
+          "text": "Where dogs live alongside sheep and cattle; caught from eggs in dog faeces."
+        },
+        {
+          "id": "DISEASE/Hydatid disease/Prevent",
+          "subject": "Hydatid disease",
+          "label": "Prevent",
+          "text": "Deworm dogs, do not feed them raw offal, and wash hands."
+        },
+        {
+          "id": "DISEASE/Hydatid disease/Treat",
+          "subject": "Hydatid disease",
+          "label": "Treat",
+          "text": "Surgery and antiparasitic drugs."
+        },
+        {
+          "id": "DISEASE/Hydatid disease/CanInfect",
+          "subject": "Hydatid disease",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Liver, Lungs."
+        },
+        {
+          "id": "DISEASE/Sheep liver fluke/Discovered",
+          "subject": "Sheep liver fluke",
+          "label": "Discovered",
+          "text": "The first fluke whose life cycle was worked out, through a snail, in the 1880s."
+        },
+        {
+          "id": "DISEASE/Sheep liver fluke/Causes",
+          "subject": "Sheep liver fluke",
+          "label": "Causes",
+          "text": "Young flukes burrow through the liver to reach the bile ducts."
+        },
+        {
+          "id": "DISEASE/Sheep liver fluke/Found",
+          "subject": "Sheep liver fluke",
+          "label": "Found",
+          "text": "Where sheep and cattle graze; from watercress and other plants grown in water."
+        },
+        {
+          "id": "DISEASE/Sheep liver fluke/Prevent",
+          "subject": "Sheep liver fluke",
+          "label": "Prevent",
+          "text": "Do not eat raw watercress from fields where animals graze."
+        },
+        {
+          "id": "DISEASE/Sheep liver fluke/Treat",
+          "subject": "Sheep liver fluke",
+          "label": "Treat",
+          "text": "Triclabendazole kills them."
+        },
+        {
+          "id": "DISEASE/Sheep liver fluke/CanInfect",
+          "subject": "Sheep liver fluke",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Liver."
+        },
+        {
+          "id": "DISEASE/Lung fluke/Discovered",
+          "subject": "Lung fluke",
+          "label": "Discovered",
+          "text": "Found in a human lung in Taiwan in 1879."
+        },
+        {
+          "id": "DISEASE/Lung fluke/Causes",
+          "subject": "Lung fluke",
+          "label": "Causes",
+          "text": "Lives in the lungs; the cough brings up blood and can be mistaken for tuberculosis."
+        },
+        {
+          "id": "DISEASE/Lung fluke/Found",
+          "subject": "Lung fluke",
+          "label": "Found",
+          "text": "Asia, Africa and the Americas, India's north east among them; from raw crabs and crayfish."
+        },
+        {
+          "id": "DISEASE/Lung fluke/Prevent",
+          "subject": "Lung fluke",
+          "label": "Prevent",
+          "text": "Cook crabs and crayfish well."
+        },
+        {
+          "id": "DISEASE/Lung fluke/Treat",
+          "subject": "Lung fluke",
+          "label": "Treat",
+          "text": "Praziquantel kills them."
+        },
+        {
+          "id": "DISEASE/Lung fluke/CanInfect",
+          "subject": "Lung fluke",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Lungs."
+        },
+        {
+          "id": "DISEASE/Anisakiasis/Discovered",
+          "subject": "Anisakiasis",
+          "label": "Discovered",
+          "text": "Recognised in the Netherlands in 1960, from lightly salted herring."
+        },
+        {
+          "id": "DISEASE/Anisakiasis/Causes",
+          "subject": "Anisakiasis",
+          "label": "Causes",
+          "text": "Larvae burrow into the stomach wall within hours, causing sharp pain."
+        },
+        {
+          "id": "DISEASE/Anisakiasis/Found",
+          "subject": "Anisakiasis",
+          "label": "Found",
+          "text": "Where raw or lightly cooked sea fish is eaten, as in sushi."
+        },
+        {
+          "id": "DISEASE/Anisakiasis/Prevent",
+          "subject": "Anisakiasis",
+          "label": "Prevent",
+          "text": "Cook fish, or freeze it first, which kills the larvae."
+        },
+        {
+          "id": "DISEASE/Anisakiasis/Treat",
+          "subject": "Anisakiasis",
+          "label": "Treat",
+          "text": "Doctors pull the larva out with a camera tube passed down the throat."
+        },
+        {
+          "id": "DISEASE/Anisakiasis/CanInfect",
+          "subject": "Anisakiasis",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Gut."
+        },
+        {
+          "id": "DISEASE/Strongyloidiasis/Discovered",
+          "subject": "Strongyloidiasis",
+          "label": "Discovered",
+          "text": "Found in French soldiers in Vietnam in 1876."
+        },
+        {
+          "id": "DISEASE/Strongyloidiasis/Causes",
+          "subject": "Strongyloidiasis",
+          "label": "Causes",
+          "text": "It can reinfect the same person for decades, and grow out of control in a weakened body."
+        },
+        {
+          "id": "DISEASE/Strongyloidiasis/Found",
+          "subject": "Strongyloidiasis",
+          "label": "Found",
+          "text": "Warm, damp places; larvae in the soil burrow through bare skin."
+        },
+        {
+          "id": "DISEASE/Strongyloidiasis/Prevent",
+          "subject": "Strongyloidiasis",
+          "label": "Prevent",
+          "text": "Wear shoes; use toilets."
+        },
+        {
+          "id": "DISEASE/Strongyloidiasis/Treat",
+          "subject": "Strongyloidiasis",
+          "label": "Treat",
+          "text": "Ivermectin kills it."
+        },
+        {
+          "id": "DISEASE/Strongyloidiasis/CanInfect",
+          "subject": "Strongyloidiasis",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Gut, Lungs."
+        },
+        {
+          "id": "DISEASE/Fish tapeworm/Discovered",
+          "subject": "Fish tapeworm",
+          "label": "Discovered",
+          "text": "The longest tapeworm of people; it can grow over 10 metres."
+        },
+        {
+          "id": "DISEASE/Fish tapeworm/Causes",
+          "subject": "Fish tapeworm",
+          "label": "Causes",
+          "text": "Lives in the gut and can take the body's vitamin B12, causing anaemia."
+        },
+        {
+          "id": "DISEASE/Fish tapeworm/Found",
+          "subject": "Fish tapeworm",
+          "label": "Found",
+          "text": "Where raw freshwater fish is eaten, around lakes in cooler countries."
+        },
+        {
+          "id": "DISEASE/Fish tapeworm/Prevent",
+          "subject": "Fish tapeworm",
+          "label": "Prevent",
+          "text": "Cook fish, or deep freeze it first."
+        },
+        {
+          "id": "DISEASE/Fish tapeworm/Treat",
+          "subject": "Fish tapeworm",
+          "label": "Treat",
+          "text": "Praziquantel kills it."
+        },
+        {
+          "id": "DISEASE/Fish tapeworm/CanInfect",
+          "subject": "Fish tapeworm",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Gut."
+        },
+        {
+          "id": "DISEASE/Rat lungworm meningitis/Discovered",
+          "subject": "Rat lungworm meningitis",
+          "label": "Discovered",
+          "text": "Found in rats in Canton, China, in 1935, and first seen in a person in 1945."
+        },
+        {
+          "id": "DISEASE/Rat lungworm meningitis/Causes",
+          "subject": "Rat lungworm meningitis",
+          "label": "Causes",
+          "text": "Larvae wander into the brain and cause meningitis."
+        },
+        {
+          "id": "DISEASE/Rat lungworm meningitis/Found",
+          "subject": "Rat lungworm meningitis",
+          "label": "Found",
+          "text": "Asia and the Pacific; from raw snails and slugs, or vegetables they have crawled on."
+        },
+        {
+          "id": "DISEASE/Rat lungworm meningitis/Prevent",
+          "subject": "Rat lungworm meningitis",
+          "label": "Prevent",
+          "text": "Do not eat raw snails; wash vegetables."
+        },
+        {
+          "id": "DISEASE/Rat lungworm meningitis/Treat",
+          "subject": "Rat lungworm meningitis",
+          "label": "Treat",
+          "text": "Medicines to ease the swelling; the larvae usually die by themselves."
+        },
+        {
+          "id": "DISEASE/Rat lungworm meningitis/CanInfect",
+          "subject": "Rat lungworm meningitis",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Brain."
+        },
+        {
+          "id": "DISEASE/Brain-eating amoeba/Discovered",
+          "subject": "Brain-eating amoeba",
+          "label": "Discovered",
+          "text": "First described in Australia in 1965, by Malcolm Fowler."
+        },
+        {
+          "id": "DISEASE/Brain-eating amoeba/Causes",
+          "subject": "Brain-eating amoeba",
+          "label": "Causes",
+          "text": "Swims up the nose to the brain; it kills almost everyone it infects."
+        },
+        {
+          "id": "DISEASE/Brain-eating amoeba/Found",
+          "subject": "Brain-eating amoeba",
+          "label": "Found",
+          "text": "Warm fresh water worldwide: lakes, hot springs, poorly kept pools."
+        },
+        {
+          "id": "DISEASE/Brain-eating amoeba/Prevent",
+          "subject": "Brain-eating amoeba",
+          "label": "Prevent",
+          "text": "Keep your head above warm fresh water or use a nose clip; rinse your nose only with boiled or sterile water."
+        },
+        {
+          "id": "DISEASE/Brain-eating amoeba/Treat",
+          "subject": "Brain-eating amoeba",
+          "label": "Treat",
+          "text": "Very few have survived, with a mix of medicines started early."
+        },
+        {
+          "id": "DISEASE/Brain-eating amoeba/Fact",
+          "subject": "Brain-eating amoeba",
+          "label": "Card fact",
+          "text": "It does not spread from person to person, and drinking water cannot give it to you."
+        },
+        {
+          "id": "DISEASE/Brain-eating amoeba/CanInfect",
+          "subject": "Brain-eating amoeba",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Brain."
+        },
+        {
+          "id": "DISEASE/Balantidiasis/Discovered",
+          "subject": "Balantidiasis",
+          "label": "Discovered",
+          "text": "The largest single celled parasite of people, described in 1857."
+        },
+        {
+          "id": "DISEASE/Balantidiasis/Causes",
+          "subject": "Balantidiasis",
+          "label": "Causes",
+          "text": "Diarrhoea, and sometimes ulcers in the colon."
+        },
+        {
+          "id": "DISEASE/Balantidiasis/Found",
+          "subject": "Balantidiasis",
+          "label": "Found",
+          "text": "Where people live close to pigs."
+        },
+        {
+          "id": "DISEASE/Balantidiasis/Prevent",
+          "subject": "Balantidiasis",
+          "label": "Prevent",
+          "text": "Drink clean water; keep pig dung away from food and water."
+        },
+        {
+          "id": "DISEASE/Balantidiasis/Treat",
+          "subject": "Balantidiasis",
+          "label": "Treat",
+          "text": "An antibiotic, tetracycline, cures it."
+        },
+        {
+          "id": "DISEASE/Balantidiasis/CanInfect",
+          "subject": "Balantidiasis",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Gut."
+        },
+        {
+          "id": "DISEASE/Giant intestinal fluke/Discovered",
+          "subject": "Giant intestinal fluke",
+          "label": "Discovered",
+          "text": "The largest fluke of people, up to 7.5 cm long, first described in 1843."
+        },
+        {
+          "id": "DISEASE/Giant intestinal fluke/Causes",
+          "subject": "Giant intestinal fluke",
+          "label": "Causes",
+          "text": "Clings to the gut wall; heavy infections cause pain and swelling."
+        },
+        {
+          "id": "DISEASE/Giant intestinal fluke/Found",
+          "subject": "Giant intestinal fluke",
+          "label": "Found",
+          "text": "South and South East Asia, India included; from water plants such as water chestnut."
+        },
+        {
+          "id": "DISEASE/Giant intestinal fluke/Prevent",
+          "subject": "Giant intestinal fluke",
+          "label": "Prevent",
+          "text": "Peel or boil water plants before eating them."
+        },
+        {
+          "id": "DISEASE/Giant intestinal fluke/Treat",
+          "subject": "Giant intestinal fluke",
+          "label": "Treat",
+          "text": "Praziquantel kills it."
+        },
+        {
+          "id": "DISEASE/Giant intestinal fluke/CanInfect",
+          "subject": "Giant intestinal fluke",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Gut."
         }
       ]
     },

@@ -621,6 +621,106 @@
       "dz": "Newborn eye infection",
       "type": "bacteria",
       "lane": "contact"
+    },
+    {
+      "dz": "Salmonella food poisoning",
+      "type": "bacteria",
+      "lane": "gut"
+    },
+    {
+      "dz": "Campylobacter",
+      "type": "bacteria",
+      "lane": "gut"
+    },
+    {
+      "dz": "Yersiniosis",
+      "type": "bacteria",
+      "lane": "gut"
+    },
+    {
+      "dz": "Seafood poisoning (Vibrio)",
+      "type": "bacteria",
+      "lane": "gut"
+    },
+    {
+      "dz": "C. difficile colitis",
+      "type": "bacteria",
+      "lane": "gut"
+    },
+    {
+      "dz": "Cryptosporidiosis",
+      "type": "hidden",
+      "lane": "gut"
+    },
+    {
+      "dz": "Cyclosporiasis",
+      "type": "hidden",
+      "lane": "gut"
+    },
+    {
+      "dz": "Adenovirus diarrhoea",
+      "type": "virus",
+      "lane": "gut"
+    },
+    {
+      "dz": "Astrovirus diarrhoea",
+      "type": "virus",
+      "lane": "gut"
+    },
+    {
+      "dz": "Pinworm",
+      "type": "worm",
+      "lane": "gut"
+    },
+    {
+      "dz": "Hydatid disease",
+      "type": "worm",
+      "lane": "gut"
+    },
+    {
+      "dz": "Sheep liver fluke",
+      "type": "worm",
+      "lane": "gut"
+    },
+    {
+      "dz": "Lung fluke",
+      "type": "worm",
+      "lane": "gut"
+    },
+    {
+      "dz": "Anisakiasis",
+      "type": "worm",
+      "lane": "gut"
+    },
+    {
+      "dz": "Strongyloidiasis",
+      "type": "worm",
+      "lane": "wound"
+    },
+    {
+      "dz": "Fish tapeworm",
+      "type": "worm",
+      "lane": "gut"
+    },
+    {
+      "dz": "Rat lungworm meningitis",
+      "type": "worm",
+      "lane": "gut"
+    },
+    {
+      "dz": "Brain-eating amoeba",
+      "type": "parasite",
+      "lane": "nose"
+    },
+    {
+      "dz": "Balantidiasis",
+      "type": "parasite",
+      "lane": "gut"
+    },
+    {
+      "dz": "Giant intestinal fluke",
+      "type": "worm",
+      "lane": "gut"
     }
   ]
 }

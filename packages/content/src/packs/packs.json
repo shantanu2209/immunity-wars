@@ -394,6 +394,44 @@
         "medicines": [],
         "mechanics": ["weakened"]
       }
+    },
+    {
+      "id": "food",
+      "access": "free",
+      "rules": "4.3.0",
+      "needs": ["core", "gut"],
+      "brings": {
+        "diseases": [
+          "Salmonella food poisoning",
+          "Campylobacter",
+          "Yersiniosis",
+          "Seafood poisoning (Vibrio)",
+          "C. difficile colitis",
+          "Cryptosporidiosis",
+          "Cyclosporiasis",
+          "Adenovirus diarrhoea",
+          "Astrovirus diarrhoea",
+          "Pinworm",
+          "Hydatid disease",
+          "Sheep liver fluke",
+          "Lung fluke",
+          "Anisakiasis",
+          "Strongyloidiasis",
+          "Fish tapeworm",
+          "Rat lungworm meningitis",
+          "Brain-eating amoeba",
+          "Balantidiasis",
+          "Giant intestinal fluke"
+        ],
+        "cells": [],
+        "organs": [],
+        "routes": [],
+        "classes": [],
+        "events": [],
+        "rareEvents": [],
+        "medicines": [],
+        "mechanics": []
+      }
     }
   ]
 }

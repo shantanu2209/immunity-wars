@@ -21,7 +21,7 @@
  * publishes and the rig pins byte for byte.
  */
 export interface RuledChange {
-  /** The queue's number for it, `Q1` to `Q31`. */
+  /** The queue's number for it, `Q1` to `Q32`. */
   readonly queue: string;
   /** What the edit does, in words, for a report that names it. */
   readonly name: string;
@@ -1230,5 +1230,31 @@ export const RULED: readonly RuledChange[] = [
     find: '  if(pool && pool.mechanics && pool.mechanics.includes("newborn")){',
     replace:
       '  if(pool && pool.mechanics && pool.mechanics.includes("weakened")){\n    const ids=Object.keys(CONDITIONS.list); const n=1+Math.floor(Math.random()*Math.min(CONDITIONS.most,ids.length));\n    g.conditions=shuffle(ids).slice(0,n); const extra=[];\n    for(const k of g.conditions){ const c=CONDITIONS.list[k]; if(!c) continue;\n      g.apMax=Math.max(1,g.apMax-(c.apLess||0)); g.ap=Math.max(1,g.ap-(c.apLess||0));\n      const o=c.chronic?g.organs[c.chronic]:undefined; if(o){ o.hp=Math.max(1,o.max-1); o.chronic=true; }\n      for(const dz of c.opportunists){ const card=[...DECK_MASTER,...DECK_MORE].find(x=>x.dz===dz); if(card && pool.diseases.includes(dz)) extra.push({...card}); }\n      pushLog(g,`A weakened body: <b>${c.name}</b>. ${c.tell}`,"bad");\n    }\n    if(extra.length) g.deck=shuffle(g.deck.concat(extra));\n  }\n  if(pool && pool.mechanics && pool.mechanics.includes("newborn")){',
+  },
+  // Q32, THE FOOD AND WATER PACK: TWENTY CARDS, AND NO GAME CHANGES THAT IS NOT MADE OF IT
+  // (Shantanu, 18 December 2026, filling the deck: "agree with all (for now)"; docs/LOOK_PLAN.md
+  // section 66; docs/DEVIATIONS.md #32): twenty cards in DECK_MORE, each one of today's kinds by
+  // one of today's ways in, dealt only when a game is handed a pool that names them. Three tables
+  // in the original, as in the content.
+  {
+    queue: 'Q32',
+    name: 'the twenty cards the food and water pack brings',
+    find: '{dz:"Newborn eye infection",type:"bacteria",lane:"contact"},\n];\n',
+    replace:
+      '{dz:"Newborn eye infection",type:"bacteria",lane:"contact"},\n{dz:"Salmonella food poisoning",type:"bacteria",lane:"gut"},\n{dz:"Campylobacter",type:"bacteria",lane:"gut"},\n{dz:"Yersiniosis",type:"bacteria",lane:"gut"},\n{dz:"Seafood poisoning (Vibrio)",type:"bacteria",lane:"gut"},\n{dz:"C. difficile colitis",type:"bacteria",lane:"gut"},\n{dz:"Cryptosporidiosis",type:"hidden",lane:"gut"},\n{dz:"Cyclosporiasis",type:"hidden",lane:"gut"},\n{dz:"Adenovirus diarrhoea",type:"virus",lane:"gut"},\n{dz:"Astrovirus diarrhoea",type:"virus",lane:"gut"},\n{dz:"Pinworm",type:"worm",lane:"gut"},\n{dz:"Hydatid disease",type:"worm",lane:"gut"},\n{dz:"Sheep liver fluke",type:"worm",lane:"gut"},\n{dz:"Lung fluke",type:"worm",lane:"gut"},\n{dz:"Anisakiasis",type:"worm",lane:"gut"},\n{dz:"Strongyloidiasis",type:"worm",lane:"wound"},\n{dz:"Fish tapeworm",type:"worm",lane:"gut"},\n{dz:"Rat lungworm meningitis",type:"worm",lane:"gut"},\n{dz:"Brain-eating amoeba",type:"parasite",lane:"nose"},\n{dz:"Balantidiasis",type:"parasite",lane:"gut"},\n{dz:"Giant intestinal fluke",type:"worm",lane:"gut"},\n];\n',
+  },
+  {
+    queue: 'Q32',
+    name: 'where the food and water cards head for',
+    find: '"Newborn eye infection":["eyes"],\n};',
+    replace:
+      '"Newborn eye infection":["eyes"],\n"Salmonella food poisoning":["gut"],"Campylobacter":["gut"],"Yersiniosis":["gut"],"Seafood poisoning (Vibrio)":["gut"],"C. difficile colitis":["gut"],"Cryptosporidiosis":["gut"],"Cyclosporiasis":["gut"],"Adenovirus diarrhoea":["gut"],"Astrovirus diarrhoea":["gut"],"Pinworm":["gut"],"Hydatid disease":["liver","lungs"],"Sheep liver fluke":["liver"],"Lung fluke":["lungs"],"Anisakiasis":["gut"],"Strongyloidiasis":["gut","lungs"],"Fish tapeworm":["gut"],"Rat lungworm meningitis":["brain"],"Brain-eating amoeba":["brain"],"Balantidiasis":["gut"],"Giant intestinal fluke":["gut"],\n};',
+  },
+  {
+    queue: 'Q32',
+    name: "the food and water cards' antigen classes",
+    find: '"Newborn eye infection":"EXB",\n};',
+    replace:
+      '"Newborn eye infection":"EXB",\n"Salmonella food poisoning":"ICB","Campylobacter":"EXB","Yersiniosis":"EXB","Seafood poisoning (Vibrio)":"EXB","C. difficile colitis":"EXB","Cryptosporidiosis":"EUK","Cyclosporiasis":"EUK","Adenovirus diarrhoea":"NAK","Astrovirus diarrhoea":"NAK","Pinworm":"EUK","Hydatid disease":"EUK","Sheep liver fluke":"EUK","Lung fluke":"EUK","Anisakiasis":"EUK","Strongyloidiasis":"EUK","Fish tapeworm":"EUK","Rat lungworm meningitis":"EUK","Brain-eating amoeba":"EUK","Balantidiasis":"EUK","Giant intestinal fluke":"EUK",\n};',
   },
 ];

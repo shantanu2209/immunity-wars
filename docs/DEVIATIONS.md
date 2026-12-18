@@ -1624,3 +1624,59 @@ condition without the mechanic; the two engines hold the same weakened body afte
 every difficulty and under each condition alone; and the untouched original has none, which is the
 control. Mutation controls `queue-q31-a-weakened-body-starts-with-a-condition`,
 `queue-q31-a-condition-weakens-the-body` and, for the screens, `condition-said-in-the-language`.
+
+## 32. The food and water pack (queue Q32)
+
+**Legacy behaviour.** The deck is today's cards and no other.
+
+**Port behaviour.** The same, for every game that is not handed a pool that names these cards. Twenty
+more cards are in `DECK_MORE`, brought by the free pack `food`, which needs the Gut; it is played
+by every hidden mode of the whole body (`fullBody`, `newborn`, `weakened`) and by no mode offered,
+so today's game deals today's deck. Each card is one of today's kinds, by one of today's ways in,
+to organs the whole body has, so **no rule changed**: only three tables, the deck, where each
+heads for and its antigen class.
+
+| Card | Kind | Way in | Heads for | Class |
+|---|---|---|---|---|
+| Salmonella food poisoning | bacterium | Gut | the Gut | ICB |
+| Campylobacter | bacterium | Gut | the Gut | EXB |
+| Yersiniosis | bacterium | Gut | the Gut | EXB |
+| Seafood poisoning (Vibrio) | bacterium | Gut | the Gut | EXB |
+| C. difficile colitis | bacterium | Gut | the Gut | EXB |
+| Cryptosporidiosis | hidden pathogen | Gut | the Gut | EUK |
+| Cyclosporiasis | hidden pathogen | Gut | the Gut | EUK |
+| Adenovirus diarrhoea | virus | Gut | the Gut | NAK |
+| Astrovirus diarrhoea | virus | Gut | the Gut | NAK |
+| Pinworm | worm | Gut | the Gut | EUK |
+| Hydatid disease | worm | Gut | the liver, the lungs | EUK |
+| Sheep liver fluke | worm | Gut | the liver | EUK |
+| Lung fluke | worm | Gut | the lungs | EUK |
+| Anisakiasis | worm | Gut | the Gut | EUK |
+| Strongyloidiasis | worm | Wound | the Gut, the lungs | EUK |
+| Fish tapeworm | worm | Gut | the Gut | EUK |
+| Rat lungworm meningitis | worm | Gut | the brain | EUK |
+| Brain-eating amoeba | parasite | Nose | the brain | EUK |
+| Balantidiasis | parasite | Gut | the Gut | EUK |
+| Giant intestinal fluke | worm | Gut | the Gut | EUK |
+
+**Why.** Shantanu, 18 December 2026 ([`LOOK_PLAN.md`](LOOK_PLAN.md) §66), filling the deck, D1 to
+D6, *"agree with all (for now)"*: one card for each named disease, in themed packs, Food and water
+first. Each card's organ, kind and way in was checked against what WHO and CDC say of it; two
+were left out, *Bacillus cereus*, whose harm is a toxin made in the food before it is eaten, and
+Trichinellosis, which needs the muscles, an organ the game does not have.
+
+**What it does not change.** No game that is not handed the pack: the corpus hands no game a pool.
+Strongyloidiasis comes in by a Wound because its larvae go through the skin of a bare foot; the
+brain-eating amoeba by the Nose because it climbs the nerve from the nose to the brain. **The rules
+version stays 4.3.0.**
+
+**The oracle.** Made twice, in the content and as three edits to the original in
+`tests/equivalence/src/ruled.ts`.
+
+**Decided by:** Shantanu, 18 December 2026, D1 to D6.
+**Test:** `tests/equivalence/src/queue-rules.test.ts`, the Q32 cases: the pack is twenty cards the
+engine has; a whole body deals every one, in both engines; each arrives when written, on every
+difficulty, the two engines holding the same game after; and Q23's cases hold that a game handed
+no pool deals none. `packages/content/src/packs.test.ts` holds the pack free, needing the Gut, and
+dealt by every hidden mode of the whole body and by no mode offered. Mutation controls
+`queue-q32-both-engines-deal-the-food-pack` and `food-pack-dealt-by-every-whole-body`.
