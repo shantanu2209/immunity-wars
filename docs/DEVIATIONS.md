@@ -1568,3 +1568,59 @@ and a game that is not a newborn is not one; turns handed to a newborn are kept;
 the same newborn game after every action, on every difficulty; and the untouched original has no
 newborn, which is the control. Mutation controls `queue-q30-a-newborn-catches-from-its-mother` and
 `queue-q30-the-mother-passes-her-antibodies`.
+
+## 31. The weakened body (queue Q31)
+
+**Legacy behaviour.** Every body starts healthy: its defences are what its difficulty gives it, and
+only a crisis or an invader weakens them, for a while.
+
+**Port behaviour.** The same, for every game that is not handed the weakened body. It is a mechanic,
+`weakened`, brought by the locked `weakened` pack, and in a game only when its pool carries the
+mechanic, so only in the hidden mode `weakened`: the full body, on Hard. In such a game the body
+starts with one or two long-term conditions, drawn at random and said in the log on the first turn,
+and each lasts the whole game:
+
+| Condition | What it weakens | Dealt a second time |
+|---|---|---|
+| Chemotherapy | The Neutrophil is spent twice as long after a NET | Aspergillosis, Candida |
+| Advanced HIV | The Helper T-Cell helps no one, as when HIV has destroyed it; the Killer T-Cell reaches one step less | Pneumocystis pneumonia, Cryptococcus, Toxoplasmosis, Cytomegalovirus, Tuberculosis |
+| Transplant medicines | Each Produce makes one fewer antibody; no memory forms, and a vaccine will not take | Cytomegalovirus, Aspergillosis |
+| No working spleen | The Spleen starts damaged and never recovers; on Hard, where a damaged Spleen otherwise does nothing, a bacterium divides a second time on 1 to 4, not 1 to 3 | None |
+| Diabetes | Organs take twice as long to recover; a germ by Contact or a Wound starts one step further in | Mucormycosis |
+| Malnutrition | One fewer Action Point every turn; each antibody store holds one fewer | None |
+| Old age | One fewer Action Point every turn; no memory forms | Listeria, Tuberculosis |
+
+- **What each does is data,** in the content's `CONDITIONS` table, beside `EVENTS`; the engine reads
+  it through four small questions (`conditionHas`, `conditionLess`, `conditionTimes`,
+  `conditionFurtherIn`). The content refuses an opportunist that is no card.
+- **A card dealt a second time** is added to the deck only where it is in the game's pool.
+- **Nothing falls below one:** an Action Point, a store, an antibody from a Produce.
+
+**Why.** Shantanu, 18 December 2026 ([`LOOK_PLAN.md`](LOOK_PLAN.md) §65), W1 to W6, *"yes to all"*.
+Most of the pathogens that harm people are opportunists: they harm a body whose defences are already
+down. Each condition takes away the part of the immune system it takes away in life: chemotherapy
+the neutrophils; HIV the helper T-cells, and with them the killer T-cells' help; transplant drugs the
+T-cell help that makes antibodies and memory; a missing spleen the filter for bacteria in the blood;
+diabetes healing and the skin's defence; malnutrition and age the whole response.
+
+**What it does not change.**
+
+- **No game that is not handed the mechanic:** the corpus hands no game a condition, and the
+  standard game has no way to.
+- **The mode's difficulty is written on the mode** (`difficulty: "hard"`); nothing yet makes a game
+  from a mode but a scenario, so the screens that would are later.
+- **Losing an organ loses the game,** as in any game. **The rules version stays 4.3.0.**
+
+**The oracle.** Made twice, in the port and as sixteen edits to the original in
+`tests/equivalence/src/ruled.ts`.
+
+**Decided by:** Shantanu, 18 December 2026, rulings W1 to W6.
+**Test:** `tests/equivalence/src/queue-rules.test.ts`, the Q31 cases: a weakened body starts with one
+or two conditions, each said, its Action Points lowered and its opportunists in the deck again, and
+the Spleen damaged for good where it is missing; malnutrition's store and transplant medicines'
+Produce; advanced HIV's helper and the Killer T-Cell's reach; chemotherapy's Neutrophil; no memory
+and a vaccine refused; diabetes letting a germ in further, and a missing Spleen never recovering; no
+condition without the mechanic; the two engines hold the same weakened body after every action, on
+every difficulty and under each condition alone; and the untouched original has none, which is the
+control. Mutation controls `queue-q31-a-weakened-body-starts-with-a-condition`,
+`queue-q31-a-condition-weakens-the-body` and, for the screens, `condition-said-in-the-language`.

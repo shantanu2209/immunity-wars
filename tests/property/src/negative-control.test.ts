@@ -695,9 +695,11 @@ describe('L3: an invariant fires against a genuinely wrong engine, not only a sa
     const mutant = loadMutatedLegacy({
       name: 'memory-on-kill granted at every difficulty',
       // The oracle is the original AS RULED (tests/equivalence/src/ruled.ts), where queue Q4 added
-      // the antivenom clause beside this one: only the Training clause is removed.
-      find: 'if(g.difficulty==="training" && by!=="antivenom" && g.memory && !g.memory[iv.disease]',
-      replace: 'if(by!=="antivenom" && g.memory && !g.memory[iv.disease]',
+      // the antivenom clause beside this one, and queue Q31 the condition that forms no memory: only
+      // the Training clause is removed.
+      find: 'if(g.difficulty==="training" && by!=="antivenom" && !conditionHas(g,"noMemory") && g.memory && !g.memory[iv.disease]',
+      replace:
+        'if(by!=="antivenom" && !conditionHas(g,"noMemory") && g.memory && !g.memory[iv.disease]',
     }) as unknown as Engine;
 
     let violations: readonly Violation[] = [];
@@ -733,8 +735,9 @@ describe('L3: an invariant fires against a genuinely wrong engine, not only a sa
      */
     const mutant = loadMutatedLegacy({
       name: 'an antivenom kill teaches memory on Training',
-      find: 'if(g.difficulty==="training" && by!=="antivenom" && g.memory && !g.memory[iv.disease]',
-      replace: 'if(g.difficulty==="training" && g.memory && !g.memory[iv.disease]',
+      find: 'if(g.difficulty==="training" && by!=="antivenom" && !conditionHas(g,"noMemory") && g.memory && !g.memory[iv.disease]',
+      replace:
+        'if(g.difficulty==="training" && !conditionHas(g,"noMemory") && g.memory && !g.memory[iv.disease]',
     }) as unknown as Engine;
     const game = { seed: 810003, difficulty: 'training', maxTurns: 18 };
 

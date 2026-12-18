@@ -265,5 +265,19 @@
   "place.itself": "{organ} ଭିତରେ",
   "place.branch": "{organ} ଶାଖା {step}",
   "place.bloodstream": "ରକ୍ତସ୍ରୋତ",
-  "resident.lymphNode": "ଲସିକା ଗ୍ରନ୍ଥିର ମାକ୍ରୋଫେଜ"
+  "resident.lymphNode": "ଲସିକା ଗ୍ରନ୍ଥିର ମାକ୍ରୋଫେଜ",
+  "condition.chemotherapy.name": "କେମୋଥେରାପି",
+  "condition.chemotherapy.tell": "କମ୍ ନ୍ୟୁଟ୍ରୋଫିଲ୍: ନ୍ୟୁଟ୍ରୋଫିଲ୍ ଫେରିବାକୁ ଦୁଇଗୁଣ ସମୟ ନିଏ।",
+  "condition.hiv.name": "ଉନ୍ନତ ଏଚ୍ଆଇଭି",
+  "condition.hiv.tell": "କମ୍ ହେଲପର ଟି-କୋଷ: ହେଲପର ଟି-କୋଷ କାହାକୁ ସାହାଯ୍ୟ କରେ ନାହିଁ, ଏବଂ କିଲର ଟି-କୋଷ ଏକ ପାଦ କମ୍ ପହଞ୍ଚେ।",
+  "condition.transplant.name": "ପ୍ରତିରୋପଣ ଔଷଧ",
+  "condition.transplant.tell": "ଏଗୁଡ଼ିକ ଶରୀରକୁ ନୂଆ ଅଙ୍ଗ ପ୍ରତ୍ୟାଖ୍ୟାନ କରିବାରୁ ରୋକେ: ପ୍ରତ୍ୟେକ ଉତ୍ପାଦନରେ ଗୋଟିଏ ଆଣ୍ଟିବଡି କମ୍ ହୁଏ, ଏବଂ କୌଣସି ସ୍ମୃତି ଗଠନ ହୋଇପାରେ ନାହିଁ।",
+  "condition.noSpleen.name": "କାମ କରୁଥିବା ପ୍ଳୀହା ନାହିଁ",
+  "condition.noSpleen.tell": "ପୂରା ଖେଳରେ ପ୍ଳୀହା କ୍ଷତିଗ୍ରସ୍ତ ରହେ, ଏବଂ ଜୀବାଣୁ ସହଜରେ ବିଭାଜିତ ହୁଅନ୍ତି।",
+  "condition.diabetes.name": "ମଧୁମେହ",
+  "condition.diabetes.tell": "ଅଙ୍ଗଗୁଡ଼ିକ ଦୁଇଗୁଣ ଧୀରେ ସୁସ୍ଥ ହୁଅନ୍ତି, ଏବଂ ଚର୍ମ ଦେଇ ପଶୁଥିବା ରୋଗାଣୁ ଏକ ପାଦ ଅଧିକ ଭିତରୁ ଆରମ୍ଭ କରନ୍ତି।",
+  "condition.malnutrition.name": "ଅପପୁଷ୍ଟି",
+  "condition.malnutrition.tell": "ପ୍ରତି ପାଳିରେ ଗୋଟିଏ ଆକ୍ସନ୍ ପଏଣ୍ଟ କମ୍, ଏବଂ ପ୍ରତ୍ୟେକ ଆଣ୍ଟିବଡି ଭଣ୍ଡାରରେ ଗୋଟିଏ କମ୍ ଧରେ।",
+  "condition.oldAge.name": "ବାର୍ଦ୍ଧକ୍ୟ",
+  "condition.oldAge.tell": "ରୋଗ ପ୍ରତିରୋଧକ ବ୍ୟବସ୍ଥା ବୁଢ଼ା ହୋଇଯାଇଛି: ପ୍ରତି ପାଳିରେ ଗୋଟିଏ ଆକ୍ସନ୍ ପଏଣ୍ଟ କମ୍, ଏବଂ କୌଣସି ସ୍ମୃତି ଗଠନ ହୋଇପାରେ ନାହିଁ।"
 }

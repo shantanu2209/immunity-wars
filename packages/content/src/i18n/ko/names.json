@@ -265,5 +265,19 @@
   "place.itself": "{organ} 안",
   "place.branch": "{organ} 가지 {step}",
   "place.bloodstream": "혈류",
-  "resident.lymphNode": "림프절 대식세포"
+  "resident.lymphNode": "림프절 대식세포",
+  "condition.chemotherapy.name": "항암 치료",
+  "condition.chemotherapy.tell": "호중구가 적음: 호중구가 돌아오는 데 두 배가 걸립니다.",
+  "condition.hiv.name": "진행된 HIV",
+  "condition.hiv.tell": "보조 T 세포가 적음: 보조 T 세포는 아무도 돕지 않고, 킬러 T 세포는 한 칸 덜 닿습니다.",
+  "condition.transplant.name": "이식 약",
+  "condition.transplant.tell": "몸이 새 장기를 거부하지 않게 하는 약: 생산할 때마다 항체가 하나 적게 만들어지고, 기억이 만들어지지 않습니다.",
+  "condition.noSpleen.name": "제대로 일하는 비장이 없음",
+  "condition.noSpleen.tell": "게임 내내 비장이 손상되어 있고, 세균이 더 쉽게 분열합니다.",
+  "condition.diabetes.name": "당뇨병",
+  "condition.diabetes.tell": "장기가 두 배 느리게 회복되고, 피부로 들어오는 세균은 한 칸 더 안쪽에서 시작합니다.",
+  "condition.malnutrition.name": "영양실조",
+  "condition.malnutrition.tell": "매 턴 행동 포인트가 하나 적고, 항체 저장고마다 하나씩 덜 담깁니다.",
+  "condition.oldAge.name": "노화",
+  "condition.oldAge.tell": "면역계가 늙었습니다: 매 턴 행동 포인트가 하나 적고, 기억이 만들어지지 않습니다."
 }

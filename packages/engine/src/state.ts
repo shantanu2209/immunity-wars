@@ -125,6 +125,11 @@ export interface Organ {
   failed: boolean;
   /** Hard only: integrity never regrows, but the functional penalty can lift. */
   compensated?: boolean;
+  /**
+   * A long-term condition (queue Q31) has damaged it for the whole game: it never recovers and
+   * never compensates.
+   */
+  chronic?: true;
 }
 
 export interface Fx {
@@ -269,6 +274,11 @@ export interface GameState {
   newborn?: true;
   /** Queue Q30: how many of the game's first turns are written with the mother's cards. */
   mother?: number;
+  /**
+   * THE WEAKENED BODY (queue Q31): the long-term conditions the body started with, by their keys in
+   * the content's CONDITIONS. Only in a game whose pool brings the mechanic weakened.
+   */
+  conditions?: string[];
   presentations: number;
   complement: number;
   antivenom: number;

@@ -265,5 +265,19 @@
   "place.itself": "{organ}ની અંદર",
   "place.branch": "{organ} શાખા {step}",
   "place.bloodstream": "રક્તપ્રવાહ",
-  "resident.lymphNode": "લસિકા ગાંઠનો મેક્રોફેજ"
+  "resident.lymphNode": "લસિકા ગાંઠનો મેક્રોફેજ",
+  "condition.chemotherapy.name": "કીમોથેરાપી",
+  "condition.chemotherapy.tell": "ઓછા ન્યુટ્રોફિલ: ન્યુટ્રોફિલને પાછા આવતાં બમણો સમય લાગે છે.",
+  "condition.hiv.name": "એડવાન્સ્ડ એચઆઈવી",
+  "condition.hiv.tell": "ઓછા હેલ્પર ટી-કોષ: હેલ્પર ટી-કોષ કોઈને મદદ કરતો નથી, અને કિલર ટી-કોષ એક પગલું ઓછું પહોંચે છે.",
+  "condition.transplant.name": "પ્રત્યારોપણની દવાઓ",
+  "condition.transplant.tell": "આ દવાઓ શરીરને નવું અંગ નકારતા રોકે છે: દરેક વખતે બનાવતાં એક એન્ટિબોડી ઓછું બને છે, અને કોઈ સ્મૃતિ બની શકતી નથી.",
+  "condition.noSpleen.name": "કામ કરતી બરોળ નથી",
+  "condition.noSpleen.tell": "આખી રમત દરમિયાન બરોળ નુકસાન પામેલી રહે છે, અને બેક્ટેરિયા સહેલાઈથી વિભાજિત થાય છે.",
+  "condition.diabetes.name": "ડાયાબિટીસ",
+  "condition.diabetes.tell": "અંગો બમણી ધીમી ગતિએ સાજા થાય છે, અને ચામડીમાંથી પ્રવેશતા જંતુઓ એક પગલું વધુ અંદરથી શરૂ થાય છે.",
+  "condition.malnutrition.name": "કુપોષણ",
+  "condition.malnutrition.tell": "દરેક વારે એક એક્શન પોઈન્ટ ઓછો, અને દરેક એન્ટિબોડી ભંડારમાં એક ઓછું સમાય છે.",
+  "condition.oldAge.name": "વૃદ્ધાવસ્થા",
+  "condition.oldAge.tell": "રોગપ્રતિકારક તંત્ર વૃદ્ધ થઈ ગયું છે: દરેક વારે એક એક્શન પોઈન્ટ ઓછો, અને કોઈ સ્મૃતિ બની શકતી નથી."
 }

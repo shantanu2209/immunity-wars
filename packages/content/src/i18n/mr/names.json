@@ -265,5 +265,19 @@
   "place.itself": "{organ} च्या आत",
   "place.branch": "{organ} फांदी {step}",
   "place.bloodstream": "रक्तप्रवाह",
-  "resident.lymphNode": "लसीका ग्रंथीचा मॅक्रोफेज"
+  "resident.lymphNode": "लसीका ग्रंथीचा मॅक्रोफेज",
+  "condition.chemotherapy.name": "केमोथेरपी",
+  "condition.chemotherapy.tell": "कमी न्यूट्रोफिल: न्यूट्रोफिलला परत यायला दुप्पट वेळ लागतो.",
+  "condition.hiv.name": "प्रगत एचआयव्ही",
+  "condition.hiv.tell": "कमी मदतनीस टी-पेशी: मदतनीस टी-पेशी कोणालाही मदत करत नाही, आणि मारक टी-पेशी एक पाऊल कमी पोहोचते.",
+  "condition.transplant.name": "प्रत्यारोपणाची औषधे",
+  "condition.transplant.tell": "ही औषधे शरीराला नवीन अवयव नाकारण्यापासून रोखतात: प्रत्येक वेळी तयार करताना एक अँटीबॉडी कमी बनते, आणि स्मृती तयार होऊ शकत नाही.",
+  "condition.noSpleen.name": "कार्यरत प्लीहा नाही",
+  "condition.noSpleen.tell": "प्लीहा संपूर्ण खेळभर खराब असते, आणि जीवाणू सहज विभाजित होतात.",
+  "condition.diabetes.name": "मधुमेह",
+  "condition.diabetes.tell": "अवयव दुप्पट हळू बरे होतात, आणि त्वचेतून शिरणारे जंतू एक पाऊल आणखी आत सुरू होतात.",
+  "condition.malnutrition.name": "कुपोषण",
+  "condition.malnutrition.tell": "प्रत्येक फेरीत एक ॲक्शन पॉइंट कमी, आणि प्रत्येक अँटीबॉडी साठ्यात एक कमी मावते.",
+  "condition.oldAge.name": "वृद्धापकाळ",
+  "condition.oldAge.tell": "रोगप्रतिकार यंत्रणा वृद्ध झाली आहे: प्रत्येक फेरीत एक ॲक्शन पॉइंट कमी, आणि स्मृती तयार होऊ शकत नाही."
 }

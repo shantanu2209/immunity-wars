@@ -265,5 +265,19 @@
   "place.itself": "{organ}の中",
   "place.branch": "{organ}の枝 {step}",
   "place.bloodstream": "血流",
-  "resident.lymphNode": "リンパ節のマクロファージ"
+  "resident.lymphNode": "リンパ節のマクロファージ",
+  "condition.chemotherapy.name": "化学療法",
+  "condition.chemotherapy.tell": "好中球が少ない：好中球が戻るのに2倍の時間がかかる。",
+  "condition.hiv.name": "進行したHIV",
+  "condition.hiv.tell": "ヘルパーT細胞が少ない：ヘルパーT細胞は誰も助けず、キラーT細胞の届く距離が1歩短くなる。",
+  "condition.transplant.name": "移植の薬",
+  "condition.transplant.tell": "体が新しい臓器を拒絶しないようにする薬：作るたびに抗体が1つ少なくなり、記憶も作れない。",
+  "condition.noSpleen.name": "働く脾臓がない",
+  "condition.noSpleen.tell": "ゲームの間ずっと脾臓が傷ついていて、細菌が分裂しやすい。",
+  "condition.diabetes.name": "糖尿病",
+  "condition.diabetes.tell": "臓器の回復が2倍遅く、皮膚から入る病原体は1歩奥から始まる。",
+  "condition.malnutrition.name": "栄養失調",
+  "condition.malnutrition.tell": "毎ターン、アクションポイントが1つ少なく、抗体の備蓄はどれも1つ少なくしか入らない。",
+  "condition.oldAge.name": "老い",
+  "condition.oldAge.tell": "免疫が老いている：毎ターン、アクションポイントが1つ少なく、記憶も作れない。"
 }

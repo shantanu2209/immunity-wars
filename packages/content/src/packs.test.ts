@@ -103,6 +103,7 @@ describe('the packs as they ship', () => {
       'eyes',
       'bones',
       'newborn',
+      'weakened',
     ]);
     expect(PACKS[0]?.access).toBe('free');
     expect(PACKS[1]?.access).toBe('locked');
@@ -159,6 +160,18 @@ describe('the packs as they ship', () => {
     expect(offered).not.toContain('newborn');
     expect(MODES.find((m) => m.id === 'fullBody')?.packs).not.toContain('newborn');
     expect(MODES.find((m) => m.id === 'newborn')?.packs).toContain('newborn');
+    // Queue Q31: the weakened body, a mechanic and no card, played on Hard by a hidden mode of its
+    // own over the full body, never by the newborn's.
+    expect(PACKS[10]?.access).toBe('locked');
+    expect(PACKS[10]?.brings.mechanics).toEqual(['weakened']);
+    expect(PACKS[10]?.brings.diseases).toEqual([]);
+    expect(offered).not.toContain('weakened');
+    const weakened = MODES.find((m) => m.id === 'weakened');
+    expect(weakened?.difficulty).toBe('hard');
+    expect(weakened?.packs).toEqual([
+      ...(MODES.find((m) => m.id === 'fullBody')?.packs ?? []),
+      'weakened',
+    ]);
   });
 
   it('offer the standard game to choose, alone and together, and the lesson apart', () => {

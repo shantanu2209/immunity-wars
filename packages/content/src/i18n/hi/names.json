@@ -262,5 +262,19 @@
   "disease.Group B strep sepsis": "ग्रुप बी स्ट्रेप सेप्सिस",
   "disease.Neonatal herpes": "नवजात हर्पीज़",
   "disease.Newborn eye infection": "नवजात शिशु का आँख संक्रमण",
-  "resident.lymphNode": "लसीका गाँठ का मैक्रोफेज"
+  "resident.lymphNode": "लसीका गाँठ का मैक्रोफेज",
+  "condition.chemotherapy.name": "कीमोथेरेपी",
+  "condition.chemotherapy.tell": "कम न्यूट्रोफिल: न्यूट्रोफिल को लौटने में दोगुना समय लगता है।",
+  "condition.hiv.name": "एडवांस्ड एचआईवी",
+  "condition.hiv.tell": "कम हेल्पर टी-सेल: हेल्पर टी-सेल किसी की मदद नहीं करती, और किलर टी-सेल एक कदम कम दूर तक पहुँचती है।",
+  "condition.transplant.name": "प्रत्यारोपण की दवाएँ",
+  "condition.transplant.tell": "ये शरीर को नए अंग को ठुकराने से रोकती हैं: हर बार बनाने पर एक एंटीबॉडी कम बनती है, और कोई स्मृति नहीं बन सकती।",
+  "condition.noSpleen.name": "काम करने वाली प्लीहा नहीं",
+  "condition.noSpleen.tell": "प्लीहा पूरे खेल में खराब रहती है, और बैक्टीरिया आसानी से बँटते हैं।",
+  "condition.diabetes.name": "डायबिटीज़",
+  "condition.diabetes.tell": "अंग दोगुनी धीमी गति से ठीक होते हैं, और त्वचा से घुसने वाले कीटाणु एक कदम और अंदर से शुरू होते हैं।",
+  "condition.malnutrition.name": "कुपोषण",
+  "condition.malnutrition.tell": "हर बारी एक ऐक्शन पॉइंट कम, और हर एंटीबॉडी भंडार में एक कम समाती है।",
+  "condition.oldAge.name": "बुढ़ापा",
+  "condition.oldAge.tell": "प्रतिरक्षा तंत्र बूढ़ा हो गया है: हर बारी एक ऐक्शन पॉइंट कम, और कोई स्मृति नहीं बन सकती।"
 }

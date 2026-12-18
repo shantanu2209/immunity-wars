@@ -13,7 +13,13 @@
  */
 import { describe, expect, it } from 'vitest';
 
-import { ALL_ORGANS as BODY_TODAY, DECK_MORE, LYMPH_STEP, MOTHER } from '@immunity-wars/content';
+import {
+  ALL_ORGANS as BODY_TODAY,
+  CONDITIONS,
+  DECK_MORE,
+  LYMPH_STEP,
+  MOTHER,
+} from '@immunity-wars/content';
 import * as port from '@immunity-wars/engine';
 import * as internal from '@immunity-wars/engine/internal';
 
@@ -2601,5 +2607,215 @@ describe('Q30 (docs/LOOK_PLAN.md section 64): from mother to baby', () => {
     const g = fresh(ORIGINAL, { pool: NEWBORN });
     expect(g['newborn']).toBeUndefined();
     expect((g['ab'] as unknown as Record<string, number>)['EXB']).toBe(0);
+  });
+});
+
+describe('Q31 (docs/LOOK_PLAN.md section 65): the weakened body', () => {
+  // In a game whose pool brings the mechanic weakened, the body starts with one or two long-term
+  // conditions drawn at random. Each weakens the part of the immune system it really weakens, for
+  // the whole game, and deals its opportunists a second time. Nothing of it reaches a game without
+  // the mechanic. Both engines agree byte for byte.
+  const ALL_DISEASES = [...port.DECK_MASTER, ...DECK_MORE].filter((c) => !c.novel).map((c) => c.dz);
+  const ORGANS_FULL = [...BODY_TODAY, 'skin', 'gut', 'tract', 'eyes', 'bones'];
+  const WEAK = { diseases: ALL_DISEASES, organs: ORGANS_FULL, mechanics: ['weakened'] };
+  const FULL = { diseases: ALL_DISEASES, organs: ORGANS_FULL, mechanics: [] };
+  const IDS = Object.keys(CONDITIONS.list);
+  type Cond = (typeof CONDITIONS.list)[string];
+  const cond = (k: string): Cond => {
+    const c = CONDITIONS.list[k];
+    if (!c) throw new Error(`there is no condition "${k}": this test is aimed at nothing`);
+    return c;
+  };
+  const card = (dz: string): Raw => {
+    const c = [...port.DECK_MASTER, ...DECK_MORE].find((x) => x.dz === dz);
+    if (!c) throw new Error(`there is no card "${dz}": this test is aimed at nothing`);
+    return { ...c };
+  };
+  const fresh = (E: Engine, cfg: Raw, diff = 'hard'): Game =>
+    E.newGame({ difficulty: diff, ...cfg }) as Game;
+  /** A full body with one condition laid on by hand, as the draw would leave it. */
+  const withCondition = (E: Engine, k: string, diff = 'hard'): Game => {
+    const g = fresh(E, { pool: FULL }, diff);
+    g['conditions'] = [k] as never;
+    return g;
+  };
+  const fn = (E: Engine, name: string): ((...a: unknown[]) => unknown) =>
+    (E as unknown as Record<string, (...a: unknown[]) => unknown>)[name] as (
+      ...a: unknown[]
+    ) => unknown;
+
+  it('a weakened body starts with one or two conditions, each said, its opportunists dealt again', () => {
+    for (const [name, E] of ENGINES)
+      for (const diff of ['training', 'normal', 'hard'])
+        for (const seed of SEEDS) {
+          installRng(seed);
+          try {
+            const base = fresh(E, { pool: FULL }, diff);
+            const g = fresh(E, { pool: WEAK }, diff);
+            const conds = g['conditions'] as unknown as string[];
+            const where = `${name}, ${diff}, seed ${String(seed)}`;
+            expect(
+              conds.length,
+              `${where}: A WEAKENED BODY STARTS WITH NO CONDITION`,
+            ).toBeGreaterThan(0);
+            expect(conds.length, where).toBeLessThanOrEqual(CONDITIONS.most);
+            expect(new Set(conds).size, where).toBe(conds.length);
+            for (const k of conds) expect(IDS, where).toContain(k);
+            const less = conds.reduce((n, k) => n + (cond(k).apLess ?? 0), 0);
+            expect(g['apMax'], `${where}: THE ACTION POINTS WERE NOT LOWERED`).toBe(
+              Math.max(1, (base['apMax'] as number) - less),
+            );
+            const extra = conds.flatMap((k) => cond(k).opportunists);
+            expect(
+              (g['deck'] as unknown as Raw[]).length,
+              `${where}: AN OPPORTUNIST IS MISSING`,
+            ).toBe((base['deck'] as unknown as Raw[]).length + extra.length);
+            const log = JSON.stringify(g['log']);
+            for (const k of conds) expect(log, where).toContain(cond(k).tell);
+            const spleen = (g['organs'] as unknown as Record<string, Raw>)['spleen'];
+            if (conds.includes('noSpleen'))
+              expect(spleen, `${where}: THE SPLEEN WORKS`).toMatchObject({ chronic: true });
+            else expect(spleen?.['chronic'], where).toBeUndefined();
+          } finally {
+            restoreRng();
+          }
+        }
+  });
+
+  it('malnutrition: each store holds one fewer; transplant medicines: each Produce makes one fewer', () => {
+    for (const [name, E] of ENGINES) {
+      const capFam = fn(E, 'capFam');
+      const rateFor = fn(E, 'rateFor');
+      const base = fresh(E, { pool: FULL }, 'training');
+      const thin = withCondition(E, 'malnutrition', 'training');
+      expect(capFam(thin, 'EXB'), `${name}: A STORE HOLDS AS MUCH`).toBe(
+        (capFam(base, 'EXB') as number) - 1,
+      );
+      const drugged = withCondition(E, 'transplant', 'training');
+      expect(rateFor(drugged), `${name}: A PRODUCE MAKES AS MANY`).toBe(
+        Math.max(1, (rateFor(base) as number) - 1),
+      );
+    }
+  });
+
+  it('advanced HIV: no help from the Helper T-Cell, and the Killer T-Cell reaches one step less', () => {
+    for (const [name, E] of ENGINES) {
+      const hivActive = fn(E, 'hivActive');
+      const snipeTargets = fn(E, 'snipeTargets');
+      for (const [k, active, reaches] of [
+        ['diabetes', false, true],
+        ['hiv', true, false],
+      ] as const) {
+        const g = withCondition(E, k);
+        expect(hivActive(g), `${name}, ${k}`).toBe(active);
+        const iv = (E.makeInvader as unknown as (g: Game, c: Raw) => Raw)(g, card('Hepatitis B'));
+        Object.assign(iv, { zone: 'route', lane: 'contact', step: 2 });
+        (g['invaders'] as unknown as Raw[]).push(iv);
+        const ids = (snipeTargets(g) as Raw[]).map((x) => x['id']);
+        expect(ids.includes(iv['id']), `${name}, ${k}: THE KILLER T-CELL'S REACH`).toBe(reaches);
+      }
+    }
+  });
+
+  it('chemotherapy: the Neutrophil is spent twice as long after a NET', () => {
+    for (const [name, E] of ENGINES) {
+      const ready = fn(E, 'neutrophilReadyTurn');
+      const spend = (g: Game): unknown => {
+        const n = (g['cells'] as unknown as Record<string, Raw>)['neutrophil'];
+        if (n) Object.assign(n, { alive: false, spentAt: g['turn'] });
+        return ready(g);
+      };
+      const turn = fresh(E, { pool: FULL })['turn'] as number;
+      const plain = (spend(fresh(E, { pool: FULL })) as number) - turn;
+      const chemo = (spend(withCondition(E, 'chemotherapy')) as number) - turn;
+      expect(plain, name).toBeGreaterThan(0);
+      expect(chemo, `${name}: THE NEUTROPHIL CAME BACK AS SOON`).toBe(plain * 2);
+    }
+  });
+
+  it('transplant medicines and old age: no memory forms, and a vaccine will not take', () => {
+    for (const [name, E] of ENGINES)
+      for (const k of ['transplant', 'oldAge']) {
+        const g = withCondition(E, k, 'normal');
+        (g['seen'] as unknown as Record<string, boolean>)['Influenza'] = true;
+        g['phase'] = 'command';
+        g['ap'] = 5;
+        const r = E.applyAction(g, {
+          action: 'vaccinate',
+          disease: 'Influenza',
+        } as never) as unknown as Raw;
+        expect(r['ok'], `${name}, ${k}: A VACCINE TOOK`).toBe(false);
+        expect(String(r['msg'] ?? r['error'] ?? JSON.stringify(r)), name).toContain(
+          'cannot form memory',
+        );
+      }
+  });
+
+  it('diabetes: a germ through the skin starts a step further in; no working spleen never recovers', () => {
+    for (const [name, E] of ENGINES) {
+      const make = E.makeInvader as unknown as (g: Game, c: Raw) => Raw;
+      const plain = make(fresh(E, { pool: FULL }), card('Tetanus'));
+      const sweet = make(withCondition(E, 'diabetes'), card('Tetanus'));
+      expect(sweet['step'], `${name}: DIABETES LET IT IN NO FURTHER`).toBe(
+        Math.max(1, (plain['step'] as number) - 1),
+      );
+      installRng(1);
+      try {
+        const g = fresh(E, { pool: WEAK }, 'normal');
+        const spleen = (g['organs'] as unknown as Record<string, Raw>)['spleen'];
+        if (!(g['conditions'] as unknown as string[]).includes('noSpleen') || !spleen) {
+          Object.assign(spleen ?? {}, { hp: (spleen?.['max'] as number) - 1, chronic: true });
+        }
+        const hp = spleen?.['hp'];
+        for (let t = 0; t < 8 && !g['lost'] && !g['won']; t += 1)
+          for (const action of ['draw', 'beginCommand', 'endCommand'])
+            E.applyAction(g, { action } as never);
+        expect(spleen?.['hp'], `${name}: THE SPLEEN RECOVERED`).toBeLessThanOrEqual(hp as number);
+      } finally {
+        restoreRng();
+      }
+    }
+  });
+
+  it('nothing of it reaches a game without the mechanic', () => {
+    for (const [name, E] of ENGINES)
+      for (const cfg of [{}, { pool: FULL }]) {
+        const g = fresh(E, cfg);
+        expect(g['conditions'], `${name}: A BODY WITHOUT THE MECHANIC IS WEAKENED`).toBeUndefined();
+      }
+  });
+
+  function play(E: Engine, seed: number, diff: string, k?: string): string[] {
+    installRng(seed);
+    try {
+      const g = k ? withCondition(E, k, diff) : fresh(E, { pool: WEAK }, diff);
+      const states = [JSON.stringify(normalise(g))];
+      for (let t = 0; t < 8 && !g['lost'] && !g['won']; t += 1)
+        for (const action of ['draw', 'beginCommand', 'endCommand']) {
+          E.applyAction(g, { action } as never);
+          states.push(JSON.stringify(normalise(g)), JSON.stringify(E.viewState(g)));
+        }
+      return states;
+    } finally {
+      restoreRng();
+    }
+  }
+
+  it('the two engines hold the same weakened body after every action, byte for byte', () => {
+    for (const diff of ['training', 'normal', 'hard'])
+      for (const seed of SEEDS) {
+        const [a, b] = ENGINES.map(([, E]) => play(E, seed, diff));
+        expect(a?.length).toBeGreaterThan(3);
+        expect(a, `${diff}, seed ${String(seed)}`).toEqual(b);
+      }
+    for (const k of IDS) {
+      const [a, b] = ENGINES.map(([, E]) => play(E, 2, 'hard', k));
+      expect(a, k).toEqual(b);
+    }
+  });
+
+  it('CONTROL: the original, untouched, has no weakened body', () => {
+    const g = fresh(ORIGINAL, { pool: WEAK });
+    expect(g['conditions']).toBeUndefined();
   });
 });

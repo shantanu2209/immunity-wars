@@ -9,6 +9,7 @@
 import { CNAME, ORGANS, RESIDENT_NAME, ROUTES } from '@immunity-wars/content';
 import { cap1 } from './primitives.js';
 import { pushLog } from './construct.js';
+import { conditionHas } from './queries.js';
 import type { GameState, Invader, MoveDestination } from './state.js';
 
 export function cname(ck: string): string {
@@ -71,6 +72,7 @@ export function killInvader(g: GameState, iv: Invader, by: string): void {
     if (
       g.difficulty === 'training' &&
       by !== 'antivenom' &&
+      !conditionHas(g, 'noMemory') &&
       g.memory &&
       !g.memory[iv.disease] &&
       !g.invaders.some((x) => x.disease === iv.disease)

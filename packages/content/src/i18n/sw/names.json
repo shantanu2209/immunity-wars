@@ -265,5 +265,19 @@
   "place.itself": "ndani ya {organ}",
   "place.branch": "{organ} tawi {step}",
   "place.bloodstream": "mkondo wa damu",
-  "resident.lymphNode": "Makrofaji wa tezi ya limfu"
+  "resident.lymphNode": "Makrofaji wa tezi ya limfu",
+  "condition.chemotherapy.name": "Tiba ya kemikali",
+  "condition.chemotherapy.tell": "Neutrofili chache: Neutrofili huchukua muda mara mbili kurudi.",
+  "condition.hiv.name": "VVU iliyoendelea",
+  "condition.hiv.tell": "Seli T msaidizi chache: Seli T Msaidizi haimsaidii yeyote, na Seli T Muuaji hufika hatua moja pungufu.",
+  "condition.transplant.name": "Dawa za upandikizaji",
+  "condition.transplant.tell": "Huzuia mwili kukataa kiungo kipya: kila Tengeneza hutengeneza kingamwili moja pungufu, na hakuna kumbukumbu inayoweza kuundwa.",
+  "condition.noSpleen.name": "Hakuna wengu unaofanya kazi",
+  "condition.noSpleen.tell": "Wengu umeharibika mchezo wote, na bakteria hugawanyika kwa urahisi zaidi.",
+  "condition.diabetes.name": "Kisukari",
+  "condition.diabetes.tell": "Viungo hupona polepole mara mbili, na vijidudu vinavyoingia kupitia ngozi huanzia hatua moja ndani zaidi.",
+  "condition.malnutrition.name": "Utapiamlo",
+  "condition.malnutrition.tell": "Pointi ya Kitendo moja pungufu kila zamu, na kila hifadhi ya kingamwili hubeba moja pungufu.",
+  "condition.oldAge.name": "Uzee",
+  "condition.oldAge.tell": "Mfumo wa kinga umezeeka: Pointi ya Kitendo moja pungufu kila zamu, na hakuna kumbukumbu inayoweza kuundwa."
 }

@@ -45,6 +45,7 @@ import {
   marrowBroken,
   memoryHit,
   neutrophilReadyTurn,
+  conditionTimes,
 } from './queries.js';
 import { viewState } from './view.js';
 import type { GameState, Invader } from './state.js';
@@ -282,7 +283,9 @@ export function resolveSpread(g: GameState): Frame[] {
         born.push({ ...clone(iv), id: uid(g) });
         count[k] = (count[k] || 0) + 1;
         const r = d6();
-        const triple = r <= 3;
+        // No working spleen (queue Q31): a spleen a long-term condition has taken filters nothing, so
+        // a second copy comes on 1 to 4.
+        const triple = r <= (g.organs.spleen?.chronic ? 4 : 3);
         dice.push({ label: iv.disease, face: r, hit: true });
         if (triple && room()) {
           born.push({ ...clone(iv), id: uid(g) });
@@ -830,6 +833,8 @@ export function resolveSpread(g: GameState): Frame[] {
   g.organList.forEach((o) => {
     const org = g.organs[o];
     if (!org) return;
+    // An organ a long-term condition has damaged (queue Q31) never recovers and never compensates.
+    if (org.chronic) return;
     const dirty = g.invaders.some((iv) => iv.zone === 'branch' && iv.organ === o);
     if (dirty) {
       org.clear = 0;
@@ -838,7 +843,8 @@ export function resolveSpread(g: GameState): Frame[] {
     }
     org.clear = (org.clear || 0) + 1;
     // Bone heals slowly (queue Q29): an organ may name the clear turns it needs.
-    const healAfter = ORGANS[o].healAfter ?? HEAL_AFTER;
+    // Diabetes (queue Q31) makes every organ need more clear turns.
+    const healAfter = (ORGANS[o].healAfter ?? HEAL_AFTER) * conditionTimes(g, 'healSlower');
     if (regrows && org.hp < org.max && org.clear >= healAfter) {
       org.hp += 1;
       org.clear = 0;

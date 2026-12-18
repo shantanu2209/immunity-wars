@@ -265,5 +265,19 @@
   "place.itself": "dans l'organe : {organ}",
   "place.branch": "{organ}, branche {step}",
   "place.bloodstream": "la circulation sanguine",
-  "resident.lymphNode": "Macrophage du ganglion lymphatique"
+  "resident.lymphNode": "Macrophage du ganglion lymphatique",
+  "condition.chemotherapy.name": "Chimiothérapie",
+  "condition.chemotherapy.tell": "Peu de neutrophiles : le Neutrophile met deux fois plus de temps à revenir.",
+  "condition.hiv.name": "VIH avancé",
+  "condition.hiv.tell": "Peu de lymphocytes T auxiliaires : le Lymphocyte T auxiliaire n'aide personne, et le Lymphocyte T tueur porte un pas de moins.",
+  "condition.transplant.name": "Médicaments de greffe",
+  "condition.transplant.tell": "Ils empêchent le corps de rejeter un nouvel organe : chaque Produire fait un anticorps de moins, et aucune mémoire ne peut se former.",
+  "condition.noSpleen.name": "Pas de rate fonctionnelle",
+  "condition.noSpleen.tell": "La Rate est endommagée toute la partie, et les bactéries se divisent plus facilement.",
+  "condition.diabetes.name": "Diabète",
+  "condition.diabetes.tell": "Les organes récupèrent deux fois plus lentement, et les germes qui entrent par la peau commencent un pas plus loin.",
+  "condition.malnutrition.name": "Malnutrition",
+  "condition.malnutrition.tell": "Un Point d'Action de moins à chaque tour, et chaque réserve d'anticorps en contient un de moins.",
+  "condition.oldAge.name": "Grand âge",
+  "condition.oldAge.tell": "Le système immunitaire a vieilli : un Point d'Action de moins à chaque tour, et aucune mémoire ne peut se former."
 }

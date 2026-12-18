@@ -375,6 +375,8 @@ export interface ModeDef {
   readonly packs: readonly string[];
   readonly players: readonly ('alone' | 'together')[];
   readonly choose: boolean;
+  /** The difficulty the mode is played on, where it is played on one only (queue Q31). */
+  readonly difficulty?: 'training' | 'normal' | 'hard';
 }
 
 /** One star of a scenario: what the player must have done when the game ends. */
