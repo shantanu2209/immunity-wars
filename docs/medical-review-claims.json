@@ -5,7 +5,7 @@
     "packVersion": "1.6.0",
     "rulesVersion": "4.3.0"
   },
-  "total": 1241,
+  "total": 1604,
   "parts": [
     {
       "key": "diseases",
@@ -6569,6 +6569,2184 @@
           "subject": "Oropouche fever",
           "label": "Can infect (game simplification)",
           "text": "In the game, this disease can damage only: Brain."
+        },
+        {
+          "id": "DISEASE/Croup/Discovered",
+          "subject": "Croup",
+          "label": "Discovered",
+          "text": "The parainfluenza viruses behind most croup were found in the late 1950s."
+        },
+        {
+          "id": "DISEASE/Croup/Causes",
+          "subject": "Croup",
+          "label": "Causes",
+          "text": "A barking cough and a harsh sound when breathing in, as the windpipe below the voice box swells. Mostly in children under five."
+        },
+        {
+          "id": "DISEASE/Croup/Found",
+          "subject": "Croup",
+          "label": "Found",
+          "text": "Everywhere; spread by coughs and sneezes, most in autumn and winter."
+        },
+        {
+          "id": "DISEASE/Croup/Prevent",
+          "subject": "Croup",
+          "label": "Prevent",
+          "text": "Wash hands and keep sick children home. There is no vaccine."
+        },
+        {
+          "id": "DISEASE/Croup/Treat",
+          "subject": "Croup",
+          "label": "Treat",
+          "text": "A dose of steroid medicine brings the swelling down; most children are better in a few days."
+        },
+        {
+          "id": "DISEASE/Croup/CanInfect",
+          "subject": "Croup",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Lungs."
+        },
+        {
+          "id": "DISEASE/Bird flu (H5N1)/Discovered",
+          "subject": "Bird flu (H5N1)",
+          "label": "Discovered",
+          "text": "Found in geese in China in 1996; it first killed people in Hong Kong in 1997."
+        },
+        {
+          "id": "DISEASE/Bird flu (H5N1)/Causes",
+          "subject": "Bird flu (H5N1)",
+          "label": "Causes",
+          "text": "A severe pneumonia. So far it rarely passes from one person to another."
+        },
+        {
+          "id": "DISEASE/Bird flu (H5N1)/Found",
+          "subject": "Bird flu (H5N1)",
+          "label": "Found",
+          "text": "Wherever infected wild birds and poultry are; caught by close contact with sick birds."
+        },
+        {
+          "id": "DISEASE/Bird flu (H5N1)/Prevent",
+          "subject": "Bird flu (H5N1)",
+          "label": "Prevent",
+          "text": "Keep away from sick or dead birds, and cook poultry and eggs well."
+        },
+        {
+          "id": "DISEASE/Bird flu (H5N1)/Treat",
+          "subject": "Bird flu (H5N1)",
+          "label": "Treat",
+          "text": "Antiviral medicines such as oseltamivir, given early, and hospital care."
+        },
+        {
+          "id": "DISEASE/Bird flu (H5N1)/Fact",
+          "subject": "Bird flu (H5N1)",
+          "label": "Card fact",
+          "text": "Since 2024 it has spread among dairy cows in the United States, which scientists are watching closely."
+        },
+        {
+          "id": "DISEASE/Bird flu (H5N1)/CanInfect",
+          "subject": "Bird flu (H5N1)",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Lungs."
+        },
+        {
+          "id": "DISEASE/SARS/Discovered",
+          "subject": "SARS",
+          "label": "Discovered",
+          "text": "Appeared in southern China in 2002; Carlo Urbani, the doctor who raised the alarm, died of it."
+        },
+        {
+          "id": "DISEASE/SARS/Causes",
+          "subject": "SARS",
+          "label": "Causes",
+          "text": "Fever, then a pneumonia that put many in hospital; about one in ten people who caught it died."
+        },
+        {
+          "id": "DISEASE/SARS/Found",
+          "subject": "SARS",
+          "label": "Found",
+          "text": "It reached about 30 countries in 2003 and was stopped that year; there has been none since 2004."
+        },
+        {
+          "id": "DISEASE/SARS/Prevent",
+          "subject": "SARS",
+          "label": "Prevent",
+          "text": "It was stopped by finding cases, isolating them and tracing the people they had met. There is no vaccine."
+        },
+        {
+          "id": "DISEASE/SARS/Treat",
+          "subject": "SARS",
+          "label": "Treat",
+          "text": "Hospital care; no drug was shown to kill the virus."
+        },
+        {
+          "id": "DISEASE/SARS/Fact",
+          "subject": "SARS",
+          "label": "Card fact",
+          "text": "It is a cousin of the virus that causes COVID-19."
+        },
+        {
+          "id": "DISEASE/SARS/CanInfect",
+          "subject": "SARS",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Lungs."
+        },
+        {
+          "id": "DISEASE/Hantavirus pulmonary syndrome/Discovered",
+          "subject": "Hantavirus pulmonary syndrome",
+          "label": "Discovered",
+          "text": "Found in 1993 in the Four Corners region of the United States, after young, healthy people died suddenly."
+        },
+        {
+          "id": "DISEASE/Hantavirus pulmonary syndrome/Causes",
+          "subject": "Hantavirus pulmonary syndrome",
+          "label": "Causes",
+          "text": "Fever and aches, then the lungs fill with fluid and the heart weakens. More than a third of people who get it die."
+        },
+        {
+          "id": "DISEASE/Hantavirus pulmonary syndrome/Found",
+          "subject": "Hantavirus pulmonary syndrome",
+          "label": "Found",
+          "text": "The Americas; from breathing in dust from the droppings of wild mice and rats."
+        },
+        {
+          "id": "DISEASE/Hantavirus pulmonary syndrome/Prevent",
+          "subject": "Hantavirus pulmonary syndrome",
+          "label": "Prevent",
+          "text": "Keep rodents out of homes; wet droppings with disinfectant before cleaning, and never sweep them dry."
+        },
+        {
+          "id": "DISEASE/Hantavirus pulmonary syndrome/Treat",
+          "subject": "Hantavirus pulmonary syndrome",
+          "label": "Treat",
+          "text": "Intensive care; no drug kills the virus."
+        },
+        {
+          "id": "DISEASE/Hantavirus pulmonary syndrome/CanInfect",
+          "subject": "Hantavirus pulmonary syndrome",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Lungs, Heart."
+        },
+        {
+          "id": "DISEASE/Psittacosis/Discovered",
+          "subject": "Psittacosis",
+          "label": "Discovered",
+          "text": "Also called parrot fever; in 1929 and 1930 imported parrots spread it to several countries."
+        },
+        {
+          "id": "DISEASE/Psittacosis/Causes",
+          "subject": "Psittacosis",
+          "label": "Causes",
+          "text": "Fever, headache and a dry cough, sometimes a pneumonia. The bacteria live inside cells."
+        },
+        {
+          "id": "DISEASE/Psittacosis/Found",
+          "subject": "Psittacosis",
+          "label": "Found",
+          "text": "Worldwide; from breathing in dust from the droppings of infected parrots, pigeons and poultry."
+        },
+        {
+          "id": "DISEASE/Psittacosis/Prevent",
+          "subject": "Psittacosis",
+          "label": "Prevent",
+          "text": "Keep bird cages clean, and buy birds that a vet has checked."
+        },
+        {
+          "id": "DISEASE/Psittacosis/Treat",
+          "subject": "Psittacosis",
+          "label": "Treat",
+          "text": "The antibiotic doxycycline."
+        },
+        {
+          "id": "DISEASE/Psittacosis/CanInfect",
+          "subject": "Psittacosis",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Lungs."
+        },
+        {
+          "id": "DISEASE/Hib disease/Discovered",
+          "subject": "Hib disease",
+          "label": "Discovered",
+          "text": "Named Haemophilus influenzae because in 1892 it was wrongly thought to cause the flu."
+        },
+        {
+          "id": "DISEASE/Hib disease/Causes",
+          "subject": "Hib disease",
+          "label": "Causes",
+          "text": "Meningitis, pneumonia, and a swollen epiglottis that can block a young child's airway."
+        },
+        {
+          "id": "DISEASE/Hib disease/Found",
+          "subject": "Hib disease",
+          "label": "Found",
+          "text": "Everywhere; spread by coughs and sneezes, mostly to children under five."
+        },
+        {
+          "id": "DISEASE/Hib disease/Prevent",
+          "subject": "Hib disease",
+          "label": "Prevent",
+          "text": "The Hib vaccine for babies, which has made it rare where it is used. In India it is part of the pentavalent vaccine."
+        },
+        {
+          "id": "DISEASE/Hib disease/Treat",
+          "subject": "Hib disease",
+          "label": "Treat",
+          "text": "Antibiotics, in hospital."
+        },
+        {
+          "id": "DISEASE/Hib disease/Fact",
+          "subject": "Hib disease",
+          "label": "Card fact",
+          "text": "Its name is a mistake that stuck: the flu is caused by a virus, found in 1933."
+        },
+        {
+          "id": "DISEASE/Hib disease/CanInfect",
+          "subject": "Hib disease",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Brain, Lungs."
+        },
+        {
+          "id": "DISEASE/Valley fever/Discovered",
+          "subject": "Valley fever",
+          "label": "Discovered",
+          "text": "Coccidioides, a fungus of desert soil, named after the San Joaquin Valley in California, where it was common."
+        },
+        {
+          "id": "DISEASE/Valley fever/Causes",
+          "subject": "Valley fever",
+          "label": "Causes",
+          "text": "Most people have a cough like the flu; a few get a long lung illness, or it spreads to the skin, bones or brain."
+        },
+        {
+          "id": "DISEASE/Valley fever/Found",
+          "subject": "Valley fever",
+          "label": "Found",
+          "text": "Dry soils of the south-western United States, Mexico and parts of Central and South America; from breathing in dust."
+        },
+        {
+          "id": "DISEASE/Valley fever/Prevent",
+          "subject": "Valley fever",
+          "label": "Prevent",
+          "text": "Stay indoors in dust storms, and wet the soil before digging."
+        },
+        {
+          "id": "DISEASE/Valley fever/Treat",
+          "subject": "Valley fever",
+          "label": "Treat",
+          "text": "Most get better alone; antifungal medicines such as fluconazole for the rest."
+        },
+        {
+          "id": "DISEASE/Valley fever/CanInfect",
+          "subject": "Valley fever",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Lungs."
+        },
+        {
+          "id": "DISEASE/Blastomycosis/Discovered",
+          "subject": "Blastomycosis",
+          "label": "Discovered",
+          "text": "A fungus of damp soil and rotting wood, described by Thomas Gilchrist in 1894."
+        },
+        {
+          "id": "DISEASE/Blastomycosis/Causes",
+          "subject": "Blastomycosis",
+          "label": "Causes",
+          "text": "A cough and fever like pneumonia; it can spread to the skin, where it makes crusted sores."
+        },
+        {
+          "id": "DISEASE/Blastomycosis/Found",
+          "subject": "Blastomycosis",
+          "label": "Found",
+          "text": "Near the Great Lakes and the Mississippi and Ohio rivers of North America; from breathing in spores from soil."
+        },
+        {
+          "id": "DISEASE/Blastomycosis/Prevent",
+          "subject": "Blastomycosis",
+          "label": "Prevent",
+          "text": "No simple way to avoid it where it lives; know the signs."
+        },
+        {
+          "id": "DISEASE/Blastomycosis/Treat",
+          "subject": "Blastomycosis",
+          "label": "Treat",
+          "text": "Antifungal medicines such as itraconazole."
+        },
+        {
+          "id": "DISEASE/Blastomycosis/CanInfect",
+          "subject": "Blastomycosis",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Lungs, Skin."
+        },
+        {
+          "id": "DISEASE/Enterovirus D68/Discovered",
+          "subject": "Enterovirus D68",
+          "label": "Discovered",
+          "text": "First found in California in 1962; a large outbreak in 2014 put many children in hospital."
+        },
+        {
+          "id": "DISEASE/Enterovirus D68/Causes",
+          "subject": "Enterovirus D68",
+          "label": "Causes",
+          "text": "A cold that can turn into wheezing and trouble breathing, worst in children with asthma. Rarely, a sudden weakness of an arm or a leg."
+        },
+        {
+          "id": "DISEASE/Enterovirus D68/Found",
+          "subject": "Enterovirus D68",
+          "label": "Found",
+          "text": "Everywhere; spread by coughs and sneezes, mostly in late summer and autumn."
+        },
+        {
+          "id": "DISEASE/Enterovirus D68/Prevent",
+          "subject": "Enterovirus D68",
+          "label": "Prevent",
+          "text": "Wash hands, cover coughs, and keep sick children home."
+        },
+        {
+          "id": "DISEASE/Enterovirus D68/Treat",
+          "subject": "Enterovirus D68",
+          "label": "Treat",
+          "text": "Care for the breathing; no drug kills the virus."
+        },
+        {
+          "id": "DISEASE/Enterovirus D68/CanInfect",
+          "subject": "Enterovirus D68",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Lungs, Brain."
+        },
+        {
+          "id": "DISEASE/Scarlet fever/Discovered",
+          "subject": "Scarlet fever",
+          "label": "Discovered",
+          "text": "Caused by the same Streptococcus bacteria as strep throat, making a toxin that gives the rash."
+        },
+        {
+          "id": "DISEASE/Scarlet fever/Causes",
+          "subject": "Scarlet fever",
+          "label": "Causes",
+          "text": "A sore throat, fever, a red rash that feels like sandpaper, and a bright red tongue."
+        },
+        {
+          "id": "DISEASE/Scarlet fever/Found",
+          "subject": "Scarlet fever",
+          "label": "Found",
+          "text": "Everywhere, mostly in children aged 5 to 15; spread by coughs, sneezes and shared cups."
+        },
+        {
+          "id": "DISEASE/Scarlet fever/Prevent",
+          "subject": "Scarlet fever",
+          "label": "Prevent",
+          "text": "Wash hands and do not share cups; children stay home until a day after antibiotics start."
+        },
+        {
+          "id": "DISEASE/Scarlet fever/Treat",
+          "subject": "Scarlet fever",
+          "label": "Treat",
+          "text": "Antibiotics such as penicillin, which also prevent rheumatic fever, which can harm the heart."
+        },
+        {
+          "id": "DISEASE/Scarlet fever/CanInfect",
+          "subject": "Scarlet fever",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Skin, Heart."
+        },
+        {
+          "id": "DISEASE/Glanders/Discovered",
+          "subject": "Glanders",
+          "label": "Discovered",
+          "text": "A disease of horses known since ancient Greece; the bacteria were found in 1882."
+        },
+        {
+          "id": "DISEASE/Glanders/Causes",
+          "subject": "Glanders",
+          "label": "Causes",
+          "text": "Fever and pneumonia, or sores where it got in through the skin; without treatment it is often deadly."
+        },
+        {
+          "id": "DISEASE/Glanders/Found",
+          "subject": "Glanders",
+          "label": "Found",
+          "text": "Gone from most of the world; still in horses, mules and donkeys in parts of Asia, the Middle East, Africa and South America."
+        },
+        {
+          "id": "DISEASE/Glanders/Prevent",
+          "subject": "Glanders",
+          "label": "Prevent",
+          "text": "Testing horses and putting down sick ones; there is no vaccine."
+        },
+        {
+          "id": "DISEASE/Glanders/Treat",
+          "subject": "Glanders",
+          "label": "Treat",
+          "text": "Long courses of antibiotics."
+        },
+        {
+          "id": "DISEASE/Glanders/CanInfect",
+          "subject": "Glanders",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Lungs, Skin."
+        },
+        {
+          "id": "DISEASE/Lymphocytic choriomeningitis/Discovered",
+          "subject": "Lymphocytic choriomeningitis",
+          "label": "Discovered",
+          "text": "One of the first viruses found to cause meningitis, in 1933."
+        },
+        {
+          "id": "DISEASE/Lymphocytic choriomeningitis/Causes",
+          "subject": "Lymphocytic choriomeningitis",
+          "label": "Causes",
+          "text": "An illness like the flu, then for some a swelling of the coverings of the brain. In pregnancy it can harm the baby."
+        },
+        {
+          "id": "DISEASE/Lymphocytic choriomeningitis/Found",
+          "subject": "Lymphocytic choriomeningitis",
+          "label": "Found",
+          "text": "Worldwide; from house mice, by breathing in dust from their droppings or urine."
+        },
+        {
+          "id": "DISEASE/Lymphocytic choriomeningitis/Prevent",
+          "subject": "Lymphocytic choriomeningitis",
+          "label": "Prevent",
+          "text": "Keep mice out of the home, and clean droppings wet, never by sweeping."
+        },
+        {
+          "id": "DISEASE/Lymphocytic choriomeningitis/Treat",
+          "subject": "Lymphocytic choriomeningitis",
+          "label": "Treat",
+          "text": "Hospital care; most people recover."
+        },
+        {
+          "id": "DISEASE/Lymphocytic choriomeningitis/CanInfect",
+          "subject": "Lymphocytic choriomeningitis",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Brain."
+        },
+        {
+          "id": "DISEASE/Roseola/Discovered",
+          "subject": "Roseola",
+          "label": "Discovered",
+          "text": "Caused by human herpesvirus 6, found in 1986; most children have had it by the age of two."
+        },
+        {
+          "id": "DISEASE/Roseola/Causes",
+          "subject": "Roseola",
+          "label": "Causes",
+          "text": "Three days of high fever, then a pink rash as the fever goes. The fever can bring a seizure."
+        },
+        {
+          "id": "DISEASE/Roseola/Found",
+          "subject": "Roseola",
+          "label": "Found",
+          "text": "Everywhere; from the saliva of people who carry the virus without being ill."
+        },
+        {
+          "id": "DISEASE/Roseola/Prevent",
+          "subject": "Roseola",
+          "label": "Prevent",
+          "text": "Wash hands; nearly every child catches it, and it is usually mild."
+        },
+        {
+          "id": "DISEASE/Roseola/Treat",
+          "subject": "Roseola",
+          "label": "Treat",
+          "text": "Rest, drinks and medicine for the fever."
+        },
+        {
+          "id": "DISEASE/Roseola/CanInfect",
+          "subject": "Roseola",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Skin, Brain."
+        },
+        {
+          "id": "DISEASE/Hendra virus/Discovered",
+          "subject": "Hendra virus",
+          "label": "Discovered",
+          "text": "Found in 1994 in Hendra, a suburb of Brisbane, after horses and their trainer died."
+        },
+        {
+          "id": "DISEASE/Hendra virus/Causes",
+          "subject": "Hendra virus",
+          "label": "Causes",
+          "text": "Fever and a cough, then pneumonia or swelling of the brain. More than half the people who have caught it died."
+        },
+        {
+          "id": "DISEASE/Hendra virus/Found",
+          "subject": "Hendra virus",
+          "label": "Found",
+          "text": "Australia; fruit bats pass it to horses, and sick horses to people."
+        },
+        {
+          "id": "DISEASE/Hendra virus/Prevent",
+          "subject": "Hendra virus",
+          "label": "Prevent",
+          "text": "A vaccine for horses, and protective clothing when caring for a sick horse."
+        },
+        {
+          "id": "DISEASE/Hendra virus/Treat",
+          "subject": "Hendra virus",
+          "label": "Treat",
+          "text": "Hospital care; no drug kills the virus."
+        },
+        {
+          "id": "DISEASE/Hendra virus/Fact",
+          "subject": "Hendra virus",
+          "label": "Card fact",
+          "text": "It is a close cousin of the Nipah virus."
+        },
+        {
+          "id": "DISEASE/Hendra virus/CanInfect",
+          "subject": "Hendra virus",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Lungs, Brain."
+        },
+        {
+          "id": "DISEASE/Paracoccidioidomycosis/Discovered",
+          "subject": "Paracoccidioidomycosis",
+          "label": "Discovered",
+          "text": "Described by Adolfo Lutz in Brazil in 1908."
+        },
+        {
+          "id": "DISEASE/Paracoccidioidomycosis/Causes",
+          "subject": "Paracoccidioidomycosis",
+          "label": "Causes",
+          "text": "Slow damage to the lungs, and sores in the mouth and on the skin, often years after the fungus was breathed in."
+        },
+        {
+          "id": "DISEASE/Paracoccidioidomycosis/Found",
+          "subject": "Paracoccidioidomycosis",
+          "label": "Found",
+          "text": "Latin America, most in Brazil; caught by farm workers from breathing in soil dust."
+        },
+        {
+          "id": "DISEASE/Paracoccidioidomycosis/Prevent",
+          "subject": "Paracoccidioidomycosis",
+          "label": "Prevent",
+          "text": "No simple prevention; not smoking lowers the risk of the lung disease."
+        },
+        {
+          "id": "DISEASE/Paracoccidioidomycosis/Treat",
+          "subject": "Paracoccidioidomycosis",
+          "label": "Treat",
+          "text": "Antifungal medicines such as itraconazole, for months."
+        },
+        {
+          "id": "DISEASE/Paracoccidioidomycosis/CanInfect",
+          "subject": "Paracoccidioidomycosis",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Lungs, Skin."
+        },
+        {
+          "id": "DISEASE/Pontiac fever/Discovered",
+          "subject": "Pontiac fever",
+          "label": "Discovered",
+          "text": "Named after Pontiac in Michigan, where in 1968 it made 144 people at a health department ill."
+        },
+        {
+          "id": "DISEASE/Pontiac fever/Causes",
+          "subject": "Pontiac fever",
+          "label": "Causes",
+          "text": "Fever, aches and headache for a few days, with no pneumonia. It is the mild illness of the Legionnaires' bacteria."
+        },
+        {
+          "id": "DISEASE/Pontiac fever/Found",
+          "subject": "Pontiac fever",
+          "label": "Found",
+          "text": "Worldwide; from breathing in fine water droplets from hot tubs, cooling towers and showers."
+        },
+        {
+          "id": "DISEASE/Pontiac fever/Prevent",
+          "subject": "Pontiac fever",
+          "label": "Prevent",
+          "text": "Clean and look after water systems."
+        },
+        {
+          "id": "DISEASE/Pontiac fever/Treat",
+          "subject": "Pontiac fever",
+          "label": "Treat",
+          "text": "It goes by itself in a few days."
+        },
+        {
+          "id": "DISEASE/Pontiac fever/CanInfect",
+          "subject": "Pontiac fever",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Lungs."
+        },
+        {
+          "id": "DISEASE/Adenovirus pneumonia/Discovered",
+          "subject": "Adenovirus pneumonia",
+          "label": "Discovered",
+          "text": "Adenoviruses were found in 1953 in tissue from children's adenoids, which gave them their name."
+        },
+        {
+          "id": "DISEASE/Adenovirus pneumonia/Causes",
+          "subject": "Adenovirus pneumonia",
+          "label": "Causes",
+          "text": "Sore throat, fever and a cough, sometimes red eyes, and in some children a pneumonia."
+        },
+        {
+          "id": "DISEASE/Adenovirus pneumonia/Found",
+          "subject": "Adenovirus pneumonia",
+          "label": "Found",
+          "text": "Everywhere; spread by coughs, by touch, and in swimming pools that are not kept clean."
+        },
+        {
+          "id": "DISEASE/Adenovirus pneumonia/Prevent",
+          "subject": "Adenovirus pneumonia",
+          "label": "Prevent",
+          "text": "Wash hands and keep pools properly cleaned. The United States army vaccinates its recruits."
+        },
+        {
+          "id": "DISEASE/Adenovirus pneumonia/Treat",
+          "subject": "Adenovirus pneumonia",
+          "label": "Treat",
+          "text": "Most get better alone; care for the breathing."
+        },
+        {
+          "id": "DISEASE/Adenovirus pneumonia/CanInfect",
+          "subject": "Adenovirus pneumonia",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Lungs, Eyes."
+        },
+        {
+          "id": "DISEASE/Parechovirus infection/Discovered",
+          "subject": "Parechovirus infection",
+          "label": "Discovered",
+          "text": "Parechoviruses were first found in 1956, and counted as echoviruses until 1999."
+        },
+        {
+          "id": "DISEASE/Parechovirus infection/Causes",
+          "subject": "Parechovirus infection",
+          "label": "Causes",
+          "text": "In babies under three months, fever, fussiness and sometimes swelling of the brain; older children have a cold or no illness."
+        },
+        {
+          "id": "DISEASE/Parechovirus infection/Found",
+          "subject": "Parechovirus infection",
+          "label": "Found",
+          "text": "Everywhere; spread by coughs and from stools, most in summer."
+        },
+        {
+          "id": "DISEASE/Parechovirus infection/Prevent",
+          "subject": "Parechovirus infection",
+          "label": "Prevent",
+          "text": "Wash hands, especially around newborn babies."
+        },
+        {
+          "id": "DISEASE/Parechovirus infection/Treat",
+          "subject": "Parechovirus infection",
+          "label": "Treat",
+          "text": "Hospital care; no drug kills the virus."
+        },
+        {
+          "id": "DISEASE/Parechovirus infection/CanInfect",
+          "subject": "Parechovirus infection",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Brain."
+        },
+        {
+          "id": "DISEASE/Meningococcal septicaemia/Discovered",
+          "subject": "Meningococcal septicaemia",
+          "label": "Discovered",
+          "text": "The same bacterium as meningococcal meningitis, Neisseria meningitidis, found in 1887."
+        },
+        {
+          "id": "DISEASE/Meningococcal septicaemia/Causes",
+          "subject": "Meningococcal septicaemia",
+          "label": "Causes",
+          "text": "The bacteria multiply in the blood: fever, then a rash of dark spots that do not fade when pressed, and shock within hours."
+        },
+        {
+          "id": "DISEASE/Meningococcal septicaemia/Found",
+          "subject": "Meningococcal septicaemia",
+          "label": "Found",
+          "text": "Everywhere, most in the meningitis belt of Africa; spread by close contact with the saliva of people who carry it."
+        },
+        {
+          "id": "DISEASE/Meningococcal septicaemia/Prevent",
+          "subject": "Meningococcal septicaemia",
+          "label": "Prevent",
+          "text": "Meningococcal vaccines, and antibiotics for people who were close to a case."
+        },
+        {
+          "id": "DISEASE/Meningococcal septicaemia/Treat",
+          "subject": "Meningococcal septicaemia",
+          "label": "Treat",
+          "text": "Antibiotics and intensive care at once; every hour counts."
+        },
+        {
+          "id": "DISEASE/Meningococcal septicaemia/CanInfect",
+          "subject": "Meningococcal septicaemia",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Heart, Kidneys, Skin."
+        },
+        {
+          "id": "DISEASE/C. pneumoniae infection/Discovered",
+          "subject": "C. pneumoniae infection",
+          "label": "Discovered",
+          "text": "First taken from a child's eye in Taiwan in 1965, and named as its own kind of bacterium in 1989."
+        },
+        {
+          "id": "DISEASE/C. pneumoniae infection/Causes",
+          "subject": "C. pneumoniae infection",
+          "label": "Causes",
+          "text": "A sore throat, a long dry cough and sometimes a mild pneumonia. It lives inside cells, so many antibiotics miss it."
+        },
+        {
+          "id": "DISEASE/C. pneumoniae infection/Found",
+          "subject": "C. pneumoniae infection",
+          "label": "Found",
+          "text": "Everywhere; spread by coughs. Most adults have had it at some time."
+        },
+        {
+          "id": "DISEASE/C. pneumoniae infection/Prevent",
+          "subject": "C. pneumoniae infection",
+          "label": "Prevent",
+          "text": "Wash hands and cover coughs."
+        },
+        {
+          "id": "DISEASE/C. pneumoniae infection/Treat",
+          "subject": "C. pneumoniae infection",
+          "label": "Treat",
+          "text": "Antibiotics that work inside cells, such as azithromycin or doxycycline."
+        },
+        {
+          "id": "DISEASE/C. pneumoniae infection/CanInfect",
+          "subject": "C. pneumoniae infection",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Lungs."
+        },
+        {
+          "id": "DISEASE/Mpox/Discovered",
+          "subject": "Mpox",
+          "label": "Discovered",
+          "text": "First seen in laboratory monkeys in Denmark in 1958; the first human case was a child in the Democratic Republic of the Congo in 1970."
+        },
+        {
+          "id": "DISEASE/Mpox/Causes",
+          "subject": "Mpox",
+          "label": "Causes",
+          "text": "Fever and swollen lymph nodes, then a rash that turns into firm blisters and scabs."
+        },
+        {
+          "id": "DISEASE/Mpox/Found",
+          "subject": "Mpox",
+          "label": "Found",
+          "text": "Central and West Africa, and since 2022 many other countries; caught by close skin contact and from infected animals."
+        },
+        {
+          "id": "DISEASE/Mpox/Prevent",
+          "subject": "Mpox",
+          "label": "Prevent",
+          "text": "A vaccine first made against smallpox, given to people at high risk."
+        },
+        {
+          "id": "DISEASE/Mpox/Treat",
+          "subject": "Mpox",
+          "label": "Treat",
+          "text": "Most people get better in two to four weeks; antivirals are used for severe cases."
+        },
+        {
+          "id": "DISEASE/Mpox/Fact",
+          "subject": "Mpox",
+          "label": "Card fact",
+          "text": "The WHO renamed it from monkeypox in 2022. Its main animal hosts are thought to be rodents, not monkeys."
+        },
+        {
+          "id": "DISEASE/Mpox/CanInfect",
+          "subject": "Mpox",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Skin."
+        },
+        {
+          "id": "DISEASE/Sporotrichosis/Discovered",
+          "subject": "Sporotrichosis",
+          "label": "Discovered",
+          "text": "Described by Benjamin Schenck in Baltimore in 1898."
+        },
+        {
+          "id": "DISEASE/Sporotrichosis/Causes",
+          "subject": "Sporotrichosis",
+          "label": "Causes",
+          "text": "A painless bump where a thorn or splinter went in, then a line of sores up the arm."
+        },
+        {
+          "id": "DISEASE/Sporotrichosis/Found",
+          "subject": "Sporotrichosis",
+          "label": "Found",
+          "text": "Worldwide in soil and plants, so it is called rose gardener's disease. In Brazil infected cats spread it by scratches."
+        },
+        {
+          "id": "DISEASE/Sporotrichosis/Prevent",
+          "subject": "Sporotrichosis",
+          "label": "Prevent",
+          "text": "Wear gloves when gardening with roses, moss or hay."
+        },
+        {
+          "id": "DISEASE/Sporotrichosis/Treat",
+          "subject": "Sporotrichosis",
+          "label": "Treat",
+          "text": "The antifungal itraconazole, for months."
+        },
+        {
+          "id": "DISEASE/Sporotrichosis/CanInfect",
+          "subject": "Sporotrichosis",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Skin."
+        },
+        {
+          "id": "DISEASE/Chromoblastomycosis/Discovered",
+          "subject": "Chromoblastomycosis",
+          "label": "Discovered",
+          "text": "First described in Brazil by Alexandre Pedroso in 1911."
+        },
+        {
+          "id": "DISEASE/Chromoblastomycosis/Causes",
+          "subject": "Chromoblastomycosis",
+          "label": "Causes",
+          "text": "Slow, warty, crusted growths on the feet or legs that spread over years."
+        },
+        {
+          "id": "DISEASE/Chromoblastomycosis/Found",
+          "subject": "Chromoblastomycosis",
+          "label": "Found",
+          "text": "Tropical countries, India included; fungi in soil and wood enter through small cuts, mostly in barefoot farm workers."
+        },
+        {
+          "id": "DISEASE/Chromoblastomycosis/Prevent",
+          "subject": "Chromoblastomycosis",
+          "label": "Prevent",
+          "text": "Wear shoes and protect the skin when working outdoors."
+        },
+        {
+          "id": "DISEASE/Chromoblastomycosis/Treat",
+          "subject": "Chromoblastomycosis",
+          "label": "Treat",
+          "text": "Antifungals such as itraconazole for a long time; small patches are cut out or frozen."
+        },
+        {
+          "id": "DISEASE/Chromoblastomycosis/CanInfect",
+          "subject": "Chromoblastomycosis",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Skin."
+        },
+        {
+          "id": "DISEASE/Yaws/Discovered",
+          "subject": "Yaws",
+          "label": "Discovered",
+          "text": "Caused by a close cousin of the bacterium of syphilis, Treponema pallidum pertenue."
+        },
+        {
+          "id": "DISEASE/Yaws/Causes",
+          "subject": "Yaws",
+          "label": "Causes",
+          "text": "Sores on the skin and later damage to bones, mostly in children."
+        },
+        {
+          "id": "DISEASE/Yaws/Found",
+          "subject": "Yaws",
+          "label": "Found",
+          "text": "Warm, humid places in Africa, Asia and the Pacific; spread when skin touches an open sore."
+        },
+        {
+          "id": "DISEASE/Yaws/Prevent",
+          "subject": "Yaws",
+          "label": "Prevent",
+          "text": "Treating whole communities with one dose of an antibiotic, and washing with soap and water."
+        },
+        {
+          "id": "DISEASE/Yaws/Treat",
+          "subject": "Yaws",
+          "label": "Treat",
+          "text": "A single dose of the antibiotic azithromycin."
+        },
+        {
+          "id": "DISEASE/Yaws/Fact",
+          "subject": "Yaws",
+          "label": "Card fact",
+          "text": "In 2016 India became the first country the WHO declared free of yaws."
+        },
+        {
+          "id": "DISEASE/Yaws/CanInfect",
+          "subject": "Yaws",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Skin, Bones and joints."
+        },
+        {
+          "id": "DISEASE/Buruli ulcer/Discovered",
+          "subject": "Buruli ulcer",
+          "label": "Discovered",
+          "text": "First described in Australia in 1948, and named after Buruli in Uganda, where many cases were seen in the 1960s."
+        },
+        {
+          "id": "DISEASE/Buruli ulcer/Causes",
+          "subject": "Buruli ulcer",
+          "label": "Causes",
+          "text": "A painless lump that becomes a large, deep ulcer, because the bacteria release a toxin that kills skin."
+        },
+        {
+          "id": "DISEASE/Buruli ulcer/Found",
+          "subject": "Buruli ulcer",
+          "label": "Found",
+          "text": "West and Central Africa and Australia, near wetlands; how it is caught is not fully known."
+        },
+        {
+          "id": "DISEASE/Buruli ulcer/Prevent",
+          "subject": "Buruli ulcer",
+          "label": "Prevent",
+          "text": "There is no vaccine; finding and treating it early stops the damage."
+        },
+        {
+          "id": "DISEASE/Buruli ulcer/Treat",
+          "subject": "Buruli ulcer",
+          "label": "Treat",
+          "text": "Eight weeks of antibiotics such as rifampicin and clarithromycin."
+        },
+        {
+          "id": "DISEASE/Buruli ulcer/CanInfect",
+          "subject": "Buruli ulcer",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Skin."
+        },
+        {
+          "id": "DISEASE/Erysipelas/Discovered",
+          "subject": "Erysipelas",
+          "label": "Discovered",
+          "text": "Known since ancient times; Hippocrates wrote about it."
+        },
+        {
+          "id": "DISEASE/Erysipelas/Causes",
+          "subject": "Erysipelas",
+          "label": "Causes",
+          "text": "A bright red, raised, hot patch of skin with a sharp edge, often on a leg or the face, with fever."
+        },
+        {
+          "id": "DISEASE/Erysipelas/Found",
+          "subject": "Erysipelas",
+          "label": "Found",
+          "text": "Everywhere; streptococcus bacteria enter through small breaks in the skin."
+        },
+        {
+          "id": "DISEASE/Erysipelas/Prevent",
+          "subject": "Erysipelas",
+          "label": "Prevent",
+          "text": "Look after cuts and cracked skin, and treat athlete's foot."
+        },
+        {
+          "id": "DISEASE/Erysipelas/Treat",
+          "subject": "Erysipelas",
+          "label": "Treat",
+          "text": "Antibiotics such as penicillin."
+        },
+        {
+          "id": "DISEASE/Erysipelas/CanInfect",
+          "subject": "Erysipelas",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Skin."
+        },
+        {
+          "id": "DISEASE/Necrotising fasciitis/Discovered",
+          "subject": "Necrotising fasciitis",
+          "label": "Discovered",
+          "text": "Described in soldiers in the American Civil War, and given its name in 1952."
+        },
+        {
+          "id": "DISEASE/Necrotising fasciitis/Causes",
+          "subject": "Necrotising fasciitis",
+          "label": "Causes",
+          "text": "Pain far worse than the wound looks, then tissue under the skin dies fast, and shock follows."
+        },
+        {
+          "id": "DISEASE/Necrotising fasciitis/Found",
+          "subject": "Necrotising fasciitis",
+          "label": "Found",
+          "text": "Everywhere but rare; streptococcus and other bacteria enter through a wound."
+        },
+        {
+          "id": "DISEASE/Necrotising fasciitis/Prevent",
+          "subject": "Necrotising fasciitis",
+          "label": "Prevent",
+          "text": "Clean and cover wounds, and see a doctor quickly for pain that keeps getting worse."
+        },
+        {
+          "id": "DISEASE/Necrotising fasciitis/Treat",
+          "subject": "Necrotising fasciitis",
+          "label": "Treat",
+          "text": "Emergency surgery to remove dead tissue, with antibiotics; every hour counts."
+        },
+        {
+          "id": "DISEASE/Necrotising fasciitis/CanInfect",
+          "subject": "Necrotising fasciitis",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Skin, Heart."
+        },
+        {
+          "id": "DISEASE/Staphylococcal scalded skin syndrome/Discovered",
+          "subject": "Staphylococcal scalded skin syndrome",
+          "label": "Discovered",
+          "text": "Described in babies by the doctor Gottfried Ritter von Rittershain in Prague in 1878."
+        },
+        {
+          "id": "DISEASE/Staphylococcal scalded skin syndrome/Causes",
+          "subject": "Staphylococcal scalded skin syndrome",
+          "label": "Causes",
+          "text": "Fever, then the skin turns red and its top layer peels off in sheets, as if scalded, because of a bacterial toxin."
+        },
+        {
+          "id": "DISEASE/Staphylococcal scalded skin syndrome/Found",
+          "subject": "Staphylococcal scalded skin syndrome",
+          "label": "Found",
+          "text": "Everywhere, mostly in babies and young children; caused by Staphylococcus aureus."
+        },
+        {
+          "id": "DISEASE/Staphylococcal scalded skin syndrome/Prevent",
+          "subject": "Staphylococcal scalded skin syndrome",
+          "label": "Prevent",
+          "text": "Hand washing in nurseries, and treating skin infections early."
+        },
+        {
+          "id": "DISEASE/Staphylococcal scalded skin syndrome/Treat",
+          "subject": "Staphylococcal scalded skin syndrome",
+          "label": "Treat",
+          "text": "Antibiotics in hospital and care like that for a burn; the skin heals without scars."
+        },
+        {
+          "id": "DISEASE/Staphylococcal scalded skin syndrome/CanInfect",
+          "subject": "Staphylococcal scalded skin syndrome",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Skin."
+        },
+        {
+          "id": "DISEASE/Orf/Discovered",
+          "subject": "Orf",
+          "label": "Discovered",
+          "text": "A disease of sheep and goats known for centuries; its virus is a poxvirus."
+        },
+        {
+          "id": "DISEASE/Orf/Causes",
+          "subject": "Orf",
+          "label": "Causes",
+          "text": "A firm, sometimes painful lump on a finger or hand that heals by itself."
+        },
+        {
+          "id": "DISEASE/Orf/Found",
+          "subject": "Orf",
+          "label": "Found",
+          "text": "Wherever sheep and goats are kept; caught by touching the sores on their mouths."
+        },
+        {
+          "id": "DISEASE/Orf/Prevent",
+          "subject": "Orf",
+          "label": "Prevent",
+          "text": "Wear gloves when handling lambs, kids and the mouths of sheep and goats."
+        },
+        {
+          "id": "DISEASE/Orf/Treat",
+          "subject": "Orf",
+          "label": "Treat",
+          "text": "It heals by itself in about six weeks."
+        },
+        {
+          "id": "DISEASE/Orf/CanInfect",
+          "subject": "Orf",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Skin."
+        },
+        {
+          "id": "DISEASE/Common warts/Discovered",
+          "subject": "Common warts",
+          "label": "Discovered",
+          "text": "Caused by human papillomaviruses; in 1907 Giuseppe Ciuffo showed warts were passed on by something smaller than bacteria."
+        },
+        {
+          "id": "DISEASE/Common warts/Causes",
+          "subject": "Common warts",
+          "label": "Causes",
+          "text": "Small, rough, harmless bumps on the skin, often on hands and feet."
+        },
+        {
+          "id": "DISEASE/Common warts/Found",
+          "subject": "Common warts",
+          "label": "Found",
+          "text": "Everywhere; caught by touch, and from wet floors around pools."
+        },
+        {
+          "id": "DISEASE/Common warts/Prevent",
+          "subject": "Common warts",
+          "label": "Prevent",
+          "text": "Do not share towels, and wear sandals in shared showers."
+        },
+        {
+          "id": "DISEASE/Common warts/Treat",
+          "subject": "Common warts",
+          "label": "Treat",
+          "text": "Many go away by themselves; others are frozen or treated with salicylic acid."
+        },
+        {
+          "id": "DISEASE/Common warts/CanInfect",
+          "subject": "Common warts",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Skin."
+        },
+        {
+          "id": "DISEASE/Herpetic whitlow/Discovered",
+          "subject": "Herpetic whitlow",
+          "label": "Discovered",
+          "text": "Caused by the herpes simplex virus, the same virus as cold sores."
+        },
+        {
+          "id": "DISEASE/Herpetic whitlow/Causes",
+          "subject": "Herpetic whitlow",
+          "label": "Causes",
+          "text": "A painful, swollen fingertip with small blisters."
+        },
+        {
+          "id": "DISEASE/Herpetic whitlow/Found",
+          "subject": "Herpetic whitlow",
+          "label": "Found",
+          "text": "Everywhere; caught when a finger touches a cold sore, so it is seen in children who suck their fingers and in health workers."
+        },
+        {
+          "id": "DISEASE/Herpetic whitlow/Prevent",
+          "subject": "Herpetic whitlow",
+          "label": "Prevent",
+          "text": "Do not touch cold sores, and wear gloves when caring for patients."
+        },
+        {
+          "id": "DISEASE/Herpetic whitlow/Treat",
+          "subject": "Herpetic whitlow",
+          "label": "Treat",
+          "text": "It heals by itself in two to three weeks; antivirals such as aciclovir help if given early. It must not be cut open."
+        },
+        {
+          "id": "DISEASE/Herpetic whitlow/CanInfect",
+          "subject": "Herpetic whitlow",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Skin."
+        },
+        {
+          "id": "DISEASE/Cat-scratch disease/Discovered",
+          "subject": "Cat-scratch disease",
+          "label": "Discovered",
+          "text": "Its bacterium, Bartonella henselae, was identified in the early 1990s."
+        },
+        {
+          "id": "DISEASE/Cat-scratch disease/Causes",
+          "subject": "Cat-scratch disease",
+          "label": "Causes",
+          "text": "A small bump where a cat scratched, then swollen, tender lymph nodes and fever."
+        },
+        {
+          "id": "DISEASE/Cat-scratch disease/Found",
+          "subject": "Cat-scratch disease",
+          "label": "Found",
+          "text": "Everywhere; kittens carry the bacteria, and fleas spread them between cats."
+        },
+        {
+          "id": "DISEASE/Cat-scratch disease/Prevent",
+          "subject": "Cat-scratch disease",
+          "label": "Prevent",
+          "text": "Wash scratches and bites, keep cats free of fleas, and do not let cats lick open wounds."
+        },
+        {
+          "id": "DISEASE/Cat-scratch disease/Treat",
+          "subject": "Cat-scratch disease",
+          "label": "Treat",
+          "text": "Most people get better by themselves; antibiotics such as azithromycin help."
+        },
+        {
+          "id": "DISEASE/Cat-scratch disease/CanInfect",
+          "subject": "Cat-scratch disease",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Skin."
+        },
+        {
+          "id": "DISEASE/Rat-bite fever/Discovered",
+          "subject": "Rat-bite fever",
+          "label": "Discovered",
+          "text": "Two bacteria cause it: Streptobacillus moniliformis, and Spirillum minus, whose form is called sodoku in Japan."
+        },
+        {
+          "id": "DISEASE/Rat-bite fever/Causes",
+          "subject": "Rat-bite fever",
+          "label": "Causes",
+          "text": "Fever, a rash and painful, swollen joints, a few days after a rat bite or scratch."
+        },
+        {
+          "id": "DISEASE/Rat-bite fever/Found",
+          "subject": "Rat-bite fever",
+          "label": "Found",
+          "text": "Everywhere rats live; also from food or water soiled by rats."
+        },
+        {
+          "id": "DISEASE/Rat-bite fever/Prevent",
+          "subject": "Rat-bite fever",
+          "label": "Prevent",
+          "text": "Keep rats away, wear gloves when handling pet rats, and wash any bite."
+        },
+        {
+          "id": "DISEASE/Rat-bite fever/Treat",
+          "subject": "Rat-bite fever",
+          "label": "Treat",
+          "text": "Antibiotics such as penicillin."
+        },
+        {
+          "id": "DISEASE/Rat-bite fever/CanInfect",
+          "subject": "Rat-bite fever",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Skin, Bones and joints."
+        },
+        {
+          "id": "DISEASE/Erysipeloid/Discovered",
+          "subject": "Erysipeloid",
+          "label": "Discovered",
+          "text": "Its bacterium, Erysipelothrix, was found by Robert Koch in 1876; it also causes a disease of pigs."
+        },
+        {
+          "id": "DISEASE/Erysipeloid/Causes",
+          "subject": "Erysipeloid",
+          "label": "Causes",
+          "text": "A painful, purple-red swelling on a finger or hand that spreads slowly."
+        },
+        {
+          "id": "DISEASE/Erysipeloid/Found",
+          "subject": "Erysipeloid",
+          "label": "Found",
+          "text": "Worldwide; in people who handle fish, meat or poultry, through small cuts."
+        },
+        {
+          "id": "DISEASE/Erysipeloid/Prevent",
+          "subject": "Erysipeloid",
+          "label": "Prevent",
+          "text": "Wear gloves when handling raw fish and meat."
+        },
+        {
+          "id": "DISEASE/Erysipeloid/Treat",
+          "subject": "Erysipeloid",
+          "label": "Treat",
+          "text": "The antibiotic penicillin."
+        },
+        {
+          "id": "DISEASE/Erysipeloid/CanInfect",
+          "subject": "Erysipeloid",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Skin."
+        },
+        {
+          "id": "DISEASE/Fish tank granuloma/Discovered",
+          "subject": "Fish tank granuloma",
+          "label": "Discovered",
+          "text": "Caused by Mycobacterium marinum, first found in dead fish at an aquarium in Philadelphia in 1926."
+        },
+        {
+          "id": "DISEASE/Fish tank granuloma/Causes",
+          "subject": "Fish tank granuloma",
+          "label": "Causes",
+          "text": "A slow bump or sore on a hand or finger, sometimes with more bumps up the arm."
+        },
+        {
+          "id": "DISEASE/Fish tank granuloma/Found",
+          "subject": "Fish tank granuloma",
+          "label": "Found",
+          "text": "Worldwide; from fish tanks, pools and fish, through cuts. It is a cousin of the tuberculosis bacterium."
+        },
+        {
+          "id": "DISEASE/Fish tank granuloma/Prevent",
+          "subject": "Fish tank granuloma",
+          "label": "Prevent",
+          "text": "Wear gloves when cleaning a fish tank."
+        },
+        {
+          "id": "DISEASE/Fish tank granuloma/Treat",
+          "subject": "Fish tank granuloma",
+          "label": "Treat",
+          "text": "Months of antibiotics such as clarithromycin."
+        },
+        {
+          "id": "DISEASE/Fish tank granuloma/CanInfect",
+          "subject": "Fish tank granuloma",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Skin."
+        },
+        {
+          "id": "DISEASE/Cutaneous larva migrans/Discovered",
+          "subject": "Cutaneous larva migrans",
+          "label": "Discovered",
+          "text": "Described in 1874 and called creeping eruption; the larvae of dog and cat hookworms cause it."
+        },
+        {
+          "id": "DISEASE/Cutaneous larva migrans/Causes",
+          "subject": "Cutaneous larva migrans",
+          "label": "Causes",
+          "text": "An itchy, wavy red line that moves a little each day, as a larva wanders under the skin."
+        },
+        {
+          "id": "DISEASE/Cutaneous larva migrans/Found",
+          "subject": "Cutaneous larva migrans",
+          "label": "Found",
+          "text": "Warm sandy beaches and soil where dogs and cats have left their droppings; the larvae enter bare skin."
+        },
+        {
+          "id": "DISEASE/Cutaneous larva migrans/Prevent",
+          "subject": "Cutaneous larva migrans",
+          "label": "Prevent",
+          "text": "Wear shoes on beaches, sit on a towel, and deworm pets."
+        },
+        {
+          "id": "DISEASE/Cutaneous larva migrans/Treat",
+          "subject": "Cutaneous larva migrans",
+          "label": "Treat",
+          "text": "Antiworm medicines such as albendazole or ivermectin."
+        },
+        {
+          "id": "DISEASE/Cutaneous larva migrans/CanInfect",
+          "subject": "Cutaneous larva migrans",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Skin."
+        },
+        {
+          "id": "DISEASE/Hot tub folliculitis/Discovered",
+          "subject": "Hot tub folliculitis",
+          "label": "Discovered",
+          "text": "Linked to the bacterium Pseudomonas aeruginosa in hot tubs in the 1970s."
+        },
+        {
+          "id": "DISEASE/Hot tub folliculitis/Causes",
+          "subject": "Hot tub folliculitis",
+          "label": "Causes",
+          "text": "Itchy red bumps around hairs, mostly where a swimsuit sat, a day or two after a hot tub."
+        },
+        {
+          "id": "DISEASE/Hot tub folliculitis/Found",
+          "subject": "Hot tub folliculitis",
+          "label": "Found",
+          "text": "Everywhere; from hot tubs and pools with too little chlorine."
+        },
+        {
+          "id": "DISEASE/Hot tub folliculitis/Prevent",
+          "subject": "Hot tub folliculitis",
+          "label": "Prevent",
+          "text": "Keep hot tubs clean and properly chlorinated, and shower after using one."
+        },
+        {
+          "id": "DISEASE/Hot tub folliculitis/Treat",
+          "subject": "Hot tub folliculitis",
+          "label": "Treat",
+          "text": "It goes away by itself in a week or two."
+        },
+        {
+          "id": "DISEASE/Hot tub folliculitis/CanInfect",
+          "subject": "Hot tub folliculitis",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Skin."
+        },
+        {
+          "id": "DISEASE/Vibrio wound infection/Discovered",
+          "subject": "Vibrio wound infection",
+          "label": "Discovered",
+          "text": "Its bacterium, Vibrio vulnificus, was named in 1979."
+        },
+        {
+          "id": "DISEASE/Vibrio wound infection/Causes",
+          "subject": "Vibrio wound infection",
+          "label": "Causes",
+          "text": "A wound swells, blisters and darkens fast; the bacteria can enter the blood and cause shock."
+        },
+        {
+          "id": "DISEASE/Vibrio wound infection/Found",
+          "subject": "Vibrio wound infection",
+          "label": "Found",
+          "text": "Warm coastal seawater; through cuts, most dangerous for people with liver disease."
+        },
+        {
+          "id": "DISEASE/Vibrio wound infection/Prevent",
+          "subject": "Vibrio wound infection",
+          "label": "Prevent",
+          "text": "Keep cuts out of warm seawater, and cover them."
+        },
+        {
+          "id": "DISEASE/Vibrio wound infection/Treat",
+          "subject": "Vibrio wound infection",
+          "label": "Treat",
+          "text": "Antibiotics such as doxycycline, and surgery; it can kill within days."
+        },
+        {
+          "id": "DISEASE/Vibrio wound infection/CanInfect",
+          "subject": "Vibrio wound infection",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Skin, Heart."
+        },
+        {
+          "id": "DISEASE/Toxic shock syndrome/Discovered",
+          "subject": "Toxic shock syndrome",
+          "label": "Discovered",
+          "text": "Named in 1978; an outbreak around 1980 was linked to very absorbent tampons."
+        },
+        {
+          "id": "DISEASE/Toxic shock syndrome/Causes",
+          "subject": "Toxic shock syndrome",
+          "label": "Causes",
+          "text": "Sudden high fever, a rash like sunburn and a dangerous fall in blood pressure, caused by a bacterial toxin."
+        },
+        {
+          "id": "DISEASE/Toxic shock syndrome/Found",
+          "subject": "Toxic shock syndrome",
+          "label": "Found",
+          "text": "Everywhere but rare; from Staphylococcus aureus or streptococcus, after a wound, surgery, or a tampon left in too long."
+        },
+        {
+          "id": "DISEASE/Toxic shock syndrome/Prevent",
+          "subject": "Toxic shock syndrome",
+          "label": "Prevent",
+          "text": "Change tampons often, and keep wounds clean."
+        },
+        {
+          "id": "DISEASE/Toxic shock syndrome/Treat",
+          "subject": "Toxic shock syndrome",
+          "label": "Treat",
+          "text": "Hospital care, antibiotics, and removing the source of the infection."
+        },
+        {
+          "id": "DISEASE/Toxic shock syndrome/CanInfect",
+          "subject": "Toxic shock syndrome",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Heart, Kidneys, Skin."
+        },
+        {
+          "id": "DISEASE/Pasteurella bite infection/Discovered",
+          "subject": "Pasteurella bite infection",
+          "label": "Discovered",
+          "text": "Pasteurella is named after Louis Pasteur, who studied chicken cholera, which one kind causes."
+        },
+        {
+          "id": "DISEASE/Pasteurella bite infection/Causes",
+          "subject": "Pasteurella bite infection",
+          "label": "Causes",
+          "text": "Within a day of a dog or cat bite, red, painful swelling; it can spread to joints and bone."
+        },
+        {
+          "id": "DISEASE/Pasteurella bite infection/Found",
+          "subject": "Pasteurella bite infection",
+          "label": "Found",
+          "text": "Everywhere; it lives in the mouths of most cats and many dogs."
+        },
+        {
+          "id": "DISEASE/Pasteurella bite infection/Prevent",
+          "subject": "Pasteurella bite infection",
+          "label": "Prevent",
+          "text": "Wash any bite at once with soap and water and see a doctor, above all for a cat bite."
+        },
+        {
+          "id": "DISEASE/Pasteurella bite infection/Treat",
+          "subject": "Pasteurella bite infection",
+          "label": "Treat",
+          "text": "Antibiotics such as amoxicillin with clavulanate."
+        },
+        {
+          "id": "DISEASE/Pasteurella bite infection/CanInfect",
+          "subject": "Pasteurella bite infection",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Skin, Bones and joints."
+        },
+        {
+          "id": "DISEASE/Lassa fever/Discovered",
+          "subject": "Lassa fever",
+          "label": "Discovered",
+          "text": "First found in 1969 in the town of Lassa in Nigeria, after two missionary nurses died."
+        },
+        {
+          "id": "DISEASE/Lassa fever/Causes",
+          "subject": "Lassa fever",
+          "label": "Causes",
+          "text": "Most people have a mild fever; some bleed, swell and go into shock."
+        },
+        {
+          "id": "DISEASE/Lassa fever/Found",
+          "subject": "Lassa fever",
+          "label": "Found",
+          "text": "West Africa; from food and homes soiled by the urine of multimammate rats, and from sick people's body fluids."
+        },
+        {
+          "id": "DISEASE/Lassa fever/Prevent",
+          "subject": "Lassa fever",
+          "label": "Prevent",
+          "text": "Store food in containers rats cannot get into, and keep homes clean."
+        },
+        {
+          "id": "DISEASE/Lassa fever/Treat",
+          "subject": "Lassa fever",
+          "label": "Treat",
+          "text": "The antiviral ribavirin, given early, and hospital care."
+        },
+        {
+          "id": "DISEASE/Lassa fever/Fact",
+          "subject": "Lassa fever",
+          "label": "Card fact",
+          "text": "About a third of the people who survive it lose some of their hearing."
+        },
+        {
+          "id": "DISEASE/Lassa fever/CanInfect",
+          "subject": "Lassa fever",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Liver, Kidneys."
+        },
+        {
+          "id": "DISEASE/Marburg virus disease/Discovered",
+          "subject": "Marburg virus disease",
+          "label": "Discovered",
+          "text": "Found in 1967 in Marburg, Germany, when laboratory workers fell ill from monkeys brought from Uganda."
+        },
+        {
+          "id": "DISEASE/Marburg virus disease/Causes",
+          "subject": "Marburg virus disease",
+          "label": "Causes",
+          "text": "Sudden fever, then vomiting, diarrhoea and bleeding; half or more of those who get it die."
+        },
+        {
+          "id": "DISEASE/Marburg virus disease/Found",
+          "subject": "Marburg virus disease",
+          "label": "Found",
+          "text": "Africa; from Egyptian fruit bats in caves and mines, and from sick people's body fluids."
+        },
+        {
+          "id": "DISEASE/Marburg virus disease/Prevent",
+          "subject": "Marburg virus disease",
+          "label": "Prevent",
+          "text": "Stay out of bat caves, and isolate patients with careful infection control."
+        },
+        {
+          "id": "DISEASE/Marburg virus disease/Treat",
+          "subject": "Marburg virus disease",
+          "label": "Treat",
+          "text": "Hospital care; no approved medicine kills the virus."
+        },
+        {
+          "id": "DISEASE/Marburg virus disease/Fact",
+          "subject": "Marburg virus disease",
+          "label": "Card fact",
+          "text": "It is a cousin of Ebola."
+        },
+        {
+          "id": "DISEASE/Marburg virus disease/CanInfect",
+          "subject": "Marburg virus disease",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Liver, Spleen."
+        },
+        {
+          "id": "DISEASE/Crimean-Congo haemorrhagic fever/Discovered",
+          "subject": "Crimean-Congo haemorrhagic fever",
+          "label": "Discovered",
+          "text": "Described in Crimea in 1944; the same virus was found in the Congo in 1956."
+        },
+        {
+          "id": "DISEASE/Crimean-Congo haemorrhagic fever/Causes",
+          "subject": "Crimean-Congo haemorrhagic fever",
+          "label": "Causes",
+          "text": "Sudden fever and aches, then bruising and bleeding."
+        },
+        {
+          "id": "DISEASE/Crimean-Congo haemorrhagic fever/Found",
+          "subject": "Crimean-Congo haemorrhagic fever",
+          "label": "Found",
+          "text": "Africa, the Balkans, the Middle East and Asia; from tick bites and from the blood of slaughtered animals."
+        },
+        {
+          "id": "DISEASE/Crimean-Congo haemorrhagic fever/Prevent",
+          "subject": "Crimean-Congo haemorrhagic fever",
+          "label": "Prevent",
+          "text": "Use tick repellent, and wear gloves when slaughtering animals."
+        },
+        {
+          "id": "DISEASE/Crimean-Congo haemorrhagic fever/Treat",
+          "subject": "Crimean-Congo haemorrhagic fever",
+          "label": "Treat",
+          "text": "Hospital care; ribavirin is sometimes used."
+        },
+        {
+          "id": "DISEASE/Crimean-Congo haemorrhagic fever/Fact",
+          "subject": "Crimean-Congo haemorrhagic fever",
+          "label": "Card fact",
+          "text": "In India it was first found in Gujarat in 2011."
+        },
+        {
+          "id": "DISEASE/Crimean-Congo haemorrhagic fever/CanInfect",
+          "subject": "Crimean-Congo haemorrhagic fever",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Liver."
+        },
+        {
+          "id": "DISEASE/Rift Valley fever/Discovered",
+          "subject": "Rift Valley fever",
+          "label": "Discovered",
+          "text": "Found in 1931 in sheep in the Rift Valley of Kenya."
+        },
+        {
+          "id": "DISEASE/Rift Valley fever/Causes",
+          "subject": "Rift Valley fever",
+          "label": "Causes",
+          "text": "Most people have a mild fever; a few get eye damage, swelling of the brain, or bleeding."
+        },
+        {
+          "id": "DISEASE/Rift Valley fever/Found",
+          "subject": "Rift Valley fever",
+          "label": "Found",
+          "text": "Africa and Arabia; from mosquito bites and from the blood of sick livestock."
+        },
+        {
+          "id": "DISEASE/Rift Valley fever/Prevent",
+          "subject": "Rift Valley fever",
+          "label": "Prevent",
+          "text": "Vaccinate livestock, and avoid mosquito bites."
+        },
+        {
+          "id": "DISEASE/Rift Valley fever/Treat",
+          "subject": "Rift Valley fever",
+          "label": "Treat",
+          "text": "Hospital care; no medicine kills the virus."
+        },
+        {
+          "id": "DISEASE/Rift Valley fever/CanInfect",
+          "subject": "Rift Valley fever",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Liver, Eyes, Brain."
+        },
+        {
+          "id": "DISEASE/Haemorrhagic fever with renal syndrome/Discovered",
+          "subject": "Haemorrhagic fever with renal syndrome",
+          "label": "Discovered",
+          "text": "Thousands of soldiers caught it in the Korean War; its virus, Hantaan, was found by Ho Wang Lee in 1976."
+        },
+        {
+          "id": "DISEASE/Haemorrhagic fever with renal syndrome/Causes",
+          "subject": "Haemorrhagic fever with renal syndrome",
+          "label": "Causes",
+          "text": "Fever, then low blood pressure, kidney failure and small bleeds."
+        },
+        {
+          "id": "DISEASE/Haemorrhagic fever with renal syndrome/Found",
+          "subject": "Haemorrhagic fever with renal syndrome",
+          "label": "Found",
+          "text": "East Asia and Europe; from breathing dust from the droppings of field mice."
+        },
+        {
+          "id": "DISEASE/Haemorrhagic fever with renal syndrome/Prevent",
+          "subject": "Haemorrhagic fever with renal syndrome",
+          "label": "Prevent",
+          "text": "Keep rodents out of homes, and wet droppings before cleaning."
+        },
+        {
+          "id": "DISEASE/Haemorrhagic fever with renal syndrome/Treat",
+          "subject": "Haemorrhagic fever with renal syndrome",
+          "label": "Treat",
+          "text": "Hospital care, sometimes dialysis; ribavirin given early helps."
+        },
+        {
+          "id": "DISEASE/Haemorrhagic fever with renal syndrome/CanInfect",
+          "subject": "Haemorrhagic fever with renal syndrome",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Kidneys."
+        },
+        {
+          "id": "DISEASE/Nephropathia epidemica/Discovered",
+          "subject": "Nephropathia epidemica",
+          "label": "Discovered",
+          "text": "A milder form of the same disease, described in Sweden in 1934 and caused by the Puumala virus."
+        },
+        {
+          "id": "DISEASE/Nephropathia epidemica/Causes",
+          "subject": "Nephropathia epidemica",
+          "label": "Causes",
+          "text": "Fever, back pain and a short spell of weak kidneys; most people recover fully."
+        },
+        {
+          "id": "DISEASE/Nephropathia epidemica/Found",
+          "subject": "Nephropathia epidemica",
+          "label": "Found",
+          "text": "Northern and Central Europe; from the droppings of bank voles."
+        },
+        {
+          "id": "DISEASE/Nephropathia epidemica/Prevent",
+          "subject": "Nephropathia epidemica",
+          "label": "Prevent",
+          "text": "Avoid dust from vole droppings in sheds and cabins."
+        },
+        {
+          "id": "DISEASE/Nephropathia epidemica/Treat",
+          "subject": "Nephropathia epidemica",
+          "label": "Treat",
+          "text": "Rest and hospital care; most recover within weeks."
+        },
+        {
+          "id": "DISEASE/Nephropathia epidemica/CanInfect",
+          "subject": "Nephropathia epidemica",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Kidneys."
+        },
+        {
+          "id": "DISEASE/Seoul virus infection/Discovered",
+          "subject": "Seoul virus infection",
+          "label": "Discovered",
+          "text": "Found in rats in Seoul, South Korea, in the early 1980s."
+        },
+        {
+          "id": "DISEASE/Seoul virus infection/Causes",
+          "subject": "Seoul virus infection",
+          "label": "Causes",
+          "text": "Fever, then trouble with the kidneys and liver; milder than Hantaan."
+        },
+        {
+          "id": "DISEASE/Seoul virus infection/Found",
+          "subject": "Seoul virus infection",
+          "label": "Found",
+          "text": "Worldwide, wherever brown rats live, pet rats included."
+        },
+        {
+          "id": "DISEASE/Seoul virus infection/Prevent",
+          "subject": "Seoul virus infection",
+          "label": "Prevent",
+          "text": "Keep rats out of homes, and wash hands after handling pet rats."
+        },
+        {
+          "id": "DISEASE/Seoul virus infection/Treat",
+          "subject": "Seoul virus infection",
+          "label": "Treat",
+          "text": "Hospital care."
+        },
+        {
+          "id": "DISEASE/Seoul virus infection/CanInfect",
+          "subject": "Seoul virus infection",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Kidneys, Liver."
+        },
+        {
+          "id": "DISEASE/Omsk haemorrhagic fever/Discovered",
+          "subject": "Omsk haemorrhagic fever",
+          "label": "Discovered",
+          "text": "Described in Omsk, in Siberia, in the 1940s."
+        },
+        {
+          "id": "DISEASE/Omsk haemorrhagic fever/Causes",
+          "subject": "Omsk haemorrhagic fever",
+          "label": "Causes",
+          "text": "Fever and bleeding, sometimes with lung trouble, and in some a second phase that affects the brain."
+        },
+        {
+          "id": "DISEASE/Omsk haemorrhagic fever/Found",
+          "subject": "Omsk haemorrhagic fever",
+          "label": "Found",
+          "text": "Western Siberia; from tick bites and from muskrats."
+        },
+        {
+          "id": "DISEASE/Omsk haemorrhagic fever/Prevent",
+          "subject": "Omsk haemorrhagic fever",
+          "label": "Prevent",
+          "text": "Avoid tick bites, and wear gloves when handling muskrats."
+        },
+        {
+          "id": "DISEASE/Omsk haemorrhagic fever/Treat",
+          "subject": "Omsk haemorrhagic fever",
+          "label": "Treat",
+          "text": "Hospital care."
+        },
+        {
+          "id": "DISEASE/Omsk haemorrhagic fever/CanInfect",
+          "subject": "Omsk haemorrhagic fever",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Lungs, Brain."
+        },
+        {
+          "id": "DISEASE/Alkhurma haemorrhagic fever/Discovered",
+          "subject": "Alkhurma haemorrhagic fever",
+          "label": "Discovered",
+          "text": "Found in Saudi Arabia in 1995; it is a close cousin of Kyasanur forest disease."
+        },
+        {
+          "id": "DISEASE/Alkhurma haemorrhagic fever/Causes",
+          "subject": "Alkhurma haemorrhagic fever",
+          "label": "Causes",
+          "text": "Fever, then bleeding, and in some swelling of the brain."
+        },
+        {
+          "id": "DISEASE/Alkhurma haemorrhagic fever/Found",
+          "subject": "Alkhurma haemorrhagic fever",
+          "label": "Found",
+          "text": "Saudi Arabia and Egypt; from tick bites, the blood of sheep and goats, and raw camel milk."
+        },
+        {
+          "id": "DISEASE/Alkhurma haemorrhagic fever/Prevent",
+          "subject": "Alkhurma haemorrhagic fever",
+          "label": "Prevent",
+          "text": "Avoid ticks, wear gloves with livestock, and drink only boiled milk."
+        },
+        {
+          "id": "DISEASE/Alkhurma haemorrhagic fever/Treat",
+          "subject": "Alkhurma haemorrhagic fever",
+          "label": "Treat",
+          "text": "Hospital care."
+        },
+        {
+          "id": "DISEASE/Alkhurma haemorrhagic fever/CanInfect",
+          "subject": "Alkhurma haemorrhagic fever",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Liver, Brain."
+        },
+        {
+          "id": "DISEASE/Argentine haemorrhagic fever/Discovered",
+          "subject": "Argentine haemorrhagic fever",
+          "label": "Discovered",
+          "text": "Described among farm workers in Argentina in 1955; its virus, Junín, was found in 1958."
+        },
+        {
+          "id": "DISEASE/Argentine haemorrhagic fever/Causes",
+          "subject": "Argentine haemorrhagic fever",
+          "label": "Causes",
+          "text": "Fever and aches, then bleeding and trouble with the nerves."
+        },
+        {
+          "id": "DISEASE/Argentine haemorrhagic fever/Found",
+          "subject": "Argentine haemorrhagic fever",
+          "label": "Found",
+          "text": "The farmland of Argentina; from breathing dust from the droppings of field mice."
+        },
+        {
+          "id": "DISEASE/Argentine haemorrhagic fever/Prevent",
+          "subject": "Argentine haemorrhagic fever",
+          "label": "Prevent",
+          "text": "A vaccine given to farm workers in Argentina."
+        },
+        {
+          "id": "DISEASE/Argentine haemorrhagic fever/Treat",
+          "subject": "Argentine haemorrhagic fever",
+          "label": "Treat",
+          "text": "Plasma from people who have recovered, given early."
+        },
+        {
+          "id": "DISEASE/Argentine haemorrhagic fever/CanInfect",
+          "subject": "Argentine haemorrhagic fever",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Liver, Brain."
+        },
+        {
+          "id": "DISEASE/Bolivian haemorrhagic fever/Discovered",
+          "subject": "Bolivian haemorrhagic fever",
+          "label": "Discovered",
+          "text": "Broke out in Bolivia in 1962; its virus is called Machupo."
+        },
+        {
+          "id": "DISEASE/Bolivian haemorrhagic fever/Causes",
+          "subject": "Bolivian haemorrhagic fever",
+          "label": "Causes",
+          "text": "Fever, then bleeding, shaking and shock."
+        },
+        {
+          "id": "DISEASE/Bolivian haemorrhagic fever/Found",
+          "subject": "Bolivian haemorrhagic fever",
+          "label": "Found",
+          "text": "Bolivia; from the droppings of a wild mouse, the large vesper mouse."
+        },
+        {
+          "id": "DISEASE/Bolivian haemorrhagic fever/Prevent",
+          "subject": "Bolivian haemorrhagic fever",
+          "label": "Prevent",
+          "text": "Trapping the mice in towns ended the first big outbreaks."
+        },
+        {
+          "id": "DISEASE/Bolivian haemorrhagic fever/Treat",
+          "subject": "Bolivian haemorrhagic fever",
+          "label": "Treat",
+          "text": "Hospital care; ribavirin may help."
+        },
+        {
+          "id": "DISEASE/Bolivian haemorrhagic fever/CanInfect",
+          "subject": "Bolivian haemorrhagic fever",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Liver, Brain."
+        },
+        {
+          "id": "DISEASE/Venezuelan haemorrhagic fever/Discovered",
+          "subject": "Venezuelan haemorrhagic fever",
+          "label": "Discovered",
+          "text": "First seen in Venezuela in 1989; its virus is called Guanarito."
+        },
+        {
+          "id": "DISEASE/Venezuelan haemorrhagic fever/Causes",
+          "subject": "Venezuelan haemorrhagic fever",
+          "label": "Causes",
+          "text": "Fever and a sore throat, then bleeding."
+        },
+        {
+          "id": "DISEASE/Venezuelan haemorrhagic fever/Found",
+          "subject": "Venezuelan haemorrhagic fever",
+          "label": "Found",
+          "text": "Venezuela; from the droppings of cane mice."
+        },
+        {
+          "id": "DISEASE/Venezuelan haemorrhagic fever/Prevent",
+          "subject": "Venezuelan haemorrhagic fever",
+          "label": "Prevent",
+          "text": "Keep rodents away from homes and stored grain."
+        },
+        {
+          "id": "DISEASE/Venezuelan haemorrhagic fever/Treat",
+          "subject": "Venezuelan haemorrhagic fever",
+          "label": "Treat",
+          "text": "Hospital care; ribavirin may help."
+        },
+        {
+          "id": "DISEASE/Venezuelan haemorrhagic fever/CanInfect",
+          "subject": "Venezuelan haemorrhagic fever",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Liver."
+        },
+        {
+          "id": "DISEASE/Brazilian haemorrhagic fever/Discovered",
+          "subject": "Brazilian haemorrhagic fever",
+          "label": "Discovered",
+          "text": "Its virus, Sabiá, was found in 1990 after a woman near São Paulo died; only a few cases are known."
+        },
+        {
+          "id": "DISEASE/Brazilian haemorrhagic fever/Causes",
+          "subject": "Brazilian haemorrhagic fever",
+          "label": "Causes",
+          "text": "Fever, then damage to the liver and bleeding."
+        },
+        {
+          "id": "DISEASE/Brazilian haemorrhagic fever/Found",
+          "subject": "Brazilian haemorrhagic fever",
+          "label": "Found",
+          "text": "Brazil; the rodent that carries it is not known. Two laboratory workers have also caught it."
+        },
+        {
+          "id": "DISEASE/Brazilian haemorrhagic fever/Prevent",
+          "subject": "Brazilian haemorrhagic fever",
+          "label": "Prevent",
+          "text": "Strict safety in laboratories."
+        },
+        {
+          "id": "DISEASE/Brazilian haemorrhagic fever/Treat",
+          "subject": "Brazilian haemorrhagic fever",
+          "label": "Treat",
+          "text": "Hospital care; ribavirin may help."
+        },
+        {
+          "id": "DISEASE/Brazilian haemorrhagic fever/CanInfect",
+          "subject": "Brazilian haemorrhagic fever",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Liver."
+        },
+        {
+          "id": "DISEASE/Chapare haemorrhagic fever/Discovered",
+          "subject": "Chapare haemorrhagic fever",
+          "label": "Discovered",
+          "text": "First found in 2003 in the Chapare region of Bolivia; in 2019 it spread from patients to health workers."
+        },
+        {
+          "id": "DISEASE/Chapare haemorrhagic fever/Causes",
+          "subject": "Chapare haemorrhagic fever",
+          "label": "Causes",
+          "text": "Fever and aches, then bleeding and sometimes trouble with the brain."
+        },
+        {
+          "id": "DISEASE/Chapare haemorrhagic fever/Found",
+          "subject": "Chapare haemorrhagic fever",
+          "label": "Found",
+          "text": "Bolivia; from rodents, and from the body fluids of patients."
+        },
+        {
+          "id": "DISEASE/Chapare haemorrhagic fever/Prevent",
+          "subject": "Chapare haemorrhagic fever",
+          "label": "Prevent",
+          "text": "Careful infection control in hospitals."
+        },
+        {
+          "id": "DISEASE/Chapare haemorrhagic fever/Treat",
+          "subject": "Chapare haemorrhagic fever",
+          "label": "Treat",
+          "text": "Hospital care."
+        },
+        {
+          "id": "DISEASE/Chapare haemorrhagic fever/CanInfect",
+          "subject": "Chapare haemorrhagic fever",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Liver, Brain."
+        },
+        {
+          "id": "DISEASE/Lujo haemorrhagic fever/Discovered",
+          "subject": "Lujo haemorrhagic fever",
+          "label": "Discovered",
+          "text": "Found in 2008, when a patient from Lusaka in Zambia was flown to Johannesburg and health workers caught it; its name joins the two cities."
+        },
+        {
+          "id": "DISEASE/Lujo haemorrhagic fever/Causes",
+          "subject": "Lujo haemorrhagic fever",
+          "label": "Causes",
+          "text": "Fever and a rash, then bleeding and shock; four of the five people known to have had it died."
+        },
+        {
+          "id": "DISEASE/Lujo haemorrhagic fever/Found",
+          "subject": "Lujo haemorrhagic fever",
+          "label": "Found",
+          "text": "Zambia; spread in hospital through body fluids. Its animal host is not known."
+        },
+        {
+          "id": "DISEASE/Lujo haemorrhagic fever/Prevent",
+          "subject": "Lujo haemorrhagic fever",
+          "label": "Prevent",
+          "text": "Careful infection control in hospitals."
+        },
+        {
+          "id": "DISEASE/Lujo haemorrhagic fever/Treat",
+          "subject": "Lujo haemorrhagic fever",
+          "label": "Treat",
+          "text": "Hospital care; the one survivor was given ribavirin."
+        },
+        {
+          "id": "DISEASE/Lujo haemorrhagic fever/CanInfect",
+          "subject": "Lujo haemorrhagic fever",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Liver."
+        },
+        {
+          "id": "DISEASE/Severe fever with thrombocytopenia syndrome/Discovered",
+          "subject": "Severe fever with thrombocytopenia syndrome",
+          "label": "Discovered",
+          "text": "Found in China in 2009."
+        },
+        {
+          "id": "DISEASE/Severe fever with thrombocytopenia syndrome/Causes",
+          "subject": "Severe fever with thrombocytopenia syndrome",
+          "label": "Causes",
+          "text": "Fever, vomiting, and too few platelets, the cells that stop bleeding."
+        },
+        {
+          "id": "DISEASE/Severe fever with thrombocytopenia syndrome/Found",
+          "subject": "Severe fever with thrombocytopenia syndrome",
+          "label": "Found",
+          "text": "China, Korea and Japan; from tick bites, and sometimes from the blood of patients."
+        },
+        {
+          "id": "DISEASE/Severe fever with thrombocytopenia syndrome/Prevent",
+          "subject": "Severe fever with thrombocytopenia syndrome",
+          "label": "Prevent",
+          "text": "Avoid tick bites."
+        },
+        {
+          "id": "DISEASE/Severe fever with thrombocytopenia syndrome/Treat",
+          "subject": "Severe fever with thrombocytopenia syndrome",
+          "label": "Treat",
+          "text": "Hospital care."
+        },
+        {
+          "id": "DISEASE/Severe fever with thrombocytopenia syndrome/CanInfect",
+          "subject": "Severe fever with thrombocytopenia syndrome",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Bone Marrow, Liver."
+        },
+        {
+          "id": "DISEASE/Sudan virus disease/Discovered",
+          "subject": "Sudan virus disease",
+          "label": "Discovered",
+          "text": "First seen in South Sudan in 1976, the same year as Ebola in Zaire; it is a separate virus of the same family."
+        },
+        {
+          "id": "DISEASE/Sudan virus disease/Causes",
+          "subject": "Sudan virus disease",
+          "label": "Causes",
+          "text": "Fever, then vomiting, diarrhoea and bleeding; about half of those who get it die."
+        },
+        {
+          "id": "DISEASE/Sudan virus disease/Found",
+          "subject": "Sudan virus disease",
+          "label": "Found",
+          "text": "East Africa, with an outbreak in Uganda in 2022; from sick people's body fluids."
+        },
+        {
+          "id": "DISEASE/Sudan virus disease/Prevent",
+          "subject": "Sudan virus disease",
+          "label": "Prevent",
+          "text": "Isolating patients and tracing their contacts; the Ebola vaccine does not protect against it."
+        },
+        {
+          "id": "DISEASE/Sudan virus disease/Treat",
+          "subject": "Sudan virus disease",
+          "label": "Treat",
+          "text": "Hospital care; there is no approved medicine."
+        },
+        {
+          "id": "DISEASE/Sudan virus disease/CanInfect",
+          "subject": "Sudan virus disease",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Liver, Spleen."
+        },
+        {
+          "id": "DISEASE/Bundibugyo virus disease/Discovered",
+          "subject": "Bundibugyo virus disease",
+          "label": "Discovered",
+          "text": "Found in 2007 in Bundibugyo, in Uganda."
+        },
+        {
+          "id": "DISEASE/Bundibugyo virus disease/Causes",
+          "subject": "Bundibugyo virus disease",
+          "label": "Causes",
+          "text": "Like Ebola, but fewer die: about a third."
+        },
+        {
+          "id": "DISEASE/Bundibugyo virus disease/Found",
+          "subject": "Bundibugyo virus disease",
+          "label": "Found",
+          "text": "Uganda and the Democratic Republic of the Congo; from sick people's body fluids."
+        },
+        {
+          "id": "DISEASE/Bundibugyo virus disease/Prevent",
+          "subject": "Bundibugyo virus disease",
+          "label": "Prevent",
+          "text": "Isolating patients and tracing their contacts."
+        },
+        {
+          "id": "DISEASE/Bundibugyo virus disease/Treat",
+          "subject": "Bundibugyo virus disease",
+          "label": "Treat",
+          "text": "Hospital care."
+        },
+        {
+          "id": "DISEASE/Bundibugyo virus disease/CanInfect",
+          "subject": "Bundibugyo virus disease",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Liver, Spleen."
+        },
+        {
+          "id": "DISEASE/Taï Forest virus disease/Discovered",
+          "subject": "Taï Forest virus disease",
+          "label": "Discovered",
+          "text": "Only one person is known to have had it: a scientist in Côte d'Ivoire in 1994, who had examined a dead chimpanzee."
+        },
+        {
+          "id": "DISEASE/Taï Forest virus disease/Causes",
+          "subject": "Taï Forest virus disease",
+          "label": "Causes",
+          "text": "Fever, diarrhoea and a rash; she recovered."
+        },
+        {
+          "id": "DISEASE/Taï Forest virus disease/Found",
+          "subject": "Taï Forest virus disease",
+          "label": "Found",
+          "text": "The Taï Forest of Côte d'Ivoire, in chimpanzees."
+        },
+        {
+          "id": "DISEASE/Taï Forest virus disease/Prevent",
+          "subject": "Taï Forest virus disease",
+          "label": "Prevent",
+          "text": "Gloves and protective clothing when handling sick or dead wild animals."
+        },
+        {
+          "id": "DISEASE/Taï Forest virus disease/Treat",
+          "subject": "Taï Forest virus disease",
+          "label": "Treat",
+          "text": "Hospital care; she survived."
+        },
+        {
+          "id": "DISEASE/Taï Forest virus disease/CanInfect",
+          "subject": "Taï Forest virus disease",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Liver."
         }
       ]
     },

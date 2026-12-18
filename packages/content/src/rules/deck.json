@@ -821,6 +821,301 @@
       "dz": "Oropouche fever",
       "type": "virus",
       "lane": "bite"
+    },
+    {
+      "dz": "Croup",
+      "type": "virus",
+      "lane": "nose"
+    },
+    {
+      "dz": "Bird flu (H5N1)",
+      "type": "virus",
+      "lane": "nose"
+    },
+    {
+      "dz": "SARS",
+      "type": "virus",
+      "lane": "nose"
+    },
+    {
+      "dz": "Hantavirus pulmonary syndrome",
+      "type": "virus",
+      "lane": "nose"
+    },
+    {
+      "dz": "Psittacosis",
+      "type": "bacteria",
+      "lane": "nose"
+    },
+    {
+      "dz": "Hib disease",
+      "type": "bacteria",
+      "lane": "nose"
+    },
+    {
+      "dz": "Valley fever",
+      "type": "fungus",
+      "lane": "nose"
+    },
+    {
+      "dz": "Blastomycosis",
+      "type": "fungus",
+      "lane": "nose"
+    },
+    {
+      "dz": "Enterovirus D68",
+      "type": "virus",
+      "lane": "nose"
+    },
+    {
+      "dz": "Scarlet fever",
+      "type": "bacteria",
+      "lane": "nose"
+    },
+    {
+      "dz": "Glanders",
+      "type": "bacteria",
+      "lane": "nose"
+    },
+    {
+      "dz": "Lymphocytic choriomeningitis",
+      "type": "virus",
+      "lane": "nose"
+    },
+    {
+      "dz": "Roseola",
+      "type": "virus",
+      "lane": "nose"
+    },
+    {
+      "dz": "Hendra virus",
+      "type": "virus",
+      "lane": "nose"
+    },
+    {
+      "dz": "Paracoccidioidomycosis",
+      "type": "fungus",
+      "lane": "nose"
+    },
+    {
+      "dz": "Pontiac fever",
+      "type": "bacteria",
+      "lane": "nose"
+    },
+    {
+      "dz": "Adenovirus pneumonia",
+      "type": "virus",
+      "lane": "nose"
+    },
+    {
+      "dz": "Parechovirus infection",
+      "type": "virus",
+      "lane": "nose"
+    },
+    {
+      "dz": "Meningococcal septicaemia",
+      "type": "bacteria",
+      "lane": "nose"
+    },
+    {
+      "dz": "C. pneumoniae infection",
+      "type": "bacteria",
+      "lane": "nose"
+    },
+    {
+      "dz": "Mpox",
+      "type": "virus",
+      "lane": "contact"
+    },
+    {
+      "dz": "Sporotrichosis",
+      "type": "fungus",
+      "lane": "wound"
+    },
+    {
+      "dz": "Chromoblastomycosis",
+      "type": "fungus",
+      "lane": "wound"
+    },
+    {
+      "dz": "Yaws",
+      "type": "bacteria",
+      "lane": "contact"
+    },
+    {
+      "dz": "Buruli ulcer",
+      "type": "bacteria",
+      "lane": "wound"
+    },
+    {
+      "dz": "Erysipelas",
+      "type": "bacteria",
+      "lane": "wound"
+    },
+    {
+      "dz": "Necrotising fasciitis",
+      "type": "bacteria",
+      "lane": "wound"
+    },
+    {
+      "dz": "Staphylococcal scalded skin syndrome",
+      "type": "bacteria",
+      "lane": "contact"
+    },
+    {
+      "dz": "Orf",
+      "type": "virus",
+      "lane": "contact"
+    },
+    {
+      "dz": "Common warts",
+      "type": "virus",
+      "lane": "contact"
+    },
+    {
+      "dz": "Herpetic whitlow",
+      "type": "virus",
+      "lane": "contact"
+    },
+    {
+      "dz": "Cat-scratch disease",
+      "type": "bacteria",
+      "lane": "wound"
+    },
+    {
+      "dz": "Rat-bite fever",
+      "type": "bacteria",
+      "lane": "wound"
+    },
+    {
+      "dz": "Erysipeloid",
+      "type": "bacteria",
+      "lane": "wound"
+    },
+    {
+      "dz": "Fish tank granuloma",
+      "type": "bacteria",
+      "lane": "wound"
+    },
+    {
+      "dz": "Cutaneous larva migrans",
+      "type": "worm",
+      "lane": "contact"
+    },
+    {
+      "dz": "Hot tub folliculitis",
+      "type": "bacteria",
+      "lane": "contact"
+    },
+    {
+      "dz": "Vibrio wound infection",
+      "type": "bacteria",
+      "lane": "wound"
+    },
+    {
+      "dz": "Toxic shock syndrome",
+      "type": "bacteria",
+      "lane": "contact"
+    },
+    {
+      "dz": "Pasteurella bite infection",
+      "type": "bacteria",
+      "lane": "wound"
+    },
+    {
+      "dz": "Lassa fever",
+      "type": "virus",
+      "lane": "contact"
+    },
+    {
+      "dz": "Marburg virus disease",
+      "type": "virus",
+      "lane": "contact"
+    },
+    {
+      "dz": "Crimean-Congo haemorrhagic fever",
+      "type": "virus",
+      "lane": "bite"
+    },
+    {
+      "dz": "Rift Valley fever",
+      "type": "virus",
+      "lane": "bite"
+    },
+    {
+      "dz": "Haemorrhagic fever with renal syndrome",
+      "type": "virus",
+      "lane": "nose"
+    },
+    {
+      "dz": "Nephropathia epidemica",
+      "type": "virus",
+      "lane": "nose"
+    },
+    {
+      "dz": "Seoul virus infection",
+      "type": "virus",
+      "lane": "nose"
+    },
+    {
+      "dz": "Omsk haemorrhagic fever",
+      "type": "virus",
+      "lane": "bite"
+    },
+    {
+      "dz": "Alkhurma haemorrhagic fever",
+      "type": "virus",
+      "lane": "bite"
+    },
+    {
+      "dz": "Argentine haemorrhagic fever",
+      "type": "virus",
+      "lane": "nose"
+    },
+    {
+      "dz": "Bolivian haemorrhagic fever",
+      "type": "virus",
+      "lane": "nose"
+    },
+    {
+      "dz": "Venezuelan haemorrhagic fever",
+      "type": "virus",
+      "lane": "nose"
+    },
+    {
+      "dz": "Brazilian haemorrhagic fever",
+      "type": "virus",
+      "lane": "nose"
+    },
+    {
+      "dz": "Chapare haemorrhagic fever",
+      "type": "virus",
+      "lane": "contact"
+    },
+    {
+      "dz": "Lujo haemorrhagic fever",
+      "type": "virus",
+      "lane": "contact"
+    },
+    {
+      "dz": "Severe fever with thrombocytopenia syndrome",
+      "type": "virus",
+      "lane": "bite"
+    },
+    {
+      "dz": "Sudan virus disease",
+      "type": "virus",
+      "lane": "contact"
+    },
+    {
+      "dz": "Bundibugyo virus disease",
+      "type": "virus",
+      "lane": "contact"
+    },
+    {
+      "dz": "Taï Forest virus disease",
+      "type": "virus",
+      "lane": "contact"
     }
   ]
 }

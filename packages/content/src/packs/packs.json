@@ -470,6 +470,119 @@
         "medicines": [],
         "mechanics": []
       }
+    },
+    {
+      "id": "breathing",
+      "access": "free",
+      "rules": "4.3.0",
+      "needs": ["core", "skin", "eyes"],
+      "brings": {
+        "diseases": [
+          "Croup",
+          "Bird flu (H5N1)",
+          "SARS",
+          "Hantavirus pulmonary syndrome",
+          "Psittacosis",
+          "Hib disease",
+          "Valley fever",
+          "Blastomycosis",
+          "Enterovirus D68",
+          "Scarlet fever",
+          "Glanders",
+          "Lymphocytic choriomeningitis",
+          "Roseola",
+          "Hendra virus",
+          "Paracoccidioidomycosis",
+          "Pontiac fever",
+          "Adenovirus pneumonia",
+          "Parechovirus infection",
+          "Meningococcal septicaemia",
+          "C. pneumoniae infection"
+        ],
+        "cells": [],
+        "organs": [],
+        "routes": [],
+        "classes": [],
+        "events": [],
+        "rareEvents": [],
+        "medicines": [],
+        "mechanics": []
+      }
+    },
+    {
+      "id": "touch",
+      "access": "free",
+      "rules": "4.3.0",
+      "needs": ["core", "skin", "bones"],
+      "brings": {
+        "diseases": [
+          "Mpox",
+          "Sporotrichosis",
+          "Chromoblastomycosis",
+          "Yaws",
+          "Buruli ulcer",
+          "Erysipelas",
+          "Necrotising fasciitis",
+          "Staphylococcal scalded skin syndrome",
+          "Orf",
+          "Common warts",
+          "Herpetic whitlow",
+          "Cat-scratch disease",
+          "Rat-bite fever",
+          "Erysipeloid",
+          "Fish tank granuloma",
+          "Cutaneous larva migrans",
+          "Hot tub folliculitis",
+          "Vibrio wound infection",
+          "Toxic shock syndrome",
+          "Pasteurella bite infection"
+        ],
+        "cells": [],
+        "organs": [],
+        "routes": [],
+        "classes": [],
+        "events": [],
+        "rareEvents": [],
+        "medicines": [],
+        "mechanics": []
+      }
+    },
+    {
+      "id": "haemorrhagic",
+      "access": "free",
+      "rules": "4.3.0",
+      "needs": ["core", "eyes"],
+      "brings": {
+        "diseases": [
+          "Lassa fever",
+          "Marburg virus disease",
+          "Crimean-Congo haemorrhagic fever",
+          "Rift Valley fever",
+          "Haemorrhagic fever with renal syndrome",
+          "Nephropathia epidemica",
+          "Seoul virus infection",
+          "Omsk haemorrhagic fever",
+          "Alkhurma haemorrhagic fever",
+          "Argentine haemorrhagic fever",
+          "Bolivian haemorrhagic fever",
+          "Venezuelan haemorrhagic fever",
+          "Brazilian haemorrhagic fever",
+          "Chapare haemorrhagic fever",
+          "Lujo haemorrhagic fever",
+          "Severe fever with thrombocytopenia syndrome",
+          "Sudan virus disease",
+          "Bundibugyo virus disease",
+          "Taï Forest virus disease"
+        ],
+        "cells": [],
+        "organs": [],
+        "routes": [],
+        "classes": [],
+        "events": [],
+        "rareEvents": [],
+        "medicines": [],
+        "mechanics": []
+      }
     }
   ]
 }

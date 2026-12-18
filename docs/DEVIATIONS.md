@@ -1737,3 +1737,155 @@ written, on every difficulty, the two engines holding the same game after. `pack
 holds the pack free, needing the Skin, the Eyes and the bones, and dealt by every hidden mode of the
 whole body and by no mode offered. Mutation controls `queue-q33-both-engines-deal-the-bites-pack`
 and `bites-pack-dealt-by-every-whole-body`.
+
+## 34. The breathing pack (queue Q34)
+
+**Legacy behaviour.** The deck is today's cards and no other.
+
+**Port behaviour.** The same, for every game that is not handed a pool that names these cards. Twenty
+more cards are in `DECK_MORE`, brought by the free pack `breathing`, which needs the Skin and the Eyes, the
+organs its cards head for beyond today's body; it is played by every hidden mode of the whole body
+(`fullBody`, `newborn`, `weakened`) and by no mode offered, so today's game deals today's deck.
+Every card is breathed in, by the Nose, is one of today's kinds, and heads for organs the whole body has, so **no rule changed**: only three tables, the deck, where each heads for and its
+antigen class.
+
+| Card | Kind | Way in | Heads for | Class |
+|---|---|---|---|---|
+| Croup | virus | Nose | the lungs | ENV |
+| Bird flu (H5N1) | virus | Nose | the lungs | ENV |
+| SARS | virus | Nose | the lungs | ENV |
+| Hantavirus pulmonary syndrome | virus | Nose | the lungs, the heart | ENV |
+| Psittacosis | bacterium | Nose | the lungs | ICB |
+| Hib disease | bacterium | Nose | the brain, the lungs | EXB |
+| Valley fever | fungus | Nose | the lungs | EUK |
+| Blastomycosis | fungus | Nose | the lungs, the Skin | EUK |
+| Enterovirus D68 | virus | Nose | the lungs, the brain | NAK |
+| Scarlet fever | bacterium | Nose | the Skin, the heart | EXB |
+| Glanders | bacterium | Nose | the lungs, the Skin | ICB |
+| Lymphocytic choriomeningitis | virus | Nose | the brain | ENV |
+| Roseola | virus | Nose | the Skin, the brain | ENV |
+| Hendra virus | virus | Nose | the lungs, the brain | ENV |
+| Paracoccidioidomycosis | fungus | Nose | the lungs, the Skin | EUK |
+| Pontiac fever | bacterium | Nose | the lungs | ICB |
+| Adenovirus pneumonia | virus | Nose | the lungs, the Eyes | NAK |
+| Parechovirus infection | virus | Nose | the brain | NAK |
+| Meningococcal septicaemia | bacterium | Nose | the heart, the kidneys, the Skin | EXB |
+| C. pneumoniae infection | bacterium | Nose | the lungs | ICB |
+
+**Why.** Shantanu, 18 December 2026 ([`LOOK_PLAN.md`](LOOK_PLAN.md) §68), filling the deck, D1
+to D6, *"agree with all (for now)"*: the third themed pack, Breathing. Left out: the breathed-in diseases already in the deck, among them Influenza, Tuberculosis, Legionnaires' disease, MERS, Q fever and Melioidosis. Each card's organ, kind and way in was checked
+against what WHO and CDC say of it.
+
+**What it does not change.** No game that is not handed the pack: the corpus hands no game a pool.
+Scarlet fever heads for the Skin, where its rash is, and the heart, which rheumatic fever after it can harm. Meningococcal septicaemia heads for the heart, the kidneys and the Skin, where its shock and its rash are; Meningitis, already in the deck, is the same germ in the brain. Hantavirus pulmonary syndrome, the American form, heads for the lungs and the heart; the Asian and European forms, which harm the kidneys, are in the haemorrhagic fevers pack. Enterovirus D68, Adenovirus pneumonia and Parechovirus infection are naked viruses, class NAK; Psittacosis, Glanders, Pontiac fever and C. pneumoniae infection live inside cells, class ICB. **The rules version stays 4.3.0.**
+
+**The oracle.** Made twice, in the content and as three edits to the original in
+`tests/equivalence/src/ruled.ts`.
+
+**Decided by:** Shantanu, 18 December 2026, D1 to D6.
+**Test:** `tests/equivalence/src/queue-rules.test.ts`, the Q34 cases: the pack is twenty cards the
+engine has; a whole body deals every one, in both engines; each arrives when written, on every
+difficulty, the two engines holding the same game after. `packages/content/src/packs.test.ts` holds
+the pack free, needing the Skin and the Eyes, and dealt by every hidden mode of the whole body and by no mode
+offered. Mutation controls `queue-q34-both-engines-deal-the-breathing-pack` and `themed-packs-dealt-by-every-whole-body`.
+
+## 35. The skin and touch pack (queue Q35)
+
+**Legacy behaviour.** The deck is today's cards and no other.
+
+**Port behaviour.** The same, for every game that is not handed a pool that names these cards. Twenty
+more cards are in `DECK_MORE`, brought by the free pack `touch`, which needs the Skin and the bones and joints, the
+organs its cards head for beyond today's body; it is played by every hidden mode of the whole body
+(`fullBody`, `newborn`, `weakened`) and by no mode offered, so today's game deals today's deck.
+Every card comes in by a touch or a wound, by Contact or a Wound, is one of today's kinds, and heads for organs the whole body has, so **no rule changed**: only three tables, the deck, where each heads for and its
+antigen class.
+
+| Card | Kind | Way in | Heads for | Class |
+|---|---|---|---|---|
+| Mpox | virus | Contact | the Skin | ENV |
+| Sporotrichosis | fungus | Wound | the Skin | EUK |
+| Chromoblastomycosis | fungus | Wound | the Skin | EUK |
+| Yaws | bacterium | Contact | the Skin, the bones and joints | EXB |
+| Buruli ulcer | bacterium | Wound | the Skin | EXB |
+| Erysipelas | bacterium | Wound | the Skin | EXB |
+| Necrotising fasciitis | bacterium | Wound | the Skin, the heart | EXB |
+| Staphylococcal scalded skin syndrome | bacterium | Contact | the Skin | EXB |
+| Orf | virus | Contact | the Skin | ENV |
+| Common warts | virus | Contact | the Skin | NAK |
+| Herpetic whitlow | virus | Contact | the Skin | ENV |
+| Cat-scratch disease | bacterium | Wound | the Skin | ICB |
+| Rat-bite fever | bacterium | Wound | the Skin, the bones and joints | EXB |
+| Erysipeloid | bacterium | Wound | the Skin | EXB |
+| Fish tank granuloma | bacterium | Wound | the Skin | ICB |
+| Cutaneous larva migrans | worm | Contact | the Skin | EUK |
+| Hot tub folliculitis | bacterium | Contact | the Skin | EXB |
+| Vibrio wound infection | bacterium | Wound | the Skin, the heart | EXB |
+| Toxic shock syndrome | bacterium | Contact | the heart, the kidneys, the Skin | EXB |
+| Pasteurella bite infection | bacterium | Wound | the Skin, the bones and joints | EXB |
+
+**Why.** Shantanu, 18 December 2026 ([`LOOK_PLAN.md`](LOOK_PLAN.md) §69), filling the deck, D1
+to D6, *"agree with all (for now)"*: the fourth themed pack, Skin and touch. Left out: the skin diseases already in the deck, among them Ringworm, Scabies, Impetigo, Cellulitis, Leprosy and Molluscum contagiosum. Each card's organ, kind and way in was checked
+against what WHO and CDC say of it.
+
+**What it does not change.** No game that is not handed the pack: the corpus hands no game a pool.
+Cat-scratch disease and Fish tank granuloma live inside cells, class ICB. Cutaneous larva migrans is a worm of class EUK; it never grows up in a person, which the game does not play. Common warts is a naked virus, class NAK. Necrotising fasciitis, Vibrio wound infection and Toxic shock syndrome head for the heart too, for the shock that kills; Toxic shock syndrome also heads for the kidneys. Toxic shock syndrome comes by Contact, the commonest way in being a tampon left in too long, though it can follow a wound. **The rules version stays 4.3.0.**
+
+**The oracle.** Made twice, in the content and as three edits to the original in
+`tests/equivalence/src/ruled.ts`.
+
+**Decided by:** Shantanu, 18 December 2026, D1 to D6.
+**Test:** `tests/equivalence/src/queue-rules.test.ts`, the Q35 cases: the pack is twenty cards the
+engine has; a whole body deals every one, in both engines; each arrives when written, on every
+difficulty, the two engines holding the same game after. `packages/content/src/packs.test.ts` holds
+the pack free, needing the Skin and the bones and joints, and dealt by every hidden mode of the whole body and by no mode
+offered. Mutation controls `queue-q35-both-engines-deal-the-touch-pack` and `themed-packs-dealt-by-every-whole-body`.
+
+## 36. The haemorrhagic fevers pack (queue Q36)
+
+**Legacy behaviour.** The deck is today's cards and no other.
+
+**Port behaviour.** The same, for every game that is not handed a pool that names these cards. Nineteen
+more cards are in `DECK_MORE`, brought by the free pack `haemorrhagic`, which needs the Eyes, the
+organs its cards head for beyond today's body; it is played by every hidden mode of the whole body
+(`fullBody`, `newborn`, `weakened`) and by no mode offered, so today's game deals today's deck.
+Every card is a virus, one of today's kinds, by one of today's ways in, heading for organs the whole body has, so **no rule changed**: only three tables, the deck, where each heads for and its
+antigen class.
+
+| Card | Kind | Way in | Heads for | Class |
+|---|---|---|---|---|
+| Lassa fever | virus | Contact | the liver, the kidneys | ENV |
+| Marburg virus disease | virus | Contact | the liver, the spleen | ENV |
+| Crimean-Congo haemorrhagic fever | virus | Bite | the liver | ENV |
+| Rift Valley fever | virus | Bite | the liver, the Eyes, the brain | ENV |
+| Haemorrhagic fever with renal syndrome | virus | Nose | the kidneys | ENV |
+| Nephropathia epidemica | virus | Nose | the kidneys | ENV |
+| Seoul virus infection | virus | Nose | the kidneys, the liver | ENV |
+| Omsk haemorrhagic fever | virus | Bite | the lungs, the brain | ENV |
+| Alkhurma haemorrhagic fever | virus | Bite | the liver, the brain | ENV |
+| Argentine haemorrhagic fever | virus | Nose | the liver, the brain | ENV |
+| Bolivian haemorrhagic fever | virus | Nose | the liver, the brain | ENV |
+| Venezuelan haemorrhagic fever | virus | Nose | the liver | ENV |
+| Brazilian haemorrhagic fever | virus | Nose | the liver | ENV |
+| Chapare haemorrhagic fever | virus | Contact | the liver, the brain | ENV |
+| Lujo haemorrhagic fever | virus | Contact | the liver | ENV |
+| Severe fever with thrombocytopenia syndrome | virus | Bite | the marrow, the liver | ENV |
+| Sudan virus disease | virus | Contact | the liver, the spleen | ENV |
+| Bundibugyo virus disease | virus | Contact | the liver, the spleen | ENV |
+| Taï Forest virus disease | virus | Contact | the liver | ENV |
+
+**Why.** Shantanu, 18 December 2026 ([`LOOK_PLAN.md`](LOOK_PLAN.md) §70), filling the deck, D1
+to D6, *"agree with all (for now)"*: the fifth themed pack, Haemorrhagic fevers. It has nineteen cards and not twenty: they are the named haemorrhagic fevers not already in the deck, which has Ebola, Dengue, Yellow fever and Kyasanur forest disease. Hantavirus pulmonary syndrome is in the breathing pack. Each card's organ, kind and way in was checked
+against what WHO and CDC say of it.
+
+**What it does not change.** No game that is not handed the pack: the corpus hands no game a pool.
+Every one is an enveloped virus, class ENV. A rodent virus caught by breathing the dust of droppings comes by the Nose; one caught from a patient's body fluids, or from a rodent's urine on food and floors, by Contact; one carried by a tick or a mosquito, by a Bite. Rift Valley fever heads for the Eyes, which it can blind, so the pack needs the Eyes. Severe fever with thrombocytopenia syndrome heads for the marrow, where platelets are made. The bleeding these viruses cause is not played: the game has no rule for it, and each card harms the organs it heads for, as every card does. **The rules version stays 4.3.0.**
+
+**The oracle.** Made twice, in the content and as three edits to the original in
+`tests/equivalence/src/ruled.ts`.
+
+**Decided by:** Shantanu, 18 December 2026, D1 to D6.
+**Test:** `tests/equivalence/src/queue-rules.test.ts`, the Q36 cases: the pack is nineteen cards the
+engine has; a whole body deals every one, in both engines; each arrives when written, on every
+difficulty, the two engines holding the same game after. `packages/content/src/packs.test.ts` holds
+the pack free, needing the Eyes, and dealt by every hidden mode of the whole body and by no mode
+offered. Mutation controls `queue-q36-both-engines-deal-the-haemorrhagic-pack` and `themed-packs-dealt-by-every-whole-body`.

@@ -5415,3 +5415,53 @@ read by no native speaker. The medical review is regenerated: 1,241 claims.
   `bites-pack-dealt-by-every-whole-body`; and `food-pack-dealt-by-every-whole-body` and
   `reachability-report-whole`, re-aimed at the files as they now read.
 - **Not deployed.** Nothing a player sees changed but twenty entries in the library.
+
+## 68. Built 18 December 2026: the breathing pack
+
+The third of the themed packs ruled in §66 (D2 and D5), built as the first two were, and in one pull
+request with §69 and §70, as he asked for fewer of them.
+
+### Built: queue Q34
+
+[`DEVIATIONS.md`](DEVIATIONS.md) #34 has the whole of it: twenty cards, all breathed in by the Nose,
+in the free pack `breathing`, which needs the Skin and the Eyes and is dealt by the three hidden
+modes of the whole body. Their names and library text are in all twenty languages, translated by
+Claude and read by no native speaker.
+
+- **Unruled, and his to overrule:** the choice of the twenty and each one's kind, organs and class.
+- **Controls, each fired:** `queue-q34-both-engines-deal-the-breathing-pack`,
+  `themed-packs-dealt-by-every-whole-body`.
+- **Not deployed.** Nothing a player sees changed but twenty entries in the library.
+
+## 69. Built 18 December 2026: the skin and touch pack
+
+### Built: queue Q35
+
+[`DEVIATIONS.md`](DEVIATIONS.md) #35 has the whole of it: twenty cards, by Contact or a Wound, in the
+free pack `touch`, which needs the Skin and the bones and joints and is dealt by the three hidden
+modes of the whole body. Their names and library text are in all twenty languages, translated by
+Claude and read by no native speaker.
+
+- **Unruled, and his to overrule:** the choice of the twenty and each one's kind, way in, organs and
+  class.
+- **Control, fired:** `queue-q35-both-engines-deal-the-touch-pack`.
+- **Not deployed.** Nothing a player sees changed but twenty entries in the library.
+
+## 70. Built 18 December 2026: the haemorrhagic fevers pack
+
+### Built: queue Q36
+
+[`DEVIATIONS.md`](DEVIATIONS.md) #36 has the whole of it: nineteen cards, every one an enveloped
+virus, in the free pack `haemorrhagic`, which needs the Eyes and is dealt by the three hidden modes
+of the whole body. It has nineteen and not twenty because Ebola, Dengue, Yellow fever and Kyasanur
+forest disease are already in the deck. Their names and library text are in all twenty languages,
+translated by Claude and read by no native speaker. The medical review is regenerated, with §68 and
+§69: 1,604 claims.
+
+- **Unruled, and his to overrule:** the choice of the nineteen and each one's way in and organs;
+  that the bleeding these viruses cause is not played, the game having no rule for it.
+- **Controls, each fired:** `queue-q36-both-engines-deal-the-haemorrhagic-pack`; and
+  `queue-q33-both-engines-deal-the-bites-pack`, `bites-pack-dealt-by-every-whole-body`,
+  `food-pack-dealt-by-every-whole-body` and `reachability-report-whole`, re-aimed at the files as
+  they now read.
+- **Not deployed.** Nothing a player sees changed but nineteen entries in the library.

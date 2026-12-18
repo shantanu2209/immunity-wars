@@ -8,7 +8,7 @@ this same data.
 
 Generated 2026-12-18 from `packages/content/src` — pack `immunity-wars-core`, content `1.6.0`, rules `4.3.0`.
 
-**1241 claims.** Game mechanics are deliberately excluded: how a disease behaves on
+**1604 claims.** Game mechanics are deliberately excluded: how a disease behaves on
 the board, how many hits it takes, its antigen class, its entry route and the four stat bars are
 design decisions rather than medical claims, and are not here to be reviewed. **One exception:**
 each card's "Can infect" line is included, labelled as a game simplification, so that a case
@@ -1978,6 +1978,664 @@ Every word of text the app shows on a disease card. **The two fields to check fi
 | `DISEASE/Oropouche fever/Treat` | Treat | Rest; no drug kills the virus. |
 | `DISEASE/Oropouche fever/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Brain. |
 
+### Croup
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Croup/Discovered` | Discovered | The parainfluenza viruses behind most croup were found in the late 1950s. |
+| `DISEASE/Croup/Causes` | Causes | A barking cough and a harsh sound when breathing in, as the windpipe below the voice box swells. Mostly in children under five. |
+| `DISEASE/Croup/Found` | Found | Everywhere; spread by coughs and sneezes, most in autumn and winter. |
+| `DISEASE/Croup/Prevent` | Prevent | Wash hands and keep sick children home. There is no vaccine. |
+| `DISEASE/Croup/Treat` | Treat | A dose of steroid medicine brings the swelling down; most children are better in a few days. |
+| `DISEASE/Croup/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Lungs. |
+
+### Bird flu (H5N1)
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Bird flu (H5N1)/Discovered` | Discovered | Found in geese in China in 1996; it first killed people in Hong Kong in 1997. |
+| `DISEASE/Bird flu (H5N1)/Causes` | Causes | A severe pneumonia. So far it rarely passes from one person to another. |
+| `DISEASE/Bird flu (H5N1)/Found` | Found | Wherever infected wild birds and poultry are; caught by close contact with sick birds. |
+| `DISEASE/Bird flu (H5N1)/Prevent` | Prevent | Keep away from sick or dead birds, and cook poultry and eggs well. |
+| `DISEASE/Bird flu (H5N1)/Treat` | Treat | Antiviral medicines such as oseltamivir, given early, and hospital care. |
+| `DISEASE/Bird flu (H5N1)/Fact` | Card fact | Since 2024 it has spread among dairy cows in the United States, which scientists are watching closely. |
+| `DISEASE/Bird flu (H5N1)/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Lungs. |
+
+### SARS
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/SARS/Discovered` | Discovered | Appeared in southern China in 2002; Carlo Urbani, the doctor who raised the alarm, died of it. |
+| `DISEASE/SARS/Causes` | Causes | Fever, then a pneumonia that put many in hospital; about one in ten people who caught it died. |
+| `DISEASE/SARS/Found` | Found | It reached about 30 countries in 2003 and was stopped that year; there has been none since 2004. |
+| `DISEASE/SARS/Prevent` | Prevent | It was stopped by finding cases, isolating them and tracing the people they had met. There is no vaccine. |
+| `DISEASE/SARS/Treat` | Treat | Hospital care; no drug was shown to kill the virus. |
+| `DISEASE/SARS/Fact` | Card fact | It is a cousin of the virus that causes COVID-19. |
+| `DISEASE/SARS/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Lungs. |
+
+### Hantavirus pulmonary syndrome
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Hantavirus pulmonary syndrome/Discovered` | Discovered | Found in 1993 in the Four Corners region of the United States, after young, healthy people died suddenly. |
+| `DISEASE/Hantavirus pulmonary syndrome/Causes` | Causes | Fever and aches, then the lungs fill with fluid and the heart weakens. More than a third of people who get it die. |
+| `DISEASE/Hantavirus pulmonary syndrome/Found` | Found | The Americas; from breathing in dust from the droppings of wild mice and rats. |
+| `DISEASE/Hantavirus pulmonary syndrome/Prevent` | Prevent | Keep rodents out of homes; wet droppings with disinfectant before cleaning, and never sweep them dry. |
+| `DISEASE/Hantavirus pulmonary syndrome/Treat` | Treat | Intensive care; no drug kills the virus. |
+| `DISEASE/Hantavirus pulmonary syndrome/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Lungs, Heart. |
+
+### Psittacosis
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Psittacosis/Discovered` | Discovered | Also called parrot fever; in 1929 and 1930 imported parrots spread it to several countries. |
+| `DISEASE/Psittacosis/Causes` | Causes | Fever, headache and a dry cough, sometimes a pneumonia. The bacteria live inside cells. |
+| `DISEASE/Psittacosis/Found` | Found | Worldwide; from breathing in dust from the droppings of infected parrots, pigeons and poultry. |
+| `DISEASE/Psittacosis/Prevent` | Prevent | Keep bird cages clean, and buy birds that a vet has checked. |
+| `DISEASE/Psittacosis/Treat` | Treat | The antibiotic doxycycline. |
+| `DISEASE/Psittacosis/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Lungs. |
+
+### Hib disease
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Hib disease/Discovered` | Discovered | Named Haemophilus influenzae because in 1892 it was wrongly thought to cause the flu. |
+| `DISEASE/Hib disease/Causes` | Causes | Meningitis, pneumonia, and a swollen epiglottis that can block a young child's airway. |
+| `DISEASE/Hib disease/Found` | Found | Everywhere; spread by coughs and sneezes, mostly to children under five. |
+| `DISEASE/Hib disease/Prevent` | Prevent | The Hib vaccine for babies, which has made it rare where it is used. In India it is part of the pentavalent vaccine. |
+| `DISEASE/Hib disease/Treat` | Treat | Antibiotics, in hospital. |
+| `DISEASE/Hib disease/Fact` | Card fact | Its name is a mistake that stuck: the flu is caused by a virus, found in 1933. |
+| `DISEASE/Hib disease/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Brain, Lungs. |
+
+### Valley fever
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Valley fever/Discovered` | Discovered | Coccidioides, a fungus of desert soil, named after the San Joaquin Valley in California, where it was common. |
+| `DISEASE/Valley fever/Causes` | Causes | Most people have a cough like the flu; a few get a long lung illness, or it spreads to the skin, bones or brain. |
+| `DISEASE/Valley fever/Found` | Found | Dry soils of the south-western United States, Mexico and parts of Central and South America; from breathing in dust. |
+| `DISEASE/Valley fever/Prevent` | Prevent | Stay indoors in dust storms, and wet the soil before digging. |
+| `DISEASE/Valley fever/Treat` | Treat | Most get better alone; antifungal medicines such as fluconazole for the rest. |
+| `DISEASE/Valley fever/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Lungs. |
+
+### Blastomycosis
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Blastomycosis/Discovered` | Discovered | A fungus of damp soil and rotting wood, described by Thomas Gilchrist in 1894. |
+| `DISEASE/Blastomycosis/Causes` | Causes | A cough and fever like pneumonia; it can spread to the skin, where it makes crusted sores. |
+| `DISEASE/Blastomycosis/Found` | Found | Near the Great Lakes and the Mississippi and Ohio rivers of North America; from breathing in spores from soil. |
+| `DISEASE/Blastomycosis/Prevent` | Prevent | No simple way to avoid it where it lives; know the signs. |
+| `DISEASE/Blastomycosis/Treat` | Treat | Antifungal medicines such as itraconazole. |
+| `DISEASE/Blastomycosis/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Lungs, Skin. |
+
+### Enterovirus D68
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Enterovirus D68/Discovered` | Discovered | First found in California in 1962; a large outbreak in 2014 put many children in hospital. |
+| `DISEASE/Enterovirus D68/Causes` | Causes | A cold that can turn into wheezing and trouble breathing, worst in children with asthma. Rarely, a sudden weakness of an arm or a leg. |
+| `DISEASE/Enterovirus D68/Found` | Found | Everywhere; spread by coughs and sneezes, mostly in late summer and autumn. |
+| `DISEASE/Enterovirus D68/Prevent` | Prevent | Wash hands, cover coughs, and keep sick children home. |
+| `DISEASE/Enterovirus D68/Treat` | Treat | Care for the breathing; no drug kills the virus. |
+| `DISEASE/Enterovirus D68/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Lungs, Brain. |
+
+### Scarlet fever
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Scarlet fever/Discovered` | Discovered | Caused by the same Streptococcus bacteria as strep throat, making a toxin that gives the rash. |
+| `DISEASE/Scarlet fever/Causes` | Causes | A sore throat, fever, a red rash that feels like sandpaper, and a bright red tongue. |
+| `DISEASE/Scarlet fever/Found` | Found | Everywhere, mostly in children aged 5 to 15; spread by coughs, sneezes and shared cups. |
+| `DISEASE/Scarlet fever/Prevent` | Prevent | Wash hands and do not share cups; children stay home until a day after antibiotics start. |
+| `DISEASE/Scarlet fever/Treat` | Treat | Antibiotics such as penicillin, which also prevent rheumatic fever, which can harm the heart. |
+| `DISEASE/Scarlet fever/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Skin, Heart. |
+
+### Glanders
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Glanders/Discovered` | Discovered | A disease of horses known since ancient Greece; the bacteria were found in 1882. |
+| `DISEASE/Glanders/Causes` | Causes | Fever and pneumonia, or sores where it got in through the skin; without treatment it is often deadly. |
+| `DISEASE/Glanders/Found` | Found | Gone from most of the world; still in horses, mules and donkeys in parts of Asia, the Middle East, Africa and South America. |
+| `DISEASE/Glanders/Prevent` | Prevent | Testing horses and putting down sick ones; there is no vaccine. |
+| `DISEASE/Glanders/Treat` | Treat | Long courses of antibiotics. |
+| `DISEASE/Glanders/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Lungs, Skin. |
+
+### Lymphocytic choriomeningitis
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Lymphocytic choriomeningitis/Discovered` | Discovered | One of the first viruses found to cause meningitis, in 1933. |
+| `DISEASE/Lymphocytic choriomeningitis/Causes` | Causes | An illness like the flu, then for some a swelling of the coverings of the brain. In pregnancy it can harm the baby. |
+| `DISEASE/Lymphocytic choriomeningitis/Found` | Found | Worldwide; from house mice, by breathing in dust from their droppings or urine. |
+| `DISEASE/Lymphocytic choriomeningitis/Prevent` | Prevent | Keep mice out of the home, and clean droppings wet, never by sweeping. |
+| `DISEASE/Lymphocytic choriomeningitis/Treat` | Treat | Hospital care; most people recover. |
+| `DISEASE/Lymphocytic choriomeningitis/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Brain. |
+
+### Roseola
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Roseola/Discovered` | Discovered | Caused by human herpesvirus 6, found in 1986; most children have had it by the age of two. |
+| `DISEASE/Roseola/Causes` | Causes | Three days of high fever, then a pink rash as the fever goes. The fever can bring a seizure. |
+| `DISEASE/Roseola/Found` | Found | Everywhere; from the saliva of people who carry the virus without being ill. |
+| `DISEASE/Roseola/Prevent` | Prevent | Wash hands; nearly every child catches it, and it is usually mild. |
+| `DISEASE/Roseola/Treat` | Treat | Rest, drinks and medicine for the fever. |
+| `DISEASE/Roseola/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Skin, Brain. |
+
+### Hendra virus
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Hendra virus/Discovered` | Discovered | Found in 1994 in Hendra, a suburb of Brisbane, after horses and their trainer died. |
+| `DISEASE/Hendra virus/Causes` | Causes | Fever and a cough, then pneumonia or swelling of the brain. More than half the people who have caught it died. |
+| `DISEASE/Hendra virus/Found` | Found | Australia; fruit bats pass it to horses, and sick horses to people. |
+| `DISEASE/Hendra virus/Prevent` | Prevent | A vaccine for horses, and protective clothing when caring for a sick horse. |
+| `DISEASE/Hendra virus/Treat` | Treat | Hospital care; no drug kills the virus. |
+| `DISEASE/Hendra virus/Fact` | Card fact | It is a close cousin of the Nipah virus. |
+| `DISEASE/Hendra virus/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Lungs, Brain. |
+
+### Paracoccidioidomycosis
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Paracoccidioidomycosis/Discovered` | Discovered | Described by Adolfo Lutz in Brazil in 1908. |
+| `DISEASE/Paracoccidioidomycosis/Causes` | Causes | Slow damage to the lungs, and sores in the mouth and on the skin, often years after the fungus was breathed in. |
+| `DISEASE/Paracoccidioidomycosis/Found` | Found | Latin America, most in Brazil; caught by farm workers from breathing in soil dust. |
+| `DISEASE/Paracoccidioidomycosis/Prevent` | Prevent | No simple prevention; not smoking lowers the risk of the lung disease. |
+| `DISEASE/Paracoccidioidomycosis/Treat` | Treat | Antifungal medicines such as itraconazole, for months. |
+| `DISEASE/Paracoccidioidomycosis/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Lungs, Skin. |
+
+### Pontiac fever
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Pontiac fever/Discovered` | Discovered | Named after Pontiac in Michigan, where in 1968 it made 144 people at a health department ill. |
+| `DISEASE/Pontiac fever/Causes` | Causes | Fever, aches and headache for a few days, with no pneumonia. It is the mild illness of the Legionnaires' bacteria. |
+| `DISEASE/Pontiac fever/Found` | Found | Worldwide; from breathing in fine water droplets from hot tubs, cooling towers and showers. |
+| `DISEASE/Pontiac fever/Prevent` | Prevent | Clean and look after water systems. |
+| `DISEASE/Pontiac fever/Treat` | Treat | It goes by itself in a few days. |
+| `DISEASE/Pontiac fever/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Lungs. |
+
+### Adenovirus pneumonia
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Adenovirus pneumonia/Discovered` | Discovered | Adenoviruses were found in 1953 in tissue from children's adenoids, which gave them their name. |
+| `DISEASE/Adenovirus pneumonia/Causes` | Causes | Sore throat, fever and a cough, sometimes red eyes, and in some children a pneumonia. |
+| `DISEASE/Adenovirus pneumonia/Found` | Found | Everywhere; spread by coughs, by touch, and in swimming pools that are not kept clean. |
+| `DISEASE/Adenovirus pneumonia/Prevent` | Prevent | Wash hands and keep pools properly cleaned. The United States army vaccinates its recruits. |
+| `DISEASE/Adenovirus pneumonia/Treat` | Treat | Most get better alone; care for the breathing. |
+| `DISEASE/Adenovirus pneumonia/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Lungs, Eyes. |
+
+### Parechovirus infection
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Parechovirus infection/Discovered` | Discovered | Parechoviruses were first found in 1956, and counted as echoviruses until 1999. |
+| `DISEASE/Parechovirus infection/Causes` | Causes | In babies under three months, fever, fussiness and sometimes swelling of the brain; older children have a cold or no illness. |
+| `DISEASE/Parechovirus infection/Found` | Found | Everywhere; spread by coughs and from stools, most in summer. |
+| `DISEASE/Parechovirus infection/Prevent` | Prevent | Wash hands, especially around newborn babies. |
+| `DISEASE/Parechovirus infection/Treat` | Treat | Hospital care; no drug kills the virus. |
+| `DISEASE/Parechovirus infection/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Brain. |
+
+### Meningococcal septicaemia
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Meningococcal septicaemia/Discovered` | Discovered | The same bacterium as meningococcal meningitis, Neisseria meningitidis, found in 1887. |
+| `DISEASE/Meningococcal septicaemia/Causes` | Causes | The bacteria multiply in the blood: fever, then a rash of dark spots that do not fade when pressed, and shock within hours. |
+| `DISEASE/Meningococcal septicaemia/Found` | Found | Everywhere, most in the meningitis belt of Africa; spread by close contact with the saliva of people who carry it. |
+| `DISEASE/Meningococcal septicaemia/Prevent` | Prevent | Meningococcal vaccines, and antibiotics for people who were close to a case. |
+| `DISEASE/Meningococcal septicaemia/Treat` | Treat | Antibiotics and intensive care at once; every hour counts. |
+| `DISEASE/Meningococcal septicaemia/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Heart, Kidneys, Skin. |
+
+### C. pneumoniae infection
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/C. pneumoniae infection/Discovered` | Discovered | First taken from a child's eye in Taiwan in 1965, and named as its own kind of bacterium in 1989. |
+| `DISEASE/C. pneumoniae infection/Causes` | Causes | A sore throat, a long dry cough and sometimes a mild pneumonia. It lives inside cells, so many antibiotics miss it. |
+| `DISEASE/C. pneumoniae infection/Found` | Found | Everywhere; spread by coughs. Most adults have had it at some time. |
+| `DISEASE/C. pneumoniae infection/Prevent` | Prevent | Wash hands and cover coughs. |
+| `DISEASE/C. pneumoniae infection/Treat` | Treat | Antibiotics that work inside cells, such as azithromycin or doxycycline. |
+| `DISEASE/C. pneumoniae infection/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Lungs. |
+
+### Mpox
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Mpox/Discovered` | Discovered | First seen in laboratory monkeys in Denmark in 1958; the first human case was a child in the Democratic Republic of the Congo in 1970. |
+| `DISEASE/Mpox/Causes` | Causes | Fever and swollen lymph nodes, then a rash that turns into firm blisters and scabs. |
+| `DISEASE/Mpox/Found` | Found | Central and West Africa, and since 2022 many other countries; caught by close skin contact and from infected animals. |
+| `DISEASE/Mpox/Prevent` | Prevent | A vaccine first made against smallpox, given to people at high risk. |
+| `DISEASE/Mpox/Treat` | Treat | Most people get better in two to four weeks; antivirals are used for severe cases. |
+| `DISEASE/Mpox/Fact` | Card fact | The WHO renamed it from monkeypox in 2022. Its main animal hosts are thought to be rodents, not monkeys. |
+| `DISEASE/Mpox/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Skin. |
+
+### Sporotrichosis
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Sporotrichosis/Discovered` | Discovered | Described by Benjamin Schenck in Baltimore in 1898. |
+| `DISEASE/Sporotrichosis/Causes` | Causes | A painless bump where a thorn or splinter went in, then a line of sores up the arm. |
+| `DISEASE/Sporotrichosis/Found` | Found | Worldwide in soil and plants, so it is called rose gardener's disease. In Brazil infected cats spread it by scratches. |
+| `DISEASE/Sporotrichosis/Prevent` | Prevent | Wear gloves when gardening with roses, moss or hay. |
+| `DISEASE/Sporotrichosis/Treat` | Treat | The antifungal itraconazole, for months. |
+| `DISEASE/Sporotrichosis/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Skin. |
+
+### Chromoblastomycosis
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Chromoblastomycosis/Discovered` | Discovered | First described in Brazil by Alexandre Pedroso in 1911. |
+| `DISEASE/Chromoblastomycosis/Causes` | Causes | Slow, warty, crusted growths on the feet or legs that spread over years. |
+| `DISEASE/Chromoblastomycosis/Found` | Found | Tropical countries, India included; fungi in soil and wood enter through small cuts, mostly in barefoot farm workers. |
+| `DISEASE/Chromoblastomycosis/Prevent` | Prevent | Wear shoes and protect the skin when working outdoors. |
+| `DISEASE/Chromoblastomycosis/Treat` | Treat | Antifungals such as itraconazole for a long time; small patches are cut out or frozen. |
+| `DISEASE/Chromoblastomycosis/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Skin. |
+
+### Yaws
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Yaws/Discovered` | Discovered | Caused by a close cousin of the bacterium of syphilis, Treponema pallidum pertenue. |
+| `DISEASE/Yaws/Causes` | Causes | Sores on the skin and later damage to bones, mostly in children. |
+| `DISEASE/Yaws/Found` | Found | Warm, humid places in Africa, Asia and the Pacific; spread when skin touches an open sore. |
+| `DISEASE/Yaws/Prevent` | Prevent | Treating whole communities with one dose of an antibiotic, and washing with soap and water. |
+| `DISEASE/Yaws/Treat` | Treat | A single dose of the antibiotic azithromycin. |
+| `DISEASE/Yaws/Fact` | Card fact | In 2016 India became the first country the WHO declared free of yaws. |
+| `DISEASE/Yaws/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Skin, Bones and joints. |
+
+### Buruli ulcer
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Buruli ulcer/Discovered` | Discovered | First described in Australia in 1948, and named after Buruli in Uganda, where many cases were seen in the 1960s. |
+| `DISEASE/Buruli ulcer/Causes` | Causes | A painless lump that becomes a large, deep ulcer, because the bacteria release a toxin that kills skin. |
+| `DISEASE/Buruli ulcer/Found` | Found | West and Central Africa and Australia, near wetlands; how it is caught is not fully known. |
+| `DISEASE/Buruli ulcer/Prevent` | Prevent | There is no vaccine; finding and treating it early stops the damage. |
+| `DISEASE/Buruli ulcer/Treat` | Treat | Eight weeks of antibiotics such as rifampicin and clarithromycin. |
+| `DISEASE/Buruli ulcer/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Skin. |
+
+### Erysipelas
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Erysipelas/Discovered` | Discovered | Known since ancient times; Hippocrates wrote about it. |
+| `DISEASE/Erysipelas/Causes` | Causes | A bright red, raised, hot patch of skin with a sharp edge, often on a leg or the face, with fever. |
+| `DISEASE/Erysipelas/Found` | Found | Everywhere; streptococcus bacteria enter through small breaks in the skin. |
+| `DISEASE/Erysipelas/Prevent` | Prevent | Look after cuts and cracked skin, and treat athlete's foot. |
+| `DISEASE/Erysipelas/Treat` | Treat | Antibiotics such as penicillin. |
+| `DISEASE/Erysipelas/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Skin. |
+
+### Necrotising fasciitis
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Necrotising fasciitis/Discovered` | Discovered | Described in soldiers in the American Civil War, and given its name in 1952. |
+| `DISEASE/Necrotising fasciitis/Causes` | Causes | Pain far worse than the wound looks, then tissue under the skin dies fast, and shock follows. |
+| `DISEASE/Necrotising fasciitis/Found` | Found | Everywhere but rare; streptococcus and other bacteria enter through a wound. |
+| `DISEASE/Necrotising fasciitis/Prevent` | Prevent | Clean and cover wounds, and see a doctor quickly for pain that keeps getting worse. |
+| `DISEASE/Necrotising fasciitis/Treat` | Treat | Emergency surgery to remove dead tissue, with antibiotics; every hour counts. |
+| `DISEASE/Necrotising fasciitis/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Skin, Heart. |
+
+### Staphylococcal scalded skin syndrome
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Staphylococcal scalded skin syndrome/Discovered` | Discovered | Described in babies by the doctor Gottfried Ritter von Rittershain in Prague in 1878. |
+| `DISEASE/Staphylococcal scalded skin syndrome/Causes` | Causes | Fever, then the skin turns red and its top layer peels off in sheets, as if scalded, because of a bacterial toxin. |
+| `DISEASE/Staphylococcal scalded skin syndrome/Found` | Found | Everywhere, mostly in babies and young children; caused by Staphylococcus aureus. |
+| `DISEASE/Staphylococcal scalded skin syndrome/Prevent` | Prevent | Hand washing in nurseries, and treating skin infections early. |
+| `DISEASE/Staphylococcal scalded skin syndrome/Treat` | Treat | Antibiotics in hospital and care like that for a burn; the skin heals without scars. |
+| `DISEASE/Staphylococcal scalded skin syndrome/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Skin. |
+
+### Orf
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Orf/Discovered` | Discovered | A disease of sheep and goats known for centuries; its virus is a poxvirus. |
+| `DISEASE/Orf/Causes` | Causes | A firm, sometimes painful lump on a finger or hand that heals by itself. |
+| `DISEASE/Orf/Found` | Found | Wherever sheep and goats are kept; caught by touching the sores on their mouths. |
+| `DISEASE/Orf/Prevent` | Prevent | Wear gloves when handling lambs, kids and the mouths of sheep and goats. |
+| `DISEASE/Orf/Treat` | Treat | It heals by itself in about six weeks. |
+| `DISEASE/Orf/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Skin. |
+
+### Common warts
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Common warts/Discovered` | Discovered | Caused by human papillomaviruses; in 1907 Giuseppe Ciuffo showed warts were passed on by something smaller than bacteria. |
+| `DISEASE/Common warts/Causes` | Causes | Small, rough, harmless bumps on the skin, often on hands and feet. |
+| `DISEASE/Common warts/Found` | Found | Everywhere; caught by touch, and from wet floors around pools. |
+| `DISEASE/Common warts/Prevent` | Prevent | Do not share towels, and wear sandals in shared showers. |
+| `DISEASE/Common warts/Treat` | Treat | Many go away by themselves; others are frozen or treated with salicylic acid. |
+| `DISEASE/Common warts/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Skin. |
+
+### Herpetic whitlow
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Herpetic whitlow/Discovered` | Discovered | Caused by the herpes simplex virus, the same virus as cold sores. |
+| `DISEASE/Herpetic whitlow/Causes` | Causes | A painful, swollen fingertip with small blisters. |
+| `DISEASE/Herpetic whitlow/Found` | Found | Everywhere; caught when a finger touches a cold sore, so it is seen in children who suck their fingers and in health workers. |
+| `DISEASE/Herpetic whitlow/Prevent` | Prevent | Do not touch cold sores, and wear gloves when caring for patients. |
+| `DISEASE/Herpetic whitlow/Treat` | Treat | It heals by itself in two to three weeks; antivirals such as aciclovir help if given early. It must not be cut open. |
+| `DISEASE/Herpetic whitlow/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Skin. |
+
+### Cat-scratch disease
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Cat-scratch disease/Discovered` | Discovered | Its bacterium, Bartonella henselae, was identified in the early 1990s. |
+| `DISEASE/Cat-scratch disease/Causes` | Causes | A small bump where a cat scratched, then swollen, tender lymph nodes and fever. |
+| `DISEASE/Cat-scratch disease/Found` | Found | Everywhere; kittens carry the bacteria, and fleas spread them between cats. |
+| `DISEASE/Cat-scratch disease/Prevent` | Prevent | Wash scratches and bites, keep cats free of fleas, and do not let cats lick open wounds. |
+| `DISEASE/Cat-scratch disease/Treat` | Treat | Most people get better by themselves; antibiotics such as azithromycin help. |
+| `DISEASE/Cat-scratch disease/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Skin. |
+
+### Rat-bite fever
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Rat-bite fever/Discovered` | Discovered | Two bacteria cause it: Streptobacillus moniliformis, and Spirillum minus, whose form is called sodoku in Japan. |
+| `DISEASE/Rat-bite fever/Causes` | Causes | Fever, a rash and painful, swollen joints, a few days after a rat bite or scratch. |
+| `DISEASE/Rat-bite fever/Found` | Found | Everywhere rats live; also from food or water soiled by rats. |
+| `DISEASE/Rat-bite fever/Prevent` | Prevent | Keep rats away, wear gloves when handling pet rats, and wash any bite. |
+| `DISEASE/Rat-bite fever/Treat` | Treat | Antibiotics such as penicillin. |
+| `DISEASE/Rat-bite fever/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Skin, Bones and joints. |
+
+### Erysipeloid
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Erysipeloid/Discovered` | Discovered | Its bacterium, Erysipelothrix, was found by Robert Koch in 1876; it also causes a disease of pigs. |
+| `DISEASE/Erysipeloid/Causes` | Causes | A painful, purple-red swelling on a finger or hand that spreads slowly. |
+| `DISEASE/Erysipeloid/Found` | Found | Worldwide; in people who handle fish, meat or poultry, through small cuts. |
+| `DISEASE/Erysipeloid/Prevent` | Prevent | Wear gloves when handling raw fish and meat. |
+| `DISEASE/Erysipeloid/Treat` | Treat | The antibiotic penicillin. |
+| `DISEASE/Erysipeloid/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Skin. |
+
+### Fish tank granuloma
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Fish tank granuloma/Discovered` | Discovered | Caused by Mycobacterium marinum, first found in dead fish at an aquarium in Philadelphia in 1926. |
+| `DISEASE/Fish tank granuloma/Causes` | Causes | A slow bump or sore on a hand or finger, sometimes with more bumps up the arm. |
+| `DISEASE/Fish tank granuloma/Found` | Found | Worldwide; from fish tanks, pools and fish, through cuts. It is a cousin of the tuberculosis bacterium. |
+| `DISEASE/Fish tank granuloma/Prevent` | Prevent | Wear gloves when cleaning a fish tank. |
+| `DISEASE/Fish tank granuloma/Treat` | Treat | Months of antibiotics such as clarithromycin. |
+| `DISEASE/Fish tank granuloma/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Skin. |
+
+### Cutaneous larva migrans
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Cutaneous larva migrans/Discovered` | Discovered | Described in 1874 and called creeping eruption; the larvae of dog and cat hookworms cause it. |
+| `DISEASE/Cutaneous larva migrans/Causes` | Causes | An itchy, wavy red line that moves a little each day, as a larva wanders under the skin. |
+| `DISEASE/Cutaneous larva migrans/Found` | Found | Warm sandy beaches and soil where dogs and cats have left their droppings; the larvae enter bare skin. |
+| `DISEASE/Cutaneous larva migrans/Prevent` | Prevent | Wear shoes on beaches, sit on a towel, and deworm pets. |
+| `DISEASE/Cutaneous larva migrans/Treat` | Treat | Antiworm medicines such as albendazole or ivermectin. |
+| `DISEASE/Cutaneous larva migrans/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Skin. |
+
+### Hot tub folliculitis
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Hot tub folliculitis/Discovered` | Discovered | Linked to the bacterium Pseudomonas aeruginosa in hot tubs in the 1970s. |
+| `DISEASE/Hot tub folliculitis/Causes` | Causes | Itchy red bumps around hairs, mostly where a swimsuit sat, a day or two after a hot tub. |
+| `DISEASE/Hot tub folliculitis/Found` | Found | Everywhere; from hot tubs and pools with too little chlorine. |
+| `DISEASE/Hot tub folliculitis/Prevent` | Prevent | Keep hot tubs clean and properly chlorinated, and shower after using one. |
+| `DISEASE/Hot tub folliculitis/Treat` | Treat | It goes away by itself in a week or two. |
+| `DISEASE/Hot tub folliculitis/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Skin. |
+
+### Vibrio wound infection
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Vibrio wound infection/Discovered` | Discovered | Its bacterium, Vibrio vulnificus, was named in 1979. |
+| `DISEASE/Vibrio wound infection/Causes` | Causes | A wound swells, blisters and darkens fast; the bacteria can enter the blood and cause shock. |
+| `DISEASE/Vibrio wound infection/Found` | Found | Warm coastal seawater; through cuts, most dangerous for people with liver disease. |
+| `DISEASE/Vibrio wound infection/Prevent` | Prevent | Keep cuts out of warm seawater, and cover them. |
+| `DISEASE/Vibrio wound infection/Treat` | Treat | Antibiotics such as doxycycline, and surgery; it can kill within days. |
+| `DISEASE/Vibrio wound infection/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Skin, Heart. |
+
+### Toxic shock syndrome
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Toxic shock syndrome/Discovered` | Discovered | Named in 1978; an outbreak around 1980 was linked to very absorbent tampons. |
+| `DISEASE/Toxic shock syndrome/Causes` | Causes | Sudden high fever, a rash like sunburn and a dangerous fall in blood pressure, caused by a bacterial toxin. |
+| `DISEASE/Toxic shock syndrome/Found` | Found | Everywhere but rare; from Staphylococcus aureus or streptococcus, after a wound, surgery, or a tampon left in too long. |
+| `DISEASE/Toxic shock syndrome/Prevent` | Prevent | Change tampons often, and keep wounds clean. |
+| `DISEASE/Toxic shock syndrome/Treat` | Treat | Hospital care, antibiotics, and removing the source of the infection. |
+| `DISEASE/Toxic shock syndrome/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Heart, Kidneys, Skin. |
+
+### Pasteurella bite infection
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Pasteurella bite infection/Discovered` | Discovered | Pasteurella is named after Louis Pasteur, who studied chicken cholera, which one kind causes. |
+| `DISEASE/Pasteurella bite infection/Causes` | Causes | Within a day of a dog or cat bite, red, painful swelling; it can spread to joints and bone. |
+| `DISEASE/Pasteurella bite infection/Found` | Found | Everywhere; it lives in the mouths of most cats and many dogs. |
+| `DISEASE/Pasteurella bite infection/Prevent` | Prevent | Wash any bite at once with soap and water and see a doctor, above all for a cat bite. |
+| `DISEASE/Pasteurella bite infection/Treat` | Treat | Antibiotics such as amoxicillin with clavulanate. |
+| `DISEASE/Pasteurella bite infection/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Skin, Bones and joints. |
+
+### Lassa fever
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Lassa fever/Discovered` | Discovered | First found in 1969 in the town of Lassa in Nigeria, after two missionary nurses died. |
+| `DISEASE/Lassa fever/Causes` | Causes | Most people have a mild fever; some bleed, swell and go into shock. |
+| `DISEASE/Lassa fever/Found` | Found | West Africa; from food and homes soiled by the urine of multimammate rats, and from sick people's body fluids. |
+| `DISEASE/Lassa fever/Prevent` | Prevent | Store food in containers rats cannot get into, and keep homes clean. |
+| `DISEASE/Lassa fever/Treat` | Treat | The antiviral ribavirin, given early, and hospital care. |
+| `DISEASE/Lassa fever/Fact` | Card fact | About a third of the people who survive it lose some of their hearing. |
+| `DISEASE/Lassa fever/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Liver, Kidneys. |
+
+### Marburg virus disease
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Marburg virus disease/Discovered` | Discovered | Found in 1967 in Marburg, Germany, when laboratory workers fell ill from monkeys brought from Uganda. |
+| `DISEASE/Marburg virus disease/Causes` | Causes | Sudden fever, then vomiting, diarrhoea and bleeding; half or more of those who get it die. |
+| `DISEASE/Marburg virus disease/Found` | Found | Africa; from Egyptian fruit bats in caves and mines, and from sick people's body fluids. |
+| `DISEASE/Marburg virus disease/Prevent` | Prevent | Stay out of bat caves, and isolate patients with careful infection control. |
+| `DISEASE/Marburg virus disease/Treat` | Treat | Hospital care; no approved medicine kills the virus. |
+| `DISEASE/Marburg virus disease/Fact` | Card fact | It is a cousin of Ebola. |
+| `DISEASE/Marburg virus disease/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Liver, Spleen. |
+
+### Crimean-Congo haemorrhagic fever
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Crimean-Congo haemorrhagic fever/Discovered` | Discovered | Described in Crimea in 1944; the same virus was found in the Congo in 1956. |
+| `DISEASE/Crimean-Congo haemorrhagic fever/Causes` | Causes | Sudden fever and aches, then bruising and bleeding. |
+| `DISEASE/Crimean-Congo haemorrhagic fever/Found` | Found | Africa, the Balkans, the Middle East and Asia; from tick bites and from the blood of slaughtered animals. |
+| `DISEASE/Crimean-Congo haemorrhagic fever/Prevent` | Prevent | Use tick repellent, and wear gloves when slaughtering animals. |
+| `DISEASE/Crimean-Congo haemorrhagic fever/Treat` | Treat | Hospital care; ribavirin is sometimes used. |
+| `DISEASE/Crimean-Congo haemorrhagic fever/Fact` | Card fact | In India it was first found in Gujarat in 2011. |
+| `DISEASE/Crimean-Congo haemorrhagic fever/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Liver. |
+
+### Rift Valley fever
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Rift Valley fever/Discovered` | Discovered | Found in 1931 in sheep in the Rift Valley of Kenya. |
+| `DISEASE/Rift Valley fever/Causes` | Causes | Most people have a mild fever; a few get eye damage, swelling of the brain, or bleeding. |
+| `DISEASE/Rift Valley fever/Found` | Found | Africa and Arabia; from mosquito bites and from the blood of sick livestock. |
+| `DISEASE/Rift Valley fever/Prevent` | Prevent | Vaccinate livestock, and avoid mosquito bites. |
+| `DISEASE/Rift Valley fever/Treat` | Treat | Hospital care; no medicine kills the virus. |
+| `DISEASE/Rift Valley fever/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Liver, Eyes, Brain. |
+
+### Haemorrhagic fever with renal syndrome
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Haemorrhagic fever with renal syndrome/Discovered` | Discovered | Thousands of soldiers caught it in the Korean War; its virus, Hantaan, was found by Ho Wang Lee in 1976. |
+| `DISEASE/Haemorrhagic fever with renal syndrome/Causes` | Causes | Fever, then low blood pressure, kidney failure and small bleeds. |
+| `DISEASE/Haemorrhagic fever with renal syndrome/Found` | Found | East Asia and Europe; from breathing dust from the droppings of field mice. |
+| `DISEASE/Haemorrhagic fever with renal syndrome/Prevent` | Prevent | Keep rodents out of homes, and wet droppings before cleaning. |
+| `DISEASE/Haemorrhagic fever with renal syndrome/Treat` | Treat | Hospital care, sometimes dialysis; ribavirin given early helps. |
+| `DISEASE/Haemorrhagic fever with renal syndrome/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Kidneys. |
+
+### Nephropathia epidemica
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Nephropathia epidemica/Discovered` | Discovered | A milder form of the same disease, described in Sweden in 1934 and caused by the Puumala virus. |
+| `DISEASE/Nephropathia epidemica/Causes` | Causes | Fever, back pain and a short spell of weak kidneys; most people recover fully. |
+| `DISEASE/Nephropathia epidemica/Found` | Found | Northern and Central Europe; from the droppings of bank voles. |
+| `DISEASE/Nephropathia epidemica/Prevent` | Prevent | Avoid dust from vole droppings in sheds and cabins. |
+| `DISEASE/Nephropathia epidemica/Treat` | Treat | Rest and hospital care; most recover within weeks. |
+| `DISEASE/Nephropathia epidemica/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Kidneys. |
+
+### Seoul virus infection
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Seoul virus infection/Discovered` | Discovered | Found in rats in Seoul, South Korea, in the early 1980s. |
+| `DISEASE/Seoul virus infection/Causes` | Causes | Fever, then trouble with the kidneys and liver; milder than Hantaan. |
+| `DISEASE/Seoul virus infection/Found` | Found | Worldwide, wherever brown rats live, pet rats included. |
+| `DISEASE/Seoul virus infection/Prevent` | Prevent | Keep rats out of homes, and wash hands after handling pet rats. |
+| `DISEASE/Seoul virus infection/Treat` | Treat | Hospital care. |
+| `DISEASE/Seoul virus infection/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Kidneys, Liver. |
+
+### Omsk haemorrhagic fever
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Omsk haemorrhagic fever/Discovered` | Discovered | Described in Omsk, in Siberia, in the 1940s. |
+| `DISEASE/Omsk haemorrhagic fever/Causes` | Causes | Fever and bleeding, sometimes with lung trouble, and in some a second phase that affects the brain. |
+| `DISEASE/Omsk haemorrhagic fever/Found` | Found | Western Siberia; from tick bites and from muskrats. |
+| `DISEASE/Omsk haemorrhagic fever/Prevent` | Prevent | Avoid tick bites, and wear gloves when handling muskrats. |
+| `DISEASE/Omsk haemorrhagic fever/Treat` | Treat | Hospital care. |
+| `DISEASE/Omsk haemorrhagic fever/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Lungs, Brain. |
+
+### Alkhurma haemorrhagic fever
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Alkhurma haemorrhagic fever/Discovered` | Discovered | Found in Saudi Arabia in 1995; it is a close cousin of Kyasanur forest disease. |
+| `DISEASE/Alkhurma haemorrhagic fever/Causes` | Causes | Fever, then bleeding, and in some swelling of the brain. |
+| `DISEASE/Alkhurma haemorrhagic fever/Found` | Found | Saudi Arabia and Egypt; from tick bites, the blood of sheep and goats, and raw camel milk. |
+| `DISEASE/Alkhurma haemorrhagic fever/Prevent` | Prevent | Avoid ticks, wear gloves with livestock, and drink only boiled milk. |
+| `DISEASE/Alkhurma haemorrhagic fever/Treat` | Treat | Hospital care. |
+| `DISEASE/Alkhurma haemorrhagic fever/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Liver, Brain. |
+
+### Argentine haemorrhagic fever
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Argentine haemorrhagic fever/Discovered` | Discovered | Described among farm workers in Argentina in 1955; its virus, Junín, was found in 1958. |
+| `DISEASE/Argentine haemorrhagic fever/Causes` | Causes | Fever and aches, then bleeding and trouble with the nerves. |
+| `DISEASE/Argentine haemorrhagic fever/Found` | Found | The farmland of Argentina; from breathing dust from the droppings of field mice. |
+| `DISEASE/Argentine haemorrhagic fever/Prevent` | Prevent | A vaccine given to farm workers in Argentina. |
+| `DISEASE/Argentine haemorrhagic fever/Treat` | Treat | Plasma from people who have recovered, given early. |
+| `DISEASE/Argentine haemorrhagic fever/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Liver, Brain. |
+
+### Bolivian haemorrhagic fever
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Bolivian haemorrhagic fever/Discovered` | Discovered | Broke out in Bolivia in 1962; its virus is called Machupo. |
+| `DISEASE/Bolivian haemorrhagic fever/Causes` | Causes | Fever, then bleeding, shaking and shock. |
+| `DISEASE/Bolivian haemorrhagic fever/Found` | Found | Bolivia; from the droppings of a wild mouse, the large vesper mouse. |
+| `DISEASE/Bolivian haemorrhagic fever/Prevent` | Prevent | Trapping the mice in towns ended the first big outbreaks. |
+| `DISEASE/Bolivian haemorrhagic fever/Treat` | Treat | Hospital care; ribavirin may help. |
+| `DISEASE/Bolivian haemorrhagic fever/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Liver, Brain. |
+
+### Venezuelan haemorrhagic fever
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Venezuelan haemorrhagic fever/Discovered` | Discovered | First seen in Venezuela in 1989; its virus is called Guanarito. |
+| `DISEASE/Venezuelan haemorrhagic fever/Causes` | Causes | Fever and a sore throat, then bleeding. |
+| `DISEASE/Venezuelan haemorrhagic fever/Found` | Found | Venezuela; from the droppings of cane mice. |
+| `DISEASE/Venezuelan haemorrhagic fever/Prevent` | Prevent | Keep rodents away from homes and stored grain. |
+| `DISEASE/Venezuelan haemorrhagic fever/Treat` | Treat | Hospital care; ribavirin may help. |
+| `DISEASE/Venezuelan haemorrhagic fever/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Liver. |
+
+### Brazilian haemorrhagic fever
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Brazilian haemorrhagic fever/Discovered` | Discovered | Its virus, Sabiá, was found in 1990 after a woman near São Paulo died; only a few cases are known. |
+| `DISEASE/Brazilian haemorrhagic fever/Causes` | Causes | Fever, then damage to the liver and bleeding. |
+| `DISEASE/Brazilian haemorrhagic fever/Found` | Found | Brazil; the rodent that carries it is not known. Two laboratory workers have also caught it. |
+| `DISEASE/Brazilian haemorrhagic fever/Prevent` | Prevent | Strict safety in laboratories. |
+| `DISEASE/Brazilian haemorrhagic fever/Treat` | Treat | Hospital care; ribavirin may help. |
+| `DISEASE/Brazilian haemorrhagic fever/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Liver. |
+
+### Chapare haemorrhagic fever
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Chapare haemorrhagic fever/Discovered` | Discovered | First found in 2003 in the Chapare region of Bolivia; in 2019 it spread from patients to health workers. |
+| `DISEASE/Chapare haemorrhagic fever/Causes` | Causes | Fever and aches, then bleeding and sometimes trouble with the brain. |
+| `DISEASE/Chapare haemorrhagic fever/Found` | Found | Bolivia; from rodents, and from the body fluids of patients. |
+| `DISEASE/Chapare haemorrhagic fever/Prevent` | Prevent | Careful infection control in hospitals. |
+| `DISEASE/Chapare haemorrhagic fever/Treat` | Treat | Hospital care. |
+| `DISEASE/Chapare haemorrhagic fever/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Liver, Brain. |
+
+### Lujo haemorrhagic fever
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Lujo haemorrhagic fever/Discovered` | Discovered | Found in 2008, when a patient from Lusaka in Zambia was flown to Johannesburg and health workers caught it; its name joins the two cities. |
+| `DISEASE/Lujo haemorrhagic fever/Causes` | Causes | Fever and a rash, then bleeding and shock; four of the five people known to have had it died. |
+| `DISEASE/Lujo haemorrhagic fever/Found` | Found | Zambia; spread in hospital through body fluids. Its animal host is not known. |
+| `DISEASE/Lujo haemorrhagic fever/Prevent` | Prevent | Careful infection control in hospitals. |
+| `DISEASE/Lujo haemorrhagic fever/Treat` | Treat | Hospital care; the one survivor was given ribavirin. |
+| `DISEASE/Lujo haemorrhagic fever/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Liver. |
+
+### Severe fever with thrombocytopenia syndrome
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Severe fever with thrombocytopenia syndrome/Discovered` | Discovered | Found in China in 2009. |
+| `DISEASE/Severe fever with thrombocytopenia syndrome/Causes` | Causes | Fever, vomiting, and too few platelets, the cells that stop bleeding. |
+| `DISEASE/Severe fever with thrombocytopenia syndrome/Found` | Found | China, Korea and Japan; from tick bites, and sometimes from the blood of patients. |
+| `DISEASE/Severe fever with thrombocytopenia syndrome/Prevent` | Prevent | Avoid tick bites. |
+| `DISEASE/Severe fever with thrombocytopenia syndrome/Treat` | Treat | Hospital care. |
+| `DISEASE/Severe fever with thrombocytopenia syndrome/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Bone Marrow, Liver. |
+
+### Sudan virus disease
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Sudan virus disease/Discovered` | Discovered | First seen in South Sudan in 1976, the same year as Ebola in Zaire; it is a separate virus of the same family. |
+| `DISEASE/Sudan virus disease/Causes` | Causes | Fever, then vomiting, diarrhoea and bleeding; about half of those who get it die. |
+| `DISEASE/Sudan virus disease/Found` | Found | East Africa, with an outbreak in Uganda in 2022; from sick people's body fluids. |
+| `DISEASE/Sudan virus disease/Prevent` | Prevent | Isolating patients and tracing their contacts; the Ebola vaccine does not protect against it. |
+| `DISEASE/Sudan virus disease/Treat` | Treat | Hospital care; there is no approved medicine. |
+| `DISEASE/Sudan virus disease/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Liver, Spleen. |
+
+### Bundibugyo virus disease
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Bundibugyo virus disease/Discovered` | Discovered | Found in 2007 in Bundibugyo, in Uganda. |
+| `DISEASE/Bundibugyo virus disease/Causes` | Causes | Like Ebola, but fewer die: about a third. |
+| `DISEASE/Bundibugyo virus disease/Found` | Found | Uganda and the Democratic Republic of the Congo; from sick people's body fluids. |
+| `DISEASE/Bundibugyo virus disease/Prevent` | Prevent | Isolating patients and tracing their contacts. |
+| `DISEASE/Bundibugyo virus disease/Treat` | Treat | Hospital care. |
+| `DISEASE/Bundibugyo virus disease/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Liver, Spleen. |
+
+### Taï Forest virus disease
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Taï Forest virus disease/Discovered` | Discovered | Only one person is known to have had it: a scientist in Côte d'Ivoire in 1994, who had examined a dead chimpanzee. |
+| `DISEASE/Taï Forest virus disease/Causes` | Causes | Fever, diarrhoea and a rash; she recovered. |
+| `DISEASE/Taï Forest virus disease/Found` | Found | The Taï Forest of Côte d'Ivoire, in chimpanzees. |
+| `DISEASE/Taï Forest virus disease/Prevent` | Prevent | Gloves and protective clothing when handling sick or dead wild animals. |
+| `DISEASE/Taï Forest virus disease/Treat` | Treat | Hospital care; she survived. |
+| `DISEASE/Taï Forest virus disease/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Liver. |
+
 ## Part 2 — The pathogen types
 
 What the app tells a player about each kind of invader, and how it is beaten. These sentences name our playing pieces (Monocyte, Killer T-Cell) but they are making a claim about immunology, not about the rules.
@@ -2558,4 +3216,4 @@ Sentences from How to play that explain immunology in general rather than descri
 
 ---
 
-*1241 claims: 1093 diseases, 25 types, 70 cells, 6 classes, 12 organs, 16 events, 15 why, 4 elsewhere.*
+*1604 claims: 1456 diseases, 25 types, 70 cells, 6 classes, 12 organs, 16 events, 15 why, 4 elsewhere.*

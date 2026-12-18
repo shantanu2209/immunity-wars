@@ -21,7 +21,7 @@
  * publishes and the rig pins byte for byte.
  */
 export interface RuledChange {
-  /** The queue's number for it, `Q1` to `Q33`. */
+  /** The queue's number for it, `Q1` to `Q36`. */
   readonly queue: string;
   /** What the edit does, in words, for a report that names it. */
   readonly name: string;
@@ -1280,5 +1280,77 @@ export const RULED: readonly RuledChange[] = [
     find: '"Giant intestinal fluke":"EUK",\n};',
     replace:
       '"Giant intestinal fluke":"EUK",\n"Rocky Mountain spotted fever":"ICB","Indian tick typhus":"ICB","Ehrlichiosis":"ICB","Anaplasmosis":"ICB","Babesiosis":"EUK","Tick-borne encephalitis":"ENV","Tick-borne relapsing fever":"EXB","Tularemia":"ICB","Powassan virus disease":"ENV","Eastern equine encephalitis":"ENV","St. Louis encephalitis":"ENV","La Crosse encephalitis":"ENV","Ross River fever":"ENV","Mayaro fever":"ENV","Cutaneous leishmaniasis":"EUK","Sandfly fever":"ENV","Murine typhus":"ICB","Trench fever":"ICB","Loiasis":"EUK","Oropouche fever":"ENV",\n};',
+  },
+  // Q34, THE BREATHING PACK: TWENTY CARDS BREATHED IN, AND NO GAME CHANGES THAT IS NOT MADE OF IT (Shantanu, 18 December 2026,
+  // filling the deck: "agree with all (for now)"; docs/LOOK_PLAN.md section 68; docs/DEVIATIONS.md
+  // #34). Three tables in the original, as in the content.
+  {
+    queue: 'Q34',
+    name: 'the twenty cards the breathing pack brings',
+    find: '{dz:"Oropouche fever",type:"virus",lane:"bite"},\n];\n',
+    replace:
+      '{dz:"Oropouche fever",type:"virus",lane:"bite"},\n{dz:"Croup",type:"virus",lane:"nose"},\n{dz:"Bird flu (H5N1)",type:"virus",lane:"nose"},\n{dz:"SARS",type:"virus",lane:"nose"},\n{dz:"Hantavirus pulmonary syndrome",type:"virus",lane:"nose"},\n{dz:"Psittacosis",type:"bacteria",lane:"nose"},\n{dz:"Hib disease",type:"bacteria",lane:"nose"},\n{dz:"Valley fever",type:"fungus",lane:"nose"},\n{dz:"Blastomycosis",type:"fungus",lane:"nose"},\n{dz:"Enterovirus D68",type:"virus",lane:"nose"},\n{dz:"Scarlet fever",type:"bacteria",lane:"nose"},\n{dz:"Glanders",type:"bacteria",lane:"nose"},\n{dz:"Lymphocytic choriomeningitis",type:"virus",lane:"nose"},\n{dz:"Roseola",type:"virus",lane:"nose"},\n{dz:"Hendra virus",type:"virus",lane:"nose"},\n{dz:"Paracoccidioidomycosis",type:"fungus",lane:"nose"},\n{dz:"Pontiac fever",type:"bacteria",lane:"nose"},\n{dz:"Adenovirus pneumonia",type:"virus",lane:"nose"},\n{dz:"Parechovirus infection",type:"virus",lane:"nose"},\n{dz:"Meningococcal septicaemia",type:"bacteria",lane:"nose"},\n{dz:"C. pneumoniae infection",type:"bacteria",lane:"nose"},\n];\n',
+  },
+  {
+    queue: 'Q34',
+    name: 'where the breathing cards head for',
+    find: '"Oropouche fever":["brain"],\n};',
+    replace:
+      '"Oropouche fever":["brain"],\n"Croup":["lungs"],"Bird flu (H5N1)":["lungs"],"SARS":["lungs"],"Hantavirus pulmonary syndrome":["lungs","heart"],"Psittacosis":["lungs"],"Hib disease":["brain","lungs"],"Valley fever":["lungs"],"Blastomycosis":["lungs","skin"],"Enterovirus D68":["lungs","brain"],"Scarlet fever":["skin","heart"],"Glanders":["lungs","skin"],"Lymphocytic choriomeningitis":["brain"],"Roseola":["skin","brain"],"Hendra virus":["lungs","brain"],"Paracoccidioidomycosis":["lungs","skin"],"Pontiac fever":["lungs"],"Adenovirus pneumonia":["lungs","eyes"],"Parechovirus infection":["brain"],"Meningococcal septicaemia":["heart","kidneys","skin"],"C. pneumoniae infection":["lungs"],\n};',
+  },
+  {
+    queue: 'Q34',
+    name: "the breathing cards' antigen classes",
+    find: '"Oropouche fever":"ENV",\n};',
+    replace:
+      '"Oropouche fever":"ENV",\n"Croup":"ENV","Bird flu (H5N1)":"ENV","SARS":"ENV","Hantavirus pulmonary syndrome":"ENV","Psittacosis":"ICB","Hib disease":"EXB","Valley fever":"EUK","Blastomycosis":"EUK","Enterovirus D68":"NAK","Scarlet fever":"EXB","Glanders":"ICB","Lymphocytic choriomeningitis":"ENV","Roseola":"ENV","Hendra virus":"ENV","Paracoccidioidomycosis":"EUK","Pontiac fever":"ICB","Adenovirus pneumonia":"NAK","Parechovirus infection":"NAK","Meningococcal septicaemia":"EXB","C. pneumoniae infection":"ICB",\n};',
+  },
+  // Q35, THE SKIN AND TOUCH PACK: TWENTY CARDS BY A TOUCH OR A WOUND, AND NO GAME CHANGES THAT IS NOT MADE OF IT (Shantanu, 18 December 2026,
+  // filling the deck: "agree with all (for now)"; docs/LOOK_PLAN.md section 69; docs/DEVIATIONS.md
+  // #35). Three tables in the original, as in the content.
+  {
+    queue: 'Q35',
+    name: 'the twenty cards the skin and touch pack brings',
+    find: '{dz:"C. pneumoniae infection",type:"bacteria",lane:"nose"},\n];\n',
+    replace:
+      '{dz:"C. pneumoniae infection",type:"bacteria",lane:"nose"},\n{dz:"Mpox",type:"virus",lane:"contact"},\n{dz:"Sporotrichosis",type:"fungus",lane:"wound"},\n{dz:"Chromoblastomycosis",type:"fungus",lane:"wound"},\n{dz:"Yaws",type:"bacteria",lane:"contact"},\n{dz:"Buruli ulcer",type:"bacteria",lane:"wound"},\n{dz:"Erysipelas",type:"bacteria",lane:"wound"},\n{dz:"Necrotising fasciitis",type:"bacteria",lane:"wound"},\n{dz:"Staphylococcal scalded skin syndrome",type:"bacteria",lane:"contact"},\n{dz:"Orf",type:"virus",lane:"contact"},\n{dz:"Common warts",type:"virus",lane:"contact"},\n{dz:"Herpetic whitlow",type:"virus",lane:"contact"},\n{dz:"Cat-scratch disease",type:"bacteria",lane:"wound"},\n{dz:"Rat-bite fever",type:"bacteria",lane:"wound"},\n{dz:"Erysipeloid",type:"bacteria",lane:"wound"},\n{dz:"Fish tank granuloma",type:"bacteria",lane:"wound"},\n{dz:"Cutaneous larva migrans",type:"worm",lane:"contact"},\n{dz:"Hot tub folliculitis",type:"bacteria",lane:"contact"},\n{dz:"Vibrio wound infection",type:"bacteria",lane:"wound"},\n{dz:"Toxic shock syndrome",type:"bacteria",lane:"contact"},\n{dz:"Pasteurella bite infection",type:"bacteria",lane:"wound"},\n];\n',
+  },
+  {
+    queue: 'Q35',
+    name: 'where the skin and touch cards head for',
+    find: '"C. pneumoniae infection":["lungs"],\n};',
+    replace:
+      '"C. pneumoniae infection":["lungs"],\n"Mpox":["skin"],"Sporotrichosis":["skin"],"Chromoblastomycosis":["skin"],"Yaws":["skin","bones"],"Buruli ulcer":["skin"],"Erysipelas":["skin"],"Necrotising fasciitis":["skin","heart"],"Staphylococcal scalded skin syndrome":["skin"],"Orf":["skin"],"Common warts":["skin"],"Herpetic whitlow":["skin"],"Cat-scratch disease":["skin"],"Rat-bite fever":["skin","bones"],"Erysipeloid":["skin"],"Fish tank granuloma":["skin"],"Cutaneous larva migrans":["skin"],"Hot tub folliculitis":["skin"],"Vibrio wound infection":["skin","heart"],"Toxic shock syndrome":["heart","kidneys","skin"],"Pasteurella bite infection":["skin","bones"],\n};',
+  },
+  {
+    queue: 'Q35',
+    name: "the skin and touch cards' antigen classes",
+    find: '"C. pneumoniae infection":"ICB",\n};',
+    replace:
+      '"C. pneumoniae infection":"ICB",\n"Mpox":"ENV","Sporotrichosis":"EUK","Chromoblastomycosis":"EUK","Yaws":"EXB","Buruli ulcer":"EXB","Erysipelas":"EXB","Necrotising fasciitis":"EXB","Staphylococcal scalded skin syndrome":"EXB","Orf":"ENV","Common warts":"NAK","Herpetic whitlow":"ENV","Cat-scratch disease":"ICB","Rat-bite fever":"EXB","Erysipeloid":"EXB","Fish tank granuloma":"ICB","Cutaneous larva migrans":"EUK","Hot tub folliculitis":"EXB","Vibrio wound infection":"EXB","Toxic shock syndrome":"EXB","Pasteurella bite infection":"EXB",\n};',
+  },
+  // Q36, THE HAEMORRHAGIC FEVERS PACK: NINETEEN CARDS, AND NO GAME CHANGES THAT IS NOT MADE OF IT (Shantanu, 18 December 2026,
+  // filling the deck: "agree with all (for now)"; docs/LOOK_PLAN.md section 70; docs/DEVIATIONS.md
+  // #36). Three tables in the original, as in the content.
+  {
+    queue: 'Q36',
+    name: 'the nineteen cards the haemorrhagic fevers pack brings',
+    find: '{dz:"Pasteurella bite infection",type:"bacteria",lane:"wound"},\n];\n',
+    replace:
+      '{dz:"Pasteurella bite infection",type:"bacteria",lane:"wound"},\n{dz:"Lassa fever",type:"virus",lane:"contact"},\n{dz:"Marburg virus disease",type:"virus",lane:"contact"},\n{dz:"Crimean-Congo haemorrhagic fever",type:"virus",lane:"bite"},\n{dz:"Rift Valley fever",type:"virus",lane:"bite"},\n{dz:"Haemorrhagic fever with renal syndrome",type:"virus",lane:"nose"},\n{dz:"Nephropathia epidemica",type:"virus",lane:"nose"},\n{dz:"Seoul virus infection",type:"virus",lane:"nose"},\n{dz:"Omsk haemorrhagic fever",type:"virus",lane:"bite"},\n{dz:"Alkhurma haemorrhagic fever",type:"virus",lane:"bite"},\n{dz:"Argentine haemorrhagic fever",type:"virus",lane:"nose"},\n{dz:"Bolivian haemorrhagic fever",type:"virus",lane:"nose"},\n{dz:"Venezuelan haemorrhagic fever",type:"virus",lane:"nose"},\n{dz:"Brazilian haemorrhagic fever",type:"virus",lane:"nose"},\n{dz:"Chapare haemorrhagic fever",type:"virus",lane:"contact"},\n{dz:"Lujo haemorrhagic fever",type:"virus",lane:"contact"},\n{dz:"Severe fever with thrombocytopenia syndrome",type:"virus",lane:"bite"},\n{dz:"Sudan virus disease",type:"virus",lane:"contact"},\n{dz:"Bundibugyo virus disease",type:"virus",lane:"contact"},\n{dz:"Taï Forest virus disease",type:"virus",lane:"contact"},\n];\n',
+  },
+  {
+    queue: 'Q36',
+    name: 'where the haemorrhagic fever cards head for',
+    find: '"Pasteurella bite infection":["skin","bones"],\n};',
+    replace:
+      '"Pasteurella bite infection":["skin","bones"],\n"Lassa fever":["liver","kidneys"],"Marburg virus disease":["liver","spleen"],"Crimean-Congo haemorrhagic fever":["liver"],"Rift Valley fever":["liver","eyes","brain"],"Haemorrhagic fever with renal syndrome":["kidneys"],"Nephropathia epidemica":["kidneys"],"Seoul virus infection":["kidneys","liver"],"Omsk haemorrhagic fever":["lungs","brain"],"Alkhurma haemorrhagic fever":["liver","brain"],"Argentine haemorrhagic fever":["liver","brain"],"Bolivian haemorrhagic fever":["liver","brain"],"Venezuelan haemorrhagic fever":["liver"],"Brazilian haemorrhagic fever":["liver"],"Chapare haemorrhagic fever":["liver","brain"],"Lujo haemorrhagic fever":["liver"],"Severe fever with thrombocytopenia syndrome":["marrow","liver"],"Sudan virus disease":["liver","spleen"],"Bundibugyo virus disease":["liver","spleen"],"Taï Forest virus disease":["liver"],\n};',
+  },
+  {
+    queue: 'Q36',
+    name: "the haemorrhagic fever cards' antigen classes",
+    find: '"Pasteurella bite infection":"EXB",\n};',
+    replace:
+      '"Pasteurella bite infection":"EXB",\n"Lassa fever":"ENV","Marburg virus disease":"ENV","Crimean-Congo haemorrhagic fever":"ENV","Rift Valley fever":"ENV","Haemorrhagic fever with renal syndrome":"ENV","Nephropathia epidemica":"ENV","Seoul virus infection":"ENV","Omsk haemorrhagic fever":"ENV","Alkhurma haemorrhagic fever":"ENV","Argentine haemorrhagic fever":"ENV","Bolivian haemorrhagic fever":"ENV","Venezuelan haemorrhagic fever":"ENV","Brazilian haemorrhagic fever":"ENV","Chapare haemorrhagic fever":"ENV","Lujo haemorrhagic fever":"ENV","Severe fever with thrombocytopenia syndrome":"ENV","Sudan virus disease":"ENV","Bundibugyo virus disease":"ENV","Taï Forest virus disease":"ENV",\n};',
   },
 ];
