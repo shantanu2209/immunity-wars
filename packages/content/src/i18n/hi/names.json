@@ -241,5 +241,11 @@
   "disease.Melioidosis": "मेलियोइडोसिस",
   "disease.Epidemic typhus": "महामारी टाइफस",
   "disease.Chinese liver fluke": "चीनी लिवर फ्लूक",
+  "disease.Urinary infection (E. coli)": "पेशाब का संक्रमण (ई. कोलाई)",
+  "disease.Enterococcal infection": "एंटेरोकोकल संक्रमण",
+  "disease.Klebsiella pneumonia": "क्लेबसिएला निमोनिया",
+  "disease.Abdominal abscess": "पेट का फोड़ा",
+  "disease.Line infection (Staph epidermidis)": "ड्रिप लाइन का संक्रमण (स्टैफ़ एपिडर्मिडिस)",
+  "disease.Endocarditis from mouth bacteria": "मुँह के बैक्टीरिया से एंडोकार्डाइटिस",
   "resident.lymphNode": "लसीका गाँठ का मैक्रोफेज"
 }

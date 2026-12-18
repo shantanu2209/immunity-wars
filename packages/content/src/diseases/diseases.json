@@ -39,7 +39,13 @@
     "Q fever": "Breathing in just one bacterium may be enough to catch it.",
     "Melioidosis": "India is thought to have more cases than any other country.",
     "Epidemic typhus": "In some wars it killed more soldiers than the fighting did.",
-    "Chinese liver fluke": "The WHO's cancer agency lists it as a cause of cancer."
+    "Chinese liver fluke": "The WHO's cancer agency lists it as a cause of cancer.",
+    "Urinary infection (E. coli)": "About half of all women have at least one urinary infection in their lifetime.",
+    "Enterococcal infection": "It is tough enough to survive for days on hospital surfaces.",
+    "Klebsiella pneumonia": "Some hospital strains resist carbapenems, among the strongest antibiotics we have.",
+    "Abdominal abscess": "Most are caused by several kinds of gut bacteria at once, many of which cannot live in oxygen.",
+    "Line infection (Staph epidermidis)": "Its slimy coat, a biofilm, shields it from antibodies and antibiotics alike.",
+    "Endocarditis from mouth bacteria": "Even brushing your teeth puts a few mouth bacteria into your blood for a few minutes."
   },
   "DZINFO": {
     "Influenza": {
@@ -860,6 +866,48 @@
       "w": "East Asia, in China, Korea and Vietnam; caught by eating raw or undercooked freshwater fish.",
       "p": "Cook freshwater fish well.",
       "r": "Praziquantel kills the worms."
+    },
+    "Urinary infection (E. coli)": {
+      "d": "Theodor Escherich described E. coli in 1885. It is the commonest cause of urinary infection.",
+      "c": "Gut bacteria that reach the urinary tract cause burning and the need to pass urine often. Left alone, they can climb to the kidneys.",
+      "w": "Worldwide and very common, above all in women and girls, whose urethra is short.",
+      "p": "Drink enough water, do not hold urine in, and wipe from front to back.",
+      "r": "A short course of antibiotics, chosen by a doctor. Resistance is rising."
+    },
+    "Enterococcal infection": {
+      "d": "Enterococci were first described in 1899, from the human gut.",
+      "c": "Harmless in the gut, they cause urinary, wound and bloodstream infections, and can settle on heart valves.",
+      "w": "Worldwide, mostly in hospitals, in people who are already ill.",
+      "p": "Hand washing in hospitals, and careful use of antibiotics and catheters.",
+      "r": "Antibiotics. Some strains, called VRE, resist even vancomycin, a drug kept for when others fail."
+    },
+    "Klebsiella pneumonia": {
+      "d": "Described by Carl Friedländer in 1882, and named after Edwin Klebs.",
+      "c": "It lives in the gut and the throat. In the lungs it causes a severe pneumonia with thick, dark red sputum.",
+      "w": "Worldwide, above all in hospitals, and in people with diabetes or who drink heavily.",
+      "p": "Hand washing, clean equipment in hospitals, and careful antibiotic use.",
+      "r": "Antibiotics. Some strains now resist nearly all of them, so the WHO lists it as a priority."
+    },
+    "Abdominal abscess": {
+      "d": "A pocket of pus inside the belly, made by the gut's own bacteria.",
+      "c": "When the gut is torn or bursts, as with a burst appendix, its bacteria escape and wall themselves off in a pocket of pus, in the belly or the liver.",
+      "w": "Worldwide, after a burst appendix, bowel surgery or an injury.",
+      "p": "Treat appendicitis early, before the appendix bursts.",
+      "r": "The pus is drained, often with a needle guided by a scan, and antibiotics are given."
+    },
+    "Line infection (Staph epidermidis)": {
+      "d": "Staphylococcus epidermidis lives on everyone's skin. Friedrich Rosenbach told it apart from Staphylococcus aureus in 1884.",
+      "c": "Harmless on the skin, it rides a drip line or an implant into the body, coats it in a slimy film, and reaches the blood and the heart valves.",
+      "w": "Worldwide, and one of the commonest causes of infection from hospital drips and implants.",
+      "p": "Clean the skin and hands before a line goes in, and take lines out when they are no longer needed.",
+      "r": "Antibiotics, and often taking out the infected line or implant."
+    },
+    "Endocarditis from mouth bacteria": {
+      "d": "Streptococci that live in everyone's mouth, such as Streptococcus mitis and Streptococcus sanguinis.",
+      "c": "Bleeding gums let mouth bacteria into the blood. Most are cleared, but on a damaged heart valve they settle and grow slowly.",
+      "w": "Worldwide, more likely with bad teeth and gums, or a valve already damaged by rheumatic fever.",
+      "p": "Brush, clean between your teeth and see a dentist. People with damaged valves may be given antibiotics before dental work.",
+      "r": "Weeks of intravenous antibiotics, and sometimes surgery on the valve."
     }
   },
   "DZSTATS": {
@@ -979,6 +1027,12 @@
     "Q fever": [2, 3, 3, 4, "Rare"],
     "Melioidosis": [1, 5, 2, 4, "Rare"],
     "Epidemic typhus": [3, 5, 3, 3, "Legendary"],
-    "Chinese liver fluke": [2, 3, 1, 5, "Rare"]
+    "Chinese liver fluke": [2, 3, 1, 5, "Rare"],
+    "Urinary infection (E. coli)": [1, 2, 3, 3, "Common"],
+    "Enterococcal infection": [2, 3, 2, 4, "Rare"],
+    "Klebsiella pneumonia": [2, 4, 3, 4, "Rare"],
+    "Abdominal abscess": [1, 4, 2, 3, "Rare"],
+    "Line infection (Staph epidermidis)": [1, 2, 2, 4, "Common"],
+    "Endocarditis from mouth bacteria": [1, 4, 1, 4, "Rare"]
   }
 }

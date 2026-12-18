@@ -6,9 +6,9 @@ and verdicts belong in [`MEDICAL_REVIEW_GUIDE.md`](MEDICAL_REVIEW_GUIDE.md)**, w
 by hand and which the generator never touches. What a reviewer receives is the .docx built from
 this same data.
 
-Generated 2026-12-17 from `packages/content/src` — pack `immunity-wars-core`, content `1.6.0`, rules `4.3.0`.
+Generated 2026-12-18 from `packages/content/src` — pack `immunity-wars-core`, content `1.6.0`, rules `4.3.0`.
 
-**882 claims.** Game mechanics are deliberately excluded: how a disease behaves on
+**928 claims.** Game mechanics are deliberately excluded: how a disease behaves on
 the board, how many hits it takes, its antigen class, its entry route and the four stat bars are
 design decisions rather than medical claims, and are not here to be reviewed. **One exception:**
 each card's "Can infect" line is included, labelled as a game simplification, so that a case
@@ -1352,6 +1352,78 @@ Every word of text the app shows on a disease card. **The two fields to check fi
 | `DISEASE/Chinese liver fluke/Fact` | Card fact | The WHO's cancer agency lists it as a cause of cancer. |
 | `DISEASE/Chinese liver fluke/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Liver. |
 
+### Urinary infection (E. coli)
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Urinary infection (E. coli)/Discovered` | Discovered | Theodor Escherich described E. coli in 1885. It is the commonest cause of urinary infection. |
+| `DISEASE/Urinary infection (E. coli)/Causes` | Causes | Gut bacteria that reach the urinary tract cause burning and the need to pass urine often. Left alone, they can climb to the kidneys. |
+| `DISEASE/Urinary infection (E. coli)/Found` | Found | Worldwide and very common, above all in women and girls, whose urethra is short. |
+| `DISEASE/Urinary infection (E. coli)/Prevent` | Prevent | Drink enough water, do not hold urine in, and wipe from front to back. |
+| `DISEASE/Urinary infection (E. coli)/Treat` | Treat | A short course of antibiotics, chosen by a doctor. Resistance is rising. |
+| `DISEASE/Urinary infection (E. coli)/Fact` | Card fact | About half of all women have at least one urinary infection in their lifetime. |
+| `DISEASE/Urinary infection (E. coli)/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Kidneys. |
+
+### Enterococcal infection
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Enterococcal infection/Discovered` | Discovered | Enterococci were first described in 1899, from the human gut. |
+| `DISEASE/Enterococcal infection/Causes` | Causes | Harmless in the gut, they cause urinary, wound and bloodstream infections, and can settle on heart valves. |
+| `DISEASE/Enterococcal infection/Found` | Found | Worldwide, mostly in hospitals, in people who are already ill. |
+| `DISEASE/Enterococcal infection/Prevent` | Prevent | Hand washing in hospitals, and careful use of antibiotics and catheters. |
+| `DISEASE/Enterococcal infection/Treat` | Treat | Antibiotics. Some strains, called VRE, resist even vancomycin, a drug kept for when others fail. |
+| `DISEASE/Enterococcal infection/Fact` | Card fact | It is tough enough to survive for days on hospital surfaces. |
+| `DISEASE/Enterococcal infection/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Kidneys, Heart. |
+
+### Klebsiella pneumonia
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Klebsiella pneumonia/Discovered` | Discovered | Described by Carl Friedländer in 1882, and named after Edwin Klebs. |
+| `DISEASE/Klebsiella pneumonia/Causes` | Causes | It lives in the gut and the throat. In the lungs it causes a severe pneumonia with thick, dark red sputum. |
+| `DISEASE/Klebsiella pneumonia/Found` | Found | Worldwide, above all in hospitals, and in people with diabetes or who drink heavily. |
+| `DISEASE/Klebsiella pneumonia/Prevent` | Prevent | Hand washing, clean equipment in hospitals, and careful antibiotic use. |
+| `DISEASE/Klebsiella pneumonia/Treat` | Treat | Antibiotics. Some strains now resist nearly all of them, so the WHO lists it as a priority. |
+| `DISEASE/Klebsiella pneumonia/Fact` | Card fact | Some hospital strains resist carbapenems, among the strongest antibiotics we have. |
+| `DISEASE/Klebsiella pneumonia/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Lungs. |
+
+### Abdominal abscess
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Abdominal abscess/Discovered` | Discovered | A pocket of pus inside the belly, made by the gut's own bacteria. |
+| `DISEASE/Abdominal abscess/Causes` | Causes | When the gut is torn or bursts, as with a burst appendix, its bacteria escape and wall themselves off in a pocket of pus, in the belly or the liver. |
+| `DISEASE/Abdominal abscess/Found` | Found | Worldwide, after a burst appendix, bowel surgery or an injury. |
+| `DISEASE/Abdominal abscess/Prevent` | Prevent | Treat appendicitis early, before the appendix bursts. |
+| `DISEASE/Abdominal abscess/Treat` | Treat | The pus is drained, often with a needle guided by a scan, and antibiotics are given. |
+| `DISEASE/Abdominal abscess/Fact` | Card fact | Most are caused by several kinds of gut bacteria at once, many of which cannot live in oxygen. |
+| `DISEASE/Abdominal abscess/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Liver. |
+
+### Line infection (Staph epidermidis)
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Line infection (Staph epidermidis)/Discovered` | Discovered | Staphylococcus epidermidis lives on everyone's skin. Friedrich Rosenbach told it apart from Staphylococcus aureus in 1884. |
+| `DISEASE/Line infection (Staph epidermidis)/Causes` | Causes | Harmless on the skin, it rides a drip line or an implant into the body, coats it in a slimy film, and reaches the blood and the heart valves. |
+| `DISEASE/Line infection (Staph epidermidis)/Found` | Found | Worldwide, and one of the commonest causes of infection from hospital drips and implants. |
+| `DISEASE/Line infection (Staph epidermidis)/Prevent` | Prevent | Clean the skin and hands before a line goes in, and take lines out when they are no longer needed. |
+| `DISEASE/Line infection (Staph epidermidis)/Treat` | Treat | Antibiotics, and often taking out the infected line or implant. |
+| `DISEASE/Line infection (Staph epidermidis)/Fact` | Card fact | Its slimy coat, a biofilm, shields it from antibodies and antibiotics alike. |
+| `DISEASE/Line infection (Staph epidermidis)/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Heart. |
+
+### Endocarditis from mouth bacteria
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Endocarditis from mouth bacteria/Discovered` | Discovered | Streptococci that live in everyone's mouth, such as Streptococcus mitis and Streptococcus sanguinis. |
+| `DISEASE/Endocarditis from mouth bacteria/Causes` | Causes | Bleeding gums let mouth bacteria into the blood. Most are cleared, but on a damaged heart valve they settle and grow slowly. |
+| `DISEASE/Endocarditis from mouth bacteria/Found` | Found | Worldwide, more likely with bad teeth and gums, or a valve already damaged by rheumatic fever. |
+| `DISEASE/Endocarditis from mouth bacteria/Prevent` | Prevent | Brush, clean between your teeth and see a dentist. People with damaged valves may be given antibiotics before dental work. |
+| `DISEASE/Endocarditis from mouth bacteria/Treat` | Treat | Weeks of intravenous antibiotics, and sometimes surgery on the valve. |
+| `DISEASE/Endocarditis from mouth bacteria/Fact` | Card fact | Even brushing your teeth puts a few mouth bacteria into your blood for a few minutes. |
+| `DISEASE/Endocarditis from mouth bacteria/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Heart. |
+
 ## Part 2 — The pathogen types
 
 What the app tells a player about each kind of invader, and how it is beaten. These sentences name our playing pieces (Monocyte, Killer T-Cell) but they are making a claim about immunology, not about the rules.
@@ -1578,6 +1650,18 @@ Seven cells a player commands, each with a card, and seven resident macrophages 
 |---|---|---|
 | `CELL/resident/skin` | The name we use | The macrophage that lives in the Skin is called the Dermal macrophage. |
 
+### Intestinal macrophage
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `CELL/resident/gut` | The name we use | The macrophage that lives in the Gut is called the Intestinal macrophage. |
+
+### Mucosal macrophage
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `CELL/resident/tract` | The name we use | The macrophage that lives in the Urinary and reproductive tract is called the Mucosal macrophage. |
+
 ## Part 4 — The antigen classes
 
 The app groups pathogens into six classes by what an antibody actually binds to, and shows this description of each. Which disease we put in which class is a game decision and is not included; whether the description of the class is true is not.
@@ -1671,6 +1755,18 @@ What the app says about how infection reaches each organ. The damage each organ 
 | Claim id | Field | What the app says |
 |---|---|---|
 | `ORGAN/skin` | How infection reaches it | The skin is the body's first barrier. Broken or burned skin lets germs in faster and deeper, which is why burns so often become infected. |
+
+### Gut
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `ORGAN/gut` | How infection reaches it | The gut lining is a barrier. When it is damaged, germs get through faster, and the body's own gut bacteria can leak into the blood, a real cause of sepsis. |
+
+### Urinary and reproductive tract
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `ORGAN/tract` | How infection reaches it | The lining of the urinary and reproductive tract is a barrier. Once it is inflamed or sore, other germs get through it more easily, which is why one sexually transmitted infection raises the risk of catching another. |
 
 ## Part 6 — Why each event happens
 
@@ -1884,4 +1980,4 @@ Sentences from How to play that explain immunology in general rather than descri
 
 ---
 
-*882 claims: 742 diseases, 25 types, 66 cells, 6 classes, 8 organs, 16 events, 15 why, 4 elsewhere.*
+*928 claims: 784 diseases, 25 types, 68 cells, 6 classes, 10 organs, 16 events, 15 why, 4 elsewhere.*

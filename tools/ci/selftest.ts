@@ -3121,7 +3121,7 @@ const CONTROLS: readonly Control[] = [
     id: 'reachability-report-whole',
     why: "FINDINGS #104: the reachability report's currency check sampled two numbers, so when queue Q3 declared Pathogen X's tropism the report went on saying it had none, and the check passed. It compares the whole report now.",
     file: 'docs/CONTENT_REACHABILITY.md',
-    mutate: (t) => t.replace('TROPISM: **118 entries**', 'TROPISM: **117 entries**'),
+    mutate: (t) => t.replace('TROPISM: **124 entries**', 'TROPISM: **123 entries**'),
     gate: 'pnpm --filter @immunity-wars/equivalence exec vitest run src/content-reachability.test.ts',
     expect: 'is up to date with the content it describes',
   },
@@ -3286,6 +3286,23 @@ const CONTROLS: readonly Control[] = [
       t.replace('node.hp <= 0 || held.length >= LYMPH_NODES.holds ||', 'node.hp <= 0 ||'),
     gate: 'pnpm --filter @immunity-wars/equivalence exec vitest run src/queue-rules.test.ts',
     expect: 'A FULL NODE LET A CELL ACROSS',
+  },
+  {
+    id: 'queue-q27-an-own-germ-comes-through-no-door',
+    why: 'Queue Q27 (docs/LOOK_PLAN.md section 60): in a game with the body’s own flora, a germ that lives on the body gets out of its home and comes through no door. With E. coli’s home taken off the content’s list, it walks the Gut route: the queue’s test must FAIL saying E. coli came through a door.',
+    file: 'packages/content/src/rules/tropism.json',
+    mutate: (t) => t.replace('"Urinary infection (E. coli)": "gut",', ''),
+    gate: 'pnpm --filter @immunity-wars/equivalence exec vitest run src/queue-rules.test.ts',
+    expect: 'E. COLI CAME THROUGH A DOOR',
+  },
+  {
+    id: 'queue-q27-an-own-germ-climbs-to-the-kidneys',
+    why: 'Queue Q27: an own germ that reaches the tract uncoated climbs toward the kidneys. With the port spending it at the tract as any other arrival, the queue’s test must FAIL saying it did not climb.',
+    file: 'packages/engine/src/spread.ts',
+    mutate: (t) =>
+      t.replace("!!iv.flora && iv.organ === 'tract'", "!!iv.flora && iv.organ === 'none'"),
+    gate: 'pnpm --filter @immunity-wars/equivalence exec vitest run src/queue-rules.test.ts',
+    expect: 'THE GERM DID NOT CLIMB',
   },
   {
     id: 'queue-q22-a-card-goes-to-its-real-organ',

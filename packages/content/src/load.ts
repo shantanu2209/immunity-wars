@@ -245,6 +245,8 @@ export const TOXIN_MAKERS = pack['TOXIN_MAKERS'] as Record<string, string>;
 export const TROPISM = pack['TROPISM'] as Record<string, readonly OrganKey[] | 'any'>;
 /** Queue Q22: where a disease really goes, used when every organ named is in play. */
 export const TROPISM_REAL = pack['TROPISM_REAL'] as Record<string, readonly OrganKey[]>;
+/** Queue Q27: where a germ of the body's own flora lives, harmlessly: an organ, or the mouth. */
+export const FLORA = pack['FLORA'] as Record<string, OrganKey | 'mouth'>;
 
 /* --- tuning --- */
 export const CELL_KEYS = pack['CELL_KEYS'] as readonly CellKey[];

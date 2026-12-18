@@ -19,6 +19,7 @@ import {
   EOSINOPHIL_REGEN,
   FAM_KEYS,
   FAST_DISEASE,
+  FLORA,
   INV_SPEED,
   LYMPH_NODES,
   LYMPH_STEP,
@@ -135,6 +136,19 @@ export function barrierBroken(g: GameState, lane?: RouteKey): boolean {
   return g.organList.some(
     (o) => (lane ? (ORGANS[o].fedBy ?? []).includes(lane) : !!ORGANS[o].fedBy) && damaged(g, o),
   );
+}
+
+/**
+ * THE BODY'S OWN FLORA (queue Q27; Shantanu, 18 December 2026; docs/DEVIATIONS.md #27): where a
+ * card's germ lives harmlessly, if it does, in a game whose pool brings the mechanic ownFlora and
+ * where that home is in play. The mouth is a home no board has, and is always there. Null in every
+ * other game, which never reads the table.
+ */
+export function floraHome(g: GameState, dz: string): OrganKey | 'mouth' | null {
+  if (!g.flora) return null;
+  const home = FLORA[dz];
+  if (!home) return null;
+  return home === 'mouth' || g.organList.includes(home) ? home : null;
 }
 
 /** Immune privilege: the blood-brain barrier clamps every cell to speed 1 inside the brain. */

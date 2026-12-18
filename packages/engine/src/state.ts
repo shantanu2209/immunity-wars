@@ -68,6 +68,8 @@ export interface Invader {
   lodged?: boolean;
   /** Settled in the lymph node of its way in (queue Q26), where it stays until it is killed or the node is wrecked. */
   inNode?: boolean;
+  /** The body's own flora (queue Q27): where it lived harmlessly before it got out of place. */
+  flora?: OrganKey | 'mouth';
   wormClock?: number;
   /** Kala-azar living inside a resident macrophage. */
   inMac?: boolean;
@@ -245,6 +247,11 @@ export interface GameState {
    * in. Only in a game whose pool brings the mechanic lymphNodes; absent in every other game.
    */
   nodes?: Record<string, LymphNode>;
+  /**
+   * THE BODY'S OWN FLORA (queue Q27): true only in a game whose pool brings the mechanic ownFlora;
+   * absent in every other game.
+   */
+  flora?: true;
   presentations: number;
   complement: number;
   antivenom: number;

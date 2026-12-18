@@ -59,8 +59,9 @@ describe('#13 FIXED: the antibody pool no longer depends on the novel flag survi
     // And FAMILY is untouched, so the 22-table equivalence with legacy still holds.
     expect('Pathogen X' in content.FAMILY).toBe(false);
     // 106 until queue Q15 (2 October 2026), which added Anthrax toxin; 117 since queue Q23
-    // (17 December 2026), which added the first ten cards a pack brings beyond today's deck.
-    expect(Object.keys(content.FAMILY)).toHaveLength(117);
+    // (17 December 2026), which added the first ten cards a pack brings beyond today's deck; 123
+    // since queue Q27 (18 December 2026), which added six of the body's own flora.
+    expect(Object.keys(content.FAMILY)).toHaveLength(123);
   });
 
   it('every OTHER card is unaffected — the deviation is one card wide', () => {

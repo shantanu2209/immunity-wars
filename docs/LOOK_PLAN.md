@@ -5156,3 +5156,34 @@ node's macrophage are in all twenty catalogues, translated by Claude and read by
   `queue-q26-a-full-node-closes-its-crossing`; and `queue-q2-no-free-actions` and
   `queue-q10-science-gone`, re-aimed at the lines as they now read.
 - **Not deployed.** Nothing a player sees changed.
+
+
+## 60. Ruled 18 December 2026: the body's own flora
+
+Asked for the next piece after the lymph nodes (§59), he chose the way in from the body's own flora:
+*"yes let's do own flora next"*. Put to him as six rulings, each with a recommendation and the option
+closest to the science, he answered *"agree with all"*:
+
+| Ruling | Ruled |
+|---|---|
+| F1 | **No door:** an own germ starts in its home organ (the Gut, the Skin or the tract) and moves out from there |
+| F2 | **Dealt as cards, and a damaged home leaks:** while a home organ is damaged, 1 in 6 each spread lets one of its germs out |
+| F3 | **Once out of place, fought as its normal kind** |
+| F4 | **A germ left uncoated in the tract climbs to the kidneys** |
+| F5 | **The first cards:** a urinary infection from E. coli, an Enterococcal infection, a Klebsiella pneumonia, an abdominal abscess, a line infection from Staph epidermidis, endocarditis from mouth bacteria; today's Endocarditis and Candida come from own flora where it is in play; C. difficile and acne left out |
+| F6 | **A locked pack `flora`,** needing the Gut, Skin and tract packs, played by the hidden mode `fullBody`; rules 4.3.0 kept |
+
+### Built: queue Q27
+
+[`DEVIATIONS.md`](DEVIATIONS.md) #27 has the whole of it. The mechanic `ownFlora` and the six cards
+are brought by the locked `flora` pack; the content's `FLORA` table names each germ's home, and the
+content refuses a home that is not the mouth or an organ fed from a way in. The six cards' names and
+library text, and the engine's four new sentences, are in all twenty catalogues, translated by Claude
+and read by no native speaker. The medical review is regenerated: 928 claims.
+
+- **Known, and left:** the mouth is not an organ, so endocarditis from mouth bacteria starts in the
+  blood; Candida from the Gut goes by the bloodstream; the new card still says *via* its way in on
+  the screens. Mother to baby and the weakened body are later.
+- **Controls, each fired:** `queue-q27-an-own-germ-comes-through-no-door`,
+  `queue-q27-an-own-germ-climbs-to-the-kidneys`.
+- **Not deployed.** Nothing a player sees changed but six entries in the library.

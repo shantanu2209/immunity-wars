@@ -41,7 +41,14 @@ import {
 } from '@immunity-wars/content';
 import { knobs } from './knobs.js';
 import { branchLen, organsFor, shuffle, uid } from './primitives.js';
-import { barrierBroken, capFam, lodgesInNode, surfaceOrgans, wormAllowed } from './queries.js';
+import {
+  barrierBroken,
+  capFam,
+  floraHome,
+  lodgesInNode,
+  surfaceOrgans,
+  wormAllowed,
+} from './queries.js';
 import type {
   Fx,
   GameState,
@@ -346,6 +353,28 @@ export function makeInvader(g: GameState, c: Card): Invader {
       iv.lodged = true;
       iv.wormClock = WORM_DAMAGE_EVERY;
     }
+  } else if (floraHome(g, c.dz)) {
+    // THE BODY'S OWN FLORA (queue Q27, Shantanu, 18 December 2026): a germ that lives harmlessly
+    // on the body comes through no door. It gets out of its home, where it was never an invader:
+    // to an organ a germ lives on that it heads for, onto that organ's branch, as the Skin's germs
+    // land; anywhere else, into the blood. No broken barrier moves it, since it crossed none.
+    iv.flora = floraHome(g, c.dz) as OrganKey | 'mouth';
+    const declared: readonly OrganKey[] | 'any' | undefined = iv.forced
+      ? [iv.forced as OrganKey]
+      : tropismOf(g, c.dz);
+    const surface = Array.isArray(declared)
+      ? declared.find(
+          (o: OrganKey) => g.organList.includes(o) && (ORGANS[o].fedBy ?? []).length > 0,
+        )
+      : undefined;
+    if (surface) {
+      iv.zone = 'branch';
+      iv.organ = surface;
+      iv.step = branchLen(surface);
+    } else {
+      iv.zone = 'hub';
+      iv.step = 0;
+    }
   } else {
     // AN ORGAN FED STRAIGHT FROM ITS WAY IN (queue Q21, Shantanu, 17 December 2026): a germ that
     // comes in by Contact or a Wound for the Skin lands on the Skin's branch and never passes
@@ -566,6 +595,10 @@ export function newGame(cfg: NewGameConfig): GameState {
     });
     g.nodes = nodes;
   }
+
+  // THE BODY'S OWN FLORA (queue Q27, Shantanu, 18 December 2026; docs/DEVIATIONS.md #27): only in a
+  // game whose pool brings it. A game handed no such pool has no such field, as it always had.
+  if (pool && pool.mechanics && pool.mechanics.includes('ownFlora')) g.flora = true;
 
   if (g.flags.crisisEvents) {
     scheduleEvents(g);

@@ -155,7 +155,13 @@
     "Q fever": "ICB",
     "Melioidosis": "ICB",
     "Epidemic typhus": "ICB",
-    "Chinese liver fluke": "EUK"
+    "Chinese liver fluke": "EUK",
+    "Urinary infection (E. coli)": "EXB",
+    "Enterococcal infection": "EXB",
+    "Klebsiella pneumonia": "EXB",
+    "Abdominal abscess": "EXB",
+    "Line infection (Staph epidermidis)": "EXB",
+    "Endocarditis from mouth bacteria": "EXB"
   },
   "NOVEL_ANTIGENS": ["Pathogen X"]
 }

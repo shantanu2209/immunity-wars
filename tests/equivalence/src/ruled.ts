@@ -21,7 +21,7 @@
  * publishes and the rig pins byte for byte.
  */
 export interface RuledChange {
-  /** The queue's number for it, `Q1` to `Q26`. */
+  /** The queue's number for it, `Q1` to `Q27`. */
   readonly queue: string;
   /** What the edit does, in words, for a report that names it. */
   readonly name: string;
@@ -804,5 +804,73 @@ export const RULED: readonly RuledChange[] = [
     name: 'the view carries the nodes, in a game that has them',
     find: 'won:g.won, lost:g.lost };',
     replace: 'won:g.won, lost:g.lost, ...(g.nodes?{nodes:clone(g.nodes)}:{}) };',
+  },
+  // Q27, THE BODY'S OWN FLORA (Shantanu, 18 December 2026; docs/LOOK_PLAN.md §60;
+  // docs/DEVIATIONS.md #27): in a game whose pool brings the mechanic ownFlora, a card that lives
+  // harmlessly on the body comes through no door, but out of its home; a damaged home lets one of
+  // its own germs out on a roll of 1; and one that reaches the tract uncoated climbs on toward the
+  // kidneys. None of it changes a game without the mechanic.
+  {
+    queue: 'Q27',
+    name: "the body's own flora, six cards a pack brings",
+    find: '{dz:"Chinese liver fluke",type:"worm",lane:"gut"},\n];\n',
+    replace:
+      '{dz:"Chinese liver fluke",type:"worm",lane:"gut"},\n{dz:"Urinary infection (E. coli)",type:"bacteria",lane:"gut"},\n{dz:"Enterococcal infection",type:"bacteria",lane:"gut"},\n{dz:"Klebsiella pneumonia",type:"bacteria",lane:"gut"},\n{dz:"Abdominal abscess",type:"bacteria",lane:"gut"},\n{dz:"Line infection (Staph epidermidis)",type:"bacteria",lane:"contact"},\n{dz:"Endocarditis from mouth bacteria",type:"bacteria",lane:"blood"},\n];\n',
+  },
+  {
+    queue: 'Q27',
+    name: 'where the own-flora cards head for',
+    find: '"Chinese liver fluke":["liver"],\n};',
+    replace:
+      '"Chinese liver fluke":["liver"],\n"Urinary infection (E. coli)":["kidneys"],"Enterococcal infection":["kidneys","heart"],"Klebsiella pneumonia":["lungs"],"Abdominal abscess":["liver"],"Line infection (Staph epidermidis)":["heart"],"Endocarditis from mouth bacteria":["heart"],\n};',
+  },
+  {
+    queue: 'Q27',
+    name: "the own-flora cards' antigen classes",
+    find: '"Chinese liver fluke":"EUK",\n};',
+    replace:
+      '"Chinese liver fluke":"EUK",\n"Urinary infection (E. coli)":"EXB","Enterococcal infection":"EXB","Klebsiella pneumonia":"EXB","Abdominal abscess":"EXB","Line infection (Staph epidermidis)":"EXB","Endocarditis from mouth bacteria":"EXB",\n};',
+  },
+  {
+    queue: 'Q27',
+    name: "a urinary infection's real organ, the flora's homes, and a germ's home in play",
+    find: '"Syphilis":["tract","brain","heart"]};',
+    replace:
+      '"Syphilis":["tract","brain","heart"],"Urinary infection (E. coli)":["tract"]};\nconst FLORA={"Urinary infection (E. coli)":"gut","Enterococcal infection":"gut","Klebsiella pneumonia":"gut","Abdominal abscess":"gut","Line infection (Staph epidermidis)":"skin","Endocarditis from mouth bacteria":"mouth","Endocarditis":"skin","Candida":"gut"};\nfunction floraHome(g,dz){ if(!g.flora) return null; const home=FLORA[dz]; if(!home) return null; return home==="mouth"||g.organList.includes(home)?home:null; }',
+  },
+  {
+    queue: 'Q27',
+    name: "a game whose pool brings it has the body's own flora",
+    find: '; g.nodes=nodes; }\n',
+    replace:
+      '; g.nodes=nodes; }\n  if(pool && pool.mechanics && pool.mechanics.includes("ownFlora")) g.flora=true;\n',
+  },
+  {
+    queue: 'Q27',
+    name: 'an own germ gets out of its home, onto a surface organ it heads for or into the blood',
+    find: '    if(step===0){ iv.lodged=true; iv.wormClock=WORM_DAMAGE_EVERY; }\n  } else {\n',
+    replace:
+      '    if(step===0){ iv.lodged=true; iv.wormClock=WORM_DAMAGE_EVERY; }\n  } else if(floraHome(g,c.dz)){\n    iv.flora=floraHome(g,c.dz);\n    const declared=iv.forced?[iv.forced]:tropismOf(g,c.dz);\n    const surface=Array.isArray(declared)?declared.find(o=>g.organList.includes(o)&&(ORGANS[o].fedBy||[]).length>0):undefined;\n    if(surface){ iv.zone="branch"; iv.organ=surface; iv.step=branchLen(surface); }\n    else { iv.zone="hub"; iv.step=0; }\n  } else {\n',
+  },
+  {
+    queue: 'Q27',
+    name: 'an own germ came through no door, and its line says so',
+    find: '        const entryMsg = c.type==="worm"\n',
+    replace:
+      '        const entryMsg = iv.flora\n          ? `Infection: <b>${c.dz}</b> got out of place. It lives harmlessly on your own body.`\n          : c.type==="worm"\n',
+  },
+  {
+    queue: 'Q27',
+    name: 'an own germ that reaches the tract uncoated is not spent there',
+    find: '    org.hp=Math.max(0,org.hp-1); org.clear=0; g.stats.organHits++;\n    g.invaders=g.invaders.filter(x=>x.id!==iv.id);\n',
+    replace:
+      '    org.hp=Math.max(0,org.hp-1); org.clear=0; g.stats.organHits++;\n    const climbs=!!iv.flora && iv.organ==="tract" && !iv.tagged && g.organList.includes("kidneys");\n    if(!climbs) g.invaders=g.invaders.filter(x=>x.id!==iv.id);\n',
+  },
+  {
+    queue: 'Q27',
+    name: 'it climbs toward the kidneys; and a damaged home lets one of its own germs out',
+    find: '    if(org.hp===0 && !org.failed){ org.failed=true; g.stats.failures.push(iv.organ); }\n  });\n  if(arrivals.length) snap("Organ damage");\n',
+    replace:
+      '    if(org.hp===0 && !org.failed){ org.failed=true; g.stats.failures.push(iv.organ); }\n    if(climbs){ iv.organ="kidneys"; iv.zone="branch"; iv.step=branchLen("kidneys");\n      pushLog(g,`<b>${iv.disease}</b> climbed from the ${ORGANS.tract.name} toward the <b>${ORGANS.kidneys.name}</b>.`,"bad"); }\n  });\n  if(arrivals.length) snap("Organ damage");\n  if(g.flora && g.turn<=g.maxTurn && !g.organList.some(o=>g.organs[o].hp<=0)){\n    const dice=[];\n    g.organList.forEach(o=>{ if(!damaged(g,o)) return;\n      const fromDeck=g.deck.filter(c=>floraHome(g,c.dz)===o); const fromDiscard=g.discard.filter(c=>floraHome(g,c.dz)===o);\n      const pool=fromDeck.length?fromDeck:fromDiscard; if(!pool.length) return;\n      const r=d6(); const hit=r===1; dice.push({label:ORGANS[o].name,face:r,hit}); if(!hit) return;\n      const c=pool[Math.floor(Math.random()*pool.length)];\n      if(fromDeck.length){ g.deck.splice(g.deck.indexOf(c),1); g.discard.push(c); }\n      const iv=makeInvader(g,c); if(memoryHit(g,c.dz) && c.type!=="venom") iv.remembered=true;\n      g.invaders.push(iv); g.everInfected=true; g.seen[c.dz]=true;\n      pushLog(g,`The damaged <b>${ORGANS[o].name}</b> let one of its own germs out: <b>${c.dz}</b>.`,"bad");\n    });\n    if(dice.length) snap("Own germs get out",dice);\n  }\n',
   },
 ];

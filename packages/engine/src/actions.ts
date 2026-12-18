@@ -955,7 +955,14 @@ function actionDraw(g: GameState, a: Action): ActionResult {
     }
     // The entry line, one literal per sentence (queue Q8). Nothing between here and the draw
     // changes the card's name, its route or the invader's organ, so it reads what it always read.
-    if (c.type === 'worm')
+    // The body's own flora (queue Q27) came through no door, and its line says so.
+    if (iv.flora)
+      pushLog(
+        g,
+        `Infection: <b>${c.dz}</b> got out of place. It lives harmlessly on your own body.`,
+        'big',
+      );
+    else if (c.type === 'worm')
       pushLog(
         g,
         `<b>${c.dz}</b> entered via the ${ROUTES[c.lane].name} and is burrowing into the ${ORGANS[iv.organ as OrganKey].name}. Coat it, then the Eosinophil strikes.`,

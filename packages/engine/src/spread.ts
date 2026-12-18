@@ -32,20 +32,23 @@ import {
   TOXIN_MAKERS,
   WORM_DAMAGE_EVERY,
 } from '@immunity-wars/content';
-import { fireTurnStart, pushLog, rollOrgan } from './construct.js';
+import { fireTurnStart, makeInvader, pushLog, rollOrgan } from './construct.js';
 import { branchLen, clone, d6, famOf, uid } from './primitives.js';
 import {
   damaged,
   divideOn,
+  floraHome,
   inNode,
   invSpeed,
   kidneyLeak,
   lymphCrossings,
   marrowBroken,
+  memoryHit,
   neutrophilReadyTurn,
 } from './queries.js';
 import { viewState } from './view.js';
 import type { GameState, Invader } from './state.js';
+import type { Card } from './types.js';
 import type { OrganKey, RouteKey } from './types.js';
 
 export interface Frame {
@@ -707,7 +710,11 @@ export function resolveSpread(g: GameState): Frame[] {
     org.hp = Math.max(0, org.hp - 1);
     org.clear = 0;
     g.stats.organHits += 1;
-    g.invaders = g.invaders.filter((x) => x.id !== iv.id);
+    // The body's own flora (queue Q27): a germ out of place that reaches the tract uncoated is
+    // not spent there. It climbs on toward the kidneys, as a urinary infection does.
+    const climbs =
+      !!iv.flora && iv.organ === 'tract' && !iv.tagged && g.organList.includes('kidneys');
+    if (!climbs) g.invaders = g.invaders.filter((x) => x.id !== iv.id);
     if (/Influenza/.test(iv.disease) && iv.organ === 'lungs') g.rare.seen.fluInLungs = true;
     if (iv.amnesia && g.flags.specials && g.presentations > 0) {
       g.presentations = 0;
@@ -726,8 +733,51 @@ export function resolveSpread(g: GameState): Frame[] {
       org.failed = true;
       g.stats.failures.push(iv.organ as OrganKey);
     }
+    if (climbs) {
+      iv.organ = 'kidneys';
+      iv.zone = 'branch';
+      iv.step = branchLen('kidneys');
+      pushLog(
+        g,
+        `<b>${iv.disease}</b> climbed from the ${ORGANS.tract.name} toward the <b>${ORGANS.kidneys.name}</b>.`,
+        'bad',
+      );
+    }
   });
   if (arrivals.length) snap('Organ damage');
+
+  // 5b) OWN GERMS GET OUT (queue Q27). While the onslaught lasts, a damaged organ that is home
+  //     to some of the body's own flora lets one of them out on a roll of 1.
+  if (g.flora && g.turn <= g.maxTurn && !g.organList.some((o) => (g.organs[o]?.hp ?? 1) <= 0)) {
+    const dice: Die[] = [];
+    g.organList.forEach((o) => {
+      if (!damaged(g, o)) return;
+      const fromDeck = g.deck.filter((c) => floraHome(g, c.dz) === o) as unknown as Card[];
+      const fromDiscard = g.discard.filter((c) => floraHome(g, c.dz) === o) as unknown as Card[];
+      const pool = fromDeck.length ? fromDeck : fromDiscard;
+      if (!pool.length) return;
+      const r = d6();
+      const hit = r === 1;
+      dice.push({ label: ORGANS[o].name, face: r, hit });
+      if (!hit) return;
+      const c = pool[Math.floor(Math.random() * pool.length)] as Card;
+      if (fromDeck.length) {
+        g.deck.splice(g.deck.indexOf(c as never), 1);
+        g.discard.push(c as never);
+      }
+      const iv = makeInvader(g, c);
+      if (memoryHit(g, c.dz) && c.type !== 'venom') iv.remembered = true;
+      g.invaders.push(iv);
+      g.everInfected = true;
+      g.seen[c.dz] = true;
+      pushLog(
+        g,
+        `The damaged <b>${ORGANS[o].name}</b> let one of its own germs out: <b>${c.dz}</b>.`,
+        'bad',
+      );
+    });
+    if (dice.length) snap('Own germs get out', dice);
+  }
 
   // 6) LOSS — any organ failed.
   const failed = g.organList.find((o) => (g.organs[o]?.hp ?? 1) <= 0);

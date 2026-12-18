@@ -91,8 +91,16 @@ describe('the packs as they ship', () => {
     expect(() => parse(copy<Packs>(packsJson))).not.toThrow();
   });
 
-  it("are the core, free and today's whole game, and Skin, the Gut, the tract and the lymph nodes, locked and played by no mode offered", () => {
-    expect(PACKS.map((p) => p.id)).toEqual(['core', 'skin', 'gut', 'tract', 'lymph', 'diseases1']);
+  it("are the core, free and today's whole game, and Skin, the Gut, the tract, the lymph nodes and the body's own flora, locked and played by no mode offered", () => {
+    expect(PACKS.map((p) => p.id)).toEqual([
+      'core',
+      'skin',
+      'gut',
+      'tract',
+      'lymph',
+      'diseases1',
+      'flora',
+    ]);
     expect(PACKS[0]?.access).toBe('free');
     expect(PACKS[1]?.access).toBe('locked');
     expect(PACKS[1]?.brings.organs).toEqual(['skin']);
@@ -113,8 +121,17 @@ describe('the packs as they ship', () => {
     // Queue Q23: the first batch of new cards, free as all science is, and played by no mode
     // offered, so today's game deals today's deck.
     expect(PACKS[5]?.access).toBe('free');
-    expect(PACKS[5]?.brings.diseases).toEqual(DECK_MORE.map((c) => c.dz));
+    const flora = PACKS[6]?.brings.diseases ?? [];
+    expect(PACKS[5]?.brings.diseases).toEqual(
+      DECK_MORE.map((c) => c.dz).filter((dz) => !flora.includes(dz)),
+    );
     expect(offered).not.toContain('diseases1');
+    // Queue Q27: the body's own flora, six new cards and a mechanic, needing every home organ.
+    expect(PACKS[6]?.access).toBe('locked');
+    expect(PACKS[6]?.brings.mechanics).toEqual(['ownFlora']);
+    expect(flora).toHaveLength(6);
+    expect(PACKS[6]?.needs).toEqual(['core', 'skin', 'gut', 'tract']);
+    expect(offered).not.toContain('flora');
   });
 
   it('offer the standard game to choose, alone and together, and the lesson apart', () => {

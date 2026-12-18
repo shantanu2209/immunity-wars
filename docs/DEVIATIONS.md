@@ -1340,3 +1340,62 @@ wrecked; its macrophage eats once a turn, free, never a hidden virus; a wrecked 
 Normal and never on Hard; the two engines hold the same game with the nodes after every action, on
 every difficulty; and the untouched original has no nodes, which is the control. Mutation controls
 `queue-q26-a-node-disease-settles-in-its-node` and `queue-q26-a-full-node-closes-its-crossing`.
+
+## 27. The body's own flora (queue Q27)
+
+**Legacy behaviour.** Every infection comes in from outside, through one of the six ways in, and
+walks its route to its organ. Endocarditis arrives in the blood and Candida by contact. Nothing in the
+game lives on the body and turns on it.
+
+**Port behaviour.** The same, for every game that is not handed the flora. Own flora is a mechanic,
+`ownFlora`, in a game only when its pool brings it, so only in a mode that plays the `flora` pack,
+which needs the Skin, the Gut and the tract. With the flora in play:
+
+- **A germ of the body's own flora comes through no door.** The content's `FLORA` table names each
+  card's home: the Gut, the Skin, the tract, or the mouth. Dealt as a card, it starts on its home
+  organ's branch, at the step furthest from the organ, and moves out from there; the log says it got
+  out of place and lives harmlessly on your own body. A broken barrier does not move it further in:
+  it was already inside.
+- **Six cards,** in the pack: a urinary infection from E. coli and an Enterococcal infection, a
+  Klebsiella pneumonia and an abdominal abscess, all from the Gut; a line infection from Staph
+  epidermidis, from the Skin; and endocarditis from mouth bacteria. Each is fought as the bacterium it
+  is once it is out.
+- **Today's Endocarditis and Candida come from own flora** where it is in play: Endocarditis from the
+  Skin, Candida from the Gut.
+- **A damaged home leaks.** In each spread, for each organ below full health that is home to some
+  flora, a die is rolled; on a 1 one of its germs gets out, taken from the deck if one is left there,
+  otherwise from the discard. The log says which.
+- **A germ left uncoated in the tract climbs to the kidneys.** When an own-flora germ reaches the
+  tract uncoated, it hurts the tract and is not spent: it starts again on the kidneys' branch, and the
+  log says it climbed. A coated one is spent as any arrival is.
+
+**Why.** Shantanu, 18 December 2026 ([`LOOK_PLAN.md`](LOOK_PLAN.md) §60), F1 to F6, *"agree with
+all"*. Many infections are not caught from anyone: they are the body's own bacteria and yeasts in the
+wrong place. E. coli from the gut is the commonest cause of urinary infection; a bladder infection left
+alone climbs to the kidneys; skin bacteria ride a drip line into the blood; mouth bacteria reach a
+damaged heart valve through bleeding gums; and a damaged gut or skin lets its own germs through.
+
+**What it does not change.**
+
+- **No game that is not handed the flora:** the corpus hands no game the mechanic, today's deck
+  carries none of the six cards, and Endocarditis and Candida enter as before.
+- **The mouth is not an organ** in the game, so endocarditis from mouth bacteria starts in the blood.
+  Candida from the Gut goes by the bloodstream, its tropism being any organ.
+- **The three turns before a germ climbs** are the tract's branch, three steps long: a germ climbs
+  when it reaches the tract uncoated.
+- **The new card still says *via* its way in** on the screens. No mode a player is offered plays the
+  flora, and the screens do not draw the Skin, the Gut or the tract yet.
+- **C. difficile and acne are left out.** C. difficile needs antibiotics in the game; acne is not an
+  infection the immune cells here fight.
+- **The rules version stays 4.3.0.**
+
+**The oracle.** Made twice, in the port and as nine edits to the original in
+`tests/equivalence/src/ruled.ts`.
+
+**Decided by:** Shantanu, 18 December 2026, rulings F1 to F6.
+**Test:** `tests/equivalence/src/queue-rules.test.ts`, the Q27 cases: an own germ starts on its home's
+branch, and only with the mechanic; the draw says it got out of place; an uncoated germ in the tract
+climbs to the kidneys and a coated one does not; a damaged home lets its germs out; the two engines
+hold the same game with the flora after every action, on every difficulty; and the untouched original
+has no flora, which is the control. Mutation controls `queue-q27-an-own-germ-comes-through-no-door`
+and `queue-q27-an-own-germ-climbs-to-the-kidneys`.

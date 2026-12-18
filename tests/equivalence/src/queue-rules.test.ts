@@ -1887,3 +1887,182 @@ describe('Q26 (docs/LOOK_PLAN.md section 59): the lymph nodes as places', () => 
     });
   });
 });
+
+describe("Q27 (docs/LOOK_PLAN.md section 60): the body's own flora", () => {
+  // In a game whose pool brings the mechanic ownFlora, a card that lives harmlessly on the body
+  // comes through no door: it gets out of its home, onto the branch of a surface organ it heads for,
+  // or into the blood. A damaged home lets one of its own germs out on a roll of 1, while the
+  // onslaught lasts. One that reaches the tract uncoated climbs on toward the kidneys. Nothing of it
+  // reaches a game without the mechanic. Both engines agree byte for byte.
+  const ALL_DISEASES = [...port.DECK_MASTER, ...DECK_MORE].filter((c) => !c.novel).map((c) => c.dz);
+  const ORGANS_FULL = [...BODY_TODAY, 'skin', 'gut', 'tract'];
+  const FLORA = { diseases: ALL_DISEASES, organs: ORGANS_FULL, mechanics: ['ownFlora'] };
+  const NO_FLORA = { diseases: ALL_DISEASES, organs: ORGANS_FULL, mechanics: [] };
+  const ECOLI = 'Urinary infection (E. coli)';
+  const card = (dz: string): Raw => {
+    const c = [...port.DECK_MASTER, ...DECK_MORE].find((x) => x.dz === dz);
+    if (!c) throw new Error(`there is no card "${dz}": this test is aimed at nothing`);
+    return { ...c };
+  };
+  type Inv = Raw & { id: string; zone: string; organ: string | null; step: number; flora?: string };
+  const fresh = (E: Engine, cfg: Raw, diff = 'normal'): Game =>
+    E.newGame({ difficulty: diff, ...cfg }) as Game;
+  const invs = (g: Game): Inv[] => g['invaders'] as unknown as Inv[];
+  const add = (E: Engine, g: Game, dz: string): Inv => {
+    const iv = E.makeInvader(g, card(dz)) as unknown as Inv;
+    invs(g).push(iv);
+    return iv;
+  };
+  const organs = (g: Game): Record<string, { hp: number; max: number }> =>
+    g['organs'] as unknown as Record<string, { hp: number; max: number }>;
+
+  it('an own germ gets out of its home: onto the tract it heads for, or into the blood', () => {
+    for (const [name, E] of ENGINES) {
+      const g = fresh(E, { pool: FLORA });
+      expect(g['flora'], name).toBe(true);
+      expect(add(E, g, ECOLI), `${name}: E. COLI CAME THROUGH A DOOR`).toMatchObject({
+        flora: 'gut',
+        zone: 'branch',
+        organ: 'tract',
+        step: port.branchLen('tract'),
+      });
+      for (const [dz, home] of [
+        ['Klebsiella pneumonia', 'gut'],
+        ['Line infection (Staph epidermidis)', 'skin'],
+        ['Endocarditis from mouth bacteria', 'mouth'],
+        ['Endocarditis', 'skin'],
+        ['Candida', 'gut'],
+      ] as const)
+        expect(add(E, g, dz), `${name}: ${dz}`).toMatchObject({
+          flora: home,
+          zone: 'hub',
+          step: 0,
+        });
+      expect(JSON.stringify(g['log']), name).not.toContain('got out of place');
+    }
+  });
+
+  it('nothing of it reaches a game without the mechanic', () => {
+    for (const [name, E] of ENGINES)
+      for (const cfg of [{}, { pool: NO_FLORA }]) {
+        const g = fresh(E, cfg);
+        expect(g['flora'], `${name}: A GAME WITHOUT THE MECHANIC HAS IT`).toBeUndefined();
+        const iv = add(E, g, 'Endocarditis');
+        expect(iv.flora, name).toBeUndefined();
+        expect(iv.zone, name).toBe('route');
+      }
+  });
+
+  it('the draw says an own germ got out of place, and came through no door', () => {
+    for (const [name, E] of ENGINES) {
+      installRng(3);
+      try {
+        const g = fresh(E, { pool: FLORA, written: [['Klebsiella pneumonia']] });
+        E.applyAction(g, { action: 'draw' } as never);
+        const log = JSON.stringify(g['log']);
+        expect(log, name).toContain('<b>Klebsiella pneumonia</b> got out of place.');
+        expect(log, name).not.toContain('Klebsiella pneumonia</b> entered via');
+      } finally {
+        restoreRng();
+      }
+    }
+  });
+
+  it('an own germ that reaches the tract uncoated climbs toward the kidneys; a coated one is spent', () => {
+    for (const coated of [false, true])
+      for (const [name, E] of ENGINES) {
+        installRng(5);
+        try {
+          const g = fresh(E, { pool: FLORA });
+          const iv = add(E, g, ECOLI);
+          Object.assign(iv, { step: 1, tagged: coated });
+          g['phase'] = 'command' as never;
+          E.resolveSpread(g);
+          // A bacterium may divide before it marches, so the tract may take two hits.
+          expect(organs(g)['tract']?.hp, name).toBeLessThan(3);
+          const left = invs(g).find((x) => x.id === iv.id);
+          if (coated) expect(left, `${name}: A COATED GERM CLIMBED`).toBeUndefined();
+          else {
+            expect(left, `${name}: THE GERM DID NOT CLIMB`).toMatchObject({
+              zone: 'branch',
+              organ: 'kidneys',
+            });
+            expect(JSON.stringify(g['log']), name).toContain('climbed from the');
+          }
+        } finally {
+          restoreRng();
+        }
+      }
+  });
+
+  it('a damaged home lets one of its own germs out on a roll of 1, and only then', () => {
+    for (const [name, E] of ENGINES) {
+      let out = 0;
+      let rolls = 0;
+      for (const seed of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]) {
+        installRng(seed);
+        try {
+          const g = fresh(E, { pool: FLORA });
+          (organs(g)['gut'] as { hp: number }).hp = 2;
+          g['phase'] = 'command' as never;
+          const before = invs(g).length;
+          const frames = E.resolveSpread(g) as unknown as {
+            label: string;
+            dice: { label: string; face: number; hit: boolean }[] | null;
+          }[];
+          const own = frames.find((f) => f.label === 'Own germs get out');
+          expect(
+            own,
+            `${name}, seed ${String(seed)}: THE DAMAGED GUT ROLLED NOTHING`,
+          ).toBeDefined();
+          const die = own?.dice?.[0];
+          rolls += 1;
+          const let_ = invs(g).filter((x) => x.flora === 'gut').length;
+          if (die?.face === 1) {
+            out += 1;
+            expect(let_, name).toBe(1);
+            expect(JSON.stringify(g['log']), name).toContain('let one of its own germs out');
+          } else expect(invs(g).length, name).toBe(before);
+        } finally {
+          restoreRng();
+        }
+      }
+      expect(rolls, name).toBe(20);
+      expect(out, `${name}: TWENTY ROLLS AND NOT ONE A 1`).toBeGreaterThan(0);
+    }
+  });
+
+  function play(E: Engine, seed: number, diff: string): string[] {
+    installRng(seed);
+    try {
+      const g = fresh(E, { pool: FLORA }, diff);
+      (organs(g)['gut'] as { hp: number }).hp = 2;
+      (organs(g)['skin'] as { hp: number }).hp = 2;
+      for (const dz of [ECOLI, 'Endocarditis', 'Candida', ECOLI]) add(E, g, dz);
+      const states = [JSON.stringify(normalise(g))];
+      for (let t = 0; t < 8 && !g['lost'] && !g['won']; t += 1)
+        for (const action of ['draw', 'beginCommand', 'endCommand']) {
+          E.applyAction(g, { action } as never);
+          states.push(JSON.stringify(normalise(g)), JSON.stringify(E.viewState(g)));
+        }
+      return states;
+    } finally {
+      restoreRng();
+    }
+  }
+
+  it("the two engines hold the same game with the body's own flora after every action of it, byte for byte", () => {
+    for (const diff of ['training', 'normal', 'hard'])
+      for (const seed of SEEDS) {
+        const [a, b] = ENGINES.map(([, E]) => play(E, seed, diff));
+        expect(a?.length).toBeGreaterThan(10);
+        expect(a, `${diff}, seed ${String(seed)}`).toEqual(b);
+      }
+  });
+
+  it('CONTROL: the original, untouched, has no flora, and Endocarditis walks its route', () => {
+    const g = fresh(ORIGINAL, { pool: FLORA });
+    expect(g['flora']).toBeUndefined();
+    expect(ORIGINAL.makeInvader(g, card('Endocarditis'))).toMatchObject({ zone: 'route' });
+  });
+});
