@@ -5226,7 +5226,7 @@ your recommendations/suggestions"*:
 | The game | **`immunity-wars.flameofprometheus.com`**: a name of its own, so its saves, its offline copy and its settings are its own. A path under one shared name was not chosen: the whole app and its worker assume the root of an address, and games under one address would share one storage |
 | The tutor | `tutor.flameofprometheus.com`, unchanged: a service every game may use (§53) |
 | UAT and the school pilot | `uat.immunity-wars.` and `class.immunity-wars.flameofprometheus.com`: they are this game's |
-| `play.flameofprometheus.com` | A 302 to the game, with the worker that removes itself at `/sw.js`, kept free for a page of all the games |
+| `play.flameofprometheus.com` | A 302 to the company's page of all the games, `flameofprometheus.com/games.html` (first to the game; the games page replaced it the same evening, on his word), with the worker that removes itself at `/sw.js` |
 
 Nothing had been released with `play.` built in: the app was not redeployed, and store build code 5
 was not built. `rename-host.sh` makes the change on the live server, as `move-host.sh` did.

@@ -229,9 +229,10 @@ kept on their old names: nobody outside the family uses them.
 
 *Corrected the same day, on his word:* the game was first moved to `play.flameofprometheus.com`, with
 `uat.` and `class.` straight under the domain. A game took the name every other game would need, so
-each game has a name of its own, and its UAT and class addresses sit under it. `play.` is kept as a
-302 to the game (and `/sw.js` there as the worker that removes itself), until a page of all the games
-takes it. `rename-host.sh` made that change on the live server.
+each game has a name of its own, and its UAT and class addresses sit under it. `play.` is a 302 to the
+company's page of all the games, `https://flameofprometheus.com/games.html` (and `/sw.js` there is the
+worker that removes itself). `rename-host.sh` made that change on the live server; it first sent
+`play.` to the game, and the games page replaced that the same evening, on his word.
 
 **What stays on the old name, and why.**
 
