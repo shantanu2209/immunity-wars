@@ -67,8 +67,9 @@ describe('#13 FIXED: the antibody pool no longer depends on the novel flag survi
     // added the twenty cards of the food and water pack; 172 since queue Q33 (the same day), which
     // added the twenty cards of the ticks and mosquitoes pack; 231 since queues Q34 to Q36 (the
     // same day), which added the breathing, skin and touch, and haemorrhagic fevers packs; 261 since queues Q37 and Q38 (19 December 2026), which added the
-    // sexual and urinary pack and the locked hospital pack.
-    expect(Object.keys(content.FAMILY)).toHaveLength(261);
+    // sexual and urinary pack and the locked hospital pack; 304 since queues Q40 and Q41 (the same
+    // day), which added the rare pack and the locked opportunists pack.
+    expect(Object.keys(content.FAMILY)).toHaveLength(304);
   });
 
   it('every OTHER card is unaffected — the deviation is one card wide', () => {

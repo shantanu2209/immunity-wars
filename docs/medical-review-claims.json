@@ -5,7 +5,7 @@
     "packVersion": "1.6.0",
     "rulesVersion": "4.3.0"
   },
-  "total": 1791,
+  "total": 2051,
   "parts": [
     {
       "key": "diseases",
@@ -9869,6 +9869,1566 @@
           "subject": "Mycobacterium abscessus infection",
           "label": "Can infect (game simplification)",
           "text": "In the game, this disease can damage only: Skin, Lungs."
+        },
+        {
+          "id": "DISEASE/Oroya fever/Discovered",
+          "subject": "Oroya fever",
+          "label": "Discovered",
+          "text": "In 1885 the medical student Daniel Carrion infected himself to show that Oroya fever and the skin bumps called verruga are one disease, and died of it."
+        },
+        {
+          "id": "DISEASE/Oroya fever/Causes",
+          "subject": "Oroya fever",
+          "label": "Causes",
+          "text": "Fever and a sudden loss of red blood cells, which the bacteria live on; later, red bumps on the skin."
+        },
+        {
+          "id": "DISEASE/Oroya fever/Found",
+          "subject": "Oroya fever",
+          "label": "Found",
+          "text": "Valleys of the Andes in Peru, Ecuador and Colombia; from the bite of a sandfly."
+        },
+        {
+          "id": "DISEASE/Oroya fever/Prevent",
+          "subject": "Oroya fever",
+          "label": "Prevent",
+          "text": "Insect repellent and nets against sandflies at night."
+        },
+        {
+          "id": "DISEASE/Oroya fever/Treat",
+          "subject": "Oroya fever",
+          "label": "Treat",
+          "text": "Antibiotics such as ciprofloxacin, and blood transfusion when needed."
+        },
+        {
+          "id": "DISEASE/Oroya fever/Fact",
+          "subject": "Oroya fever",
+          "label": "Card fact",
+          "text": "It is also called Carrion disease, after the student who gave his life to study it."
+        },
+        {
+          "id": "DISEASE/Oroya fever/CanInfect",
+          "subject": "Oroya fever",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Bone Marrow, Skin."
+        },
+        {
+          "id": "DISEASE/Borrelia miyamotoi disease/Discovered",
+          "subject": "Borrelia miyamotoi disease",
+          "label": "Discovered",
+          "text": "Found in ticks in Japan in 1995, and first known to make people ill in Russia in 2011."
+        },
+        {
+          "id": "DISEASE/Borrelia miyamotoi disease/Causes",
+          "subject": "Borrelia miyamotoi disease",
+          "label": "Causes",
+          "text": "Fever, chills, headache and aches that can come back; rarely, swelling round the brain."
+        },
+        {
+          "id": "DISEASE/Borrelia miyamotoi disease/Found",
+          "subject": "Borrelia miyamotoi disease",
+          "label": "Found",
+          "text": "Europe, Asia and North America; from the bite of the same ticks that spread Lyme disease."
+        },
+        {
+          "id": "DISEASE/Borrelia miyamotoi disease/Prevent",
+          "subject": "Borrelia miyamotoi disease",
+          "label": "Prevent",
+          "text": "Covering skin in woodland, and checking for ticks after."
+        },
+        {
+          "id": "DISEASE/Borrelia miyamotoi disease/Treat",
+          "subject": "Borrelia miyamotoi disease",
+          "label": "Treat",
+          "text": "Antibiotics such as doxycycline."
+        },
+        {
+          "id": "DISEASE/Borrelia miyamotoi disease/CanInfect",
+          "subject": "Borrelia miyamotoi disease",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Spleen, Brain."
+        },
+        {
+          "id": "DISEASE/Louse-borne relapsing fever/Discovered",
+          "subject": "Louse-borne relapsing fever",
+          "label": "Discovered",
+          "text": "Otto Obermeier saw its spiral bacteria in the blood of patients in Berlin in 1868."
+        },
+        {
+          "id": "DISEASE/Louse-borne relapsing fever/Causes",
+          "subject": "Louse-borne relapsing fever",
+          "label": "Causes",
+          "text": "Bouts of high fever that stop and then come back, because the bacteria keep changing their coat."
+        },
+        {
+          "id": "DISEASE/Louse-borne relapsing fever/Found",
+          "subject": "Louse-borne relapsing fever",
+          "label": "Found",
+          "text": "Ethiopia, Sudan and among refugees; when body lice are crushed into a scratch."
+        },
+        {
+          "id": "DISEASE/Louse-borne relapsing fever/Prevent",
+          "subject": "Louse-borne relapsing fever",
+          "label": "Prevent",
+          "text": "Getting rid of body lice: washing clothes and bedding in hot water."
+        },
+        {
+          "id": "DISEASE/Louse-borne relapsing fever/Treat",
+          "subject": "Louse-borne relapsing fever",
+          "label": "Treat",
+          "text": "A single dose of an antibiotic, watched carefully, since killing the bacteria can cause a sudden shaking reaction."
+        },
+        {
+          "id": "DISEASE/Louse-borne relapsing fever/Fact",
+          "subject": "Louse-borne relapsing fever",
+          "label": "Card fact",
+          "text": "Each new coat fools the antibodies made against the last one, which is why the fever comes back."
+        },
+        {
+          "id": "DISEASE/Louse-borne relapsing fever/CanInfect",
+          "subject": "Louse-borne relapsing fever",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Spleen, Liver, Brain."
+        },
+        {
+          "id": "DISEASE/Sennetsu fever/Discovered",
+          "subject": "Sennetsu fever",
+          "label": "Discovered",
+          "text": "First described in Japan in 1954, and caused by Neorickettsia sennetsu, which lives inside white blood cells."
+        },
+        {
+          "id": "DISEASE/Sennetsu fever/Causes",
+          "subject": "Sennetsu fever",
+          "label": "Causes",
+          "text": "Fever, tiredness and swollen glands, much like glandular fever."
+        },
+        {
+          "id": "DISEASE/Sennetsu fever/Found",
+          "subject": "Sennetsu fever",
+          "label": "Found",
+          "text": "Japan, Malaysia and Laos; from eating raw fish that carry flukes with the bacterium inside them."
+        },
+        {
+          "id": "DISEASE/Sennetsu fever/Prevent",
+          "subject": "Sennetsu fever",
+          "label": "Prevent",
+          "text": "Eating fish well cooked."
+        },
+        {
+          "id": "DISEASE/Sennetsu fever/Treat",
+          "subject": "Sennetsu fever",
+          "label": "Treat",
+          "text": "The antibiotic doxycycline."
+        },
+        {
+          "id": "DISEASE/Sennetsu fever/CanInfect",
+          "subject": "Sennetsu fever",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Bone Marrow."
+        },
+        {
+          "id": "DISEASE/Capnocytophaga infection/Discovered",
+          "subject": "Capnocytophaga infection",
+          "label": "Discovered",
+          "text": "Capnocytophaga canimorsus lives harmlessly in the mouths of most dogs and cats; canimorsus means dog bite."
+        },
+        {
+          "id": "DISEASE/Capnocytophaga infection/Causes",
+          "subject": "Capnocytophaga infection",
+          "label": "Causes",
+          "text": "A sudden infection of the blood after a bite, which can spread to the heart and the brain."
+        },
+        {
+          "id": "DISEASE/Capnocytophaga infection/Found",
+          "subject": "Capnocytophaga infection",
+          "label": "Found",
+          "text": "Everywhere there are dogs and cats; most at risk are people without a working spleen."
+        },
+        {
+          "id": "DISEASE/Capnocytophaga infection/Prevent",
+          "subject": "Capnocytophaga infection",
+          "label": "Prevent",
+          "text": "Washing any bite well, and seeing a doctor soon, especially without a spleen."
+        },
+        {
+          "id": "DISEASE/Capnocytophaga infection/Treat",
+          "subject": "Capnocytophaga infection",
+          "label": "Treat",
+          "text": "Antibiotics given quickly."
+        },
+        {
+          "id": "DISEASE/Capnocytophaga infection/CanInfect",
+          "subject": "Capnocytophaga infection",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Heart, Brain."
+        },
+        {
+          "id": "DISEASE/Chromobacterium infection/Discovered",
+          "subject": "Chromobacterium infection",
+          "label": "Discovered",
+          "text": "Chromobacterium violaceum makes a violet colour; it lives in warm soil and water."
+        },
+        {
+          "id": "DISEASE/Chromobacterium infection/Causes",
+          "subject": "Chromobacterium infection",
+          "label": "Causes",
+          "text": "A sore where it entered, then abscesses in the liver and lungs and an infection of the blood."
+        },
+        {
+          "id": "DISEASE/Chromobacterium infection/Found",
+          "subject": "Chromobacterium infection",
+          "label": "Found",
+          "text": "Tropical and warm places, India among them; through a cut in dirty water or soil."
+        },
+        {
+          "id": "DISEASE/Chromobacterium infection/Prevent",
+          "subject": "Chromobacterium infection",
+          "label": "Prevent",
+          "text": "Cleaning cuts that touched muddy water."
+        },
+        {
+          "id": "DISEASE/Chromobacterium infection/Treat",
+          "subject": "Chromobacterium infection",
+          "label": "Treat",
+          "text": "Long courses of antibiotics; it resists many common ones."
+        },
+        {
+          "id": "DISEASE/Chromobacterium infection/CanInfect",
+          "subject": "Chromobacterium infection",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Liver, Lungs."
+        },
+        {
+          "id": "DISEASE/Cronobacter infection/Discovered",
+          "subject": "Cronobacter infection",
+          "label": "Discovered",
+          "text": "Cronobacter sakazakii survives in dry places, including powdered baby milk."
+        },
+        {
+          "id": "DISEASE/Cronobacter infection/Causes",
+          "subject": "Cronobacter infection",
+          "label": "Causes",
+          "text": "In newborn babies, an infection of the blood and the coverings of the brain."
+        },
+        {
+          "id": "DISEASE/Cronobacter infection/Found",
+          "subject": "Cronobacter infection",
+          "label": "Found",
+          "text": "Everywhere; from powdered infant formula made up with water that was not hot enough."
+        },
+        {
+          "id": "DISEASE/Cronobacter infection/Prevent",
+          "subject": "Cronobacter infection",
+          "label": "Prevent",
+          "text": "Making up formula with water that has boiled and cooled to no less than 70 degrees, and using it soon."
+        },
+        {
+          "id": "DISEASE/Cronobacter infection/Treat",
+          "subject": "Cronobacter infection",
+          "label": "Treat",
+          "text": "Antibiotics in hospital."
+        },
+        {
+          "id": "DISEASE/Cronobacter infection/CanInfect",
+          "subject": "Cronobacter infection",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Brain."
+        },
+        {
+          "id": "DISEASE/Aeromonas infection/Discovered",
+          "subject": "Aeromonas infection",
+          "label": "Discovered",
+          "text": "Aeromonas bacteria live in fresh and salty water all over the world."
+        },
+        {
+          "id": "DISEASE/Aeromonas infection/Causes",
+          "subject": "Aeromonas infection",
+          "label": "Causes",
+          "text": "Watery diarrhoea, and sometimes an infected wound after an injury in water."
+        },
+        {
+          "id": "DISEASE/Aeromonas infection/Found",
+          "subject": "Aeromonas infection",
+          "label": "Found",
+          "text": "Everywhere there is water; from drinking it or eating food washed in it."
+        },
+        {
+          "id": "DISEASE/Aeromonas infection/Prevent",
+          "subject": "Aeromonas infection",
+          "label": "Prevent",
+          "text": "Clean drinking water."
+        },
+        {
+          "id": "DISEASE/Aeromonas infection/Treat",
+          "subject": "Aeromonas infection",
+          "label": "Treat",
+          "text": "Fluids; antibiotics only for severe illness."
+        },
+        {
+          "id": "DISEASE/Aeromonas infection/CanInfect",
+          "subject": "Aeromonas infection",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Gut."
+        },
+        {
+          "id": "DISEASE/Strep zooepidemicus infection/Discovered",
+          "subject": "Strep zooepidemicus infection",
+          "label": "Discovered",
+          "text": "A streptococcus that mostly infects horses and other animals."
+        },
+        {
+          "id": "DISEASE/Strep zooepidemicus infection/Causes",
+          "subject": "Strep zooepidemicus infection",
+          "label": "Causes",
+          "text": "Infection of the blood, the coverings of the brain or the heart's valves."
+        },
+        {
+          "id": "DISEASE/Strep zooepidemicus infection/Found",
+          "subject": "Strep zooepidemicus infection",
+          "label": "Found",
+          "text": "Everywhere; from unpasteurised milk and cheese, or from close contact with horses."
+        },
+        {
+          "id": "DISEASE/Strep zooepidemicus infection/Prevent",
+          "subject": "Strep zooepidemicus infection",
+          "label": "Prevent",
+          "text": "Drinking milk that has been pasteurised or boiled."
+        },
+        {
+          "id": "DISEASE/Strep zooepidemicus infection/Treat",
+          "subject": "Strep zooepidemicus infection",
+          "label": "Treat",
+          "text": "Antibiotics such as penicillin."
+        },
+        {
+          "id": "DISEASE/Strep zooepidemicus infection/CanInfect",
+          "subject": "Strep zooepidemicus infection",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Brain, Heart."
+        },
+        {
+          "id": "DISEASE/African tick-bite fever/Discovered",
+          "subject": "African tick-bite fever",
+          "label": "Discovered",
+          "text": "Its bacterium, Rickettsia africae, was named in 1996."
+        },
+        {
+          "id": "DISEASE/African tick-bite fever/Causes",
+          "subject": "African tick-bite fever",
+          "label": "Causes",
+          "text": "Fever, headache, and a black scab where the tick bit, often with more than one."
+        },
+        {
+          "id": "DISEASE/African tick-bite fever/Found",
+          "subject": "African tick-bite fever",
+          "label": "Found",
+          "text": "Southern Africa and the Caribbean; from the bites of cattle ticks."
+        },
+        {
+          "id": "DISEASE/African tick-bite fever/Prevent",
+          "subject": "African tick-bite fever",
+          "label": "Prevent",
+          "text": "Repellent and covered legs in the bush."
+        },
+        {
+          "id": "DISEASE/African tick-bite fever/Treat",
+          "subject": "African tick-bite fever",
+          "label": "Treat",
+          "text": "The antibiotic doxycycline."
+        },
+        {
+          "id": "DISEASE/African tick-bite fever/CanInfect",
+          "subject": "African tick-bite fever",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Skin."
+        },
+        {
+          "id": "DISEASE/Balamuthia encephalitis/Discovered",
+          "subject": "Balamuthia encephalitis",
+          "label": "Discovered",
+          "text": "Balamuthia mandrillaris was found in 1986 in the brain of a mandrill that died at San Diego Zoo."
+        },
+        {
+          "id": "DISEASE/Balamuthia encephalitis/Causes",
+          "subject": "Balamuthia encephalitis",
+          "label": "Causes",
+          "text": "Sometimes a skin sore first, then a slow, very dangerous infection of the brain."
+        },
+        {
+          "id": "DISEASE/Balamuthia encephalitis/Found",
+          "subject": "Balamuthia encephalitis",
+          "label": "Found",
+          "text": "Everywhere; an amoeba of soil that enters through broken skin or is breathed in."
+        },
+        {
+          "id": "DISEASE/Balamuthia encephalitis/Prevent",
+          "subject": "Balamuthia encephalitis",
+          "label": "Prevent",
+          "text": "No sure way; cleaning wounds that touched soil."
+        },
+        {
+          "id": "DISEASE/Balamuthia encephalitis/Treat",
+          "subject": "Balamuthia encephalitis",
+          "label": "Treat",
+          "text": "Several medicines together, including miltefosine; few survive."
+        },
+        {
+          "id": "DISEASE/Balamuthia encephalitis/CanInfect",
+          "subject": "Balamuthia encephalitis",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Brain, Skin."
+        },
+        {
+          "id": "DISEASE/Banna virus encephalitis/Discovered",
+          "subject": "Banna virus encephalitis",
+          "label": "Discovered",
+          "text": "First taken from a patient in Banna, in southern China, in 1987."
+        },
+        {
+          "id": "DISEASE/Banna virus encephalitis/Causes",
+          "subject": "Banna virus encephalitis",
+          "label": "Causes",
+          "text": "Fever, headache, and sometimes swelling of the brain."
+        },
+        {
+          "id": "DISEASE/Banna virus encephalitis/Found",
+          "subject": "Banna virus encephalitis",
+          "label": "Found",
+          "text": "China and Southeast Asia; from mosquito bites."
+        },
+        {
+          "id": "DISEASE/Banna virus encephalitis/Prevent",
+          "subject": "Banna virus encephalitis",
+          "label": "Prevent",
+          "text": "Nets and repellent against mosquitoes."
+        },
+        {
+          "id": "DISEASE/Banna virus encephalitis/Treat",
+          "subject": "Banna virus encephalitis",
+          "label": "Treat",
+          "text": "No medicine kills it; care in hospital."
+        },
+        {
+          "id": "DISEASE/Banna virus encephalitis/CanInfect",
+          "subject": "Banna virus encephalitis",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Brain."
+        },
+        {
+          "id": "DISEASE/Borna disease virus encephalitis/Discovered",
+          "subject": "Borna disease virus encephalitis",
+          "label": "Discovered",
+          "text": "Named after Borna, a town in Germany where it killed many horses in the 1880s; first shown to kill people in 2018."
+        },
+        {
+          "id": "DISEASE/Borna disease virus encephalitis/Causes",
+          "subject": "Borna disease virus encephalitis",
+          "label": "Causes",
+          "text": "A swelling of the brain that is almost always deadly."
+        },
+        {
+          "id": "DISEASE/Borna disease virus encephalitis/Found",
+          "subject": "Borna disease virus encephalitis",
+          "label": "Found",
+          "text": "Parts of Germany and nearby; carried by the bicoloured white-toothed shrew, and how people catch it is not yet known."
+        },
+        {
+          "id": "DISEASE/Borna disease virus encephalitis/Prevent",
+          "subject": "Borna disease virus encephalitis",
+          "label": "Prevent",
+          "text": "Avoiding contact with shrews and their droppings."
+        },
+        {
+          "id": "DISEASE/Borna disease virus encephalitis/Treat",
+          "subject": "Borna disease virus encephalitis",
+          "label": "Treat",
+          "text": "No medicine kills it."
+        },
+        {
+          "id": "DISEASE/Borna disease virus encephalitis/CanInfect",
+          "subject": "Borna disease virus encephalitis",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Brain."
+        },
+        {
+          "id": "DISEASE/Bourbon virus disease/Discovered",
+          "subject": "Bourbon virus disease",
+          "label": "Discovered",
+          "text": "Found in 2014 in a man from Bourbon County in Kansas, in the United States."
+        },
+        {
+          "id": "DISEASE/Bourbon virus disease/Causes",
+          "subject": "Bourbon virus disease",
+          "label": "Causes",
+          "text": "Fever, tiredness, a rash, and a fall in white blood cells and platelets."
+        },
+        {
+          "id": "DISEASE/Bourbon virus disease/Found",
+          "subject": "Bourbon virus disease",
+          "label": "Found",
+          "text": "The middle of the United States; from the bite of the lone star tick."
+        },
+        {
+          "id": "DISEASE/Bourbon virus disease/Prevent",
+          "subject": "Bourbon virus disease",
+          "label": "Prevent",
+          "text": "Repellent and checking for ticks."
+        },
+        {
+          "id": "DISEASE/Bourbon virus disease/Treat",
+          "subject": "Bourbon virus disease",
+          "label": "Treat",
+          "text": "No medicine kills it; care in hospital."
+        },
+        {
+          "id": "DISEASE/Bourbon virus disease/CanInfect",
+          "subject": "Bourbon virus disease",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Bone Marrow."
+        },
+        {
+          "id": "DISEASE/Bunyamwera fever/Discovered",
+          "subject": "Bunyamwera fever",
+          "label": "Discovered",
+          "text": "First taken from mosquitoes near Bunyamwera, in Uganda, in 1943."
+        },
+        {
+          "id": "DISEASE/Bunyamwera fever/Causes",
+          "subject": "Bunyamwera fever",
+          "label": "Causes",
+          "text": "Fever, headache and aches; rarely, swelling of the brain."
+        },
+        {
+          "id": "DISEASE/Bunyamwera fever/Found",
+          "subject": "Bunyamwera fever",
+          "label": "Found",
+          "text": "Africa south of the Sahara; from mosquito bites."
+        },
+        {
+          "id": "DISEASE/Bunyamwera fever/Prevent",
+          "subject": "Bunyamwera fever",
+          "label": "Prevent",
+          "text": "Nets and repellent against mosquitoes."
+        },
+        {
+          "id": "DISEASE/Bunyamwera fever/Treat",
+          "subject": "Bunyamwera fever",
+          "label": "Treat",
+          "text": "Rest and fluids."
+        },
+        {
+          "id": "DISEASE/Bunyamwera fever/CanInfect",
+          "subject": "Bunyamwera fever",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Brain."
+        },
+        {
+          "id": "DISEASE/Colorado tick fever/Discovered",
+          "subject": "Colorado tick fever",
+          "label": "Discovered",
+          "text": "Described in the Rocky Mountains of the United States in the 1930s."
+        },
+        {
+          "id": "DISEASE/Colorado tick fever/Causes",
+          "subject": "Colorado tick fever",
+          "label": "Causes",
+          "text": "Fever that stops and comes back, with headache and aches; it hides inside red blood cells for weeks."
+        },
+        {
+          "id": "DISEASE/Colorado tick fever/Found",
+          "subject": "Colorado tick fever",
+          "label": "Found",
+          "text": "The Rocky Mountains of North America; from wood tick bites."
+        },
+        {
+          "id": "DISEASE/Colorado tick fever/Prevent",
+          "subject": "Colorado tick fever",
+          "label": "Prevent",
+          "text": "Repellent and checking for ticks; people who had it should not give blood for months."
+        },
+        {
+          "id": "DISEASE/Colorado tick fever/Treat",
+          "subject": "Colorado tick fever",
+          "label": "Treat",
+          "text": "Rest and fluids."
+        },
+        {
+          "id": "DISEASE/Colorado tick fever/CanInfect",
+          "subject": "Colorado tick fever",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Bone Marrow, Brain."
+        },
+        {
+          "id": "DISEASE/Coxsackie B virus infection/Discovered",
+          "subject": "Coxsackie B virus infection",
+          "label": "Discovered",
+          "text": "Coxsackie viruses were found in 1948 in Coxsackie, a town in New York."
+        },
+        {
+          "id": "DISEASE/Coxsackie B virus infection/Causes",
+          "subject": "Coxsackie B virus infection",
+          "label": "Causes",
+          "text": "Fever and chest pain; it can inflame the heart muscle, and the coverings of the brain."
+        },
+        {
+          "id": "DISEASE/Coxsackie B virus infection/Found",
+          "subject": "Coxsackie B virus infection",
+          "label": "Found",
+          "text": "Everywhere; swallowed from hands and things soiled with faeces."
+        },
+        {
+          "id": "DISEASE/Coxsackie B virus infection/Prevent",
+          "subject": "Coxsackie B virus infection",
+          "label": "Prevent",
+          "text": "Washing hands."
+        },
+        {
+          "id": "DISEASE/Coxsackie B virus infection/Treat",
+          "subject": "Coxsackie B virus infection",
+          "label": "Treat",
+          "text": "Rest and care of the heart; no medicine kills the virus."
+        },
+        {
+          "id": "DISEASE/Coxsackie B virus infection/CanInfect",
+          "subject": "Coxsackie B virus infection",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Heart, Brain."
+        },
+        {
+          "id": "DISEASE/Heartland virus disease/Discovered",
+          "subject": "Heartland virus disease",
+          "label": "Discovered",
+          "text": "Found in 2009 in two farmers from Missouri, in the United States."
+        },
+        {
+          "id": "DISEASE/Heartland virus disease/Causes",
+          "subject": "Heartland virus disease",
+          "label": "Causes",
+          "text": "Fever, tiredness, and a fall in white blood cells and platelets."
+        },
+        {
+          "id": "DISEASE/Heartland virus disease/Found",
+          "subject": "Heartland virus disease",
+          "label": "Found",
+          "text": "The middle and south east of the United States; from the bite of the lone star tick."
+        },
+        {
+          "id": "DISEASE/Heartland virus disease/Prevent",
+          "subject": "Heartland virus disease",
+          "label": "Prevent",
+          "text": "Repellent and checking for ticks."
+        },
+        {
+          "id": "DISEASE/Heartland virus disease/Treat",
+          "subject": "Heartland virus disease",
+          "label": "Treat",
+          "text": "No medicine kills it; care in hospital."
+        },
+        {
+          "id": "DISEASE/Heartland virus disease/CanInfect",
+          "subject": "Heartland virus disease",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Bone Marrow, Liver."
+        },
+        {
+          "id": "DISEASE/Herpes B virus encephalitis/Discovered",
+          "subject": "Herpes B virus encephalitis",
+          "label": "Discovered",
+          "text": "Found in 1932 after a doctor died from a monkey bite; most macaque monkeys carry it without harm."
+        },
+        {
+          "id": "DISEASE/Herpes B virus encephalitis/Causes",
+          "subject": "Herpes B virus encephalitis",
+          "label": "Causes",
+          "text": "Blisters where the monkey bit, then a swelling of the brain that is often deadly."
+        },
+        {
+          "id": "DISEASE/Herpes B virus encephalitis/Found",
+          "subject": "Herpes B virus encephalitis",
+          "label": "Found",
+          "text": "Wherever people handle macaques, in laboratories, temples and parks."
+        },
+        {
+          "id": "DISEASE/Herpes B virus encephalitis/Prevent",
+          "subject": "Herpes B virus encephalitis",
+          "label": "Prevent",
+          "text": "Not touching or feeding macaques, and washing any bite or scratch for 15 minutes at once."
+        },
+        {
+          "id": "DISEASE/Herpes B virus encephalitis/Treat",
+          "subject": "Herpes B virus encephalitis",
+          "label": "Treat",
+          "text": "Antiviral medicines such as valacyclovir, started straight away."
+        },
+        {
+          "id": "DISEASE/Herpes B virus encephalitis/CanInfect",
+          "subject": "Herpes B virus encephalitis",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Brain."
+        },
+        {
+          "id": "DISEASE/Human bocavirus infection/Discovered",
+          "subject": "Human bocavirus infection",
+          "label": "Discovered",
+          "text": "Found in 2005 in Sweden, in fluid from the airways of children."
+        },
+        {
+          "id": "DISEASE/Human bocavirus infection/Causes",
+          "subject": "Human bocavirus infection",
+          "label": "Causes",
+          "text": "Cough, wheezing and fever in young children."
+        },
+        {
+          "id": "DISEASE/Human bocavirus infection/Found",
+          "subject": "Human bocavirus infection",
+          "label": "Found",
+          "text": "Everywhere; from droplets in the air."
+        },
+        {
+          "id": "DISEASE/Human bocavirus infection/Prevent",
+          "subject": "Human bocavirus infection",
+          "label": "Prevent",
+          "text": "Washing hands and covering coughs."
+        },
+        {
+          "id": "DISEASE/Human bocavirus infection/Treat",
+          "subject": "Human bocavirus infection",
+          "label": "Treat",
+          "text": "Rest, fluids, and help with breathing if needed."
+        },
+        {
+          "id": "DISEASE/Human bocavirus infection/CanInfect",
+          "subject": "Human bocavirus infection",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Lungs."
+        },
+        {
+          "id": "DISEASE/Louping ill/Discovered",
+          "subject": "Louping ill",
+          "label": "Discovered",
+          "text": "A disease of sheep in Scotland, named for the leaping walk it gives them."
+        },
+        {
+          "id": "DISEASE/Louping ill/Causes",
+          "subject": "Louping ill",
+          "label": "Causes",
+          "text": "In people, a flu-like illness and sometimes swelling of the brain."
+        },
+        {
+          "id": "DISEASE/Louping ill/Found",
+          "subject": "Louping ill",
+          "label": "Found",
+          "text": "Britain and Ireland; from the bites of sheep ticks."
+        },
+        {
+          "id": "DISEASE/Louping ill/Prevent",
+          "subject": "Louping ill",
+          "label": "Prevent",
+          "text": "Covering skin on moorland, and checking for ticks."
+        },
+        {
+          "id": "DISEASE/Louping ill/Treat",
+          "subject": "Louping ill",
+          "label": "Treat",
+          "text": "No medicine kills it; care in hospital."
+        },
+        {
+          "id": "DISEASE/Louping ill/CanInfect",
+          "subject": "Louping ill",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Brain."
+        },
+        {
+          "id": "DISEASE/Murray Valley encephalitis/Discovered",
+          "subject": "Murray Valley encephalitis",
+          "label": "Discovered",
+          "text": "Named after the Murray Valley in Australia, where outbreaks struck in the 1950s."
+        },
+        {
+          "id": "DISEASE/Murray Valley encephalitis/Causes",
+          "subject": "Murray Valley encephalitis",
+          "label": "Causes",
+          "text": "Usually nothing; in a few, a swelling of the brain that can kill or leave lasting harm."
+        },
+        {
+          "id": "DISEASE/Murray Valley encephalitis/Found",
+          "subject": "Murray Valley encephalitis",
+          "label": "Found",
+          "text": "Australia and New Guinea; from mosquito bites."
+        },
+        {
+          "id": "DISEASE/Murray Valley encephalitis/Prevent",
+          "subject": "Murray Valley encephalitis",
+          "label": "Prevent",
+          "text": "Nets and repellent against mosquitoes."
+        },
+        {
+          "id": "DISEASE/Murray Valley encephalitis/Treat",
+          "subject": "Murray Valley encephalitis",
+          "label": "Treat",
+          "text": "No medicine kills it; care in hospital."
+        },
+        {
+          "id": "DISEASE/Murray Valley encephalitis/CanInfect",
+          "subject": "Murray Valley encephalitis",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Brain."
+        },
+        {
+          "id": "DISEASE/Sapovirus diarrhoea/Discovered",
+          "subject": "Sapovirus diarrhoea",
+          "label": "Discovered",
+          "text": "First seen in Sapporo, in Japan, in 1977, in an outbreak in a children's home."
+        },
+        {
+          "id": "DISEASE/Sapovirus diarrhoea/Causes",
+          "subject": "Sapovirus diarrhoea",
+          "label": "Causes",
+          "text": "Vomiting and watery diarrhoea for a few days."
+        },
+        {
+          "id": "DISEASE/Sapovirus diarrhoea/Found",
+          "subject": "Sapovirus diarrhoea",
+          "label": "Found",
+          "text": "Everywhere; from hands and food soiled with faeces."
+        },
+        {
+          "id": "DISEASE/Sapovirus diarrhoea/Prevent",
+          "subject": "Sapovirus diarrhoea",
+          "label": "Prevent",
+          "text": "Washing hands."
+        },
+        {
+          "id": "DISEASE/Sapovirus diarrhoea/Treat",
+          "subject": "Sapovirus diarrhoea",
+          "label": "Treat",
+          "text": "Fluids, and oral rehydration salts."
+        },
+        {
+          "id": "DISEASE/Sapovirus diarrhoea/CanInfect",
+          "subject": "Sapovirus diarrhoea",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Gut."
+        },
+        {
+          "id": "DISEASE/Usutu virus infection/Discovered",
+          "subject": "Usutu virus infection",
+          "label": "Discovered",
+          "text": "Named after the Usutu River in southern Africa, where it was found in mosquitoes in 1959."
+        },
+        {
+          "id": "DISEASE/Usutu virus infection/Causes",
+          "subject": "Usutu virus infection",
+          "label": "Causes",
+          "text": "Usually nothing; rarely, fever and a swelling of the brain."
+        },
+        {
+          "id": "DISEASE/Usutu virus infection/Found",
+          "subject": "Usutu virus infection",
+          "label": "Found",
+          "text": "Africa and Europe, carried by birds; from mosquito bites."
+        },
+        {
+          "id": "DISEASE/Usutu virus infection/Prevent",
+          "subject": "Usutu virus infection",
+          "label": "Prevent",
+          "text": "Nets and repellent against mosquitoes."
+        },
+        {
+          "id": "DISEASE/Usutu virus infection/Treat",
+          "subject": "Usutu virus infection",
+          "label": "Treat",
+          "text": "No medicine kills it."
+        },
+        {
+          "id": "DISEASE/Usutu virus infection/CanInfect",
+          "subject": "Usutu virus infection",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Brain."
+        },
+        {
+          "id": "DISEASE/Venezuelan equine encephalitis/Discovered",
+          "subject": "Venezuelan equine encephalitis",
+          "label": "Discovered",
+          "text": "Found in horses in Venezuela in 1938."
+        },
+        {
+          "id": "DISEASE/Venezuelan equine encephalitis/Causes",
+          "subject": "Venezuelan equine encephalitis",
+          "label": "Causes",
+          "text": "Fever, headache and aches; in some, especially children, a swelling of the brain."
+        },
+        {
+          "id": "DISEASE/Venezuelan equine encephalitis/Found",
+          "subject": "Venezuelan equine encephalitis",
+          "label": "Found",
+          "text": "Central and South America; from mosquito bites."
+        },
+        {
+          "id": "DISEASE/Venezuelan equine encephalitis/Prevent",
+          "subject": "Venezuelan equine encephalitis",
+          "label": "Prevent",
+          "text": "Nets and repellent, and vaccinating horses."
+        },
+        {
+          "id": "DISEASE/Venezuelan equine encephalitis/Treat",
+          "subject": "Venezuelan equine encephalitis",
+          "label": "Treat",
+          "text": "No medicine kills it; care in hospital."
+        },
+        {
+          "id": "DISEASE/Venezuelan equine encephalitis/CanInfect",
+          "subject": "Venezuelan equine encephalitis",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Brain."
+        },
+        {
+          "id": "DISEASE/Western equine encephalitis/Discovered",
+          "subject": "Western equine encephalitis",
+          "label": "Discovered",
+          "text": "Taken from the brain of a horse in California in 1930."
+        },
+        {
+          "id": "DISEASE/Western equine encephalitis/Causes",
+          "subject": "Western equine encephalitis",
+          "label": "Causes",
+          "text": "Fever and headache; in young children, a swelling of the brain that can leave lasting harm."
+        },
+        {
+          "id": "DISEASE/Western equine encephalitis/Found",
+          "subject": "Western equine encephalitis",
+          "label": "Found",
+          "text": "The Americas, carried by birds; from mosquito bites."
+        },
+        {
+          "id": "DISEASE/Western equine encephalitis/Prevent",
+          "subject": "Western equine encephalitis",
+          "label": "Prevent",
+          "text": "Nets and repellent against mosquitoes."
+        },
+        {
+          "id": "DISEASE/Western equine encephalitis/Treat",
+          "subject": "Western equine encephalitis",
+          "label": "Treat",
+          "text": "No medicine kills it; care in hospital."
+        },
+        {
+          "id": "DISEASE/Western equine encephalitis/CanInfect",
+          "subject": "Western equine encephalitis",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Brain."
+        },
+        {
+          "id": "DISEASE/Alveolar echinococcosis/Discovered",
+          "subject": "Alveolar echinococcosis",
+          "label": "Discovered",
+          "text": "Its tapeworm, Echinococcus multilocularis, lives in foxes and passes its eggs in their droppings."
+        },
+        {
+          "id": "DISEASE/Alveolar echinococcosis/Causes",
+          "subject": "Alveolar echinococcosis",
+          "label": "Causes",
+          "text": "A growth of tiny cysts in the liver that spreads like a tumour over many years."
+        },
+        {
+          "id": "DISEASE/Alveolar echinococcosis/Found",
+          "subject": "Alveolar echinococcosis",
+          "label": "Found",
+          "text": "The northern half of the world; from eggs on hands, berries or vegetables soiled by foxes or dogs."
+        },
+        {
+          "id": "DISEASE/Alveolar echinococcosis/Prevent",
+          "subject": "Alveolar echinococcosis",
+          "label": "Prevent",
+          "text": "Washing hands and wild food, and deworming dogs."
+        },
+        {
+          "id": "DISEASE/Alveolar echinococcosis/Treat",
+          "subject": "Alveolar echinococcosis",
+          "label": "Treat",
+          "text": "Surgery to remove it, and the medicine albendazole for years."
+        },
+        {
+          "id": "DISEASE/Alveolar echinococcosis/CanInfect",
+          "subject": "Alveolar echinococcosis",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Liver."
+        },
+        {
+          "id": "DISEASE/Coenurosis/Discovered",
+          "subject": "Coenurosis",
+          "label": "Discovered",
+          "text": "Its tapeworm, Taenia multiceps, lives in dogs; its larvae usually grow in the brains of sheep."
+        },
+        {
+          "id": "DISEASE/Coenurosis/Causes",
+          "subject": "Coenurosis",
+          "label": "Causes",
+          "text": "A cyst in the brain or the eye, which presses on it."
+        },
+        {
+          "id": "DISEASE/Coenurosis/Found",
+          "subject": "Coenurosis",
+          "label": "Found",
+          "text": "Sheep-farming places of Africa, Europe and South America; from eggs in dog droppings."
+        },
+        {
+          "id": "DISEASE/Coenurosis/Prevent",
+          "subject": "Coenurosis",
+          "label": "Prevent",
+          "text": "Washing hands, and deworming dogs."
+        },
+        {
+          "id": "DISEASE/Coenurosis/Treat",
+          "subject": "Coenurosis",
+          "label": "Treat",
+          "text": "Surgery to remove the cyst."
+        },
+        {
+          "id": "DISEASE/Coenurosis/CanInfect",
+          "subject": "Coenurosis",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Brain, Eyes."
+        },
+        {
+          "id": "DISEASE/Dirofilariasis/Discovered",
+          "subject": "Dirofilariasis",
+          "label": "Discovered",
+          "text": "The dog heartworm and its cousins; they usually live in dogs."
+        },
+        {
+          "id": "DISEASE/Dirofilariasis/Causes",
+          "subject": "Dirofilariasis",
+          "label": "Causes",
+          "text": "A worm that cannot grow up in people: a lump under the skin or near the eye, or a small spot on the lung."
+        },
+        {
+          "id": "DISEASE/Dirofilariasis/Found",
+          "subject": "Dirofilariasis",
+          "label": "Found",
+          "text": "Worldwide, India among them; from mosquitoes that have fed on infected dogs."
+        },
+        {
+          "id": "DISEASE/Dirofilariasis/Prevent",
+          "subject": "Dirofilariasis",
+          "label": "Prevent",
+          "text": "Nets and repellent, and treating dogs."
+        },
+        {
+          "id": "DISEASE/Dirofilariasis/Treat",
+          "subject": "Dirofilariasis",
+          "label": "Treat",
+          "text": "Removing the worm by surgery."
+        },
+        {
+          "id": "DISEASE/Dirofilariasis/CanInfect",
+          "subject": "Dirofilariasis",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Lungs, Skin, Eyes."
+        },
+        {
+          "id": "DISEASE/Giant kidney worm infection/Discovered",
+          "subject": "Giant kidney worm infection",
+          "label": "Discovered",
+          "text": "Dioctophyme renale is the largest roundworm that infects mammals; females can be a metre long."
+        },
+        {
+          "id": "DISEASE/Giant kidney worm infection/Causes",
+          "subject": "Giant kidney worm infection",
+          "label": "Causes",
+          "text": "The worm grows inside a kidney, usually the right one, and slowly destroys it."
+        },
+        {
+          "id": "DISEASE/Giant kidney worm infection/Found",
+          "subject": "Giant kidney worm infection",
+          "label": "Found",
+          "text": "Worldwide, but rare; from eating raw fish or frogs."
+        },
+        {
+          "id": "DISEASE/Giant kidney worm infection/Prevent",
+          "subject": "Giant kidney worm infection",
+          "label": "Prevent",
+          "text": "Eating fish and frogs well cooked."
+        },
+        {
+          "id": "DISEASE/Giant kidney worm infection/Treat",
+          "subject": "Giant kidney worm infection",
+          "label": "Treat",
+          "text": "Surgery to remove the worm."
+        },
+        {
+          "id": "DISEASE/Giant kidney worm infection/CanInfect",
+          "subject": "Giant kidney worm infection",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Kidneys."
+        },
+        {
+          "id": "DISEASE/Hepatic capillariasis/Discovered",
+          "subject": "Hepatic capillariasis",
+          "label": "Discovered",
+          "text": "Its worm, Calodium hepaticum, lives in the livers of rats."
+        },
+        {
+          "id": "DISEASE/Hepatic capillariasis/Causes",
+          "subject": "Hepatic capillariasis",
+          "label": "Causes",
+          "text": "Fever and a large, sore liver, where the worms lay their eggs."
+        },
+        {
+          "id": "DISEASE/Hepatic capillariasis/Found",
+          "subject": "Hepatic capillariasis",
+          "label": "Found",
+          "text": "Worldwide; from swallowing eggs in soil soiled by dead rats."
+        },
+        {
+          "id": "DISEASE/Hepatic capillariasis/Prevent",
+          "subject": "Hepatic capillariasis",
+          "label": "Prevent",
+          "text": "Washing hands and food after touching soil."
+        },
+        {
+          "id": "DISEASE/Hepatic capillariasis/Treat",
+          "subject": "Hepatic capillariasis",
+          "label": "Treat",
+          "text": "The medicine albendazole."
+        },
+        {
+          "id": "DISEASE/Hepatic capillariasis/CanInfect",
+          "subject": "Hepatic capillariasis",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Liver."
+        },
+        {
+          "id": "DISEASE/Lancet liver fluke/Discovered",
+          "subject": "Lancet liver fluke",
+          "label": "Discovered",
+          "text": "Dicrocoelium dendriticum passes through snails and then ants, which it makes climb to the tips of grass to be eaten by sheep."
+        },
+        {
+          "id": "DISEASE/Lancet liver fluke/Causes",
+          "subject": "Lancet liver fluke",
+          "label": "Causes",
+          "text": "Usually nothing; sometimes pain under the ribs and upset stomach."
+        },
+        {
+          "id": "DISEASE/Lancet liver fluke/Found",
+          "subject": "Lancet liver fluke",
+          "label": "Found",
+          "text": "Europe, Asia and Africa; from swallowing infected ants by accident."
+        },
+        {
+          "id": "DISEASE/Lancet liver fluke/Prevent",
+          "subject": "Lancet liver fluke",
+          "label": "Prevent",
+          "text": "Washing herbs and vegetables picked in fields."
+        },
+        {
+          "id": "DISEASE/Lancet liver fluke/Treat",
+          "subject": "Lancet liver fluke",
+          "label": "Treat",
+          "text": "The medicine praziquantel."
+        },
+        {
+          "id": "DISEASE/Lancet liver fluke/CanInfect",
+          "subject": "Lancet liver fluke",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Liver."
+        },
+        {
+          "id": "DISEASE/Opisthorchiasis/Discovered",
+          "subject": "Opisthorchiasis",
+          "label": "Discovered",
+          "text": "Opisthorchis viverrini is one of only a few worms known to cause cancer."
+        },
+        {
+          "id": "DISEASE/Opisthorchiasis/Causes",
+          "subject": "Opisthorchiasis",
+          "label": "Causes",
+          "text": "Years of flukes in the bile ducts of the liver, which can lead to a cancer of those ducts."
+        },
+        {
+          "id": "DISEASE/Opisthorchiasis/Found",
+          "subject": "Opisthorchiasis",
+          "label": "Found",
+          "text": "Thailand, Laos, Cambodia and Vietnam; from eating raw or fermented freshwater fish."
+        },
+        {
+          "id": "DISEASE/Opisthorchiasis/Prevent",
+          "subject": "Opisthorchiasis",
+          "label": "Prevent",
+          "text": "Eating fish well cooked."
+        },
+        {
+          "id": "DISEASE/Opisthorchiasis/Treat",
+          "subject": "Opisthorchiasis",
+          "label": "Treat",
+          "text": "The medicine praziquantel."
+        },
+        {
+          "id": "DISEASE/Opisthorchiasis/CanInfect",
+          "subject": "Opisthorchiasis",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Liver."
+        },
+        {
+          "id": "DISEASE/Stenotrophomonas infection/Discovered",
+          "subject": "Stenotrophomonas infection",
+          "label": "Discovered",
+          "text": "Stenotrophomonas maltophilia lives in water and damp places, and is born resisting many antibiotics."
+        },
+        {
+          "id": "DISEASE/Stenotrophomonas infection/Causes",
+          "subject": "Stenotrophomonas infection",
+          "label": "Causes",
+          "text": "Pneumonia and infections of the blood in people in intensive care."
+        },
+        {
+          "id": "DISEASE/Stenotrophomonas infection/Found",
+          "subject": "Stenotrophomonas infection",
+          "label": "Found",
+          "text": "Hospitals everywhere; from water, tubes and breathing machines."
+        },
+        {
+          "id": "DISEASE/Stenotrophomonas infection/Prevent",
+          "subject": "Stenotrophomonas infection",
+          "label": "Prevent",
+          "text": "Clean equipment and hands."
+        },
+        {
+          "id": "DISEASE/Stenotrophomonas infection/Treat",
+          "subject": "Stenotrophomonas infection",
+          "label": "Treat",
+          "text": "The antibiotic cotrimoxazole."
+        },
+        {
+          "id": "DISEASE/Stenotrophomonas infection/CanInfect",
+          "subject": "Stenotrophomonas infection",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Lungs."
+        },
+        {
+          "id": "DISEASE/Serratia infection/Discovered",
+          "subject": "Serratia infection",
+          "label": "Discovered",
+          "text": "Serratia marcescens often grows red; it was once thought harmless, and used to trace how air moves."
+        },
+        {
+          "id": "DISEASE/Serratia infection/Causes",
+          "subject": "Serratia infection",
+          "label": "Causes",
+          "text": "Infections of the lungs, the urine and the blood in hospital."
+        },
+        {
+          "id": "DISEASE/Serratia infection/Found",
+          "subject": "Serratia infection",
+          "label": "Found",
+          "text": "Hospitals everywhere; from catheters, drips and damp surfaces."
+        },
+        {
+          "id": "DISEASE/Serratia infection/Prevent",
+          "subject": "Serratia infection",
+          "label": "Prevent",
+          "text": "Clean hands and equipment."
+        },
+        {
+          "id": "DISEASE/Serratia infection/Treat",
+          "subject": "Serratia infection",
+          "label": "Treat",
+          "text": "Antibiotics chosen with care, because it resists many."
+        },
+        {
+          "id": "DISEASE/Serratia infection/CanInfect",
+          "subject": "Serratia infection",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Lungs, Urinary and reproductive tract."
+        },
+        {
+          "id": "DISEASE/Enterobacter infection/Discovered",
+          "subject": "Enterobacter infection",
+          "label": "Discovered",
+          "text": "Enterobacter bacteria live in the gut, in soil and in water."
+        },
+        {
+          "id": "DISEASE/Enterobacter infection/Causes",
+          "subject": "Enterobacter infection",
+          "label": "Causes",
+          "text": "Infections of the lungs, the urine and the blood in hospital."
+        },
+        {
+          "id": "DISEASE/Enterobacter infection/Found",
+          "subject": "Enterobacter infection",
+          "label": "Found",
+          "text": "Hospitals everywhere; from tubes and catheters."
+        },
+        {
+          "id": "DISEASE/Enterobacter infection/Prevent",
+          "subject": "Enterobacter infection",
+          "label": "Prevent",
+          "text": "Clean hands and equipment."
+        },
+        {
+          "id": "DISEASE/Enterobacter infection/Treat",
+          "subject": "Enterobacter infection",
+          "label": "Treat",
+          "text": "Antibiotics chosen with care, because it can resist many."
+        },
+        {
+          "id": "DISEASE/Enterobacter infection/CanInfect",
+          "subject": "Enterobacter infection",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Lungs, Urinary and reproductive tract."
+        },
+        {
+          "id": "DISEASE/Burkholderia cepacia infection/Discovered",
+          "subject": "Burkholderia cepacia infection",
+          "label": "Discovered",
+          "text": "First described in 1950 as a cause of rotting onions."
+        },
+        {
+          "id": "DISEASE/Burkholderia cepacia infection/Causes",
+          "subject": "Burkholderia cepacia infection",
+          "label": "Causes",
+          "text": "A lung infection that can quickly get worse in people with cystic fibrosis."
+        },
+        {
+          "id": "DISEASE/Burkholderia cepacia infection/Found",
+          "subject": "Burkholderia cepacia infection",
+          "label": "Found",
+          "text": "Everywhere; from damp places and from other people with cystic fibrosis."
+        },
+        {
+          "id": "DISEASE/Burkholderia cepacia infection/Prevent",
+          "subject": "Burkholderia cepacia infection",
+          "label": "Prevent",
+          "text": "People with cystic fibrosis keeping apart from each other."
+        },
+        {
+          "id": "DISEASE/Burkholderia cepacia infection/Treat",
+          "subject": "Burkholderia cepacia infection",
+          "label": "Treat",
+          "text": "Several antibiotics together; it resists many."
+        },
+        {
+          "id": "DISEASE/Burkholderia cepacia infection/CanInfect",
+          "subject": "Burkholderia cepacia infection",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Lungs."
+        },
+        {
+          "id": "DISEASE/Rhodococcus equi pneumonia/Discovered",
+          "subject": "Rhodococcus equi pneumonia",
+          "label": "Discovered",
+          "text": "A soil bacterium that causes pneumonia in foals."
+        },
+        {
+          "id": "DISEASE/Rhodococcus equi pneumonia/Causes",
+          "subject": "Rhodococcus equi pneumonia",
+          "label": "Causes",
+          "text": "A slow pneumonia with holes in the lung, in people with very weak defences."
+        },
+        {
+          "id": "DISEASE/Rhodococcus equi pneumonia/Found",
+          "subject": "Rhodococcus equi pneumonia",
+          "label": "Found",
+          "text": "Worldwide, near horses and farm soil; breathed in."
+        },
+        {
+          "id": "DISEASE/Rhodococcus equi pneumonia/Prevent",
+          "subject": "Rhodococcus equi pneumonia",
+          "label": "Prevent",
+          "text": "Treating HIV early."
+        },
+        {
+          "id": "DISEASE/Rhodococcus equi pneumonia/Treat",
+          "subject": "Rhodococcus equi pneumonia",
+          "label": "Treat",
+          "text": "Several antibiotics for months."
+        },
+        {
+          "id": "DISEASE/Rhodococcus equi pneumonia/CanInfect",
+          "subject": "Rhodococcus equi pneumonia",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Lungs."
+        },
+        {
+          "id": "DISEASE/Corynebacterium jeikeium line infection/Discovered",
+          "subject": "Corynebacterium jeikeium line infection",
+          "label": "Discovered",
+          "text": "A cousin of the diphtheria bacterium that lives on everyone's skin."
+        },
+        {
+          "id": "DISEASE/Corynebacterium jeikeium line infection/Causes",
+          "subject": "Corynebacterium jeikeium line infection",
+          "label": "Causes",
+          "text": "An infection of the blood, and sometimes of the heart's valves, from a tube left in a vein."
+        },
+        {
+          "id": "DISEASE/Corynebacterium jeikeium line infection/Found",
+          "subject": "Corynebacterium jeikeium line infection",
+          "label": "Found",
+          "text": "Hospitals everywhere; in people with long-term drips and very few neutrophils."
+        },
+        {
+          "id": "DISEASE/Corynebacterium jeikeium line infection/Prevent",
+          "subject": "Corynebacterium jeikeium line infection",
+          "label": "Prevent",
+          "text": "Careful care of lines in veins."
+        },
+        {
+          "id": "DISEASE/Corynebacterium jeikeium line infection/Treat",
+          "subject": "Corynebacterium jeikeium line infection",
+          "label": "Treat",
+          "text": "The antibiotic vancomycin, and taking the line out."
+        },
+        {
+          "id": "DISEASE/Corynebacterium jeikeium line infection/CanInfect",
+          "subject": "Corynebacterium jeikeium line infection",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Heart."
+        },
+        {
+          "id": "DISEASE/Scedosporiosis/Discovered",
+          "subject": "Scedosporiosis",
+          "label": "Discovered",
+          "text": "Scedosporium moulds live in polluted water and soil."
+        },
+        {
+          "id": "DISEASE/Scedosporiosis/Causes",
+          "subject": "Scedosporiosis",
+          "label": "Causes",
+          "text": "In a body with weak defences, infections of the lungs, the skin and the brain; after near-drowning, of the brain."
+        },
+        {
+          "id": "DISEASE/Scedosporiosis/Found",
+          "subject": "Scedosporiosis",
+          "label": "Found",
+          "text": "Everywhere; breathed in, or through wounds."
+        },
+        {
+          "id": "DISEASE/Scedosporiosis/Prevent",
+          "subject": "Scedosporiosis",
+          "label": "Prevent",
+          "text": "Protecting patients with weak defences from dust and soil."
+        },
+        {
+          "id": "DISEASE/Scedosporiosis/Treat",
+          "subject": "Scedosporiosis",
+          "label": "Treat",
+          "text": "Antifungal medicines such as voriconazole, and surgery."
+        },
+        {
+          "id": "DISEASE/Scedosporiosis/CanInfect",
+          "subject": "Scedosporiosis",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Lungs, Brain, Skin."
+        },
+        {
+          "id": "DISEASE/Trichosporonosis/Discovered",
+          "subject": "Trichosporonosis",
+          "label": "Discovered",
+          "text": "Trichosporon yeasts also cause white piedra, soft white lumps on hair."
+        },
+        {
+          "id": "DISEASE/Trichosporonosis/Causes",
+          "subject": "Trichosporonosis",
+          "label": "Causes",
+          "text": "In a body with very few neutrophils, an infection of the blood that spreads to the skin and kidneys."
+        },
+        {
+          "id": "DISEASE/Trichosporonosis/Found",
+          "subject": "Trichosporonosis",
+          "label": "Found",
+          "text": "Everywhere; from tubes in veins."
+        },
+        {
+          "id": "DISEASE/Trichosporonosis/Prevent",
+          "subject": "Trichosporonosis",
+          "label": "Prevent",
+          "text": "Careful care of lines in veins."
+        },
+        {
+          "id": "DISEASE/Trichosporonosis/Treat",
+          "subject": "Trichosporonosis",
+          "label": "Treat",
+          "text": "Antifungal medicines such as voriconazole."
+        },
+        {
+          "id": "DISEASE/Trichosporonosis/CanInfect",
+          "subject": "Trichosporonosis",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Skin, Kidneys."
+        },
+        {
+          "id": "DISEASE/Emergomycosis/Discovered",
+          "subject": "Emergomycosis",
+          "label": "Discovered",
+          "text": "Emergomyces africanus was named in 2017, after it was found making people with HIV ill in South Africa."
+        },
+        {
+          "id": "DISEASE/Emergomycosis/Causes",
+          "subject": "Emergomycosis",
+          "label": "Causes",
+          "text": "Spots and sores across the skin, and pneumonia, in people with advanced HIV."
+        },
+        {
+          "id": "DISEASE/Emergomycosis/Found",
+          "subject": "Emergomycosis",
+          "label": "Found",
+          "text": "South Africa; breathed in from soil."
+        },
+        {
+          "id": "DISEASE/Emergomycosis/Prevent",
+          "subject": "Emergomycosis",
+          "label": "Prevent",
+          "text": "Treating HIV early."
+        },
+        {
+          "id": "DISEASE/Emergomycosis/Treat",
+          "subject": "Emergomycosis",
+          "label": "Treat",
+          "text": "The antifungal amphotericin B, then itraconazole."
+        },
+        {
+          "id": "DISEASE/Emergomycosis/CanInfect",
+          "subject": "Emergomycosis",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Lungs, Skin."
+        },
+        {
+          "id": "DISEASE/Mycobacterium kansasii lung disease/Discovered",
+          "subject": "Mycobacterium kansasii lung disease",
+          "label": "Discovered",
+          "text": "A cousin of the tuberculosis bacterium, found in tap water."
+        },
+        {
+          "id": "DISEASE/Mycobacterium kansasii lung disease/Causes",
+          "subject": "Mycobacterium kansasii lung disease",
+          "label": "Causes",
+          "text": "A lung disease much like tuberculosis, in people with damaged lungs or weak defences; it does not pass between people."
+        },
+        {
+          "id": "DISEASE/Mycobacterium kansasii lung disease/Found",
+          "subject": "Mycobacterium kansasii lung disease",
+          "label": "Found",
+          "text": "Everywhere; breathed in from water."
+        },
+        {
+          "id": "DISEASE/Mycobacterium kansasii lung disease/Prevent",
+          "subject": "Mycobacterium kansasii lung disease",
+          "label": "Prevent",
+          "text": "Treating HIV early, and caring for damaged lungs."
+        },
+        {
+          "id": "DISEASE/Mycobacterium kansasii lung disease/Treat",
+          "subject": "Mycobacterium kansasii lung disease",
+          "label": "Treat",
+          "text": "Several antibiotics together for a year or more."
+        },
+        {
+          "id": "DISEASE/Mycobacterium kansasii lung disease/CanInfect",
+          "subject": "Mycobacterium kansasii lung disease",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Lungs."
         }
       ]
     },

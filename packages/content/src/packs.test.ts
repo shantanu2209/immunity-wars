@@ -112,6 +112,8 @@ describe('the packs as they ship', () => {
       'sexual',
       'hospital',
       'acquired',
+      'rare',
+      'opportunists',
     ]);
     expect(PACKS[0]?.access).toBe('free');
     expect(PACKS[1]?.access).toBe('locked');
@@ -139,7 +141,7 @@ describe('the packs as they ship', () => {
     const newborn = PACKS[9]?.brings.diseases ?? [];
     const food = PACKS[11]?.brings.diseases ?? [];
     const bites = PACKS[12]?.brings.diseases ?? [];
-    const themed = [13, 14, 15, 16, 17].flatMap((i) => PACKS[i]?.brings.diseases ?? []);
+    const themed = [13, 14, 15, 16, 17, 19, 20].flatMap((i) => PACKS[i]?.brings.diseases ?? []);
     expect(PACKS[5]?.brings.diseases).toEqual(
       DECK_MORE.map((c) => c.dz).filter(
         (dz) =>
@@ -189,6 +191,7 @@ describe('the packs as they ship', () => {
       ...(MODES.find((m) => m.id === 'fullBody')?.packs ?? []),
       'weakened',
       'hospital',
+      'opportunists',
     ]);
     // Queue Q32: the food and water pack, twenty cards and nothing else, free as all science is,
     // needing the Gut and dealt by every hidden mode of the whole body and by no mode offered.
@@ -242,6 +245,27 @@ describe('the packs as they ship', () => {
     expect(MODES.filter((m) => m.packs.includes('acquired')).map((m) => m.id)).toEqual([
       'fullBody',
       'newborn',
+      'weakened',
+    ]);
+    // Queue Q40: the rare pack, thirty-three cards that need no new part of the body, free, and
+    // dealt by every hidden mode of the whole body.
+    expect(PACKS[19]?.id).toBe('rare');
+    expect(PACKS[19]?.access).toBe('free');
+    expect(PACKS[19]?.needs).toEqual(['core', 'skin', 'gut', 'eyes']);
+    expect(PACKS[19]?.brings.diseases).toHaveLength(33);
+    expect(offered).not.toContain('rare');
+    expect(MODES.filter((m) => m.packs.includes('rare')).map((m) => m.id)).toEqual([
+      'fullBody',
+      'newborn',
+      'weakened',
+    ]);
+    // Queue Q41: the opportunists pack, ten more opportunists, locked, and played only by the
+    // weakened body.
+    expect(PACKS[20]?.id).toBe('opportunists');
+    expect(PACKS[20]?.access).toBe('locked');
+    expect(PACKS[20]?.needs).toEqual(['core', 'skin', 'tract']);
+    expect(PACKS[20]?.brings.diseases).toHaveLength(10);
+    expect(MODES.filter((m) => m.packs.includes('opportunists')).map((m) => m.id)).toEqual([
       'weakened',
     ]);
   });

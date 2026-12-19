@@ -21,7 +21,7 @@
  * publishes and the rig pins byte for byte.
  */
 export interface RuledChange {
-  /** The queue's number for it, `Q1` to `Q39`. */
+  /** The queue's number for it, `Q1` to `Q41`. */
   readonly queue: string;
   /** What the edit does, in words, for a report that names it. */
   readonly name: string;
@@ -1475,5 +1475,53 @@ export const RULED: readonly RuledChange[] = [
     find: '  const failed=g.organList.find(o=>g.organs[o].hp<=0);',
     replace:
       '  if(g.acquired) acquireConditions(g,hivIn);\n  const failed=g.organList.find(o=>organFallen(g,o));',
+  },
+  // Q40, THE RARE PACK: THIRTY-THREE CARDS THAT NEED NO NEW PART OF THE BODY, AND NO GAME CHANGES THAT IS NOT MADE OF IT
+  // (Shantanu, 19 December 2026: "we should do the 75 now"; docs/LOOK_PLAN.md section 75;
+  // docs/DEVIATIONS.md #40). Three tables in the original, as in the content.
+  {
+    queue: 'Q40',
+    name: 'the cards the rare pack brings',
+    find: '{dz:"Mycobacterium abscessus infection",type:"bacteria",lane:"wound"},\n];\n',
+    replace:
+      '{dz:"Mycobacterium abscessus infection",type:"bacteria",lane:"wound"},\n{dz:"Oroya fever",type:"bacteria",lane:"bite"},\n{dz:"Borrelia miyamotoi disease",type:"bacteria",lane:"bite"},\n{dz:"Louse-borne relapsing fever",type:"bacteria",lane:"bite"},\n{dz:"Sennetsu fever",type:"bacteria",lane:"gut"},\n{dz:"Capnocytophaga infection",type:"bacteria",lane:"wound"},\n{dz:"Chromobacterium infection",type:"bacteria",lane:"wound"},\n{dz:"Cronobacter infection",type:"bacteria",lane:"gut"},\n{dz:"Aeromonas infection",type:"bacteria",lane:"gut"},\n{dz:"Strep zooepidemicus infection",type:"bacteria",lane:"gut"},\n{dz:"African tick-bite fever",type:"bacteria",lane:"bite"},\n{dz:"Balamuthia encephalitis",type:"parasite",lane:"wound"},\n{dz:"Banna virus encephalitis",type:"virus",lane:"bite"},\n{dz:"Borna disease virus encephalitis",type:"virus",lane:"contact"},\n{dz:"Bourbon virus disease",type:"virus",lane:"bite"},\n{dz:"Bunyamwera fever",type:"virus",lane:"bite"},\n{dz:"Colorado tick fever",type:"virus",lane:"bite"},\n{dz:"Coxsackie B virus infection",type:"virus",lane:"gut"},\n{dz:"Heartland virus disease",type:"virus",lane:"bite"},\n{dz:"Herpes B virus encephalitis",type:"hidden",lane:"wound"},\n{dz:"Human bocavirus infection",type:"virus",lane:"nose"},\n{dz:"Louping ill",type:"virus",lane:"bite"},\n{dz:"Murray Valley encephalitis",type:"virus",lane:"bite"},\n{dz:"Sapovirus diarrhoea",type:"virus",lane:"gut"},\n{dz:"Usutu virus infection",type:"virus",lane:"bite"},\n{dz:"Venezuelan equine encephalitis",type:"virus",lane:"bite"},\n{dz:"Western equine encephalitis",type:"virus",lane:"bite"},\n{dz:"Alveolar echinococcosis",type:"worm",lane:"gut"},\n{dz:"Coenurosis",type:"worm",lane:"gut"},\n{dz:"Dirofilariasis",type:"worm",lane:"bite"},\n{dz:"Giant kidney worm infection",type:"worm",lane:"gut"},\n{dz:"Hepatic capillariasis",type:"worm",lane:"gut"},\n{dz:"Lancet liver fluke",type:"worm",lane:"gut"},\n{dz:"Opisthorchiasis",type:"worm",lane:"gut"},\n];\n',
+  },
+  {
+    queue: 'Q40',
+    name: 'where the rare pack cards head for',
+    find: '"Mycobacterium abscessus infection":["skin","lungs"],\n};',
+    replace:
+      '"Mycobacterium abscessus infection":["skin","lungs"],\n"Oroya fever":["marrow","skin"],"Borrelia miyamotoi disease":["spleen","brain"],"Louse-borne relapsing fever":["spleen","liver","brain"],"Sennetsu fever":["marrow"],"Capnocytophaga infection":["heart","brain"],"Chromobacterium infection":["liver","lungs"],"Cronobacter infection":["brain"],"Aeromonas infection":["gut"],"Strep zooepidemicus infection":["brain","heart"],"African tick-bite fever":["skin"],"Balamuthia encephalitis":["brain","skin"],"Banna virus encephalitis":["brain"],"Borna disease virus encephalitis":["brain"],"Bourbon virus disease":["marrow"],"Bunyamwera fever":["brain"],"Colorado tick fever":["marrow","brain"],"Coxsackie B virus infection":["heart","brain"],"Heartland virus disease":["marrow","liver"],"Herpes B virus encephalitis":["brain"],"Human bocavirus infection":["lungs"],"Louping ill":["brain"],"Murray Valley encephalitis":["brain"],"Sapovirus diarrhoea":["gut"],"Usutu virus infection":["brain"],"Venezuelan equine encephalitis":["brain"],"Western equine encephalitis":["brain"],"Alveolar echinococcosis":["liver"],"Coenurosis":["brain","eyes"],"Dirofilariasis":["lungs","skin","eyes"],"Giant kidney worm infection":["kidneys"],"Hepatic capillariasis":["liver"],"Lancet liver fluke":["liver"],"Opisthorchiasis":["liver"],\n};',
+  },
+  {
+    queue: 'Q40',
+    name: "the rare pack cards' antigen classes",
+    find: '"Mycobacterium abscessus infection":"ICB",\n};',
+    replace:
+      '"Mycobacterium abscessus infection":"ICB",\n"Oroya fever":"ICB","Borrelia miyamotoi disease":"EXB","Louse-borne relapsing fever":"EXB","Sennetsu fever":"ICB","Capnocytophaga infection":"EXB","Chromobacterium infection":"EXB","Cronobacter infection":"EXB","Aeromonas infection":"EXB","Strep zooepidemicus infection":"EXB","African tick-bite fever":"ICB","Balamuthia encephalitis":"EUK","Banna virus encephalitis":"NAK","Borna disease virus encephalitis":"ENV","Bourbon virus disease":"ENV","Bunyamwera fever":"ENV","Colorado tick fever":"NAK","Coxsackie B virus infection":"NAK","Heartland virus disease":"ENV","Herpes B virus encephalitis":"ENV","Human bocavirus infection":"NAK","Louping ill":"ENV","Murray Valley encephalitis":"ENV","Sapovirus diarrhoea":"NAK","Usutu virus infection":"ENV","Venezuelan equine encephalitis":"ENV","Western equine encephalitis":"ENV","Alveolar echinococcosis":"EUK","Coenurosis":"EUK","Dirofilariasis":"EUK","Giant kidney worm infection":"EUK","Hepatic capillariasis":"EUK","Lancet liver fluke":"EUK","Opisthorchiasis":"EUK",\n};',
+  },
+  // Q41, THE LOCKED OPPORTUNISTS PACK: TEN MORE OPPORTUNISTS, DEALT ONLY TO A WEAKENED BODY
+  // (Shantanu, 19 December 2026; docs/LOOK_PLAN.md section 76; docs/DEVIATIONS.md #41). Three
+  // tables in the original, as in the content.
+  {
+    queue: 'Q41',
+    name: 'the cards the opportunists pack brings',
+    find: '{dz:"Opisthorchiasis",type:"worm",lane:"gut"},\n];\n',
+    replace:
+      '{dz:"Opisthorchiasis",type:"worm",lane:"gut"},\n{dz:"Stenotrophomonas infection",type:"bacteria",lane:"blood"},\n{dz:"Serratia infection",type:"bacteria",lane:"blood"},\n{dz:"Enterobacter infection",type:"bacteria",lane:"blood"},\n{dz:"Burkholderia cepacia infection",type:"bacteria",lane:"nose"},\n{dz:"Rhodococcus equi pneumonia",type:"bacteria",lane:"nose"},\n{dz:"Corynebacterium jeikeium line infection",type:"bacteria",lane:"blood"},\n{dz:"Scedosporiosis",type:"fungus",lane:"wound"},\n{dz:"Trichosporonosis",type:"fungus",lane:"blood"},\n{dz:"Emergomycosis",type:"fungus",lane:"nose"},\n{dz:"Mycobacterium kansasii lung disease",type:"bacteria",lane:"nose"},\n];\n',
+  },
+  {
+    queue: 'Q41',
+    name: 'where the opportunists pack cards head for',
+    find: '"Opisthorchiasis":["liver"],\n};',
+    replace:
+      '"Opisthorchiasis":["liver"],\n"Stenotrophomonas infection":["lungs"],"Serratia infection":["lungs","tract"],"Enterobacter infection":["lungs","tract"],"Burkholderia cepacia infection":["lungs"],"Rhodococcus equi pneumonia":["lungs"],"Corynebacterium jeikeium line infection":["heart"],"Scedosporiosis":["lungs","brain","skin"],"Trichosporonosis":["skin","kidneys"],"Emergomycosis":["lungs","skin"],"Mycobacterium kansasii lung disease":["lungs"],\n};',
+  },
+  {
+    queue: 'Q41',
+    name: "the opportunists pack cards' antigen classes",
+    find: '"Opisthorchiasis":"EUK",\n};',
+    replace:
+      '"Opisthorchiasis":"EUK",\n"Stenotrophomonas infection":"EXB","Serratia infection":"EXB","Enterobacter infection":"EXB","Burkholderia cepacia infection":"EXB","Rhodococcus equi pneumonia":"ICB","Corynebacterium jeikeium line infection":"EXB","Scedosporiosis":"EUK","Trichosporonosis":"EUK","Emergomycosis":"EUK","Mycobacterium kansasii lung disease":"ICB",\n};',
   },
 ];

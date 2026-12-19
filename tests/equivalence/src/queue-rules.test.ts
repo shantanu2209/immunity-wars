@@ -3243,3 +3243,81 @@ describe('Q39 (docs/LOOK_PLAN.md section 74): conditions the body picks up in pl
     expect(fresh(ORIGINAL, { pool: ACQ })['acquired']).toBeUndefined();
   });
 });
+
+describe('Q40 and Q41 (docs/LOOK_PLAN.md sections 75 and 76): the rare pack, and the locked opportunists pack', () => {
+  // The cards that need no new part of the body, made as Q37's and Q38's were: in the content and
+  // as three edits to the original for each. The opportunists pack is locked and played only by the
+  // weakened body. Both engines agree byte for byte.
+  const PACKS_HERE = [
+    ['Q40', 'rare', 33],
+    ['Q41', 'opportunists', 10],
+  ] as const;
+  const ALL_DISEASES = [...port.DECK_MASTER, ...DECK_MORE].filter((c) => !c.novel).map((c) => c.dz);
+  const ORGANS_FULL = [...BODY_TODAY, 'skin', 'gut', 'tract', 'eyes', 'bones'];
+  const FULL = { diseases: ALL_DISEASES, organs: ORGANS_FULL, mechanics: [] };
+  const fresh = (E: Engine, cfg: Raw, diff = 'normal'): Game =>
+    E.newGame({ difficulty: diff, ...cfg }) as Game;
+  const deckOf = (g: Game): string[] => (g['deck'] as { dz: string }[]).map((c) => c.dz);
+
+  for (const [queue, id, n] of PACKS_HERE) {
+    const CARDS = PACKS.find((p) => p.id === id)?.brings.diseases ?? [];
+
+    it(`${queue}: the ${id} pack is ${n} cards, each a card the engine has`, () => {
+      expect(CARDS).toHaveLength(n);
+      for (const dz of CARDS)
+        expect(
+          DECK_MORE.map((c) => c.dz),
+          dz,
+        ).toContain(dz);
+    });
+
+    it(`${queue}: a whole body deals every one of them, in both engines alike`, () => {
+      for (const [name, E] of ENGINES) {
+        const deck = deckOf(fresh(E, { pool: FULL }));
+        for (const dz of CARDS) {
+          const what = name === 'the port' ? 'THE PORT' : 'THE ORIGINAL';
+          expect(deck, `${what} DOES NOT DEAL ${dz}`).toContain(dz);
+        }
+      }
+    });
+
+    it(`${queue}: each arrives when it is written on a whole body, the same in both engines`, () => {
+      for (const diff of ['training', 'normal', 'hard'])
+        for (const dz of CARDS) {
+          const [a, b] = ENGINES.map(([name, E]) => {
+            installRng(7);
+            try {
+              const g = fresh(E, { pool: FULL, written: [[dz]] }, diff);
+              E.applyAction(g, { action: 'draw' } as never);
+              expect(
+                (g['invaders'] as { disease: string }[]).map((i) => i.disease),
+                `${name}, ${diff}: ${dz} DID NOT ARRIVE`,
+              ).toContain(dz);
+              return JSON.stringify(normalise(g));
+            } finally {
+              restoreRng();
+            }
+          });
+          expect(a, `${diff}: ${dz}`).toEqual(b);
+        }
+    });
+  }
+
+  it('Q40: the rare pack is free, and every whole body plays it', () => {
+    expect(PACKS.find((p) => p.id === 'rare')?.access).toBe('free');
+    const playing = MODES.filter((m) => m.packs.includes('rare')).map((m) => m.id);
+    expect(playing, 'THE RARE PACK IS NOT PLAYED BY EVERY WHOLE BODY, OR BY ANOTHER MODE').toEqual([
+      'fullBody',
+      'newborn',
+      'weakened',
+    ]);
+  });
+
+  it('Q41: the opportunists pack is locked, and only the weakened body plays it', () => {
+    expect(PACKS.find((p) => p.id === 'opportunists')?.access).toBe('locked');
+    const playing = MODES.filter((m) => m.packs.includes('opportunists')).map((m) => m.id);
+    expect(playing, 'A MODE BUT THE WEAKENED BODY PLAYS THE OPPORTUNISTS PACK').toEqual([
+      'weakened',
+    ]);
+  });
+});

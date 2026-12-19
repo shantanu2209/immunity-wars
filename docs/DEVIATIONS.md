@@ -2047,3 +2047,109 @@ rounded up, at random; that a failed Spleen ends nothing in these modes.
 **Test:** `tests/equivalence/src/queue-rules.test.ts`, the Q39 cases. Mutation controls
 `queue-q39-uncontrolled-hiv-advances`, `queue-q39-a-failed-spleen-is-no-loss` and
 `queue-q39-measles-forgets-half`.
+
+
+## 40. The rare pack: cards that need no new part of the body (queue Q40)
+
+**Legacy behaviour.** The deck is today's cards and no other.
+
+**Port behaviour.** The same, for every game that is not handed a pool that names these cards.
+Thirty-three more cards are in `DECK_MORE`, brought by the free pack `rare`, which needs the Skin,
+the Gut and the Eyes. It is played by the three hidden modes of the whole body, `fullBody`, `newborn`
+and `weakened`. Every card is one of today's kinds, by one of today's ways in, heading for organs the
+whole body has, so **no rule changed**: three tables, the deck, where each heads for and its antigen
+class.
+
+| Card | Kind | Way in | Heads for | Class |
+|---|---|---|---|---|
+| Oroya fever | bacterium | Bite | the marrow, the Skin | ICB |
+| Borrelia miyamotoi disease | bacterium | Bite | the spleen, the brain | EXB |
+| Louse-borne relapsing fever | bacterium | Bite | the spleen, the liver, the brain | EXB |
+| Sennetsu fever | bacterium | Gut | the marrow | ICB |
+| Capnocytophaga infection | bacterium | Wound | the heart, the brain | EXB |
+| Chromobacterium infection | bacterium | Wound | the liver, the lungs | EXB |
+| Cronobacter infection | bacterium | Gut | the brain | EXB |
+| Aeromonas infection | bacterium | Gut | the Gut | EXB |
+| Strep zooepidemicus infection | bacterium | Gut | the brain, the heart | EXB |
+| African tick-bite fever | bacterium | Bite | the Skin | ICB |
+| Balamuthia encephalitis | parasite | Wound | the brain, the Skin | EUK |
+| Banna virus encephalitis | virus | Bite | the brain | NAK |
+| Borna disease virus encephalitis | virus | Contact | the brain | ENV |
+| Bourbon virus disease | virus | Bite | the marrow | ENV |
+| Bunyamwera fever | virus | Bite | the brain | ENV |
+| Colorado tick fever | virus | Bite | the marrow, the brain | NAK |
+| Coxsackie B virus infection | virus | Gut | the heart, the brain | NAK |
+| Heartland virus disease | virus | Bite | the marrow, the liver | ENV |
+| Herpes B virus encephalitis | hidden pathogen | Wound | the brain | ENV |
+| Human bocavirus infection | virus | Nose | the lungs | NAK |
+| Louping ill | virus | Bite | the brain | ENV |
+| Murray Valley encephalitis | virus | Bite | the brain | ENV |
+| Sapovirus diarrhoea | virus | Gut | the Gut | NAK |
+| Usutu virus infection | virus | Bite | the brain | ENV |
+| Venezuelan equine encephalitis | virus | Bite | the brain | ENV |
+| Western equine encephalitis | virus | Bite | the brain | ENV |
+| Alveolar echinococcosis | worm | Gut | the liver | EUK |
+| Coenurosis | worm | Gut | the brain, the Eyes | EUK |
+| Dirofilariasis | worm | Bite | the lungs, the Skin, the Eyes | EUK |
+| Giant kidney worm infection | worm | Gut | the kidneys | EUK |
+| Hepatic capillariasis | worm | Gut | the liver | EUK |
+| Lancet liver fluke | worm | Gut | the liver | EUK |
+| Opisthorchiasis | worm | Gut | the liver | EUK |
+
+**Why.** Shantanu, 19 December 2026 ([`LOOK_PLAN.md`](LOOK_PLAN.md) §75): *"we should do the 75
+now then build the new body parts and then the 95"*. Of the about 75 diseases the catalogue left that
+need no new part of the body, 33 are named diseases with a cause of their own and are made cards
+here; the others are umbrellas of many diseases (a library line, by ruling D1), already in the deck
+under another name, or too little known to say how they reach and harm the body. Three were dropped
+for that: Pentastomiasis, lung capillariasis and Mammomonogamiasis. Each card's organ, kind and way
+in was checked against what WHO and CDC say of it.
+
+**What it does not change.** No game that is not handed the pack. Carrion's disease is named by its
+first stage, Oroya fever, since the name the card holds cannot carry an apostrophe in the original.
+Strep zooepidemicus comes by the Gut, as it does from unpasteurised milk. Herpes B virus is a hidden
+pathogen, from a monkey's bite or scratch. **The rules version stays 4.3.0.**
+
+**The oracle.** Made twice, in the content and as three edits to the original in
+`tests/equivalence/src/ruled.ts`.
+
+**Decided by:** Shantanu, 19 December 2026. Unruled, and his to overrule: the choice of the 33 and
+each card's kind, way in, organs and class.
+**Test:** `tests/equivalence/src/queue-rules.test.ts`, the Q40 cases. Mutation control
+`queue-q40-both-engines-deal-the-rare-pack`.
+
+## 41. The locked opportunists pack (queue Q41)
+
+**Legacy behaviour.** The deck is today's cards and no other.
+
+**Port behaviour.** The same, for every game that is not handed a pool that names these cards. Ten
+more opportunists are in `DECK_MORE`, brought by the **locked** pack `opportunists`, which needs the
+Skin and the tract. Like the hospital pack, it is played by the hidden mode `weakened` **and no
+other**. No condition deals them a second time: they come with the hospital and its lines and
+machines, not with one weakness. **No rule changed**: three tables.
+
+| Card | Kind | Way in | Heads for | Class |
+|---|---|---|---|---|
+| Stenotrophomonas infection | bacterium | Blood | the lungs | EXB |
+| Serratia infection | bacterium | Blood | the lungs, the tract | EXB |
+| Enterobacter infection | bacterium | Blood | the lungs, the tract | EXB |
+| Burkholderia cepacia infection | bacterium | Nose | the lungs | EXB |
+| Rhodococcus equi pneumonia | bacterium | Nose | the lungs | ICB |
+| Corynebacterium jeikeium line infection | bacterium | Blood | the heart | EXB |
+| Scedosporiosis | fungus | Wound | the lungs, the brain, the Skin | EUK |
+| Trichosporonosis | fungus | Blood | the Skin, the kidneys | EUK |
+| Emergomycosis | fungus | Nose | the lungs, the Skin | EUK |
+| Mycobacterium kansasii lung disease | bacterium | Nose | the lungs | ICB |
+
+**Why.** The same ruling as #40: the opportunists among the diseases that need no new part of the
+body go to a locked pack of their own, as ruling D3 put opportunists only in a locked pack dealt by
+the weakened body. Several come by the Blood: they reach it through a line or a machine.
+
+**What it does not change.** No game that is not handed the pack. **The rules version stays 4.3.0.**
+
+**The oracle.** Made twice, in the content and as three edits to the original in
+`tests/equivalence/src/ruled.ts`.
+
+**Decided by:** Shantanu, 19 December 2026. Unruled, and his to overrule: the choice of the ten and
+each card's kind, way in, organs and class; that no condition deals them again.
+**Test:** `tests/equivalence/src/queue-rules.test.ts`, the Q41 cases. Mutation controls
+`queue-q41-both-engines-deal-the-opportunists-pack` and `opportunists-pack-only-for-the-weakened-body`.

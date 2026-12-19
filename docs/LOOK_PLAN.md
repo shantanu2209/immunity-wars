@@ -5558,3 +5558,44 @@ twenty catalogues, translated by Claude and read by no native speaker.
   `bites-pack-dealt-by-every-whole-body` and `food-pack-dealt-by-every-whole-body`, re-aimed at the
   modes as they now read.
 - **Not deployed.** Nothing a player sees changed.
+
+
+## 75. Built 19 December 2026: the rare pack
+
+His ruling, relayed the same morning: *"we should do the 75 now then build the new body parts and
+then the 95"*. The catalogue had about 75 diseases left that need no new part of the body. Read one
+by one, 43 are named diseases with a cause of their own; the rest are umbrellas, already cards under
+another name, or too little known to play.
+
+### Built: queue Q40
+
+[`DEVIATIONS.md`](DEVIATIONS.md) #40 has the whole of it: thirty-three cards, from Oroya fever to
+Opisthorchiasis, in the free pack `rare`, dealt by the three hidden modes of the whole body. Their
+names and library text are in all twenty languages, translated by Claude and read by no native
+speaker.
+
+- **Unruled, and his to overrule:** the choice of the 33 and each one's kind, way in, organs and
+  class; Pentastomiasis, lung capillariasis and Mammomonogamiasis left out.
+- **Controls, each fired:** `queue-q40-both-engines-deal-the-rare-pack`; and
+  `hospital-pack-only-for-the-weakened-body`, `themed-packs-dealt-by-every-whole-body`,
+  `bites-pack-dealt-by-every-whole-body`, `food-pack-dealt-by-every-whole-body` and
+  `reachability-report-whole`, re-aimed at the files as they now read.
+- **Not deployed.** Nothing a player sees changed but thirty-three entries in the library.
+
+## 76. Built 19 December 2026: the locked opportunists pack
+
+### Built: queue Q41
+
+[`DEVIATIONS.md`](DEVIATIONS.md) #41 has the whole of it: the other ten of the 43 are opportunists,
+in the **locked** pack `opportunists`, played by the hidden mode `weakened` and no other, as the
+hospital pack is. No condition deals them a second time. The medical review is regenerated, with
+§75: 2,051 claims.
+
+- **Unruled, and his to overrule:** the choice of the ten and each one's kind, way in, organs and
+  class; that no condition deals them again.
+- **Controls, each fired:** `queue-q41-both-engines-deal-the-opportunists-pack`,
+  `opportunists-pack-only-for-the-weakened-body`.
+- **Not deployed.** Nothing a player sees changed but ten entries in the library.
+
+Next: the new body parts (mouth and teeth, the ear, lice and fleas), put to him first; then the
+cards that need them.

@@ -1266,6 +1266,221 @@
       "dz": "Mycobacterium abscessus infection",
       "type": "bacteria",
       "lane": "wound"
+    },
+    {
+      "dz": "Oroya fever",
+      "type": "bacteria",
+      "lane": "bite"
+    },
+    {
+      "dz": "Borrelia miyamotoi disease",
+      "type": "bacteria",
+      "lane": "bite"
+    },
+    {
+      "dz": "Louse-borne relapsing fever",
+      "type": "bacteria",
+      "lane": "bite"
+    },
+    {
+      "dz": "Sennetsu fever",
+      "type": "bacteria",
+      "lane": "gut"
+    },
+    {
+      "dz": "Capnocytophaga infection",
+      "type": "bacteria",
+      "lane": "wound"
+    },
+    {
+      "dz": "Chromobacterium infection",
+      "type": "bacteria",
+      "lane": "wound"
+    },
+    {
+      "dz": "Cronobacter infection",
+      "type": "bacteria",
+      "lane": "gut"
+    },
+    {
+      "dz": "Aeromonas infection",
+      "type": "bacteria",
+      "lane": "gut"
+    },
+    {
+      "dz": "Strep zooepidemicus infection",
+      "type": "bacteria",
+      "lane": "gut"
+    },
+    {
+      "dz": "African tick-bite fever",
+      "type": "bacteria",
+      "lane": "bite"
+    },
+    {
+      "dz": "Balamuthia encephalitis",
+      "type": "parasite",
+      "lane": "wound"
+    },
+    {
+      "dz": "Banna virus encephalitis",
+      "type": "virus",
+      "lane": "bite"
+    },
+    {
+      "dz": "Borna disease virus encephalitis",
+      "type": "virus",
+      "lane": "contact"
+    },
+    {
+      "dz": "Bourbon virus disease",
+      "type": "virus",
+      "lane": "bite"
+    },
+    {
+      "dz": "Bunyamwera fever",
+      "type": "virus",
+      "lane": "bite"
+    },
+    {
+      "dz": "Colorado tick fever",
+      "type": "virus",
+      "lane": "bite"
+    },
+    {
+      "dz": "Coxsackie B virus infection",
+      "type": "virus",
+      "lane": "gut"
+    },
+    {
+      "dz": "Heartland virus disease",
+      "type": "virus",
+      "lane": "bite"
+    },
+    {
+      "dz": "Herpes B virus encephalitis",
+      "type": "hidden",
+      "lane": "wound"
+    },
+    {
+      "dz": "Human bocavirus infection",
+      "type": "virus",
+      "lane": "nose"
+    },
+    {
+      "dz": "Louping ill",
+      "type": "virus",
+      "lane": "bite"
+    },
+    {
+      "dz": "Murray Valley encephalitis",
+      "type": "virus",
+      "lane": "bite"
+    },
+    {
+      "dz": "Sapovirus diarrhoea",
+      "type": "virus",
+      "lane": "gut"
+    },
+    {
+      "dz": "Usutu virus infection",
+      "type": "virus",
+      "lane": "bite"
+    },
+    {
+      "dz": "Venezuelan equine encephalitis",
+      "type": "virus",
+      "lane": "bite"
+    },
+    {
+      "dz": "Western equine encephalitis",
+      "type": "virus",
+      "lane": "bite"
+    },
+    {
+      "dz": "Alveolar echinococcosis",
+      "type": "worm",
+      "lane": "gut"
+    },
+    {
+      "dz": "Coenurosis",
+      "type": "worm",
+      "lane": "gut"
+    },
+    {
+      "dz": "Dirofilariasis",
+      "type": "worm",
+      "lane": "bite"
+    },
+    {
+      "dz": "Giant kidney worm infection",
+      "type": "worm",
+      "lane": "gut"
+    },
+    {
+      "dz": "Hepatic capillariasis",
+      "type": "worm",
+      "lane": "gut"
+    },
+    {
+      "dz": "Lancet liver fluke",
+      "type": "worm",
+      "lane": "gut"
+    },
+    {
+      "dz": "Opisthorchiasis",
+      "type": "worm",
+      "lane": "gut"
+    },
+    {
+      "dz": "Stenotrophomonas infection",
+      "type": "bacteria",
+      "lane": "blood"
+    },
+    {
+      "dz": "Serratia infection",
+      "type": "bacteria",
+      "lane": "blood"
+    },
+    {
+      "dz": "Enterobacter infection",
+      "type": "bacteria",
+      "lane": "blood"
+    },
+    {
+      "dz": "Burkholderia cepacia infection",
+      "type": "bacteria",
+      "lane": "nose"
+    },
+    {
+      "dz": "Rhodococcus equi pneumonia",
+      "type": "bacteria",
+      "lane": "nose"
+    },
+    {
+      "dz": "Corynebacterium jeikeium line infection",
+      "type": "bacteria",
+      "lane": "blood"
+    },
+    {
+      "dz": "Scedosporiosis",
+      "type": "fungus",
+      "lane": "wound"
+    },
+    {
+      "dz": "Trichosporonosis",
+      "type": "fungus",
+      "lane": "blood"
+    },
+    {
+      "dz": "Emergomycosis",
+      "type": "fungus",
+      "lane": "nose"
+    },
+    {
+      "dz": "Mycobacterium kansasii lung disease",
+      "type": "bacteria",
+      "lane": "nose"
     }
   ]
 }

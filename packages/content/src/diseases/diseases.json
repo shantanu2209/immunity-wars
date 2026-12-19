@@ -76,7 +76,9 @@
     "Puerperal fever": "Semmelweis was mocked in his lifetime; handwashing is now a pillar of medicine.",
     "Candida auris infection": "Unlike most yeasts, it spreads easily from patient to patient.",
     "Talaromycosis": "The fungus hides and grows inside macrophages.",
-    "Kaposi sarcoma": "It was one of the first signs, in 1981, that a new disease, AIDS, had appeared."
+    "Kaposi sarcoma": "It was one of the first signs, in 1981, that a new disease, AIDS, had appeared.",
+    "Oroya fever": "It is also called Carrion disease, after the student who gave his life to study it.",
+    "Louse-borne relapsing fever": "Each new coat fools the antibodies made against the last one, which is why the fever comes back."
   },
   "DZINFO": {
     "Influenza": {
@@ -1905,6 +1907,307 @@
       "w": "Everywhere; from water, including hospital water.",
       "p": "Sterile instruments, and using sterile water in procedures.",
       "r": "Several antibiotics together for many months; it resists most of them."
+    },
+    "Oroya fever": {
+      "d": "In 1885 the medical student Daniel Carrion infected himself to show that Oroya fever and the skin bumps called verruga are one disease, and died of it.",
+      "c": "Fever and a sudden loss of red blood cells, which the bacteria live on; later, red bumps on the skin.",
+      "w": "Valleys of the Andes in Peru, Ecuador and Colombia; from the bite of a sandfly.",
+      "p": "Insect repellent and nets against sandflies at night.",
+      "r": "Antibiotics such as ciprofloxacin, and blood transfusion when needed."
+    },
+    "Borrelia miyamotoi disease": {
+      "d": "Found in ticks in Japan in 1995, and first known to make people ill in Russia in 2011.",
+      "c": "Fever, chills, headache and aches that can come back; rarely, swelling round the brain.",
+      "w": "Europe, Asia and North America; from the bite of the same ticks that spread Lyme disease.",
+      "p": "Covering skin in woodland, and checking for ticks after.",
+      "r": "Antibiotics such as doxycycline."
+    },
+    "Louse-borne relapsing fever": {
+      "d": "Otto Obermeier saw its spiral bacteria in the blood of patients in Berlin in 1868.",
+      "c": "Bouts of high fever that stop and then come back, because the bacteria keep changing their coat.",
+      "w": "Ethiopia, Sudan and among refugees; when body lice are crushed into a scratch.",
+      "p": "Getting rid of body lice: washing clothes and bedding in hot water.",
+      "r": "A single dose of an antibiotic, watched carefully, since killing the bacteria can cause a sudden shaking reaction."
+    },
+    "Sennetsu fever": {
+      "d": "First described in Japan in 1954, and caused by Neorickettsia sennetsu, which lives inside white blood cells.",
+      "c": "Fever, tiredness and swollen glands, much like glandular fever.",
+      "w": "Japan, Malaysia and Laos; from eating raw fish that carry flukes with the bacterium inside them.",
+      "p": "Eating fish well cooked.",
+      "r": "The antibiotic doxycycline."
+    },
+    "Capnocytophaga infection": {
+      "d": "Capnocytophaga canimorsus lives harmlessly in the mouths of most dogs and cats; canimorsus means dog bite.",
+      "c": "A sudden infection of the blood after a bite, which can spread to the heart and the brain.",
+      "w": "Everywhere there are dogs and cats; most at risk are people without a working spleen.",
+      "p": "Washing any bite well, and seeing a doctor soon, especially without a spleen.",
+      "r": "Antibiotics given quickly."
+    },
+    "Chromobacterium infection": {
+      "d": "Chromobacterium violaceum makes a violet colour; it lives in warm soil and water.",
+      "c": "A sore where it entered, then abscesses in the liver and lungs and an infection of the blood.",
+      "w": "Tropical and warm places, India among them; through a cut in dirty water or soil.",
+      "p": "Cleaning cuts that touched muddy water.",
+      "r": "Long courses of antibiotics; it resists many common ones."
+    },
+    "Cronobacter infection": {
+      "d": "Cronobacter sakazakii survives in dry places, including powdered baby milk.",
+      "c": "In newborn babies, an infection of the blood and the coverings of the brain.",
+      "w": "Everywhere; from powdered infant formula made up with water that was not hot enough.",
+      "p": "Making up formula with water that has boiled and cooled to no less than 70 degrees, and using it soon.",
+      "r": "Antibiotics in hospital."
+    },
+    "Aeromonas infection": {
+      "d": "Aeromonas bacteria live in fresh and salty water all over the world.",
+      "c": "Watery diarrhoea, and sometimes an infected wound after an injury in water.",
+      "w": "Everywhere there is water; from drinking it or eating food washed in it.",
+      "p": "Clean drinking water.",
+      "r": "Fluids; antibiotics only for severe illness."
+    },
+    "Strep zooepidemicus infection": {
+      "d": "A streptococcus that mostly infects horses and other animals.",
+      "c": "Infection of the blood, the coverings of the brain or the heart's valves.",
+      "w": "Everywhere; from unpasteurised milk and cheese, or from close contact with horses.",
+      "p": "Drinking milk that has been pasteurised or boiled.",
+      "r": "Antibiotics such as penicillin."
+    },
+    "African tick-bite fever": {
+      "d": "Its bacterium, Rickettsia africae, was named in 1996.",
+      "c": "Fever, headache, and a black scab where the tick bit, often with more than one.",
+      "w": "Southern Africa and the Caribbean; from the bites of cattle ticks.",
+      "p": "Repellent and covered legs in the bush.",
+      "r": "The antibiotic doxycycline."
+    },
+    "Balamuthia encephalitis": {
+      "d": "Balamuthia mandrillaris was found in 1986 in the brain of a mandrill that died at San Diego Zoo.",
+      "c": "Sometimes a skin sore first, then a slow, very dangerous infection of the brain.",
+      "w": "Everywhere; an amoeba of soil that enters through broken skin or is breathed in.",
+      "p": "No sure way; cleaning wounds that touched soil.",
+      "r": "Several medicines together, including miltefosine; few survive."
+    },
+    "Banna virus encephalitis": {
+      "d": "First taken from a patient in Banna, in southern China, in 1987.",
+      "c": "Fever, headache, and sometimes swelling of the brain.",
+      "w": "China and Southeast Asia; from mosquito bites.",
+      "p": "Nets and repellent against mosquitoes.",
+      "r": "No medicine kills it; care in hospital."
+    },
+    "Borna disease virus encephalitis": {
+      "d": "Named after Borna, a town in Germany where it killed many horses in the 1880s; first shown to kill people in 2018.",
+      "c": "A swelling of the brain that is almost always deadly.",
+      "w": "Parts of Germany and nearby; carried by the bicoloured white-toothed shrew, and how people catch it is not yet known.",
+      "p": "Avoiding contact with shrews and their droppings.",
+      "r": "No medicine kills it."
+    },
+    "Bourbon virus disease": {
+      "d": "Found in 2014 in a man from Bourbon County in Kansas, in the United States.",
+      "c": "Fever, tiredness, a rash, and a fall in white blood cells and platelets.",
+      "w": "The middle of the United States; from the bite of the lone star tick.",
+      "p": "Repellent and checking for ticks.",
+      "r": "No medicine kills it; care in hospital."
+    },
+    "Bunyamwera fever": {
+      "d": "First taken from mosquitoes near Bunyamwera, in Uganda, in 1943.",
+      "c": "Fever, headache and aches; rarely, swelling of the brain.",
+      "w": "Africa south of the Sahara; from mosquito bites.",
+      "p": "Nets and repellent against mosquitoes.",
+      "r": "Rest and fluids."
+    },
+    "Colorado tick fever": {
+      "d": "Described in the Rocky Mountains of the United States in the 1930s.",
+      "c": "Fever that stops and comes back, with headache and aches; it hides inside red blood cells for weeks.",
+      "w": "The Rocky Mountains of North America; from wood tick bites.",
+      "p": "Repellent and checking for ticks; people who had it should not give blood for months.",
+      "r": "Rest and fluids."
+    },
+    "Coxsackie B virus infection": {
+      "d": "Coxsackie viruses were found in 1948 in Coxsackie, a town in New York.",
+      "c": "Fever and chest pain; it can inflame the heart muscle, and the coverings of the brain.",
+      "w": "Everywhere; swallowed from hands and things soiled with faeces.",
+      "p": "Washing hands.",
+      "r": "Rest and care of the heart; no medicine kills the virus."
+    },
+    "Heartland virus disease": {
+      "d": "Found in 2009 in two farmers from Missouri, in the United States.",
+      "c": "Fever, tiredness, and a fall in white blood cells and platelets.",
+      "w": "The middle and south east of the United States; from the bite of the lone star tick.",
+      "p": "Repellent and checking for ticks.",
+      "r": "No medicine kills it; care in hospital."
+    },
+    "Herpes B virus encephalitis": {
+      "d": "Found in 1932 after a doctor died from a monkey bite; most macaque monkeys carry it without harm.",
+      "c": "Blisters where the monkey bit, then a swelling of the brain that is often deadly.",
+      "w": "Wherever people handle macaques, in laboratories, temples and parks.",
+      "p": "Not touching or feeding macaques, and washing any bite or scratch for 15 minutes at once.",
+      "r": "Antiviral medicines such as valacyclovir, started straight away."
+    },
+    "Human bocavirus infection": {
+      "d": "Found in 2005 in Sweden, in fluid from the airways of children.",
+      "c": "Cough, wheezing and fever in young children.",
+      "w": "Everywhere; from droplets in the air.",
+      "p": "Washing hands and covering coughs.",
+      "r": "Rest, fluids, and help with breathing if needed."
+    },
+    "Louping ill": {
+      "d": "A disease of sheep in Scotland, named for the leaping walk it gives them.",
+      "c": "In people, a flu-like illness and sometimes swelling of the brain.",
+      "w": "Britain and Ireland; from the bites of sheep ticks.",
+      "p": "Covering skin on moorland, and checking for ticks.",
+      "r": "No medicine kills it; care in hospital."
+    },
+    "Murray Valley encephalitis": {
+      "d": "Named after the Murray Valley in Australia, where outbreaks struck in the 1950s.",
+      "c": "Usually nothing; in a few, a swelling of the brain that can kill or leave lasting harm.",
+      "w": "Australia and New Guinea; from mosquito bites.",
+      "p": "Nets and repellent against mosquitoes.",
+      "r": "No medicine kills it; care in hospital."
+    },
+    "Sapovirus diarrhoea": {
+      "d": "First seen in Sapporo, in Japan, in 1977, in an outbreak in a children's home.",
+      "c": "Vomiting and watery diarrhoea for a few days.",
+      "w": "Everywhere; from hands and food soiled with faeces.",
+      "p": "Washing hands.",
+      "r": "Fluids, and oral rehydration salts."
+    },
+    "Usutu virus infection": {
+      "d": "Named after the Usutu River in southern Africa, where it was found in mosquitoes in 1959.",
+      "c": "Usually nothing; rarely, fever and a swelling of the brain.",
+      "w": "Africa and Europe, carried by birds; from mosquito bites.",
+      "p": "Nets and repellent against mosquitoes.",
+      "r": "No medicine kills it."
+    },
+    "Venezuelan equine encephalitis": {
+      "d": "Found in horses in Venezuela in 1938.",
+      "c": "Fever, headache and aches; in some, especially children, a swelling of the brain.",
+      "w": "Central and South America; from mosquito bites.",
+      "p": "Nets and repellent, and vaccinating horses.",
+      "r": "No medicine kills it; care in hospital."
+    },
+    "Western equine encephalitis": {
+      "d": "Taken from the brain of a horse in California in 1930.",
+      "c": "Fever and headache; in young children, a swelling of the brain that can leave lasting harm.",
+      "w": "The Americas, carried by birds; from mosquito bites.",
+      "p": "Nets and repellent against mosquitoes.",
+      "r": "No medicine kills it; care in hospital."
+    },
+    "Alveolar echinococcosis": {
+      "d": "Its tapeworm, Echinococcus multilocularis, lives in foxes and passes its eggs in their droppings.",
+      "c": "A growth of tiny cysts in the liver that spreads like a tumour over many years.",
+      "w": "The northern half of the world; from eggs on hands, berries or vegetables soiled by foxes or dogs.",
+      "p": "Washing hands and wild food, and deworming dogs.",
+      "r": "Surgery to remove it, and the medicine albendazole for years."
+    },
+    "Coenurosis": {
+      "d": "Its tapeworm, Taenia multiceps, lives in dogs; its larvae usually grow in the brains of sheep.",
+      "c": "A cyst in the brain or the eye, which presses on it.",
+      "w": "Sheep-farming places of Africa, Europe and South America; from eggs in dog droppings.",
+      "p": "Washing hands, and deworming dogs.",
+      "r": "Surgery to remove the cyst."
+    },
+    "Dirofilariasis": {
+      "d": "The dog heartworm and its cousins; they usually live in dogs.",
+      "c": "A worm that cannot grow up in people: a lump under the skin or near the eye, or a small spot on the lung.",
+      "w": "Worldwide, India among them; from mosquitoes that have fed on infected dogs.",
+      "p": "Nets and repellent, and treating dogs.",
+      "r": "Removing the worm by surgery."
+    },
+    "Giant kidney worm infection": {
+      "d": "Dioctophyme renale is the largest roundworm that infects mammals; females can be a metre long.",
+      "c": "The worm grows inside a kidney, usually the right one, and slowly destroys it.",
+      "w": "Worldwide, but rare; from eating raw fish or frogs.",
+      "p": "Eating fish and frogs well cooked.",
+      "r": "Surgery to remove the worm."
+    },
+    "Hepatic capillariasis": {
+      "d": "Its worm, Calodium hepaticum, lives in the livers of rats.",
+      "c": "Fever and a large, sore liver, where the worms lay their eggs.",
+      "w": "Worldwide; from swallowing eggs in soil soiled by dead rats.",
+      "p": "Washing hands and food after touching soil.",
+      "r": "The medicine albendazole."
+    },
+    "Lancet liver fluke": {
+      "d": "Dicrocoelium dendriticum passes through snails and then ants, which it makes climb to the tips of grass to be eaten by sheep.",
+      "c": "Usually nothing; sometimes pain under the ribs and upset stomach.",
+      "w": "Europe, Asia and Africa; from swallowing infected ants by accident.",
+      "p": "Washing herbs and vegetables picked in fields.",
+      "r": "The medicine praziquantel."
+    },
+    "Opisthorchiasis": {
+      "d": "Opisthorchis viverrini is one of only a few worms known to cause cancer.",
+      "c": "Years of flukes in the bile ducts of the liver, which can lead to a cancer of those ducts.",
+      "w": "Thailand, Laos, Cambodia and Vietnam; from eating raw or fermented freshwater fish.",
+      "p": "Eating fish well cooked.",
+      "r": "The medicine praziquantel."
+    },
+    "Stenotrophomonas infection": {
+      "d": "Stenotrophomonas maltophilia lives in water and damp places, and is born resisting many antibiotics.",
+      "c": "Pneumonia and infections of the blood in people in intensive care.",
+      "w": "Hospitals everywhere; from water, tubes and breathing machines.",
+      "p": "Clean equipment and hands.",
+      "r": "The antibiotic cotrimoxazole."
+    },
+    "Serratia infection": {
+      "d": "Serratia marcescens often grows red; it was once thought harmless, and used to trace how air moves.",
+      "c": "Infections of the lungs, the urine and the blood in hospital.",
+      "w": "Hospitals everywhere; from catheters, drips and damp surfaces.",
+      "p": "Clean hands and equipment.",
+      "r": "Antibiotics chosen with care, because it resists many."
+    },
+    "Enterobacter infection": {
+      "d": "Enterobacter bacteria live in the gut, in soil and in water.",
+      "c": "Infections of the lungs, the urine and the blood in hospital.",
+      "w": "Hospitals everywhere; from tubes and catheters.",
+      "p": "Clean hands and equipment.",
+      "r": "Antibiotics chosen with care, because it can resist many."
+    },
+    "Burkholderia cepacia infection": {
+      "d": "First described in 1950 as a cause of rotting onions.",
+      "c": "A lung infection that can quickly get worse in people with cystic fibrosis.",
+      "w": "Everywhere; from damp places and from other people with cystic fibrosis.",
+      "p": "People with cystic fibrosis keeping apart from each other.",
+      "r": "Several antibiotics together; it resists many."
+    },
+    "Rhodococcus equi pneumonia": {
+      "d": "A soil bacterium that causes pneumonia in foals.",
+      "c": "A slow pneumonia with holes in the lung, in people with very weak defences.",
+      "w": "Worldwide, near horses and farm soil; breathed in.",
+      "p": "Treating HIV early.",
+      "r": "Several antibiotics for months."
+    },
+    "Corynebacterium jeikeium line infection": {
+      "d": "A cousin of the diphtheria bacterium that lives on everyone's skin.",
+      "c": "An infection of the blood, and sometimes of the heart's valves, from a tube left in a vein.",
+      "w": "Hospitals everywhere; in people with long-term drips and very few neutrophils.",
+      "p": "Careful care of lines in veins.",
+      "r": "The antibiotic vancomycin, and taking the line out."
+    },
+    "Scedosporiosis": {
+      "d": "Scedosporium moulds live in polluted water and soil.",
+      "c": "In a body with weak defences, infections of the lungs, the skin and the brain; after near-drowning, of the brain.",
+      "w": "Everywhere; breathed in, or through wounds.",
+      "p": "Protecting patients with weak defences from dust and soil.",
+      "r": "Antifungal medicines such as voriconazole, and surgery."
+    },
+    "Trichosporonosis": {
+      "d": "Trichosporon yeasts also cause white piedra, soft white lumps on hair.",
+      "c": "In a body with very few neutrophils, an infection of the blood that spreads to the skin and kidneys.",
+      "w": "Everywhere; from tubes in veins.",
+      "p": "Careful care of lines in veins.",
+      "r": "Antifungal medicines such as voriconazole."
+    },
+    "Emergomycosis": {
+      "d": "Emergomyces africanus was named in 2017, after it was found making people with HIV ill in South Africa.",
+      "c": "Spots and sores across the skin, and pneumonia, in people with advanced HIV.",
+      "w": "South Africa; breathed in from soil.",
+      "p": "Treating HIV early.",
+      "r": "The antifungal amphotericin B, then itraconazole."
+    },
+    "Mycobacterium kansasii lung disease": {
+      "d": "A cousin of the tuberculosis bacterium, found in tap water.",
+      "c": "A lung disease much like tuberculosis, in people with damaged lungs or weak defences; it does not pass between people.",
+      "w": "Everywhere; breathed in from water.",
+      "p": "Treating HIV early, and caring for damaged lungs.",
+      "r": "Several antibiotics together for a year or more."
     }
   },
   "DZSTATS": {
@@ -2168,6 +2471,49 @@
     "Microsporidiosis": [2, 2, 2, 3, "Rare"],
     "Nocardiosis": [1, 4, 1, 3, "Rare"],
     "Bacillary angiomatosis": [1, 3, 2, 3, "Rare"],
-    "Mycobacterium abscessus infection": [1, 3, 1, 5, "Rare"]
+    "Mycobacterium abscessus infection": [1, 3, 1, 5, "Rare"],
+    "Oroya fever": [1, 4, 2, 3, "Rare"],
+    "Borrelia miyamotoi disease": [1, 3, 2, 2, "Rare"],
+    "Louse-borne relapsing fever": [3, 4, 3, 2, "Rare"],
+    "Sennetsu fever": [1, 2, 1, 2, "Rare"],
+    "Capnocytophaga infection": [1, 4, 1, 2, "Rare"],
+    "Chromobacterium infection": [1, 5, 1, 2, "Rare"],
+    "Cronobacter infection": [1, 5, 1, 2, "Rare"],
+    "Aeromonas infection": [1, 2, 2, 2, "Common"],
+    "Strep zooepidemicus infection": [1, 4, 1, 2, "Rare"],
+    "African tick-bite fever": [1, 2, 2, 2, "Common"],
+    "Balamuthia encephalitis": [1, 5, 1, 4, "Rare"],
+    "Banna virus encephalitis": [1, 3, 2, 2, "Rare"],
+    "Borna disease virus encephalitis": [1, 5, 1, 3, "Rare"],
+    "Bourbon virus disease": [1, 4, 1, 2, "Rare"],
+    "Bunyamwera fever": [1, 2, 2, 2, "Rare"],
+    "Colorado tick fever": [1, 2, 2, 3, "Rare"],
+    "Coxsackie B virus infection": [3, 3, 4, 2, "Common"],
+    "Heartland virus disease": [1, 4, 1, 2, "Rare"],
+    "Herpes B virus encephalitis": [1, 5, 1, 5, "Rare"],
+    "Human bocavirus infection": [3, 2, 4, 2, "Common"],
+    "Louping ill": [1, 3, 1, 2, "Rare"],
+    "Murray Valley encephalitis": [1, 4, 2, 3, "Rare"],
+    "Sapovirus diarrhoea": [4, 1, 4, 1, "Common"],
+    "Usutu virus infection": [1, 3, 2, 2, "Rare"],
+    "Venezuelan equine encephalitis": [1, 3, 3, 2, "Rare"],
+    "Western equine encephalitis": [1, 4, 2, 3, "Rare"],
+    "Alveolar echinococcosis": [1, 5, 1, 5, "Rare"],
+    "Coenurosis": [1, 4, 1, 4, "Rare"],
+    "Dirofilariasis": [1, 2, 1, 3, "Rare"],
+    "Giant kidney worm infection": [1, 4, 1, 4, "Rare"],
+    "Hepatic capillariasis": [1, 4, 1, 3, "Rare"],
+    "Lancet liver fluke": [1, 1, 1, 3, "Rare"],
+    "Opisthorchiasis": [1, 3, 2, 5, "Rare"],
+    "Stenotrophomonas infection": [1, 3, 2, 4, "Rare"],
+    "Serratia infection": [2, 3, 2, 4, "Rare"],
+    "Enterobacter infection": [2, 3, 2, 4, "Rare"],
+    "Burkholderia cepacia infection": [2, 4, 2, 5, "Rare"],
+    "Rhodococcus equi pneumonia": [1, 4, 1, 4, "Rare"],
+    "Corynebacterium jeikeium line infection": [1, 3, 1, 3, "Rare"],
+    "Scedosporiosis": [1, 5, 1, 4, "Rare"],
+    "Trichosporonosis": [1, 4, 1, 3, "Rare"],
+    "Emergomycosis": [1, 4, 1, 3, "Rare"],
+    "Mycobacterium kansasii lung disease": [1, 3, 1, 4, "Rare"]
   }
 }

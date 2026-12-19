@@ -51,6 +51,7 @@ weaker than a demonstration and is labelled so deliberately.
 - `290` `return (alt ?? null) as Card | null;`
 - `314` `hp: INV_HP[c.type] || 1,`
 - `315` `maxhp: INV_HP[c.type] || 1,`
+- `348` `const declared = MOTHER.cards[c.dz]?.organs ?? tropismOf(g, c.dz);`
 - `462` `DECK_MASTER.find((c) => c.type === type) ??`
 - `477` `const card = (g.deck || []).find((c) => c.dz === dz) ?? cardNamed(dz);`
 - `728` `deals[k] = (CONDITIONS.list[k]?.opportunists ?? []).filter((dz) =>`
