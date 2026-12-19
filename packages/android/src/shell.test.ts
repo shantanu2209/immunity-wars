@@ -27,7 +27,8 @@ const strings = read(`${MAIN}/res/values/strings.xml`);
 
 /** Ruled by Shantanu, 2 October 2026. The id is permanent once the app is published. */
 const RULED_ID = 'com.kartikchaudhary.immunitywars';
-const RULED_NAME = 'Immunity Wars';
+/** The name: "Immunity Wars" from 2 October 2026; "The Immunity Wars" from 19 December 2026, by ruling. */
+const RULED_NAME = 'The Immunity Wars';
 
 describe('the app’s id and name', () => {
   it('are the ones ruled, in Capacitor’s config', () => {

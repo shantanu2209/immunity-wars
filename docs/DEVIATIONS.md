@@ -1889,3 +1889,129 @@ engine has; a whole body deals every one, in both engines; each arrives when wri
 difficulty, the two engines holding the same game after. `packages/content/src/packs.test.ts` holds
 the pack free, needing the Eyes, and dealt by every hidden mode of the whole body and by no mode
 offered. Mutation controls `queue-q36-both-engines-deal-the-haemorrhagic-pack` and `themed-packs-dealt-by-every-whole-body`.
+
+## 37. The sexual and urinary pack (queue Q37)
+
+**Legacy behaviour.** The deck is today's cards and no other.
+
+**Port behaviour.** The same, for every game that is not handed a pool that names these cards. Fifteen
+more cards are in `DECK_MORE`, brought by the free pack `sexual`, which needs the tract and the Skin,
+the organs its cards head for beyond today's body; it is played by every hidden mode of the whole
+body (`fullBody`, `newborn`, `weakened`) and by no mode offered, so today's game deals today's deck.
+Every card is one of today's kinds, by one of today's ways in, heading for organs the whole body has,
+so **no rule changed**: only three tables, the deck, where each heads for and its antigen class.
+
+| Card | Kind | Way in | Heads for | Class |
+|---|---|---|---|---|
+| Chancroid | bacterium | Contact | the tract | EXB |
+| Lymphogranuloma venereum | bacterium | Contact | the tract | ICB |
+| Donovanosis | bacterium | Contact | the tract, the Skin | ICB |
+| Mycoplasma genitalium infection | bacterium | Contact | the tract | EXB |
+| Bacterial vaginosis | bacterium | Contact | the tract | EXB |
+| Genital thrush | fungus | Contact | the tract | EUK |
+| Genital warts | virus | Contact | the tract, the Skin | NAK |
+| Pubic lice | parasite | Contact | the Skin | EUK |
+| HTLV-1 infection | hidden pathogen | Contact | the marrow, the brain | ENV |
+| Urogenital schistosomiasis | worm | Wound | the tract, the kidneys | EUK |
+| Urinary infection (Staph saprophyticus) | bacterium | Contact | the tract | EXB |
+| Urinary infection (Proteus) | bacterium | Gut | the tract, the kidneys | EXB |
+| Genitourinary tuberculosis | bacterium | Nose | the tract, the kidneys | ICB |
+| Puerperal fever | bacterium | Wound | the tract | EXB |
+| Haemorrhagic cystitis (adenovirus) | virus | Nose | the tract | NAK |
+
+**Why.** Shantanu, 18 December 2026 ([`LOOK_PLAN.md`](LOOK_PLAN.md) §71), filling the deck, D1 to
+D6, *"agree with all (for now)"*: the sixth themed pack, Sexual and urinary. It has fifteen cards and
+not the twenty to forty ruled: they are the named infections of the genitals and the urinary tract
+not already in the deck, which has Gonorrhoea, Chlamydia, Syphilis, Trichomoniasis, Genital herpes,
+Human papillomavirus, HIV, Hepatitis B and the E. coli urinary infection. Padding it with second forms
+of those would break D1, one card for each named disease. Each card's organ, kind and way in was
+checked against what WHO and CDC say of it.
+
+**What it does not change.** No game that is not handed the pack: the corpus hands no game a pool.
+A card caught during sex comes by Contact. HTLV-1 hides inside the T cells it infects, so it is a
+hidden pathogen, heading for the marrow, where the leukaemia it causes begins, and the brain, for the
+damage to the spinal cord. Urogenital schistosomiasis comes by a Wound, the larva boring through the
+skin. Genitourinary tuberculosis comes by the Nose, breathed in years before. The Proteus urinary
+infection comes from the Gut, its home; it is dealt as a card and not by the body's own flora,
+which is its own pack. Puerperal fever comes by a Wound, the womb after a birth. **The rules version
+stays 4.3.0.**
+
+**The oracle.** Made twice, in the content and as three edits to the original in
+`tests/equivalence/src/ruled.ts`.
+
+**Decided by:** Shantanu, 18 December 2026, D1 to D6.
+**Test:** `tests/equivalence/src/queue-rules.test.ts`, the Q37 cases: the pack is fifteen cards the
+engine has; a whole body deals every one, in both engines; each arrives when written, on every
+difficulty, the two engines holding the same game after. `packages/content/src/packs.test.ts` holds
+the pack free, needing the tract and the Skin, and dealt by every hidden mode of the whole body and
+by no mode offered. Mutation controls `queue-q37-both-engines-deal-the-sexual-pack` and
+`themed-packs-dealt-by-every-whole-body`.
+
+## 38. The locked hospital pack (queue Q38)
+
+**Legacy behaviour.** The deck is today's cards and no other, and a weakened body's conditions
+deal the opportunists queue Q31 named.
+
+**Port behaviour.** The same, for every game that is not handed a pool that names these cards. Fifteen
+more cards are in `DECK_MORE`, brought by the **locked** pack `hospital`, which needs the Skin, the Gut,
+the tract and the Eyes. It is played by the hidden mode `weakened` **and no other**: these are germs
+that harm a body whose defences are down, so a whole body with nothing wrong with it is not dealt
+them. Three of the weakened body's conditions deal some of them a second time:
+
+| Condition | Deals a second time, besides queue Q31's |
+|---|---|
+| Chemotherapy | Fusariosis, Candida auris infection, Pseudomonas pneumonia |
+| Advanced HIV | Talaromycosis, Mycobacterium avium complex, Progressive multifocal leukoencephalopathy, Kaposi sarcoma, CMV retinitis, Cystoisosporiasis, Microsporidiosis, Bacillary angiomatosis |
+| Transplant medicines | BK virus nephropathy, Nocardiosis, Progressive multifocal leukoencephalopathy |
+
+A card two conditions name is dealt once more for each. Acinetobacter infection and Mycobacterium
+abscessus infection are named by no condition: they come with the hospital itself, not with one
+weakness. Every card is one of today's kinds, by one of today's ways in, heading for organs the
+whole body has, so **no rule changed**: four tables, the deck, where each heads for, its antigen
+class and the conditions' opportunists.
+
+| Card | Kind | Way in | Heads for | Class |
+|---|---|---|---|---|
+| Pseudomonas pneumonia | bacterium | Nose | the lungs | EXB |
+| Acinetobacter infection | bacterium | Wound | the lungs, the Skin | EXB |
+| Candida auris infection | fungus | Contact | any organ | EUK |
+| Fusariosis | fungus | Wound | the Skin, the lungs | EUK |
+| Talaromycosis | fungus | Nose | the lungs, the Skin, the liver | EUK |
+| Mycobacterium avium complex | bacterium | Gut | the marrow, the liver, the lungs | ICB |
+| Progressive multifocal leukoencephalopathy | hidden pathogen | Gut | the brain | NAK |
+| BK virus nephropathy | hidden pathogen | Nose | the kidneys, the tract | NAK |
+| Kaposi sarcoma | hidden pathogen | Contact | the Skin, the Gut, the lungs | ENV |
+| CMV retinitis | hidden pathogen | Blood | the Eyes | ENV |
+| Cystoisosporiasis | hidden pathogen | Gut | the Gut | EUK |
+| Microsporidiosis | hidden pathogen | Gut | the Gut, the Eyes | EUK |
+| Nocardiosis | bacterium | Nose | the lungs, the brain | ICB |
+| Bacillary angiomatosis | bacterium | Wound | the Skin, the liver | ICB |
+| Mycobacterium abscessus infection | bacterium | Wound | the Skin, the lungs | ICB |
+
+**Why.** Shantanu, 18 December 2026 ([`LOOK_PLAN.md`](LOOK_PLAN.md) §72), filling the deck, D3:
+opportunists only in a locked hospital pack, dealt by the weakened body. It has fifteen cards: the
+named opportunists not already in the deck, which has Aspergillosis, Candida, Pneumocystis pneumonia,
+Cryptococcus, Toxoplasmosis, Cytomegalovirus and Mucormycosis. Each card's organ, kind and way in
+was checked against what WHO and CDC say of it, and each condition's list against the infections
+that condition is known for.
+
+**What it does not change.** No game that is not handed the pack: the corpus hands no game a pool.
+Candida auris infection heads for any organ, as a germ in the blood of a very sick person can.
+Progressive multifocal leukoencephalopathy comes by the Gut and BK virus nephropathy by the Nose:
+how each JC and BK virus is first caught in childhood is not settled, and these are the likeliest.
+Kaposi sarcoma is a hidden pathogen, its herpesvirus living inside the cells it turns to cancer; its
+damage to the organs it heads for stands for the cancer. CMV retinitis comes by the Blood, the virus
+already in the body, and heads for the Eyes. **The rules version stays 4.3.0.**
+
+**The oracle.** Made twice, in the content and as six edits to the original in
+`tests/equivalence/src/ruled.ts`: the three tables, and one for each condition's list.
+
+**Decided by:** Shantanu, 18 December 2026, D1 to D6.
+**Test:** `tests/equivalence/src/queue-rules.test.ts`, the Q38 cases: the pack is fifteen cards the
+engine has; a whole body deals every one, in both engines; each arrives when written; the pack is
+locked and played only by the weakened body; every card but the two is named by a condition; and on
+twelve seeds a weakened body deals each new opportunist of its conditions once more for each, the
+two engines holding the same game. `packages/content/src/packs.test.ts` holds the pack locked,
+needing what it needs, and played only by the weakened body. Mutation controls
+`queue-q38-both-engines-deal-the-hospital-pack`, `queue-q38-a-condition-deals-its-new-opportunists`
+and `hospital-pack-only-for-the-weakened-body`.

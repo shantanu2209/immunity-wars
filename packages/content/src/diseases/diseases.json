@@ -69,7 +69,14 @@
     "Yaws": "In 2016 India became the first country the WHO declared free of yaws.",
     "Lassa fever": "About a third of the people who survive it lose some of their hearing.",
     "Marburg virus disease": "It is a cousin of Ebola.",
-    "Crimean-Congo haemorrhagic fever": "In India it was first found in Gujarat in 2011."
+    "Crimean-Congo haemorrhagic fever": "In India it was first found in Gujarat in 2011.",
+    "Chancroid": "Open sores make it much easier to catch HIV.",
+    "HTLV-1 infection": "It hides inside the very T-cells that should fight it, as HIV does.",
+    "Urogenital schistosomiasis": "Scars it leaves in women's genitals may make it easier to catch HIV.",
+    "Puerperal fever": "Semmelweis was mocked in his lifetime; handwashing is now a pillar of medicine.",
+    "Candida auris infection": "Unlike most yeasts, it spreads easily from patient to patient.",
+    "Talaromycosis": "The fungus hides and grows inside macrophages.",
+    "Kaposi sarcoma": "It was one of the first signs, in 1981, that a new disease, AIDS, had appeared."
   },
   "DZINFO": {
     "Influenza": {
@@ -1688,6 +1695,216 @@
       "w": "The Taï Forest of Côte d'Ivoire, in chimpanzees.",
       "p": "Gloves and protective clothing when handling sick or dead wild animals.",
       "r": "Hospital care; she survived."
+    },
+    "Chancroid": {
+      "d": "Its bacterium, Haemophilus ducreyi, was found by Augusto Ducrey in Naples in 1889.",
+      "c": "Painful sores on the genitals, and painful swollen glands in the groin.",
+      "w": "Once common in Africa and Asia, now rare; passed on during sex.",
+      "p": "Condoms, and treating partners at the same time.",
+      "r": "A single dose of the antibiotic azithromycin."
+    },
+    "Lymphogranuloma venereum": {
+      "d": "Caused by its own strains of Chlamydia trachomatis, which live inside cells; described in 1913.",
+      "c": "A small painless sore, then large painful glands in the groin that can burst.",
+      "w": "Tropical countries, and outbreaks in cities worldwide; passed on during sex.",
+      "p": "Condoms, and testing and treating partners.",
+      "r": "Three weeks of the antibiotic doxycycline."
+    },
+    "Donovanosis": {
+      "d": "Named after Charles Donovan, who saw the bacteria inside white blood cells in Madras in 1905.",
+      "c": "Beefy red sores on the genitals that grow slowly and bleed easily, without pain.",
+      "w": "Once common in parts of India, Papua New Guinea, southern Africa and Brazil; now rare. Passed on during sex.",
+      "p": "Condoms, and treating partners.",
+      "r": "The antibiotic azithromycin, until the sores have healed."
+    },
+    "Mycoplasma genitalium infection": {
+      "d": "Found in 1981; one of the smallest bacteria known, with no cell wall.",
+      "c": "Often no signs; it can cause a burning feeling when passing urine, and swelling inside the pelvis.",
+      "w": "Everywhere; passed on during sex.",
+      "p": "Condoms.",
+      "r": "Antibiotics chosen with care, because it has learned to resist many of them."
+    },
+    "Bacterial vaginosis": {
+      "d": "Described by Herman Gardner and Charles Dukes in 1955.",
+      "c": "A thin discharge with a fishy smell. The helpful bacteria of the vagina are crowded out by others.",
+      "w": "Everywhere; very common. It is linked to sex but is not caught in the usual way.",
+      "p": "Avoid douching, which washes away the helpful bacteria.",
+      "r": "The antibiotic metronidazole, though it often comes back."
+    },
+    "Genital thrush": {
+      "d": "Caused by the yeast Candida, which lives harmlessly on most people until it grows too much.",
+      "c": "Itching, soreness and a thick white discharge.",
+      "w": "Everywhere; more common after antibiotics, in pregnancy and with diabetes.",
+      "p": "Loose cotton underwear, and taking antibiotics only when they are needed.",
+      "r": "Antifungal cream or a tablet of fluconazole."
+    },
+    "Genital warts": {
+      "d": "Caused mostly by papillomavirus types 6 and 11, not the types that cause cancer.",
+      "c": "Small, painless lumps on or around the genitals.",
+      "w": "Everywhere; spread by skin to skin contact during sex.",
+      "p": "HPV vaccines that include these types, as India's Cervavac does.",
+      "r": "Creams, freezing, or removal by a doctor; they can come back."
+    },
+    "Pubic lice": {
+      "d": "Tiny crab-shaped insects that cling to coarse body hair.",
+      "c": "Itching in the groin, and lice or their eggs seen on the hairs.",
+      "w": "Everywhere; spread by close body contact, sometimes by shared bedding or towels.",
+      "p": "Avoid close contact until both partners are treated; wash bedding hot.",
+      "r": "A lotion that kills lice, used again a week later."
+    },
+    "HTLV-1 infection": {
+      "d": "The first human retrovirus to be found, in 1980 by Robert Gallo's team; Japanese scientists linked it to a leukaemia.",
+      "c": "Most people never fall ill. A few get a leukaemia, or a slow stiffening and weakness of the legs, decades later.",
+      "w": "Japan, the Caribbean, South America, West Africa, Iran and Aboriginal Australia; passed by sex, by blood and from mother to baby through breast milk.",
+      "p": "Condoms, screened blood, and avoiding breastfeeding where a mother has it.",
+      "r": "No medicine clears it; doctors treat the illnesses it causes."
+    },
+    "Urogenital schistosomiasis": {
+      "d": "Theodor Bilharz found its worm, Schistosoma haematobium, in Cairo in 1851.",
+      "c": "Blood in the urine. Over years it scars the bladder and kidneys, and can lead to bladder cancer.",
+      "w": "Africa and the Middle East; its larvae burrow through the skin of people wading in fresh water where certain snails live.",
+      "p": "Toilets that keep urine and faeces out of rivers and lakes, and safe water to wash in.",
+      "r": "The worm-killing medicine praziquantel."
+    },
+    "Urinary infection (Staph saprophyticus)": {
+      "d": "A staphylococcus that lives on the skin and in the gut; after E. coli it is a common cause of bladder infections in young women.",
+      "c": "Burning when passing urine, and needing to go often.",
+      "w": "Everywhere; often after sex, which can push skin bacteria up the urethra.",
+      "p": "Passing urine soon after sex, and drinking plenty of water.",
+      "r": "A short course of antibiotics."
+    },
+    "Urinary infection (Proteus)": {
+      "d": "Named in 1885 after Proteus, a Greek sea god who kept changing shape, because the bacteria change shape too.",
+      "c": "A bladder or kidney infection. It makes the urine alkaline, so hard stones grow in the kidneys.",
+      "w": "Everywhere; from the gut, most often in people with a urine catheter.",
+      "p": "Taking out a catheter as soon as it is no longer needed.",
+      "r": "Antibiotics, and removing any stones it has made."
+    },
+    "Genitourinary tuberculosis": {
+      "d": "Tuberculosis that travels in the blood from the lungs to the kidneys and the reproductive organs.",
+      "c": "Pain and blood in the urine, or no signs at all; in women it can scar the tubes and cause infertility.",
+      "w": "Wherever tuberculosis is common, India among them; it shows years after the germ was breathed in.",
+      "p": "Finding and treating tuberculosis early, and the BCG vaccine for babies.",
+      "r": "Six months or more of tuberculosis medicines, free in India."
+    },
+    "Puerperal fever": {
+      "d": "In 1847 Ignaz Semmelweis showed that doctors' unwashed hands were carrying it to mothers in Vienna.",
+      "c": "A fever after childbirth, as bacteria, often Streptococcus pyogenes, infect the womb and enter the blood.",
+      "w": "Anywhere a birth is not clean; it once killed many mothers in hospitals.",
+      "p": "Washing hands, clean birth, and clean instruments.",
+      "r": "Antibiotics, in hospital."
+    },
+    "Haemorrhagic cystitis (adenovirus)": {
+      "d": "Adenoviruses, found in 1953, are best known for colds; some types infect the bladder.",
+      "c": "Blood in the urine and pain passing it, mostly in boys, and in people after a transplant.",
+      "w": "Everywhere; spread by coughs, hands and faeces.",
+      "p": "Washing hands.",
+      "r": "It usually clears by itself in a week or two; the antiviral cidofovir in transplant patients."
+    },
+    "Pseudomonas pneumonia": {
+      "d": "Pseudomonas aeruginosa was named in 1882 for the blue-green colour it gives pus.",
+      "c": "A severe pneumonia, most often in people on a breathing machine in intensive care.",
+      "w": "Hospitals everywhere; it lives in sinks, taps and damp equipment.",
+      "p": "Clean equipment and hands, and taking people off breathing machines as soon as possible.",
+      "r": "Antibiotics chosen with care, because it resists many of them."
+    },
+    "Acinetobacter infection": {
+      "d": "Acinetobacter baumannii infected so many soldiers wounded in Iraq that it was nicknamed Iraqibacter.",
+      "c": "Infections of wounds, the lungs and the blood, mostly in intensive care.",
+      "w": "Hospitals everywhere; it survives for weeks on dry surfaces.",
+      "p": "Cleaning hands, beds and equipment, and using antibiotics only when needed.",
+      "r": "Antibiotics, though some strains resist almost all of them."
+    },
+    "Candida auris infection": {
+      "d": "Found in 2009 in the ear of a patient in Japan; it then appeared on several continents at once.",
+      "c": "Infections of the blood and of wounds, in people who are already very ill.",
+      "w": "Hospitals and care homes worldwide, India among them; it spreads on skin, hands and surfaces.",
+      "p": "Careful cleaning, and keeping patients who carry it apart.",
+      "r": "Antifungal medicines, though many strains resist them."
+    },
+    "Fusariosis": {
+      "d": "Fusarium moulds live in soil and on plants, and usually infect crops, not people.",
+      "c": "In a body with very few neutrophils, painful dark skin spots and pneumonia, with the mould in the blood.",
+      "w": "Everywhere; from breathing in spores or through broken skin.",
+      "p": "Clean air and water for patients during cancer treatment.",
+      "r": "Antifungal medicines such as voriconazole, and the return of the neutrophils."
+    },
+    "Talaromycosis": {
+      "d": "Its fungus was found in 1956 in bamboo rats in Vietnam.",
+      "c": "Fever, weight loss, a cough and skin bumps with a dip in the middle, in people with advanced HIV.",
+      "w": "Southeast Asia, southern China and northeast India, Manipur among them; from breathing in its spores.",
+      "p": "Treating HIV early, so the body stays strong.",
+      "r": "The antifungal amphotericin B, then itraconazole."
+    },
+    "Mycobacterium avium complex": {
+      "d": "Cousins of the tuberculosis bacterium, found in soil and water; first seen in birds.",
+      "c": "In advanced HIV, fever, sweats, weight loss and diarrhoea, as the bacteria spread through the body.",
+      "w": "Everywhere; swallowed or breathed in from water and soil.",
+      "p": "Treating HIV early; preventive antibiotics when the helper T-cell count is very low.",
+      "r": "Several antibiotics together, for months."
+    },
+    "Progressive multifocal leukoencephalopathy": {
+      "d": "Caused by the JC virus, named in 1971 after the initials of the patient it was found in.",
+      "c": "Weakness, clumsiness and trouble with speech or sight, as the virus destroys the brain's white matter.",
+      "w": "Most people carry the JC virus quietly from childhood; it attacks only a body whose defences are very weak.",
+      "p": "Keeping the immune system strong: treating HIV, and care with medicines that weaken it.",
+      "r": "No medicine kills the virus; the body recovers only if its defences come back."
+    },
+    "BK virus nephropathy": {
+      "d": "The BK virus was found in 1971 in the urine of a kidney transplant patient, and named after his initials.",
+      "c": "Damage to a transplanted kidney, sometimes enough to lose it, and blood in the urine.",
+      "w": "Most people catch it quietly as children; it wakes up when transplant medicines weaken the body.",
+      "p": "Regular urine and blood tests after a kidney transplant.",
+      "r": "Lowering the transplant medicines so the body can fight it."
+    },
+    "Kaposi sarcoma": {
+      "d": "Moritz Kaposi described it in 1872; its herpesvirus was found in 1994.",
+      "c": "Purple patches on the skin and in the mouth, gut and lungs: a cancer of the cells that line blood vessels.",
+      "w": "Its virus is spread mostly in saliva; it causes the cancer mainly in advanced HIV, and in parts of Africa.",
+      "p": "Treating HIV early.",
+      "r": "Treating HIV, which often makes it shrink, and cancer medicines."
+    },
+    "CMV retinitis": {
+      "d": "Cytomegalovirus, which most people carry quietly, waking up in the eye of a weakened body.",
+      "c": "Floaters, flashes and blurred patches, then blindness if it is not treated.",
+      "w": "In people with advanced HIV or after a transplant.",
+      "p": "Treating HIV early, and eye checks when the helper T-cell count is low.",
+      "r": "Antiviral medicines such as ganciclovir."
+    },
+    "Cystoisosporiasis": {
+      "d": "Its parasite, Cystoisospora belli, lives and multiplies inside the cells lining the gut.",
+      "c": "Watery diarrhoea that goes on for weeks in people with advanced HIV.",
+      "w": "Warm countries, India among them; from food or water soiled by faeces.",
+      "p": "Clean water and food, and treating HIV.",
+      "r": "The antibiotic co-trimoxazole."
+    },
+    "Microsporidiosis": {
+      "d": "Microsporidia are tiny relatives of fungi that live inside other cells; first seen in silkworms in the 1850s.",
+      "c": "Long-lasting diarrhoea, and sometimes sore eyes, in people with advanced HIV.",
+      "w": "Everywhere; from food and water soiled by faeces.",
+      "p": "Clean water, and treating HIV.",
+      "r": "Albendazole for some kinds, and treating HIV."
+    },
+    "Nocardiosis": {
+      "d": "Edmond Nocard found Nocardia in cattle in 1888; it lives in soil.",
+      "c": "A slow pneumonia, and abscesses that can spread to the brain, in people on transplant medicines or steroids.",
+      "w": "Everywhere; from breathing in soil dust.",
+      "p": "Preventive antibiotics for some transplant patients.",
+      "r": "Months of the antibiotic co-trimoxazole."
+    },
+    "Bacillary angiomatosis": {
+      "d": "Caused by Bartonella, the same bacteria as cat-scratch disease; recognised in the 1980s in people with AIDS.",
+      "c": "Red or purple lumps on the skin, made of tangles of new blood vessels, and sometimes in the liver.",
+      "w": "Wherever there are cats and their fleas; it harms mostly people with advanced HIV.",
+      "p": "Treating HIV, and flea control for cats.",
+      "r": "Weeks of antibiotics such as doxycycline."
+    },
+    "Mycobacterium abscessus infection": {
+      "d": "A fast-growing cousin of the tuberculosis bacterium, found in water and soil.",
+      "c": "Lung infections in people with damaged lungs, and skin infections after surgery or injections.",
+      "w": "Everywhere; from water, including hospital water.",
+      "p": "Sterile instruments, and using sterile water in procedures.",
+      "r": "Several antibiotics together for many months; it resists most of them."
     }
   },
   "DZSTATS": {
@@ -1921,6 +2138,36 @@
     "Severe fever with thrombocytopenia syndrome": [1, 4, 3, 2, "Rare"],
     "Sudan virus disease": [2, 5, 4, 3, "Legendary"],
     "Bundibugyo virus disease": [2, 4, 4, 3, "Legendary"],
-    "Taï Forest virus disease": [1, 4, 3, 3, "Legendary"]
+    "Taï Forest virus disease": [1, 4, 3, 3, "Legendary"],
+    "Chancroid": [3, 2, 3, 2, "Rare"],
+    "Lymphogranuloma venereum": [2, 3, 2, 3, "Rare"],
+    "Donovanosis": [2, 3, 1, 3, "Rare"],
+    "Mycoplasma genitalium infection": [3, 2, 2, 4, "Common"],
+    "Bacterial vaginosis": [4, 1, 2, 3, "Common"],
+    "Genital thrush": [2, 1, 3, 2, "Common"],
+    "Genital warts": [4, 1, 1, 3, "Common"],
+    "Pubic lice": [3, 1, 2, 2, "Common"],
+    "HTLV-1 infection": [2, 4, 1, 4, "Rare"],
+    "Urogenital schistosomiasis": [3, 3, 1, 4, "Rare"],
+    "Urinary infection (Staph saprophyticus)": [2, 2, 3, 2, "Common"],
+    "Urinary infection (Proteus)": [1, 3, 3, 3, "Common"],
+    "Genitourinary tuberculosis": [1, 4, 1, 5, "Rare"],
+    "Puerperal fever": [2, 5, 4, 2, "Rare"],
+    "Haemorrhagic cystitis (adenovirus)": [3, 2, 3, 2, "Common"],
+    "Pseudomonas pneumonia": [2, 4, 4, 4, "Rare"],
+    "Acinetobacter infection": [2, 4, 3, 5, "Rare"],
+    "Candida auris infection": [3, 4, 3, 5, "Rare"],
+    "Fusariosis": [1, 4, 3, 3, "Rare"],
+    "Talaromycosis": [1, 4, 2, 4, "Rare"],
+    "Mycobacterium avium complex": [1, 3, 1, 4, "Rare"],
+    "Progressive multifocal leukoencephalopathy": [1, 5, 2, 4, "Legendary"],
+    "BK virus nephropathy": [1, 3, 1, 3, "Rare"],
+    "Kaposi sarcoma": [2, 4, 1, 4, "Rare"],
+    "CMV retinitis": [1, 4, 2, 4, "Rare"],
+    "Cystoisosporiasis": [2, 2, 2, 3, "Rare"],
+    "Microsporidiosis": [2, 2, 2, 3, "Rare"],
+    "Nocardiosis": [1, 4, 1, 3, "Rare"],
+    "Bacillary angiomatosis": [1, 3, 2, 3, "Rare"],
+    "Mycobacterium abscessus infection": [1, 3, 1, 5, "Rare"]
   }
 }

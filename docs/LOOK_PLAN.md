@@ -5465,3 +5465,68 @@ translated by Claude and read by no native speaker. The medical review is regene
   `food-pack-dealt-by-every-whole-body` and `reachability-report-whole`, re-aimed at the files as
   they now read.
 - **Not deployed.** Nothing a player sees changed but nineteen entries in the library.
+
+## 71. Built 19 December 2026: the sexual and urinary pack
+
+The sixth of the themed packs ruled in §66 (D2 and D5), built as the others were, and in one pull
+request with §72 and §73.
+
+### Built: queue Q37
+
+[`DEVIATIONS.md`](DEVIATIONS.md) #37 has the whole of it: fifteen cards, from Chancroid to the
+bladder infection an adenovirus causes, in the free pack `sexual`, which needs the tract and the Skin
+and is dealt by the three hidden modes of the whole body. Their names and library text, with a fact
+for four of them, are in all twenty languages, translated by Claude and read by no native speaker.
+
+- **Fifteen, not twenty to forty:** they are the named infections of the genitals and the urinary
+  tract the deck did not have. More would mean second forms of cards already there, against D1.
+- **Unruled, and his to overrule:** the choice of the fifteen and each one's kind, way in, organs and
+  class; HTLV-1 as a hidden pathogen heading for the marrow and the brain.
+- **Controls, each fired:** `queue-q37-both-engines-deal-the-sexual-pack`; and
+  `themed-packs-dealt-by-every-whole-body`, `bites-pack-dealt-by-every-whole-body` and
+  `food-pack-dealt-by-every-whole-body`, re-aimed at the modes as they now read.
+- **Not deployed.** Nothing a player sees changed but fifteen entries in the library.
+
+## 72. Built 19 December 2026: the locked hospital pack
+
+The last of the themed packs: D3 of §66, opportunists only in a locked hospital pack, dealt by the
+weakened body.
+
+### Built: queue Q38
+
+[`DEVIATIONS.md`](DEVIATIONS.md) #38 has the whole of it: fifteen opportunists, from Pseudomonas
+pneumonia to Mycobacterium abscessus, in the **locked** pack `hospital`, played by the hidden mode
+`weakened` and no other. Chemotherapy, advanced HIV and transplant medicines deal the ones they are
+known for a second time. Their names and library text, with a fact for three of them, are in all
+twenty languages, translated by Claude and read by no native speaker. The medical review is
+regenerated, with §71: 1,791 claims.
+
+- **Unruled, and his to overrule:** the choice of the fifteen and each one's kind, way in, organs and
+  class; which condition deals which; Progressive multifocal leukoencephalopathy by the Gut and BK
+  virus nephropathy by the Nose, where how those viruses are first caught is not settled; Candida
+  auris heading for any organ; Acinetobacter and Mycobacterium abscessus named by no condition.
+- **Controls, each fired:** `queue-q38-both-engines-deal-the-hospital-pack`,
+  `queue-q38-a-condition-deals-its-new-opportunists`, `hospital-pack-only-for-the-weakened-body`;
+  and `reachability-report-whole`, re-aimed at the report as it now reads.
+- **Not deployed.** Nothing a player sees changed but fifteen entries in the library.
+
+With this every themed pack ruled in §66 is built. Next are the screens.
+
+## 73. Ruled 19 December 2026: the game is called The Immunity Wars everywhere
+
+His ruling, relayed the same morning: the game is called *The Immunity Wars* everywhere, and on
+Google Play *The Immunity Wars: Co-op Game*, which is in Google's review. The title screen and the
+catalogues' `title.name` already said so. What changed with it:
+
+| Where | Was | Is |
+|---|---|---|
+| The name under the Android app's icon, and its window title | Immunity Wars (§26) | The Immunity Wars |
+| Capacitor's `appName` | Immunity Wars | The Immunity Wars |
+| The web app's short name, under its home-screen icon | Immunity Wars | The Immunity Wars |
+| The tutor's two pages | Immunity Wars | The Immunity Wars |
+| The lobby's share text, in the eight catalogues that named the game | Immunity Wars | The Immunity Wars, and in Hindi द इम्यूनिटी वॉर्स |
+
+- **Not changed:** the app's id, `com.kartikchaudhary.immunitywars`, which can never change; the files
+  in `tools/legacy`, which are not edited; the developer pages' titles; the name in the upload key's
+  certificate. The Android app takes the new name with its next store build.
+- **Held:** the shell's test reads the ruled name from the Android project and from Capacitor's file.

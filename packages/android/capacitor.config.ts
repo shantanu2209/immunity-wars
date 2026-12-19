@@ -10,7 +10,7 @@ import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
   appId: 'com.kartikchaudhary.immunitywars',
-  appName: 'Immunity Wars',
+  appName: 'The Immunity Wars',
   webDir: 'www',
   // The kit's table (packages/ui/src/kit/tokens.ts, COLOUR.table), as the page's own ground is:
   // what shows behind the status bar and the navigation bar, and before the first paint.

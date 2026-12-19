@@ -583,6 +583,72 @@
         "medicines": [],
         "mechanics": []
       }
+    },
+    {
+      "id": "sexual",
+      "access": "free",
+      "rules": "4.3.0",
+      "needs": ["core", "tract", "skin"],
+      "brings": {
+        "diseases": [
+          "Chancroid",
+          "Lymphogranuloma venereum",
+          "Donovanosis",
+          "Mycoplasma genitalium infection",
+          "Bacterial vaginosis",
+          "Genital thrush",
+          "Genital warts",
+          "Pubic lice",
+          "HTLV-1 infection",
+          "Urogenital schistosomiasis",
+          "Urinary infection (Staph saprophyticus)",
+          "Urinary infection (Proteus)",
+          "Genitourinary tuberculosis",
+          "Puerperal fever",
+          "Haemorrhagic cystitis (adenovirus)"
+        ],
+        "cells": [],
+        "organs": [],
+        "routes": [],
+        "classes": [],
+        "events": [],
+        "rareEvents": [],
+        "medicines": [],
+        "mechanics": []
+      }
+    },
+    {
+      "id": "hospital",
+      "access": "locked",
+      "rules": "4.3.0",
+      "needs": ["core", "skin", "gut", "tract", "eyes"],
+      "brings": {
+        "diseases": [
+          "Pseudomonas pneumonia",
+          "Acinetobacter infection",
+          "Candida auris infection",
+          "Fusariosis",
+          "Talaromycosis",
+          "Mycobacterium avium complex",
+          "Progressive multifocal leukoencephalopathy",
+          "BK virus nephropathy",
+          "Kaposi sarcoma",
+          "CMV retinitis",
+          "Cystoisosporiasis",
+          "Microsporidiosis",
+          "Nocardiosis",
+          "Bacillary angiomatosis",
+          "Mycobacterium abscessus infection"
+        ],
+        "cells": [],
+        "organs": [],
+        "routes": [],
+        "classes": [],
+        "events": [],
+        "rareEvents": [],
+        "medicines": [],
+        "mechanics": []
+      }
     }
   ]
 }

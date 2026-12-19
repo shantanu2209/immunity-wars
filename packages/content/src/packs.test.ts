@@ -109,6 +109,8 @@ describe('the packs as they ship', () => {
       'breathing',
       'touch',
       'haemorrhagic',
+      'sexual',
+      'hospital',
     ]);
     expect(PACKS[0]?.access).toBe('free');
     expect(PACKS[1]?.access).toBe('locked');
@@ -136,7 +138,7 @@ describe('the packs as they ship', () => {
     const newborn = PACKS[9]?.brings.diseases ?? [];
     const food = PACKS[11]?.brings.diseases ?? [];
     const bites = PACKS[12]?.brings.diseases ?? [];
-    const themed = [13, 14, 15].flatMap((i) => PACKS[i]?.brings.diseases ?? []);
+    const themed = [13, 14, 15, 16, 17].flatMap((i) => PACKS[i]?.brings.diseases ?? []);
     expect(PACKS[5]?.brings.diseases).toEqual(
       DECK_MORE.map((c) => c.dz).filter(
         (dz) =>
@@ -185,6 +187,7 @@ describe('the packs as they ship', () => {
     expect(weakened?.packs).toEqual([
       ...(MODES.find((m) => m.id === 'fullBody')?.packs ?? []),
       'weakened',
+      'hospital',
     ]);
     // Queue Q32: the food and water pack, twenty cards and nothing else, free as all science is,
     // needing the Gut and dealt by every hidden mode of the whole body and by no mode offered.
@@ -209,6 +212,7 @@ describe('the packs as they ship', () => {
       [13, 'breathing', ['core', 'skin', 'eyes'], 20],
       [14, 'touch', ['core', 'skin', 'bones'], 20],
       [15, 'haemorrhagic', ['core', 'eyes'], 19],
+      [16, 'sexual', ['core', 'tract', 'skin'], 15],
     ] as const) {
       expect(PACKS[i]?.id).toBe(id);
       expect(PACKS[i]?.access).toBe('free');
@@ -218,6 +222,15 @@ describe('the packs as they ship', () => {
       for (const m of ['fullBody', 'newborn', 'weakened'])
         expect(MODES.find((x) => x.id === m)?.packs, m).toContain(id);
     }
+    // Queue Q38: the hospital pack, fifteen opportunists, locked, and played only by the weakened
+    // body.
+    expect(PACKS[17]?.id).toBe('hospital');
+    expect(PACKS[17]?.access).toBe('locked');
+    expect(PACKS[17]?.needs).toEqual(['core', 'skin', 'gut', 'tract', 'eyes']);
+    expect(PACKS[17]?.brings.diseases).toHaveLength(15);
+    expect(MODES.filter((m) => m.packs.includes('hospital')).map((m) => m.id)).toEqual([
+      'weakened',
+    ]);
   });
 
   it('offer the standard game to choose, alone and together, and the lesson apart', () => {
