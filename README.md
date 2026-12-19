@@ -87,7 +87,7 @@ Repository hosted on Shantanu's GitHub account; Kartik does not have one.
 - 3rd place (second runner-up), KVRSS SMART (Science Meets ART) Awards 2025–26
 - Presented at the University of Hyderabad grant showcase, August 2026
 - SBI Youth Ideathon 2026: Top 100, EdTech, and finalist
-- India STEM Innovation Challenge 2026: grand finalist
+- India STEM Innovation Challenge 2026: first place (8–9 December 2026, Bharat Mandapam, New Delhi; AICRA and the India STEM Mission)
 
 ---
 
