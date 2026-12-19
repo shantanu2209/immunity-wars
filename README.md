@@ -9,13 +9,18 @@
 
 **A cooperative board game where players are immune cells defending a body against real diseases — and accurate immunology is the winning strategy.**
 
-Seven immune cell types. Six antigen classes. Ninety-six real diseases. Four infection routes
-into the body, seven organs to protect, and eighteen turns to survive. Nobody wins alone:
+Seven immune cell types. Six antigen classes. Ninety-six real diseases. Six ways into the body,
+seven organs to protect, and new infections arriving for 15 to 30 turns, by difficulty. Nobody wins alone:
 remove any single cell role from the team and the win rate collapses. That structural
 interdependence is the point — it is what makes the cooperation genuine rather than asserted.
 
-The game exists as a printed board and as a digital version. This repository is the digital one,
-currently being rebuilt as an offline-capable app for web, Android and iOS.
+The game exists as a printed board and as a digital version. This repository is the digital one:
+an offline-capable app, **live on the web and on Android**.
+
+- **Play in the browser:** <https://immunity-wars.flameofprometheus.com>
+- **Android:** [Google Play](https://play.google.com/store/apps/details?id=com.kartikchaudhary.immunitywars),
+  in 178 countries since October 2026
+- **The studio:** [Flame of Prometheus](https://flameofprometheus.com)
 
 Where this is going: [ROADMAP.md](ROADMAP.md).
 
@@ -41,23 +46,21 @@ use it.
 
 ## Status
 
-Under active development. The playable browser version works; the app rebuild is at **Phase 2**
-— the renderer rewrite. Phase 1 (foundations and test infrastructure) is closed. Nothing a player
-can see has changed yet: Phase 2's first sub-phase built the seam the new UI will talk through and
-the boundary that stops it reaching past. Expect things to move.
+**Released.** The web app and the Android app are live, with a guided lesson in seven chapters,
+three difficulties, private rooms for up to 15 players, and 20 languages (11 of them Indian),
+translated by AI and not yet read by native speakers. Development continues on new organs,
+new diseases and new ways to play, built behind locked packs that today's game does not deal.
+
+Where the work stands, phase by phase, is in [CLAUDE.md](CLAUDE.md) and
+[docs/LOOK_PLAN.md](docs/LOOK_PLAN.md); what is ruled and not yet built is in
+[docs/TODO.md](docs/TODO.md).
 
 ### About the security alerts
 
-GitHub's Dependabot page currently shows critical vulnerabilities. **It is one advisory, counted
-once per manifest, in test tooling that never runs a server and never reaches a player.**
-
-Every open advisory requires a long-running server accepting requests, and nothing in this
-repository starts one — every test command is one-shot and exits. The only third-party runtime
-dependency in anything installable is `zod`.
-
-The full reasoning, advisory by advisory, plus the trigger that would make it urgent, is in
-[docs/SECURITY_NOTES.md](docs/SECURITY_NOTES.md). It is written to be read by someone who has just
-seen the alert count and wants to know whether it means anything.
+GitHub's Dependabot page may show open alerts. Each one is accepted on the record, with what
+would end it, in [docs/SECURITY_NOTES.md](docs/SECURITY_NOTES.md): they sit in build tools that
+run once on inputs we chose, not in anything that serves players. Run `pnpm audit` as well as
+reading the alerts.
 
 ---
 
@@ -81,8 +84,10 @@ Repository hosted on Shantanu's GitHub account; Kartik does not have one.
 
 ## Recognition
 
-- 3rd prize, KVRSS Awards
+- 3rd place (second runner-up), KVRSS SMART (Science Meets ART) Awards 2025–26
 - Presented at the University of Hyderabad grant showcase, August 2026
+- SBI Youth Ideathon 2026: Top 100, EdTech, and finalist
+- India STEM Innovation Challenge 2026: grand finalist
 
 ---
 
