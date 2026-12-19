@@ -3426,13 +3426,41 @@ const CONTROLS: readonly Control[] = [
     expect: 'Talaromycosis NOT DEALT AGAIN',
   },
   {
+    id: 'queue-q39-uncontrolled-hiv-advances',
+    why: 'Queue Q39 (docs/LOOK_PLAN.md section 74): HIV in the body as four spreads in a row begin becomes advanced HIV. With the port never counting it, the queue’s test must FAIL saying uncontrolled HIV did not advance.',
+    file: 'packages/engine/src/spread.ts',
+    mutate: (t) => t.replace('a.hivTurns = hivIn ? a.hivTurns + 1 : 0;', 'a.hivTurns = 0;'),
+    gate: 'pnpm --filter @immunity-wars/equivalence exec vitest run src/queue-rules.test.ts -t Q39',
+    expect: 'UNCONTROLLED HIV DID NOT ADVANCE',
+  },
+  {
+    id: 'queue-q39-a-failed-spleen-is-no-loss',
+    why: 'Queue Q39: in a game that brings acquired conditions a Spleen that fails does not end the game. With the port reading every organ at 0 as fallen, the queue’s test must FAIL saying a failed Spleen ended the game.',
+    file: 'packages/engine/src/queries.ts',
+    mutate: (t) =>
+      t.replace(
+        'return !(g.acquired && CONDITIONS.list[ACQUIRED.spleen]?.chronic === o);',
+        'return true;',
+      ),
+    gate: 'pnpm --filter @immunity-wars/equivalence exec vitest run src/queue-rules.test.ts -t Q39',
+    expect: 'A FAILED SPLEEN ENDED THE GAME',
+  },
+  {
+    id: 'queue-q39-measles-forgets-half',
+    why: 'Queue Q39: measles that reaches an organ wipes out half of what the body remembers. With the port forgetting none, the queue’s test must FAIL saying measles did not wipe out half of the memory.',
+    file: 'packages/engine/src/spread.ts',
+    mutate: (t) => t.replace('if (iv.amnesia && g.acquired) forgetForMeasles(g);', ''),
+    gate: 'pnpm --filter @immunity-wars/equivalence exec vitest run src/queue-rules.test.ts -t Q39',
+    expect: 'MEASLES DID NOT WIPE OUT HALF OF THE MEMORY',
+  },
+  {
     id: 'hospital-pack-only-for-the-weakened-body',
     why: 'Queue Q38: the locked hospital pack is played by the weakened body and by no other mode. With the newborn playing it too, the queue’s test must FAIL saying a mode but the weakened body plays it.',
     file: 'packages/content/src/packs/modes.json',
     mutate: (t) =>
       t.replace(
-        '"sexual",\n        "newborn"',
-        '"sexual",\n        "hospital",\n        "newborn"',
+        '"sexual",\n        "acquired",\n        "newborn"',
+        '"sexual",\n        "acquired",\n        "hospital",\n        "newborn"',
       ),
     gate: 'pnpm --filter @immunity-wars/equivalence exec vitest run src/queue-rules.test.ts -t Q38',
     expect: 'A MODE BUT THE WEAKENED BODY PLAYS THE HOSPITAL PACK',
@@ -3443,8 +3471,8 @@ const CONTROLS: readonly Control[] = [
     file: 'packages/content/src/packs/modes.json',
     mutate: (t) =>
       t.replace(
-        '"haemorrhagic",\n        "sexual",\n        "newborn"',
-        '"sexual",\n        "newborn"',
+        '"haemorrhagic",\n        "sexual",\n        "acquired",\n        "newborn"',
+        '"sexual",\n        "acquired",\n        "newborn"',
       ),
     gate: 'pnpm --filter @immunity-wars/content exec vitest run src/packs.test.ts',
     expect: "to include 'haemorrhagic'",
@@ -3463,8 +3491,8 @@ const CONTROLS: readonly Control[] = [
     file: 'packages/content/src/packs/modes.json',
     mutate: (t) =>
       t.replace(
-        '"bites",\n        "breathing",\n        "touch",\n        "haemorrhagic",\n        "sexual",\n        "newborn"',
-        '"breathing",\n        "touch",\n        "haemorrhagic",\n        "sexual",\n        "newborn"',
+        '"bites",\n        "breathing",\n        "touch",\n        "haemorrhagic",\n        "sexual",\n        "acquired",\n        "newborn"',
+        '"breathing",\n        "touch",\n        "haemorrhagic",\n        "sexual",\n        "acquired",\n        "newborn"',
       ),
     gate: 'pnpm --filter @immunity-wars/content exec vitest run src/packs.test.ts',
     expect: "to include 'bites'",
@@ -3483,8 +3511,8 @@ const CONTROLS: readonly Control[] = [
     file: 'packages/content/src/packs/modes.json',
     mutate: (t) =>
       t.replace(
-        '"food",\n        "bites",\n        "breathing",\n        "touch",\n        "haemorrhagic",\n        "sexual",\n        "newborn"',
-        '"bites",\n        "breathing",\n        "touch",\n        "haemorrhagic",\n        "sexual",\n        "newborn"',
+        '"food",\n        "bites",\n        "breathing",\n        "touch",\n        "haemorrhagic",\n        "sexual",\n        "acquired",\n        "newborn"',
+        '"bites",\n        "breathing",\n        "touch",\n        "haemorrhagic",\n        "sexual",\n        "acquired",\n        "newborn"',
       ),
     gate: 'pnpm --filter @immunity-wars/content exec vitest run src/packs.test.ts',
     expect: "to include 'food'",

@@ -269,6 +269,13 @@ export const CONDITIONS = pack['CONDITIONS'] as {
     }
   >;
 };
+/** The conditions a body picks up during a game (queue Q39). */
+export const ACQUIRED = pack['ACQUIRED'] as {
+  readonly hivAfter: number;
+  readonly hiv: string;
+  readonly measlesForgets: number;
+  readonly spleen: string;
+};
 /** Queue Q30: the cards a newborn catches from its mother, and how. */
 export const MOTHER = pack['MOTHER'] as {
   readonly turns: number;

@@ -2015,3 +2015,35 @@ two engines holding the same game. `packages/content/src/packs.test.ts` holds th
 needing what it needs, and played only by the weakened body. Mutation controls
 `queue-q38-both-engines-deal-the-hospital-pack`, `queue-q38-a-condition-deals-its-new-opportunists`
 and `hospital-pack-only-for-the-weakened-body`.
+
+## 39. Conditions the body picks up in play (queue Q39)
+
+**What changed.** In a game whose pool brings the mechanic `acquired`, brought by the locked pack
+`acquired`, what is in play can weaken the body for the rest of the game:
+
+| What happens | What the body picks up |
+|---|---|
+| An HIV is in the body, out of its way in, as four spreads in a row begin | **Advanced HIV**, the weakened body's condition: the Helper T-Cell is lost, and its opportunists are dealt into the deck |
+| Measles reaches an organ | Half the diseases the body remembers, rounded up and chosen at random, are forgotten: measles' immune amnesia |
+| The Spleen falls to 0 | **No working spleen**: the game goes on, the Spleen stays at 0 for good, and the bacteria a body without a spleen clears worst are dealt again |
+
+The numbers are content: `ACQUIRED` in `events.json` (after 4 spreads; half; which conditions).
+
+**Why.** Shantanu, 19 December 2026 ([`LOOK_PLAN.md`](LOOK_PLAN.md) §74): *"yes build those 3"*,
+put to him as the natural link between the weakened body and the diseases already in the game.
+Untreated HIV destroys Helper T-cells until the body has advanced HIV; measles wipes out a large
+share of the antibodies the body had made against other germs (Mina and others, *Science* 2019,
+found 11 to 73% lost); and people live without a spleen, at a higher risk from encapsulated bacteria.
+
+**What it does not change.** No game that is not handed the pack: the corpus hands no game a pool,
+and the standard game keeps its own measles rule, which resets antigen presentation and keeps the
+memory. **The rules version stays 4.3.0.**
+
+**The oracle.** Made twice, in the port and as seven edits to the original in
+`tests/equivalence/src/ruled.ts`.
+
+**Decided by:** Shantanu, 19 December 2026. Unruled, and his to overrule: four spreads; half,
+rounded up, at random; that a failed Spleen ends nothing in these modes.
+**Test:** `tests/equivalence/src/queue-rules.test.ts`, the Q39 cases. Mutation controls
+`queue-q39-uncontrolled-hiv-advances`, `queue-q39-a-failed-spleen-is-no-loss` and
+`queue-q39-measles-forgets-half`.

@@ -61,6 +61,6 @@ describe('the original, as ruled', () => {
     // Q34, the breathing pack (section 68); Q35, the skin and touch pack (section 69); Q36,
     // the haemorrhagic fevers pack (section 70); Q37, the sexual and urinary pack (section 71); and
     // Q38, the locked hospital pack (section 72).
-    for (const r of RULED) expect(r.queue, r.name).toMatch(/^Q([1-9]|1[0-9]|2[0-9]|3[0-8])$/);
+    for (const r of RULED) expect(r.queue, r.name).toMatch(/^Q([1-9]|1[0-9]|2[0-9]|3[0-9])$/);
   });
 });

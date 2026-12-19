@@ -5530,3 +5530,31 @@ catalogues' `title.name` already said so. What changed with it:
   in `tools/legacy`, which are not edited; the developer pages' titles; the name in the upload key's
   certificate. The Android app takes the new name with its next store build.
 - **Held:** the shell's test reads the ruled name from the Android project and from Capacitor's file.
+
+## 74. Ruled 19 December 2026: conditions the body picks up in play
+
+Asked how the body gets weakened in the hospital pack's mode, and whether diseases already in the
+game could give a natural link, he was put three links with a recommendation, and answered: *"yes
+build those 3 (i thought we alrady had the measles thingy)"*.
+
+**The measles rule he remembered is there, and is smaller than its words.** Today, when measles
+reaches an organ in a game with specials, antigen presentation goes back to 0; the diseases the body
+remembers are kept. Its log line says *"every antigen you had learned is GONE"*, which says more than
+it does. It is engine text and the standard game, and is not changed.
+
+### Built: queue Q39
+
+[`DEVIATIONS.md`](DEVIATIONS.md) #39 has the whole of it: HIV in the body as four spreads in a row
+begin becomes advanced HIV; measles that reaches an organ wipes out half the memory; a Spleen that
+fails leaves the body without one and the game goes on. A mechanic `acquired` in a locked pack of its
+own, played by the three hidden modes of the whole body. The engine's two new sentences are in all
+twenty catalogues, translated by Claude and read by no native speaker.
+
+- **Unruled, and his to overrule:** four spreads; half, rounded up, at random; a failed Spleen ending
+  nothing in these modes.
+- **Controls, each fired:** `queue-q39-uncontrolled-hiv-advances`,
+  `queue-q39-a-failed-spleen-is-no-loss`, `queue-q39-measles-forgets-half`; and
+  `hospital-pack-only-for-the-weakened-body`, `themed-packs-dealt-by-every-whole-body`,
+  `bites-pack-dealt-by-every-whole-body` and `food-pack-dealt-by-every-whole-body`, re-aimed at the
+  modes as they now read.
+- **Not deployed.** Nothing a player sees changed.

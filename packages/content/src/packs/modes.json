@@ -42,7 +42,8 @@
         "breathing",
         "touch",
         "haemorrhagic",
-        "sexual"
+        "sexual",
+        "acquired"
       ],
       "players": ["alone", "together"],
       "choose": false
@@ -66,6 +67,7 @@
         "touch",
         "haemorrhagic",
         "sexual",
+        "acquired",
         "newborn"
       ],
       "players": ["alone", "together"],
@@ -90,6 +92,7 @@
         "touch",
         "haemorrhagic",
         "sexual",
+        "acquired",
         "weakened",
         "hospital"
       ],

@@ -111,6 +111,7 @@ describe('the packs as they ship', () => {
       'haemorrhagic',
       'sexual',
       'hospital',
+      'acquired',
     ]);
     expect(PACKS[0]?.access).toBe('free');
     expect(PACKS[1]?.access).toBe('locked');
@@ -229,6 +230,18 @@ describe('the packs as they ship', () => {
     expect(PACKS[17]?.needs).toEqual(['core', 'skin', 'gut', 'tract', 'eyes']);
     expect(PACKS[17]?.brings.diseases).toHaveLength(15);
     expect(MODES.filter((m) => m.packs.includes('hospital')).map((m) => m.id)).toEqual([
+      'weakened',
+    ]);
+    // Queue Q39: the conditions the body picks up in play, a mechanic and no card, locked, and
+    // played by every hidden mode of the whole body.
+    expect(PACKS[18]?.id).toBe('acquired');
+    expect(PACKS[18]?.access).toBe('locked');
+    expect(PACKS[18]?.brings.mechanics).toEqual(['acquired']);
+    expect(PACKS[18]?.brings.diseases).toEqual([]);
+    expect(offered).not.toContain('acquired');
+    expect(MODES.filter((m) => m.packs.includes('acquired')).map((m) => m.id)).toEqual([
+      'fullBody',
+      'newborn',
       'weakened',
     ]);
   });

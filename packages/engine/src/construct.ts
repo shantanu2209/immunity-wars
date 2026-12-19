@@ -32,6 +32,7 @@ import {
   LYMPH_STEP,
   MALARIA_LIVER_TURNS,
   MOTHER,
+  ACQUIRED,
   CONDITIONS,
   ORGANS,
   RESIDENT_NAME,
@@ -717,6 +718,19 @@ export function newGame(cfg: NewGameConfig): GameState {
   // immune system, read where that part is (`conditionHas` and its kin), and deals its own
   // opportunists a second time: the deck is shuffled again with them in it. A condition that
   // damages an organ damages it now, for good.
+  // ACQUIRED CONDITIONS (queue Q39; docs/DEVIATIONS.md #39): only in a game whose pool brings the
+  // mechanic acquired. What is in play can weaken the body for good: uncontrolled HIV, measles, a
+  // Spleen that fails. Each condition it may pick up keeps the opportunists it would deal, narrowed
+  // to the game's pool, so they can be dealt when it does.
+  if (pool && pool.mechanics && pool.mechanics.includes('acquired')) {
+    const deals: Record<string, string[]> = {};
+    for (const k of [ACQUIRED.hiv, ACQUIRED.spleen]) {
+      deals[k] = (CONDITIONS.list[k]?.opportunists ?? []).filter((dz) =>
+        pool.diseases.includes(dz),
+      );
+    }
+    g.acquired = { hivTurns: 0, deals };
+  }
   if (pool && pool.mechanics && pool.mechanics.includes('weakened')) {
     const ids = Object.keys(CONDITIONS.list);
     const n = 1 + Math.floor(Math.random() * Math.min(CONDITIONS.most, ids.length));

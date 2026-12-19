@@ -21,7 +21,7 @@
  * publishes and the rig pins byte for byte.
  */
 export interface RuledChange {
-  /** The queue's number for it, `Q1` to `Q38`. */
+  /** The queue's number for it, `Q1` to `Q39`. */
   readonly queue: string;
   /** What the edit does, in words, for a report that names it. */
   readonly name: string;
@@ -1421,5 +1421,59 @@ export const RULED: readonly RuledChange[] = [
     find: '"opportunists":["Cytomegalovirus","Aspergillosis"]}',
     replace:
       '"opportunists":["Cytomegalovirus","Aspergillosis","BK virus nephropathy","Nocardiosis","Progressive multifocal leukoencephalopathy"]}',
+  },
+  // Q39, ACQUIRED CONDITIONS (Shantanu, 19 December 2026; docs/LOOK_PLAN.md section 74;
+  // docs/DEVIATIONS.md #39): in a game whose pool brings the mechanic acquired, what is in play can
+  // weaken the body for good. Uncontrolled HIV, in the body as four spreads in a row begin, becomes
+  // advanced HIV; measles that reaches an organ also wipes out half the diseases the body
+  // remembered; a Spleen that fails does not end the game and leaves the body without one. None of
+  // it changes a game without the mechanic.
+  {
+    queue: 'Q39',
+    name: 'what the body picks up during a game, and when',
+    find: 'const CONDITIONS={"most":2,',
+    replace:
+      'const ACQUIRED={"hivAfter":4,"hiv":"hiv","measlesForgets":0.5,"spleen":"noSpleen"};\nconst CONDITIONS={"most":2,',
+  },
+  {
+    queue: 'Q39',
+    name: 'a failed Spleen is not a fallen body, and the conditions the body picks up',
+    find: 'function hivActive(g){ if(conditionHas(g,"noHelper")) return true;',
+    replace:
+      'function organFallen(g,o){ if(!g.organs[o] || g.organs[o].hp>0) return false; return !(g.acquired && CONDITIONS.list[ACQUIRED.spleen] && CONDITIONS.list[ACQUIRED.spleen].chronic===o); }\nfunction forgetForMeasles(g){ const known=Object.keys(g.memory).filter(dz=>g.memory[dz]); if(!known.length) return;\n  const n=Math.ceil(known.length*ACQUIRED.measlesForgets); const gone=shuffle(known).slice(0,n);\n  gone.forEach(dz=>{ delete g.memory[dz]; });\n  pushLog(g,`<b>Measles</b> wiped out part of your immune memory: the body no longer remembers ${gone.join(", ")}.`,"bad"); }\nfunction acquire(g,k){ const c=CONDITIONS.list[k]; if(!c || !g.acquired || (g.conditions||[]).includes(k)) return;\n  g.conditions=(g.conditions||[]).concat(k); const o=c.chronic?g.organs[c.chronic]:undefined; if(o) o.chronic=true;\n  const cards=[...DECK_MASTER,...DECK_MORE]; const extra=[];\n  for(const dz of (g.acquired.deals[k]||[])){ const card=cards.find(x=>x.dz===dz); if(card) extra.push({...card}); }\n  if(extra.length) g.deck=shuffle(g.deck.concat(extra));\n  pushLog(g,`The body has picked up a long-term condition: <b>${c.name}</b>. ${c.tell}`,"bad"); }\nfunction acquireConditions(g,hivIn){ const a=g.acquired; if(!a) return;\n  if(!(g.conditions||[]).includes(ACQUIRED.hiv)){ a.hivTurns=hivIn?a.hivTurns+1:0; if(a.hivTurns>=ACQUIRED.hivAfter) acquire(g,ACQUIRED.hiv); }\n  const spleen=CONDITIONS.list[ACQUIRED.spleen] && CONDITIONS.list[ACQUIRED.spleen].chronic;\n  if(spleen && g.organs[spleen] && g.organs[spleen].hp<=0) acquire(g,ACQUIRED.spleen); }\nfunction hivActive(g){ if(conditionHas(g,"noHelper")) return true;',
+  },
+  {
+    queue: 'Q39',
+    name: 'a game that brings acquired conditions keeps what each would deal',
+    find: '  if(pool && pool.mechanics && pool.mechanics.includes("weakened")){',
+    replace:
+      '  if(pool && pool.mechanics && pool.mechanics.includes("acquired")){ const deals={};\n    for(const k of [ACQUIRED.hiv,ACQUIRED.spleen]) deals[k]=((CONDITIONS.list[k]&&CONDITIONS.list[k].opportunists)||[]).filter(dz=>pool.diseases.includes(dz));\n    g.acquired={hivTurns:0,deals}; }\n  if(pool && pool.mechanics && pool.mechanics.includes("weakened")){',
+  },
+  {
+    queue: 'Q39',
+    name: 'uncontrolled HIV is counted as the spread begins',
+    find: '\n  // 0) COMPLEMENT',
+    replace:
+      '\n  const hivIn=!!g.acquired && g.invaders.some(iv=>iv.killsHelper && iv.zone!=="route");\n  // 0) COMPLEMENT',
+  },
+  {
+    queue: 'Q39',
+    name: 'measles wipes out part of the memory',
+    find: 'This really happens.`,"bad");\n    }\n',
+    replace:
+      'This really happens.`,"bad");\n    }\n    if(iv.amnesia && g.acquired) forgetForMeasles(g);\n',
+  },
+  {
+    queue: 'Q39',
+    name: 'own flora goes on with a failed Spleen',
+    find: '!g.organList.some(o=>g.organs[o].hp<=0)){',
+    replace: '!g.organList.some(o=>organFallen(g,o))){',
+  },
+  {
+    queue: 'Q39',
+    name: 'the body picks up its conditions before the loss is read, and a failed Spleen is no loss',
+    find: '  const failed=g.organList.find(o=>g.organs[o].hp<=0);',
+    replace:
+      '  if(g.acquired) acquireConditions(g,hivIn);\n  const failed=g.organList.find(o=>organFallen(g,o));',
   },
 ];

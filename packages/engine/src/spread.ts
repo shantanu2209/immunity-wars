@@ -15,7 +15,11 @@
  */
 
 import {
+  ACQUIRED,
   BURST_ON,
+  CONDITIONS,
+  DECK_MASTER,
+  DECK_MORE,
   FAM_KEYS,
   GRACE_CLEAR,
   HEAL_AFTER,
@@ -33,7 +37,7 @@ import {
   WORM_DAMAGE_EVERY,
 } from '@immunity-wars/content';
 import { fireTurnStart, makeInvader, pushLog, rollOrgan } from './construct.js';
-import { branchLen, clone, d6, famOf, uid } from './primitives.js';
+import { branchLen, clone, d6, famOf, shuffle, uid } from './primitives.js';
 import {
   damaged,
   divideOn,
@@ -46,6 +50,7 @@ import {
   memoryHit,
   neutrophilReadyTurn,
   conditionTimes,
+  organFallen,
 } from './queries.js';
 import { viewState } from './view.js';
 import type { GameState, Invader } from './state.js';
@@ -238,6 +243,11 @@ export function resolveSpread(g: GameState): Frame[] {
     snap('Victory');
     return frames;
   }
+
+  // Uncontrolled HIV (queue Q39) is counted as the spread begins: an HIV the body has not cleared by
+  // the end of the player's turn. Counted after the march it would be missed on the turn it reaches
+  // an organ, which is when it is least controlled.
+  const hivIn = !!g.acquired && g.invaders.some((iv) => iv.killsHelper && iv.zone !== 'route');
 
   // 0) COMPLEMENT — blood proteins continuously coat bacteria in the bloodstream (free).
   if (g.flags.complement) {
@@ -727,6 +737,7 @@ export function resolveSpread(g: GameState): Frame[] {
         'bad',
       );
     }
+    if (iv.amnesia && g.acquired) forgetForMeasles(g);
     pushLog(
       g,
       `<b>${iv.disease}</b> infected the <b>${ORGANS[iv.organ as OrganKey].name}</b> — integrity ${org.hp}/${org.max}.`,
@@ -751,7 +762,7 @@ export function resolveSpread(g: GameState): Frame[] {
 
   // 5b) OWN GERMS GET OUT (queue Q27). While the onslaught lasts, a damaged organ that is home
   //     to some of the body's own flora lets one of them out on a roll of 1.
-  if (g.flora && g.turn <= g.maxTurn && !g.organList.some((o) => (g.organs[o]?.hp ?? 1) <= 0)) {
+  if (g.flora && g.turn <= g.maxTurn && !g.organList.some((o) => organFallen(g, o))) {
     const dice: Die[] = [];
     g.organList.forEach((o) => {
       if (!damaged(g, o)) return;
@@ -782,8 +793,11 @@ export function resolveSpread(g: GameState): Frame[] {
     if (dice.length) snap('Own germs get out', dice);
   }
 
+  // ACQUIRED CONDITIONS (queue Q39): what is in play may weaken the body for good.
+  if (g.acquired) acquireConditions(g, hivIn);
+
   // 6) LOSS — any organ failed.
-  const failed = g.organList.find((o) => (g.organs[o]?.hp ?? 1) <= 0);
+  const failed = g.organList.find((o) => organFallen(g, o));
   if (failed) {
     g.lost = { organ: failed, turn: g.turn, disease: null };
     pushLog(g, `<b>${ORGANS[failed].name} failure.</b> The body has fallen.`, 'bad');
@@ -940,4 +954,60 @@ export function resolveSpread(g: GameState): Frame[] {
   fireTurnStart(g);
   snap('Next turn');
   return frames;
+}
+
+/* ------------------------------------------------------------------ *
+ * ACQUIRED CONDITIONS (queue Q39; docs/DEVIATIONS.md #39)
+ * ------------------------------------------------------------------ */
+
+/**
+ * Measles wipes out immune memory (Mina and others, Science 2019): in a game that brings acquired
+ * conditions, measles that reaches an organ also takes away a share of the diseases the body
+ * remembered, drawn at random.
+ */
+function forgetForMeasles(g: GameState): void {
+  const known = Object.keys(g.memory).filter((dz) => g.memory[dz]);
+  if (!known.length) return;
+  const n = Math.ceil(known.length * ACQUIRED.measlesForgets);
+  const gone = shuffle(known).slice(0, n);
+  gone.forEach((dz) => {
+    delete g.memory[dz];
+  });
+  pushLog(
+    g,
+    `<b>Measles</b> wiped out part of your immune memory: the body no longer remembers ${gone.join(', ')}.`,
+    'bad',
+  );
+}
+
+/** The body picks up a long-term condition, for the rest of the game, and deals its opportunists. */
+function acquire(g: GameState, k: string): void {
+  const c = CONDITIONS.list[k];
+  if (!c || !g.acquired || (g.conditions ?? []).includes(k)) return;
+  g.conditions = (g.conditions ?? []).concat(k);
+  const o = c.chronic ? g.organs[c.chronic] : undefined;
+  if (o) o.chronic = true;
+  const cards = [...DECK_MASTER, ...DECK_MORE];
+  const extra: Card[] = [];
+  for (const dz of g.acquired.deals[k] ?? []) {
+    const card = cards.find((x) => x.dz === dz);
+    if (card) extra.push({ ...card });
+  }
+  if (extra.length) g.deck = shuffle(g.deck.concat(extra));
+  pushLog(g, `The body has picked up a long-term condition: <b>${c.name}</b>. ${c.tell}`, 'bad');
+}
+
+/**
+ * Uncontrolled HIV, in the body as so many spreads in a row begin, becomes advanced HIV; a Spleen
+ * that fails leaves the body without one.
+ */
+function acquireConditions(g: GameState, hivIn: boolean): void {
+  const a = g.acquired;
+  if (!a) return;
+  if (!(g.conditions ?? []).includes(ACQUIRED.hiv)) {
+    a.hivTurns = hivIn ? a.hivTurns + 1 : 0;
+    if (a.hivTurns >= ACQUIRED.hivAfter) acquire(g, ACQUIRED.hiv);
+  }
+  const spleen = CONDITIONS.list[ACQUIRED.spleen]?.chronic;
+  if (spleen && (g.organs[spleen]?.hp ?? 1) <= 0) acquire(g, ACQUIRED.spleen);
 }

@@ -14,6 +14,7 @@ import {
   AB_CAP_FAM,
   AB_CAP_FAM_BY_DIFF,
   AFFINITY_AT,
+  ACQUIRED,
   CONDITIONS,
   ANTIBODY_CAP,
   ANTIBODY_RATE,
@@ -182,6 +183,15 @@ export function brainSlow(_g: GameState, cell: Placed): boolean {
 export function hivActive(g: GameState): boolean {
   if (conditionHas(g, 'noHelper')) return true;
   return g.flags.specials && g.invaders.some((iv) => iv.killsHelper && iv.zone !== 'route');
+}
+
+/**
+ * Whether this organ has fallen, and the body with it. A Spleen that fails in a game that brings
+ * acquired conditions (queue Q39) does not end it: people live without a spleen.
+ */
+export function organFallen(g: GameState, o: OrganKey): boolean {
+  if ((g.organs[o]?.hp ?? 1) > 0) return false;
+  return !(g.acquired && CONDITIONS.list[ACQUIRED.spleen]?.chronic === o);
 }
 
 /* ------------------------------------------------------------------ *
