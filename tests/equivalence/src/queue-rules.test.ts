@@ -18,6 +18,7 @@ import {
   CONDITIONS,
   DECK_MORE,
   LYMPH_STEP,
+  MODES,
   MOTHER,
   PACKS,
 } from '@immunity-wars/content';
@@ -2986,4 +2987,108 @@ describe('Q34 to Q36 (docs/LOOK_PLAN.md sections 68 to 70): the breathing, skin 
         }
     });
   }
+});
+
+describe('Q37 and Q38 (docs/LOOK_PLAN.md sections 71 and 72): the sexual and urinary pack, and the locked hospital pack', () => {
+  // The last two of the themed packs, made as Q33's was: in the content and as three edits to the
+  // original. The hospital pack is locked and played only by the weakened body, whose conditions
+  // deal its opportunists a second time: three more edits to the original. Both engines agree byte
+  // for byte.
+  const PACKS_HERE = [
+    ['Q37', 'sexual', 15],
+    ['Q38', 'hospital', 15],
+  ] as const;
+  const ALL_DISEASES = [...port.DECK_MASTER, ...DECK_MORE].filter((c) => !c.novel).map((c) => c.dz);
+  const ORGANS_FULL = [...BODY_TODAY, 'skin', 'gut', 'tract', 'eyes', 'bones'];
+  const FULL = { diseases: ALL_DISEASES, organs: ORGANS_FULL, mechanics: [] };
+  const fresh = (E: Engine, cfg: Raw, diff = 'normal'): Game =>
+    E.newGame({ difficulty: diff, ...cfg }) as Game;
+  const deckOf = (g: Game): string[] => (g['deck'] as { dz: string }[]).map((c) => c.dz);
+  const CARDS_HOSPITAL: readonly string[] =
+    PACKS.find((p) => p.id === 'hospital')?.brings.diseases ?? [];
+
+  for (const [queue, id, n] of PACKS_HERE) {
+    const CARDS = PACKS.find((p) => p.id === id)?.brings.diseases ?? [];
+
+    it(`${queue}: the ${id} pack is ${n} cards, each a card the engine has`, () => {
+      expect(CARDS).toHaveLength(n);
+      for (const dz of CARDS)
+        expect(
+          DECK_MORE.map((c) => c.dz),
+          dz,
+        ).toContain(dz);
+    });
+
+    it(`${queue}: a whole body deals every one of them, in both engines alike`, () => {
+      for (const [name, E] of ENGINES) {
+        const deck = deckOf(fresh(E, { pool: FULL }));
+        for (const dz of CARDS) {
+          const what = name === 'the port' ? 'THE PORT' : 'THE ORIGINAL';
+          expect(deck, `${what} DOES NOT DEAL ${dz}`).toContain(dz);
+        }
+      }
+    });
+
+    it(`${queue}: each arrives when it is written on a whole body, the same in both engines`, () => {
+      for (const diff of ['training', 'normal', 'hard'])
+        for (const dz of CARDS) {
+          const [a, b] = ENGINES.map(([name, E]) => {
+            installRng(7);
+            try {
+              const g = fresh(E, { pool: FULL, written: [[dz]] }, diff);
+              E.applyAction(g, { action: 'draw' } as never);
+              expect(
+                (g['invaders'] as { disease: string }[]).map((i) => i.disease),
+                `${name}, ${diff}: ${dz} DID NOT ARRIVE`,
+              ).toContain(dz);
+              return JSON.stringify(normalise(g));
+            } finally {
+              restoreRng();
+            }
+          });
+          expect(a, `${diff}: ${dz}`).toEqual(b);
+        }
+    });
+  }
+  it('Q38: the hospital pack is locked, and only the weakened body plays it', () => {
+    expect(PACKS.find((p) => p.id === 'hospital')?.access).toBe('locked');
+    const playing = MODES.filter((m) => m.packs.includes('hospital')).map((m) => m.id);
+    expect(playing, 'A MODE BUT THE WEAKENED BODY PLAYS THE HOSPITAL PACK').toEqual(['weakened']);
+    expect(MODES.find((m) => m.id === 'sexual')).toBeUndefined();
+    for (const id of ['fullBody', 'newborn', 'weakened'])
+      expect(MODES.find((m) => m.id === id)?.packs, id).toContain('sexual');
+  });
+
+  it('Q38: every hospital card is an opportunist a condition deals a second time', () => {
+    const CARDS = PACKS.find((p) => p.id === 'hospital')?.brings.diseases ?? [];
+    const dealt = new Set(Object.values(CONDITIONS.list).flatMap((c) => c.opportunists));
+    const none = ['Acinetobacter infection', 'Mycobacterium abscessus infection'];
+    for (const dz of CARDS)
+      if (!none.includes(dz)) expect(dealt.has(dz), `NO CONDITION DEALS ${dz}`).toBe(true);
+  });
+
+  it('Q38: a condition deals its new opportunists a second time, in both engines alike', () => {
+    const WEAK = { diseases: ALL_DISEASES, organs: ORGANS_FULL, mechanics: ['weakened'] };
+    const count = (g: Game, dz: string): number => deckOf(g).filter((x) => x === dz).length;
+    for (const seed of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]) {
+      const [a, b] = ENGINES.map(([name, E]) => {
+        installRng(seed);
+        try {
+          const g = fresh(E, { pool: WEAK }, 'hard');
+          const conds = g['conditions'] as unknown as string[];
+          const times = (dz: string): number =>
+            conds.filter((k) => CONDITIONS.list[k]?.opportunists.includes(dz)).length;
+          for (const dz of CARDS_HOSPITAL)
+            if (times(dz) > 0)
+              expect(count(g, dz), `${name}, seed ${String(seed)}: ${dz} NOT DEALT AGAIN`).toBe(
+                1 + times(dz),
+              );
+          return JSON.stringify(normalise(g));
+        } finally {
+          restoreRng();
+        }
+      });
+      expect(a, `seed ${String(seed)}`).toEqual(b);
+    }
+  });
 });

@@ -1,11 +1,11 @@
 {
-  "generated": "2026-12-18",
+  "generated": "2026-12-19",
   "pack": {
     "packId": "immunity-wars-core",
     "packVersion": "1.6.0",
     "rulesVersion": "4.3.0"
   },
-  "total": 1604,
+  "total": 1791,
   "parts": [
     {
       "key": "diseases",
@@ -8747,6 +8747,1128 @@
           "subject": "Taï Forest virus disease",
           "label": "Can infect (game simplification)",
           "text": "In the game, this disease can damage only: Liver."
+        },
+        {
+          "id": "DISEASE/Chancroid/Discovered",
+          "subject": "Chancroid",
+          "label": "Discovered",
+          "text": "Its bacterium, Haemophilus ducreyi, was found by Augusto Ducrey in Naples in 1889."
+        },
+        {
+          "id": "DISEASE/Chancroid/Causes",
+          "subject": "Chancroid",
+          "label": "Causes",
+          "text": "Painful sores on the genitals, and painful swollen glands in the groin."
+        },
+        {
+          "id": "DISEASE/Chancroid/Found",
+          "subject": "Chancroid",
+          "label": "Found",
+          "text": "Once common in Africa and Asia, now rare; passed on during sex."
+        },
+        {
+          "id": "DISEASE/Chancroid/Prevent",
+          "subject": "Chancroid",
+          "label": "Prevent",
+          "text": "Condoms, and treating partners at the same time."
+        },
+        {
+          "id": "DISEASE/Chancroid/Treat",
+          "subject": "Chancroid",
+          "label": "Treat",
+          "text": "A single dose of the antibiotic azithromycin."
+        },
+        {
+          "id": "DISEASE/Chancroid/Fact",
+          "subject": "Chancroid",
+          "label": "Card fact",
+          "text": "Open sores make it much easier to catch HIV."
+        },
+        {
+          "id": "DISEASE/Chancroid/CanInfect",
+          "subject": "Chancroid",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Urinary and reproductive tract."
+        },
+        {
+          "id": "DISEASE/Lymphogranuloma venereum/Discovered",
+          "subject": "Lymphogranuloma venereum",
+          "label": "Discovered",
+          "text": "Caused by its own strains of Chlamydia trachomatis, which live inside cells; described in 1913."
+        },
+        {
+          "id": "DISEASE/Lymphogranuloma venereum/Causes",
+          "subject": "Lymphogranuloma venereum",
+          "label": "Causes",
+          "text": "A small painless sore, then large painful glands in the groin that can burst."
+        },
+        {
+          "id": "DISEASE/Lymphogranuloma venereum/Found",
+          "subject": "Lymphogranuloma venereum",
+          "label": "Found",
+          "text": "Tropical countries, and outbreaks in cities worldwide; passed on during sex."
+        },
+        {
+          "id": "DISEASE/Lymphogranuloma venereum/Prevent",
+          "subject": "Lymphogranuloma venereum",
+          "label": "Prevent",
+          "text": "Condoms, and testing and treating partners."
+        },
+        {
+          "id": "DISEASE/Lymphogranuloma venereum/Treat",
+          "subject": "Lymphogranuloma venereum",
+          "label": "Treat",
+          "text": "Three weeks of the antibiotic doxycycline."
+        },
+        {
+          "id": "DISEASE/Lymphogranuloma venereum/CanInfect",
+          "subject": "Lymphogranuloma venereum",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Urinary and reproductive tract."
+        },
+        {
+          "id": "DISEASE/Donovanosis/Discovered",
+          "subject": "Donovanosis",
+          "label": "Discovered",
+          "text": "Named after Charles Donovan, who saw the bacteria inside white blood cells in Madras in 1905."
+        },
+        {
+          "id": "DISEASE/Donovanosis/Causes",
+          "subject": "Donovanosis",
+          "label": "Causes",
+          "text": "Beefy red sores on the genitals that grow slowly and bleed easily, without pain."
+        },
+        {
+          "id": "DISEASE/Donovanosis/Found",
+          "subject": "Donovanosis",
+          "label": "Found",
+          "text": "Once common in parts of India, Papua New Guinea, southern Africa and Brazil; now rare. Passed on during sex."
+        },
+        {
+          "id": "DISEASE/Donovanosis/Prevent",
+          "subject": "Donovanosis",
+          "label": "Prevent",
+          "text": "Condoms, and treating partners."
+        },
+        {
+          "id": "DISEASE/Donovanosis/Treat",
+          "subject": "Donovanosis",
+          "label": "Treat",
+          "text": "The antibiotic azithromycin, until the sores have healed."
+        },
+        {
+          "id": "DISEASE/Donovanosis/CanInfect",
+          "subject": "Donovanosis",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Urinary and reproductive tract, Skin."
+        },
+        {
+          "id": "DISEASE/Mycoplasma genitalium infection/Discovered",
+          "subject": "Mycoplasma genitalium infection",
+          "label": "Discovered",
+          "text": "Found in 1981; one of the smallest bacteria known, with no cell wall."
+        },
+        {
+          "id": "DISEASE/Mycoplasma genitalium infection/Causes",
+          "subject": "Mycoplasma genitalium infection",
+          "label": "Causes",
+          "text": "Often no signs; it can cause a burning feeling when passing urine, and swelling inside the pelvis."
+        },
+        {
+          "id": "DISEASE/Mycoplasma genitalium infection/Found",
+          "subject": "Mycoplasma genitalium infection",
+          "label": "Found",
+          "text": "Everywhere; passed on during sex."
+        },
+        {
+          "id": "DISEASE/Mycoplasma genitalium infection/Prevent",
+          "subject": "Mycoplasma genitalium infection",
+          "label": "Prevent",
+          "text": "Condoms."
+        },
+        {
+          "id": "DISEASE/Mycoplasma genitalium infection/Treat",
+          "subject": "Mycoplasma genitalium infection",
+          "label": "Treat",
+          "text": "Antibiotics chosen with care, because it has learned to resist many of them."
+        },
+        {
+          "id": "DISEASE/Mycoplasma genitalium infection/CanInfect",
+          "subject": "Mycoplasma genitalium infection",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Urinary and reproductive tract."
+        },
+        {
+          "id": "DISEASE/Bacterial vaginosis/Discovered",
+          "subject": "Bacterial vaginosis",
+          "label": "Discovered",
+          "text": "Described by Herman Gardner and Charles Dukes in 1955."
+        },
+        {
+          "id": "DISEASE/Bacterial vaginosis/Causes",
+          "subject": "Bacterial vaginosis",
+          "label": "Causes",
+          "text": "A thin discharge with a fishy smell. The helpful bacteria of the vagina are crowded out by others."
+        },
+        {
+          "id": "DISEASE/Bacterial vaginosis/Found",
+          "subject": "Bacterial vaginosis",
+          "label": "Found",
+          "text": "Everywhere; very common. It is linked to sex but is not caught in the usual way."
+        },
+        {
+          "id": "DISEASE/Bacterial vaginosis/Prevent",
+          "subject": "Bacterial vaginosis",
+          "label": "Prevent",
+          "text": "Avoid douching, which washes away the helpful bacteria."
+        },
+        {
+          "id": "DISEASE/Bacterial vaginosis/Treat",
+          "subject": "Bacterial vaginosis",
+          "label": "Treat",
+          "text": "The antibiotic metronidazole, though it often comes back."
+        },
+        {
+          "id": "DISEASE/Bacterial vaginosis/CanInfect",
+          "subject": "Bacterial vaginosis",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Urinary and reproductive tract."
+        },
+        {
+          "id": "DISEASE/Genital thrush/Discovered",
+          "subject": "Genital thrush",
+          "label": "Discovered",
+          "text": "Caused by the yeast Candida, which lives harmlessly on most people until it grows too much."
+        },
+        {
+          "id": "DISEASE/Genital thrush/Causes",
+          "subject": "Genital thrush",
+          "label": "Causes",
+          "text": "Itching, soreness and a thick white discharge."
+        },
+        {
+          "id": "DISEASE/Genital thrush/Found",
+          "subject": "Genital thrush",
+          "label": "Found",
+          "text": "Everywhere; more common after antibiotics, in pregnancy and with diabetes."
+        },
+        {
+          "id": "DISEASE/Genital thrush/Prevent",
+          "subject": "Genital thrush",
+          "label": "Prevent",
+          "text": "Loose cotton underwear, and taking antibiotics only when they are needed."
+        },
+        {
+          "id": "DISEASE/Genital thrush/Treat",
+          "subject": "Genital thrush",
+          "label": "Treat",
+          "text": "Antifungal cream or a tablet of fluconazole."
+        },
+        {
+          "id": "DISEASE/Genital thrush/CanInfect",
+          "subject": "Genital thrush",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Urinary and reproductive tract."
+        },
+        {
+          "id": "DISEASE/Genital warts/Discovered",
+          "subject": "Genital warts",
+          "label": "Discovered",
+          "text": "Caused mostly by papillomavirus types 6 and 11, not the types that cause cancer."
+        },
+        {
+          "id": "DISEASE/Genital warts/Causes",
+          "subject": "Genital warts",
+          "label": "Causes",
+          "text": "Small, painless lumps on or around the genitals."
+        },
+        {
+          "id": "DISEASE/Genital warts/Found",
+          "subject": "Genital warts",
+          "label": "Found",
+          "text": "Everywhere; spread by skin to skin contact during sex."
+        },
+        {
+          "id": "DISEASE/Genital warts/Prevent",
+          "subject": "Genital warts",
+          "label": "Prevent",
+          "text": "HPV vaccines that include these types, as India's Cervavac does."
+        },
+        {
+          "id": "DISEASE/Genital warts/Treat",
+          "subject": "Genital warts",
+          "label": "Treat",
+          "text": "Creams, freezing, or removal by a doctor; they can come back."
+        },
+        {
+          "id": "DISEASE/Genital warts/CanInfect",
+          "subject": "Genital warts",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Urinary and reproductive tract, Skin."
+        },
+        {
+          "id": "DISEASE/Pubic lice/Discovered",
+          "subject": "Pubic lice",
+          "label": "Discovered",
+          "text": "Tiny crab-shaped insects that cling to coarse body hair."
+        },
+        {
+          "id": "DISEASE/Pubic lice/Causes",
+          "subject": "Pubic lice",
+          "label": "Causes",
+          "text": "Itching in the groin, and lice or their eggs seen on the hairs."
+        },
+        {
+          "id": "DISEASE/Pubic lice/Found",
+          "subject": "Pubic lice",
+          "label": "Found",
+          "text": "Everywhere; spread by close body contact, sometimes by shared bedding or towels."
+        },
+        {
+          "id": "DISEASE/Pubic lice/Prevent",
+          "subject": "Pubic lice",
+          "label": "Prevent",
+          "text": "Avoid close contact until both partners are treated; wash bedding hot."
+        },
+        {
+          "id": "DISEASE/Pubic lice/Treat",
+          "subject": "Pubic lice",
+          "label": "Treat",
+          "text": "A lotion that kills lice, used again a week later."
+        },
+        {
+          "id": "DISEASE/Pubic lice/CanInfect",
+          "subject": "Pubic lice",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Skin."
+        },
+        {
+          "id": "DISEASE/HTLV-1 infection/Discovered",
+          "subject": "HTLV-1 infection",
+          "label": "Discovered",
+          "text": "The first human retrovirus to be found, in 1980 by Robert Gallo's team; Japanese scientists linked it to a leukaemia."
+        },
+        {
+          "id": "DISEASE/HTLV-1 infection/Causes",
+          "subject": "HTLV-1 infection",
+          "label": "Causes",
+          "text": "Most people never fall ill. A few get a leukaemia, or a slow stiffening and weakness of the legs, decades later."
+        },
+        {
+          "id": "DISEASE/HTLV-1 infection/Found",
+          "subject": "HTLV-1 infection",
+          "label": "Found",
+          "text": "Japan, the Caribbean, South America, West Africa, Iran and Aboriginal Australia; passed by sex, by blood and from mother to baby through breast milk."
+        },
+        {
+          "id": "DISEASE/HTLV-1 infection/Prevent",
+          "subject": "HTLV-1 infection",
+          "label": "Prevent",
+          "text": "Condoms, screened blood, and avoiding breastfeeding where a mother has it."
+        },
+        {
+          "id": "DISEASE/HTLV-1 infection/Treat",
+          "subject": "HTLV-1 infection",
+          "label": "Treat",
+          "text": "No medicine clears it; doctors treat the illnesses it causes."
+        },
+        {
+          "id": "DISEASE/HTLV-1 infection/Fact",
+          "subject": "HTLV-1 infection",
+          "label": "Card fact",
+          "text": "It hides inside the very T-cells that should fight it, as HIV does."
+        },
+        {
+          "id": "DISEASE/HTLV-1 infection/CanInfect",
+          "subject": "HTLV-1 infection",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Bone Marrow, Brain."
+        },
+        {
+          "id": "DISEASE/Urogenital schistosomiasis/Discovered",
+          "subject": "Urogenital schistosomiasis",
+          "label": "Discovered",
+          "text": "Theodor Bilharz found its worm, Schistosoma haematobium, in Cairo in 1851."
+        },
+        {
+          "id": "DISEASE/Urogenital schistosomiasis/Causes",
+          "subject": "Urogenital schistosomiasis",
+          "label": "Causes",
+          "text": "Blood in the urine. Over years it scars the bladder and kidneys, and can lead to bladder cancer."
+        },
+        {
+          "id": "DISEASE/Urogenital schistosomiasis/Found",
+          "subject": "Urogenital schistosomiasis",
+          "label": "Found",
+          "text": "Africa and the Middle East; its larvae burrow through the skin of people wading in fresh water where certain snails live."
+        },
+        {
+          "id": "DISEASE/Urogenital schistosomiasis/Prevent",
+          "subject": "Urogenital schistosomiasis",
+          "label": "Prevent",
+          "text": "Toilets that keep urine and faeces out of rivers and lakes, and safe water to wash in."
+        },
+        {
+          "id": "DISEASE/Urogenital schistosomiasis/Treat",
+          "subject": "Urogenital schistosomiasis",
+          "label": "Treat",
+          "text": "The worm-killing medicine praziquantel."
+        },
+        {
+          "id": "DISEASE/Urogenital schistosomiasis/Fact",
+          "subject": "Urogenital schistosomiasis",
+          "label": "Card fact",
+          "text": "Scars it leaves in women's genitals may make it easier to catch HIV."
+        },
+        {
+          "id": "DISEASE/Urogenital schistosomiasis/CanInfect",
+          "subject": "Urogenital schistosomiasis",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Urinary and reproductive tract, Kidneys."
+        },
+        {
+          "id": "DISEASE/Urinary infection (Staph saprophyticus)/Discovered",
+          "subject": "Urinary infection (Staph saprophyticus)",
+          "label": "Discovered",
+          "text": "A staphylococcus that lives on the skin and in the gut; after E. coli it is a common cause of bladder infections in young women."
+        },
+        {
+          "id": "DISEASE/Urinary infection (Staph saprophyticus)/Causes",
+          "subject": "Urinary infection (Staph saprophyticus)",
+          "label": "Causes",
+          "text": "Burning when passing urine, and needing to go often."
+        },
+        {
+          "id": "DISEASE/Urinary infection (Staph saprophyticus)/Found",
+          "subject": "Urinary infection (Staph saprophyticus)",
+          "label": "Found",
+          "text": "Everywhere; often after sex, which can push skin bacteria up the urethra."
+        },
+        {
+          "id": "DISEASE/Urinary infection (Staph saprophyticus)/Prevent",
+          "subject": "Urinary infection (Staph saprophyticus)",
+          "label": "Prevent",
+          "text": "Passing urine soon after sex, and drinking plenty of water."
+        },
+        {
+          "id": "DISEASE/Urinary infection (Staph saprophyticus)/Treat",
+          "subject": "Urinary infection (Staph saprophyticus)",
+          "label": "Treat",
+          "text": "A short course of antibiotics."
+        },
+        {
+          "id": "DISEASE/Urinary infection (Staph saprophyticus)/CanInfect",
+          "subject": "Urinary infection (Staph saprophyticus)",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Urinary and reproductive tract."
+        },
+        {
+          "id": "DISEASE/Urinary infection (Proteus)/Discovered",
+          "subject": "Urinary infection (Proteus)",
+          "label": "Discovered",
+          "text": "Named in 1885 after Proteus, a Greek sea god who kept changing shape, because the bacteria change shape too."
+        },
+        {
+          "id": "DISEASE/Urinary infection (Proteus)/Causes",
+          "subject": "Urinary infection (Proteus)",
+          "label": "Causes",
+          "text": "A bladder or kidney infection. It makes the urine alkaline, so hard stones grow in the kidneys."
+        },
+        {
+          "id": "DISEASE/Urinary infection (Proteus)/Found",
+          "subject": "Urinary infection (Proteus)",
+          "label": "Found",
+          "text": "Everywhere; from the gut, most often in people with a urine catheter."
+        },
+        {
+          "id": "DISEASE/Urinary infection (Proteus)/Prevent",
+          "subject": "Urinary infection (Proteus)",
+          "label": "Prevent",
+          "text": "Taking out a catheter as soon as it is no longer needed."
+        },
+        {
+          "id": "DISEASE/Urinary infection (Proteus)/Treat",
+          "subject": "Urinary infection (Proteus)",
+          "label": "Treat",
+          "text": "Antibiotics, and removing any stones it has made."
+        },
+        {
+          "id": "DISEASE/Urinary infection (Proteus)/CanInfect",
+          "subject": "Urinary infection (Proteus)",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Urinary and reproductive tract, Kidneys."
+        },
+        {
+          "id": "DISEASE/Genitourinary tuberculosis/Discovered",
+          "subject": "Genitourinary tuberculosis",
+          "label": "Discovered",
+          "text": "Tuberculosis that travels in the blood from the lungs to the kidneys and the reproductive organs."
+        },
+        {
+          "id": "DISEASE/Genitourinary tuberculosis/Causes",
+          "subject": "Genitourinary tuberculosis",
+          "label": "Causes",
+          "text": "Pain and blood in the urine, or no signs at all; in women it can scar the tubes and cause infertility."
+        },
+        {
+          "id": "DISEASE/Genitourinary tuberculosis/Found",
+          "subject": "Genitourinary tuberculosis",
+          "label": "Found",
+          "text": "Wherever tuberculosis is common, India among them; it shows years after the germ was breathed in."
+        },
+        {
+          "id": "DISEASE/Genitourinary tuberculosis/Prevent",
+          "subject": "Genitourinary tuberculosis",
+          "label": "Prevent",
+          "text": "Finding and treating tuberculosis early, and the BCG vaccine for babies."
+        },
+        {
+          "id": "DISEASE/Genitourinary tuberculosis/Treat",
+          "subject": "Genitourinary tuberculosis",
+          "label": "Treat",
+          "text": "Six months or more of tuberculosis medicines, free in India."
+        },
+        {
+          "id": "DISEASE/Genitourinary tuberculosis/CanInfect",
+          "subject": "Genitourinary tuberculosis",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Urinary and reproductive tract, Kidneys."
+        },
+        {
+          "id": "DISEASE/Puerperal fever/Discovered",
+          "subject": "Puerperal fever",
+          "label": "Discovered",
+          "text": "In 1847 Ignaz Semmelweis showed that doctors' unwashed hands were carrying it to mothers in Vienna."
+        },
+        {
+          "id": "DISEASE/Puerperal fever/Causes",
+          "subject": "Puerperal fever",
+          "label": "Causes",
+          "text": "A fever after childbirth, as bacteria, often Streptococcus pyogenes, infect the womb and enter the blood."
+        },
+        {
+          "id": "DISEASE/Puerperal fever/Found",
+          "subject": "Puerperal fever",
+          "label": "Found",
+          "text": "Anywhere a birth is not clean; it once killed many mothers in hospitals."
+        },
+        {
+          "id": "DISEASE/Puerperal fever/Prevent",
+          "subject": "Puerperal fever",
+          "label": "Prevent",
+          "text": "Washing hands, clean birth, and clean instruments."
+        },
+        {
+          "id": "DISEASE/Puerperal fever/Treat",
+          "subject": "Puerperal fever",
+          "label": "Treat",
+          "text": "Antibiotics, in hospital."
+        },
+        {
+          "id": "DISEASE/Puerperal fever/Fact",
+          "subject": "Puerperal fever",
+          "label": "Card fact",
+          "text": "Semmelweis was mocked in his lifetime; handwashing is now a pillar of medicine."
+        },
+        {
+          "id": "DISEASE/Puerperal fever/CanInfect",
+          "subject": "Puerperal fever",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Urinary and reproductive tract."
+        },
+        {
+          "id": "DISEASE/Haemorrhagic cystitis (adenovirus)/Discovered",
+          "subject": "Haemorrhagic cystitis (adenovirus)",
+          "label": "Discovered",
+          "text": "Adenoviruses, found in 1953, are best known for colds; some types infect the bladder."
+        },
+        {
+          "id": "DISEASE/Haemorrhagic cystitis (adenovirus)/Causes",
+          "subject": "Haemorrhagic cystitis (adenovirus)",
+          "label": "Causes",
+          "text": "Blood in the urine and pain passing it, mostly in boys, and in people after a transplant."
+        },
+        {
+          "id": "DISEASE/Haemorrhagic cystitis (adenovirus)/Found",
+          "subject": "Haemorrhagic cystitis (adenovirus)",
+          "label": "Found",
+          "text": "Everywhere; spread by coughs, hands and faeces."
+        },
+        {
+          "id": "DISEASE/Haemorrhagic cystitis (adenovirus)/Prevent",
+          "subject": "Haemorrhagic cystitis (adenovirus)",
+          "label": "Prevent",
+          "text": "Washing hands."
+        },
+        {
+          "id": "DISEASE/Haemorrhagic cystitis (adenovirus)/Treat",
+          "subject": "Haemorrhagic cystitis (adenovirus)",
+          "label": "Treat",
+          "text": "It usually clears by itself in a week or two; the antiviral cidofovir in transplant patients."
+        },
+        {
+          "id": "DISEASE/Haemorrhagic cystitis (adenovirus)/CanInfect",
+          "subject": "Haemorrhagic cystitis (adenovirus)",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Urinary and reproductive tract."
+        },
+        {
+          "id": "DISEASE/Pseudomonas pneumonia/Discovered",
+          "subject": "Pseudomonas pneumonia",
+          "label": "Discovered",
+          "text": "Pseudomonas aeruginosa was named in 1882 for the blue-green colour it gives pus."
+        },
+        {
+          "id": "DISEASE/Pseudomonas pneumonia/Causes",
+          "subject": "Pseudomonas pneumonia",
+          "label": "Causes",
+          "text": "A severe pneumonia, most often in people on a breathing machine in intensive care."
+        },
+        {
+          "id": "DISEASE/Pseudomonas pneumonia/Found",
+          "subject": "Pseudomonas pneumonia",
+          "label": "Found",
+          "text": "Hospitals everywhere; it lives in sinks, taps and damp equipment."
+        },
+        {
+          "id": "DISEASE/Pseudomonas pneumonia/Prevent",
+          "subject": "Pseudomonas pneumonia",
+          "label": "Prevent",
+          "text": "Clean equipment and hands, and taking people off breathing machines as soon as possible."
+        },
+        {
+          "id": "DISEASE/Pseudomonas pneumonia/Treat",
+          "subject": "Pseudomonas pneumonia",
+          "label": "Treat",
+          "text": "Antibiotics chosen with care, because it resists many of them."
+        },
+        {
+          "id": "DISEASE/Pseudomonas pneumonia/CanInfect",
+          "subject": "Pseudomonas pneumonia",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Lungs."
+        },
+        {
+          "id": "DISEASE/Acinetobacter infection/Discovered",
+          "subject": "Acinetobacter infection",
+          "label": "Discovered",
+          "text": "Acinetobacter baumannii infected so many soldiers wounded in Iraq that it was nicknamed Iraqibacter."
+        },
+        {
+          "id": "DISEASE/Acinetobacter infection/Causes",
+          "subject": "Acinetobacter infection",
+          "label": "Causes",
+          "text": "Infections of wounds, the lungs and the blood, mostly in intensive care."
+        },
+        {
+          "id": "DISEASE/Acinetobacter infection/Found",
+          "subject": "Acinetobacter infection",
+          "label": "Found",
+          "text": "Hospitals everywhere; it survives for weeks on dry surfaces."
+        },
+        {
+          "id": "DISEASE/Acinetobacter infection/Prevent",
+          "subject": "Acinetobacter infection",
+          "label": "Prevent",
+          "text": "Cleaning hands, beds and equipment, and using antibiotics only when needed."
+        },
+        {
+          "id": "DISEASE/Acinetobacter infection/Treat",
+          "subject": "Acinetobacter infection",
+          "label": "Treat",
+          "text": "Antibiotics, though some strains resist almost all of them."
+        },
+        {
+          "id": "DISEASE/Acinetobacter infection/CanInfect",
+          "subject": "Acinetobacter infection",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Lungs, Skin."
+        },
+        {
+          "id": "DISEASE/Candida auris infection/Discovered",
+          "subject": "Candida auris infection",
+          "label": "Discovered",
+          "text": "Found in 2009 in the ear of a patient in Japan; it then appeared on several continents at once."
+        },
+        {
+          "id": "DISEASE/Candida auris infection/Causes",
+          "subject": "Candida auris infection",
+          "label": "Causes",
+          "text": "Infections of the blood and of wounds, in people who are already very ill."
+        },
+        {
+          "id": "DISEASE/Candida auris infection/Found",
+          "subject": "Candida auris infection",
+          "label": "Found",
+          "text": "Hospitals and care homes worldwide, India among them; it spreads on skin, hands and surfaces."
+        },
+        {
+          "id": "DISEASE/Candida auris infection/Prevent",
+          "subject": "Candida auris infection",
+          "label": "Prevent",
+          "text": "Careful cleaning, and keeping patients who carry it apart."
+        },
+        {
+          "id": "DISEASE/Candida auris infection/Treat",
+          "subject": "Candida auris infection",
+          "label": "Treat",
+          "text": "Antifungal medicines, though many strains resist them."
+        },
+        {
+          "id": "DISEASE/Candida auris infection/Fact",
+          "subject": "Candida auris infection",
+          "label": "Card fact",
+          "text": "Unlike most yeasts, it spreads easily from patient to patient."
+        },
+        {
+          "id": "DISEASE/Candida auris infection/CanInfect",
+          "subject": "Candida auris infection",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage any organ."
+        },
+        {
+          "id": "DISEASE/Fusariosis/Discovered",
+          "subject": "Fusariosis",
+          "label": "Discovered",
+          "text": "Fusarium moulds live in soil and on plants, and usually infect crops, not people."
+        },
+        {
+          "id": "DISEASE/Fusariosis/Causes",
+          "subject": "Fusariosis",
+          "label": "Causes",
+          "text": "In a body with very few neutrophils, painful dark skin spots and pneumonia, with the mould in the blood."
+        },
+        {
+          "id": "DISEASE/Fusariosis/Found",
+          "subject": "Fusariosis",
+          "label": "Found",
+          "text": "Everywhere; from breathing in spores or through broken skin."
+        },
+        {
+          "id": "DISEASE/Fusariosis/Prevent",
+          "subject": "Fusariosis",
+          "label": "Prevent",
+          "text": "Clean air and water for patients during cancer treatment."
+        },
+        {
+          "id": "DISEASE/Fusariosis/Treat",
+          "subject": "Fusariosis",
+          "label": "Treat",
+          "text": "Antifungal medicines such as voriconazole, and the return of the neutrophils."
+        },
+        {
+          "id": "DISEASE/Fusariosis/CanInfect",
+          "subject": "Fusariosis",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Skin, Lungs."
+        },
+        {
+          "id": "DISEASE/Talaromycosis/Discovered",
+          "subject": "Talaromycosis",
+          "label": "Discovered",
+          "text": "Its fungus was found in 1956 in bamboo rats in Vietnam."
+        },
+        {
+          "id": "DISEASE/Talaromycosis/Causes",
+          "subject": "Talaromycosis",
+          "label": "Causes",
+          "text": "Fever, weight loss, a cough and skin bumps with a dip in the middle, in people with advanced HIV."
+        },
+        {
+          "id": "DISEASE/Talaromycosis/Found",
+          "subject": "Talaromycosis",
+          "label": "Found",
+          "text": "Southeast Asia, southern China and northeast India, Manipur among them; from breathing in its spores."
+        },
+        {
+          "id": "DISEASE/Talaromycosis/Prevent",
+          "subject": "Talaromycosis",
+          "label": "Prevent",
+          "text": "Treating HIV early, so the body stays strong."
+        },
+        {
+          "id": "DISEASE/Talaromycosis/Treat",
+          "subject": "Talaromycosis",
+          "label": "Treat",
+          "text": "The antifungal amphotericin B, then itraconazole."
+        },
+        {
+          "id": "DISEASE/Talaromycosis/Fact",
+          "subject": "Talaromycosis",
+          "label": "Card fact",
+          "text": "The fungus hides and grows inside macrophages."
+        },
+        {
+          "id": "DISEASE/Talaromycosis/CanInfect",
+          "subject": "Talaromycosis",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Lungs, Skin, Liver."
+        },
+        {
+          "id": "DISEASE/Mycobacterium avium complex/Discovered",
+          "subject": "Mycobacterium avium complex",
+          "label": "Discovered",
+          "text": "Cousins of the tuberculosis bacterium, found in soil and water; first seen in birds."
+        },
+        {
+          "id": "DISEASE/Mycobacterium avium complex/Causes",
+          "subject": "Mycobacterium avium complex",
+          "label": "Causes",
+          "text": "In advanced HIV, fever, sweats, weight loss and diarrhoea, as the bacteria spread through the body."
+        },
+        {
+          "id": "DISEASE/Mycobacterium avium complex/Found",
+          "subject": "Mycobacterium avium complex",
+          "label": "Found",
+          "text": "Everywhere; swallowed or breathed in from water and soil."
+        },
+        {
+          "id": "DISEASE/Mycobacterium avium complex/Prevent",
+          "subject": "Mycobacterium avium complex",
+          "label": "Prevent",
+          "text": "Treating HIV early; preventive antibiotics when the helper T-cell count is very low."
+        },
+        {
+          "id": "DISEASE/Mycobacterium avium complex/Treat",
+          "subject": "Mycobacterium avium complex",
+          "label": "Treat",
+          "text": "Several antibiotics together, for months."
+        },
+        {
+          "id": "DISEASE/Mycobacterium avium complex/CanInfect",
+          "subject": "Mycobacterium avium complex",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Bone Marrow, Liver, Lungs."
+        },
+        {
+          "id": "DISEASE/Progressive multifocal leukoencephalopathy/Discovered",
+          "subject": "Progressive multifocal leukoencephalopathy",
+          "label": "Discovered",
+          "text": "Caused by the JC virus, named in 1971 after the initials of the patient it was found in."
+        },
+        {
+          "id": "DISEASE/Progressive multifocal leukoencephalopathy/Causes",
+          "subject": "Progressive multifocal leukoencephalopathy",
+          "label": "Causes",
+          "text": "Weakness, clumsiness and trouble with speech or sight, as the virus destroys the brain's white matter."
+        },
+        {
+          "id": "DISEASE/Progressive multifocal leukoencephalopathy/Found",
+          "subject": "Progressive multifocal leukoencephalopathy",
+          "label": "Found",
+          "text": "Most people carry the JC virus quietly from childhood; it attacks only a body whose defences are very weak."
+        },
+        {
+          "id": "DISEASE/Progressive multifocal leukoencephalopathy/Prevent",
+          "subject": "Progressive multifocal leukoencephalopathy",
+          "label": "Prevent",
+          "text": "Keeping the immune system strong: treating HIV, and care with medicines that weaken it."
+        },
+        {
+          "id": "DISEASE/Progressive multifocal leukoencephalopathy/Treat",
+          "subject": "Progressive multifocal leukoencephalopathy",
+          "label": "Treat",
+          "text": "No medicine kills the virus; the body recovers only if its defences come back."
+        },
+        {
+          "id": "DISEASE/Progressive multifocal leukoencephalopathy/CanInfect",
+          "subject": "Progressive multifocal leukoencephalopathy",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Brain."
+        },
+        {
+          "id": "DISEASE/BK virus nephropathy/Discovered",
+          "subject": "BK virus nephropathy",
+          "label": "Discovered",
+          "text": "The BK virus was found in 1971 in the urine of a kidney transplant patient, and named after his initials."
+        },
+        {
+          "id": "DISEASE/BK virus nephropathy/Causes",
+          "subject": "BK virus nephropathy",
+          "label": "Causes",
+          "text": "Damage to a transplanted kidney, sometimes enough to lose it, and blood in the urine."
+        },
+        {
+          "id": "DISEASE/BK virus nephropathy/Found",
+          "subject": "BK virus nephropathy",
+          "label": "Found",
+          "text": "Most people catch it quietly as children; it wakes up when transplant medicines weaken the body."
+        },
+        {
+          "id": "DISEASE/BK virus nephropathy/Prevent",
+          "subject": "BK virus nephropathy",
+          "label": "Prevent",
+          "text": "Regular urine and blood tests after a kidney transplant."
+        },
+        {
+          "id": "DISEASE/BK virus nephropathy/Treat",
+          "subject": "BK virus nephropathy",
+          "label": "Treat",
+          "text": "Lowering the transplant medicines so the body can fight it."
+        },
+        {
+          "id": "DISEASE/BK virus nephropathy/CanInfect",
+          "subject": "BK virus nephropathy",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Kidneys, Urinary and reproductive tract."
+        },
+        {
+          "id": "DISEASE/Kaposi sarcoma/Discovered",
+          "subject": "Kaposi sarcoma",
+          "label": "Discovered",
+          "text": "Moritz Kaposi described it in 1872; its herpesvirus was found in 1994."
+        },
+        {
+          "id": "DISEASE/Kaposi sarcoma/Causes",
+          "subject": "Kaposi sarcoma",
+          "label": "Causes",
+          "text": "Purple patches on the skin and in the mouth, gut and lungs: a cancer of the cells that line blood vessels."
+        },
+        {
+          "id": "DISEASE/Kaposi sarcoma/Found",
+          "subject": "Kaposi sarcoma",
+          "label": "Found",
+          "text": "Its virus is spread mostly in saliva; it causes the cancer mainly in advanced HIV, and in parts of Africa."
+        },
+        {
+          "id": "DISEASE/Kaposi sarcoma/Prevent",
+          "subject": "Kaposi sarcoma",
+          "label": "Prevent",
+          "text": "Treating HIV early."
+        },
+        {
+          "id": "DISEASE/Kaposi sarcoma/Treat",
+          "subject": "Kaposi sarcoma",
+          "label": "Treat",
+          "text": "Treating HIV, which often makes it shrink, and cancer medicines."
+        },
+        {
+          "id": "DISEASE/Kaposi sarcoma/Fact",
+          "subject": "Kaposi sarcoma",
+          "label": "Card fact",
+          "text": "It was one of the first signs, in 1981, that a new disease, AIDS, had appeared."
+        },
+        {
+          "id": "DISEASE/Kaposi sarcoma/CanInfect",
+          "subject": "Kaposi sarcoma",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Skin, Gut, Lungs."
+        },
+        {
+          "id": "DISEASE/CMV retinitis/Discovered",
+          "subject": "CMV retinitis",
+          "label": "Discovered",
+          "text": "Cytomegalovirus, which most people carry quietly, waking up in the eye of a weakened body."
+        },
+        {
+          "id": "DISEASE/CMV retinitis/Causes",
+          "subject": "CMV retinitis",
+          "label": "Causes",
+          "text": "Floaters, flashes and blurred patches, then blindness if it is not treated."
+        },
+        {
+          "id": "DISEASE/CMV retinitis/Found",
+          "subject": "CMV retinitis",
+          "label": "Found",
+          "text": "In people with advanced HIV or after a transplant."
+        },
+        {
+          "id": "DISEASE/CMV retinitis/Prevent",
+          "subject": "CMV retinitis",
+          "label": "Prevent",
+          "text": "Treating HIV early, and eye checks when the helper T-cell count is low."
+        },
+        {
+          "id": "DISEASE/CMV retinitis/Treat",
+          "subject": "CMV retinitis",
+          "label": "Treat",
+          "text": "Antiviral medicines such as ganciclovir."
+        },
+        {
+          "id": "DISEASE/CMV retinitis/CanInfect",
+          "subject": "CMV retinitis",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Eyes."
+        },
+        {
+          "id": "DISEASE/Cystoisosporiasis/Discovered",
+          "subject": "Cystoisosporiasis",
+          "label": "Discovered",
+          "text": "Its parasite, Cystoisospora belli, lives and multiplies inside the cells lining the gut."
+        },
+        {
+          "id": "DISEASE/Cystoisosporiasis/Causes",
+          "subject": "Cystoisosporiasis",
+          "label": "Causes",
+          "text": "Watery diarrhoea that goes on for weeks in people with advanced HIV."
+        },
+        {
+          "id": "DISEASE/Cystoisosporiasis/Found",
+          "subject": "Cystoisosporiasis",
+          "label": "Found",
+          "text": "Warm countries, India among them; from food or water soiled by faeces."
+        },
+        {
+          "id": "DISEASE/Cystoisosporiasis/Prevent",
+          "subject": "Cystoisosporiasis",
+          "label": "Prevent",
+          "text": "Clean water and food, and treating HIV."
+        },
+        {
+          "id": "DISEASE/Cystoisosporiasis/Treat",
+          "subject": "Cystoisosporiasis",
+          "label": "Treat",
+          "text": "The antibiotic co-trimoxazole."
+        },
+        {
+          "id": "DISEASE/Cystoisosporiasis/CanInfect",
+          "subject": "Cystoisosporiasis",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Gut."
+        },
+        {
+          "id": "DISEASE/Microsporidiosis/Discovered",
+          "subject": "Microsporidiosis",
+          "label": "Discovered",
+          "text": "Microsporidia are tiny relatives of fungi that live inside other cells; first seen in silkworms in the 1850s."
+        },
+        {
+          "id": "DISEASE/Microsporidiosis/Causes",
+          "subject": "Microsporidiosis",
+          "label": "Causes",
+          "text": "Long-lasting diarrhoea, and sometimes sore eyes, in people with advanced HIV."
+        },
+        {
+          "id": "DISEASE/Microsporidiosis/Found",
+          "subject": "Microsporidiosis",
+          "label": "Found",
+          "text": "Everywhere; from food and water soiled by faeces."
+        },
+        {
+          "id": "DISEASE/Microsporidiosis/Prevent",
+          "subject": "Microsporidiosis",
+          "label": "Prevent",
+          "text": "Clean water, and treating HIV."
+        },
+        {
+          "id": "DISEASE/Microsporidiosis/Treat",
+          "subject": "Microsporidiosis",
+          "label": "Treat",
+          "text": "Albendazole for some kinds, and treating HIV."
+        },
+        {
+          "id": "DISEASE/Microsporidiosis/CanInfect",
+          "subject": "Microsporidiosis",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Gut, Eyes."
+        },
+        {
+          "id": "DISEASE/Nocardiosis/Discovered",
+          "subject": "Nocardiosis",
+          "label": "Discovered",
+          "text": "Edmond Nocard found Nocardia in cattle in 1888; it lives in soil."
+        },
+        {
+          "id": "DISEASE/Nocardiosis/Causes",
+          "subject": "Nocardiosis",
+          "label": "Causes",
+          "text": "A slow pneumonia, and abscesses that can spread to the brain, in people on transplant medicines or steroids."
+        },
+        {
+          "id": "DISEASE/Nocardiosis/Found",
+          "subject": "Nocardiosis",
+          "label": "Found",
+          "text": "Everywhere; from breathing in soil dust."
+        },
+        {
+          "id": "DISEASE/Nocardiosis/Prevent",
+          "subject": "Nocardiosis",
+          "label": "Prevent",
+          "text": "Preventive antibiotics for some transplant patients."
+        },
+        {
+          "id": "DISEASE/Nocardiosis/Treat",
+          "subject": "Nocardiosis",
+          "label": "Treat",
+          "text": "Months of the antibiotic co-trimoxazole."
+        },
+        {
+          "id": "DISEASE/Nocardiosis/CanInfect",
+          "subject": "Nocardiosis",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Lungs, Brain."
+        },
+        {
+          "id": "DISEASE/Bacillary angiomatosis/Discovered",
+          "subject": "Bacillary angiomatosis",
+          "label": "Discovered",
+          "text": "Caused by Bartonella, the same bacteria as cat-scratch disease; recognised in the 1980s in people with AIDS."
+        },
+        {
+          "id": "DISEASE/Bacillary angiomatosis/Causes",
+          "subject": "Bacillary angiomatosis",
+          "label": "Causes",
+          "text": "Red or purple lumps on the skin, made of tangles of new blood vessels, and sometimes in the liver."
+        },
+        {
+          "id": "DISEASE/Bacillary angiomatosis/Found",
+          "subject": "Bacillary angiomatosis",
+          "label": "Found",
+          "text": "Wherever there are cats and their fleas; it harms mostly people with advanced HIV."
+        },
+        {
+          "id": "DISEASE/Bacillary angiomatosis/Prevent",
+          "subject": "Bacillary angiomatosis",
+          "label": "Prevent",
+          "text": "Treating HIV, and flea control for cats."
+        },
+        {
+          "id": "DISEASE/Bacillary angiomatosis/Treat",
+          "subject": "Bacillary angiomatosis",
+          "label": "Treat",
+          "text": "Weeks of antibiotics such as doxycycline."
+        },
+        {
+          "id": "DISEASE/Bacillary angiomatosis/CanInfect",
+          "subject": "Bacillary angiomatosis",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Skin, Liver."
+        },
+        {
+          "id": "DISEASE/Mycobacterium abscessus infection/Discovered",
+          "subject": "Mycobacterium abscessus infection",
+          "label": "Discovered",
+          "text": "A fast-growing cousin of the tuberculosis bacterium, found in water and soil."
+        },
+        {
+          "id": "DISEASE/Mycobacterium abscessus infection/Causes",
+          "subject": "Mycobacterium abscessus infection",
+          "label": "Causes",
+          "text": "Lung infections in people with damaged lungs, and skin infections after surgery or injections."
+        },
+        {
+          "id": "DISEASE/Mycobacterium abscessus infection/Found",
+          "subject": "Mycobacterium abscessus infection",
+          "label": "Found",
+          "text": "Everywhere; from water, including hospital water."
+        },
+        {
+          "id": "DISEASE/Mycobacterium abscessus infection/Prevent",
+          "subject": "Mycobacterium abscessus infection",
+          "label": "Prevent",
+          "text": "Sterile instruments, and using sterile water in procedures."
+        },
+        {
+          "id": "DISEASE/Mycobacterium abscessus infection/Treat",
+          "subject": "Mycobacterium abscessus infection",
+          "label": "Treat",
+          "text": "Several antibiotics together for many months; it resists most of them."
+        },
+        {
+          "id": "DISEASE/Mycobacterium abscessus infection/CanInfect",
+          "subject": "Mycobacterium abscessus infection",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Skin, Lungs."
         }
       ]
     },

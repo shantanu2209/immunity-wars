@@ -640,7 +640,7 @@
   "lobby.title": "Tu sala",
   "lobby.codeLead": "Comparte este código con las personas con quienes juegas.",
   "lobby.share": "Compartir el código",
-  "lobby.shareText": "Únete a mi partida de Immunity Wars. El código de la sala es {code}.",
+  "lobby.shareText": "Únete a mi partida de The Immunity Wars. El código de la sala es {code}.",
   "lobby.copy": "Copiar el código",
   "lobby.copied": "Copiado",
   "lobby.connectionLost": "Se perdió la conexión con la partida.",

@@ -41,7 +41,8 @@
         "bites",
         "breathing",
         "touch",
-        "haemorrhagic"
+        "haemorrhagic",
+        "sexual"
       ],
       "players": ["alone", "together"],
       "choose": false
@@ -64,6 +65,7 @@
         "breathing",
         "touch",
         "haemorrhagic",
+        "sexual",
         "newborn"
       ],
       "players": ["alone", "together"],
@@ -87,7 +89,9 @@
         "breathing",
         "touch",
         "haemorrhagic",
-        "weakened"
+        "sexual",
+        "weakened",
+        "hospital"
       ],
       "players": ["alone", "together"],
       "choose": false,

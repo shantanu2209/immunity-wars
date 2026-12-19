@@ -3121,7 +3121,7 @@ const CONTROLS: readonly Control[] = [
     id: 'reachability-report-whole',
     why: "FINDINGS #104: the reachability report's currency check sampled two numbers, so when queue Q3 declared Pathogen X's tropism the report went on saying it had none, and the check passed. It compares the whole report now.",
     file: 'docs/CONTENT_REACHABILITY.md',
-    mutate: (t) => t.replace('TROPISM: **232 entries**', 'TROPISM: **231 entries**'),
+    mutate: (t) => t.replace('TROPISM: **262 entries**', 'TROPISM: **261 entries**'),
     gate: 'pnpm --filter @immunity-wars/equivalence exec vitest run src/content-reachability.test.ts',
     expect: 'is up to date with the content it describes',
   },
@@ -3401,10 +3401,51 @@ const CONTROLS: readonly Control[] = [
     expect: 'THE ORIGINAL DOES NOT DEAL Lassa fever',
   },
   {
-    id: 'themed-packs-dealt-by-every-whole-body',
-    why: 'Queues Q34 to Q36: the breathing, skin and touch, and haemorrhagic fevers packs are dealt by every hidden mode of the whole body. With the newborn no longer playing the haemorrhagic fevers, the packs’ test must FAIL naming the mode.',
+    id: 'queue-q37-both-engines-deal-the-sexual-pack',
+    why: 'Queue Q37 (docs/LOOK_PLAN.md section 71): the sexual and urinary pack is made twice, in the content and as edits to the original, and both engines deal its cards. With the original’s edit leaving Chancroid out, the queue’s test must FAIL saying the original does not deal it.',
+    file: 'tests/equivalence/src/ruled.ts',
+    mutate: (t) => t.replace('{dz:"Chancroid",type:"bacteria",lane:"contact"},\\n', ''),
+    gate: 'pnpm --filter @immunity-wars/equivalence exec vitest run src/queue-rules.test.ts -t Q37',
+    expect: 'THE ORIGINAL DOES NOT DEAL Chancroid',
+  },
+  {
+    id: 'queue-q38-both-engines-deal-the-hospital-pack',
+    why: 'Queue Q38 (docs/LOOK_PLAN.md section 72): the hospital pack is made twice, in the content and as edits to the original, and both engines deal its cards. With the original’s edit leaving Pseudomonas pneumonia out, the queue’s test must FAIL saying the original does not deal it.',
+    file: 'tests/equivalence/src/ruled.ts',
+    mutate: (t) => t.replace('{dz:"Pseudomonas pneumonia",type:"bacteria",lane:"nose"},\\n', ''),
+    gate: 'pnpm --filter @immunity-wars/equivalence exec vitest run src/queue-rules.test.ts -t Q38',
+    expect: 'THE ORIGINAL DOES NOT DEAL Pseudomonas pneumonia',
+  },
+  {
+    id: 'queue-q38-a-condition-deals-its-new-opportunists',
+    why: 'Queue Q38: advanced HIV deals the hospital pack’s AIDS-defining infections a second time, in both engines. With the original’s edit leaving Talaromycosis off the condition, the queue’s test must FAIL saying the original did not deal it again.',
+    file: 'tests/equivalence/src/ruled.ts',
+    mutate: (t) =>
+      t.replace('"Tuberculosis","Talaromycosis","Mycobacterium', '"Tuberculosis","Mycobacterium'),
+    gate: 'pnpm --filter @immunity-wars/equivalence exec vitest run src/queue-rules.test.ts -t Q38',
+    expect: 'Talaromycosis NOT DEALT AGAIN',
+  },
+  {
+    id: 'hospital-pack-only-for-the-weakened-body',
+    why: 'Queue Q38: the locked hospital pack is played by the weakened body and by no other mode. With the newborn playing it too, the queue’s test must FAIL saying a mode but the weakened body plays it.',
     file: 'packages/content/src/packs/modes.json',
-    mutate: (t) => t.replace('"haemorrhagic",\n        "newborn"', '"newborn"'),
+    mutate: (t) =>
+      t.replace(
+        '"sexual",\n        "newborn"',
+        '"sexual",\n        "hospital",\n        "newborn"',
+      ),
+    gate: 'pnpm --filter @immunity-wars/equivalence exec vitest run src/queue-rules.test.ts -t Q38',
+    expect: 'A MODE BUT THE WEAKENED BODY PLAYS THE HOSPITAL PACK',
+  },
+  {
+    id: 'themed-packs-dealt-by-every-whole-body',
+    why: 'Queues Q34 to Q37: the breathing, skin and touch, haemorrhagic fevers, and sexual and urinary packs are dealt by every hidden mode of the whole body. With the newborn no longer playing the haemorrhagic fevers, the packs’ test must FAIL naming the mode.',
+    file: 'packages/content/src/packs/modes.json',
+    mutate: (t) =>
+      t.replace(
+        '"haemorrhagic",\n        "sexual",\n        "newborn"',
+        '"sexual",\n        "newborn"',
+      ),
     gate: 'pnpm --filter @immunity-wars/content exec vitest run src/packs.test.ts',
     expect: "to include 'haemorrhagic'",
   },
@@ -3422,8 +3463,8 @@ const CONTROLS: readonly Control[] = [
     file: 'packages/content/src/packs/modes.json',
     mutate: (t) =>
       t.replace(
-        '"bites",\n        "breathing",\n        "touch",\n        "haemorrhagic",\n        "newborn"',
-        '"breathing",\n        "touch",\n        "haemorrhagic",\n        "newborn"',
+        '"bites",\n        "breathing",\n        "touch",\n        "haemorrhagic",\n        "sexual",\n        "newborn"',
+        '"breathing",\n        "touch",\n        "haemorrhagic",\n        "sexual",\n        "newborn"',
       ),
     gate: 'pnpm --filter @immunity-wars/content exec vitest run src/packs.test.ts',
     expect: "to include 'bites'",
@@ -3442,8 +3483,8 @@ const CONTROLS: readonly Control[] = [
     file: 'packages/content/src/packs/modes.json',
     mutate: (t) =>
       t.replace(
-        '"food",\n        "bites",\n        "breathing",\n        "touch",\n        "haemorrhagic",\n        "newborn"',
-        '"bites",\n        "breathing",\n        "touch",\n        "haemorrhagic",\n        "newborn"',
+        '"food",\n        "bites",\n        "breathing",\n        "touch",\n        "haemorrhagic",\n        "sexual",\n        "newborn"',
+        '"bites",\n        "breathing",\n        "touch",\n        "haemorrhagic",\n        "sexual",\n        "newborn"',
       ),
     gate: 'pnpm --filter @immunity-wars/content exec vitest run src/packs.test.ts',
     expect: "to include 'food'",

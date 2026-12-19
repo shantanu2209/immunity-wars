@@ -21,7 +21,7 @@
  * publishes and the rig pins byte for byte.
  */
 export interface RuledChange {
-  /** The queue's number for it, `Q1` to `Q36`. */
+  /** The queue's number for it, `Q1` to `Q38`. */
   readonly queue: string;
   /** What the edit does, in words, for a report that names it. */
   readonly name: string;
@@ -1352,5 +1352,74 @@ export const RULED: readonly RuledChange[] = [
     find: '"Pasteurella bite infection":"EXB",\n};',
     replace:
       '"Pasteurella bite infection":"EXB",\n"Lassa fever":"ENV","Marburg virus disease":"ENV","Crimean-Congo haemorrhagic fever":"ENV","Rift Valley fever":"ENV","Haemorrhagic fever with renal syndrome":"ENV","Nephropathia epidemica":"ENV","Seoul virus infection":"ENV","Omsk haemorrhagic fever":"ENV","Alkhurma haemorrhagic fever":"ENV","Argentine haemorrhagic fever":"ENV","Bolivian haemorrhagic fever":"ENV","Venezuelan haemorrhagic fever":"ENV","Brazilian haemorrhagic fever":"ENV","Chapare haemorrhagic fever":"ENV","Lujo haemorrhagic fever":"ENV","Severe fever with thrombocytopenia syndrome":"ENV","Sudan virus disease":"ENV","Bundibugyo virus disease":"ENV","Taï Forest virus disease":"ENV",\n};',
+  },
+  // Q37, THE SEXUAL AND URINARY PACK: FIFTEEN CARDS, AND NO GAME CHANGES THAT IS NOT MADE OF IT (Shantanu, 18 December 2026,
+  // filling the deck: "agree with all (for now)"; docs/LOOK_PLAN.md section 71; docs/DEVIATIONS.md
+  // #37). Three tables in the original, as in the content.
+  {
+    queue: 'Q37',
+    name: 'the fifteen cards the sexual and urinary pack brings',
+    find: '{dz:"Taï Forest virus disease",type:"virus",lane:"contact"},\n];\n',
+    replace:
+      '{dz:"Taï Forest virus disease",type:"virus",lane:"contact"},\n{dz:"Chancroid",type:"bacteria",lane:"contact"},\n{dz:"Lymphogranuloma venereum",type:"bacteria",lane:"contact"},\n{dz:"Donovanosis",type:"bacteria",lane:"contact"},\n{dz:"Mycoplasma genitalium infection",type:"bacteria",lane:"contact"},\n{dz:"Bacterial vaginosis",type:"bacteria",lane:"contact"},\n{dz:"Genital thrush",type:"fungus",lane:"contact"},\n{dz:"Genital warts",type:"virus",lane:"contact"},\n{dz:"Pubic lice",type:"parasite",lane:"contact"},\n{dz:"HTLV-1 infection",type:"hidden",lane:"contact"},\n{dz:"Urogenital schistosomiasis",type:"worm",lane:"wound"},\n{dz:"Urinary infection (Staph saprophyticus)",type:"bacteria",lane:"contact"},\n{dz:"Urinary infection (Proteus)",type:"bacteria",lane:"gut"},\n{dz:"Genitourinary tuberculosis",type:"bacteria",lane:"nose"},\n{dz:"Puerperal fever",type:"bacteria",lane:"wound"},\n{dz:"Haemorrhagic cystitis (adenovirus)",type:"virus",lane:"nose"},\n];\n',
+  },
+  {
+    queue: 'Q37',
+    name: 'where the sexual and urinary cards head for',
+    find: '"Taï Forest virus disease":["liver"],\n};',
+    replace:
+      '"Taï Forest virus disease":["liver"],\n"Chancroid":["tract"],"Lymphogranuloma venereum":["tract"],"Donovanosis":["tract","skin"],"Mycoplasma genitalium infection":["tract"],"Bacterial vaginosis":["tract"],"Genital thrush":["tract"],"Genital warts":["tract","skin"],"Pubic lice":["skin"],"HTLV-1 infection":["marrow","brain"],"Urogenital schistosomiasis":["tract","kidneys"],"Urinary infection (Staph saprophyticus)":["tract"],"Urinary infection (Proteus)":["tract","kidneys"],"Genitourinary tuberculosis":["tract","kidneys"],"Puerperal fever":["tract"],"Haemorrhagic cystitis (adenovirus)":["tract"],\n};',
+  },
+  {
+    queue: 'Q37',
+    name: "the sexual and urinary cards' antigen classes",
+    find: '"Taï Forest virus disease":"ENV",\n};',
+    replace:
+      '"Taï Forest virus disease":"ENV",\n"Chancroid":"EXB","Lymphogranuloma venereum":"ICB","Donovanosis":"ICB","Mycoplasma genitalium infection":"EXB","Bacterial vaginosis":"EXB","Genital thrush":"EUK","Genital warts":"NAK","Pubic lice":"EUK","HTLV-1 infection":"ENV","Urogenital schistosomiasis":"EUK","Urinary infection (Staph saprophyticus)":"EXB","Urinary infection (Proteus)":"EXB","Genitourinary tuberculosis":"ICB","Puerperal fever":"EXB","Haemorrhagic cystitis (adenovirus)":"NAK",\n};',
+  },
+  // Q38, THE LOCKED HOSPITAL PACK: FIFTEEN OPPORTUNISTS, DEALT ONLY TO A WEAKENED BODY, AND NO GAME CHANGES THAT IS NOT MADE OF IT (Shantanu, 18 December 2026,
+  // filling the deck: "agree with all (for now)"; docs/LOOK_PLAN.md section 72; docs/DEVIATIONS.md
+  // #38). Three tables in the original, as in the content.
+  {
+    queue: 'Q38',
+    name: 'the fifteen cards the hospital pack brings',
+    find: '{dz:"Haemorrhagic cystitis (adenovirus)",type:"virus",lane:"nose"},\n];\n',
+    replace:
+      '{dz:"Haemorrhagic cystitis (adenovirus)",type:"virus",lane:"nose"},\n{dz:"Pseudomonas pneumonia",type:"bacteria",lane:"nose"},\n{dz:"Acinetobacter infection",type:"bacteria",lane:"wound"},\n{dz:"Candida auris infection",type:"fungus",lane:"contact"},\n{dz:"Fusariosis",type:"fungus",lane:"wound"},\n{dz:"Talaromycosis",type:"fungus",lane:"nose"},\n{dz:"Mycobacterium avium complex",type:"bacteria",lane:"gut"},\n{dz:"Progressive multifocal leukoencephalopathy",type:"hidden",lane:"gut"},\n{dz:"BK virus nephropathy",type:"hidden",lane:"nose"},\n{dz:"Kaposi sarcoma",type:"hidden",lane:"contact"},\n{dz:"CMV retinitis",type:"hidden",lane:"blood"},\n{dz:"Cystoisosporiasis",type:"hidden",lane:"gut"},\n{dz:"Microsporidiosis",type:"hidden",lane:"gut"},\n{dz:"Nocardiosis",type:"bacteria",lane:"nose"},\n{dz:"Bacillary angiomatosis",type:"bacteria",lane:"wound"},\n{dz:"Mycobacterium abscessus infection",type:"bacteria",lane:"wound"},\n];\n',
+  },
+  {
+    queue: 'Q38',
+    name: 'where the hospital cards head for',
+    find: '"Haemorrhagic cystitis (adenovirus)":["tract"],\n};',
+    replace:
+      '"Haemorrhagic cystitis (adenovirus)":["tract"],\n"Pseudomonas pneumonia":["lungs"],"Acinetobacter infection":["lungs","skin"],"Candida auris infection":"any","Fusariosis":["skin","lungs"],"Talaromycosis":["lungs","skin","liver"],"Mycobacterium avium complex":["marrow","liver","lungs"],"Progressive multifocal leukoencephalopathy":["brain"],"BK virus nephropathy":["kidneys","tract"],"Kaposi sarcoma":["skin","gut","lungs"],"CMV retinitis":["eyes"],"Cystoisosporiasis":["gut"],"Microsporidiosis":["gut","eyes"],"Nocardiosis":["lungs","brain"],"Bacillary angiomatosis":["skin","liver"],"Mycobacterium abscessus infection":["skin","lungs"],\n};',
+  },
+  {
+    queue: 'Q38',
+    name: "the hospital cards' antigen classes",
+    find: '"Haemorrhagic cystitis (adenovirus)":"NAK",\n};',
+    replace:
+      '"Haemorrhagic cystitis (adenovirus)":"NAK",\n"Pseudomonas pneumonia":"EXB","Acinetobacter infection":"EXB","Candida auris infection":"EUK","Fusariosis":"EUK","Talaromycosis":"EUK","Mycobacterium avium complex":"ICB","Progressive multifocal leukoencephalopathy":"NAK","BK virus nephropathy":"NAK","Kaposi sarcoma":"ENV","CMV retinitis":"ENV","Cystoisosporiasis":"EUK","Microsporidiosis":"EUK","Nocardiosis":"ICB","Bacillary angiomatosis":"ICB","Mycobacterium abscessus infection":"ICB",\n};',
+  },
+  {
+    queue: 'Q38',
+    name: 'chemotherapy deals the hospital pack’s fungi and Pseudomonas a second time',
+    find: '"opportunists":["Aspergillosis","Candida"]}',
+    replace:
+      '"opportunists":["Aspergillosis","Candida","Fusariosis","Candida auris infection","Pseudomonas pneumonia"]}',
+  },
+  {
+    queue: 'Q38',
+    name: 'advanced HIV deals the hospital pack’s AIDS-defining infections a second time',
+    find: '"Cytomegalovirus","Tuberculosis"]},"transplant"',
+    replace:
+      '"Cytomegalovirus","Tuberculosis","Talaromycosis","Mycobacterium avium complex","Progressive multifocal leukoencephalopathy","Kaposi sarcoma","CMV retinitis","Cystoisosporiasis","Microsporidiosis","Bacillary angiomatosis"]},"transplant"',
+  },
+  {
+    queue: 'Q38',
+    name: 'transplant medicines deal BK virus, Nocardia and JC virus a second time',
+    find: '"opportunists":["Cytomegalovirus","Aspergillosis"]}',
+    replace:
+      '"opportunists":["Cytomegalovirus","Aspergillosis","BK virus nephropathy","Nocardiosis","Progressive multifocal leukoencephalopathy"]}',
   },
 ];

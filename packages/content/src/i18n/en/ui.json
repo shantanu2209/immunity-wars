@@ -640,7 +640,7 @@
   "lobby.title": "Your room",
   "lobby.codeLead": "Share this code with the people you are playing with.",
   "lobby.share": "Share the code",
-  "lobby.shareText": "Join my Immunity Wars game. The room code is {code}.",
+  "lobby.shareText": "Join my game of The Immunity Wars. The room code is {code}.",
   "lobby.copy": "Copy the code",
   "lobby.copied": "Copied",
   "lobby.connectionLost": "The connection to the game was lost.",

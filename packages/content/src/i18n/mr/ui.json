@@ -640,7 +640,7 @@
   "lobby.title": "तुमची खोली",
   "lobby.codeLead": "तुमच्यासोबत खेळणाऱ्या लोकांना हा कोड शेअर करा.",
   "lobby.share": "कोड शेअर करा",
-  "lobby.shareText": "माझ्या Immunity Wars खेळात सामील व्हा. खोलीचा कोड {code} आहे.",
+  "lobby.shareText": "माझ्या The Immunity Wars खेळात सामील व्हा. खोलीचा कोड {code} आहे.",
   "lobby.copy": "कोड कॉपी करा",
   "lobby.copied": "कॉपी झाला",
   "lobby.connectionLost": "खेळाशी जोडणी तुटली.",

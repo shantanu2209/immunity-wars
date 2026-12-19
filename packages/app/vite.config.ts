@@ -150,7 +150,7 @@ function webWorker(): ReturnType<typeof VitePWA> {
     includeAssets: [...CLAY_ON_THE_BOARD, 'fonts/**/*', 'icons/*.png'],
     manifest: {
       name: 'The Immunity Wars',
-      short_name: 'Immunity Wars',
+      short_name: 'The Immunity Wars',
       description: 'A cooperative immunology game, designed by Kartik Chaudhary',
       display: 'standalone',
       // The kit's table (COLOUR.table), since stage L5: an installed app opens on the ground

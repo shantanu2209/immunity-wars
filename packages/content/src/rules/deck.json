@@ -1116,6 +1116,156 @@
       "dz": "Taï Forest virus disease",
       "type": "virus",
       "lane": "contact"
+    },
+    {
+      "dz": "Chancroid",
+      "type": "bacteria",
+      "lane": "contact"
+    },
+    {
+      "dz": "Lymphogranuloma venereum",
+      "type": "bacteria",
+      "lane": "contact"
+    },
+    {
+      "dz": "Donovanosis",
+      "type": "bacteria",
+      "lane": "contact"
+    },
+    {
+      "dz": "Mycoplasma genitalium infection",
+      "type": "bacteria",
+      "lane": "contact"
+    },
+    {
+      "dz": "Bacterial vaginosis",
+      "type": "bacteria",
+      "lane": "contact"
+    },
+    {
+      "dz": "Genital thrush",
+      "type": "fungus",
+      "lane": "contact"
+    },
+    {
+      "dz": "Genital warts",
+      "type": "virus",
+      "lane": "contact"
+    },
+    {
+      "dz": "Pubic lice",
+      "type": "parasite",
+      "lane": "contact"
+    },
+    {
+      "dz": "HTLV-1 infection",
+      "type": "hidden",
+      "lane": "contact"
+    },
+    {
+      "dz": "Urogenital schistosomiasis",
+      "type": "worm",
+      "lane": "wound"
+    },
+    {
+      "dz": "Urinary infection (Staph saprophyticus)",
+      "type": "bacteria",
+      "lane": "contact"
+    },
+    {
+      "dz": "Urinary infection (Proteus)",
+      "type": "bacteria",
+      "lane": "gut"
+    },
+    {
+      "dz": "Genitourinary tuberculosis",
+      "type": "bacteria",
+      "lane": "nose"
+    },
+    {
+      "dz": "Puerperal fever",
+      "type": "bacteria",
+      "lane": "wound"
+    },
+    {
+      "dz": "Haemorrhagic cystitis (adenovirus)",
+      "type": "virus",
+      "lane": "nose"
+    },
+    {
+      "dz": "Pseudomonas pneumonia",
+      "type": "bacteria",
+      "lane": "nose"
+    },
+    {
+      "dz": "Acinetobacter infection",
+      "type": "bacteria",
+      "lane": "wound"
+    },
+    {
+      "dz": "Candida auris infection",
+      "type": "fungus",
+      "lane": "contact"
+    },
+    {
+      "dz": "Fusariosis",
+      "type": "fungus",
+      "lane": "wound"
+    },
+    {
+      "dz": "Talaromycosis",
+      "type": "fungus",
+      "lane": "nose"
+    },
+    {
+      "dz": "Mycobacterium avium complex",
+      "type": "bacteria",
+      "lane": "gut"
+    },
+    {
+      "dz": "Progressive multifocal leukoencephalopathy",
+      "type": "hidden",
+      "lane": "gut"
+    },
+    {
+      "dz": "BK virus nephropathy",
+      "type": "hidden",
+      "lane": "nose"
+    },
+    {
+      "dz": "Kaposi sarcoma",
+      "type": "hidden",
+      "lane": "contact"
+    },
+    {
+      "dz": "CMV retinitis",
+      "type": "hidden",
+      "lane": "blood"
+    },
+    {
+      "dz": "Cystoisosporiasis",
+      "type": "hidden",
+      "lane": "gut"
+    },
+    {
+      "dz": "Microsporidiosis",
+      "type": "hidden",
+      "lane": "gut"
+    },
+    {
+      "dz": "Nocardiosis",
+      "type": "bacteria",
+      "lane": "nose"
+    },
+    {
+      "dz": "Bacillary angiomatosis",
+      "type": "bacteria",
+      "lane": "wound"
+    },
+    {
+      "dz": "Mycobacterium abscessus infection",
+      "type": "bacteria",
+      "lane": "wound"
     }
   ]
 }

@@ -98,7 +98,13 @@
         "name": "Chemotherapy",
         "tell": "Few neutrophils: the Neutrophil takes twice as long to come back.",
         "neutrophilWait": 2,
-        "opportunists": ["Aspergillosis", "Candida"]
+        "opportunists": [
+          "Aspergillosis",
+          "Candida",
+          "Fusariosis",
+          "Candida auris infection",
+          "Pseudomonas pneumonia"
+        ]
       },
       "hiv": {
         "name": "Advanced HIV",
@@ -110,7 +116,15 @@
           "Cryptococcus",
           "Toxoplasmosis",
           "Cytomegalovirus",
-          "Tuberculosis"
+          "Tuberculosis",
+          "Talaromycosis",
+          "Mycobacterium avium complex",
+          "Progressive multifocal leukoencephalopathy",
+          "Kaposi sarcoma",
+          "CMV retinitis",
+          "Cystoisosporiasis",
+          "Microsporidiosis",
+          "Bacillary angiomatosis"
         ]
       },
       "transplant": {
@@ -118,7 +132,13 @@
         "tell": "They stop the body rejecting a new organ: each Produce makes one fewer antibody, and no memory can form.",
         "produceLess": 1,
         "noMemory": true,
-        "opportunists": ["Cytomegalovirus", "Aspergillosis"]
+        "opportunists": [
+          "Cytomegalovirus",
+          "Aspergillosis",
+          "BK virus nephropathy",
+          "Nocardiosis",
+          "Progressive multifocal leukoencephalopathy"
+        ]
       },
       "noSpleen": {
         "name": "No working spleen",

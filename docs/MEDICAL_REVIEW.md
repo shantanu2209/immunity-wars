@@ -6,9 +6,9 @@ and verdicts belong in [`MEDICAL_REVIEW_GUIDE.md`](MEDICAL_REVIEW_GUIDE.md)**, w
 by hand and which the generator never touches. What a reviewer receives is the .docx built from
 this same data.
 
-Generated 2026-12-18 from `packages/content/src` — pack `immunity-wars-core`, content `1.6.0`, rules `4.3.0`.
+Generated 2026-12-19 from `packages/content/src` — pack `immunity-wars-core`, content `1.6.0`, rules `4.3.0`.
 
-**1604 claims.** Game mechanics are deliberately excluded: how a disease behaves on
+**1791 claims.** Game mechanics are deliberately excluded: how a disease behaves on
 the board, how many hits it takes, its antigen class, its entry route and the four stat bars are
 design decisions rather than medical claims, and are not here to be reviewed. **One exception:**
 each card's "Can infect" line is included, labelled as a game simplification, so that a case
@@ -2636,6 +2636,343 @@ Every word of text the app shows on a disease card. **The two fields to check fi
 | `DISEASE/Taï Forest virus disease/Treat` | Treat | Hospital care; she survived. |
 | `DISEASE/Taï Forest virus disease/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Liver. |
 
+### Chancroid
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Chancroid/Discovered` | Discovered | Its bacterium, Haemophilus ducreyi, was found by Augusto Ducrey in Naples in 1889. |
+| `DISEASE/Chancroid/Causes` | Causes | Painful sores on the genitals, and painful swollen glands in the groin. |
+| `DISEASE/Chancroid/Found` | Found | Once common in Africa and Asia, now rare; passed on during sex. |
+| `DISEASE/Chancroid/Prevent` | Prevent | Condoms, and treating partners at the same time. |
+| `DISEASE/Chancroid/Treat` | Treat | A single dose of the antibiotic azithromycin. |
+| `DISEASE/Chancroid/Fact` | Card fact | Open sores make it much easier to catch HIV. |
+| `DISEASE/Chancroid/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Urinary and reproductive tract. |
+
+### Lymphogranuloma venereum
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Lymphogranuloma venereum/Discovered` | Discovered | Caused by its own strains of Chlamydia trachomatis, which live inside cells; described in 1913. |
+| `DISEASE/Lymphogranuloma venereum/Causes` | Causes | A small painless sore, then large painful glands in the groin that can burst. |
+| `DISEASE/Lymphogranuloma venereum/Found` | Found | Tropical countries, and outbreaks in cities worldwide; passed on during sex. |
+| `DISEASE/Lymphogranuloma venereum/Prevent` | Prevent | Condoms, and testing and treating partners. |
+| `DISEASE/Lymphogranuloma venereum/Treat` | Treat | Three weeks of the antibiotic doxycycline. |
+| `DISEASE/Lymphogranuloma venereum/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Urinary and reproductive tract. |
+
+### Donovanosis
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Donovanosis/Discovered` | Discovered | Named after Charles Donovan, who saw the bacteria inside white blood cells in Madras in 1905. |
+| `DISEASE/Donovanosis/Causes` | Causes | Beefy red sores on the genitals that grow slowly and bleed easily, without pain. |
+| `DISEASE/Donovanosis/Found` | Found | Once common in parts of India, Papua New Guinea, southern Africa and Brazil; now rare. Passed on during sex. |
+| `DISEASE/Donovanosis/Prevent` | Prevent | Condoms, and treating partners. |
+| `DISEASE/Donovanosis/Treat` | Treat | The antibiotic azithromycin, until the sores have healed. |
+| `DISEASE/Donovanosis/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Urinary and reproductive tract, Skin. |
+
+### Mycoplasma genitalium infection
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Mycoplasma genitalium infection/Discovered` | Discovered | Found in 1981; one of the smallest bacteria known, with no cell wall. |
+| `DISEASE/Mycoplasma genitalium infection/Causes` | Causes | Often no signs; it can cause a burning feeling when passing urine, and swelling inside the pelvis. |
+| `DISEASE/Mycoplasma genitalium infection/Found` | Found | Everywhere; passed on during sex. |
+| `DISEASE/Mycoplasma genitalium infection/Prevent` | Prevent | Condoms. |
+| `DISEASE/Mycoplasma genitalium infection/Treat` | Treat | Antibiotics chosen with care, because it has learned to resist many of them. |
+| `DISEASE/Mycoplasma genitalium infection/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Urinary and reproductive tract. |
+
+### Bacterial vaginosis
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Bacterial vaginosis/Discovered` | Discovered | Described by Herman Gardner and Charles Dukes in 1955. |
+| `DISEASE/Bacterial vaginosis/Causes` | Causes | A thin discharge with a fishy smell. The helpful bacteria of the vagina are crowded out by others. |
+| `DISEASE/Bacterial vaginosis/Found` | Found | Everywhere; very common. It is linked to sex but is not caught in the usual way. |
+| `DISEASE/Bacterial vaginosis/Prevent` | Prevent | Avoid douching, which washes away the helpful bacteria. |
+| `DISEASE/Bacterial vaginosis/Treat` | Treat | The antibiotic metronidazole, though it often comes back. |
+| `DISEASE/Bacterial vaginosis/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Urinary and reproductive tract. |
+
+### Genital thrush
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Genital thrush/Discovered` | Discovered | Caused by the yeast Candida, which lives harmlessly on most people until it grows too much. |
+| `DISEASE/Genital thrush/Causes` | Causes | Itching, soreness and a thick white discharge. |
+| `DISEASE/Genital thrush/Found` | Found | Everywhere; more common after antibiotics, in pregnancy and with diabetes. |
+| `DISEASE/Genital thrush/Prevent` | Prevent | Loose cotton underwear, and taking antibiotics only when they are needed. |
+| `DISEASE/Genital thrush/Treat` | Treat | Antifungal cream or a tablet of fluconazole. |
+| `DISEASE/Genital thrush/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Urinary and reproductive tract. |
+
+### Genital warts
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Genital warts/Discovered` | Discovered | Caused mostly by papillomavirus types 6 and 11, not the types that cause cancer. |
+| `DISEASE/Genital warts/Causes` | Causes | Small, painless lumps on or around the genitals. |
+| `DISEASE/Genital warts/Found` | Found | Everywhere; spread by skin to skin contact during sex. |
+| `DISEASE/Genital warts/Prevent` | Prevent | HPV vaccines that include these types, as India's Cervavac does. |
+| `DISEASE/Genital warts/Treat` | Treat | Creams, freezing, or removal by a doctor; they can come back. |
+| `DISEASE/Genital warts/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Urinary and reproductive tract, Skin. |
+
+### Pubic lice
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Pubic lice/Discovered` | Discovered | Tiny crab-shaped insects that cling to coarse body hair. |
+| `DISEASE/Pubic lice/Causes` | Causes | Itching in the groin, and lice or their eggs seen on the hairs. |
+| `DISEASE/Pubic lice/Found` | Found | Everywhere; spread by close body contact, sometimes by shared bedding or towels. |
+| `DISEASE/Pubic lice/Prevent` | Prevent | Avoid close contact until both partners are treated; wash bedding hot. |
+| `DISEASE/Pubic lice/Treat` | Treat | A lotion that kills lice, used again a week later. |
+| `DISEASE/Pubic lice/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Skin. |
+
+### HTLV-1 infection
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/HTLV-1 infection/Discovered` | Discovered | The first human retrovirus to be found, in 1980 by Robert Gallo's team; Japanese scientists linked it to a leukaemia. |
+| `DISEASE/HTLV-1 infection/Causes` | Causes | Most people never fall ill. A few get a leukaemia, or a slow stiffening and weakness of the legs, decades later. |
+| `DISEASE/HTLV-1 infection/Found` | Found | Japan, the Caribbean, South America, West Africa, Iran and Aboriginal Australia; passed by sex, by blood and from mother to baby through breast milk. |
+| `DISEASE/HTLV-1 infection/Prevent` | Prevent | Condoms, screened blood, and avoiding breastfeeding where a mother has it. |
+| `DISEASE/HTLV-1 infection/Treat` | Treat | No medicine clears it; doctors treat the illnesses it causes. |
+| `DISEASE/HTLV-1 infection/Fact` | Card fact | It hides inside the very T-cells that should fight it, as HIV does. |
+| `DISEASE/HTLV-1 infection/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Bone Marrow, Brain. |
+
+### Urogenital schistosomiasis
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Urogenital schistosomiasis/Discovered` | Discovered | Theodor Bilharz found its worm, Schistosoma haematobium, in Cairo in 1851. |
+| `DISEASE/Urogenital schistosomiasis/Causes` | Causes | Blood in the urine. Over years it scars the bladder and kidneys, and can lead to bladder cancer. |
+| `DISEASE/Urogenital schistosomiasis/Found` | Found | Africa and the Middle East; its larvae burrow through the skin of people wading in fresh water where certain snails live. |
+| `DISEASE/Urogenital schistosomiasis/Prevent` | Prevent | Toilets that keep urine and faeces out of rivers and lakes, and safe water to wash in. |
+| `DISEASE/Urogenital schistosomiasis/Treat` | Treat | The worm-killing medicine praziquantel. |
+| `DISEASE/Urogenital schistosomiasis/Fact` | Card fact | Scars it leaves in women's genitals may make it easier to catch HIV. |
+| `DISEASE/Urogenital schistosomiasis/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Urinary and reproductive tract, Kidneys. |
+
+### Urinary infection (Staph saprophyticus)
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Urinary infection (Staph saprophyticus)/Discovered` | Discovered | A staphylococcus that lives on the skin and in the gut; after E. coli it is a common cause of bladder infections in young women. |
+| `DISEASE/Urinary infection (Staph saprophyticus)/Causes` | Causes | Burning when passing urine, and needing to go often. |
+| `DISEASE/Urinary infection (Staph saprophyticus)/Found` | Found | Everywhere; often after sex, which can push skin bacteria up the urethra. |
+| `DISEASE/Urinary infection (Staph saprophyticus)/Prevent` | Prevent | Passing urine soon after sex, and drinking plenty of water. |
+| `DISEASE/Urinary infection (Staph saprophyticus)/Treat` | Treat | A short course of antibiotics. |
+| `DISEASE/Urinary infection (Staph saprophyticus)/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Urinary and reproductive tract. |
+
+### Urinary infection (Proteus)
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Urinary infection (Proteus)/Discovered` | Discovered | Named in 1885 after Proteus, a Greek sea god who kept changing shape, because the bacteria change shape too. |
+| `DISEASE/Urinary infection (Proteus)/Causes` | Causes | A bladder or kidney infection. It makes the urine alkaline, so hard stones grow in the kidneys. |
+| `DISEASE/Urinary infection (Proteus)/Found` | Found | Everywhere; from the gut, most often in people with a urine catheter. |
+| `DISEASE/Urinary infection (Proteus)/Prevent` | Prevent | Taking out a catheter as soon as it is no longer needed. |
+| `DISEASE/Urinary infection (Proteus)/Treat` | Treat | Antibiotics, and removing any stones it has made. |
+| `DISEASE/Urinary infection (Proteus)/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Urinary and reproductive tract, Kidneys. |
+
+### Genitourinary tuberculosis
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Genitourinary tuberculosis/Discovered` | Discovered | Tuberculosis that travels in the blood from the lungs to the kidneys and the reproductive organs. |
+| `DISEASE/Genitourinary tuberculosis/Causes` | Causes | Pain and blood in the urine, or no signs at all; in women it can scar the tubes and cause infertility. |
+| `DISEASE/Genitourinary tuberculosis/Found` | Found | Wherever tuberculosis is common, India among them; it shows years after the germ was breathed in. |
+| `DISEASE/Genitourinary tuberculosis/Prevent` | Prevent | Finding and treating tuberculosis early, and the BCG vaccine for babies. |
+| `DISEASE/Genitourinary tuberculosis/Treat` | Treat | Six months or more of tuberculosis medicines, free in India. |
+| `DISEASE/Genitourinary tuberculosis/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Urinary and reproductive tract, Kidneys. |
+
+### Puerperal fever
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Puerperal fever/Discovered` | Discovered | In 1847 Ignaz Semmelweis showed that doctors' unwashed hands were carrying it to mothers in Vienna. |
+| `DISEASE/Puerperal fever/Causes` | Causes | A fever after childbirth, as bacteria, often Streptococcus pyogenes, infect the womb and enter the blood. |
+| `DISEASE/Puerperal fever/Found` | Found | Anywhere a birth is not clean; it once killed many mothers in hospitals. |
+| `DISEASE/Puerperal fever/Prevent` | Prevent | Washing hands, clean birth, and clean instruments. |
+| `DISEASE/Puerperal fever/Treat` | Treat | Antibiotics, in hospital. |
+| `DISEASE/Puerperal fever/Fact` | Card fact | Semmelweis was mocked in his lifetime; handwashing is now a pillar of medicine. |
+| `DISEASE/Puerperal fever/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Urinary and reproductive tract. |
+
+### Haemorrhagic cystitis (adenovirus)
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Haemorrhagic cystitis (adenovirus)/Discovered` | Discovered | Adenoviruses, found in 1953, are best known for colds; some types infect the bladder. |
+| `DISEASE/Haemorrhagic cystitis (adenovirus)/Causes` | Causes | Blood in the urine and pain passing it, mostly in boys, and in people after a transplant. |
+| `DISEASE/Haemorrhagic cystitis (adenovirus)/Found` | Found | Everywhere; spread by coughs, hands and faeces. |
+| `DISEASE/Haemorrhagic cystitis (adenovirus)/Prevent` | Prevent | Washing hands. |
+| `DISEASE/Haemorrhagic cystitis (adenovirus)/Treat` | Treat | It usually clears by itself in a week or two; the antiviral cidofovir in transplant patients. |
+| `DISEASE/Haemorrhagic cystitis (adenovirus)/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Urinary and reproductive tract. |
+
+### Pseudomonas pneumonia
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Pseudomonas pneumonia/Discovered` | Discovered | Pseudomonas aeruginosa was named in 1882 for the blue-green colour it gives pus. |
+| `DISEASE/Pseudomonas pneumonia/Causes` | Causes | A severe pneumonia, most often in people on a breathing machine in intensive care. |
+| `DISEASE/Pseudomonas pneumonia/Found` | Found | Hospitals everywhere; it lives in sinks, taps and damp equipment. |
+| `DISEASE/Pseudomonas pneumonia/Prevent` | Prevent | Clean equipment and hands, and taking people off breathing machines as soon as possible. |
+| `DISEASE/Pseudomonas pneumonia/Treat` | Treat | Antibiotics chosen with care, because it resists many of them. |
+| `DISEASE/Pseudomonas pneumonia/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Lungs. |
+
+### Acinetobacter infection
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Acinetobacter infection/Discovered` | Discovered | Acinetobacter baumannii infected so many soldiers wounded in Iraq that it was nicknamed Iraqibacter. |
+| `DISEASE/Acinetobacter infection/Causes` | Causes | Infections of wounds, the lungs and the blood, mostly in intensive care. |
+| `DISEASE/Acinetobacter infection/Found` | Found | Hospitals everywhere; it survives for weeks on dry surfaces. |
+| `DISEASE/Acinetobacter infection/Prevent` | Prevent | Cleaning hands, beds and equipment, and using antibiotics only when needed. |
+| `DISEASE/Acinetobacter infection/Treat` | Treat | Antibiotics, though some strains resist almost all of them. |
+| `DISEASE/Acinetobacter infection/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Lungs, Skin. |
+
+### Candida auris infection
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Candida auris infection/Discovered` | Discovered | Found in 2009 in the ear of a patient in Japan; it then appeared on several continents at once. |
+| `DISEASE/Candida auris infection/Causes` | Causes | Infections of the blood and of wounds, in people who are already very ill. |
+| `DISEASE/Candida auris infection/Found` | Found | Hospitals and care homes worldwide, India among them; it spreads on skin, hands and surfaces. |
+| `DISEASE/Candida auris infection/Prevent` | Prevent | Careful cleaning, and keeping patients who carry it apart. |
+| `DISEASE/Candida auris infection/Treat` | Treat | Antifungal medicines, though many strains resist them. |
+| `DISEASE/Candida auris infection/Fact` | Card fact | Unlike most yeasts, it spreads easily from patient to patient. |
+| `DISEASE/Candida auris infection/CanInfect` | Can infect (game simplification) | In the game, this disease can damage any organ. |
+
+### Fusariosis
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Fusariosis/Discovered` | Discovered | Fusarium moulds live in soil and on plants, and usually infect crops, not people. |
+| `DISEASE/Fusariosis/Causes` | Causes | In a body with very few neutrophils, painful dark skin spots and pneumonia, with the mould in the blood. |
+| `DISEASE/Fusariosis/Found` | Found | Everywhere; from breathing in spores or through broken skin. |
+| `DISEASE/Fusariosis/Prevent` | Prevent | Clean air and water for patients during cancer treatment. |
+| `DISEASE/Fusariosis/Treat` | Treat | Antifungal medicines such as voriconazole, and the return of the neutrophils. |
+| `DISEASE/Fusariosis/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Skin, Lungs. |
+
+### Talaromycosis
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Talaromycosis/Discovered` | Discovered | Its fungus was found in 1956 in bamboo rats in Vietnam. |
+| `DISEASE/Talaromycosis/Causes` | Causes | Fever, weight loss, a cough and skin bumps with a dip in the middle, in people with advanced HIV. |
+| `DISEASE/Talaromycosis/Found` | Found | Southeast Asia, southern China and northeast India, Manipur among them; from breathing in its spores. |
+| `DISEASE/Talaromycosis/Prevent` | Prevent | Treating HIV early, so the body stays strong. |
+| `DISEASE/Talaromycosis/Treat` | Treat | The antifungal amphotericin B, then itraconazole. |
+| `DISEASE/Talaromycosis/Fact` | Card fact | The fungus hides and grows inside macrophages. |
+| `DISEASE/Talaromycosis/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Lungs, Skin, Liver. |
+
+### Mycobacterium avium complex
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Mycobacterium avium complex/Discovered` | Discovered | Cousins of the tuberculosis bacterium, found in soil and water; first seen in birds. |
+| `DISEASE/Mycobacterium avium complex/Causes` | Causes | In advanced HIV, fever, sweats, weight loss and diarrhoea, as the bacteria spread through the body. |
+| `DISEASE/Mycobacterium avium complex/Found` | Found | Everywhere; swallowed or breathed in from water and soil. |
+| `DISEASE/Mycobacterium avium complex/Prevent` | Prevent | Treating HIV early; preventive antibiotics when the helper T-cell count is very low. |
+| `DISEASE/Mycobacterium avium complex/Treat` | Treat | Several antibiotics together, for months. |
+| `DISEASE/Mycobacterium avium complex/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Bone Marrow, Liver, Lungs. |
+
+### Progressive multifocal leukoencephalopathy
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Progressive multifocal leukoencephalopathy/Discovered` | Discovered | Caused by the JC virus, named in 1971 after the initials of the patient it was found in. |
+| `DISEASE/Progressive multifocal leukoencephalopathy/Causes` | Causes | Weakness, clumsiness and trouble with speech or sight, as the virus destroys the brain's white matter. |
+| `DISEASE/Progressive multifocal leukoencephalopathy/Found` | Found | Most people carry the JC virus quietly from childhood; it attacks only a body whose defences are very weak. |
+| `DISEASE/Progressive multifocal leukoencephalopathy/Prevent` | Prevent | Keeping the immune system strong: treating HIV, and care with medicines that weaken it. |
+| `DISEASE/Progressive multifocal leukoencephalopathy/Treat` | Treat | No medicine kills the virus; the body recovers only if its defences come back. |
+| `DISEASE/Progressive multifocal leukoencephalopathy/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Brain. |
+
+### BK virus nephropathy
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/BK virus nephropathy/Discovered` | Discovered | The BK virus was found in 1971 in the urine of a kidney transplant patient, and named after his initials. |
+| `DISEASE/BK virus nephropathy/Causes` | Causes | Damage to a transplanted kidney, sometimes enough to lose it, and blood in the urine. |
+| `DISEASE/BK virus nephropathy/Found` | Found | Most people catch it quietly as children; it wakes up when transplant medicines weaken the body. |
+| `DISEASE/BK virus nephropathy/Prevent` | Prevent | Regular urine and blood tests after a kidney transplant. |
+| `DISEASE/BK virus nephropathy/Treat` | Treat | Lowering the transplant medicines so the body can fight it. |
+| `DISEASE/BK virus nephropathy/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Kidneys, Urinary and reproductive tract. |
+
+### Kaposi sarcoma
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Kaposi sarcoma/Discovered` | Discovered | Moritz Kaposi described it in 1872; its herpesvirus was found in 1994. |
+| `DISEASE/Kaposi sarcoma/Causes` | Causes | Purple patches on the skin and in the mouth, gut and lungs: a cancer of the cells that line blood vessels. |
+| `DISEASE/Kaposi sarcoma/Found` | Found | Its virus is spread mostly in saliva; it causes the cancer mainly in advanced HIV, and in parts of Africa. |
+| `DISEASE/Kaposi sarcoma/Prevent` | Prevent | Treating HIV early. |
+| `DISEASE/Kaposi sarcoma/Treat` | Treat | Treating HIV, which often makes it shrink, and cancer medicines. |
+| `DISEASE/Kaposi sarcoma/Fact` | Card fact | It was one of the first signs, in 1981, that a new disease, AIDS, had appeared. |
+| `DISEASE/Kaposi sarcoma/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Skin, Gut, Lungs. |
+
+### CMV retinitis
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/CMV retinitis/Discovered` | Discovered | Cytomegalovirus, which most people carry quietly, waking up in the eye of a weakened body. |
+| `DISEASE/CMV retinitis/Causes` | Causes | Floaters, flashes and blurred patches, then blindness if it is not treated. |
+| `DISEASE/CMV retinitis/Found` | Found | In people with advanced HIV or after a transplant. |
+| `DISEASE/CMV retinitis/Prevent` | Prevent | Treating HIV early, and eye checks when the helper T-cell count is low. |
+| `DISEASE/CMV retinitis/Treat` | Treat | Antiviral medicines such as ganciclovir. |
+| `DISEASE/CMV retinitis/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Eyes. |
+
+### Cystoisosporiasis
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Cystoisosporiasis/Discovered` | Discovered | Its parasite, Cystoisospora belli, lives and multiplies inside the cells lining the gut. |
+| `DISEASE/Cystoisosporiasis/Causes` | Causes | Watery diarrhoea that goes on for weeks in people with advanced HIV. |
+| `DISEASE/Cystoisosporiasis/Found` | Found | Warm countries, India among them; from food or water soiled by faeces. |
+| `DISEASE/Cystoisosporiasis/Prevent` | Prevent | Clean water and food, and treating HIV. |
+| `DISEASE/Cystoisosporiasis/Treat` | Treat | The antibiotic co-trimoxazole. |
+| `DISEASE/Cystoisosporiasis/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Gut. |
+
+### Microsporidiosis
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Microsporidiosis/Discovered` | Discovered | Microsporidia are tiny relatives of fungi that live inside other cells; first seen in silkworms in the 1850s. |
+| `DISEASE/Microsporidiosis/Causes` | Causes | Long-lasting diarrhoea, and sometimes sore eyes, in people with advanced HIV. |
+| `DISEASE/Microsporidiosis/Found` | Found | Everywhere; from food and water soiled by faeces. |
+| `DISEASE/Microsporidiosis/Prevent` | Prevent | Clean water, and treating HIV. |
+| `DISEASE/Microsporidiosis/Treat` | Treat | Albendazole for some kinds, and treating HIV. |
+| `DISEASE/Microsporidiosis/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Gut, Eyes. |
+
+### Nocardiosis
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Nocardiosis/Discovered` | Discovered | Edmond Nocard found Nocardia in cattle in 1888; it lives in soil. |
+| `DISEASE/Nocardiosis/Causes` | Causes | A slow pneumonia, and abscesses that can spread to the brain, in people on transplant medicines or steroids. |
+| `DISEASE/Nocardiosis/Found` | Found | Everywhere; from breathing in soil dust. |
+| `DISEASE/Nocardiosis/Prevent` | Prevent | Preventive antibiotics for some transplant patients. |
+| `DISEASE/Nocardiosis/Treat` | Treat | Months of the antibiotic co-trimoxazole. |
+| `DISEASE/Nocardiosis/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Lungs, Brain. |
+
+### Bacillary angiomatosis
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Bacillary angiomatosis/Discovered` | Discovered | Caused by Bartonella, the same bacteria as cat-scratch disease; recognised in the 1980s in people with AIDS. |
+| `DISEASE/Bacillary angiomatosis/Causes` | Causes | Red or purple lumps on the skin, made of tangles of new blood vessels, and sometimes in the liver. |
+| `DISEASE/Bacillary angiomatosis/Found` | Found | Wherever there are cats and their fleas; it harms mostly people with advanced HIV. |
+| `DISEASE/Bacillary angiomatosis/Prevent` | Prevent | Treating HIV, and flea control for cats. |
+| `DISEASE/Bacillary angiomatosis/Treat` | Treat | Weeks of antibiotics such as doxycycline. |
+| `DISEASE/Bacillary angiomatosis/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Skin, Liver. |
+
+### Mycobacterium abscessus infection
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Mycobacterium abscessus infection/Discovered` | Discovered | A fast-growing cousin of the tuberculosis bacterium, found in water and soil. |
+| `DISEASE/Mycobacterium abscessus infection/Causes` | Causes | Lung infections in people with damaged lungs, and skin infections after surgery or injections. |
+| `DISEASE/Mycobacterium abscessus infection/Found` | Found | Everywhere; from water, including hospital water. |
+| `DISEASE/Mycobacterium abscessus infection/Prevent` | Prevent | Sterile instruments, and using sterile water in procedures. |
+| `DISEASE/Mycobacterium abscessus infection/Treat` | Treat | Several antibiotics together for many months; it resists most of them. |
+| `DISEASE/Mycobacterium abscessus infection/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Skin, Lungs. |
+
 ## Part 2 — The pathogen types
 
 What the app tells a player about each kind of invader, and how it is beaten. These sentences name our playing pieces (Monocyte, Killer T-Cell) but they are making a claim about immunology, not about the rules.
@@ -3216,4 +3553,4 @@ Sentences from How to play that explain immunology in general rather than descri
 
 ---
 
-*1604 claims: 1456 diseases, 25 types, 70 cells, 6 classes, 12 organs, 16 events, 15 why, 4 elsewhere.*
+*1791 claims: 1643 diseases, 25 types, 70 cells, 6 classes, 12 organs, 16 events, 15 why, 4 elsewhere.*

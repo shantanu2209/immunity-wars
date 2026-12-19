@@ -110,7 +110,8 @@ codebase and Capacitor stay; the engine, content, protocol, room and relay are n
 **The Android shell is started, before Gate 2, by ruling** (2 October; plan §26, brief v2.2):
 `packages/android` is Capacitor round the app's own build made for it (`vite build --mode android`:
 no service worker, no developer's page but the measuring page); id
-`com.kartikchaudhary.immunitywars`, name "Immunity Wars", no Android backup, all ruled. His review
+`com.kartikchaudhary.immunitywars`, name "Immunity Wars" (*"The Immunity Wars"* from 19 December
+2026, by ruling; plan §73), no Android backup, all ruled. His review
 and his visual approval may be done on the Android app. **The public release was made before
 Gate 2, by ruling** (20 October 2026; plan §31, brief v2.3): the game is on Google Play, version
 0.9, in every country Play offers. **Gate 2 was given on 25 November 2026** (brief v2.5, plan §37):
