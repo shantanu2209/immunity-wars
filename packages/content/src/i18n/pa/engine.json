@@ -228,5 +228,12 @@
   "spread.virusEsHidInsideACell": "{n} ਵਾਇਰਸ <b>ਸੈੱਲ ਦੇ ਅੰਦਰ ਲੁਕ ਗਏ</b>: ਐਂਟੀਬਾਡੀਆਂ ਹੁਣ ਇਹਨਾਂ ਨੂੰ ਛੋਹ ਨਹੀਂ ਸਕਦੀਆਂ। ਕਿੱਲਰ ਟੀ-ਸੈੱਲ (ਕਦੇ ਨਹੀਂ ਖੁੰਝਦਾ) ਜਾਂ NK ਸੈੱਲ (ਪਾਸੇ ਤੇ 3 ਜਾਂ ਵੱਧ) ਨੂੰ ਲਾਗ ਵਾਲਾ ਸੈੱਲ ਮਾਰਨਾ ਪਵੇਗਾ।",
   "spread.wormsFeed": "ਕੀੜੇ ਖਾਂਦੇ ਹਨ",
   "spread.wormsLodgeInTheTissue": "ਕੀੜੇ ਟਿਸ਼ੂ ਵਿੱਚ ਟਿਕ ਜਾਂਦੇ ਹਨ",
-  "view.nothingToUndo": "ਵਾਪਸ ਲੈਣ ਲਈ ਕੁਝ ਨਹੀਂ।"
+  "view.nothingToUndo": "ਵਾਪਸ ਲੈਣ ਲਈ ਕੁਝ ਨਹੀਂ।",
+  "spread.carriersPassOnGerms": "ਵਾਹਕ ਕੀਟਾਣੂ ਅੱਗੇ ਦਿੰਦੇ ਹਨ",
+  "spread.carriersSettleOnTheSkin": "ਵਾਹਕ ਚਮੜੀ ਉੱਤੇ ਵੱਸ ਜਾਂਦੇ ਹਨ",
+  "spread.germsSpreadFromAnOrgan": "ਇੱਕ ਅੰਗ ਤੋਂ ਕੀਟਾਣੂ ਫੈਲਦੇ ਹਨ",
+  "spread.passedOnWithABite": "<b>{disease}</b> ਨੇ ਡੰਗ ਨਾਲ <b>{dz}</b> ਅੱਗੇ ਦਿੱਤਾ।",
+  "spread.settledInTheLeftUncoatedIt": "<b>{disease}</b> {name} ਵਿੱਚ ਵੱਸ ਗਿਆ। ਬਿਨਾਂ ਲਪੇਟੇ ਛੱਡਿਆ ਤਾਂ ਇਹ {name2} ਤੱਕ ਫੈਲ ਜਾਵੇਗਾ।",
+  "spread.settledOnThe": "<b>{disease}</b> {name} ਉੱਤੇ ਵੱਸ ਗਿਆ।",
+  "spread.spreadFromTheToThe": "<b>{disease}</b> {name} ਤੋਂ <b>{name2}</b> ਤੱਕ ਫੈਲ ਗਿਆ।"
 }

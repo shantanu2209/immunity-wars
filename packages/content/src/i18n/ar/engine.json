@@ -228,5 +228,12 @@
   "spread.virusEsHidInsideACell": "<b>اختبأ</b> {n} من الفيروسات <b>داخل خلية</b>: لم تعد الأجسام المضادة تستطيع لمسها. يجب أن تقتل الخلية التائية القاتلة (لا تخطئ أبدًا) أو خلية NK (نرد 3 أو أكثر) الخلية المصابة.",
   "spread.wormsFeed": "الديدان تتغذى",
   "spread.wormsLodgeInTheTissue": "الديدان تستقر في النسيج",
-  "view.nothingToUndo": "لا شيء للتراجع عنه."
+  "view.nothingToUndo": "لا شيء للتراجع عنه.",
+  "spread.carriersPassOnGerms": "الناقلات تنقل الجراثيم",
+  "spread.carriersSettleOnTheSkin": "الناقلات تستقر على الجلد",
+  "spread.germsSpreadFromAnOrgan": "جراثيم تنتشر من عضو",
+  "spread.passedOnWithABite": "<b>{disease}</b> نقل <b>{dz}</b> بلدغة.",
+  "spread.settledInTheLeftUncoatedIt": "<b>{disease}</b> استقر في {name}. إن تُرك دون تغليف فسينتشر إلى {name2}.",
+  "spread.settledOnThe": "<b>{disease}</b> استقر على {name}.",
+  "spread.spreadFromTheToThe": "<b>{disease}</b> انتشر من {name} إلى <b>{name2}</b>."
 }

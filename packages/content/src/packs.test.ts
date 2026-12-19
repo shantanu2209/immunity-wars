@@ -114,6 +114,9 @@ describe('the packs as they ship', () => {
       'acquired',
       'rare',
       'opportunists',
+      'mouth',
+      'ears',
+      'lice',
     ]);
     expect(PACKS[0]?.access).toBe('free');
     expect(PACKS[1]?.access).toBe('locked');
@@ -141,7 +144,9 @@ describe('the packs as they ship', () => {
     const newborn = PACKS[9]?.brings.diseases ?? [];
     const food = PACKS[11]?.brings.diseases ?? [];
     const bites = PACKS[12]?.brings.diseases ?? [];
-    const themed = [13, 14, 15, 16, 17, 19, 20].flatMap((i) => PACKS[i]?.brings.diseases ?? []);
+    const themed = [13, 14, 15, 16, 17, 19, 20, 21, 22, 23].flatMap(
+      (i) => PACKS[i]?.brings.diseases ?? [],
+    );
     expect(PACKS[5]?.brings.diseases).toEqual(
       DECK_MORE.map((c) => c.dz).filter(
         (dz) =>
@@ -268,6 +273,26 @@ describe('the packs as they ship', () => {
     expect(MODES.filter((m) => m.packs.includes('opportunists')).map((m) => m.id)).toEqual([
       'weakened',
     ]);
+    // Queues Q42 to Q44: the mouth and teeth and the ears, each an organ and its cards, locked;
+    // lice and fleas, a mechanic and its cards, free; all dealt by every hidden mode of the whole
+    // body and by no mode offered.
+    for (const [i, id, access, organs, mechanics, n] of [
+      [21, 'mouth', 'locked', ['mouth'], [], 6],
+      [22, 'ears', 'locked', ['ears'], [], 4],
+      [23, 'lice', 'free', [], ['vectors'], 4],
+    ] as const) {
+      expect(PACKS[i]?.id).toBe(id);
+      expect(PACKS[i]?.access).toBe(access);
+      expect(PACKS[i]?.brings.organs).toEqual(organs);
+      expect(PACKS[i]?.brings.mechanics).toEqual(mechanics);
+      expect(PACKS[i]?.brings.diseases, id).toHaveLength(n);
+      expect(offered).not.toContain(id);
+      expect(MODES.filter((m) => m.packs.includes(id)).map((m) => m.id)).toEqual([
+        'fullBody',
+        'newborn',
+        'weakened',
+      ]);
+    }
   });
 
   it('offer the standard game to choose, alone and together, and the lesson apart', () => {
@@ -440,6 +465,8 @@ describe('a pack of its own is accepted (the rules permit, as well as refuse)', 
         'tract',
         'eyes',
         'bones',
+        'mouth',
+        'ears',
         'appendix',
       ],
       routes: core(copy<Packs>(packsJson)).brings.routes,

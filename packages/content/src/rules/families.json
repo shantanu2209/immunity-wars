@@ -342,7 +342,21 @@
     "Scedosporiosis": "EUK",
     "Trichosporonosis": "EUK",
     "Emergomycosis": "EUK",
-    "Mycobacterium kansasii lung disease": "ICB"
+    "Mycobacterium kansasii lung disease": "ICB",
+    "Tooth decay": "EXB",
+    "Gum disease": "EXB",
+    "Trench mouth": "EXB",
+    "Oral thrush": "EUK",
+    "Actinomycosis": "EXB",
+    "Noma": "EXB",
+    "Middle ear infection": "EXB",
+    "Outer ear infection": "EXB",
+    "Mastoiditis": "EXB",
+    "Otomycosis": "EUK",
+    "Head lice": "EUK",
+    "Body lice": "EUK",
+    "Rat fleas": "EUK",
+    "Tungiasis": "EUK"
   },
   "NOVEL_ANTIGENS": ["Pathogen X"]
 }

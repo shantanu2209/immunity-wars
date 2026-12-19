@@ -228,5 +228,12 @@
   "spread.virusEsHidInsideACell": "{n} وائرس <b>ایک خلیے کے اندر چھپ گئے</b>: اینٹی باڈیز اب انہیں چھو نہیں سکتیں۔ کلر ٹی سیل (کبھی نہیں چوکتا) یا این کے سیل (پانسے پر 3 یا زیادہ) کو متاثرہ خلیہ مارنا ہوگا۔",
   "spread.wormsFeed": "کیڑے کھاتے ہیں",
   "spread.wormsLodgeInTheTissue": "کیڑے بافت میں جم جاتے ہیں",
-  "view.nothingToUndo": "واپس لینے کو کچھ نہیں۔"
+  "view.nothingToUndo": "واپس لینے کو کچھ نہیں۔",
+  "spread.carriersPassOnGerms": "ناقلین جراثیم آگے دیتے ہیں",
+  "spread.carriersSettleOnTheSkin": "ناقلین جلد پر بس جاتے ہیں",
+  "spread.germsSpreadFromAnOrgan": "ایک عضو سے جراثیم پھیلتے ہیں",
+  "spread.passedOnWithABite": "<b>{disease}</b> نے کاٹ کر <b>{dz}</b> آگے دیا۔",
+  "spread.settledInTheLeftUncoatedIt": "<b>{disease}</b> {name} میں بس گیا۔ بغیر لپیٹے چھوڑا تو یہ {name2} تک پھیل جائے گا۔",
+  "spread.settledOnThe": "<b>{disease}</b> {name} پر بس گیا۔",
+  "spread.spreadFromTheToThe": "<b>{disease}</b> {name} سے <b>{name2}</b> تک پھیل گیا۔"
 }

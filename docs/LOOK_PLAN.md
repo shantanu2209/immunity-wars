@@ -5599,3 +5599,58 @@ hospital pack is. No condition deals them a second time. The medical review is r
 
 Next: the new body parts (mouth and teeth, the ear, lice and fleas), put to him first; then the
 cards that need them.
+
+
+## 77. Ruled 19 December 2026: mouth and teeth
+
+Put to him with the Ears and the lice as ten rulings, each with a recommendation and the option
+closest to the science, he answered *"Yes please go ahead"*: R1, one organ, *Mouth and teeth*,
+health 3 and a branch of 2; R2, fed straight from the Gut way in, and a home of the body's own flora;
+R3, while damaged its Gut germs start one step further in, and its bacteria leak 1 in 6 a spread;
+R4, an *Oral macrophage*, and a locked pack.
+
+### Built: queue Q42
+
+[`DEVIATIONS.md`](DEVIATIONS.md) #42 has the whole of it: the organ, six cards from Tooth decay to
+Noma, and Mumps, Cold sore and Hand, foot and mouth sent to it where it is in play. In the locked
+pack `mouth`, in the hidden modes of the whole body. Its names, effect, note and resident and the
+cards' names and library text are in all twenty languages, translated by Claude and read by no
+native speaker.
+
+- **Control, fired:** `queue-q42-a-mouth-card-lands-on-the-mouth`.
+- **Not deployed.** Nothing a player sees changed but six entries in the library.
+
+## 78. Ruled 19 December 2026: the Ears
+
+R5, one organ, *the Ears*, of kind sense, health 2 and a branch of 2; R6, fed from the Nose and
+Contact; R7, losing them never ends the game, and an uncoated germ left in them for 3 turns moves to
+the brain; R8, an *Ear macrophage*, and a locked pack.
+
+### Built: queue Q43
+
+[`DEVIATIONS.md`](DEVIATIONS.md) #43 has the whole of it: the organ and four cards, in the locked
+pack `ears`. **R7's germ is read as a bacterium:** middle ear infection reaches the mastoid and the
+brain as a bacterial infection, and a fungus in the ear canal does not. The engine's new sentences
+are in all twenty catalogues.
+
+- **Controls, each fired:** `queue-q43-a-germ-left-in-the-ears-reaches-the-brain`,
+  `queue-q43-losing-the-ears-is-no-loss`.
+- **Not deployed.** Nothing a player sees changed but four entries in the library.
+
+## 79. Ruled 19 December 2026: lice and fleas
+
+R9, a louse or flea is a parasite card on the Skin, and while uncoated, every 3 turns it lets in a
+germ it carries, by a Bite; R10, a free pack.
+
+### Built: queue Q44
+
+[`DEVIATIONS.md`](DEVIATIONS.md) #44 has the whole of it: four cards, Head lice, Body lice, Rat
+fleas and Tungiasis, and the existing Pubic lice, in the free pack `lice`. Body lice carry epidemic
+typhus, trench fever and louse-borne relapsing fever; rat fleas, plague and murine typhus. A carrier
+passes germs on only while new infections still arrive, from the deck first and then the discard.
+Head lice, Pubic lice and Tungiasis carry nothing, and Cat-scratch disease is not made flea-borne.
+
+- **Control, fired:** `queue-q44-a-louse-passes-on-what-it-carries`.
+- **Not deployed.** Nothing a player sees changed but four entries in the library.
+
+Next: the about 95 cards that need these parts; then the screens.

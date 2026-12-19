@@ -2153,3 +2153,101 @@ the weakened body. Several come by the Blood: they reach it through a line or a 
 each card's kind, way in, organs and class; that no condition deals them again.
 **Test:** `tests/equivalence/src/queue-rules.test.ts`, the Q41 cases. Mutation controls
 `queue-q41-both-engines-deal-the-opportunists-pack` and `opportunists-pack-only-for-the-weakened-body`.
+
+
+## 42. Mouth and teeth (queue Q42)
+
+**Legacy behaviour.** The body has no mouth.
+
+**Port behaviour.** The same, for every game that is not handed a pool that names it. **Mouth and
+teeth** is an organ in the tables, of kind `defence`, health 3 and a branch of 2, fed straight from
+the Gut way in, with an *Oral macrophage* as its resident. While it is damaged, Gut germs start one
+step further in, and on Hard one more infection may arrive, as the Gut's barrier does. It is a home
+of the body's own flora, so where the `flora` pack is in play its bacteria may leak while it is
+damaged, 1 in 6 a spread. Brought by the **locked** pack `mouth`, played by the hidden modes of the
+whole body.
+
+| Card | Kind | Way in | Heads for | Class |
+|---|---|---|---|---|
+| Tooth decay | bacterium | Gut | the mouth | EXB |
+| Gum disease | bacterium | Gut | the mouth | EXB |
+| Trench mouth | bacterium | Gut | the mouth | EXB |
+| Oral thrush | fungus | Gut | the mouth | EUK |
+| Actinomycosis | bacterium | Gut | the mouth, the lungs | EXB |
+| Noma | bacterium | Gut | the mouth | EXB |
+
+Where the mouth is in play, Mumps heads for the mouth, the brain and the tract; Cold sore for the
+mouth and the brain; Hand, foot and mouth for the mouth and the Skin.
+
+**Why.** Shantanu, 19 December 2026, *"Yes please go ahead"*, to rulings R1 to R4.
+
+**What it does not change.** No game that is not handed the pack. **The rules version stays 4.3.0.**
+
+**The oracle.** Made twice, in the content and as edits to the original in
+`tests/equivalence/src/ruled.ts`.
+
+**Decided by:** Shantanu, 19 December 2026. Unruled, and his to overrule: the six cards and each
+one's way in, organs and class; the three real rows.
+**Test:** `tests/equivalence/src/queue-rules.test.ts`, the Q42 cases. Mutation control
+`queue-q42-a-mouth-card-lands-on-the-mouth`.
+
+## 43. The Ears (queue Q43)
+
+**Legacy behaviour.** The body has no ears.
+
+**Port behaviour.** The same, for every game that is not handed a pool that names them. **The Ears**
+are an organ of kind `sense`, health 2 and a branch of 2, fed from the Nose and from Contact, with an
+*Ear macrophage* as their resident. **Losing them never ends the game** (`nonFatal`): deafness is
+not death. **An uncoated bacterium that reaches them settles there**, and if it is still uncoated 3
+spreads later it moves on to the brain, as a middle ear infection becomes mastoiditis and
+meningitis. Brought by the **locked** pack `ears`, played by the hidden modes of the whole body.
+
+| Card | Kind | Way in | Heads for | Class |
+|---|---|---|---|---|
+| Middle ear infection | bacterium | Nose | the Ears | EXB |
+| Outer ear infection | bacterium | Contact | the Ears | EXB |
+| Mastoiditis | bacterium | Nose | the Ears | EXB |
+| Otomycosis | fungus | Contact | the Ears | EUK |
+
+**Why.** Shantanu, 19 December 2026, *"Yes please go ahead"*, to rulings R5 to R8.
+
+**What it does not change.** No game that is not handed the pack. **The rules version stays 4.3.0.**
+
+**The oracle.** Made twice, in the content and in `tests/equivalence/src/ruled.ts`.
+
+**Decided by:** Shantanu, 19 December 2026. Unruled, and his to overrule: that only a bacterium
+settles and moves on, a fungus in the ear staying where it is; the four cards.
+**Test:** the Q43 cases. Mutation controls `queue-q43-a-germ-left-in-the-ears-reaches-the-brain` and
+`queue-q43-losing-the-ears-is-no-loss`.
+
+## 44. Lice and fleas (queue Q44)
+
+**Legacy behaviour.** No card carries another.
+
+**Port behaviour.** The same, for every game that is not handed the mechanic `vectors`. A louse or
+a flea is a parasite card that heads for the Skin and, on reaching it, **settles there instead of
+hurting it**. While it is uncoated, every 3 spreads it lets in one germ it carries, by a Bite, taken
+from the deck or else the discard, and only while new infections still arrive. What each carries is
+the content's `VECTORS` table. Brought by the **free** pack `lice`, which needs the Skin, played by
+the hidden modes of the whole body.
+
+| Card | Kind | Way in | Carries | Class |
+|---|---|---|---|---|
+| Head lice | parasite | Contact | nothing | EUK |
+| Body lice | parasite | Contact | Epidemic typhus, Trench fever, Louse-borne relapsing fever | EUK |
+| Rat fleas | parasite | Contact | Plague, Murine typhus | EUK |
+| Tungiasis | parasite | Contact | nothing | EUK |
+
+Pubic lice, already a card of the `sexual` pack, is a carrier that carries nothing.
+
+**Why.** Shantanu, 19 December 2026, *"Yes please go ahead"*, to rulings R9 and R10.
+
+**What it does not change.** No game that is not handed the mechanic. **The rules version stays
+4.3.0.**
+
+**The oracle.** Made twice, in the content and in `tests/equivalence/src/ruled.ts`.
+
+**Decided by:** Shantanu, 19 December 2026. Unruled, and his to overrule: every 3 spreads; that a
+carrier passes germs on only while new infections arrive; that Head lice, Pubic lice and Tungiasis
+carry nothing; that Cat-scratch disease is not made flea-borne.
+**Test:** the Q44 cases. Mutation control `queue-q44-a-louse-passes-on-what-it-carries`.

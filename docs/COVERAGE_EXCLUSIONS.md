@@ -6,7 +6,7 @@ Every branch arm excluded from the coverage denominator, with the rule that excl
 This list exists because a percentage cannot be reviewed and a list can.
 
 **It is a liability, not a convenience.** Everything here is a place the gate has stopped
-looking. It stays short; growth is a warning. The gate fails if it exceeds 236 entries (9.4% of the 2519 raw arms — a ratio, so a
+looking. It stays short; growth is a warning. The gate fails if it exceeds 244 entries (9.4% of the 2600 raw arms — a ratio, so a
 provider changing the arm universe moves the number visibly), or if any entry stops matching,
 or if an excluded arm turns out to be covered after all — which would mean it was never dead.
 
@@ -51,10 +51,9 @@ weaker than a demonstration and is labelled so deliberately.
 - `290` `return (alt ?? null) as Card | null;`
 - `314` `hp: INV_HP[c.type] || 1,`
 - `315` `maxhp: INV_HP[c.type] || 1,`
-- `348` `const declared = MOTHER.cards[c.dz]?.organs ?? tropismOf(g, c.dz);`
 - `462` `DECK_MASTER.find((c) => c.type === type) ??`
 - `477` `const card = (g.deck || []).find((c) => c.dz === dz) ?? cardNamed(dz);`
-- `728` `deals[k] = (CONDITIONS.list[k]?.opportunists ?? []).filter((dz) =>`
+- `731` `deals[k] = (CONDITIONS.list[k]?.opportunists ?? []).filter((dz) =>`
 
 ### effects.ts
 
@@ -74,35 +73,35 @@ weaker than a demonstration and is labelled so deliberately.
 - `94` `if (a.zone === 'branch' && a.organ === b.organ) return Math.abs((a.step ?? 0) - (b.step ?? 0));`
 - `94` `if (a.zone === 'branch' && a.organ === b.organ) return Math.abs((a.step ?? 0) - (b.step ?? 0));`
 - `193` `if ((g.organs[o]?.hp ?? 1) > 0) return false;`
-- `308` `return INV_SPEED[iv.type] || 1;`
-- `397` `const mod = g.fx ? (g.fx.apMod ?? 0) : 0;`
-- `411` `let c = AB_CAP_FAM_BY_DIFF[g.difficulty] ?? AB_CAP_FAM;`
-- `427` `return [...FAM_KEYS, 'X'].reduce((n, f) => n + (g.ab[f] ?? 0), 0);`
-- `431` `return (g.ab[famOf(iv)] ?? 0) > 0;`
-- `452` `const tier = PRESENT_TIER_BY_DIFF[g.difficulty] ?? PRESENT_TIER_BY_DIFF.normal;`
-- `453` `base = p >= (tier[2] ?? 0) ? 3 : p >= (tier[1] ?? 0) ? 2 : 1;`
-- `453` `base = p >= (tier[2] ?? 0) ? 3 : p >= (tier[1] ?? 0) ? 2 : 1;`
-- `456` `const capRate = RATE_CAP_BY_DIFF[g.difficulty] ?? RATE_CAP_BY_DIFF.normal;`
-- `464` `if (g.difficulty === 'training' && (g.made[f] ?? 0) >= AFFINITY_AT) r += 1;`
-- `485` `const tier = PRESENT_TIER_BY_DIFF[g.difficulty] ?? PRESENT_TIER_BY_DIFF.normal;`
-- `486` `base = p >= (tier[2] ?? 0) ? 3 : p >= (tier[1] ?? 0) ? 2 : 1;`
-- `486` `base = p >= (tier[2] ?? 0) ? 3 : p >= (tier[1] ?? 0) ? 2 : 1;`
-- `506` `const capRate = RATE_CAP_BY_DIFF[g.difficulty] ?? RATE_CAP_BY_DIFF.normal;`
-- `522` `if (g.difficulty === 'training' && (g.made[f] ?? 0) >= AFFINITY_AT) {`
-- `529` `const have = g.ab[f] ?? 0;`
-- `531` `const baseCap = AB_CAP_FAM_BY_DIFF[g.difficulty] ?? AB_CAP_FAM;`
-- `596` `return (g.invaders ?? []).some((iv) => canNeutralise(g, iv));`
-- `600` `return (g.invaders ?? []).some((iv) => canTag(g, iv));`
-- `633` `(SNIPE_RANGE_BY_DIFF[g.difficulty] ?? SNIPE_RANGE) +`
-- `866` `readyTurn: e.regenAt ?? null,`
-- `889` `const t = SPAWN_TABLE[g.difficulty] ?? SPAWN_TABLE.normal;`
-- `890` `return t[d6() - 1] ?? 1;`
-- `908` `return (g.wormsSpawned ?? 0) < WORM_MAX_PER_GAME && (g.wormsThisTurn ?? 0) < WORM_MAX_PER_TURN;`
-- `908` `return (g.wormsSpawned ?? 0) < WORM_MAX_PER_GAME && (g.wormsThisTurn ?? 0) < WORM_MAX_PER_TURN;`
+- `309` `return INV_SPEED[iv.type] || 1;`
+- `398` `const mod = g.fx ? (g.fx.apMod ?? 0) : 0;`
+- `412` `let c = AB_CAP_FAM_BY_DIFF[g.difficulty] ?? AB_CAP_FAM;`
+- `428` `return [...FAM_KEYS, 'X'].reduce((n, f) => n + (g.ab[f] ?? 0), 0);`
+- `432` `return (g.ab[famOf(iv)] ?? 0) > 0;`
+- `453` `const tier = PRESENT_TIER_BY_DIFF[g.difficulty] ?? PRESENT_TIER_BY_DIFF.normal;`
+- `454` `base = p >= (tier[2] ?? 0) ? 3 : p >= (tier[1] ?? 0) ? 2 : 1;`
+- `454` `base = p >= (tier[2] ?? 0) ? 3 : p >= (tier[1] ?? 0) ? 2 : 1;`
+- `457` `const capRate = RATE_CAP_BY_DIFF[g.difficulty] ?? RATE_CAP_BY_DIFF.normal;`
+- `465` `if (g.difficulty === 'training' && (g.made[f] ?? 0) >= AFFINITY_AT) r += 1;`
+- `486` `const tier = PRESENT_TIER_BY_DIFF[g.difficulty] ?? PRESENT_TIER_BY_DIFF.normal;`
+- `487` `base = p >= (tier[2] ?? 0) ? 3 : p >= (tier[1] ?? 0) ? 2 : 1;`
+- `487` `base = p >= (tier[2] ?? 0) ? 3 : p >= (tier[1] ?? 0) ? 2 : 1;`
+- `507` `const capRate = RATE_CAP_BY_DIFF[g.difficulty] ?? RATE_CAP_BY_DIFF.normal;`
+- `523` `if (g.difficulty === 'training' && (g.made[f] ?? 0) >= AFFINITY_AT) {`
+- `530` `const have = g.ab[f] ?? 0;`
+- `532` `const baseCap = AB_CAP_FAM_BY_DIFF[g.difficulty] ?? AB_CAP_FAM;`
+- `597` `return (g.invaders ?? []).some((iv) => canNeutralise(g, iv));`
+- `601` `return (g.invaders ?? []).some((iv) => canTag(g, iv));`
+- `634` `(SNIPE_RANGE_BY_DIFF[g.difficulty] ?? SNIPE_RANGE) +`
+- `867` `readyTurn: e.regenAt ?? null,`
+- `890` `const t = SPAWN_TABLE[g.difficulty] ?? SPAWN_TABLE.normal;`
+- `891` `return t[d6() - 1] ?? 1;`
+- `909` `return (g.wormsSpawned ?? 0) < WORM_MAX_PER_GAME && (g.wormsThisTurn ?? 0) < WORM_MAX_PER_TURN;`
+- `909` `return (g.wormsSpawned ?? 0) < WORM_MAX_PER_GAME && (g.wormsThisTurn ?? 0) < WORM_MAX_PER_TURN;`
 
 ### schema.ts
 
-- `580` `if (home !== 'mouth' && !(p.ORGANS[home]?.fedBy ?? []).length) {`
+- `604` `if (home !== 'mouth' && !(p.ORGANS[home]?.fedBy ?? []).length) {`
 
 ### simulate.ts
 
@@ -113,25 +112,25 @@ weaker than a demonstration and is labelled so deliberately.
 
 ### spread.ts
 
-- `167` `const live = g.organList.filter((o) => (g.organs[o]?.hp ?? 0) > 0);`
-- `275` ``${iv.zone}:${iv.lane || ''}:${iv.organ || ''}:${iv.step}`;`
-- `285` `const room = (): boolean => (count[k] || 0) < SPACE_CAP;`
-- `294` `count[k] = (count[k] || 0) + 1;`
-- `302` `count[k] = (count[k] || 0) + 1;`
-- `310` `count[k] = (count[k] || 0) + 1;`
-- `410` `if ((iv.age || 0) >= TOXIN_AFTER && !iv.emitted) {`
-- `413` `const tname = TOXIN_MAKERS[iv.disease] ?? '';`
-- `442` `.filter((iv) => iv.type === 'malaria' && iv.stage === 'liver' && (iv.embed ?? 0) > 0)`
-- `444` `iv.embed = (iv.embed ?? 0) - 1;`
-- `445` `if ((iv.embed ?? 0) <= 0) burst.push(iv);`
-- `482` `if ((iv.wormClock ?? 0) <= 0) {`
-- `581` `if (iv.type === 'malaria' && iv.stage === 'liver' && (iv.embed ?? 0) > 0) return;`
-- `832` `const pools = [...FAM_KEYS, 'X'].filter((f) => (g.ab[f] ?? 0) > 0);`
-- `834` `const f = pools.sort((a, b) => (g.ab[b] ?? 0) - (g.ab[a] ?? 0))[0] as string;`
-- `834` `const f = pools.sort((a, b) => (g.ab[b] ?? 0) - (g.ab[a] ?? 0))[0] as string;`
-- `837` `const leaked = g.ab[f] ?? 0;`
-- `992` `for (const dz of g.acquired.deals[k] ?? []) {`
-- `1012` `if (spleen && (g.organs[spleen]?.hp ?? 1) <= 0) acquire(g, ACQUIRED.spleen);`
+- `168` `const live = g.organList.filter((o) => (g.organs[o]?.hp ?? 0) > 0);`
+- `276` ``${iv.zone}:${iv.lane || ''}:${iv.organ || ''}:${iv.step}`;`
+- `286` `const room = (): boolean => (count[k] || 0) < SPACE_CAP;`
+- `295` `count[k] = (count[k] || 0) + 1;`
+- `303` `count[k] = (count[k] || 0) + 1;`
+- `311` `count[k] = (count[k] || 0) + 1;`
+- `411` `if ((iv.age || 0) >= TOXIN_AFTER && !iv.emitted) {`
+- `414` `const tname = TOXIN_MAKERS[iv.disease] ?? '';`
+- `443` `.filter((iv) => iv.type === 'malaria' && iv.stage === 'liver' && (iv.embed ?? 0) > 0)`
+- `445` `iv.embed = (iv.embed ?? 0) - 1;`
+- `446` `if ((iv.embed ?? 0) <= 0) burst.push(iv);`
+- `483` `if ((iv.wormClock ?? 0) <= 0) {`
+- `640` `if (iv.type === 'malaria' && iv.stage === 'liver' && (iv.embed ?? 0) > 0) return;`
+- `929` `const pools = [...FAM_KEYS, 'X'].filter((f) => (g.ab[f] ?? 0) > 0);`
+- `931` `const f = pools.sort((a, b) => (g.ab[b] ?? 0) - (g.ab[a] ?? 0))[0] as string;`
+- `931` `const f = pools.sort((a, b) => (g.ab[b] ?? 0) - (g.ab[a] ?? 0))[0] as string;`
+- `934` `const leaked = g.ab[f] ?? 0;`
+- `1089` `for (const dz of g.acquired.deals[k] ?? []) {`
+- `1109` `if (spleen && (g.organs[spleen]?.hp ?? 1) <= 0) acquire(g, ACQUIRED.spleen);`
 
 ### view.ts
 
@@ -167,12 +166,12 @@ report as rule A: every arm that leaves this list is named.
 
 ### queries.ts
 
-- `609` `if (!m) return [];`
-- `631` `if (!t) return [];`
-- `646` `if (iv.zone === 'branch') return iv.step <= R;`
-- `687` `if (!n) return [];`
-- `694` `if (iv.zone === 'route' || iv.zone === 'branch') return iv.step <= NK_RANGE;`
-- `786` `} else if (c.zone === 'branch' && c.organ) {`
+- `610` `if (!m) return [];`
+- `632` `if (!t) return [];`
+- `647` `if (iv.zone === 'branch') return iv.step <= R;`
+- `688` `if (!n) return [];`
+- `695` `if (iv.zone === 'route' || iv.zone === 'branch') return iv.step <= NK_RANGE;`
+- `787` `} else if (c.zone === 'branch' && c.organ) {`
 
 ### simulate.ts
 
@@ -181,15 +180,16 @@ report as rule A: every arm that leaves this list is named.
 
 ### spread.ts
 
-- `160` `if (h) {`
-- `609` `} else if (iv.zone === 'branch') {`
-- `661` `if (i >= 0) arrivals.splice(i, 1);`
-- `685` `if (i >= 0) arrivals.splice(i, 1);`
-- `703` `if (i >= 0) arrivals.splice(i, 1); // remove from the one-time-hit list`
-- `919` `if (g.fx) {`
-- `934` `if (g.cells.macrophage) g.cells.macrophage.freeEngulf = true;`
-- `941` `if (g.cells.helper) g.cells.helper.usedThisTurn = false;`
-- `946` `if (r) r.ate = false; // each resident may engulf once (free) per turn`
+- `161` `if (h) {`
+- `669` `} else if (iv.zone === 'branch') {`
+- `721` `if (i >= 0) arrivals.splice(i, 1);`
+- `745` `if (i >= 0) arrivals.splice(i, 1);`
+- `763` `if (i >= 0) arrivals.splice(i, 1); // remove from the one-time-hit list`
+- `787` `if (i >= 0) arrivals.splice(i, 1);`
+- `1016` `if (g.fx) {`
+- `1031` `if (g.cells.macrophage) g.cells.macrophage.freeEngulf = true;`
+- `1038` `if (g.cells.helper) g.cells.helper.usedThisTurn = false;`
+- `1043` `if (r) r.ate = false; // each resident may engulf once (free) per turn`
 
 ## Rule B — individually demonstrated dead arms
 
@@ -411,7 +411,7 @@ if (i in a && j in a) {
 
 Fisher-Yates over dense arrays: the comment above the line is the argument, and the demonstration shuffles 10,000 dense arrays without one skipped swap
 
-### queries.ts:329
+### queries.ts:330
 
 ```
 if (!helper || !target) return false;
@@ -419,7 +419,7 @@ if (!helper || !target) return false;
 
 helper is roster-total (constructed at newGame, never deleted), and target is read with keys callers draw from CELL_KEYS. Demonstrated over 300 games
 
-### queries.ts:710
+### queries.ts:711
 
 ```
 if (!c) return [];
@@ -427,7 +427,7 @@ if (!c) return [];
 
 roster-total lookup: wormStrikeable is called with keys from CELL_KEYS and g.cells is total over them. Demonstrated over 300 games
 
-### queries.ts:775
+### queries.ts:776
 
 ```
 if (st >= 0) out.push({ zone: 'branch', organ: o, step: st });
@@ -435,7 +435,7 @@ if (st >= 0) out.push({ zone: 'branch', organ: o, step: st });
 
 dead by data: every branch is at least 2 steps (schema-enforced against the drawn board) and speed tops out at 3, so st = L - k >= 0 always. Demonstrated by data scan
 
-### queries.ts:805
+### queries.ts:806
 
 ```
 if (ns >= 1 && ns <= L) out.push({ zone: 'route', lane: to, step: ns, lymph: true });
@@ -443,7 +443,7 @@ if (ns >= 1 && ns <= L) out.push({ zone: 'route', lane: to, step: ns, lymph: tru
 
 dead by data: every route is 5 steps, the lymph crossing is step 3, and extra <= 2, so ns is always within [1, 5]. Demonstrated by data scan
 
-### queries.ts:806
+### queries.ts:807
 
 ```
 if (ns === 0) out.push({ zone: 'hub', lymph: true });
@@ -451,7 +451,7 @@ if (ns === 0) out.push({ zone: 'hub', lymph: true });
 
 unreachable: ns === 0 needs extra === LYMPH_STEP (3), and extra runs to sp-1, so it needs speed >= 4. The fastest cell is speed 2, or 3 with a primed helper
 
-### queries.ts:426
+### queries.ts:427
 
 ```
 export function abTotal(g: GameState): number {
@@ -459,7 +459,7 @@ export function abTotal(g: GameState): number {
 
 dead function. Legacy contains exactly one reference — the definition. docs/FINDINGS.md #11
 
-### queries.ts:430
+### queries.ts:431
 
 ```
 export function hasAb(g: GameState, iv: Invader): boolean {
@@ -467,7 +467,7 @@ export function hasAb(g: GameState, iv: Invader): boolean {
 
 dead function. Legacy contains exactly one reference — the definition. docs/FINDINGS.md #11
 
-### spread.ts:169
+### spread.ts:170
 
 ```
 if (o) {
@@ -475,7 +475,7 @@ if (o) {
 
 the live-organ list is empty only when every organ is at 0 integrity, and a vital at 0 has already ended the game before a rare event can fire. Demonstrated over 300 games
 
-### spread.ts:171
+### spread.ts:172
 
 ```
 if (org) {
@@ -483,7 +483,7 @@ if (org) {
 
 three sites, one shape: the organ key was established by the surrounding filter or invariant (the live-organ filter; the lodged-worm organ invariant demonstrated in the neighbouring entry; worm arrivals always carrying an organ), and g.organs is total over organList
 
-### spread.ts:174
+### spread.ts:175
 
 ```
 if (g.rareBanner) g.rareBanner.why += ` The ${ORGANS[o].name} took the damage.`;
@@ -491,7 +491,7 @@ if (g.rareBanner) g.rareBanner.why += ` The ${ORGANS[o].name} took the damage.`;
 
 fireRare set g.rareBanner unconditionally at its top, ninety lines up the same function
 
-### spread.ts:387
+### spread.ts:388
 
 ```
 if (t) {
@@ -499,7 +499,7 @@ if (t) {
 
 re-find by id in the same array the iteratee came from — the element cannot be absent
 
-### spread.ts:481
+### spread.ts:482
 
 ```
 iv.wormClock = (iv.wormClock || WORM_DAMAGE_EVERY) - 1;
@@ -507,7 +507,7 @@ iv.wormClock = (iv.wormClock || WORM_DAMAGE_EVERY) - 1;
 
 the || fallback is unreachable: a lodged worm always carries a non-zero clock, set at makeInvader or at lodging and reset on every bite. Demonstrated over 300 games
 
-### spread.ts:484
+### spread.ts:485
 
 ```
 const org = iv.organ ? g.organs[iv.organ] : undefined;
@@ -515,7 +515,7 @@ const org = iv.organ ? g.organs[iv.organ] : undefined;
 
 the undefined arm is unreachable: makeInvader always assigns an organ before a worm can lodge. Demonstrated over 300 games
 
-### spread.ts:485
+### spread.ts:486
 
 ```
 if (org) {
@@ -523,7 +523,7 @@ if (org) {
 
 three sites, one shape: the organ key was established by the surrounding filter or invariant (the live-organ filter; the lodged-worm organ invariant demonstrated in the neighbouring entry; worm arrivals always carrying an organ), and g.organs is total over organList
 
-### spread.ts:587
+### spread.ts:647
 
 ```
 if (arrivals.includes(iv)) break;
@@ -531,7 +531,7 @@ if (arrivals.includes(iv)) break;
 
 unreachable: every arrivals.push(iv) in the march is immediately followed by break, so the loop can never re-enter with iv already present
 
-### spread.ts:680
+### spread.ts:740
 
 ```
 if (!r) return;
@@ -539,7 +539,7 @@ if (!r) return;
 
 the hide filter three lines up required g.residents[iv.organ] truthy; repeat lookup
 
-### spread.ts:705
+### spread.ts:765
 
 ```
 if (org) {
@@ -547,7 +547,7 @@ if (org) {
 
 three sites, one shape: the organ key was established by the surrounding filter or invariant (the live-organ filter; the lodged-worm organ invariant demonstrated in the neighbouring entry; worm arrivals always carrying an organ), and g.organs is total over organList
 
-### spread.ts:722
+### spread.ts:801
 
 ```
 if (!org) return;
@@ -555,7 +555,7 @@ if (!org) return;
 
 arrivals always carry an organ assigned at makeInvader or during the march, and g.organs is total over organList. Demonstrated over 300 games
 
-### spread.ts:849
+### spread.ts:946
 
 ```
 if (!org) return;

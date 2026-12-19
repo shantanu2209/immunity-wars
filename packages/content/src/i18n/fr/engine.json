@@ -228,5 +228,12 @@
   "spread.virusEsHidInsideACell": "{n} virus <b>se sont cachés dans une cellule</b> : les anticorps ne peuvent plus les toucher. Le Lymphocyte T tueur (ne rate jamais) ou la Cellule NK (d6 : 3 ou plus) doit tuer la cellule infectée.",
   "spread.wormsFeed": "Les vers se nourrissent",
   "spread.wormsLodgeInTheTissue": "Les vers s'installent dans le tissu",
-  "view.nothingToUndo": "Rien à annuler."
+  "view.nothingToUndo": "Rien à annuler.",
+  "spread.carriersPassOnGerms": "Les porteurs transmettent des germes",
+  "spread.carriersSettleOnTheSkin": "Les porteurs s'installent sur la peau",
+  "spread.germsSpreadFromAnOrgan": "Des germes s'étendent depuis un organe",
+  "spread.passedOnWithABite": "<b>{disease}</b> a transmis <b>{dz}</b> par une piqûre.",
+  "spread.settledInTheLeftUncoatedIt": "<b>{disease}</b> s'est installé dans l'organe : {name}. Laissé sans enrobage, il gagnera l'organe : {name2}.",
+  "spread.settledOnThe": "<b>{disease}</b> s'est installé sur l'organe : {name}.",
+  "spread.spreadFromTheToThe": "<b>{disease}</b> s'est étendu de {name} à <b>{name2}</b>."
 }

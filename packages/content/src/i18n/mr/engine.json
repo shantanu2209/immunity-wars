@@ -228,5 +228,12 @@
   "spread.virusEsHidInsideACell": "{n} विषाणू <b>पेशीच्या आत लपले</b>: आता प्रतिपिंडे त्यांना स्पर्श करू शकत नाहीत. मारक टी-पेशी (कधीच चुकत नाही) किंवा NK पेशी (d6 वर 3+) यांनी संक्रमित पेशी मारली पाहिजे.",
   "spread.wormsFeed": "कृमी खातात",
   "spread.wormsLodgeInTheTissue": "कृमी ऊतीत ठाण मांडतात",
-  "view.nothingToUndo": "पूर्ववत करण्यासारखे काही नाही."
+  "view.nothingToUndo": "पूर्ववत करण्यासारखे काही नाही.",
+  "spread.carriersPassOnGerms": "वाहक जंतू पुढे देतात",
+  "spread.carriersSettleOnTheSkin": "वाहक त्वचेवर स्थिरावतात",
+  "spread.germsSpreadFromAnOrgan": "एका अवयवातून जंतू पसरतात",
+  "spread.passedOnWithABite": "<b>{disease}</b> ने चाव्यातून <b>{dz}</b> पुढे दिला.",
+  "spread.settledInTheLeftUncoatedIt": "<b>{disease}</b> {name} मध्ये स्थिरावला. आवरण न घातल्यास तो {name2} मध्ये पसरेल.",
+  "spread.settledOnThe": "<b>{disease}</b> {name} वर स्थिरावला.",
+  "spread.spreadFromTheToThe": "<b>{disease}</b> {name} मधून <b>{name2}</b> मध्ये पसरला."
 }

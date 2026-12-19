@@ -228,5 +228,12 @@
   "spread.virusEsHidInsideACell": "Virusi {n} <b>vimejificha ndani ya seli</b>: kingamwili haziwezi kuvigusa tena. Seli T Muuaji (haikosi kamwe) au Seli NK (d6 3+) lazima iue seli iliyoambukizwa.",
   "spread.wormsFeed": "Minyoo wanakula",
   "spread.wormsLodgeInTheTissue": "Minyoo wanajikita kwenye tishu",
-  "view.nothingToUndo": "Hakuna cha kutendua."
+  "view.nothingToUndo": "Hakuna cha kutendua.",
+  "spread.carriersPassOnGerms": "Wabebaji hupitisha vijidudu",
+  "spread.carriersSettleOnTheSkin": "Wabebaji hutulia kwenye ngozi",
+  "spread.germsSpreadFromAnOrgan": "Vijidudu vinaenea kutoka kiungo",
+  "spread.passedOnWithABite": "<b>{disease}</b> imepitisha <b>{dz}</b> kwa kuuma.",
+  "spread.settledInTheLeftUncoatedIt": "<b>{disease}</b> imetulia katika {name}. Ikiachwa bila kufunikwa, itaenea hadi {name2}.",
+  "spread.settledOnThe": "<b>{disease}</b> imetulia kwenye {name}.",
+  "spread.spreadFromTheToThe": "<b>{disease}</b> imeenea kutoka {name} hadi <b>{name2}</b>."
 }

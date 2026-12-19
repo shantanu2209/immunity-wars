@@ -228,5 +228,12 @@
   "spread.virusEsHidInsideACell": "ウイルス{n}個が<b>細胞の中に隠れた</b>。もう抗体はさわれない。キラーT細胞（絶対に外さない）かNK細胞（サイコロで3以上）で、感染した細胞をたおそう。",
   "spread.wormsFeed": "ぜん虫が栄養をうばう",
   "spread.wormsLodgeInTheTissue": "ぜん虫が組織に住みつく",
-  "view.nothingToUndo": "取り消せるものがない。"
+  "view.nothingToUndo": "取り消せるものがない。",
+  "spread.carriersPassOnGerms": "運び手が病原体をうつす",
+  "spread.carriersSettleOnTheSkin": "運び手が皮膚に住みつく",
+  "spread.germsSpreadFromAnOrgan": "病原体が臓器から広がる",
+  "spread.passedOnWithABite": "<b>{disease}</b>がかみついて<b>{dz}</b>をうつした。",
+  "spread.settledInTheLeftUncoatedIt": "<b>{disease}</b>が{name}に住みついた。包まずにおくと、{name2}に広がる。",
+  "spread.settledOnThe": "<b>{disease}</b>が{name}に住みついた。",
+  "spread.spreadFromTheToThe": "<b>{disease}</b>が{name}から<b>{name2}</b>に広がった。"
 }

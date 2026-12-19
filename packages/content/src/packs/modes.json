@@ -44,7 +44,10 @@
         "haemorrhagic",
         "sexual",
         "acquired",
-        "rare"
+        "rare",
+        "mouth",
+        "ears",
+        "lice"
       ],
       "players": ["alone", "together"],
       "choose": false
@@ -70,6 +73,9 @@
         "sexual",
         "acquired",
         "rare",
+        "mouth",
+        "ears",
+        "lice",
         "newborn"
       ],
       "players": ["alone", "together"],
@@ -96,6 +102,9 @@
         "sexual",
         "acquired",
         "rare",
+        "mouth",
+        "ears",
+        "lice",
         "weakened",
         "hospital",
         "opportunists"

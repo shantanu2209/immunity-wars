@@ -87,6 +87,8 @@ const OrganKeyS = z.enum([
   'tract',
   'eyes',
   'bones',
+  'mouth',
+  'ears',
 ]);
 /**
  * The organs drawn on the board: today's body, the seven of `ALL_ORGANS` (queue Q21). An organ a
@@ -153,6 +155,17 @@ const OrganDefS = z.strictObject({
    * bone heals slowly. Absent: the rule's own number, 2.
    */
   healAfter: z.number().int().positive().optional(),
+  /**
+   * Losing it never ends the game (queue Q43, the Ears): a deaf body lives. Absent: losing any
+   * organ ends it.
+   */
+  nonFatal: z.literal(true).optional(),
+  /**
+   * A bacterium that reaches it uncoated settles there, and if it is still uncoated after `after`
+   * spreads it moves on to `organ`, where that organ is in play (queue Q43: an ear infection left
+   * alone reaches the brain).
+   */
+  spreadsTo: z.strictObject({ organ: OrganKeyS, after: z.number().int().positive() }).optional(),
 });
 
 const RouteDefS = z.strictObject({
@@ -379,6 +392,17 @@ export const TropismS = z.strictObject({
       }),
     ),
   }),
+  /**
+   * QUEUE Q44 (Shantanu, 19 December 2026; docs/DEVIATIONS.md #44): LICE AND FLEAS. The cards that
+   * infest the skin, and the germs each carries. In a game whose pool brings the mechanic vectors,
+   * such a card settles on the skin when it reaches it and stays; while it is uncoated, every
+   * `every` spreads it lets in one of the germs it carries that are in play, by a bite. Every other
+   * game never reads this table.
+   */
+  VECTORS: z.strictObject({
+    every: z.number().int().positive(),
+    carries: z.record(z.string(), z.array(z.string())),
+  }),
 });
 
 /* ------------------------------------------------------------------ *
@@ -583,6 +607,37 @@ export const RulesPackS = z
           path: ['FLORA', dz],
           message: `"${dz}"'s flora home, ${home}, is not an organ a germ lives on`,
         });
+      }
+    }
+    /*
+     * Queue Q44: a card that infests is a card, and settles on the skin; a germ it carries is a
+     * card that comes in by a bite.
+     */
+    for (const [dz, carried] of Object.entries(p.VECTORS.carries)) {
+      if (!cards.has(dz)) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['VECTORS', dz],
+          message: `"${dz}" infests the skin but is no card`,
+        });
+      }
+      const t = p.TROPISM[dz];
+      if (!Array.isArray(t) || !t.includes('skin')) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['VECTORS', dz],
+          message: `"${dz}" infests the skin but does not head for it`,
+        });
+      }
+      for (const germ of carried) {
+        const c = [...p.DECK_MASTER, ...p.DECK_MORE].find((x) => x.dz === germ);
+        if (!c || c.lane !== 'bite') {
+          ctx.addIssue({
+            code: 'custom',
+            path: ['VECTORS', dz],
+            message: `"${dz}" carries "${germ}", which is no card that comes in by a bite`,
+          });
+        }
       }
     }
     /* Queue Q31: an opportunist a condition deals a second time is a card. */

@@ -228,5 +228,12 @@
   "spread.virusEsHidInsideACell": "바이러스 {n}개가 <b>세포 안에 숨었어요</b>. 이제 항체가 건드릴 수 없어요. 킬러 T 세포(절대 빗나가지 않음)나 NK 세포(주사위 3 이상)가 감염된 세포를 죽여야 해요.",
   "spread.wormsFeed": "연충이 먹어요",
   "spread.wormsLodgeInTheTissue": "연충이 조직에 자리 잡아요",
-  "view.nothingToUndo": "되돌릴 것이 없어요."
+  "view.nothingToUndo": "되돌릴 것이 없어요.",
+  "spread.carriersPassOnGerms": "운반자가 병원체를 옮긴다",
+  "spread.carriersSettleOnTheSkin": "운반자가 피부에 자리 잡는다",
+  "spread.germsSpreadFromAnOrgan": "병원체가 장기에서 퍼진다",
+  "spread.passedOnWithABite": "<b>{disease}</b>이(가) 물어서 <b>{dz}</b>을(를) 옮겼다.",
+  "spread.settledInTheLeftUncoatedIt": "<b>{disease}</b>이(가) {name}에 자리 잡았다. 감싸지 않고 두면 {name2}(으)로 퍼진다.",
+  "spread.settledOnThe": "<b>{disease}</b>이(가) {name}에 자리 잡았다.",
+  "spread.spreadFromTheToThe": "<b>{disease}</b>이(가) {name}에서 <b>{name2}</b>(으)로 퍼졌다."
 }

@@ -34,6 +34,7 @@ import {
   SPACE_CAP,
   TOXIN_AFTER,
   TOXIN_MAKERS,
+  VECTORS,
   WORM_DAMAGE_EVERY,
 } from '@immunity-wars/content';
 import { fireTurnStart, makeInvader, pushLog, rollOrgan } from './construct.js';
@@ -505,6 +506,64 @@ export function resolveSpread(g: GameState): Frame[] {
     if (bites.length) snap('Worms feed');
   }
 
+  // 2e) GERMS SPREAD FROM AN ORGAN (queue Q43, Shantanu, 19 December 2026; docs/DEVIATIONS.md #43).
+  //     A bacterium settled in an organ that spreads on (the Ears, to the brain) counts down while it
+  //     is left uncoated, and then moves on. A coated one holds where it is.
+  {
+    const moved: Invader[] = [];
+    g.invaders.forEach((iv) => {
+      if (!iv.settled || iv.tagged) return;
+      iv.settled -= 1;
+      if (iv.settled > 0) return;
+      const from = iv.organ as OrganKey;
+      const to = ORGANS[from].spreadsTo?.organ;
+      delete iv.settled;
+      if (!to || !g.organList.includes(to)) return;
+      iv.organ = to;
+      iv.zone = 'branch';
+      iv.step = branchLen(to);
+      moved.push(iv);
+      pushLog(
+        g,
+        `<b>${iv.disease}</b> spread from the ${ORGANS[from].name} to the <b>${ORGANS[to].name}</b>.`,
+        'bad',
+      );
+    });
+    if (moved.length) snap('Germs spread from an organ');
+  }
+
+  // 2f) CARRIERS PASS ON GERMS (queue Q44, Shantanu, 19 December 2026; docs/DEVIATIONS.md #44).
+  //     While the onslaught lasts, a louse or flea settled on the Skin and left uncoated passes on
+  //     one of the germs it carries every few turns, with a bite.
+  if (g.vectors && g.turn <= g.maxTurn) {
+    const passed: string[] = [];
+    g.invaders.forEach((iv) => {
+      if (!iv.lodged || iv.type !== 'parasite' || iv.tagged) return;
+      const carries = VECTORS.carries[iv.disease];
+      if (!carries || !carries.length) return;
+      iv.vectorClock = (iv.vectorClock || VECTORS.every) - 1;
+      if (iv.vectorClock > 0) return;
+      iv.vectorClock = VECTORS.every;
+      const fromDeck = g.deck.filter((c) => carries.includes(c.dz)) as unknown as Card[];
+      const fromDiscard = g.discard.filter((c) => carries.includes(c.dz)) as unknown as Card[];
+      const pool = fromDeck.length ? fromDeck : fromDiscard;
+      if (!pool.length) return;
+      const c = pool[Math.floor(Math.random() * pool.length)] as Card;
+      if (fromDeck.length) {
+        g.deck.splice(g.deck.indexOf(c as never), 1);
+        g.discard.push(c as never);
+      }
+      const germ = makeInvader(g, c);
+      if (memoryHit(g, c.dz) && c.type !== 'venom') germ.remembered = true;
+      g.invaders.push(germ);
+      g.everInfected = true;
+      g.seen[c.dz] = true;
+      passed.push(c.dz);
+      pushLog(g, `<b>${iv.disease}</b> passed on <b>${c.dz}</b> with a bite.`, 'bad');
+    });
+    if (passed.length) snap('Carriers pass on germs');
+  }
+
   // 2d') THE LYMPH NODES (queue Q26, Shantanu, 17 December 2026; docs/DEVIATIONS.md #26). What lives
   //      in a node wears it down, a point of its health every few turns. A node worn to nothing is
   //      wrecked: what lived in it spills out onto its way in, and marches on with the rest.
@@ -581,6 +640,7 @@ export function resolveSpread(g: GameState): Frame[] {
       if (iv.type === 'malaria' && iv.stage === 'liver' && (iv.embed ?? 0) > 0) return;
       if (iv.lodged) return; // a lodged worm stays put and does chronic damage instead
       if (iv.inNode) return; // so does a germ settled in a lymph node (queue Q26)
+      if (iv.settled) return; // and a germ settled in an organ it will spread from (queue Q43)
       iv.justEnteredHub = false; // clear the arrival flag — this turn it may leave the blood
       const steps = invSpeed(g, iv);
       for (let k = 0; k < steps; k += 1) {
@@ -713,6 +773,25 @@ export function resolveSpread(g: GameState): Frame[] {
   });
   if (wormLodge.length) snap('Worms lodge in the tissue');
 
+  // 4e) CARRIERS SETTLE (queue Q44). A louse or flea that reaches the Skin does not hit it: it
+  //     settles there, and carries what it carries.
+  if (g.vectors) {
+    const settle = arrivals.filter(
+      (iv) => iv.organ === 'skin' && VECTORS.carries[iv.disease] !== undefined,
+    );
+    settle.forEach((iv) => {
+      iv.lodged = true;
+      iv.step = 0;
+      iv.vectorClock = VECTORS.every;
+      const i = arrivals.indexOf(iv);
+      if (i >= 0) arrivals.splice(i, 1);
+      const org = g.organs.skin;
+      if (org) org.clear = 0;
+      pushLog(g, `<b>${iv.disease}</b> settled on the ${ORGANS.skin.name}.`, 'bad');
+    });
+    if (settle.length) snap('Carriers settle on the skin');
+  }
+
   // 5) ORGAN DAMAGE
   arrivals.forEach((iv) => {
     const k = tally(iv);
@@ -727,7 +806,16 @@ export function resolveSpread(g: GameState): Frame[] {
     // not spent there. It climbs on toward the kidneys, as a urinary infection does.
     const climbs =
       !!iv.flora && iv.organ === 'tract' && !iv.tagged && g.organList.includes('kidneys');
-    if (!climbs) g.invaders = g.invaders.filter((x) => x.id !== iv.id);
+    // An organ that spreads on (queue Q43): an uncoated bacterium that reaches the Ears is not
+    // spent there either. It settles, and moves on to the brain if it is left.
+    const spreadsTo = ORGANS[iv.organ as OrganKey].spreadsTo;
+    const settles =
+      !climbs &&
+      !!spreadsTo &&
+      iv.type === 'bacteria' &&
+      !iv.tagged &&
+      g.organList.includes(spreadsTo.organ);
+    if (!climbs && !settles) g.invaders = g.invaders.filter((x) => x.id !== iv.id);
     if (/Influenza/.test(iv.disease) && iv.organ === 'lungs') g.rare.seen.fluInLungs = true;
     if (iv.amnesia && g.flags.specials && g.presentations > 0) {
       g.presentations = 0;
@@ -746,6 +834,15 @@ export function resolveSpread(g: GameState): Frame[] {
     if (org.hp === 0 && !org.failed) {
       org.failed = true;
       g.stats.failures.push(iv.organ as OrganKey);
+    }
+    if (settles && spreadsTo) {
+      iv.step = 0;
+      iv.settled = spreadsTo.after;
+      pushLog(
+        g,
+        `<b>${iv.disease}</b> settled in the ${ORGANS[iv.organ as OrganKey].name}. Left uncoated, it will spread to the ${ORGANS[spreadsTo.organ].name}.`,
+        'bad',
+      );
     }
     if (climbs) {
       iv.organ = 'kidneys';

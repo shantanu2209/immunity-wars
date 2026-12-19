@@ -228,5 +228,12 @@
   "spread.virusEsHidInsideACell": "{n} വൈറസുകൾ <b>ഒരു കോശത്തിനുള്ളിൽ ഒളിച്ചു</b>: ആന്റിബോഡികൾക്ക് ഇനി അവയെ തൊടാനാവില്ല. കില്ലർ ടി-കോശമോ (ഒരിക്കലും ഉന്നം പിഴയ്ക്കില്ല) എൻകെ കോശമോ (പകിടയിൽ 3+) രോഗബാധിത കോശത്തെ കൊല്ലണം.",
   "spread.wormsFeed": "വിരകൾ തിന്നുന്നു",
   "spread.wormsLodgeInTheTissue": "വിരകൾ കലകളിൽ തങ്ങുന്നു",
-  "view.nothingToUndo": "തിരുത്താൻ ഒന്നുമില്ല."
+  "view.nothingToUndo": "തിരുത്താൻ ഒന്നുമില്ല.",
+  "spread.carriersPassOnGerms": "വാഹകർ രോഗാണുക്കളെ കൈമാറുന്നു",
+  "spread.carriersSettleOnTheSkin": "വാഹകർ ത്വക്കിൽ താമസമാക്കുന്നു",
+  "spread.germsSpreadFromAnOrgan": "ഒരു അവയവത്തിൽ നിന്ന് രോഗാണുക്കൾ പടരുന്നു",
+  "spread.passedOnWithABite": "<b>{disease}</b> കടിയിലൂടെ <b>{dz}</b> കൈമാറി.",
+  "spread.settledInTheLeftUncoatedIt": "<b>{disease}</b> {name} ൽ താമസമാക്കി. പൊതിയാതെ വിട്ടാൽ അത് {name2} ലേക്ക് പടരും.",
+  "spread.settledOnThe": "<b>{disease}</b> {name} ൽ താമസമാക്കി.",
+  "spread.spreadFromTheToThe": "<b>{disease}</b> {name} ൽ നിന്ന് <b>{name2}</b> ലേക്ക് പടർന്നു."
 }

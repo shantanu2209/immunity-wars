@@ -228,5 +228,12 @@
   "spread.virusEsHidInsideACell": "{n} વાઇરસ <b>કોષની અંદર છુપાઈ ગયા</b>: ઍન્ટિબૉડી હવે તેમને અડી શકતા નથી. કિલર ટી-કોષ (ક્યારેય ચૂકતો નથી) કે એનકે કોષ (d6 પર 3+) એ ચેપી કોષને મારવો પડશે.",
   "spread.wormsFeed": "કૃમિ ખાય છે",
   "spread.wormsLodgeInTheTissue": "કૃમિ પેશીમાં ચોંટે છે",
-  "view.nothingToUndo": "પાછું લેવા જેવું કંઈ નથી."
+  "view.nothingToUndo": "પાછું લેવા જેવું કંઈ નથી.",
+  "spread.carriersPassOnGerms": "વાહકો જંતુ આગળ આપે છે",
+  "spread.carriersSettleOnTheSkin": "વાહકો ત્વચા પર વસે છે",
+  "spread.germsSpreadFromAnOrgan": "એક અંગમાંથી જંતુ ફેલાય છે",
+  "spread.passedOnWithABite": "<b>{disease}</b> એ ડંખથી <b>{dz}</b> આગળ આપ્યો.",
+  "spread.settledInTheLeftUncoatedIt": "<b>{disease}</b> {name} માં વસ્યો. ઢાંક્યા વિના છોડો તો તે {name2} માં ફેલાશે.",
+  "spread.settledOnThe": "<b>{disease}</b> {name} પર વસ્યો.",
+  "spread.spreadFromTheToThe": "<b>{disease}</b> {name} માંથી <b>{name2}</b> માં ફેલાયો."
 }

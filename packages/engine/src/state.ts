@@ -68,6 +68,10 @@ export interface Invader {
   lodged?: boolean;
   /** Settled in the lymph node of its way in (queue Q26), where it stays until it is killed or the node is wrecked. */
   inNode?: boolean;
+  /** Settled in an organ that spreads on (queue Q43): turns left, uncoated, before it moves on. */
+  settled?: number;
+  /** A louse or flea settled on the Skin (queue Q44): turns left before it passes on a germ. */
+  vectorClock?: number;
   /** The body's own flora (queue Q27): where it lived harmlessly before it got out of place. */
   flora?: OrganKey | 'mouth';
   /**
@@ -267,6 +271,11 @@ export interface GameState {
    * absent in every other game.
    */
   flora?: true;
+  /**
+   * CARRIERS (queue Q44): true only in a game whose pool brings the mechanic vectors; absent in
+   * every other game.
+   */
+  vectors?: true;
   /**
    * FROM MOTHER TO BABY (queue Q30): true only in a game whose pool brings the mechanic newborn;
    * absent in every other game. The body is a newborn's.

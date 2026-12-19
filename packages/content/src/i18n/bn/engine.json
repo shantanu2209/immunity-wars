@@ -228,5 +228,12 @@
   "spread.virusEsHidInsideACell": "{n}টি ভাইরাস <b>একটা কোষের ভেতরে লুকিয়েছে</b>: অ্যান্টিবডি আর এদের ছুঁতে পারে না। সংক্রমিত কোষটাকে মারতে হবে কিলার টি-কোষ (কখনও ফসকায় না) বা এনকে কোষকে (d6-এ 3+)।",
   "spread.wormsFeed": "কৃমিরা খায়",
   "spread.wormsLodgeInTheTissue": "কৃমি কলায় বাসা বাঁধে",
-  "view.nothingToUndo": "ফেরানোর মতো কিছু নেই।"
+  "view.nothingToUndo": "ফেরানোর মতো কিছু নেই।",
+  "spread.carriersPassOnGerms": "বাহকেরা জীবাণু ছড়ায়",
+  "spread.carriersSettleOnTheSkin": "বাহকেরা ত্বকে বাসা বাঁধে",
+  "spread.germsSpreadFromAnOrgan": "একটি অঙ্গ থেকে জীবাণু ছড়ায়",
+  "spread.passedOnWithABite": "<b>{disease}</b> কামড়ে <b>{dz}</b> ছড়িয়ে দিল।",
+  "spread.settledInTheLeftUncoatedIt": "<b>{disease}</b> {name}-এ বাসা বাঁধল। না মুড়ে রাখলে এটি {name2}-এ ছড়িয়ে পড়বে।",
+  "spread.settledOnThe": "<b>{disease}</b> {name}-এ বাসা বাঁধল।",
+  "spread.spreadFromTheToThe": "<b>{disease}</b> {name} থেকে <b>{name2}</b>-এ ছড়িয়ে পড়ল।"
 }

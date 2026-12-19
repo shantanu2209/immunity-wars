@@ -28,7 +28,9 @@ export type OrganKey =
   | 'gut'
   | 'tract'
   | 'eyes'
-  | 'bones';
+  | 'bones'
+  | 'mouth'
+  | 'ears';
 
 /**
  * "vital" = the body dies if it fails. "defence" = damaging it weakens the immune system. "sense"
@@ -48,6 +50,10 @@ export interface OrganDef {
   readonly fedBy?: readonly RouteKey[];
   /** Clear turns to recover a point of integrity (queue Q29). Absent: the rule's own, 2. */
   readonly healAfter?: number;
+  /** Losing it never ends the game (queue Q43, the Ears). */
+  readonly nonFatal?: true;
+  /** An uncoated bacterium settled in it moves on to `organ` after `after` spreads (queue Q43). */
+  readonly spreadsTo?: { readonly organ: OrganKey; readonly after: number };
 }
 
 export type RouteKey = 'nose' | 'gut' | 'contact' | 'wound' | 'bite' | 'blood';

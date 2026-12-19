@@ -400,7 +400,7 @@ describe('C3: the duplicated label tables agree', () => {
     expect(canonical(content.RNAME)).toBe(canonical(onBoard));
     expect(
       Object.keys(content.RESIDENT_NAME).filter((o) => !content.ALL_ORGANS.includes(o as never)),
-    ).toEqual(['skin', 'gut', 'tract', 'eyes', 'bones']);
+    ).toEqual(['skin', 'gut', 'tract', 'eyes', 'bones', 'mouth', 'ears']);
   });
 
   it('UM cell names agree with CNAME, for the six cells CNAME covers', () => {

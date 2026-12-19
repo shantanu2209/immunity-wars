@@ -228,5 +228,12 @@
   "spread.virusEsHidInsideACell": "{n} वायरस <b>कोशिका के अंदर छिप गए</b>: अब एंटीबॉडी उन्हें छू नहीं सकतीं। किलर टी-सेल (कभी नहीं चूकती) या एनके सेल (पासे पर 3+) को संक्रमित कोशिका मारनी होगी।",
   "spread.wormsFeed": "कृमि खाते हैं",
   "spread.wormsLodgeInTheTissue": "कृमि ऊतक में बसते हैं",
-  "view.nothingToUndo": "पूर्ववत करने को कुछ नहीं।"
+  "view.nothingToUndo": "पूर्ववत करने को कुछ नहीं।",
+  "spread.carriersPassOnGerms": "वाहक कीटाणु आगे देते हैं",
+  "spread.carriersSettleOnTheSkin": "वाहक त्वचा पर बस जाते हैं",
+  "spread.germsSpreadFromAnOrgan": "कीटाणु एक अंग से फैलते हैं",
+  "spread.passedOnWithABite": "<b>{disease}</b> ने काटकर <b>{dz}</b> आगे दे दिया।",
+  "spread.settledInTheLeftUncoatedIt": "<b>{disease}</b> {name} में बस गया। बिना लपेटे छोड़ा तो यह {name2} तक फैल जाएगा।",
+  "spread.settledOnThe": "<b>{disease}</b> {name} पर बस गया।",
+  "spread.spreadFromTheToThe": "<b>{disease}</b> {name} से <b>{name2}</b> तक फैल गया।"
 }
