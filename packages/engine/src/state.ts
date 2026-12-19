@@ -279,6 +279,12 @@ export interface GameState {
    * the content's CONDITIONS. Only in a game whose pool brings the mechanic weakened.
    */
   conditions?: string[];
+  /**
+   * ACQUIRED CONDITIONS (queue Q39): only in a game whose pool brings the mechanic acquired. How
+   * many spreads in a row uncontrolled HIV has been out of its way in, and the opportunists each
+   * condition the body may pick up would deal, already narrowed to the game's pool.
+   */
+  acquired?: { hivTurns: number; deals: Record<string, string[]> };
   presentations: number;
   complement: number;
   antivenom: number;

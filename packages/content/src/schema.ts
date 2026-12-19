@@ -281,6 +281,19 @@ export const EventsS = z.strictObject({
       }),
     ),
   }),
+  /**
+   * QUEUE Q39, ACQUIRED CONDITIONS (Shantanu, 19 December 2026): a condition the body picks up during
+   * a game, from what is in play. Uncontrolled HIV, out of its way in for `hivAfter` spreads in a
+   * row, becomes the condition `hiv`; measles that reaches an organ also wipes out `measlesForgets`
+   * of the diseases the body remembered, rounded up; a Spleen that fails does not end the game and
+   * becomes the condition `spleen`. Read only in a game whose pool brings the mechanic acquired.
+   */
+  ACQUIRED: z.strictObject({
+    hivAfter: z.number().int().positive(),
+    hiv: z.string(),
+    measlesForgets: z.number().gt(0).max(1),
+    spleen: z.string(),
+  }),
 });
 
 /* ------------------------------------------------------------------ *
@@ -582,6 +595,16 @@ export const RulesPackS = z
             message: `the condition "${id}" deals "${dz}", which is no card`,
           });
         }
+      }
+    }
+    /* Queue Q39: a condition picked up during a game is one of the conditions. */
+    for (const k of ['hiv', 'spleen'] as const) {
+      if (!p.CONDITIONS.list[p.ACQUIRED[k]]) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['ACQUIRED', k],
+          message: `the acquired condition "${p.ACQUIRED[k]}" is no condition`,
+        });
       }
     }
     /*

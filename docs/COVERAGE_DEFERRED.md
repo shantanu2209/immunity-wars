@@ -55,18 +55,19 @@ because it is an engine change that deliberately re-baselines the corpus.
 - `simulate.ts:335` `cascadePct: lossTurns.length ? cascade / lossTurns.length : 0,`
 - `simulate.ts:368` `if (!n) return [];`
 
-## Uncategorised — still open (49 arms)
+## Uncategorised — still open (54 arms)
 
 Neither multiplayer nor bot-conditional. This is the honest remaining gap.
 
-- `schema.ts:505` `if (master.has(card.dz)) {`
-- `schema.ts:512` `if (card.novel || !(card.dz in p.TROPISM)) {`
-- `schema.ts:567` `if (home !== 'mouth' && !(p.ORGANS[home]?.fedBy ?? []).length) {`
-- `schema.ts:600` `if (m.only && p.DECK_MASTER.some((c) => c.dz === dz)) {`
-- `schema.ts:838` `if (!carded.includes(c)) {`
-- `schema.ts:847` `if (!cells.includes(c)) {`
-- `schema.ts:863` `if (!placed.includes(o)) {`
-- `schema.ts:895` `if (!placedRoutes.includes(r)) {`
+- `schema.ts:518` `if (master.has(card.dz)) {`
+- `schema.ts:525` `if (card.novel || !(card.dz in p.TROPISM)) {`
+- `schema.ts:580` `if (home !== 'mouth' && !(p.ORGANS[home]?.fedBy ?? []).length) {`
+- `schema.ts:602` `if (!p.CONDITIONS.list[p.ACQUIRED[k]]) {`
+- `schema.ts:623` `if (m.only && p.DECK_MASTER.some((c) => c.dz === dz)) {`
+- `schema.ts:861` `if (!carded.includes(c)) {`
+- `schema.ts:870` `if (!cells.includes(c)) {`
+- `schema.ts:886` `if (!placed.includes(o)) {`
+- `schema.ts:918` `if (!placedRoutes.includes(r)) {`
 - `actions.ts:231` `if (g.phase !== 'command') return err('Not in command.');`
 - `actions.ts:308` `if (!c) return err('B-Cell is stationary.');`
 - `actions.ts:344` `if (!c) return err('B-Cell is stationary.');`
@@ -79,32 +80,36 @@ Neither multiplayer nor bot-conditional. This is the honest remaining gap.
 - `actions.ts:712` `if (!attackable(iv)) return err('Cannot reach it in the bloodstream yet.');`
 - `actions.ts:715` `if (apNow(g) < MEMORY_RESPONSE_AP_HARD)`
 - `actions.ts:1067` `if (!org) return;`
-- `construct.ts:215` `default:`
-- `construct.ts:177` `if (!g.deck.length) g.deck = shuffle(g.discard.splice(0));`
-- `construct.ts:350` `: undefined;`
-- `construct.ts:355` `} else if (lodgesInNode(g, c.dz, 'contact')) {`
-- `construct.ts:406` `? [iv.forced as OrganKey]`
-- `construct.ts:727` `if (!c) continue;`
-- `construct.ts:737` `if (card && pool.diseases.includes(dz)) extra.push({ ...card });`
-- `construct.ts:756` `if (picked.length) {`
+- `construct.ts:216` `default:`
+- `construct.ts:178` `if (!g.deck.length) g.deck = shuffle(g.discard.splice(0));`
+- `construct.ts:351` `: undefined;`
+- `construct.ts:356` `} else if (lodgesInNode(g, c.dz, 'contact')) {`
+- `construct.ts:407` `? [iv.forced as OrganKey]`
+- `construct.ts:741` `if (!c) continue;`
+- `construct.ts:751` `if (card && pool.diseases.includes(dz)) extra.push({ ...card });`
+- `construct.ts:770` `if (picked.length) {`
 - `effects.ts:66` `if (/Cellulitis/.test(iv.disease) && by === 'antibody') s2.strepKilledByAntibody = true;`
-- `queries.ts:166` `return home === 'mouth' || g.organList.includes(home) ? home : null;`
-- `queries.ts:252` `const node = g.nodes ? g.nodes[lane] : undefined;`
-- `queries.ts:268` `const node = g.nodes ? g.nodes[lane] : undefined;`
-- `queries.ts:269` `if (!node || node.hp <= 0) return [];`
-- `queries.ts:387` `const mod = g.fx ? (g.fx.apMod ?? 0) : 0;`
-- `queries.ts:417` `return [...FAM_KEYS, 'X'].reduce((n, f) => n + (g.ab[f] ?? 0), 0);`
-- `queries.ts:421` `return (g.ab[famOf(iv)] ?? 0) > 0;`
-- `queries.ts:469` `if (!g.flags.dendritic) {`
-- `queries.ts:508` `if (less > 0) {`
-- `queries.ts:526` `if (conditionLess(g, 'capLess') > 0) capReasons.push('a long-term condition');`
-- `queries.ts:566` `if (!attackable(iv)) return false;`
-- `queries.ts:581` `if (!attackable(iv)) return false;`
-- `queries.ts:688` `if (iv.zone === 'hub') return n.step <= NK_RANGE;`
-- `spread.ts:74` `if (!g.flags.rareEvents || !g.rare.armed || g.rare.fired) return false;`
-- `spread.ts:77` `if (!e) return false;`
-- `spread.ts:174` `default:`
-- `spread.ts:767` `if (fromDeck.length) {`
-- `spread.ts:772` `if (memoryHit(g, c.dz) && c.type !== 'venom') iv.remembered = true;`
-- `spread.ts:772` `if (memoryHit(g, c.dz) && c.type !== 'venom') iv.remembered = true;`
-- `spread.ts:937` `if (node) node.ate = false; // and so may each lymph node's own macrophage (queue Q26)`
+- `queries.ts:167` `return home === 'mouth' || g.organList.includes(home) ? home : null;`
+- `queries.ts:262` `const node = g.nodes ? g.nodes[lane] : undefined;`
+- `queries.ts:278` `const node = g.nodes ? g.nodes[lane] : undefined;`
+- `queries.ts:279` `if (!node || node.hp <= 0) return [];`
+- `queries.ts:397` `const mod = g.fx ? (g.fx.apMod ?? 0) : 0;`
+- `queries.ts:427` `return [...FAM_KEYS, 'X'].reduce((n, f) => n + (g.ab[f] ?? 0), 0);`
+- `queries.ts:431` `return (g.ab[famOf(iv)] ?? 0) > 0;`
+- `queries.ts:479` `if (!g.flags.dendritic) {`
+- `queries.ts:518` `if (less > 0) {`
+- `queries.ts:536` `if (conditionLess(g, 'capLess') > 0) capReasons.push('a long-term condition');`
+- `queries.ts:576` `if (!attackable(iv)) return false;`
+- `queries.ts:591` `if (!attackable(iv)) return false;`
+- `queries.ts:698` `if (iv.zone === 'hub') return n.step <= NK_RANGE;`
+- `spread.ts:79` `if (!g.flags.rareEvents || !g.rare.armed || g.rare.fired) return false;`
+- `spread.ts:82` `if (!e) return false;`
+- `spread.ts:179` `default:`
+- `spread.ts:778` `if (fromDeck.length) {`
+- `spread.ts:783` `if (memoryHit(g, c.dz) && c.type !== 'venom') iv.remembered = true;`
+- `spread.ts:783` `if (memoryHit(g, c.dz) && c.type !== 'venom') iv.remembered = true;`
+- `spread.ts:951` `if (node) node.ate = false; // and so may each lymph node's own macrophage (queue Q26)`
+- `spread.ts:970` `if (!known.length) return;`
+- `spread.ts:994` `if (card) extra.push({ ...card });`
+- `spread.ts:996` `if (extra.length) g.deck = shuffle(g.deck.concat(extra));`
+- `spread.ts:1006` `if (!a) return;`

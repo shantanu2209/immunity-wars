@@ -168,5 +168,11 @@
         "opportunists": ["Listeria", "Tuberculosis"]
       }
     }
+  },
+  "ACQUIRED": {
+    "hivAfter": 4,
+    "hiv": "hiv",
+    "measlesForgets": 0.5,
+    "spleen": "noSpleen"
   }
 }

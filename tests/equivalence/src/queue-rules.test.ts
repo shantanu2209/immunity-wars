@@ -15,6 +15,7 @@ import { describe, expect, it } from 'vitest';
 
 import {
   ALL_ORGANS as BODY_TODAY,
+  ACQUIRED,
   CONDITIONS,
   DECK_MORE,
   LYMPH_STEP,
@@ -3090,5 +3091,233 @@ describe('Q37 and Q38 (docs/LOOK_PLAN.md sections 71 and 72): the sexual and uri
       });
       expect(a, `seed ${String(seed)}`).toEqual(b);
     }
+  });
+});
+
+describe('Q39 (docs/LOOK_PLAN.md section 74): conditions the body picks up in play', () => {
+  // In a game whose pool brings the mechanic acquired, what is in play can weaken the body for the
+  // rest of the game: HIV left uncontrolled becomes advanced HIV, measles wipes out half of what the
+  // body remembers, and a Spleen that fails leaves the body without one, which does not end the
+  // game. Nothing of it reaches a game without the mechanic. Both engines agree byte for byte.
+  const ALL_DISEASES = [...port.DECK_MASTER, ...DECK_MORE].filter((c) => !c.novel).map((c) => c.dz);
+  const ORGANS_FULL = [...BODY_TODAY, 'skin', 'gut', 'tract', 'eyes', 'bones'];
+  const ACQ = { diseases: ALL_DISEASES, organs: ORGANS_FULL, mechanics: ['acquired'] };
+  const FULL = { diseases: ALL_DISEASES, organs: ORGANS_FULL, mechanics: [] };
+  const card = (dz: string): Raw => {
+    const c = [...port.DECK_MASTER, ...DECK_MORE].find((x) => x.dz === dz);
+    if (!c) throw new Error(`there is no card "${dz}": this test is aimed at nothing`);
+    return { ...c };
+  };
+  const fresh = (E: Engine, cfg: Raw, diff = 'training'): Game =>
+    E.newGame({ difficulty: diff, ...cfg }) as Game;
+  const conds = (g: Game): string[] => (g['conditions'] as unknown as string[] | undefined) ?? [];
+  const organs = (g: Game): Record<string, Raw> => g['organs'] as unknown as Record<string, Raw>;
+  const deckOf = (g: Game): string[] =>
+    (g['deck'] as unknown as Raw[]).map((c) => c['dz'] as string);
+  /** HIV in the blood, as a newborn's mother passes it on, so that it starts in the body. */
+  const hivInBlood = (E: Engine, g: Game): Raw =>
+    (E.makeInvader as (g: Game, c: Raw, m: string) => unknown)(g, card('HIV'), 'placenta') as Raw;
+
+  /** Keeps an HIV in the blood each spread, as uncontrolled HIV would be, and plays the turns. */
+  function hivTurns(E: Engine, g: Game, turns: number): void {
+    for (let t = 0; t < turns; t += 1) {
+      for (const action of ['draw', 'beginCommand']) E.applyAction(g, { action } as never);
+      const ivs = g['invaders'] as unknown as Raw[];
+      if (!ivs.some((iv) => iv['killsHelper'] && iv['zone'] !== 'route'))
+        ivs.push(hivInBlood(E, g));
+      E.applyAction(g, { action: 'endCommand' } as never);
+    }
+  }
+
+  it('the mechanic gives the body a record; nothing of it reaches a game without the mechanic', () => {
+    for (const [name, E] of ENGINES) {
+      expect(fresh(E, { pool: ACQ })['acquired'], `${name}: NO RECORD`).toMatchObject({
+        hivTurns: 0,
+      });
+      for (const cfg of [{}, { pool: FULL }])
+        expect(fresh(E, cfg)['acquired'], `${name}: A RECORD WITHOUT THE MECHANIC`).toBeUndefined();
+    }
+  });
+
+  it('HIV left in the blood for four spreads becomes advanced HIV, with its opportunists', () => {
+    for (const [name, E] of ENGINES)
+      for (const seed of SEEDS) {
+        installRng(seed);
+        try {
+          const g = fresh(E, { pool: ACQ });
+          const opp = (g['acquired'] as unknown as { deals: Record<string, string[]> }).deals[
+            'hiv'
+          ];
+          expect(opp?.length, `${name}: ADVANCED HIV DEALS NOTHING`).toBeGreaterThan(0);
+          hivTurns(E, g, ACQUIRED.hivAfter - 1);
+          const where = `${name}, seed ${String(seed)}`;
+          expect(conds(g), `${where}: TOO SOON`).not.toContain('hiv');
+          const before = deckOf(g).length;
+          hivTurns(E, g, 1);
+          if (g['lost']) continue;
+          expect(conds(g), `${where}: UNCONTROLLED HIV DID NOT ADVANCE`).toContain('hiv');
+          expect(JSON.stringify(g['log']), where).toContain(CONDITIONS.list['hiv']?.name);
+          expect(
+            deckOf(g).length,
+            `${where}: ITS OPPORTUNISTS WERE NOT DEALT`,
+          ).toBeGreaterThanOrEqual(before + (opp?.length ?? 0) - 2);
+        } finally {
+          restoreRng();
+        }
+      }
+  });
+
+  it('measles that reaches an organ wipes out half of what the body remembers, rounded up', () => {
+    for (const [name, E] of ENGINES) {
+      installRng(3);
+      try {
+        const g = fresh(E, { pool: ACQ });
+        const known = ['Cholera', 'Typhoid', 'Influenza', 'Tetanus'];
+        g['memory'] = Object.fromEntries(known.map((k) => [k, true])) as never;
+        for (const action of ['draw', 'beginCommand']) E.applyAction(g, { action } as never);
+        const iv = E.makeInvader(g, card('Measles')) as unknown as Raw;
+        Object.assign(iv, { zone: 'branch', organ: 'lungs', step: 0 });
+        (g['invaders'] as unknown as Raw[]).push(iv);
+        E.applyAction(g, { action: 'endCommand' } as never);
+        const log = JSON.stringify(g['log']);
+        expect(log, `${name}: MEASLES NEVER REACHED THE LUNGS`).toContain(
+          '<b>Measles</b> infected',
+        );
+        const left = known.filter((k) => (g['memory'] as unknown as Raw)[k]);
+        expect(left.length, `${name}: MEASLES DID NOT WIPE OUT HALF OF THE MEMORY`).toBe(2);
+        expect(log, name).toContain('wiped out part of your immune memory');
+      } finally {
+        restoreRng();
+      }
+    }
+  });
+
+  it('a Spleen that fails leaves the body without one, and the game goes on', () => {
+    for (const [name, E] of ENGINES) {
+      installRng(2);
+      try {
+        const g = fresh(E, { pool: ACQ });
+        const before = deckOf(g).length;
+        for (const action of ['draw', 'beginCommand']) E.applyAction(g, { action } as never);
+        const spleen = organs(g)['spleen'] as Raw;
+        spleen['hp'] = 0;
+        E.applyAction(g, { action: 'endCommand' } as never);
+        expect(g['lost'], `${name}: A FAILED SPLEEN ENDED THE GAME`).toBeFalsy();
+        expect(conds(g), `${name}: NO CONDITION WAS PICKED UP`).toContain('noSpleen');
+        expect(organs(g)['spleen'], name).toMatchObject({ chronic: true });
+        expect(deckOf(g).length, name).toBeGreaterThan(before - 3);
+      } finally {
+        restoreRng();
+      }
+    }
+  });
+
+  it('the two engines agree after every action, byte for byte', () => {
+    for (const seed of SEEDS) {
+      const [a, b] = ENGINES.map(([, E]) => {
+        installRng(seed);
+        try {
+          const g = fresh(E, { pool: ACQ }, 'hard');
+          const states: string[] = [];
+          for (let t = 0; t < 8 && !g['lost'] && !g['won']; t += 1)
+            for (const action of ['draw', 'beginCommand', 'endCommand']) {
+              if (action === 'endCommand') {
+                const ivs = g['invaders'] as unknown as Raw[];
+                if (t % 2 === 0) ivs.push(hivInBlood(E, g));
+                if (t === 3) (organs(g)['spleen'] as Raw)['hp'] = 0;
+              }
+              E.applyAction(g, { action } as never);
+              states.push(JSON.stringify(normalise(g)), JSON.stringify(E.viewState(g)));
+            }
+          return states;
+        } finally {
+          restoreRng();
+        }
+      });
+      expect(a?.length).toBeGreaterThan(3);
+      expect(a, `seed ${String(seed)}`).toEqual(b);
+    }
+  });
+
+  it('CONTROL: the original, untouched, picks up nothing in play', () => {
+    expect(fresh(ORIGINAL, { pool: ACQ })['acquired']).toBeUndefined();
+  });
+});
+
+describe('Q40 and Q41 (docs/LOOK_PLAN.md sections 75 and 76): the rare pack, and the locked opportunists pack', () => {
+  // The cards that need no new part of the body, made as Q37's and Q38's were: in the content and
+  // as three edits to the original for each. The opportunists pack is locked and played only by the
+  // weakened body. Both engines agree byte for byte.
+  const PACKS_HERE = [
+    ['Q40', 'rare', 33],
+    ['Q41', 'opportunists', 10],
+  ] as const;
+  const ALL_DISEASES = [...port.DECK_MASTER, ...DECK_MORE].filter((c) => !c.novel).map((c) => c.dz);
+  const ORGANS_FULL = [...BODY_TODAY, 'skin', 'gut', 'tract', 'eyes', 'bones'];
+  const FULL = { diseases: ALL_DISEASES, organs: ORGANS_FULL, mechanics: [] };
+  const fresh = (E: Engine, cfg: Raw, diff = 'normal'): Game =>
+    E.newGame({ difficulty: diff, ...cfg }) as Game;
+  const deckOf = (g: Game): string[] => (g['deck'] as { dz: string }[]).map((c) => c.dz);
+
+  for (const [queue, id, n] of PACKS_HERE) {
+    const CARDS = PACKS.find((p) => p.id === id)?.brings.diseases ?? [];
+
+    it(`${queue}: the ${id} pack is ${n} cards, each a card the engine has`, () => {
+      expect(CARDS).toHaveLength(n);
+      for (const dz of CARDS)
+        expect(
+          DECK_MORE.map((c) => c.dz),
+          dz,
+        ).toContain(dz);
+    });
+
+    it(`${queue}: a whole body deals every one of them, in both engines alike`, () => {
+      for (const [name, E] of ENGINES) {
+        const deck = deckOf(fresh(E, { pool: FULL }));
+        for (const dz of CARDS) {
+          const what = name === 'the port' ? 'THE PORT' : 'THE ORIGINAL';
+          expect(deck, `${what} DOES NOT DEAL ${dz}`).toContain(dz);
+        }
+      }
+    });
+
+    it(`${queue}: each arrives when it is written on a whole body, the same in both engines`, () => {
+      for (const diff of ['training', 'normal', 'hard'])
+        for (const dz of CARDS) {
+          const [a, b] = ENGINES.map(([name, E]) => {
+            installRng(7);
+            try {
+              const g = fresh(E, { pool: FULL, written: [[dz]] }, diff);
+              E.applyAction(g, { action: 'draw' } as never);
+              expect(
+                (g['invaders'] as { disease: string }[]).map((i) => i.disease),
+                `${name}, ${diff}: ${dz} DID NOT ARRIVE`,
+              ).toContain(dz);
+              return JSON.stringify(normalise(g));
+            } finally {
+              restoreRng();
+            }
+          });
+          expect(a, `${diff}: ${dz}`).toEqual(b);
+        }
+    });
+  }
+
+  it('Q40: the rare pack is free, and every whole body plays it', () => {
+    expect(PACKS.find((p) => p.id === 'rare')?.access).toBe('free');
+    const playing = MODES.filter((m) => m.packs.includes('rare')).map((m) => m.id);
+    expect(playing, 'THE RARE PACK IS NOT PLAYED BY EVERY WHOLE BODY, OR BY ANOTHER MODE').toEqual([
+      'fullBody',
+      'newborn',
+      'weakened',
+    ]);
+  });
+
+  it('Q41: the opportunists pack is locked, and only the weakened body plays it', () => {
+    expect(PACKS.find((p) => p.id === 'opportunists')?.access).toBe('locked');
+    const playing = MODES.filter((m) => m.packs.includes('opportunists')).map((m) => m.id);
+    expect(playing, 'A MODE BUT THE WEAKENED BODY PLAYS THE OPPORTUNISTS PACK').toEqual([
+      'weakened',
+    ]);
   });
 });

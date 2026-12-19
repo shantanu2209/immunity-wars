@@ -32,7 +32,8 @@
     "lymphNodes",
     "ownFlora",
     "newborn",
-    "weakened"
+    "weakened",
+    "acquired"
   ],
   "MEDICINES": ["antitoxin", "antivenom", "vaccine"],
   "PACKS": [
@@ -639,6 +640,102 @@
           "Nocardiosis",
           "Bacillary angiomatosis",
           "Mycobacterium abscessus infection"
+        ],
+        "cells": [],
+        "organs": [],
+        "routes": [],
+        "classes": [],
+        "events": [],
+        "rareEvents": [],
+        "medicines": [],
+        "mechanics": []
+      }
+    },
+    {
+      "id": "acquired",
+      "access": "locked",
+      "rules": "4.3.0",
+      "needs": ["core"],
+      "brings": {
+        "diseases": [],
+        "cells": [],
+        "organs": [],
+        "routes": [],
+        "classes": [],
+        "events": [],
+        "rareEvents": [],
+        "medicines": [],
+        "mechanics": ["acquired"]
+      }
+    },
+    {
+      "id": "rare",
+      "access": "free",
+      "rules": "4.3.0",
+      "needs": ["core", "skin", "gut", "eyes"],
+      "brings": {
+        "diseases": [
+          "Oroya fever",
+          "Borrelia miyamotoi disease",
+          "Louse-borne relapsing fever",
+          "Sennetsu fever",
+          "Capnocytophaga infection",
+          "Chromobacterium infection",
+          "Cronobacter infection",
+          "Aeromonas infection",
+          "Strep zooepidemicus infection",
+          "African tick-bite fever",
+          "Balamuthia encephalitis",
+          "Banna virus encephalitis",
+          "Borna disease virus encephalitis",
+          "Bourbon virus disease",
+          "Bunyamwera fever",
+          "Colorado tick fever",
+          "Coxsackie B virus infection",
+          "Heartland virus disease",
+          "Herpes B virus encephalitis",
+          "Human bocavirus infection",
+          "Louping ill",
+          "Murray Valley encephalitis",
+          "Sapovirus diarrhoea",
+          "Usutu virus infection",
+          "Venezuelan equine encephalitis",
+          "Western equine encephalitis",
+          "Alveolar echinococcosis",
+          "Coenurosis",
+          "Dirofilariasis",
+          "Giant kidney worm infection",
+          "Hepatic capillariasis",
+          "Lancet liver fluke",
+          "Opisthorchiasis"
+        ],
+        "cells": [],
+        "organs": [],
+        "routes": [],
+        "classes": [],
+        "events": [],
+        "rareEvents": [],
+        "medicines": [],
+        "mechanics": []
+      }
+    },
+    {
+      "id": "opportunists",
+      "access": "locked",
+      "rules": "4.3.0",
+      "needs": ["core", "skin", "tract"],
+      "brings": {
+        "diseases": [
+          "Stenotrophomonas infection",
+          "Serratia infection",
+          "Enterobacter infection",
+          "Burkholderia cepacia infection",
+          "Rhodococcus equi pneumonia",
+          "Corynebacterium jeikeium line infection",
+          "Scedosporiosis",
+          "Trichosporonosis",
+          "Emergomycosis",
+          "Mycobacterium kansasii lung disease"
         ],
         "cells": [],
         "organs": [],

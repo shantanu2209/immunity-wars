@@ -5530,3 +5530,72 @@ catalogues' `title.name` already said so. What changed with it:
   in `tools/legacy`, which are not edited; the developer pages' titles; the name in the upload key's
   certificate. The Android app takes the new name with its next store build.
 - **Held:** the shell's test reads the ruled name from the Android project and from Capacitor's file.
+
+## 74. Ruled 19 December 2026: conditions the body picks up in play
+
+Asked how the body gets weakened in the hospital pack's mode, and whether diseases already in the
+game could give a natural link, he was put three links with a recommendation, and answered: *"yes
+build those 3 (i thought we alrady had the measles thingy)"*.
+
+**The measles rule he remembered is there, and is smaller than its words.** Today, when measles
+reaches an organ in a game with specials, antigen presentation goes back to 0; the diseases the body
+remembers are kept. Its log line says *"every antigen you had learned is GONE"*, which says more than
+it does. It is engine text and the standard game, and is not changed.
+
+### Built: queue Q39
+
+[`DEVIATIONS.md`](DEVIATIONS.md) #39 has the whole of it: HIV in the body as four spreads in a row
+begin becomes advanced HIV; measles that reaches an organ wipes out half the memory; a Spleen that
+fails leaves the body without one and the game goes on. A mechanic `acquired` in a locked pack of its
+own, played by the three hidden modes of the whole body. The engine's two new sentences are in all
+twenty catalogues, translated by Claude and read by no native speaker.
+
+- **Unruled, and his to overrule:** four spreads; half, rounded up, at random; a failed Spleen ending
+  nothing in these modes.
+- **Controls, each fired:** `queue-q39-uncontrolled-hiv-advances`,
+  `queue-q39-a-failed-spleen-is-no-loss`, `queue-q39-measles-forgets-half`; and
+  `hospital-pack-only-for-the-weakened-body`, `themed-packs-dealt-by-every-whole-body`,
+  `bites-pack-dealt-by-every-whole-body` and `food-pack-dealt-by-every-whole-body`, re-aimed at the
+  modes as they now read.
+- **Not deployed.** Nothing a player sees changed.
+
+
+## 75. Built 19 December 2026: the rare pack
+
+His ruling, relayed the same morning: *"we should do the 75 now then build the new body parts and
+then the 95"*. The catalogue had about 75 diseases left that need no new part of the body. Read one
+by one, 43 are named diseases with a cause of their own; the rest are umbrellas, already cards under
+another name, or too little known to play.
+
+### Built: queue Q40
+
+[`DEVIATIONS.md`](DEVIATIONS.md) #40 has the whole of it: thirty-three cards, from Oroya fever to
+Opisthorchiasis, in the free pack `rare`, dealt by the three hidden modes of the whole body. Their
+names and library text are in all twenty languages, translated by Claude and read by no native
+speaker.
+
+- **Unruled, and his to overrule:** the choice of the 33 and each one's kind, way in, organs and
+  class; Pentastomiasis, lung capillariasis and Mammomonogamiasis left out.
+- **Controls, each fired:** `queue-q40-both-engines-deal-the-rare-pack`; and
+  `hospital-pack-only-for-the-weakened-body`, `themed-packs-dealt-by-every-whole-body`,
+  `bites-pack-dealt-by-every-whole-body`, `food-pack-dealt-by-every-whole-body` and
+  `reachability-report-whole`, re-aimed at the files as they now read.
+- **Not deployed.** Nothing a player sees changed but thirty-three entries in the library.
+
+## 76. Built 19 December 2026: the locked opportunists pack
+
+### Built: queue Q41
+
+[`DEVIATIONS.md`](DEVIATIONS.md) #41 has the whole of it: the other ten of the 43 are opportunists,
+in the **locked** pack `opportunists`, played by the hidden mode `weakened` and no other, as the
+hospital pack is. No condition deals them a second time. The medical review is regenerated, with
+§75: 2,051 claims.
+
+- **Unruled, and his to overrule:** the choice of the ten and each one's kind, way in, organs and
+  class; that no condition deals them again.
+- **Controls, each fired:** `queue-q41-both-engines-deal-the-opportunists-pack`,
+  `opportunists-pack-only-for-the-weakened-body`.
+- **Not deployed.** Nothing a player sees changed but ten entries in the library.
+
+Next: the new body parts (mouth and teeth, the ear, lice and fleas), put to him first; then the
+cards that need them.
