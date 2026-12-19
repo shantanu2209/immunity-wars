@@ -5,7 +5,7 @@
     "packVersion": "1.6.0",
     "rulesVersion": "4.3.0"
   },
-  "total": 2051,
+  "total": 2146,
   "parts": [
     {
       "key": "diseases",
@@ -11429,6 +11429,552 @@
           "subject": "Mycobacterium kansasii lung disease",
           "label": "Can infect (game simplification)",
           "text": "In the game, this disease can damage only: Lungs."
+        },
+        {
+          "id": "DISEASE/Tooth decay/Discovered",
+          "subject": "Tooth decay",
+          "label": "Discovered",
+          "text": "In 1890 Willoughby Miller showed that bacteria in the mouth turn sugar into acid, and the acid dissolves the teeth."
+        },
+        {
+          "id": "DISEASE/Tooth decay/Causes",
+          "subject": "Tooth decay",
+          "label": "Causes",
+          "text": "Holes in the teeth, then toothache; left alone, an abscess in the jaw."
+        },
+        {
+          "id": "DISEASE/Tooth decay/Found",
+          "subject": "Tooth decay",
+          "label": "Found",
+          "text": "Everywhere; Streptococcus mutans passes from mouth to mouth, often from a parent to a baby."
+        },
+        {
+          "id": "DISEASE/Tooth decay/Prevent",
+          "subject": "Tooth decay",
+          "label": "Prevent",
+          "text": "Brushing twice a day with fluoride toothpaste, and less sugar between meals."
+        },
+        {
+          "id": "DISEASE/Tooth decay/Treat",
+          "subject": "Tooth decay",
+          "label": "Treat",
+          "text": "A dentist removes the decay and fills the hole."
+        },
+        {
+          "id": "DISEASE/Tooth decay/Fact",
+          "subject": "Tooth decay",
+          "label": "Card fact",
+          "text": "Tooth decay is the most common disease in the world: about two billion people have it in their adult teeth."
+        },
+        {
+          "id": "DISEASE/Tooth decay/CanInfect",
+          "subject": "Tooth decay",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Mouth and teeth."
+        },
+        {
+          "id": "DISEASE/Gum disease/Discovered",
+          "subject": "Gum disease",
+          "label": "Discovered",
+          "text": "Porphyromonas gingivalis, one of the bacteria behind it, was given its name in 1988; it cuts up complement, one of the body's alarms."
+        },
+        {
+          "id": "DISEASE/Gum disease/Causes",
+          "subject": "Gum disease",
+          "label": "Causes",
+          "text": "Red, swollen gums that bleed; over years the bone that holds the teeth wears away and the teeth loosen."
+        },
+        {
+          "id": "DISEASE/Gum disease/Found",
+          "subject": "Gum disease",
+          "label": "Found",
+          "text": "Everywhere; about one adult in five has it badly."
+        },
+        {
+          "id": "DISEASE/Gum disease/Prevent",
+          "subject": "Gum disease",
+          "label": "Prevent",
+          "text": "Brushing and cleaning between the teeth, and not smoking."
+        },
+        {
+          "id": "DISEASE/Gum disease/Treat",
+          "subject": "Gum disease",
+          "label": "Treat",
+          "text": "A dentist cleans the teeth below the gum line; sometimes antibiotics."
+        },
+        {
+          "id": "DISEASE/Gum disease/CanInfect",
+          "subject": "Gum disease",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Mouth and teeth."
+        },
+        {
+          "id": "DISEASE/Trench mouth/Discovered",
+          "subject": "Trench mouth",
+          "label": "Discovered",
+          "text": "It is also called Vincent's disease, after Henri Vincent, who described it in the 1890s, and it was common among soldiers in the trenches of the First World War."
+        },
+        {
+          "id": "DISEASE/Trench mouth/Causes",
+          "subject": "Trench mouth",
+          "label": "Causes",
+          "text": "Painful, bleeding gums with grey ulcers and bad breath, coming on in days."
+        },
+        {
+          "id": "DISEASE/Trench mouth/Found",
+          "subject": "Trench mouth",
+          "label": "Found",
+          "text": "In people who are run down, stressed, smoking or poorly fed."
+        },
+        {
+          "id": "DISEASE/Trench mouth/Prevent",
+          "subject": "Trench mouth",
+          "label": "Prevent",
+          "text": "Looking after the teeth and gums, and eating well."
+        },
+        {
+          "id": "DISEASE/Trench mouth/Treat",
+          "subject": "Trench mouth",
+          "label": "Treat",
+          "text": "A dentist cleans the gums; the antibiotic metronidazole and a mouthwash."
+        },
+        {
+          "id": "DISEASE/Trench mouth/CanInfect",
+          "subject": "Trench mouth",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Mouth and teeth."
+        },
+        {
+          "id": "DISEASE/Oral thrush/Discovered",
+          "subject": "Oral thrush",
+          "label": "Discovered",
+          "text": "It is caused by Candida albicans, a yeast that lives harmlessly in most mouths until it gets the chance to grow."
+        },
+        {
+          "id": "DISEASE/Oral thrush/Causes",
+          "subject": "Oral thrush",
+          "label": "Causes",
+          "text": "White patches on the tongue and inside the cheeks that leave red, sore skin when wiped."
+        },
+        {
+          "id": "DISEASE/Oral thrush/Found",
+          "subject": "Oral thrush",
+          "label": "Found",
+          "text": "Babies, people with dentures, people using asthma inhalers, and anyone whose immune system is weak."
+        },
+        {
+          "id": "DISEASE/Oral thrush/Prevent",
+          "subject": "Oral thrush",
+          "label": "Prevent",
+          "text": "Rinsing the mouth after using an inhaler, and cleaning dentures."
+        },
+        {
+          "id": "DISEASE/Oral thrush/Treat",
+          "subject": "Oral thrush",
+          "label": "Treat",
+          "text": "Antifungal drops or gel such as nystatin or miconazole."
+        },
+        {
+          "id": "DISEASE/Oral thrush/CanInfect",
+          "subject": "Oral thrush",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Mouth and teeth."
+        },
+        {
+          "id": "DISEASE/Actinomycosis/Discovered",
+          "subject": "Actinomycosis",
+          "label": "Discovered",
+          "text": "James Israel described it in people in 1878, and the bacterium Actinomyces israelii is named after him."
+        },
+        {
+          "id": "DISEASE/Actinomycosis/Causes",
+          "subject": "Actinomycosis",
+          "label": "Causes",
+          "text": "A hard lump in the jaw that grows slowly and opens through the skin, draining yellow grains."
+        },
+        {
+          "id": "DISEASE/Actinomycosis/Found",
+          "subject": "Actinomycosis",
+          "label": "Found",
+          "text": "Everywhere, but rare; the bacteria live in the mouth and get in after a tooth is pulled or the jaw is hurt."
+        },
+        {
+          "id": "DISEASE/Actinomycosis/Prevent",
+          "subject": "Actinomycosis",
+          "label": "Prevent",
+          "text": "Good care of the teeth and gums."
+        },
+        {
+          "id": "DISEASE/Actinomycosis/Treat",
+          "subject": "Actinomycosis",
+          "label": "Treat",
+          "text": "Penicillin for months, and sometimes surgery to drain it."
+        },
+        {
+          "id": "DISEASE/Actinomycosis/CanInfect",
+          "subject": "Actinomycosis",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Mouth and teeth, Lungs."
+        },
+        {
+          "id": "DISEASE/Noma/Discovered",
+          "subject": "Noma",
+          "label": "Discovered",
+          "text": "In 2023 the World Health Organization added noma to its list of neglected tropical diseases."
+        },
+        {
+          "id": "DISEASE/Noma/Causes",
+          "subject": "Noma",
+          "label": "Causes",
+          "text": "A sore on the gum that within days destroys the soft tissue and bone of the face."
+        },
+        {
+          "id": "DISEASE/Noma/Found",
+          "subject": "Noma",
+          "label": "Found",
+          "text": "Young children in the poorest places, mostly in Africa, after measles or when they are badly fed."
+        },
+        {
+          "id": "DISEASE/Noma/Prevent",
+          "subject": "Noma",
+          "label": "Prevent",
+          "text": "Good food, clean water, care of the mouth, and the measles vaccine."
+        },
+        {
+          "id": "DISEASE/Noma/Treat",
+          "subject": "Noma",
+          "label": "Treat",
+          "text": "Antibiotics and food given early save most children; later, surgery rebuilds the face."
+        },
+        {
+          "id": "DISEASE/Noma/Fact",
+          "subject": "Noma",
+          "label": "Card fact",
+          "text": "Without treatment, up to nine children in ten with noma die."
+        },
+        {
+          "id": "DISEASE/Noma/CanInfect",
+          "subject": "Noma",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Mouth and teeth."
+        },
+        {
+          "id": "DISEASE/Middle ear infection/Discovered",
+          "subject": "Middle ear infection",
+          "label": "Discovered",
+          "text": "It is most often caused by Streptococcus pneumoniae and Haemophilus influenzae, which climb up from the back of the nose."
+        },
+        {
+          "id": "DISEASE/Middle ear infection/Causes",
+          "subject": "Middle ear infection",
+          "label": "Causes",
+          "text": "Earache, fever and a red, bulging eardrum; sometimes the eardrum bursts and pus runs out."
+        },
+        {
+          "id": "DISEASE/Middle ear infection/Found",
+          "subject": "Middle ear infection",
+          "label": "Found",
+          "text": "Everywhere; most children have at least one before the age of three, often after a cold."
+        },
+        {
+          "id": "DISEASE/Middle ear infection/Prevent",
+          "subject": "Middle ear infection",
+          "label": "Prevent",
+          "text": "The pneumococcal vaccine, and keeping babies away from tobacco smoke."
+        },
+        {
+          "id": "DISEASE/Middle ear infection/Treat",
+          "subject": "Middle ear infection",
+          "label": "Treat",
+          "text": "Pain relief; antibiotics such as amoxicillin when it does not settle."
+        },
+        {
+          "id": "DISEASE/Middle ear infection/Fact",
+          "subject": "Middle ear infection",
+          "label": "Card fact",
+          "text": "A child's Eustachian tube, which joins the throat to the middle ear, is short and flat, so germs from a cold get up it easily."
+        },
+        {
+          "id": "DISEASE/Middle ear infection/CanInfect",
+          "subject": "Middle ear infection",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Ears."
+        },
+        {
+          "id": "DISEASE/Outer ear infection/Discovered",
+          "subject": "Outer ear infection",
+          "label": "Discovered",
+          "text": "It is also called swimmer's ear, and is most often caused by Pseudomonas aeruginosa, a bacterium that thrives in water."
+        },
+        {
+          "id": "DISEASE/Outer ear infection/Causes",
+          "subject": "Outer ear infection",
+          "label": "Causes",
+          "text": "An itchy, painful, swollen ear canal that hurts when the ear is pulled."
+        },
+        {
+          "id": "DISEASE/Outer ear infection/Found",
+          "subject": "Outer ear infection",
+          "label": "Found",
+          "text": "Everywhere, mostly in swimmers and in hot, damp weather."
+        },
+        {
+          "id": "DISEASE/Outer ear infection/Prevent",
+          "subject": "Outer ear infection",
+          "label": "Prevent",
+          "text": "Drying the ears after swimming, and not poking things into them."
+        },
+        {
+          "id": "DISEASE/Outer ear infection/Treat",
+          "subject": "Outer ear infection",
+          "label": "Treat",
+          "text": "Antibiotic ear drops."
+        },
+        {
+          "id": "DISEASE/Outer ear infection/CanInfect",
+          "subject": "Outer ear infection",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Ears."
+        },
+        {
+          "id": "DISEASE/Mastoiditis/Discovered",
+          "subject": "Mastoiditis",
+          "label": "Discovered",
+          "text": "Before antibiotics it often killed children, and the operation for it was one of the commonest operations there was."
+        },
+        {
+          "id": "DISEASE/Mastoiditis/Causes",
+          "subject": "Mastoiditis",
+          "label": "Causes",
+          "text": "Swelling, redness and pain behind the ear, which is pushed forward, with fever."
+        },
+        {
+          "id": "DISEASE/Mastoiditis/Found",
+          "subject": "Mastoiditis",
+          "label": "Found",
+          "text": "After a middle ear infection that is not treated, when it spreads into the bone behind the ear."
+        },
+        {
+          "id": "DISEASE/Mastoiditis/Prevent",
+          "subject": "Mastoiditis",
+          "label": "Prevent",
+          "text": "Treating middle ear infections properly."
+        },
+        {
+          "id": "DISEASE/Mastoiditis/Treat",
+          "subject": "Mastoiditis",
+          "label": "Treat",
+          "text": "Antibiotics into a vein, and sometimes an operation to drain the bone."
+        },
+        {
+          "id": "DISEASE/Mastoiditis/Fact",
+          "subject": "Mastoiditis",
+          "label": "Card fact",
+          "text": "From the bone behind the ear an infection can reach the brain, which is why mastoiditis is an emergency."
+        },
+        {
+          "id": "DISEASE/Mastoiditis/CanInfect",
+          "subject": "Mastoiditis",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Ears."
+        },
+        {
+          "id": "DISEASE/Otomycosis/Discovered",
+          "subject": "Otomycosis",
+          "label": "Discovered",
+          "text": "It is caused mostly by the mould Aspergillus niger, and sometimes by Candida."
+        },
+        {
+          "id": "DISEASE/Otomycosis/Causes",
+          "subject": "Otomycosis",
+          "label": "Causes",
+          "text": "Itching, a blocked ear, and black, white or grey fuzz in the ear canal."
+        },
+        {
+          "id": "DISEASE/Otomycosis/Found",
+          "subject": "Otomycosis",
+          "label": "Found",
+          "text": "Hot, damp places, and people who use antibiotic ear drops for a long time."
+        },
+        {
+          "id": "DISEASE/Otomycosis/Prevent",
+          "subject": "Otomycosis",
+          "label": "Prevent",
+          "text": "Keeping the ears dry."
+        },
+        {
+          "id": "DISEASE/Otomycosis/Treat",
+          "subject": "Otomycosis",
+          "label": "Treat",
+          "text": "Cleaning out the ear, and antifungal drops."
+        },
+        {
+          "id": "DISEASE/Otomycosis/CanInfect",
+          "subject": "Otomycosis",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Ears."
+        },
+        {
+          "id": "DISEASE/Head lice/Discovered",
+          "subject": "Head lice",
+          "label": "Discovered",
+          "text": "Lice have been found in the hair of mummies from ancient Egypt and Peru."
+        },
+        {
+          "id": "DISEASE/Head lice/Causes",
+          "subject": "Head lice",
+          "label": "Causes",
+          "text": "An itchy scalp, with lice and their eggs, called nits, stuck to the hair."
+        },
+        {
+          "id": "DISEASE/Head lice/Found",
+          "subject": "Head lice",
+          "label": "Found",
+          "text": "Everywhere, mostly in schoolchildren; from head to head contact."
+        },
+        {
+          "id": "DISEASE/Head lice/Prevent",
+          "subject": "Head lice",
+          "label": "Prevent",
+          "text": "Not sharing combs and hats, and checking children's hair."
+        },
+        {
+          "id": "DISEASE/Head lice/Treat",
+          "subject": "Head lice",
+          "label": "Treat",
+          "text": "Combing out with a fine comb, and lotions that kill lice."
+        },
+        {
+          "id": "DISEASE/Head lice/Fact",
+          "subject": "Head lice",
+          "label": "Card fact",
+          "text": "Head lice carry no disease: they are a nuisance, not a danger."
+        },
+        {
+          "id": "DISEASE/Head lice/CanInfect",
+          "subject": "Head lice",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Skin."
+        },
+        {
+          "id": "DISEASE/Body lice/Discovered",
+          "subject": "Body lice",
+          "label": "Discovered",
+          "text": "In 1909 Charles Nicolle showed that body lice spread epidemic typhus, and he was given the Nobel Prize for it in 1928."
+        },
+        {
+          "id": "DISEASE/Body lice/Causes",
+          "subject": "Body lice",
+          "label": "Causes",
+          "text": "Itching and scratched skin; the lice live in the seams of clothes and come out to feed."
+        },
+        {
+          "id": "DISEASE/Body lice/Found",
+          "subject": "Body lice",
+          "label": "Found",
+          "text": "Wherever people cannot wash or change their clothes: in war, in refugee camps, and among people without a home."
+        },
+        {
+          "id": "DISEASE/Body lice/Prevent",
+          "subject": "Body lice",
+          "label": "Prevent",
+          "text": "Washing the body, clothes and bedding often, in hot water."
+        },
+        {
+          "id": "DISEASE/Body lice/Treat",
+          "subject": "Body lice",
+          "label": "Treat",
+          "text": "Washing everything in hot water; off the body, the lice die within days."
+        },
+        {
+          "id": "DISEASE/Body lice/Fact",
+          "subject": "Body lice",
+          "label": "Card fact",
+          "text": "Typhus and trench fever spread by body lice killed many of Napoleon's soldiers in the retreat from Moscow in 1812."
+        },
+        {
+          "id": "DISEASE/Body lice/CanInfect",
+          "subject": "Body lice",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Skin."
+        },
+        {
+          "id": "DISEASE/Rat fleas/Discovered",
+          "subject": "Rat fleas",
+          "label": "Discovered",
+          "text": "In 1898 Paul-Louis Simond showed that rat fleas carry plague from rats to people."
+        },
+        {
+          "id": "DISEASE/Rat fleas/Causes",
+          "subject": "Rat fleas",
+          "label": "Causes",
+          "text": "Small, itchy red bites, often round the ankles."
+        },
+        {
+          "id": "DISEASE/Rat fleas/Found",
+          "subject": "Rat fleas",
+          "label": "Found",
+          "text": "Wherever rats live close to people; the fleas jump to people when their rats die."
+        },
+        {
+          "id": "DISEASE/Rat fleas/Prevent",
+          "subject": "Rat fleas",
+          "label": "Prevent",
+          "text": "Keeping rats away from homes and food stores."
+        },
+        {
+          "id": "DISEASE/Rat fleas/Treat",
+          "subject": "Rat fleas",
+          "label": "Treat",
+          "text": "Treating the bites, and getting rid of the rats and their fleas together."
+        },
+        {
+          "id": "DISEASE/Rat fleas/Fact",
+          "subject": "Rat fleas",
+          "label": "Card fact",
+          "text": "Rat fleas spread the Black Death, which killed about a third of the people of Europe in the 1340s."
+        },
+        {
+          "id": "DISEASE/Rat fleas/CanInfect",
+          "subject": "Rat fleas",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Skin."
+        },
+        {
+          "id": "DISEASE/Tungiasis/Discovered",
+          "subject": "Tungiasis",
+          "label": "Discovered",
+          "text": "It is caused by the sand flea Tunga penetrans, the smallest flea known, which burrows into the skin."
+        },
+        {
+          "id": "DISEASE/Tungiasis/Causes",
+          "subject": "Tungiasis",
+          "label": "Causes",
+          "text": "Itchy, painful white lumps with a black dot in the middle, mostly on the toes and feet."
+        },
+        {
+          "id": "DISEASE/Tungiasis/Found",
+          "subject": "Tungiasis",
+          "label": "Found",
+          "text": "Sandy ground in poor communities of South America, Africa and the Caribbean; from walking barefoot."
+        },
+        {
+          "id": "DISEASE/Tungiasis/Prevent",
+          "subject": "Tungiasis",
+          "label": "Prevent",
+          "text": "Wearing shoes, and floors of cement in homes."
+        },
+        {
+          "id": "DISEASE/Tungiasis/Treat",
+          "subject": "Tungiasis",
+          "label": "Treat",
+          "text": "Taking the flea out carefully, and keeping the wound clean."
+        },
+        {
+          "id": "DISEASE/Tungiasis/CanInfect",
+          "subject": "Tungiasis",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Skin."
         }
       ]
     },
@@ -12013,6 +12559,18 @@
           "subject": "Osteal macrophage",
           "label": "The name we use",
           "text": "The macrophage that lives in the Bones and joints is called the Osteal macrophage."
+        },
+        {
+          "id": "CELL/resident/mouth",
+          "subject": "Oral macrophage",
+          "label": "The name we use",
+          "text": "The macrophage that lives in the Mouth and teeth is called the Oral macrophage."
+        },
+        {
+          "id": "CELL/resident/ears",
+          "subject": "Ear macrophage",
+          "label": "The name we use",
+          "text": "The macrophage that lives in the Ears is called the Ear macrophage."
         }
       ]
     },
@@ -12135,6 +12693,18 @@
           "subject": "Bones and joints",
           "label": "How infection reaches it",
           "text": "Bone and the inside of a joint have a poor blood supply, so the body's defences reach them slowly and an infection there is hard to clear. Bone also heals slowly: a broken or infected bone takes weeks or months to mend."
+        },
+        {
+          "id": "ORGAN/mouth",
+          "subject": "Mouth and teeth",
+          "label": "How infection reaches it",
+          "text": "The mouth is the way in for everything swallowed, and home to hundreds of kinds of bacteria. When the gums are sore and bleeding, those bacteria can get into the blood, which is one way the valves of the heart become infected."
+        },
+        {
+          "id": "ORGAN/ears",
+          "subject": "Ears",
+          "label": "How infection reaches it",
+          "text": "The middle ear is joined to the back of the nose by the Eustachian tube, so germs from a cold can climb into it. Behind the ear is the mastoid bone, and beyond it the brain, which is why an ear infection left alone can become meningitis. Losing your hearing is a real harm, but not one the body dies of."
         }
       ]
     },

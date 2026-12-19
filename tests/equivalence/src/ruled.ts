@@ -21,7 +21,7 @@
  * publishes and the rig pins byte for byte.
  */
 export interface RuledChange {
-  /** The queue's number for it, `Q1` to `Q41`. */
+  /** The queue's number for it, `Q1` to `Q44`. */
   readonly queue: string;
   /** What the edit does, in words, for a report that names it. */
   readonly name: string;
@@ -1523,5 +1523,153 @@ export const RULED: readonly RuledChange[] = [
     find: '"Opisthorchiasis":"EUK",\n};',
     replace:
       '"Opisthorchiasis":"EUK",\n"Stenotrophomonas infection":"EXB","Serratia infection":"EXB","Enterobacter infection":"EXB","Burkholderia cepacia infection":"EXB","Rhodococcus equi pneumonia":"ICB","Corynebacterium jeikeium line infection":"EXB","Scedosporiosis":"EUK","Trichosporonosis":"EUK","Emergomycosis":"EUK","Mycobacterium kansasii lung disease":"ICB",\n};',
+  },
+  // Q42, THE MOUTH AND TEETH; Q43, THE EARS; Q44, LICE AND FLEAS (Shantanu, 19 December 2026;
+  // docs/LOOK_PLAN.md sections 77 to 79; docs/DEVIATIONS.md #42 to #44). Each changes nothing in a
+  // game whose pool does not bring its pack.
+  {
+    queue: 'Q42',
+    name: 'the mouth and teeth, an organ fed from the Gut and home to its own flora',
+    find: 'fedBy:["wound"], healAfter:4 },\n',
+    replace:
+      'fedBy:["wound"], healAfter:4 },\n  mouth:   { name:"Mouth and teeth", kind:"defence", integrity:3, branch:2, effect:"Germs that enter by the Gut start one step further in, and its own bacteria may get into the blood. On Hard, one more infection may arrive", bio:"The mouth is the way in for everything swallowed, and home to hundreds of kinds of bacteria. When the gums are sore and bleeding, those bacteria can get into the blood, which is one way the valves of the heart become infected.", fedBy:["gut"] },\n',
+  },
+  {
+    queue: 'Q43',
+    name: 'the Ears, a sense fed from the Nose and Contact, never fatal, that spreads to the brain',
+    find: '  mouth:   { name:"Mouth and teeth", kind:"defence", integrity:3, branch:2, effect:"Germs that enter by the Gut start one step further in, and its own bacteria may get into the blood. On Hard, one more infection may arrive", bio:"The mouth is the way in for everything swallowed, and home to hundreds of kinds of bacteria. When the gums are sore and bleeding, those bacteria can get into the blood, which is one way the valves of the heart become infected.", fedBy:["gut"] },\n',
+    replace:
+      '  mouth:   { name:"Mouth and teeth", kind:"defence", integrity:3, branch:2, effect:"Germs that enter by the Gut start one step further in, and its own bacteria may get into the blood. On Hard, one more infection may arrive", bio:"The mouth is the way in for everything swallowed, and home to hundreds of kinds of bacteria. When the gums are sore and bleeding, those bacteria can get into the blood, which is one way the valves of the heart become infected.", fedBy:["gut"] },\n  ears:    { name:"Ears", kind:"sense", integrity:2, branch:2, effect:"Losing the ears never ends the game. A bacterium left uncoated in them for 3 turns spreads to the brain", bio:"The middle ear is joined to the back of the nose by the Eustachian tube, so germs from a cold can climb into it. Behind the ear is the mastoid bone, and beyond it the brain, which is why an ear infection left alone can become meningitis. Losing your hearing is a real harm, but not one the body dies of.", fedBy:["nose","contact"], nonFatal:true, spreadsTo:{organ:"brain",after:3} },\n',
+  },
+  {
+    queue: 'Q42',
+    name: 'the residents of the mouth and the ears',
+    find: 'bones:"Osteal macrophage"};',
+    replace: 'bones:"Osteal macrophage",mouth:"Oral macrophage",ears:"Ear macrophage"};',
+  },
+  {
+    queue: 'Q42',
+    name: 'the cards the mouth pack brings',
+    find: '{dz:"Mycobacterium kansasii lung disease",type:"bacteria",lane:"nose"},\n];\n',
+    replace:
+      '{dz:"Mycobacterium kansasii lung disease",type:"bacteria",lane:"nose"},\n{dz:"Tooth decay",type:"bacteria",lane:"gut"},\n{dz:"Gum disease",type:"bacteria",lane:"gut"},\n{dz:"Trench mouth",type:"bacteria",lane:"gut"},\n{dz:"Oral thrush",type:"fungus",lane:"gut"},\n{dz:"Actinomycosis",type:"bacteria",lane:"gut"},\n{dz:"Noma",type:"bacteria",lane:"gut"},\n];\n',
+  },
+  {
+    queue: 'Q42',
+    name: 'where those cards head for',
+    find: '"Mycobacterium kansasii lung disease":["lungs"],\n};',
+    replace:
+      '"Mycobacterium kansasii lung disease":["lungs"],\n"Tooth decay":["mouth"],"Gum disease":["mouth"],"Trench mouth":["mouth"],"Oral thrush":["mouth"],"Actinomycosis":["mouth","lungs"],"Noma":["mouth"],\n};',
+  },
+  {
+    queue: 'Q42',
+    name: "those cards' antigen classes",
+    find: '"Mycobacterium kansasii lung disease":"ICB",\n};',
+    replace:
+      '"Mycobacterium kansasii lung disease":"ICB",\n"Tooth decay":"EXB","Gum disease":"EXB","Trench mouth":"EXB","Oral thrush":"EUK","Actinomycosis":"EXB","Noma":"EXB",\n};',
+  },
+  {
+    queue: 'Q43',
+    name: 'the cards the ears pack brings',
+    find: '{dz:"Noma",type:"bacteria",lane:"gut"},\n];\n',
+    replace:
+      '{dz:"Noma",type:"bacteria",lane:"gut"},\n{dz:"Middle ear infection",type:"bacteria",lane:"nose"},\n{dz:"Outer ear infection",type:"bacteria",lane:"contact"},\n{dz:"Mastoiditis",type:"bacteria",lane:"nose"},\n{dz:"Otomycosis",type:"fungus",lane:"contact"},\n];\n',
+  },
+  {
+    queue: 'Q43',
+    name: 'where those cards head for',
+    find: '"Tooth decay":["mouth"],"Gum disease":["mouth"],"Trench mouth":["mouth"],"Oral thrush":["mouth"],"Actinomycosis":["mouth","lungs"],"Noma":["mouth"],\n};',
+    replace:
+      '"Tooth decay":["mouth"],"Gum disease":["mouth"],"Trench mouth":["mouth"],"Oral thrush":["mouth"],"Actinomycosis":["mouth","lungs"],"Noma":["mouth"],\n"Middle ear infection":["ears"],"Outer ear infection":["ears"],"Mastoiditis":["ears"],"Otomycosis":["ears"],\n};',
+  },
+  {
+    queue: 'Q43',
+    name: "those cards' antigen classes",
+    find: '"Tooth decay":"EXB","Gum disease":"EXB","Trench mouth":"EXB","Oral thrush":"EUK","Actinomycosis":"EXB","Noma":"EXB",\n};',
+    replace:
+      '"Tooth decay":"EXB","Gum disease":"EXB","Trench mouth":"EXB","Oral thrush":"EUK","Actinomycosis":"EXB","Noma":"EXB",\n"Middle ear infection":"EXB","Outer ear infection":"EXB","Mastoiditis":"EXB","Otomycosis":"EUK",\n};',
+  },
+  {
+    queue: 'Q44',
+    name: 'the cards the lice pack brings',
+    find: '{dz:"Otomycosis",type:"fungus",lane:"contact"},\n];\n',
+    replace:
+      '{dz:"Otomycosis",type:"fungus",lane:"contact"},\n{dz:"Head lice",type:"parasite",lane:"contact"},\n{dz:"Body lice",type:"parasite",lane:"contact"},\n{dz:"Rat fleas",type:"parasite",lane:"contact"},\n{dz:"Tungiasis",type:"parasite",lane:"contact"},\n];\n',
+  },
+  {
+    queue: 'Q44',
+    name: 'where those cards head for',
+    find: '"Middle ear infection":["ears"],"Outer ear infection":["ears"],"Mastoiditis":["ears"],"Otomycosis":["ears"],\n};',
+    replace:
+      '"Middle ear infection":["ears"],"Outer ear infection":["ears"],"Mastoiditis":["ears"],"Otomycosis":["ears"],\n"Head lice":["skin"],"Body lice":["skin"],"Rat fleas":["skin"],"Tungiasis":["skin"],\n};',
+  },
+  {
+    queue: 'Q44',
+    name: "those cards' antigen classes",
+    find: '"Middle ear infection":"EXB","Outer ear infection":"EXB","Mastoiditis":"EXB","Otomycosis":"EUK",\n};',
+    replace:
+      '"Middle ear infection":"EXB","Outer ear infection":"EXB","Mastoiditis":"EXB","Otomycosis":"EUK",\n"Head lice":"EUK","Body lice":"EUK","Rat fleas":"EUK","Tungiasis":"EUK",\n};',
+  },
+  {
+    queue: 'Q42',
+    name: 'where the mumps, cold sores and hand, foot and mouth really go, with the mouth in play',
+    find: '"Brucellosis":["bones","spleen","liver"]};',
+    replace:
+      '"Brucellosis":["bones","spleen","liver"],"Mumps":["mouth","brain","tract"],"Cold sore":["mouth","brain"],"Hand-foot-and-mouth":["mouth","skin"]};',
+  },
+  {
+    queue: 'Q44',
+    name: 'the carriers and the germs each passes on',
+    find: '\nconst ACQUIRED=',
+    replace:
+      '\nconst VECTORS={"every":3,"carries":{"Head lice":[],"Body lice":["Epidemic typhus","Trench fever","Louse-borne relapsing fever"],"Pubic lice":[],"Rat fleas":["Plague","Murine typhus"],"Tungiasis":[]}};\nconst ACQUIRED=',
+  },
+  {
+    queue: 'Q43',
+    name: 'an organ that is never fatal does not end the game',
+    find: 'function organFallen(g,o){ if(!g.organs[o] || g.organs[o].hp>0) return false; ',
+    replace:
+      'function organFallen(g,o){ if(!g.organs[o] || g.organs[o].hp>0) return false; if(ORGANS[o].nonFatal) return false; ',
+  },
+  {
+    queue: 'Q43',
+    name: 'a germ settled in an organ it will spread from does not march',
+    find: '    if(iv.inNode) return;\n    const enteredHubLastTurn',
+    replace: '    if(iv.inNode) return;\n    if(iv.settled) return;\n    const enteredHubLastTurn',
+  },
+  {
+    queue: 'Q43',
+    name: 'an uncoated bacterium that reaches the Ears settles there',
+    find: '    if(!climbs) g.invaders=g.invaders.filter(x=>x.id!==iv.id);\n',
+    replace:
+      '    const spreadsTo=ORGANS[iv.organ].spreadsTo;\n    const settles=!climbs && !!spreadsTo && iv.type==="bacteria" && !iv.tagged && g.organList.includes(spreadsTo.organ);\n    if(!climbs && !settles) g.invaders=g.invaders.filter(x=>x.id!==iv.id);\n',
+  },
+  {
+    queue: 'Q43',
+    name: 'and is said to have settled',
+    find: '    if(climbs){ iv.organ="kidneys";',
+    replace:
+      '    if(settles && spreadsTo){ iv.step=0; iv.settled=spreadsTo.after;\n      pushLog(g,`<b>${iv.disease}</b> settled in the ${ORGANS[iv.organ].name}. Left uncoated, it will spread to the ${ORGANS[spreadsTo.organ].name}.`,"bad"); }\n    if(climbs){ iv.organ="kidneys";',
+  },
+  {
+    queue: 'Q43',
+    name: 'a settled germ left uncoated moves on; and (Q44) a carrier passes on its germs',
+    find: '    if(bites.length) snap("Worms feed");\n  }\n',
+    replace:
+      '    if(bites.length) snap("Worms feed");\n  }\n  { const moved=[];\n    g.invaders.forEach(iv=>{ if(!iv.settled || iv.tagged) return; iv.settled-=1; if(iv.settled>0) return;\n      const from=iv.organ; const to=ORGANS[from].spreadsTo?ORGANS[from].spreadsTo.organ:undefined; delete iv.settled;\n      if(!to || !g.organList.includes(to)) return;\n      iv.organ=to; iv.zone="branch"; iv.step=branchLen(to); moved.push(iv);\n      pushLog(g,`<b>${iv.disease}</b> spread from the ${ORGANS[from].name} to the <b>${ORGANS[to].name}</b>.`,"bad"); });\n    if(moved.length) snap("Germs spread from an organ");\n  }\n  if(g.vectors && g.turn<=g.maxTurn){ const passed=[];\n    g.invaders.forEach(iv=>{ if(!iv.lodged || iv.type!=="parasite" || iv.tagged) return;\n      const carries=VECTORS.carries[iv.disease]; if(!carries || !carries.length) return;\n      iv.vectorClock=(iv.vectorClock||VECTORS.every)-1; if(iv.vectorClock>0) return; iv.vectorClock=VECTORS.every;\n      const fromDeck=g.deck.filter(c=>carries.includes(c.dz)); const fromDiscard=g.discard.filter(c=>carries.includes(c.dz));\n      const pool=fromDeck.length?fromDeck:fromDiscard; if(!pool.length) return;\n      const c=pool[Math.floor(Math.random()*pool.length)];\n      if(fromDeck.length){ g.deck.splice(g.deck.indexOf(c),1); g.discard.push(c); }\n      const germ=makeInvader(g,c); if(memoryHit(g,c.dz) && c.type!=="venom") germ.remembered=true;\n      g.invaders.push(germ); g.everInfected=true; g.seen[c.dz]=true; passed.push(c.dz);\n      pushLog(g,`<b>${iv.disease}</b> passed on <b>${c.dz}</b> with a bite.`,"bad"); });\n    if(passed.length) snap("Carriers pass on germs");\n  }\n',
+  },
+  {
+    queue: 'Q44',
+    name: 'a louse or flea that reaches the Skin settles there',
+    find: '  if(wormLodge.length) snap("Worms lodge in the tissue");\n',
+    replace:
+      '  if(wormLodge.length) snap("Worms lodge in the tissue");\n  if(g.vectors){ const settle=arrivals.filter(iv=>iv.organ==="skin" && VECTORS.carries[iv.disease]!==undefined);\n    settle.forEach(iv=>{ iv.lodged=true; iv.step=0; iv.vectorClock=VECTORS.every;\n      const i=arrivals.indexOf(iv); if(i>=0) arrivals.splice(i,1);\n      if(g.organs.skin) g.organs.skin.clear=0;\n      pushLog(g,`<b>${iv.disease}</b> settled on the ${ORGANS.skin.name}.`,"bad"); });\n    if(settle.length) snap("Carriers settle on the skin");\n  }\n',
+  },
+  {
+    queue: 'Q44',
+    name: 'carriers only in a game whose pool brings them',
+    find: '  if(pool && pool.mechanics && pool.mechanics.includes("ownFlora")) g.flora=true;\n',
+    replace:
+      '  if(pool && pool.mechanics && pool.mechanics.includes("ownFlora")) g.flora=true;\n  if(pool && pool.mechanics && pool.mechanics.includes("vectors")) g.vectors=true;\n',
   },
 ];

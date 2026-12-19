@@ -228,5 +228,12 @@
   "spread.virusEsHidInsideACell": "{n}ଟି ଭୂତାଣୁ <b>ଏକ କୋଷ ଭିତରେ ଲୁଚିଲେ</b>: ଆଣ୍ଟିବଡି ଆଉ ସେମାନଙ୍କୁ ଛୁଇଁପାରେ ନାହିଁ। କିଲର ଟି-କୋଷ (କେବେ ଚୁକେ ନାହିଁ) ବା ଏନକେ କୋଷ (d6ରେ 3+) ସଂକ୍ରମିତ କୋଷକୁ ମାରିବା ଦରକାର।",
   "spread.wormsFeed": "କୃମି ଖାଆନ୍ତି",
   "spread.wormsLodgeInTheTissue": "କୃମି ଟିସୁରେ ବସନ୍ତି",
-  "view.nothingToUndo": "ପଛକୁ ନେବା ପାଇଁ କିଛି ନାହିଁ।"
+  "view.nothingToUndo": "ପଛକୁ ନେବା ପାଇଁ କିଛି ନାହିଁ।",
+  "spread.carriersPassOnGerms": "ବାହକମାନେ ଜୀବାଣୁ ଦେଇଯାନ୍ତି",
+  "spread.carriersSettleOnTheSkin": "ବାହକମାନେ ଚର୍ମରେ ବସା ବାନ୍ଧନ୍ତି",
+  "spread.germsSpreadFromAnOrgan": "ଗୋଟିଏ ଅଙ୍ଗରୁ ଜୀବାଣୁ ବ୍ୟାପନ୍ତି",
+  "spread.passedOnWithABite": "<b>{disease}</b> କାମୁଡ଼ି <b>{dz}</b> ଦେଇଗଲା।",
+  "spread.settledInTheLeftUncoatedIt": "<b>{disease}</b> {name}ରେ ବସା ବାନ୍ଧିଲା। ଆବୃତ ନ କଲେ ଏହା {name2}କୁ ବ୍ୟାପିବ।",
+  "spread.settledOnThe": "<b>{disease}</b> {name}ରେ ବସା ବାନ୍ଧିଲା।",
+  "spread.spreadFromTheToThe": "<b>{disease}</b> {name}ରୁ <b>{name2}</b>କୁ ବ୍ୟାପିଲା।"
 }

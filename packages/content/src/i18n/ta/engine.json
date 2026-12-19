@@ -228,5 +228,12 @@
   "spread.virusEsHidInsideACell": "{n} வைரஸ்கள் <b>ஒரு செல்லுக்குள் மறைந்தன</b>: இனி எதிர்ப்பொருள்களால் அவற்றைத் தொட முடியாது. கொல்லி T-செல் (ஒருபோதும் தவறாது) அல்லது NK செல் (பகடையில் 3 அல்லது அதற்கு மேல்) தொற்றுள்ள செல்லைக் கொல்ல வேண்டும்.",
   "spread.wormsFeed": "புழுக்கள் உண்கின்றன",
   "spread.wormsLodgeInTheTissue": "புழுக்கள் திசுவில் தங்குகின்றன",
-  "view.nothingToUndo": "திரும்பப் பெற எதுவும் இல்லை."
+  "view.nothingToUndo": "திரும்பப் பெற எதுவும் இல்லை.",
+  "spread.carriersPassOnGerms": "கடத்திகள் கிருமிகளைப் பரப்புகின்றன",
+  "spread.carriersSettleOnTheSkin": "கடத்திகள் தோலில் தங்குகின்றன",
+  "spread.germsSpreadFromAnOrgan": "ஓர் உறுப்பிலிருந்து கிருமிகள் பரவுகின்றன",
+  "spread.passedOnWithABite": "<b>{disease}</b> கடியால் <b>{dz}</b> ஐப் பரப்பியது.",
+  "spread.settledInTheLeftUncoatedIt": "<b>{disease}</b> {name} இல் தங்கியது. பூசப்படாமல் விட்டால் அது {name2} க்குப் பரவும்.",
+  "spread.settledOnThe": "<b>{disease}</b> {name} மேல் தங்கியது.",
+  "spread.spreadFromTheToThe": "<b>{disease}</b> {name} இலிருந்து <b>{name2}</b> க்குப் பரவியது."
 }

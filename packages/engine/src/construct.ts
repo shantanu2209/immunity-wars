@@ -649,6 +649,9 @@ export function newGame(cfg: NewGameConfig): GameState {
   // game whose pool brings it. A game handed no such pool has no such field, as it always had.
   if (pool && pool.mechanics && pool.mechanics.includes('ownFlora')) g.flora = true;
 
+  // CARRIERS (queue Q44, Shantanu, 19 December 2026; docs/DEVIATIONS.md #44): the same.
+  if (pool && pool.mechanics && pool.mechanics.includes('vectors')) g.vectors = true;
+
   if (g.flags.crisisEvents) {
     scheduleEvents(g);
     fireTurnStart(g);

@@ -8,7 +8,7 @@ this same data.
 
 Generated 2026-12-19 from `packages/content/src` — pack `immunity-wars-core`, content `1.6.0`, rules `4.3.0`.
 
-**2051 claims.** Game mechanics are deliberately excluded: how a disease behaves on
+**2146 claims.** Game mechanics are deliberately excluded: how a disease behaves on
 the board, how many hits it takes, its antigen class, its entry route and the four stat bars are
 design decisions rather than medical claims, and are not here to be reviewed. **One exception:**
 each card's "Can infect" line is included, labelled as a game simplification, so that a case
@@ -3448,6 +3448,167 @@ Every word of text the app shows on a disease card. **The two fields to check fi
 | `DISEASE/Mycobacterium kansasii lung disease/Treat` | Treat | Several antibiotics together for a year or more. |
 | `DISEASE/Mycobacterium kansasii lung disease/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Lungs. |
 
+### Tooth decay
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Tooth decay/Discovered` | Discovered | In 1890 Willoughby Miller showed that bacteria in the mouth turn sugar into acid, and the acid dissolves the teeth. |
+| `DISEASE/Tooth decay/Causes` | Causes | Holes in the teeth, then toothache; left alone, an abscess in the jaw. |
+| `DISEASE/Tooth decay/Found` | Found | Everywhere; Streptococcus mutans passes from mouth to mouth, often from a parent to a baby. |
+| `DISEASE/Tooth decay/Prevent` | Prevent | Brushing twice a day with fluoride toothpaste, and less sugar between meals. |
+| `DISEASE/Tooth decay/Treat` | Treat | A dentist removes the decay and fills the hole. |
+| `DISEASE/Tooth decay/Fact` | Card fact | Tooth decay is the most common disease in the world: about two billion people have it in their adult teeth. |
+| `DISEASE/Tooth decay/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Mouth and teeth. |
+
+### Gum disease
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Gum disease/Discovered` | Discovered | Porphyromonas gingivalis, one of the bacteria behind it, was given its name in 1988; it cuts up complement, one of the body's alarms. |
+| `DISEASE/Gum disease/Causes` | Causes | Red, swollen gums that bleed; over years the bone that holds the teeth wears away and the teeth loosen. |
+| `DISEASE/Gum disease/Found` | Found | Everywhere; about one adult in five has it badly. |
+| `DISEASE/Gum disease/Prevent` | Prevent | Brushing and cleaning between the teeth, and not smoking. |
+| `DISEASE/Gum disease/Treat` | Treat | A dentist cleans the teeth below the gum line; sometimes antibiotics. |
+| `DISEASE/Gum disease/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Mouth and teeth. |
+
+### Trench mouth
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Trench mouth/Discovered` | Discovered | It is also called Vincent's disease, after Henri Vincent, who described it in the 1890s, and it was common among soldiers in the trenches of the First World War. |
+| `DISEASE/Trench mouth/Causes` | Causes | Painful, bleeding gums with grey ulcers and bad breath, coming on in days. |
+| `DISEASE/Trench mouth/Found` | Found | In people who are run down, stressed, smoking or poorly fed. |
+| `DISEASE/Trench mouth/Prevent` | Prevent | Looking after the teeth and gums, and eating well. |
+| `DISEASE/Trench mouth/Treat` | Treat | A dentist cleans the gums; the antibiotic metronidazole and a mouthwash. |
+| `DISEASE/Trench mouth/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Mouth and teeth. |
+
+### Oral thrush
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Oral thrush/Discovered` | Discovered | It is caused by Candida albicans, a yeast that lives harmlessly in most mouths until it gets the chance to grow. |
+| `DISEASE/Oral thrush/Causes` | Causes | White patches on the tongue and inside the cheeks that leave red, sore skin when wiped. |
+| `DISEASE/Oral thrush/Found` | Found | Babies, people with dentures, people using asthma inhalers, and anyone whose immune system is weak. |
+| `DISEASE/Oral thrush/Prevent` | Prevent | Rinsing the mouth after using an inhaler, and cleaning dentures. |
+| `DISEASE/Oral thrush/Treat` | Treat | Antifungal drops or gel such as nystatin or miconazole. |
+| `DISEASE/Oral thrush/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Mouth and teeth. |
+
+### Actinomycosis
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Actinomycosis/Discovered` | Discovered | James Israel described it in people in 1878, and the bacterium Actinomyces israelii is named after him. |
+| `DISEASE/Actinomycosis/Causes` | Causes | A hard lump in the jaw that grows slowly and opens through the skin, draining yellow grains. |
+| `DISEASE/Actinomycosis/Found` | Found | Everywhere, but rare; the bacteria live in the mouth and get in after a tooth is pulled or the jaw is hurt. |
+| `DISEASE/Actinomycosis/Prevent` | Prevent | Good care of the teeth and gums. |
+| `DISEASE/Actinomycosis/Treat` | Treat | Penicillin for months, and sometimes surgery to drain it. |
+| `DISEASE/Actinomycosis/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Mouth and teeth, Lungs. |
+
+### Noma
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Noma/Discovered` | Discovered | In 2023 the World Health Organization added noma to its list of neglected tropical diseases. |
+| `DISEASE/Noma/Causes` | Causes | A sore on the gum that within days destroys the soft tissue and bone of the face. |
+| `DISEASE/Noma/Found` | Found | Young children in the poorest places, mostly in Africa, after measles or when they are badly fed. |
+| `DISEASE/Noma/Prevent` | Prevent | Good food, clean water, care of the mouth, and the measles vaccine. |
+| `DISEASE/Noma/Treat` | Treat | Antibiotics and food given early save most children; later, surgery rebuilds the face. |
+| `DISEASE/Noma/Fact` | Card fact | Without treatment, up to nine children in ten with noma die. |
+| `DISEASE/Noma/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Mouth and teeth. |
+
+### Middle ear infection
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Middle ear infection/Discovered` | Discovered | It is most often caused by Streptococcus pneumoniae and Haemophilus influenzae, which climb up from the back of the nose. |
+| `DISEASE/Middle ear infection/Causes` | Causes | Earache, fever and a red, bulging eardrum; sometimes the eardrum bursts and pus runs out. |
+| `DISEASE/Middle ear infection/Found` | Found | Everywhere; most children have at least one before the age of three, often after a cold. |
+| `DISEASE/Middle ear infection/Prevent` | Prevent | The pneumococcal vaccine, and keeping babies away from tobacco smoke. |
+| `DISEASE/Middle ear infection/Treat` | Treat | Pain relief; antibiotics such as amoxicillin when it does not settle. |
+| `DISEASE/Middle ear infection/Fact` | Card fact | A child's Eustachian tube, which joins the throat to the middle ear, is short and flat, so germs from a cold get up it easily. |
+| `DISEASE/Middle ear infection/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Ears. |
+
+### Outer ear infection
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Outer ear infection/Discovered` | Discovered | It is also called swimmer's ear, and is most often caused by Pseudomonas aeruginosa, a bacterium that thrives in water. |
+| `DISEASE/Outer ear infection/Causes` | Causes | An itchy, painful, swollen ear canal that hurts when the ear is pulled. |
+| `DISEASE/Outer ear infection/Found` | Found | Everywhere, mostly in swimmers and in hot, damp weather. |
+| `DISEASE/Outer ear infection/Prevent` | Prevent | Drying the ears after swimming, and not poking things into them. |
+| `DISEASE/Outer ear infection/Treat` | Treat | Antibiotic ear drops. |
+| `DISEASE/Outer ear infection/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Ears. |
+
+### Mastoiditis
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Mastoiditis/Discovered` | Discovered | Before antibiotics it often killed children, and the operation for it was one of the commonest operations there was. |
+| `DISEASE/Mastoiditis/Causes` | Causes | Swelling, redness and pain behind the ear, which is pushed forward, with fever. |
+| `DISEASE/Mastoiditis/Found` | Found | After a middle ear infection that is not treated, when it spreads into the bone behind the ear. |
+| `DISEASE/Mastoiditis/Prevent` | Prevent | Treating middle ear infections properly. |
+| `DISEASE/Mastoiditis/Treat` | Treat | Antibiotics into a vein, and sometimes an operation to drain the bone. |
+| `DISEASE/Mastoiditis/Fact` | Card fact | From the bone behind the ear an infection can reach the brain, which is why mastoiditis is an emergency. |
+| `DISEASE/Mastoiditis/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Ears. |
+
+### Otomycosis
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Otomycosis/Discovered` | Discovered | It is caused mostly by the mould Aspergillus niger, and sometimes by Candida. |
+| `DISEASE/Otomycosis/Causes` | Causes | Itching, a blocked ear, and black, white or grey fuzz in the ear canal. |
+| `DISEASE/Otomycosis/Found` | Found | Hot, damp places, and people who use antibiotic ear drops for a long time. |
+| `DISEASE/Otomycosis/Prevent` | Prevent | Keeping the ears dry. |
+| `DISEASE/Otomycosis/Treat` | Treat | Cleaning out the ear, and antifungal drops. |
+| `DISEASE/Otomycosis/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Ears. |
+
+### Head lice
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Head lice/Discovered` | Discovered | Lice have been found in the hair of mummies from ancient Egypt and Peru. |
+| `DISEASE/Head lice/Causes` | Causes | An itchy scalp, with lice and their eggs, called nits, stuck to the hair. |
+| `DISEASE/Head lice/Found` | Found | Everywhere, mostly in schoolchildren; from head to head contact. |
+| `DISEASE/Head lice/Prevent` | Prevent | Not sharing combs and hats, and checking children's hair. |
+| `DISEASE/Head lice/Treat` | Treat | Combing out with a fine comb, and lotions that kill lice. |
+| `DISEASE/Head lice/Fact` | Card fact | Head lice carry no disease: they are a nuisance, not a danger. |
+| `DISEASE/Head lice/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Skin. |
+
+### Body lice
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Body lice/Discovered` | Discovered | In 1909 Charles Nicolle showed that body lice spread epidemic typhus, and he was given the Nobel Prize for it in 1928. |
+| `DISEASE/Body lice/Causes` | Causes | Itching and scratched skin; the lice live in the seams of clothes and come out to feed. |
+| `DISEASE/Body lice/Found` | Found | Wherever people cannot wash or change their clothes: in war, in refugee camps, and among people without a home. |
+| `DISEASE/Body lice/Prevent` | Prevent | Washing the body, clothes and bedding often, in hot water. |
+| `DISEASE/Body lice/Treat` | Treat | Washing everything in hot water; off the body, the lice die within days. |
+| `DISEASE/Body lice/Fact` | Card fact | Typhus and trench fever spread by body lice killed many of Napoleon's soldiers in the retreat from Moscow in 1812. |
+| `DISEASE/Body lice/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Skin. |
+
+### Rat fleas
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Rat fleas/Discovered` | Discovered | In 1898 Paul-Louis Simond showed that rat fleas carry plague from rats to people. |
+| `DISEASE/Rat fleas/Causes` | Causes | Small, itchy red bites, often round the ankles. |
+| `DISEASE/Rat fleas/Found` | Found | Wherever rats live close to people; the fleas jump to people when their rats die. |
+| `DISEASE/Rat fleas/Prevent` | Prevent | Keeping rats away from homes and food stores. |
+| `DISEASE/Rat fleas/Treat` | Treat | Treating the bites, and getting rid of the rats and their fleas together. |
+| `DISEASE/Rat fleas/Fact` | Card fact | Rat fleas spread the Black Death, which killed about a third of the people of Europe in the 1340s. |
+| `DISEASE/Rat fleas/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Skin. |
+
+### Tungiasis
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Tungiasis/Discovered` | Discovered | It is caused by the sand flea Tunga penetrans, the smallest flea known, which burrows into the skin. |
+| `DISEASE/Tungiasis/Causes` | Causes | Itchy, painful white lumps with a black dot in the middle, mostly on the toes and feet. |
+| `DISEASE/Tungiasis/Found` | Found | Sandy ground in poor communities of South America, Africa and the Caribbean; from walking barefoot. |
+| `DISEASE/Tungiasis/Prevent` | Prevent | Wearing shoes, and floors of cement in homes. |
+| `DISEASE/Tungiasis/Treat` | Treat | Taking the flea out carefully, and keeping the wound clean. |
+| `DISEASE/Tungiasis/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Skin. |
+
 ## Part 2 — The pathogen types
 
 What the app tells a player about each kind of invader, and how it is beaten. These sentences name our playing pieces (Monocyte, Killer T-Cell) but they are making a claim about immunology, not about the rules.
@@ -3698,6 +3859,18 @@ Seven cells a player commands, each with a card, and seven resident macrophages 
 |---|---|---|
 | `CELL/resident/bones` | The name we use | The macrophage that lives in the Bones and joints is called the Osteal macrophage. |
 
+### Oral macrophage
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `CELL/resident/mouth` | The name we use | The macrophage that lives in the Mouth and teeth is called the Oral macrophage. |
+
+### Ear macrophage
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `CELL/resident/ears` | The name we use | The macrophage that lives in the Ears is called the Ear macrophage. |
+
 ## Part 4 — The antigen classes
 
 The app groups pathogens into six classes by what an antibody actually binds to, and shows this description of each. Which disease we put in which class is a game decision and is not included; whether the description of the class is true is not.
@@ -3815,6 +3988,18 @@ What the app says about how infection reaches each organ. The damage each organ 
 | Claim id | Field | What the app says |
 |---|---|---|
 | `ORGAN/bones` | How infection reaches it | Bone and the inside of a joint have a poor blood supply, so the body's defences reach them slowly and an infection there is hard to clear. Bone also heals slowly: a broken or infected bone takes weeks or months to mend. |
+
+### Mouth and teeth
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `ORGAN/mouth` | How infection reaches it | The mouth is the way in for everything swallowed, and home to hundreds of kinds of bacteria. When the gums are sore and bleeding, those bacteria can get into the blood, which is one way the valves of the heart become infected. |
+
+### Ears
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `ORGAN/ears` | How infection reaches it | The middle ear is joined to the back of the nose by the Eustachian tube, so germs from a cold can climb into it. Behind the ear is the mastoid bone, and beyond it the brain, which is why an ear infection left alone can become meningitis. Losing your hearing is a real harm, but not one the body dies of. |
 
 ## Part 6 — Why each event happens
 
@@ -4028,4 +4213,4 @@ Sentences from How to play that explain immunology in general rather than descri
 
 ---
 
-*2051 claims: 1903 diseases, 25 types, 70 cells, 6 classes, 12 organs, 16 events, 15 why, 4 elsewhere.*
+*2146 claims: 1994 diseases, 25 types, 72 cells, 6 classes, 14 organs, 16 events, 15 why, 4 elsewhere.*

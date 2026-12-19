@@ -228,5 +228,12 @@
   "spread.virusEsHidInsideACell": "{n} virus <b>se escondieron dentro de una célula</b>: los anticuerpos ya no pueden tocarlos. El Linfocito T citotóxico (nunca falla) o la Célula NK (d6 3+) deben matar la célula infectada.",
   "spread.wormsFeed": "Los gusanos se alimentan",
   "spread.wormsLodgeInTheTissue": "Los gusanos se alojan en el tejido",
-  "view.nothingToUndo": "No hay nada que deshacer."
+  "view.nothingToUndo": "No hay nada que deshacer.",
+  "spread.carriersPassOnGerms": "Los portadores pasan gérmenes",
+  "spread.carriersSettleOnTheSkin": "Los portadores se instalan en la piel",
+  "spread.germsSpreadFromAnOrgan": "Los gérmenes se extienden desde un órgano",
+  "spread.passedOnWithABite": "<b>{disease}</b> transmitió <b>{dz}</b> con una picadura.",
+  "spread.settledInTheLeftUncoatedIt": "<b>{disease}</b> se instaló en {name}. Si queda sin recubrir, se extenderá a {name2}.",
+  "spread.settledOnThe": "<b>{disease}</b> se instaló en {name}.",
+  "spread.spreadFromTheToThe": "<b>{disease}</b> se extendió de {name} a <b>{name2}</b>."
 }

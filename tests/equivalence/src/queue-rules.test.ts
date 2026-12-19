@@ -3321,3 +3321,195 @@ describe('Q40 and Q41 (docs/LOOK_PLAN.md sections 75 and 76): the rare pack, and
     ]);
   });
 });
+
+describe('Q42 to Q44 (docs/LOOK_PLAN.md sections 77 to 79): the mouth and teeth, the ears, and lice and fleas', () => {
+  // Two organs and a mechanic, each in a pack of its own and played only by the whole body. An
+  // uncoated bacterium that reaches the Ears settles there and moves on to the brain if it is left;
+  // losing the Ears never ends the game. A louse or flea that reaches the Skin settles there and
+  // passes on what it carries with a bite. Both engines agree byte for byte.
+  const ALL_DISEASES = [...port.DECK_MASTER, ...DECK_MORE].filter((c) => !c.novel).map((c) => c.dz);
+  const ORGANS_FULL = [...BODY_TODAY, 'skin', 'gut', 'tract', 'eyes', 'bones', 'mouth', 'ears'];
+  const POOL = { diseases: ALL_DISEASES, organs: ORGANS_FULL, mechanics: ['vectors'] };
+  const NO_VECTORS = { ...POOL, mechanics: [] };
+  const card = (dz: string): Raw => {
+    const c = [...port.DECK_MASTER, ...DECK_MORE].find((x) => x.dz === dz);
+    if (!c) throw new Error(`there is no card "${dz}": this test is aimed at nothing`);
+    return { ...c };
+  };
+  const fresh = (E: Engine, cfg: Raw, diff = 'training'): Game =>
+    E.newGame({ difficulty: diff, ...cfg }) as Game;
+  const invaders = (g: Game): Raw[] => g['invaders'] as unknown as Raw[];
+  const organs = (g: Game): Record<string, Raw> => g['organs'] as unknown as Record<string, Raw>;
+  const log = (g: Game): string => JSON.stringify(g['log']);
+  /** Puts a card on an organ's branch, one step from it, so that it arrives in the next spread. */
+  function nearly(E: Engine, g: Game, dz: string, organ: string): Raw {
+    const iv = E.makeInvader(g, card(dz)) as unknown as Raw;
+    Object.assign(iv, { zone: 'branch', organ, step: 1 });
+    delete iv['unseen'];
+    invaders(g).push(iv);
+    return iv;
+  }
+  /** Plays a turn with nothing done in it. */
+  function turn(E: Engine, g: Game): void {
+    for (const action of ['draw', 'beginCommand', 'endCommand'])
+      E.applyAction(g, { action } as never);
+  }
+
+  for (const [queue, id, n] of [
+    ['Q42', 'mouth', 6],
+    ['Q43', 'ears', 4],
+    ['Q44', 'lice', 4],
+  ] as const) {
+    it(`${queue}: the ${id} pack's ${n} cards are dealt by a whole body, in both engines alike`, () => {
+      const CARDS = PACKS.find((p) => p.id === id)?.brings.diseases ?? [];
+      expect(CARDS).toHaveLength(n);
+      for (const dz of CARDS) {
+        const [a, b] = ENGINES.map(([name, E]) => {
+          installRng(7);
+          try {
+            const g = fresh(E, { pool: POOL, written: [[dz]] }, 'normal');
+            E.applyAction(g, { action: 'draw' } as never);
+            expect(
+              invaders(g).map((i) => i['disease']),
+              `${name}: ${dz} DID NOT ARRIVE`,
+            ).toContain(dz);
+            return JSON.stringify(normalise(g));
+          } finally {
+            restoreRng();
+          }
+        });
+        expect(a, dz).toEqual(b);
+      }
+    });
+  }
+
+  it('Q42: a mouth card lands on the mouth, which is in play only where its pack is', () => {
+    for (const [name, E] of ENGINES) {
+      installRng(3);
+      try {
+        const g = fresh(E, { pool: POOL });
+        const iv = E.makeInvader(g, card('Tooth decay')) as unknown as Raw;
+        expect(iv['organ'], `${name}: TOOTH DECAY DID NOT LAND ON THE MOUTH`).toBe('mouth');
+        expect(fresh(E, {})['organs'], name).not.toHaveProperty('mouth');
+      } finally {
+        restoreRng();
+      }
+    }
+  });
+
+  it('Q43: an uncoated bacterium settles in the Ears, and moves on to the brain if it is left', () => {
+    const runs = ENGINES.map(([name, E]) => {
+      installRng(5);
+      try {
+        const g = fresh(E, { pool: POOL });
+        for (const action of ['draw', 'beginCommand']) E.applyAction(g, { action } as never);
+        const iv = nearly(E, g, 'Middle ear infection', 'ears');
+        E.applyAction(g, { action: 'endCommand' } as never);
+        expect(log(g), `${name}: IT DID NOT SETTLE`).toContain(
+          '<b>Middle ear infection</b> settled in the Ears',
+        );
+        const kept = invaders(g).find((x) => x['id'] === iv['id']);
+        expect(kept?.['settled'], `${name}: IT WAS SPENT ON THE EARS`).toBe(3);
+        for (let t = 0; t < 3; t += 1) turn(E, g);
+        expect(log(g), `${name}: IT NEVER SPREAD TO THE BRAIN`).toContain(
+          '<b>Middle ear infection</b> spread from the Ears to the <b>Brain</b>',
+        );
+        return JSON.stringify(normalise(g));
+      } finally {
+        restoreRng();
+      }
+    });
+    expect(runs[0]).toEqual(runs[1]);
+  });
+
+  it('Q43: a coated bacterium in the Ears is spent there, as anywhere', () => {
+    for (const [name, E] of ENGINES) {
+      installRng(5);
+      try {
+        const g = fresh(E, { pool: POOL });
+        for (const action of ['draw', 'beginCommand']) E.applyAction(g, { action } as never);
+        const iv = nearly(E, g, 'Middle ear infection', 'ears');
+        iv['tagged'] = true;
+        E.applyAction(g, { action: 'endCommand' } as never);
+        expect(log(g), `${name}: A COATED ONE SETTLED`).not.toContain('settled in the Ears');
+        expect(
+          invaders(g).some((x) => x['id'] === iv['id']),
+          name,
+        ).toBe(false);
+      } finally {
+        restoreRng();
+      }
+    }
+  });
+
+  it('Q43: losing the Ears never ends the game', () => {
+    for (const [name, E] of ENGINES) {
+      installRng(4);
+      try {
+        const g = fresh(E, { pool: POOL });
+        const ears = organs(g)['ears'] as Raw;
+        ears['hp'] = 0;
+        ears['failed'] = true;
+        turn(E, g);
+        expect(g['lost'], `${name}: LOSING THE EARS ENDED THE GAME`).toBeFalsy();
+      } finally {
+        restoreRng();
+      }
+    }
+  });
+
+  it('Q44: a louse that reaches the Skin settles there, and passes on what it carries', () => {
+    const runs = ENGINES.map(([name, E]) => {
+      installRng(9);
+      try {
+        const g = fresh(E, { pool: POOL });
+        for (const action of ['draw', 'beginCommand']) E.applyAction(g, { action } as never);
+        const skin = organs(g)['skin'] as Raw;
+        const hp = skin['hp'];
+        const iv = nearly(E, g, 'Body lice', 'skin');
+        E.applyAction(g, { action: 'endCommand' } as never);
+        expect(log(g), `${name}: THE LICE DID NOT SETTLE`).toContain(
+          '<b>Body lice</b> settled on the Skin',
+        );
+        expect(skin['hp'], `${name}: SETTLING HURT THE SKIN`).toBe(hp);
+        expect(invaders(g).find((x) => x['id'] === iv['id'])?.['lodged'], name).toBe(true);
+        for (let t = 0; t < 3; t += 1) turn(E, g);
+        expect(log(g), `${name}: THE LICE PASSED NOTHING ON`).toMatch(
+          /<b>Body lice<\/b> passed on <b>(Epidemic typhus|Trench fever|Louse-borne relapsing fever)<\/b> with a bite/,
+        );
+        return JSON.stringify(normalise(g));
+      } finally {
+        restoreRng();
+      }
+    });
+    expect(runs[0]).toEqual(runs[1]);
+  });
+
+  it('Q44: without the mechanic, a louse that reaches the Skin hits it as any card does', () => {
+    for (const [name, E] of ENGINES) {
+      installRng(9);
+      try {
+        const g = fresh(E, { pool: NO_VECTORS });
+        expect(g['vectors'], name).toBeUndefined();
+        for (const action of ['draw', 'beginCommand']) E.applyAction(g, { action } as never);
+        nearly(E, g, 'Body lice', 'skin');
+        E.applyAction(g, { action: 'endCommand' } as never);
+        expect(log(g), `${name}: IT SETTLED WITHOUT THE MECHANIC`).not.toContain('settled on the');
+        expect(log(g), name).toContain('<b>Body lice</b> infected');
+      } finally {
+        restoreRng();
+      }
+    }
+  });
+
+  it('Q42 to Q44: the mouth and ears packs are locked, lice free, and only whole bodies play them', () => {
+    expect(PACKS.find((p) => p.id === 'mouth')?.access).toBe('locked');
+    expect(PACKS.find((p) => p.id === 'ears')?.access).toBe('locked');
+    expect(PACKS.find((p) => p.id === 'lice')?.access).toBe('free');
+    for (const id of ['mouth', 'ears', 'lice'])
+      expect(
+        MODES.filter((m) => m.packs.includes(id)).map((m) => m.id),
+        id,
+      ).toEqual(['fullBody', 'newborn', 'weakened']);
+  });
+});

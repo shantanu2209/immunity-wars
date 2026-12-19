@@ -289,6 +289,12 @@ export const MOTHER = pack['MOTHER'] as {
   >;
 };
 
+/** Queue Q44: the cards that infest the skin, and the germs each passes on by a bite. */
+export const VECTORS = pack['VECTORS'] as {
+  readonly every: number;
+  readonly carries: Record<string, readonly string[]>;
+};
+
 /* --- tuning --- */
 export const CELL_KEYS = pack['CELL_KEYS'] as readonly CellKey[];
 export const SPEED = pack['SPEED'] as Record<CellKey, number>;

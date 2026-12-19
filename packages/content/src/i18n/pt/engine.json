@@ -228,5 +228,12 @@
   "spread.virusEsHidInsideACell": "{n} vírus <b>se esconderam dentro de uma célula</b>: os anticorpos não conseguem mais tocá-los. A Célula T matadora (nunca erra) ou a Célula NK (d6 3+) precisa matar a célula infectada.",
   "spread.wormsFeed": "Vermes se alimentam",
   "spread.wormsLodgeInTheTissue": "Vermes se instalam no tecido",
-  "view.nothingToUndo": "Nada para desfazer."
+  "view.nothingToUndo": "Nada para desfazer.",
+  "spread.carriersPassOnGerms": "Os portadores passam germes",
+  "spread.carriersSettleOnTheSkin": "Os portadores se instalam na pele",
+  "spread.germsSpreadFromAnOrgan": "Germes se espalham a partir de um órgão",
+  "spread.passedOnWithABite": "<b>{disease}</b> transmitiu <b>{dz}</b> com uma picada.",
+  "spread.settledInTheLeftUncoatedIt": "<b>{disease}</b> se instalou em {name}. Se ficar sem revestir, vai se espalhar para {name2}.",
+  "spread.settledOnThe": "<b>{disease}</b> se instalou em {name}.",
+  "spread.spreadFromTheToThe": "<b>{disease}</b> se espalhou de {name} para <b>{name2}</b>."
 }

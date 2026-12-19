@@ -3121,7 +3121,7 @@ const CONTROLS: readonly Control[] = [
     id: 'reachability-report-whole',
     why: "FINDINGS #104: the reachability report's currency check sampled two numbers, so when queue Q3 declared Pathogen X's tropism the report went on saying it had none, and the check passed. It compares the whole report now.",
     file: 'docs/CONTENT_REACHABILITY.md',
-    mutate: (t) => t.replace('TROPISM: **305 entries**', 'TROPISM: **304 entries**'),
+    mutate: (t) => t.replace('TROPISM: **319 entries**', 'TROPISM: **318 entries**'),
     gate: 'pnpm --filter @immunity-wars/equivalence exec vitest run src/content-reachability.test.ts',
     expect: 'is up to date with the content it describes',
   },
@@ -3470,13 +3470,50 @@ const CONTROLS: readonly Control[] = [
     expect: 'THE ORIGINAL DOES NOT DEAL Serratia infection',
   },
   {
+    id: 'queue-q42-a-mouth-card-lands-on-the-mouth',
+    why: 'Queue Q42 (docs/LOOK_PLAN.md section 77): a card of the mouth heads for the mouth, which is in play only where its pack is. With Tooth decay sent to the lungs in the content, the queue’s test must FAIL saying it did not land on the mouth.',
+    file: 'packages/content/src/rules/tropism.json',
+    mutate: (t) => t.replace('"Tooth decay": ["mouth"]', '"Tooth decay": ["lungs"]'),
+    gate: 'pnpm --filter @immunity-wars/equivalence exec vitest run src/queue-rules.test.ts -t Q42',
+    expect: 'TOOTH DECAY DID NOT LAND ON THE MOUTH',
+  },
+  {
+    id: 'queue-q43-a-germ-left-in-the-ears-reaches-the-brain',
+    why: 'Queue Q43 (docs/LOOK_PLAN.md section 78): an uncoated bacterium settled in the Ears counts down and then moves on to the brain. With the port never counting it down, the queue’s test must FAIL saying it never spread to the brain.',
+    file: 'packages/engine/src/spread.ts',
+    mutate: (t) => t.replace('iv.settled -= 1;', 'iv.settled -= 0;'),
+    gate: 'pnpm --filter @immunity-wars/equivalence exec vitest run src/queue-rules.test.ts -t Q43',
+    expect: 'IT NEVER SPREAD TO THE BRAIN',
+  },
+  {
+    id: 'queue-q43-losing-the-ears-is-no-loss',
+    why: 'Queue Q43: losing the Ears never ends the game. With the port reading the Ears at 0 as fallen like any organ, the queue’s test must FAIL saying losing the Ears ended the game.',
+    file: 'packages/engine/src/queries.ts',
+    mutate: (t) =>
+      t.replace(
+        '  if (ORGANS[o].nonFatal) return false; // the Ears (queue Q43): losing them never ends the game\n',
+        '',
+      ),
+    gate: 'pnpm --filter @immunity-wars/equivalence exec vitest run src/queue-rules.test.ts -t Q43',
+    expect: 'LOSING THE EARS ENDED THE GAME',
+  },
+  {
+    id: 'queue-q44-a-louse-passes-on-what-it-carries',
+    why: 'Queue Q44 (docs/LOOK_PLAN.md section 79): a louse settled on the Skin and left uncoated passes on a germ it carries, with a bite. With the port reading every carrier as carrying nothing, the queue’s test must FAIL saying the lice passed nothing on.',
+    file: 'packages/engine/src/spread.ts',
+    mutate: (t) =>
+      t.replace('const carries = VECTORS.carries[iv.disease];', 'const carries: string[] = [];'),
+    gate: 'pnpm --filter @immunity-wars/equivalence exec vitest run src/queue-rules.test.ts -t Q44',
+    expect: 'THE LICE PASSED NOTHING ON',
+  },
+  {
     id: 'opportunists-pack-only-for-the-weakened-body',
     why: 'Queue Q41: the locked opportunists pack is played by the weakened body and by no other mode. With the newborn playing it too, the queue’s test must FAIL saying a mode but the weakened body plays it.',
     file: 'packages/content/src/packs/modes.json',
     mutate: (t) =>
       t.replace(
-        '"acquired",\n        "rare",\n        "newborn"',
-        '"acquired",\n        "rare",\n        "opportunists",\n        "newborn"',
+        '"acquired",\n        "rare",\n        "mouth",\n        "ears",\n        "lice",\n        "newborn"',
+        '"acquired",\n        "rare",\n        "mouth",\n        "ears",\n        "lice",\n        "opportunists",\n        "newborn"',
       ),
     gate: 'pnpm --filter @immunity-wars/equivalence exec vitest run src/queue-rules.test.ts -t Q41',
     expect: 'A MODE BUT THE WEAKENED BODY PLAYS THE OPPORTUNISTS PACK',
@@ -3487,8 +3524,8 @@ const CONTROLS: readonly Control[] = [
     file: 'packages/content/src/packs/modes.json',
     mutate: (t) =>
       t.replace(
-        '"acquired",\n        "rare",\n        "newborn"',
-        '"acquired",\n        "rare",\n        "hospital",\n        "newborn"',
+        '"acquired",\n        "rare",\n        "mouth",\n        "ears",\n        "lice",\n        "newborn"',
+        '"acquired",\n        "rare",\n        "mouth",\n        "ears",\n        "lice",\n        "hospital",\n        "newborn"',
       ),
     gate: 'pnpm --filter @immunity-wars/equivalence exec vitest run src/queue-rules.test.ts -t Q38',
     expect: 'A MODE BUT THE WEAKENED BODY PLAYS THE HOSPITAL PACK',
@@ -3499,8 +3536,8 @@ const CONTROLS: readonly Control[] = [
     file: 'packages/content/src/packs/modes.json',
     mutate: (t) =>
       t.replace(
-        '"haemorrhagic",\n        "sexual",\n        "acquired",\n        "rare",\n        "newborn"',
-        '"sexual",\n        "acquired",\n        "rare",\n        "newborn"',
+        '"haemorrhagic",\n        "sexual",\n        "acquired",\n        "rare",\n        "mouth",\n        "ears",\n        "lice",\n        "newborn"',
+        '"sexual",\n        "acquired",\n        "rare",\n        "mouth",\n        "ears",\n        "lice",\n        "newborn"',
       ),
     gate: 'pnpm --filter @immunity-wars/content exec vitest run src/packs.test.ts',
     expect: "to include 'haemorrhagic'",
@@ -3519,8 +3556,8 @@ const CONTROLS: readonly Control[] = [
     file: 'packages/content/src/packs/modes.json',
     mutate: (t) =>
       t.replace(
-        '"bites",\n        "breathing",\n        "touch",\n        "haemorrhagic",\n        "sexual",\n        "acquired",\n        "rare",\n        "newborn"',
-        '"breathing",\n        "touch",\n        "haemorrhagic",\n        "sexual",\n        "acquired",\n        "rare",\n        "newborn"',
+        '"bites",\n        "breathing",\n        "touch",\n        "haemorrhagic",\n        "sexual",\n        "acquired",\n        "rare",\n        "mouth",\n        "ears",\n        "lice",\n        "newborn"',
+        '"breathing",\n        "touch",\n        "haemorrhagic",\n        "sexual",\n        "acquired",\n        "rare",\n        "mouth",\n        "ears",\n        "lice",\n        "newborn"',
       ),
     gate: 'pnpm --filter @immunity-wars/content exec vitest run src/packs.test.ts',
     expect: "to include 'bites'",
@@ -3539,8 +3576,8 @@ const CONTROLS: readonly Control[] = [
     file: 'packages/content/src/packs/modes.json',
     mutate: (t) =>
       t.replace(
-        '"food",\n        "bites",\n        "breathing",\n        "touch",\n        "haemorrhagic",\n        "sexual",\n        "acquired",\n        "rare",\n        "newborn"',
-        '"bites",\n        "breathing",\n        "touch",\n        "haemorrhagic",\n        "sexual",\n        "acquired",\n        "rare",\n        "newborn"',
+        '"food",\n        "bites",\n        "breathing",\n        "touch",\n        "haemorrhagic",\n        "sexual",\n        "acquired",\n        "rare",\n        "mouth",\n        "ears",\n        "lice",\n        "newborn"',
+        '"bites",\n        "breathing",\n        "touch",\n        "haemorrhagic",\n        "sexual",\n        "acquired",\n        "rare",\n        "mouth",\n        "ears",\n        "lice",\n        "newborn"',
       ),
     gate: 'pnpm --filter @immunity-wars/content exec vitest run src/packs.test.ts',
     expect: "to include 'food'",

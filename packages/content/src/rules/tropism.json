@@ -304,7 +304,21 @@
     "Scedosporiosis": ["lungs", "brain", "skin"],
     "Trichosporonosis": ["skin", "kidneys"],
     "Emergomycosis": ["lungs", "skin"],
-    "Mycobacterium kansasii lung disease": ["lungs"]
+    "Mycobacterium kansasii lung disease": ["lungs"],
+    "Tooth decay": ["mouth"],
+    "Gum disease": ["mouth"],
+    "Trench mouth": ["mouth"],
+    "Oral thrush": ["mouth"],
+    "Actinomycosis": ["mouth", "lungs"],
+    "Noma": ["mouth"],
+    "Middle ear infection": ["ears"],
+    "Outer ear infection": ["ears"],
+    "Mastoiditis": ["ears"],
+    "Otomycosis": ["ears"],
+    "Head lice": ["skin"],
+    "Body lice": ["skin"],
+    "Rat fleas": ["skin"],
+    "Tungiasis": ["skin"]
   },
   "TROPISM_REAL": {
     "Ringworm": ["skin"],
@@ -336,7 +350,10 @@
     "Toxoplasmosis": ["brain", "eyes"],
     "Chikungunya": ["bones"],
     "Lyme disease": ["bones", "brain", "heart"],
-    "Brucellosis": ["bones", "spleen", "liver"]
+    "Brucellosis": ["bones", "spleen", "liver"],
+    "Mumps": ["mouth", "brain", "tract"],
+    "Cold sore": ["mouth", "brain"],
+    "Hand-foot-and-mouth": ["mouth", "skin"]
   },
   "FLORA": {
     "Urinary infection (E. coli)": "gut",
@@ -405,6 +422,16 @@
         "organs": ["eyes"],
         "only": true
       }
+    }
+  },
+  "VECTORS": {
+    "every": 3,
+    "carries": {
+      "Head lice": [],
+      "Body lice": ["Epidemic typhus", "Trench fever", "Louse-borne relapsing fever"],
+      "Pubic lice": [],
+      "Rat fleas": ["Plague", "Murine typhus"],
+      "Tungiasis": []
     }
   }
 }

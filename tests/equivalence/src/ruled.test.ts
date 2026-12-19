@@ -61,8 +61,10 @@ describe('the original, as ruled', () => {
     // Q34, the breathing pack (section 68); Q35, the skin and touch pack (section 69); Q36,
     // the haemorrhagic fevers pack (section 70); Q37, the sexual and urinary pack (section 71);
     // Q38, the locked hospital pack (section 72); Q39, conditions the body picks up in play
-    // (section 74); Q40, the rare pack (section 75); and Q41, the locked opportunists pack
-    // (section 76).
-    for (const r of RULED) expect(r.queue, r.name).toMatch(/^Q([1-9]|1[0-9]|2[0-9]|3[0-9]|4[01])$/);
+    // (section 74); Q40, the rare pack (section 75); Q41, the locked opportunists pack
+    // (section 76); Q42, the mouth and teeth (section 77); Q43, the ears (section 78); and Q44,
+    // lice and fleas (section 79).
+    for (const r of RULED)
+      expect(r.queue, r.name).toMatch(/^Q([1-9]|1[0-9]|2[0-9]|3[0-9]|4[0-4])$/);
   });
 });

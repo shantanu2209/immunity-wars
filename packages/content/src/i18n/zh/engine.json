@@ -228,5 +228,12 @@
   "spread.virusEsHidInsideACell": "{n}个病毒<b>躲进了细胞</b>：抗体再也碰不到它们了。必须由杀伤T细胞（百发百中）或NK细胞（d6掷出3以上）杀死被感染的细胞。",
   "spread.wormsFeed": "蠕虫进食",
   "spread.wormsLodgeInTheTissue": "蠕虫钻进组织",
-  "view.nothingToUndo": "没有可以撤销的操作。"
+  "view.nothingToUndo": "没有可以撤销的操作。",
+  "spread.carriersPassOnGerms": "携带者传出病菌",
+  "spread.carriersSettleOnTheSkin": "携带者在皮肤上定居",
+  "spread.germsSpreadFromAnOrgan": "病菌从一个器官扩散",
+  "spread.passedOnWithABite": "<b>{disease}</b>通过叮咬传出了<b>{dz}</b>。",
+  "spread.settledInTheLeftUncoatedIt": "<b>{disease}</b>在{name}定居了。如果不包裹，它会扩散到{name2}。",
+  "spread.settledOnThe": "<b>{disease}</b>在{name}上定居了。",
+  "spread.spreadFromTheToThe": "<b>{disease}</b>从{name}扩散到了<b>{name2}</b>。"
 }

@@ -191,6 +191,7 @@ export function hivActive(g: GameState): boolean {
  */
 export function organFallen(g: GameState, o: OrganKey): boolean {
   if ((g.organs[o]?.hp ?? 1) > 0) return false;
+  if (ORGANS[o].nonFatal) return false; // the Ears (queue Q43): losing them never ends the game
   return !(g.acquired && CONDITIONS.list[ACQUIRED.spleen]?.chronic === o);
 }
 

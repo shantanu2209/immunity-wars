@@ -228,5 +228,12 @@
   "spread.virusEsHidInsideACell": "{n} వైరస్(లు) <b>కణం లోపల దాక్కున్నాయి</b>: ప్రతిరక్షకాలు ఇక వాటిని తాకలేవు. కిల్లర్ టి-కణం (ఎప్పుడూ గురి తప్పదు) లేదా ఎన్‌కె కణం (d6 3+) సోకిన కణాన్ని చంపాలి.",
   "spread.wormsFeed": "పురుగులు తింటాయి",
   "spread.wormsLodgeInTheTissue": "పురుగులు కణజాలంలో తిష్ఠ వేస్తాయి",
-  "view.nothingToUndo": "రద్దుచేయడానికి ఏమీ లేదు."
+  "view.nothingToUndo": "రద్దుచేయడానికి ఏమీ లేదు.",
+  "spread.carriersPassOnGerms": "వాహకాలు క్రిములను అందిస్తాయి",
+  "spread.carriersSettleOnTheSkin": "వాహకాలు చర్మంపై స్థిరపడతాయి",
+  "spread.germsSpreadFromAnOrgan": "ఒక అవయవం నుంచి క్రిములు వ్యాపిస్తాయి",
+  "spread.passedOnWithABite": "<b>{disease}</b> కాటుతో <b>{dz}</b> ను అందించింది.",
+  "spread.settledInTheLeftUncoatedIt": "<b>{disease}</b> {name} లో స్థిరపడింది. పూత లేకుండా వదిలేస్తే అది {name2} కు వ్యాపిస్తుంది.",
+  "spread.settledOnThe": "<b>{disease}</b> {name} పై స్థిరపడింది.",
+  "spread.spreadFromTheToThe": "<b>{disease}</b> {name} నుంచి <b>{name2}</b> కు వ్యాపించింది."
 }

@@ -228,5 +228,12 @@
   "spread.virusEsHidInsideACell": "{n} ವೈರಸ್‌ಗಳು <b>ಕೋಶದೊಳಗೆ ಅಡಗಿದವು</b>: ಪ್ರತಿಕಾಯಗಳು ಇನ್ನು ಅವನ್ನು ಮುಟ್ಟಲಾರವು. ಕಿಲ್ಲರ್ ಟಿ-ಕೋಶ (ಎಂದಿಗೂ ತಪ್ಪುವುದಿಲ್ಲ) ಅಥವಾ ಎನ್‌ಕೆ ಕೋಶ (ದಾಳ 3 ಅಥವಾ ಹೆಚ್ಚು) ಸೋಂಕಿತ ಕೋಶವನ್ನು ಕೊಲ್ಲಬೇಕು.",
   "spread.wormsFeed": "ಹುಳುಗಳು ತಿನ್ನುತ್ತವೆ",
   "spread.wormsLodgeInTheTissue": "ಹುಳುಗಳು ಅಂಗಾಂಶದಲ್ಲಿ ನೆಲೆಯೂರುತ್ತವೆ",
-  "view.nothingToUndo": "ರದ್ದುಗೊಳಿಸಲು ಏನೂ ಇಲ್ಲ."
+  "view.nothingToUndo": "ರದ್ದುಗೊಳಿಸಲು ಏನೂ ಇಲ್ಲ.",
+  "spread.carriersPassOnGerms": "ವಾಹಕಗಳು ಕ್ರಿಮಿಗಳನ್ನು ದಾಟಿಸುತ್ತವೆ",
+  "spread.carriersSettleOnTheSkin": "ವಾಹಕಗಳು ಚರ್ಮದ ಮೇಲೆ ನೆಲೆಸುತ್ತವೆ",
+  "spread.germsSpreadFromAnOrgan": "ಒಂದು ಅಂಗದಿಂದ ಕ್ರಿಮಿಗಳು ಹರಡುತ್ತವೆ",
+  "spread.passedOnWithABite": "<b>{disease}</b> ಕಡಿತದಿಂದ <b>{dz}</b> ಅನ್ನು ದಾಟಿಸಿತು.",
+  "spread.settledInTheLeftUncoatedIt": "<b>{disease}</b> {name} ನಲ್ಲಿ ನೆಲೆಸಿತು. ಲೇಪಿಸದೆ ಬಿಟ್ಟರೆ ಅದು {name2} ಗೆ ಹರಡುತ್ತದೆ.",
+  "spread.settledOnThe": "<b>{disease}</b> {name} ಮೇಲೆ ನೆಲೆಸಿತು.",
+  "spread.spreadFromTheToThe": "<b>{disease}</b> {name} ನಿಂದ <b>{name2}</b> ಗೆ ಹರಡಿತು."
 }

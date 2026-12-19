@@ -1481,6 +1481,76 @@
       "dz": "Mycobacterium kansasii lung disease",
       "type": "bacteria",
       "lane": "nose"
+    },
+    {
+      "dz": "Tooth decay",
+      "type": "bacteria",
+      "lane": "gut"
+    },
+    {
+      "dz": "Gum disease",
+      "type": "bacteria",
+      "lane": "gut"
+    },
+    {
+      "dz": "Trench mouth",
+      "type": "bacteria",
+      "lane": "gut"
+    },
+    {
+      "dz": "Oral thrush",
+      "type": "fungus",
+      "lane": "gut"
+    },
+    {
+      "dz": "Actinomycosis",
+      "type": "bacteria",
+      "lane": "gut"
+    },
+    {
+      "dz": "Noma",
+      "type": "bacteria",
+      "lane": "gut"
+    },
+    {
+      "dz": "Middle ear infection",
+      "type": "bacteria",
+      "lane": "nose"
+    },
+    {
+      "dz": "Outer ear infection",
+      "type": "bacteria",
+      "lane": "contact"
+    },
+    {
+      "dz": "Mastoiditis",
+      "type": "bacteria",
+      "lane": "nose"
+    },
+    {
+      "dz": "Otomycosis",
+      "type": "fungus",
+      "lane": "contact"
+    },
+    {
+      "dz": "Head lice",
+      "type": "parasite",
+      "lane": "contact"
+    },
+    {
+      "dz": "Body lice",
+      "type": "parasite",
+      "lane": "contact"
+    },
+    {
+      "dz": "Rat fleas",
+      "type": "parasite",
+      "lane": "contact"
+    },
+    {
+      "dz": "Tungiasis",
+      "type": "parasite",
+      "lane": "contact"
     }
   ]
 }

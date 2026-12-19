@@ -78,7 +78,14 @@
     "Talaromycosis": "The fungus hides and grows inside macrophages.",
     "Kaposi sarcoma": "It was one of the first signs, in 1981, that a new disease, AIDS, had appeared.",
     "Oroya fever": "It is also called Carrion disease, after the student who gave his life to study it.",
-    "Louse-borne relapsing fever": "Each new coat fools the antibodies made against the last one, which is why the fever comes back."
+    "Louse-borne relapsing fever": "Each new coat fools the antibodies made against the last one, which is why the fever comes back.",
+    "Tooth decay": "Tooth decay is the most common disease in the world: about two billion people have it in their adult teeth.",
+    "Noma": "Without treatment, up to nine children in ten with noma die.",
+    "Middle ear infection": "A child's Eustachian tube, which joins the throat to the middle ear, is short and flat, so germs from a cold get up it easily.",
+    "Mastoiditis": "From the bone behind the ear an infection can reach the brain, which is why mastoiditis is an emergency.",
+    "Head lice": "Head lice carry no disease: they are a nuisance, not a danger.",
+    "Body lice": "Typhus and trench fever spread by body lice killed many of Napoleon's soldiers in the retreat from Moscow in 1812.",
+    "Rat fleas": "Rat fleas spread the Black Death, which killed about a third of the people of Europe in the 1340s."
   },
   "DZINFO": {
     "Influenza": {
@@ -2208,6 +2215,104 @@
       "w": "Everywhere; breathed in from water.",
       "p": "Treating HIV early, and caring for damaged lungs.",
       "r": "Several antibiotics together for a year or more."
+    },
+    "Tooth decay": {
+      "d": "In 1890 Willoughby Miller showed that bacteria in the mouth turn sugar into acid, and the acid dissolves the teeth.",
+      "c": "Holes in the teeth, then toothache; left alone, an abscess in the jaw.",
+      "w": "Everywhere; Streptococcus mutans passes from mouth to mouth, often from a parent to a baby.",
+      "p": "Brushing twice a day with fluoride toothpaste, and less sugar between meals.",
+      "r": "A dentist removes the decay and fills the hole."
+    },
+    "Gum disease": {
+      "d": "Porphyromonas gingivalis, one of the bacteria behind it, was given its name in 1988; it cuts up complement, one of the body's alarms.",
+      "c": "Red, swollen gums that bleed; over years the bone that holds the teeth wears away and the teeth loosen.",
+      "w": "Everywhere; about one adult in five has it badly.",
+      "p": "Brushing and cleaning between the teeth, and not smoking.",
+      "r": "A dentist cleans the teeth below the gum line; sometimes antibiotics."
+    },
+    "Trench mouth": {
+      "d": "It is also called Vincent's disease, after Henri Vincent, who described it in the 1890s, and it was common among soldiers in the trenches of the First World War.",
+      "c": "Painful, bleeding gums with grey ulcers and bad breath, coming on in days.",
+      "w": "In people who are run down, stressed, smoking or poorly fed.",
+      "p": "Looking after the teeth and gums, and eating well.",
+      "r": "A dentist cleans the gums; the antibiotic metronidazole and a mouthwash."
+    },
+    "Oral thrush": {
+      "d": "It is caused by Candida albicans, a yeast that lives harmlessly in most mouths until it gets the chance to grow.",
+      "c": "White patches on the tongue and inside the cheeks that leave red, sore skin when wiped.",
+      "w": "Babies, people with dentures, people using asthma inhalers, and anyone whose immune system is weak.",
+      "p": "Rinsing the mouth after using an inhaler, and cleaning dentures.",
+      "r": "Antifungal drops or gel such as nystatin or miconazole."
+    },
+    "Actinomycosis": {
+      "d": "James Israel described it in people in 1878, and the bacterium Actinomyces israelii is named after him.",
+      "c": "A hard lump in the jaw that grows slowly and opens through the skin, draining yellow grains.",
+      "w": "Everywhere, but rare; the bacteria live in the mouth and get in after a tooth is pulled or the jaw is hurt.",
+      "p": "Good care of the teeth and gums.",
+      "r": "Penicillin for months, and sometimes surgery to drain it."
+    },
+    "Noma": {
+      "d": "In 2023 the World Health Organization added noma to its list of neglected tropical diseases.",
+      "c": "A sore on the gum that within days destroys the soft tissue and bone of the face.",
+      "w": "Young children in the poorest places, mostly in Africa, after measles or when they are badly fed.",
+      "p": "Good food, clean water, care of the mouth, and the measles vaccine.",
+      "r": "Antibiotics and food given early save most children; later, surgery rebuilds the face."
+    },
+    "Middle ear infection": {
+      "d": "It is most often caused by Streptococcus pneumoniae and Haemophilus influenzae, which climb up from the back of the nose.",
+      "c": "Earache, fever and a red, bulging eardrum; sometimes the eardrum bursts and pus runs out.",
+      "w": "Everywhere; most children have at least one before the age of three, often after a cold.",
+      "p": "The pneumococcal vaccine, and keeping babies away from tobacco smoke.",
+      "r": "Pain relief; antibiotics such as amoxicillin when it does not settle."
+    },
+    "Outer ear infection": {
+      "d": "It is also called swimmer's ear, and is most often caused by Pseudomonas aeruginosa, a bacterium that thrives in water.",
+      "c": "An itchy, painful, swollen ear canal that hurts when the ear is pulled.",
+      "w": "Everywhere, mostly in swimmers and in hot, damp weather.",
+      "p": "Drying the ears after swimming, and not poking things into them.",
+      "r": "Antibiotic ear drops."
+    },
+    "Mastoiditis": {
+      "d": "Before antibiotics it often killed children, and the operation for it was one of the commonest operations there was.",
+      "c": "Swelling, redness and pain behind the ear, which is pushed forward, with fever.",
+      "w": "After a middle ear infection that is not treated, when it spreads into the bone behind the ear.",
+      "p": "Treating middle ear infections properly.",
+      "r": "Antibiotics into a vein, and sometimes an operation to drain the bone."
+    },
+    "Otomycosis": {
+      "d": "It is caused mostly by the mould Aspergillus niger, and sometimes by Candida.",
+      "c": "Itching, a blocked ear, and black, white or grey fuzz in the ear canal.",
+      "w": "Hot, damp places, and people who use antibiotic ear drops for a long time.",
+      "p": "Keeping the ears dry.",
+      "r": "Cleaning out the ear, and antifungal drops."
+    },
+    "Head lice": {
+      "d": "Lice have been found in the hair of mummies from ancient Egypt and Peru.",
+      "c": "An itchy scalp, with lice and their eggs, called nits, stuck to the hair.",
+      "w": "Everywhere, mostly in schoolchildren; from head to head contact.",
+      "p": "Not sharing combs and hats, and checking children's hair.",
+      "r": "Combing out with a fine comb, and lotions that kill lice."
+    },
+    "Body lice": {
+      "d": "In 1909 Charles Nicolle showed that body lice spread epidemic typhus, and he was given the Nobel Prize for it in 1928.",
+      "c": "Itching and scratched skin; the lice live in the seams of clothes and come out to feed.",
+      "w": "Wherever people cannot wash or change their clothes: in war, in refugee camps, and among people without a home.",
+      "p": "Washing the body, clothes and bedding often, in hot water.",
+      "r": "Washing everything in hot water; off the body, the lice die within days."
+    },
+    "Rat fleas": {
+      "d": "In 1898 Paul-Louis Simond showed that rat fleas carry plague from rats to people.",
+      "c": "Small, itchy red bites, often round the ankles.",
+      "w": "Wherever rats live close to people; the fleas jump to people when their rats die.",
+      "p": "Keeping rats away from homes and food stores.",
+      "r": "Treating the bites, and getting rid of the rats and their fleas together."
+    },
+    "Tungiasis": {
+      "d": "It is caused by the sand flea Tunga penetrans, the smallest flea known, which burrows into the skin.",
+      "c": "Itchy, painful white lumps with a black dot in the middle, mostly on the toes and feet.",
+      "w": "Sandy ground in poor communities of South America, Africa and the Caribbean; from walking barefoot.",
+      "p": "Wearing shoes, and floors of cement in homes.",
+      "r": "Taking the flea out carefully, and keeping the wound clean."
     }
   },
   "DZSTATS": {
@@ -2514,6 +2619,20 @@
     "Scedosporiosis": [1, 5, 1, 4, "Rare"],
     "Trichosporonosis": [1, 4, 1, 3, "Rare"],
     "Emergomycosis": [1, 4, 1, 3, "Rare"],
-    "Mycobacterium kansasii lung disease": [1, 3, 1, 4, "Rare"]
+    "Mycobacterium kansasii lung disease": [1, 3, 1, 4, "Rare"],
+    "Tooth decay": [5, 1, 1, 2, "Common"],
+    "Gum disease": [4, 2, 1, 3, "Common"],
+    "Trench mouth": [2, 3, 3, 2, "Rare"],
+    "Oral thrush": [3, 1, 2, 3, "Common"],
+    "Actinomycosis": [1, 3, 1, 4, "Rare"],
+    "Noma": [1, 5, 4, 2, "Rare"],
+    "Middle ear infection": [4, 2, 3, 2, "Common"],
+    "Outer ear infection": [3, 1, 2, 2, "Common"],
+    "Mastoiditis": [1, 4, 2, 2, "Rare"],
+    "Otomycosis": [2, 1, 1, 2, "Common"],
+    "Head lice": [5, 1, 1, 2, "Common"],
+    "Body lice": [3, 2, 2, 2, "Common"],
+    "Rat fleas": [3, 1, 2, 3, "Common"],
+    "Tungiasis": [3, 2, 1, 2, "Common"]
   }
 }

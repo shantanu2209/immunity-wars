@@ -33,7 +33,8 @@
     "ownFlora",
     "newborn",
     "weakened",
-    "acquired"
+    "acquired",
+    "vectors"
   ],
   "MEDICINES": ["antitoxin", "antivenom", "vaccine"],
   "PACKS": [
@@ -745,6 +746,64 @@
         "rareEvents": [],
         "medicines": [],
         "mechanics": []
+      }
+    },
+    {
+      "id": "mouth",
+      "access": "locked",
+      "rules": "4.3.0",
+      "needs": ["core"],
+      "brings": {
+        "diseases": [
+          "Tooth decay",
+          "Gum disease",
+          "Trench mouth",
+          "Oral thrush",
+          "Actinomycosis",
+          "Noma"
+        ],
+        "cells": [],
+        "organs": ["mouth"],
+        "routes": [],
+        "classes": [],
+        "events": [],
+        "rareEvents": [],
+        "medicines": [],
+        "mechanics": []
+      }
+    },
+    {
+      "id": "ears",
+      "access": "locked",
+      "rules": "4.3.0",
+      "needs": ["core"],
+      "brings": {
+        "diseases": ["Middle ear infection", "Outer ear infection", "Mastoiditis", "Otomycosis"],
+        "cells": [],
+        "organs": ["ears"],
+        "routes": [],
+        "classes": [],
+        "events": [],
+        "rareEvents": [],
+        "medicines": [],
+        "mechanics": []
+      }
+    },
+    {
+      "id": "lice",
+      "access": "free",
+      "rules": "4.3.0",
+      "needs": ["core", "skin"],
+      "brings": {
+        "diseases": ["Head lice", "Body lice", "Rat fleas", "Tungiasis"],
+        "cells": [],
+        "organs": [],
+        "routes": [],
+        "classes": [],
+        "events": [],
+        "rareEvents": [],
+        "medicines": [],
+        "mechanics": ["vectors"]
       }
     }
   ]
