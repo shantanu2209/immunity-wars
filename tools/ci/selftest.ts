@@ -1627,6 +1627,90 @@ const CONTROLS: readonly Control[] = [
     expect: 'A PLACE IS NOT ON THE BODY: the way in: wound',
   },
   {
+    id: 'body-figure-draws-the-whole-body',
+    why: 'Ruled 22 December 2026 (docs/LOOK_PLAN.md §84): in a full-body game the Body tile draws all sixteen organs, the skin, the bones and joints and the muscles in a column beside the figure. With the column left out of where an organ is drawn, the figure’s test must FAIL naming the organs it has no place for.',
+    file: 'packages/ui/src/play/AnatomyView.tsx',
+    mutate: (t) =>
+      t.replace(
+        ' ?? fullPos[m.place] ?? allOverPos[m.place] ?? null;',
+        ' ?? fullPos[m.place] ?? null;',
+      ),
+    gate: 'pnpm --filter @immunity-wars/ui test',
+    expect: 'organs the body figure has no place for',
+  },
+  {
+    id: 'body-figure-coins-stand-apart',
+    why: 'Ruled 22 December 2026 (§84): the head is narrow, so the organs a pack adds there are drawn smaller, and only a test of round coins at their drawn size says they still stand apart. With the eyes put on the brain, the content’s test must FAIL naming the pair.',
+    file: 'packages/content/src/board/anatomy.json',
+    mutate: (t) => t.replace('"eyes": { "x": 88, "y": 62 }', '"eyes": { "x": 112, "y": 50 }'),
+    gate: 'pnpm --filter @immunity-wars/content exec vitest run src/anatomy.test.ts',
+    expect: 'brain–eyes',
+  },
+  {
+    id: 'new-card-says-own-flora',
+    why: 'Ruled 22 December 2026 (docs/LOOK_PLAN.md §84): a germ of the body’s own flora came by no door, and its card says the organ it lived in, not a way in. With that line taken out, the new card’s test must FAIL saying an own-flora card does not say so.',
+    file: 'packages/ui/src/play/Arrivals.tsx',
+    mutate: (t) =>
+      t.replace(
+        "if (arrival.flora) return t('arrivals.fromFlora', { place: organDisplayName(arrival.flora) });",
+        "if (arrival.flora && organDisplayName.length < 0) return '';",
+      ),
+    gate: 'pnpm --filter @immunity-wars/ui test',
+    expect: 'AN OWN-FLORA CARD DOES NOT SAY SO',
+  },
+  {
+    id: 'mode-says-what-is-different',
+    why: 'Ruled 22 December 2026 (docs/LOOK_PLAN.md §84): beneath each body beyond the standard game, a card says the organs it adds with what damage to each does. With the organs left out of what a mode adds, the mode screen’s test must FAIL saying the full body does not say what it adds.',
+    file: 'packages/ui/src/screens/ModeScreen.tsx',
+    mutate: (t) =>
+      t.replace(
+        'for (const o of p.brings.organs) if (!organs.includes(o)) organs.push(o);',
+        'for (const o of p.brings.organs) if (organs.includes(o)) organs.push(o);',
+      ),
+    gate: 'pnpm --filter @immunity-wars/ui exec vitest run src/screens/ModeScreen.test.ts',
+    expect: 'THE FULL BODY DOES NOT SAY WHAT IT ADDS',
+  },
+  {
+    id: 'full-board-pinch-enlarges',
+    why: 'Ruled 22 December 2026 (docs/LOOK_PLAN.md §84): sixteen organs on one board are small on a phone, so two fingers pinch the full body’s board larger. With the spread of the fingers ignored, the camera’s test must FAIL saying a pinch does not enlarge the board.',
+    file: 'packages/ui/src/board/camera.ts',
+    mutate: (t) =>
+      t.replace(
+        'const zoom = spread0 > 0 && spread1 > 0 ? (z0 * spread1) / spread0 : z0;',
+        'const zoom = spread0 > 0 && spread1 < 0 ? (z0 * spread1) / spread0 : z0;',
+      ),
+    gate: 'pnpm --filter @immunity-wars/ui exec vitest run src/board/camera.test.ts',
+    expect: 'A PINCH DOES NOT ENLARGE THE BOARD',
+  },
+  {
+    id: 'public-relay-makes-no-full-body-room',
+    why: 'Ruled 22 December 2026 (docs/LOOK_PLAN.md §84): the full body is played together with up to twenty-three, on a relay started to hold such rooms and not on the public one, so no player there meets a seat the app before it cannot draw. With the relay’s switch ignored, the hub’s test must FAIL saying a relay without rooms for another body made one.',
+    file: 'packages/server/src/hub.ts',
+    mutate: (t) =>
+      t.replace(
+        '(this.options.otherBodies !== true || ',
+        '(this.options.otherBodies === undefined && false || ',
+      ),
+    gate: 'pnpm --filter @immunity-wars/server exec vitest run src/hub.test.ts',
+    expect: 'A RELAY WITHOUT ROOMS FOR ANOTHER BODY MADE ONE',
+  },
+  {
+    id: 'full-body-room-offers-its-seats',
+    why: 'Ruled 22 December 2026 (docs/LOOK_PLAN.md §84): a room for the full body has a seat for each of its twenty-three pieces, the seven cells and a resident for each of the sixteen organs. With the room given today’s fourteen whatever it was made for, the room’s test must FAIL saying a full-body room does not offer its seats.',
+    file: 'packages/room/src/room.ts',
+    mutate: (t) => t.replace('seats: other ? seats : STANDARD_SEATS', 'seats: STANDARD_SEATS'),
+    gate: 'pnpm --filter @immunity-wars/room exec vitest run src/room.test.ts',
+    expect: 'A FULL-BODY ROOM DOES NOT OFFER ITS SEATS',
+  },
+  {
+    id: 'lobby-draws-a-full-body-room',
+    why: 'Ruled 22 December 2026 (docs/LOOK_PLAN.md §84): the lobby draws the seats the room says it has. With the lobby drawing today’s fourteen whatever the room says, the lobby model’s test must FAIL saying the lobby does not draw a full-body room.',
+    file: 'packages/ui/src/together/model.ts',
+    mutate: (t) => t.replace('(room.seats ?? STANDARD_SEATS)', 'STANDARD_SEATS'),
+    gate: 'pnpm --filter @immunity-wars/ui exec vitest run src/together/model.test.ts',
+    expect: 'THE LOBBY DOES NOT DRAW A FULL-BODY ROOM',
+  },
+  {
     id: 'catalogue-no-sentence-left-behind',
     why: '2 October 2026, when what is no longer needed was removed: 22 sentences of the screens’ catalogue were asked for by no screen, left behind as screens were replaced, and a Hindi translator would have been handed every one. With a sentence added that nothing asks for, the catalogue’s test must FAIL naming it. Its own planted controls hold the other half: a named, a built and a grown key each count as used.',
     file: 'packages/content/src/i18n/en/ui.json',
@@ -2644,7 +2728,7 @@ const CONTROLS: readonly Control[] = [
     file: 'packages/room/src/room.ts',
     mutate: (t) =>
       t.replace(
-        "      if (room.members.length >= MAX_MEMBERS) return reject(room, msg.ref, 'roomFull');\n",
+        "      if (room.members.length >= most) return reject(room, msg.ref, 'roomFull');\n",
         '',
       ),
     gate: 'pnpm --filter @immunity-wars/room test',

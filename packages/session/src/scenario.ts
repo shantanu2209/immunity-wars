@@ -14,7 +14,7 @@ import { MODES, type ScenarioDef, type ScenarioStar } from '@immunity-wars/conte
 
 import { seededDice } from './lesson.js';
 import { LocalSession, type LocalSessionOptions } from './local.js';
-import { poolFor } from './pool.js';
+import { poolFor } from '@immunity-wars/session-core';
 import type { ViewState } from './types.js';
 
 /** The scenario's game, on its own dice. */

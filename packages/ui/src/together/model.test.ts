@@ -9,7 +9,12 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
-import { ERROR_CODES, SAY_MESSAGES, SEATS } from '@immunity-wars/protocol';
+import {
+  ERROR_CODES,
+  SAY_MESSAGES,
+  SEATS as ALL_SEATS,
+  STANDARD_SEATS as SEATS,
+} from '@immunity-wars/protocol';
 import { describe, expect, it } from 'vitest';
 
 import { t } from '../i18n';
@@ -194,5 +199,21 @@ describe('every key the new screens name', () => {
 
   it('are in the catalogue', () => {
     for (const k of keys) expect(loud(t(k)), k).toBe(false);
+  });
+});
+
+describe('the seats of a room for the full body (docs/LOOK_PLAN.md section 84)', () => {
+  it('are the twenty-three the room says, each with a name and, for a resident, its organ', () => {
+    const rows = seatRows(room({ seats: [...ALL_SEATS], mode: 'fullBody' }), 1);
+    expect(
+      rows.map((r) => r.seat),
+      'THE LOBBY DOES NOT DRAW A FULL-BODY ROOM',
+    ).toEqual([...ALL_SEATS]);
+    for (const r of rows) expect(loud(r.name) || loud(r.detail ?? ''), r.seat).toBe(false);
+    expect(rows.find((r) => r.seat === 'res_skin')?.detail).toBeTruthy();
+  });
+
+  it("and today's room is the fourteen, as it always was", () => {
+    expect(seatRows(room(), 1)).toHaveLength(14);
   });
 });

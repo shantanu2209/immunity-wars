@@ -149,10 +149,20 @@ export class RelayRoom {
   private entered: { resolve: () => void; reject: (e: RelayError) => void } | null = null;
   private isClosed = false;
 
-  /** A new room; the relay mints its code, and its creator is its captain. */
-  static create(options: RelayOptions): Promise<RelayRoom> {
+  /**
+   * A new room; the relay mints its code, and its creator is its captain. `mode` makes a room for
+   * another body (docs/LOOK_PLAN.md section 84), which only a relay that holds them makes.
+   */
+  static create(options: RelayOptions & { readonly mode?: string }): Promise<RelayRoom> {
     const self = options.self ?? newPlayerRef();
-    return RelayRoom.enter(options, self, { kind: 'create', ref: self, name: options.name });
+    const mode = options.mode;
+    return RelayRoom.enter(
+      options,
+      self,
+      mode === undefined || mode === 'standard'
+        ? { kind: 'create', ref: self, name: options.name }
+        : { kind: 'create', ref: self, name: options.name, mode },
+    );
   }
 
   /** An existing room, by the code someone shared. The same `self` as before is a rejoin. */

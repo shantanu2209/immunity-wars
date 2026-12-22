@@ -51,6 +51,7 @@ import {
 } from '@immunity-wars/protocol';
 import {
   createRoom,
+  seatsOfMode,
   step,
   sweep,
   type Inbound,
@@ -131,6 +132,12 @@ export interface HubOptions {
    */
   readonly codec?: Codec;
   readonly limits?: Limits;
+  /**
+   * WHETHER THIS RELAY HOLDS ROOMS FOR ANOTHER BODY (section 84): the full body, the newborn and the
+   * weakened body, with their twenty-three seats. Off, as on the public relay, a `create` naming
+   * such a mode is refused with `noSuchMode`, so no client there ever sees a seat it cannot draw.
+   */
+  readonly otherBodies?: boolean;
 }
 
 export interface Codec {
@@ -303,7 +310,21 @@ export class Hub {
         link.close(CLOSE.slowDown, 'slowDown');
         return;
       }
-      const code = msg.kind === 'create' ? this.newRoom() : normalise(msg.code);
+      // A ROOM FOR ANOTHER BODY is made only by a relay that holds them, and only for a mode the
+      // room can play together; today's room needs nothing named.
+      const body = msg.kind === 'create' ? (msg.mode ?? null) : null;
+      if (
+        body !== null &&
+        body !== 'standard' &&
+        (this.options.otherBodies !== true || seatsOfMode(body) === null)
+      ) {
+        await this.sendTo([link], { kind: 'error', code: 'noSuchMode' });
+        return;
+      }
+      const code =
+        msg.kind === 'create'
+          ? this.newRoom(body === 'standard' ? null : body)
+          : normalise(msg.code);
       if (!this.rooms.has(code)) {
         if (address !== undefined)
           this.wrongCodes.set(address, [...(this.wrongCodes.get(address) ?? []), now]);
@@ -359,12 +380,12 @@ export class Hub {
     return recent.length;
   }
 
-  private newRoom(): string {
+  private newRoom(body: string | null): string {
     // A collision is vanishingly rare at this scale, and checked anyway: two tables must never
     // share a code.
     let code = normalise(this.options.mintCode());
     while (this.rooms.has(code)) code = normalise(this.options.mintCode());
-    this.rooms.set(code, createRoom(code, this.options.now()));
+    this.rooms.set(code, createRoom(code, this.options.now(), body));
     return code;
   }
 

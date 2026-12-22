@@ -34,6 +34,7 @@ import {
   diseaseDisplayName,
   familyDisplayName,
   localiseEnglishNames,
+  organDisplayName,
   routeDisplayName,
 } from '../names';
 import { kitCardStyle } from '../kit/Surface';
@@ -158,9 +159,16 @@ function ArrivalCard({
             : t('arrivals.fromMotherBirth')}
         </span>
       ) : null}
-      {arrival.lane !== null && arrival.mother !== 'placenta' ? (
-        // The route it came in by: what planning is planned against.
-        <span style={SMALL}>{t('arrivals.via', { place: routeDisplayName(arrival.lane) })}</span>
+      {cameBy(arrival) !== '' ? (
+        // The route it came in by: what planning is planned against. Own flora came by no door,
+        // and a louse or flea's germ by its bite (ruled 22 December 2026, §84).
+        <span
+          {...(arrival.flora ? { 'data-arrival-flora': arrival.flora } : {})}
+          {...(arrival.carrier ? { 'data-arrival-carrier': arrival.carrier } : {})}
+          style={SMALL}
+        >
+          {cameBy(arrival)}
+        </span>
       ) : null}
       {arrival.novel ? (
         <span
@@ -211,7 +219,7 @@ function ArrivalCard({
       aria-label={[
         name,
         family !== '' ? familyDisplayName(family) : '',
-        arrival.lane !== null ? t('arrivals.via', { place: routeDisplayName(arrival.lane) }) : '',
+        cameBy(arrival),
         arrival.remembered ? t('arrivals.remembered') : '',
       ]
         .filter((part) => part !== '')
@@ -326,4 +334,18 @@ export function ArrivalsNotes({
       ) : null}
     </div>
   );
+}
+
+/**
+ * HOW IT CAME IN, in words (ruled 22 December 2026, docs/LOOK_PLAN.md §84). Most germs come by a
+ * way in. The body's own flora came by no door: it lived in an organ and got out of place. A germ a
+ * louse or flea passed on came with its bite. Across the placenta is said by the mother's line.
+ */
+export function cameBy(arrival: RevealArrival): string {
+  if (arrival.mother === 'placenta') return '';
+  if (arrival.flora) return t('arrivals.fromFlora', { place: organDisplayName(arrival.flora) });
+  if (arrival.carrier)
+    return t('arrivals.carriedBy', { carrier: diseaseDisplayName(arrival.carrier) });
+  if (arrival.lane !== null) return t('arrivals.via', { place: routeDisplayName(arrival.lane) });
+  return '';
 }

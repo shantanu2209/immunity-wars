@@ -24,8 +24,19 @@ const counts =
     : process.env['COUNTS'] === 'memory'
       ? { store: null }
       : undefined;
-const relay = await listen({ port, host, trustProxy, ...(counts ? { counts } : {}) });
-console.log(`relay listening on ws://${host}:${String(relay.port)}`);
+// ROOMS FOR ANOTHER BODY (docs/LOOK_PLAN.md section 84): only on a relay started with
+// OTHER_BODIES=1, which the public relay is not.
+const otherBodies = process.env['OTHER_BODIES'] === '1';
+const relay = await listen({
+  port,
+  host,
+  trustProxy,
+  ...(otherBodies ? { otherBodies } : {}),
+  ...(counts ? { counts } : {}),
+});
+console.log(
+  `relay listening on ws://${host}:${String(relay.port)}${otherBodies ? ', with rooms for another body' : ''}`,
+);
 if (relay.counts) console.log(`usage counts kept ${countsFile ? 'in a file' : 'in memory'}`);
 
 // A service manager stops the relay with SIGTERM. Rooms live in memory, so stopping is the end of

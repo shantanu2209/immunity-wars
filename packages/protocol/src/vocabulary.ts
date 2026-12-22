@@ -48,6 +48,13 @@ export const PROTOCOL_VERSION = 5;
 export const MAX_MEMBERS = 15;
 
 /**
+ * HOW MANY A FULL-BODY ROOM HOLDS (ruled 22 December 2026, docs/LOOK_PLAN.md section 84): "we raise
+ * the limit to 23 and allow multiplayer". One person for each of its twenty-three pieces, the seven
+ * cells and a resident for each of the sixteen organs. A room playing today's game holds fifteen.
+ */
+export const MAX_MEMBERS_FULL = 23;
+
+/**
  * THE RULES' VERSION, from the content pack (`packages/content/src/rules/pack.json`). Carried on
  * every message because a client rendering a view with a different pack would show the relay's game
  * through its own tables — a disease name, an organ's integrity — and be wrong without knowing it.
@@ -78,7 +85,28 @@ export const ORGAN_SEATS = [
   'res_marrow',
 ] as const;
 
-export const SEATS = [...CELL_SEATS, ...ORGAN_SEATS] as const;
+/**
+ * THE RESIDENTS OF THE ORGANS A PACK ADDS (section 84), in the tables' order. A room offers them
+ * only when it was made for a mode that plays those organs, so a room for today's game, and every
+ * client before them, sees exactly the fourteen.
+ */
+export const MORE_ORGAN_SEATS = [
+  'res_skin',
+  'res_gut',
+  'res_tract',
+  'res_eyes',
+  'res_bones',
+  'res_mouth',
+  'res_ears',
+  'res_muscles',
+  'res_throat',
+] as const;
+
+/** Today's game's fourteen seats. */
+export const STANDARD_SEATS = [...CELL_SEATS, ...ORGAN_SEATS] as const;
+
+/** Every seat a room may offer: the fourteen, then the full body's nine more residents. */
+export const SEATS = [...CELL_SEATS, ...ORGAN_SEATS, ...MORE_ORGAN_SEATS] as const;
 export type Seat = (typeof SEATS)[number];
 
 /** A resident's seat, from the organ the engine keys it by. */

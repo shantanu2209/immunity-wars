@@ -6,7 +6,7 @@ Every branch arm excluded from the coverage denominator, with the rule that excl
 This list exists because a percentage cannot be reviewed and a list can.
 
 **It is a liability, not a convenience.** Everything here is a place the gate has stopped
-looking. It stays short; growth is a warning. The gate fails if it exceeds 246 entries (9.4% of the 2623 raw arms — a ratio, so a
+looking. It stays short; growth is a warning. The gate fails if it exceeds 247 entries (9.4% of the 2637 raw arms — a ratio, so a
 provider changing the arm universe moves the number visibly), or if any entry stops matching,
 or if an excluded arm turns out to be covered after all — which would mean it was never dead.
 
@@ -124,13 +124,13 @@ weaker than a demonstration and is labelled so deliberately.
 - `446` `iv.embed = (iv.embed ?? 0) - 1;`
 - `447` `if ((iv.embed ?? 0) <= 0) burst.push(iv);`
 - `484` `if ((iv.wormClock ?? 0) <= 0) {`
-- `642` `if (iv.type === 'malaria' && iv.stage === 'liver' && (iv.embed ?? 0) > 0) return;`
-- `932` `const pools = [...FAM_KEYS, 'X'].filter((f) => (g.ab[f] ?? 0) > 0);`
-- `934` `const f = pools.sort((a, b) => (g.ab[b] ?? 0) - (g.ab[a] ?? 0))[0] as string;`
-- `934` `const f = pools.sort((a, b) => (g.ab[b] ?? 0) - (g.ab[a] ?? 0))[0] as string;`
-- `937` `const leaked = g.ab[f] ?? 0;`
-- `1092` `for (const dz of g.acquired.deals[k] ?? []) {`
-- `1112` `if (spleen && (g.organs[spleen]?.hp ?? 1) <= 0) acquire(g, ACQUIRED.spleen);`
+- `644` `if (iv.type === 'malaria' && iv.stage === 'liver' && (iv.embed ?? 0) > 0) return;`
+- `934` `const pools = [...FAM_KEYS, 'X'].filter((f) => (g.ab[f] ?? 0) > 0);`
+- `936` `const f = pools.sort((a, b) => (g.ab[b] ?? 0) - (g.ab[a] ?? 0))[0] as string;`
+- `936` `const f = pools.sort((a, b) => (g.ab[b] ?? 0) - (g.ab[a] ?? 0))[0] as string;`
+- `939` `const leaked = g.ab[f] ?? 0;`
+- `1094` `for (const dz of g.acquired.deals[k] ?? []) {`
+- `1114` `if (spleen && (g.organs[spleen]?.hp ?? 1) <= 0) acquire(g, ACQUIRED.spleen);`
 
 ### view.ts
 
@@ -181,15 +181,15 @@ report as rule A: every arm that leaves this list is named.
 ### spread.ts
 
 - `161` `if (h) {`
-- `671` `} else if (iv.zone === 'branch') {`
-- `723` `if (i >= 0) arrivals.splice(i, 1);`
-- `747` `if (i >= 0) arrivals.splice(i, 1);`
-- `765` `if (i >= 0) arrivals.splice(i, 1); // remove from the one-time-hit list`
-- `789` `if (i >= 0) arrivals.splice(i, 1);`
-- `1019` `if (g.fx) {`
-- `1034` `if (g.cells.macrophage) g.cells.macrophage.freeEngulf = true;`
-- `1041` `if (g.cells.helper) g.cells.helper.usedThisTurn = false;`
-- `1046` `if (r) r.ate = false; // each resident may engulf once (free) per turn`
+- `673` `} else if (iv.zone === 'branch') {`
+- `725` `if (i >= 0) arrivals.splice(i, 1);`
+- `749` `if (i >= 0) arrivals.splice(i, 1);`
+- `767` `if (i >= 0) arrivals.splice(i, 1); // remove from the one-time-hit list`
+- `791` `if (i >= 0) arrivals.splice(i, 1);`
+- `1021` `if (g.fx) {`
+- `1036` `if (g.cells.macrophage) g.cells.macrophage.freeEngulf = true;`
+- `1043` `if (g.cells.helper) g.cells.helper.usedThisTurn = false;`
+- `1048` `if (r) r.ate = false; // each resident may engulf once (free) per turn`
 
 ## Rule B — individually demonstrated dead arms
 
@@ -523,7 +523,7 @@ if (org) {
 
 three sites, one shape: the organ key was established by the surrounding filter or invariant (the live-organ filter; the lodged-worm organ invariant demonstrated in the neighbouring entry; worm arrivals always carrying an organ), and g.organs is total over organList
 
-### spread.ts:649
+### spread.ts:651
 
 ```
 if (arrivals.includes(iv)) break;
@@ -531,7 +531,7 @@ if (arrivals.includes(iv)) break;
 
 unreachable: every arrivals.push(iv) in the march is immediately followed by break, so the loop can never re-enter with iv already present
 
-### spread.ts:742
+### spread.ts:744
 
 ```
 if (!r) return;
@@ -539,7 +539,7 @@ if (!r) return;
 
 the hide filter three lines up required g.residents[iv.organ] truthy; repeat lookup
 
-### spread.ts:767
+### spread.ts:769
 
 ```
 if (org) {
@@ -547,7 +547,7 @@ if (org) {
 
 three sites, one shape: the organ key was established by the surrounding filter or invariant (the live-organ filter; the lodged-worm organ invariant demonstrated in the neighbouring entry; worm arrivals always carrying an organ), and g.organs is total over organList
 
-### spread.ts:803
+### spread.ts:805
 
 ```
 if (!org) return;
@@ -555,7 +555,7 @@ if (!org) return;
 
 arrivals always carry an organ assigned at makeInvader or during the march, and g.organs is total over organList. Demonstrated over 300 games
 
-### spread.ts:949
+### spread.ts:951
 
 ```
 if (!org) return;

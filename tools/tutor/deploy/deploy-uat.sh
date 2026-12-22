@@ -17,12 +17,19 @@ if [[ -n "$(git status --porcelain)" ]]; then VERSION="${VERSION}-dirty"; fi
 
 echo "== the UAT build, ${VERSION}"
 # A relay named for the audit must not leak in; and no version, so it sends no counts of play.
-unset VITE_RELAY_URL VITE_APP_VERSION VITE_COUNT_URL
+# With UAT_RELAY_URL set (a relay started with OTHER_BODIES=1, docs/LOOK_PLAN.md §84), the build
+# talks to it and offers rooms for the full body; without it, the public relay and today's rooms.
+unset VITE_RELAY_URL VITE_APP_VERSION VITE_COUNT_URL VITE_OTHER_BODY_ROOMS
+RELAY_WANTED="wss://immunity-wars.flameofprometheus.com/relay"
+if [[ -n "${UAT_RELAY_URL:-}" ]]; then
+  RELAY_WANTED="$UAT_RELAY_URL"
+  export VITE_RELAY_URL="$UAT_RELAY_URL" VITE_OTHER_BODY_ROOMS=1
+fi
 pnpm --filter @immunity-wars/app build:uat
 DIST=packages/app/dist
 MAIN="$(ls "$DIST"/assets/main-*.js)"
 grep -q "/api/ask" "$MAIN" || { echo "REFUSED: the build has no tutor in it" >&2; exit 1; }
-grep -q "wss://immunity-wars.flameofprometheus.com/relay" "$MAIN" || { echo "REFUSED: the build does not talk to the public relay" >&2; exit 1; }
+grep -q "$RELAY_WANTED" "$MAIN" || { echo "REFUSED: the build does not talk to ${RELAY_WANTED}" >&2; exit 1; }
 [ ! -e "$DIST/sw.js" ] || { echo "REFUSED: the UAT build has a service worker" >&2; exit 1; }
 pnpm -s start:check "$DIST" || { echo "REFUSED: the build does not start" >&2; exit 1; }
 

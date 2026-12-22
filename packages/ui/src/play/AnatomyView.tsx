@@ -25,7 +25,13 @@
  * resolved on the SVG in one handler, because thirty-pixel coins cannot each be a 44px target on a
  * figure this size.
  */
-import { ANATOMY_ENTRY, ANATOMY_HUB, ANATOMY_POS, FRAME } from '@immunity-wars/content';
+import {
+  ANATOMY_ENTRY,
+  ANATOMY_FULL,
+  ANATOMY_HUB,
+  ANATOMY_POS,
+  FRAME,
+} from '@immunity-wars/content';
 import type { PointerEvent as ReactPointerEvent, ReactElement } from 'react';
 
 import { integrityState } from '../board/Board';
@@ -58,6 +64,19 @@ const frame = FRAME as { w: number; h: number };
 const organPos = ANATOMY_POS as Record<string, Pt>;
 const entryPos = ANATOMY_ENTRY as Record<string, Pt>;
 const hubPos = ANATOMY_HUB as Pt;
+/**
+ * THE WHOLE BODY (docs/LOOK_PLAN.md §84, ruled 22 December 2026): the organs a pack adds beyond the
+ * board's seven, from the content pack. Those that sit in one place are on the figure, at a smaller
+ * coin because the head is narrow; the skin, the bones and joints and the muscles, which are
+ * everywhere, stand in a column beside it under a label, and the figure is drawn wider to hold it.
+ */
+const fullPos = ANATOMY_FULL.POS as Record<string, Pt | undefined>;
+const allOverPos = ANATOMY_FULL.ALL_OVER as Record<string, Pt | undefined>;
+
+/** A placed organ's coin width: the board's seven and the column at the board's size. */
+function organCoin(place: string): number {
+  return fullPos[place] ? ANATOMY_FULL.SIZE : COIN.organ;
+}
 
 /**
  * THE FIGURE'S OUTLINE, in the frame's space (224 by 380), symmetric about x = 112: a head, a neck,
@@ -99,7 +118,8 @@ export const BODY_OUTLINE = [
 ].join(' ');
 
 export function markerPos(m: PlaceMarker): Pt | null {
-  if (m.kind === 'organ') return organPos[m.place] ?? null;
+  if (m.kind === 'organ')
+    return organPos[m.place] ?? fullPos[m.place] ?? allOverPos[m.place] ?? null;
   if (m.kind === 'entry') return entryPos[m.place] ?? null;
   return hubPos;
 }
@@ -121,6 +141,11 @@ export function AnatomyView({
     const p = markerPos(m);
     return p ? [{ m, p }] : [];
   });
+  const allOver = placed.filter(({ m }) => m.kind === 'organ' && allOverPos[m.place] !== undefined);
+  const view =
+    allOver.length > 0
+      ? { x0: ANATOMY_FULL.VIEW.x0, w: ANATOMY_FULL.VIEW.w }
+      : { x0: 0, w: frame.w };
 
   const handlePointer = (e: ReactPointerEvent<SVGSVGElement>): void => {
     if (disabled) return;
@@ -142,7 +167,8 @@ export function AnatomyView({
   return (
     <svg
       data-anatomy="1"
-      viewBox={`0 0 ${String(frame.w)} ${String(frame.h)}`}
+      viewBox={`${String(view.x0)} 0 ${String(view.w)} ${String(frame.h)}`}
+      data-anatomy-whole={allOver.length > 0 ? '' : undefined}
       style={{
         // THE PLAY AREA'S HEIGHT (piece 5, §19): the figure is as tall as the board is in command,
         // its width following from its frame's shape, so the two stages share one height.
@@ -164,10 +190,46 @@ export function AnatomyView({
         strokeWidth={2.5}
         strokeLinejoin="round"
       />
+      {allOver.length > 0 ? (
+        // ALL OVER THE BODY: a rounded frame round the column, and its words under it.
+        <g data-anatomy-all-over="">
+          <rect
+            x={ANATOMY_FULL.LABEL.x - COIN.organ / 2 - 6}
+            y={Math.min(...allOver.map(({ p }) => p.y)) - COIN.organ / 2 - 10}
+            width={COIN.organ + 12}
+            height={
+              Math.max(...allOver.map(({ p }) => p.y)) -
+              Math.min(...allOver.map(({ p }) => p.y)) +
+              COIN.organ +
+              18
+            }
+            rx={10}
+            fill="none"
+            stroke={COLOUR.onDarkSoft}
+            strokeWidth={1.5}
+          />
+          <text
+            x={ANATOMY_FULL.LABEL.x}
+            y={ANATOMY_FULL.LABEL.y}
+            textAnchor="middle"
+            fontSize={9}
+            fontWeight={800}
+            fill={COLOUR.onDarkSoft}
+          >
+            {t('planning.allOver')
+              .split('\n')
+              .map((line, i) => (
+                <tspan key={i} x={ANATOMY_FULL.LABEL.x} dy={i === 0 ? 0 : 11}>
+                  {line}
+                </tspan>
+              ))}
+          </text>
+        </g>
+      ) : null}
       {placed.map(({ m, p }) => {
         const dim = m.hp?.failed === true;
         const kind = m.kind === 'organ' ? 'organ' : 'entry';
-        const size = COIN[kind];
+        const size = kind === 'organ' ? organCoin(m.place) : COIN[kind];
         const picture = size / COIN_SHARE[kind];
         return (
           <g
@@ -189,7 +251,7 @@ export function AnatomyView({
               <circle
                 cx={p.x}
                 cy={p.y}
-                r={COIN.organ / 2 + 5}
+                r={(m.kind === 'organ' ? organCoin(m.place) : COIN.organ) / 2 + 5}
                 fill="none"
                 stroke={COLOUR.glow}
                 strokeWidth={2.5}
@@ -222,7 +284,7 @@ export function AnatomyView({
           with its coin, the heart's pips lay under the lungs' coin (seen on the first picture of
           this figure). */}
       {placed.map(({ m, p }) => {
-        const size = COIN[m.kind === 'organ' ? 'organ' : 'entry'];
+        const size = m.kind === 'organ' ? organCoin(m.place) : COIN.entry;
         return (
           <g key={m.place} data-anatomy-over={m.place}>
             {m.hp ? (

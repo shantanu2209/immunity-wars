@@ -129,6 +129,13 @@ const storage = new IndexedDbStorage();
  * store build code 5 has wss://immunity-wars.kartikchaudhary.com/relay built in, and that name is
  * kept on the same relay (packages/server/deploy/README.md, "The move to flameofprometheus.com").
  */
+/**
+ * WHETHER THIS BUILD MAKES ROOMS FOR ANOTHER BODY (docs/LOOK_PLAN.md section 84): only a build
+ * named with `VITE_OTHER_BODY_ROOMS=1`, whose `VITE_RELAY_URL` is a relay started to hold them. The
+ * public relay does not, so the public app and every other build never offer one.
+ */
+const OTHER_BODY_ROOMS = TUTOR_BUILD && import.meta.env.VITE_OTHER_BODY_ROOMS === '1';
+
 const RELAY_URL =
   import.meta.env.VITE_RELAY_URL ?? 'wss://immunity-wars.flameofprometheus.com/relay';
 
@@ -216,6 +223,8 @@ type Screen =
   | { name: 'difficulty' }
   /** How to play (docs/LOOK_PLAN.md section 52): shown only when there is more than one mode. */
   | { name: 'mode' }
+  /** A room for another body (section 84): which body, before the room is made, on UAT only. */
+  | { name: 'modeTogether'; playerName: string }
   /** The guided game's chapters (ruled 16 October 2026): one button each, done, next, or locked. */
   | { name: 'chapters' }
   | { name: 'play' }
@@ -958,6 +967,21 @@ function App({
       );
     }
 
+    if (screen.name === 'modeTogether') {
+      const name = screen.playerName;
+      return (
+        <ModeScreen
+          players="together"
+          modes={OFFERED_MODES}
+          isOpen={(m) => TUTOR_BUILD || modeIsOpen(m, (p) => isUnlocked(p, readUnlocks(prefStore)))}
+          onChoose={(id) => {
+            nav.close();
+            enter(name, () => RelayRoom.create({ url: RELAY_URL, name, mode: id }));
+          }}
+        />
+      );
+    }
+
     if (screen.name === 'difficulty') {
       return <DifficultyScreen hasSave={save !== null} firstGame={!played} onStart={startNew} />;
     }
@@ -967,7 +991,13 @@ function App({
         <TogetherScreen
           busy={entering.busy}
           refusal={entering.refusal}
-          onCreate={(name) => enter(name, () => RelayRoom.create({ url: RELAY_URL, name }))}
+          // A ROOM FOR ANOTHER BODY (section 84) is offered only by a build pointed at a relay
+          // that holds them: the captain picks the body first, and the room is made for it.
+          onCreate={(name) =>
+            OTHER_BODY_ROOMS && shouldChooseMode('together', OFFERED_MODES)
+              ? nav.push({ name: 'modeTogether', playerName: name })
+              : enter(name, () => RelayRoom.create({ url: RELAY_URL, name }))
+          }
           rejoinCode={screen.rejoin && rejoin !== null ? rejoin.code : null}
           onUpdate={update}
           onJoin={(name, code) => {

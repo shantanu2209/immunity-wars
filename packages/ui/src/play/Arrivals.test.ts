@@ -85,6 +85,18 @@ describe('a new card says how it came', () => {
     expect(html).toContain('data-arrival-unseen');
   });
 
+  it('own flora by its home, and a carried germ by its carrier, not by a way in (§84)', () => {
+    const flora = draw({ flora: 'gut', lane: 'gut' }, 'Abdominal abscess');
+    expect(flora, 'AN OWN-FLORA CARD DOES NOT SAY SO').toContain('data-arrival-flora="gut"');
+    expect(flora).toContain('own flora');
+    expect(flora).not.toContain('via the');
+    const carried = draw({ carrier: 'Body lice', lane: 'bite' }, 'Trench fever');
+    expect(carried, 'A CARRIED CARD DOES NOT SAY WHAT CARRIED IT').toContain(
+      'Carried by Body lice',
+    );
+    expect(carried).not.toContain('via the');
+  });
+
   it('neither, on an ordinary card', () => {
     const html = draw({});
     expect(html).not.toContain('data-arrival-mother');

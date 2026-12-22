@@ -44,6 +44,7 @@ export type {
   OrganKey,
   OrganKind,
   Point,
+  AnatomyFull,
   FrameDef,
   Lesson,
   LessonStep,
@@ -149,6 +150,7 @@ export {
 /* --- TASK C3: the board pack — geometry, regions, disease text, labels --- */
 export {
   ANATOMY_ENTRY,
+  ANATOMY_FULL,
   ANATOMY_HUB,
   ANATOMY_POS,
   BRANCH,

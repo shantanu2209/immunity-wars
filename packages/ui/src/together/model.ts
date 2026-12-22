@@ -8,7 +8,12 @@
  * the vocabulary both sides share). Members are named by their public id and the name they typed
  * for this room, and nothing else about them reaches this screen: no ref, ever (FINDINGS #77).
  */
-import { CELL_SEATS, ORGAN_SEATS, type RoomProjection, type Seat } from '@immunity-wars/protocol';
+import {
+  CELL_SEATS,
+  STANDARD_SEATS,
+  type RoomProjection,
+  type Seat,
+} from '@immunity-wars/protocol';
 
 import { t } from '../i18n';
 import { cellDisplayName, organDisplayName, residentDisplayName } from '../names';
@@ -43,7 +48,10 @@ export interface SeatRow {
   readonly mine: boolean;
 }
 
-/** The fourteen seats, in the engine's order: the seven cells, then the seven residents. */
+/**
+ * The room's seats, in the engine's order: the seven cells, then the residents. Today's room has
+ * fourteen; a room for the full body says its twenty-three (docs/LOOK_PLAN.md section 84).
+ */
 export function seatRows(room: LobbyRoom, me: number): SeatRow[] {
   const holderOf = new Map<string, LobbyRoom['members'][number]>();
   for (const m of room.members) for (const s of m.seats) holderOf.set(s, m);
@@ -59,14 +67,16 @@ export function seatRows(room: LobbyRoom, me: number): SeatRow[] {
   };
   return [
     ...CELL_SEATS.map((s) => row(s, cellDisplayName(s), null)),
-    ...ORGAN_SEATS.map((s) => {
-      const organ = s.slice('res_'.length);
-      return row(
-        s,
-        residentDisplayName(organ),
-        t('resident.of', { organ: organDisplayName(organ) }),
-      );
-    }),
+    ...(room.seats ?? STANDARD_SEATS)
+      .filter((s) => s.startsWith('res_'))
+      .map((s) => {
+        const organ = s.slice('res_'.length);
+        return row(
+          s,
+          residentDisplayName(organ),
+          t('resident.of', { organ: organDisplayName(organ) }),
+        );
+      }),
   ];
 }
 

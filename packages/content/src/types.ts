@@ -165,6 +165,15 @@ export interface FrameDef {
   readonly h: number;
 }
 
+/** The whole body's figure (`docs/LOOK_PLAN.md` §84): the organs beyond the board's seven. */
+export interface AnatomyFull {
+  readonly SIZE: number;
+  readonly POS: Partial<Record<OrganKey, Point>>;
+  readonly ALL_OVER: Partial<Record<OrganKey, Point>>;
+  readonly LABEL: Point;
+  readonly VIEW: { readonly x0: number; readonly w: number };
+}
+
 /**
  * THE GUIDED GAME'S LESSON (`guide/lesson.json`; `docs/LOOK_PLAN.md` §19). One step is one action
  * the player is led to, named the way a person would say it: a disease by its name, a place by

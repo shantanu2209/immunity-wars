@@ -15,7 +15,7 @@ import { BODY_ACTIONS, SEAT_OF_ACTION } from '@immunity-wars/protocol';
 import { CELL_KEYS, FAMILIES } from '@immunity-wars/session-core';
 import { describe, expect, it } from 'vitest';
 
-import { createRoom, project, step, sweep } from './room.js';
+import { createRoom, project, seatsOfMode, step, sweep } from './room.js';
 import { GRACE_MS, type Inbound, type RoomState } from './types.js';
 
 const T0 = 1_000_000;
@@ -488,6 +488,102 @@ describe('a room holds at most fifteen (v4, ruled 26 September 2026)', () => {
     const back = step(away, join('r7', 'P7'), T0);
     expect(errorsOf(back.out)).toEqual([]);
     expect(back.room.members.find((m) => m.ref === 'r7')?.connected).toBe(true);
+  });
+});
+
+describe('a room for the full body (ruled 22 December 2026, docs/LOOK_PLAN.md section 84)', () => {
+  const full = (): RoomState => createRoom('FULL01', T0, 'fullBody');
+  const runIn = (room0: RoomState, msgs: readonly Inbound[]): ReturnType<typeof step> => {
+    let s: ReturnType<typeof step> = { room: room0, out: [] };
+    for (const m of msgs) s = step(s.room, m, T0);
+    return s;
+  };
+
+  it('offers the seven cells and a resident for each of the sixteen organs', () => {
+    expect(seatsOfMode('fullBody')).toHaveLength(23);
+    expect(seatsOfMode('newborn')).toHaveLength(23);
+    expect(seatsOfMode('weakened')).toHaveLength(23);
+    const p = project(runIn(full(), [join('a', 'K')]).room);
+    expect(p.seats, 'A FULL-BODY ROOM DOES NOT OFFER ITS SEATS').toHaveLength(23);
+    expect(p.freeSeats).toContain('res_skin');
+    expect(p.freeSeats).toContain('res_throat');
+    expect(p.mode).toBe('fullBody');
+  });
+
+  it("leaves today's room exactly as it was: fourteen seats, and no seats or mode said", () => {
+    const p = project(run([join('a', 'K')]).room);
+    expect(p.freeSeats).toHaveLength(14);
+    expect(p.seats).toBeUndefined();
+    expect(p.mode).toBeUndefined();
+    expect(errorsOf(run([join('a', 'K'), seat('a', 'res_skin')]).out)).toEqual(['noSuchSeat']);
+    // A mode the room cannot play is made as today's room.
+    expect(createRoom('X', T0, 'lesson').seats).toHaveLength(14);
+    expect(createRoom('X', T0, 'standard').body).toBeNull();
+  });
+
+  it('admits the twenty-third and refuses the twenty-fourth', () => {
+    const msgs = Array.from({ length: 23 }, (_, i) => join(`r${String(i)}`, `P${String(i)}`));
+    const room = runIn(full(), msgs).room;
+    expect(room.members).toHaveLength(23);
+    const s = step(room, join('late', 'L'), T0);
+    expect(errorsOf(s.out)).toEqual(['roomFull']);
+  });
+
+  it("plays its own mode, made of its packs, with the new organs' residents held", () => {
+    const s = runIn(full(), [
+      join('a', 'K'),
+      join('b', 'S'),
+      seat('a', 'res_skin'),
+      seat('b', 'nk'),
+      { kind: 'start', ref: 'a', difficulty: 'normal' },
+    ]);
+    expect(errorsOf(s.out)).toEqual([]);
+    expect(s.room.mode).toBe('fullBody');
+    const g = s.room.game as { residents: Record<string, unknown>; owner: Record<string, string> };
+    expect(Object.keys(g.residents)).toContain('skin');
+    expect(Object.keys(g.residents)).toContain('throat');
+    expect(g.owner['res_skin']).toBe('m1');
+    expect(g.owner['nk']).toBe('m2');
+  });
+
+  it('plays the weakened body on Hard, whatever the captain asked', () => {
+    const s = runIn(createRoom('W', T0, 'weakened'), [
+      join('a', 'K'),
+      seat('a', 'bcell'),
+      { kind: 'start', ref: 'a', difficulty: 'training' },
+    ]);
+    expect((s.room.game as { difficulty: string }).difficulty).toBe('hard');
+  });
+
+  it("refuses another mode in a full-body room, and the full body in today's room", () => {
+    const inFull = runIn(full(), [
+      join('a', 'K'),
+      seat('a', 'bcell'),
+      { kind: 'start', ref: 'a', difficulty: 'normal', mode: 'standard' },
+    ]);
+    expect(errorsOf(inFull.out)).toEqual(['noSuchMode']);
+    const inToday = run([
+      join('a', 'K'),
+      seat('a', 'bcell'),
+      { kind: 'start', ref: 'a', difficulty: 'normal', mode: 'fullBody' },
+    ]);
+    expect(errorsOf(inToday.out), "TODAY'S ROOM STARTED THE FULL BODY").toEqual(['noSuchMode']);
+  });
+
+  it('lets only the holder of a new resident act for it', () => {
+    const s = runIn(full(), [
+      join('a', 'K'),
+      join('b', 'S'),
+      seat('a', 'res_skin'),
+      seat('b', 'nk'),
+      { kind: 'start', ref: 'a', difficulty: 'normal' },
+    ]);
+    const theirs = step(
+      s.room,
+      { kind: 'action', ref: 'b', id: 1, action: { action: 'resmove', organ: 'skin', step: 1 } },
+      T0,
+    );
+    expect(refusal(theirs.out.at(-1)?.message as Sent)?.code).toBe('notYourPiece');
   });
 });
 

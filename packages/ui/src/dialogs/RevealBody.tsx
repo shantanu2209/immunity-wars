@@ -23,6 +23,10 @@ export interface RevealArrival {
   unseen?: boolean;
   /** A newborn's infection from its mother (queue Q30): across the placenta, or during birth. */
   mother?: 'placenta' | 'birth' | null;
+  /** The body's own flora out of place (queue Q27): the organ it lived in. It came by no door. */
+  flora?: string | null;
+  /** Passed on by a louse or flea (queue Q44): the carrier's card. */
+  carrier?: string | null;
 }
 
 export interface RevealCrisis {

@@ -4967,7 +4967,7 @@ of its own.
 
 The engine may be handed a pool: the diseases that may be dealt and the organs in play
 ([`DEVIATIONS.md`](DEVIATIONS.md) #20). The session resolves a mode's packs, and the packs they
-need, to a pool (`poolFor`, `packages/session/src/pool.ts`); a scenario is handed its mode's. The
+need, to a pool (`poolFor`, `packages/session-core/src/pool.ts`); a scenario is handed its mode's. The
 core pack is the whole game, so nothing plays differently. **What it is for:** a new organ comes in
 a pack of its own and is in a game only when a mode plays that pack, so Skin can be built without
 touching today's game.
@@ -5809,3 +5809,46 @@ matches what was there before right from the beginnig. agree with the rest"*.
   `unseen-infection-is-not-named-in-the-log`, `conditions-are-in-the-top-bar`,
   `new-card-says-the-mother`.
 - **Not seen on a phone.** Held by `tests/session/src/hidden-and-body.test.ts` and the card's test.
+
+## 84. Ruled 22 December 2026: the rest of the full-body screens, and the full body played together
+
+Put to him as five choices for the full-body modes, each with a recommendation, he answered:
+*"agree with all but 5, we raise the limit to 23 and allow multiplater"*. Five was the
+recommendation that the full-body modes stay alone for now.
+
+| # | Ruled | Built |
+|---|---|---|
+| 1 | **The body figure shows all sixteen organs,** the Skin, the bones and joints and the Muscles in a column beside it, being all over the body | `ANATOMY_FULL` in `packages/content/src/board/anatomy.json`, drawn by `play/AnatomyView.tsx` |
+| 2 | **The full board can be pinched larger, dragged, and double tapped back** | `board/camera.ts` and `board/ClayBoard.tsx`; the full board only, today's board as it was |
+| 3 | **A new card says how an infection came when it came through no door:** from the body's own flora, or carried by a louse or a flea, which it names | The engine marks a germ a carrier let in with its carrier's name (`Invader.carrier`); `play/Arrivals.tsx` |
+| 4 | **A *What's different here* button on the mode screen,** for each body | `screens/ModeScreen.tsx`, from the modes' own packs |
+| 5 | **The full-body modes may be played together, up to twenty-three:** the seven cells and a resident for each of the sixteen organs | Below |
+
+**Twenty-three is read as for the full-body modes only.** Today's game stays at fifteen, its
+fourteen seats and the captain; he was told so.
+
+### Built: a room for another body
+
+- **A room's seats are fixed when it is made,** from the mode the captain names: the cells and a
+  resident for each organ its packs bring (`seatsOfMode`, `packages/room/src/room.ts`). A room for
+  the full body, the newborn or the weakened body has 23 seats and takes 23 members; it plays only
+  that mode, and the weakened body always on Hard. Today's room is as it was, byte for byte.
+- **Who may act on a piece is the rule it always was:** the room refuses a resident's actions from
+  anyone who does not hold its seat. An unheld seat's piece does nothing.
+- **No protocol version moved.** A room for another body says its seats; today's says nothing new.
+- **Only a relay started to hold them makes such rooms** (`OTHER_BODIES=1`). The public relay does
+  not, and refuses a create that names another body: an app from before this, which cannot draw a
+  23rd seat, never meets one. A relay from before this would make today's room without a word, so
+  the app offers another body only in a UAT build told to (`VITE_OTHER_BODY_ROOMS=1`, with
+  `VITE_RELAY_URL` at that relay); `deploy-uat.sh` does both when given `UAT_RELAY_URL`.
+- **The lobby** draws the seats the room says, names its body, and shows the weakened body's
+  difficulty fixed at Hard.
+- **Seen, on the PC:** 23 players on a relay started with `OTHER_BODIES=1`, every seat claimed, the
+  24th refused as the room is full, and the game started in the full body.
+- **Not on the live relay,** and no relay for UAT exists yet: that is put to him.
+- **Controls, each fired:** `body-figure-draws-the-whole-body`, `body-figure-coins-stand-apart`,
+  `full-board-pinch-enlarges`, `new-card-says-own-flora`, `mode-says-what-is-different`,
+  `public-relay-makes-no-full-body-room`, `full-body-room-offers-its-seats`,
+  `lobby-draws-a-full-body-room`.
+- **Unruled, and his to overrule:** who holds a seat nobody took; that the captain is one of the
+  23; Kartik's game staying at fifteen.
