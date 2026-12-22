@@ -494,7 +494,11 @@ contract Task B was measured against.
   day** under the toolchain battery: Dependabot's five updates and three pins, 26 to 22. The 22
   are accepted, each with what ends it: `tar`'s nineteen under Capacitor's CLI, which asks for
   `tar` 7, and `glob` and `minimatch` under `workbox-build` (`docs/SECURITY_NOTES.md`, "the
-  sweep"). GitHub's alerts had
+  sweep"). **Clean again on 22 December 2026, on his word ("let's address all 29"):** all 29
+  of GitHub's alerts cleared, none accepted. Capacitor's CLI to 8.7.1, which asks for `tar` 8 (the
+  app's own Capacitor stays 8.5.3); pins for `semver` and `minimatch` 11 inside range; and two
+  pins outside their consumers' ranges, `glob` 14 under `workbox-build` and `plist` 5 under the
+  CLI, each checked (`docs/SECURITY_NOTES.md`, "every alert cleared"). GitHub's alerts had
   none for `ws`: `pnpm audit` is to be run as well as read there. **The old acceptance sentence — "this
   repository never starts a long-running server" — is FALSE** since the Vite dev server (P2.2)
   and `vite preview --host` (the S25 checks); the property that replaces it is *no open advisory
