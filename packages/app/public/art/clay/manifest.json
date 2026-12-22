@@ -29,7 +29,7 @@
       },
       "source": {
         "file": "renders/board/bacteria-EXB.webp",
-        "sha256": "e41822f8eb6f48621e6fda73362b7a01e50311b4bbd7633d488b788afeab32d6"
+        "sha256": "600e2901930872f0f85ae359a72a61469819d7431473ed8307204bd4ecf13617"
       },
       "files": {
         "1x": {
@@ -67,26 +67,26 @@
       },
       "source": {
         "file": "renders/board/bacteria-EXB-coated.webp",
-        "sha256": "e1eb28960f8bb1f508a485b4d59a8bdf04ed6d6dace6dc1f144cb5ad5523881d"
+        "sha256": "a29c5fca89b39f359b94344baad99fc5571ac356f338994fd42bcb6c6d67ac40"
       },
       "files": {
         "1x": {
           "file": "board/bacteria-EXB-coated@1x.webp",
           "px": 100,
           "bytes": 3496,
-          "sha256": "6d048a7095ddf51c70024e90848db748dc23a027f7372e3d2927140a5f8e5f00"
+          "sha256": "d45e6ae164297bb891895b7f8f7ba52b31bcf9d5702b26716b9156fc41ecfd14"
         },
         "2x": {
           "file": "board/bacteria-EXB-coated@2x.webp",
           "px": 200,
           "bytes": 8300,
-          "sha256": "bcaebdea0513be27c339405483feac2cd6d35762c2670d1e3ace2363f580d4ef"
+          "sha256": "d8c9fbf684c714dde84f0583851f29772d49e647d4d8c1708a577be6b1d1a8ed"
         },
         "3x": {
           "file": "board/bacteria-EXB-coated@3x.webp",
           "px": 300,
           "bytes": 14448,
-          "sha256": "c4737f4f7e79bd1e8e4e3df2f2f74ab8f92949232b44851f25b00dee0a9f7a22"
+          "sha256": "173998a8893fc1f802e5ce03bbce1c9240116fc7c449211cb9b7c84b1d9ac5a0"
         }
       }
     },
@@ -105,7 +105,7 @@
       },
       "source": {
         "file": "renders/board/bacteria-ICB.webp",
-        "sha256": "15eefd149ad8982545b4c021f9bf9ae4eb6dcb4fe45badebbb23f58472f1847b"
+        "sha256": "d0a5206a605c00066e26454ee6abf5cbc5992e7dcb749610bc9e6243ba89cdab"
       },
       "files": {
         "1x": {
@@ -117,14 +117,14 @@
         "2x": {
           "file": "board/bacteria-ICB@2x.webp",
           "px": 200,
-          "bytes": 4448,
-          "sha256": "c0403fa44384c429f1dca889981efcb886ccb223467c14edfcc99fb9c223835c"
+          "bytes": 4442,
+          "sha256": "1530265d819852992dcc219c832b298f104501631571b8398f8e22648539b22c"
         },
         "3x": {
           "file": "board/bacteria-ICB@3x.webp",
           "px": 300,
           "bytes": 7702,
-          "sha256": "3115c0ff0e8087614d9fc5977603f09702dc5a585afaba33fa68c850f2a58823"
+          "sha256": "51fb14bcff66861ecccaa0fc29b20784094461705c9730ec371318b6197dcc62"
         }
       }
     },
@@ -143,26 +143,26 @@
       },
       "source": {
         "file": "renders/board/bacteria-ICB-coated.webp",
-        "sha256": "696c56fb34831dafb57213d3504e94b6177118e67b631f8ef45e77ce87bda053"
+        "sha256": "fe1d3ed673779ccc0d31e5b20392e0551c3b87df7702ba586ec2109d139d2a48"
       },
       "files": {
         "1x": {
           "file": "board/bacteria-ICB-coated@1x.webp",
           "px": 100,
           "bytes": 3512,
-          "sha256": "e2d0f579f6deccf2aa6d1f41889e98d9ca79fde8f6adbf3b5d5f091f5db86267"
+          "sha256": "9ca1b70757941ea8680639fe552c9b391e508b492ee2b00ab58ffa0c1086c5b2"
         },
         "2x": {
           "file": "board/bacteria-ICB-coated@2x.webp",
           "px": 200,
           "bytes": 8302,
-          "sha256": "a495d4f2e82ef11741c0a2468e165baa3de31434a39d82d94649f018a1d5f8ff"
+          "sha256": "b60ff2058f160f6047f26d4d28c8473abc4959aa95829001f666a80159997163"
         },
         "3x": {
           "file": "board/bacteria-ICB-coated@3x.webp",
           "px": 300,
-          "bytes": 14464,
-          "sha256": "dabd6b828b64493a7d45d17cf8d2b0385eb6b0e52b07f3a5cbbf3dec476f7ccb"
+          "bytes": 14468,
+          "sha256": "aac3a397aed6bb7210d8c34cf62c7a8c55df9e2f24089090c63ec6803daae810"
         }
       }
     },
@@ -180,7 +180,7 @@
       },
       "source": {
         "file": "renders/board/base.webp",
-        "sha256": "7e975a2c7683cdc31b0aef42180c134a6d774ddd732e3e1303e27477cdebb370"
+        "sha256": "0ad4ea67e728c72fb79f3a64748d06f3e7981620536df7936e3bf0d5d955977d"
       },
       "files": {
         "1x": {
@@ -192,14 +192,14 @@
         "2x": {
           "file": "board/base@2x.webp",
           "px": 200,
-          "bytes": 4210,
-          "sha256": "bd7990e8fa5d2a867bba132ee991aa8f917d919dc8c0ff5042147c343a3980ef"
+          "bytes": 4212,
+          "sha256": "4856fd61aafdb8de0baf9521d011f5bb03e3d58ccfe14224ab7a2927973a0555"
         },
         "3x": {
           "file": "board/base@3x.webp",
           "px": 300,
           "bytes": 6768,
-          "sha256": "5a65d7aab52230fe2bb97bf8378749a1d2ef6361bdaea8d70cba5df0e47d2451"
+          "sha256": "996427c04fae4a678111b0dd03b4d35807723da827cc771d37f63a9b7bb76272"
         }
       }
     },
@@ -217,7 +217,7 @@
       },
       "source": {
         "file": "renders/board/bcell.webp",
-        "sha256": "c4ba4e59f206edb668ef4b1dbfb79730118f995654d6bfafc09f06b3165ea941"
+        "sha256": "3664853016e81cc219618f68da58fedec1e2ee9ea1749f63de6fa0bc0cf2f5c5"
       },
       "files": {
         "1x": {
@@ -229,14 +229,14 @@
         "2x": {
           "file": "board/bcell@2x.webp",
           "px": 200,
-          "bytes": 9222,
-          "sha256": "015bb69559ed14b67032e1892d28acbf04987cc8fa4ca0ef332ffa46fc3710b6"
+          "bytes": 9218,
+          "sha256": "237c32e0a23c49de903fe79cc8b213e06e6c2eb1669f7b876777f6c8b864436d"
         },
         "3x": {
           "file": "board/bcell@3x.webp",
           "px": 300,
-          "bytes": 16560,
-          "sha256": "ce3f4f01795e5ccb65c1332ae3e3ce5224478a58bf0bc17cd51b0ba05448a66d"
+          "bytes": 16590,
+          "sha256": "c3144429724ed8924a1e27f26f28868a4e12d3b67d84689d5d7097ba43916030"
         }
       }
     },
@@ -255,7 +255,7 @@
       },
       "source": {
         "file": "renders/board/entry-bite.webp",
-        "sha256": "12c422b83325278a0498341a0ceb4a6e9faf8bdba4a05e741f79ebaa70288a3c"
+        "sha256": "3132c7263ed321283c3d6c0002667e7cc06a694fe80cfc740ca3ca711f8953d6"
       },
       "files": {
         "1x": {
@@ -268,13 +268,13 @@
           "file": "board/entry-bite@2x.webp",
           "px": 200,
           "bytes": 4234,
-          "sha256": "9e9edeb09cbdbfc726f39207116966c6cc9e3e553106c5462e70652eb6cdb746"
+          "sha256": "9cb63ee208ee6102259aa0619fde975b00c857bef437864d0e2d632c2552980f"
         },
         "3x": {
           "file": "board/entry-bite@3x.webp",
           "px": 300,
-          "bytes": 6974,
-          "sha256": "ec5337641fb330cdfceb96d8952b05c6cf22967d4d02d1dfd561148e466da032"
+          "bytes": 6972,
+          "sha256": "3c973af7cc81fa774476ec6f758c6880090214fc3c23646b04b67dfca2c2a0ee"
         }
       }
     },
@@ -293,7 +293,7 @@
       },
       "source": {
         "file": "renders/board/entry-blood.webp",
-        "sha256": "a7349831b416e75a78259c6aec3132b9e74b0251c186b998032736baebba4224"
+        "sha256": "43314e5492e0a74473f7570490359bf266e9b1781e82d0432faf4918f206befc"
       },
       "files": {
         "1x": {
@@ -312,7 +312,7 @@
           "file": "board/entry-blood@3x.webp",
           "px": 300,
           "bytes": 6496,
-          "sha256": "9c587bb7969ce065db70071e28b127063f7d7a494711fd186437422195ca9063"
+          "sha256": "94cea6688e592f75e709e42f7a5e98ba0e716b79793003c923a814e972b737d3"
         }
       }
     },
@@ -331,7 +331,7 @@
       },
       "source": {
         "file": "renders/board/entry-contact.webp",
-        "sha256": "0fa9c1d992f6bce6a2ceb589b1b61515288556d2160a070603bd03930b4b0574"
+        "sha256": "f8027f1b1bbdd85b2a65ad59bc8172f28b0c4c28a24e3cc063b5c58a4777d006"
       },
       "files": {
         "1x": {
@@ -344,13 +344,13 @@
           "file": "board/entry-contact@2x.webp",
           "px": 200,
           "bytes": 4016,
-          "sha256": "c8ac277a754ef0b3eca641bc9d92aab4afad93208d5df4f1d66d323133e20847"
+          "sha256": "cb225b01e5af7e07a4386c5e23a1c049c2f317e317c269302ad23f8ecf8b08b8"
         },
         "3x": {
           "file": "board/entry-contact@3x.webp",
           "px": 300,
-          "bytes": 6432,
-          "sha256": "55d09377e2ea51c269720f9f02d36b9e39f0c86ddcf3ebbbb062f554c3a0ec48"
+          "bytes": 6430,
+          "sha256": "5de9a3c26527bccbcbaf56ad87fadebcbf4d1f455df414f590ecb8e8b350b879"
         }
       }
     },
@@ -369,26 +369,26 @@
       },
       "source": {
         "file": "renders/board/entry-gut.webp",
-        "sha256": "97b58cb793e94b086b0baae07e38b54499640305d6364ebc758a95d78fd35816"
+        "sha256": "09c8e063534c14d8bdbf6ece4331e82e2e6a141cbdf4c1b31bcb4c91544d389e"
       },
       "files": {
         "1x": {
           "file": "board/entry-gut@1x.webp",
           "px": 100,
           "bytes": 1874,
-          "sha256": "5d06d786fcb1abd65e82f225206ef085dfc051b037ea678a9da5a1584ea701f4"
+          "sha256": "4b2e32b101b4b78c5bffbd08385c6d770d84a3241bdba3fde9c8d7d806fbcc75"
         },
         "2x": {
           "file": "board/entry-gut@2x.webp",
           "px": 200,
-          "bytes": 4006,
-          "sha256": "efd5d1aa401c72dd598fb54108f2bf73894f7395c9ec10e07148cd9313931020"
+          "bytes": 4004,
+          "sha256": "e97db1f49de44f2d36e1a2dbef85815da5b87b11f4b0dec64b543e1a35d32a1d"
         },
         "3x": {
           "file": "board/entry-gut@3x.webp",
           "px": 300,
-          "bytes": 6524,
-          "sha256": "83bed15e350572ca450f24bd8b201521e8d4aeecb1bbfbdf9cc2e226db77ab68"
+          "bytes": 6586,
+          "sha256": "7a688a509ece88e1e8744cb7f823e5916cbd59d2e5fc5f3860b5d6ecd7e25802"
         }
       }
     },
@@ -407,7 +407,7 @@
       },
       "source": {
         "file": "renders/board/entry-nose.webp",
-        "sha256": "65d813191decc37d655fb9c36712af8fbbb510d5afe9f500b04f21dad114c78f"
+        "sha256": "8a9d3fbbca2153162d287433a1e7178e8845bc64458a5a1e888d1894b5938dd7"
       },
       "files": {
         "1x": {
@@ -420,13 +420,13 @@
           "file": "board/entry-nose@2x.webp",
           "px": 200,
           "bytes": 3784,
-          "sha256": "77289d324c8103811d0d0a017b312aa22ee39ce04f96891ff79bd66929fa5aff"
+          "sha256": "f5c3b80ebc65bbee836402ff83c19eaecee1c89188cf47c43d11b89ec5c9c482"
         },
         "3x": {
           "file": "board/entry-nose@3x.webp",
           "px": 300,
           "bytes": 6238,
-          "sha256": "355f50a1f73287c588e9af58eb7194a8b892a9f4bd649910c5d096a1f68c201b"
+          "sha256": "e7c147b904780566e7d9dff74b31da384ff450f5e45637ae825107c6c05baa3f"
         }
       }
     },
@@ -445,7 +445,7 @@
       },
       "source": {
         "file": "renders/board/entry-wound.webp",
-        "sha256": "ba82cc7b49406a4c6bd585958078feca4dda9a1f5f10ca1a01368f76d6700ace"
+        "sha256": "ccf24c3b31efd3457bef5870ab5977778120715eff7ffd75ad5f9d7b633122f7"
       },
       "files": {
         "1x": {
@@ -458,13 +458,13 @@
           "file": "board/entry-wound@2x.webp",
           "px": 200,
           "bytes": 4146,
-          "sha256": "8045f2538c84b4023507bc0f4d6bb46ad051e683a79a11c7899875ffb019dcda"
+          "sha256": "a95b614d97565c3eb7380968726b53a88bcdbbbe07dc42c58f5dcd6df5dba7b1"
         },
         "3x": {
           "file": "board/entry-wound@3x.webp",
           "px": 300,
           "bytes": 6740,
-          "sha256": "b69d5e94588663cc4ed67d2aa7708d7bcdec5d489d696182fea94b502fdf87f7"
+          "sha256": "3851bd29a742010ec7f7db469e24645ab68659a25b20d40db3a145f4d676042e"
         }
       }
     },
@@ -482,7 +482,7 @@
       },
       "source": {
         "file": "renders/board/eosinophil.webp",
-        "sha256": "beac9d9963d612b5993c85aa6457c6ae3718fd9c3be3a882eeb3632e93c18655"
+        "sha256": "733dcff34e9b256ad3ef300cfc713a3347917e64de2fa6a3bd08bac46858833f"
       },
       "files": {
         "1x": {
@@ -494,14 +494,14 @@
         "2x": {
           "file": "board/eosinophil@2x.webp",
           "px": 200,
-          "bytes": 5570,
-          "sha256": "a7255b4042f120afa9fa3500792b7303cf2d6e439d6f7dfa995e162aec850db6"
+          "bytes": 5568,
+          "sha256": "77686b06e20b35c60cf45f69b11722e8b1102bf0a1a799b7d83a90459eb9e2c8"
         },
         "3x": {
           "file": "board/eosinophil@3x.webp",
           "px": 300,
           "bytes": 9156,
-          "sha256": "cf936bc3a364096fefe61d42c4d72ba5c9f51eb1d774261dc26723ac71cbb02c"
+          "sha256": "d299dc12a835ce7e5ff3f56f04ab71c7bba0d6dab8fd034134ab653d6eef1bec"
         }
       }
     },
@@ -520,7 +520,7 @@
       },
       "source": {
         "file": "renders/board/fungus-EUK.webp",
-        "sha256": "9665f0dc5e66624bf4efa0d3d85dfdb278c35ec914c9422e04da3cc2191d715d"
+        "sha256": "2882c7b9cf8683b56f161de42f598038194abd120d3d1953421dac35f43a3d93"
       },
       "files": {
         "1x": {
@@ -533,13 +533,13 @@
           "file": "board/fungus-EUK@2x.webp",
           "px": 200,
           "bytes": 4144,
-          "sha256": "23dfe3b12d4c6f909178802bf3d9a9edf1bf03d3688506f9e0f322b105ff210e"
+          "sha256": "ffd70f553201217bd695d776a79703d383479b7f097a49244cf1277525afa81b"
         },
         "3x": {
           "file": "board/fungus-EUK@3x.webp",
           "px": 300,
           "bytes": 7092,
-          "sha256": "dafa4760438e576fedd3ee0c8a328067900db3f9d47efab2c8d234331442602a"
+          "sha256": "087630f4169ebd60d54966d9f6223e5d02dc05a50408df075d5d235147d4afa1"
         }
       }
     },
@@ -557,7 +557,7 @@
       },
       "source": {
         "file": "renders/board/helper.webp",
-        "sha256": "270193d66a001ecaf711a57ba3b1552e3e9b2165d294076eb7e31a505c6cc00b"
+        "sha256": "10515c95af4368632de818ea2350fc5a5d9df1848412b05ecc00f0341de74719"
       },
       "files": {
         "1x": {
@@ -570,13 +570,13 @@
           "file": "board/helper@2x.webp",
           "px": 200,
           "bytes": 7268,
-          "sha256": "06ab62143a3f87366f9802c6554037a83466eba5588cd5b625a2a9cf40268cb8"
+          "sha256": "7fa20522669c2e76af3651fc5a58db9faeccd7be034e85500909606715a9ee03"
         },
         "3x": {
           "file": "board/helper@3x.webp",
           "px": 300,
-          "bytes": 12360,
-          "sha256": "5ef99632f1618f9e79ec8524843d0fe1e45298ca6969ddaa449c29caee6fb1c8"
+          "bytes": 12354,
+          "sha256": "a545a34a6b6644bc094b890d76b1b27733e4f9898a0cf20fac7bd8648a39c760"
         }
       }
     },
@@ -595,7 +595,7 @@
       },
       "source": {
         "file": "renders/board/hidden-ENV.webp",
-        "sha256": "28f582919402a199b4dcc97d3f325b8bc52fb6c36c9c078bd16c3cd05c561220"
+        "sha256": "41ee12c55c38ee84f7680b5d522edfcb9e08ae55db74160cdf0f1bc41f435be2"
       },
       "files": {
         "1x": {
@@ -633,26 +633,26 @@
       },
       "source": {
         "file": "renders/board/hidden-EUK.webp",
-        "sha256": "942169c1a9ce9aed74b4e999c49a895b11ebb9f601a518c69d90ff79343040b5"
+        "sha256": "9579a45da7dfa66269983c52c9c53cf37d557d83ac0109b95674ce62681f9f9b"
       },
       "files": {
         "1x": {
           "file": "board/hidden-EUK@1x.webp",
           "px": 100,
           "bytes": 2096,
-          "sha256": "5c370d241db2f49d1d53261e7ca4065208f7e53fac5c25244e84ae1782e61359"
+          "sha256": "94ceb2df701e3260718dc3b07333bf4841815d75207f53c0a3b2f9f5def1385a"
         },
         "2x": {
           "file": "board/hidden-EUK@2x.webp",
           "px": 200,
-          "bytes": 4836,
-          "sha256": "303a80e2e61e7499a87921089fd029b7f25135b775d4d66a5fff570be3338808"
+          "bytes": 4834,
+          "sha256": "1e7429bf8d0951407c7cbc2fedaaf8e4d4b9b12a095a594cb108dae7c558a8b9"
         },
         "3x": {
           "file": "board/hidden-EUK@3x.webp",
           "px": 300,
           "bytes": 8058,
-          "sha256": "4241327df2ac9e378377df3106f1e506a37afbf50deb72cca8d3e670ef6ba930"
+          "sha256": "c69443c056e02a2178f9a45db2c93ce0f09c5c6f14d9de98f751b05577d97f04"
         }
       }
     },
@@ -671,26 +671,26 @@
       },
       "source": {
         "file": "renders/board/hidden-NAK.webp",
-        "sha256": "e408fde89fa749cadbe71a5dc49db47e1933f94762965c1ace2d84f9f2d742ab"
+        "sha256": "d3afbd6989740734fd3fa92f56df7634ad0d4cd82b8f0c54f0f8d04b44d98ddb"
       },
       "files": {
         "1x": {
           "file": "board/hidden-NAK@1x.webp",
           "px": 100,
           "bytes": 2112,
-          "sha256": "3f399927553e0e8e42fd3ed4a6fe3c1fa4a09a229a349a51088ea6f39d67ff7e"
+          "sha256": "b772be98b83af07e17fde3cc67c722db68ac21d2fb633091ef2716668458dc10"
         },
         "2x": {
           "file": "board/hidden-NAK@2x.webp",
           "px": 200,
           "bytes": 4828,
-          "sha256": "c3f54dc3f477c42c68ebbbf4b34fa1385c5684fddcc011ca6a99f95edfb82b22"
+          "sha256": "ad969aa02ee7cc8f53303d099583d6625fa1bd1c4a9d36f8eab6ca0526ef3a98"
         },
         "3x": {
           "file": "board/hidden-NAK@3x.webp",
           "px": 300,
           "bytes": 8102,
-          "sha256": "19705a9fddfd643b649bd253f5aacf124bd2661088b40893769154fe78c39245"
+          "sha256": "583653b64ffa7610f6a19aba53b75c3ad4b61d8c52cd97be88fb53b6093b3832"
         }
       }
     },
@@ -708,7 +708,7 @@
       },
       "source": {
         "file": "renders/board/macrophage.webp",
-        "sha256": "b4bc1f6136a667f545211bbafb9b019538b3ded6d266295003fd9cc20a58285a"
+        "sha256": "4b738568321a6d4a8f7294d745675bf4cb6aa1854547f12eb9c476e21bb78906"
       },
       "files": {
         "1x": {
@@ -720,14 +720,14 @@
         "2x": {
           "file": "board/macrophage@2x.webp",
           "px": 200,
-          "bytes": 6254,
-          "sha256": "c7d3c8332e3eb10d24cda2c3d99392e46a579a7db661ea1fa5de03cc0bb2974c"
+          "bytes": 6252,
+          "sha256": "3fa9a3eeca0544976721e2d01f835ebf46db0958e454bd5dbf2144e815632f55"
         },
         "3x": {
           "file": "board/macrophage@3x.webp",
           "px": 300,
-          "bytes": 10888,
-          "sha256": "ce818e240286383eb4cf291f99f5d75d19d90340145a19ddcb09821dc256a850"
+          "bytes": 10886,
+          "sha256": "1d38cf9678d6bf5facd8c06ba64bea063947735094af032bc45a11f0b55d01fe"
         }
       }
     },
@@ -746,7 +746,7 @@
       },
       "source": {
         "file": "renders/board/malaria-EUK.webp",
-        "sha256": "df58a4bb90049fd56c1fc0a7a98241eca6894aab446c5ad176c8a88abde4c922"
+        "sha256": "e1df076ef95239223f74f9a4121022d8d6540eba951f756dee1af0a9cffbed6f"
       },
       "files": {
         "1x": {
@@ -759,13 +759,13 @@
           "file": "board/malaria-EUK@2x.webp",
           "px": 200,
           "bytes": 4656,
-          "sha256": "a8df1c2ff559d20c170df292d9ce29db27965709e1271a4aa0e8aba7e3f27e1e"
+          "sha256": "b58136341406b23b9b390ff64fad5cae2736fa0ba5f815bad6edceb74dc058c1"
         },
         "3x": {
           "file": "board/malaria-EUK@3x.webp",
           "px": 300,
           "bytes": 7772,
-          "sha256": "87ecf56f2cd33aee0b87e754b87967fe49b7f2670d4e55576603049b905c6b1c"
+          "sha256": "255289d9d40c8f1ccf1bcf46f8e1cf6abf47c67ecb1c4c7938f1e508b225dc1c"
         }
       }
     },
@@ -783,7 +783,7 @@
       },
       "source": {
         "file": "renders/board/neutrophil.webp",
-        "sha256": "cd6e78935f64eb0966027e1c8d7c777a3c2678e0ab36f6a06523cdadcffed9a9"
+        "sha256": "2b5fbf5dc16b3c9c418d077e0d9eb83c109ac4a843b614c03da87bc5873f7e6d"
       },
       "files": {
         "1x": {
@@ -796,13 +796,13 @@
           "file": "board/neutrophil@2x.webp",
           "px": 200,
           "bytes": 5056,
-          "sha256": "87fdd6e77b9704c844b62d3a3511f2883cf32cae412e88f96178d56e84c928e7"
+          "sha256": "6fdf2d2d13dd6cf704e8dfaa5e78cd53336a3f7682ae08d516f6d5655afa3326"
         },
         "3x": {
           "file": "board/neutrophil@3x.webp",
           "px": 300,
           "bytes": 8466,
-          "sha256": "fad5a23ba8acb2f681dd6235ffe20a46871b05df920071be51a1ffb17c3f9d90"
+          "sha256": "365565cbebb5892d610ddb683799aa4d7997c60d03b6da67bad6b227844fae0b"
         }
       }
     },
@@ -820,7 +820,7 @@
       },
       "source": {
         "file": "renders/board/nk.webp",
-        "sha256": "4927fad85b67bc11a1deda045bfcf5c5465fd01c5e286fcd2a086039673b0346"
+        "sha256": "c5baf050bf097550cc3d4ecbe567f30383496e2f24a12a2dac5e88fc5eec3ffa"
       },
       "files": {
         "1x": {
@@ -839,7 +839,45 @@
           "file": "board/nk@3x.webp",
           "px": 300,
           "bytes": 7974,
-          "sha256": "62344948213989ceb281283aa03b5a6df088c8edfa53e73e04f00d52e5927d32"
+          "sha256": "818735c7919c157311d3ab87f5678d0c47161e278414854daed0bd8237f8cad4"
+        }
+      }
+    },
+    "board/organ-bones": {
+      "view": "board",
+      "kind": "organ",
+      "displayPx": 100,
+      "measured": {
+        "body": "#917b5f",
+        "share": 0.34,
+        "edge": 0,
+        "against": {
+          "pictogram on its coin": 4.01,
+          "pictogram on the board": 9.96
+        }
+      },
+      "source": {
+        "file": "renders/board/organ-bones.webp",
+        "sha256": "f9f4153567fe9144e433a14ea33fc742cf235452ef21fba10a23165b068b58c1"
+      },
+      "files": {
+        "1x": {
+          "file": "board/organ-bones@1x.webp",
+          "px": 100,
+          "bytes": 2834,
+          "sha256": "c9ee4bf054909d318b8fa3bec25c2ce23b2947890c5355011b46b4317d9cba0c"
+        },
+        "2x": {
+          "file": "board/organ-bones@2x.webp",
+          "px": 200,
+          "bytes": 6580,
+          "sha256": "87c19e333339afc02f8b8eb7747e049081212875b78ae2de83c111e28e9a80a3"
+        },
+        "3x": {
+          "file": "board/organ-bones@3x.webp",
+          "px": 300,
+          "bytes": 11456,
+          "sha256": "ecd550e2e794838c5463355d26d88c096ef6541f7cf10e8b4c237c419be4e5ed"
         }
       }
     },
@@ -858,7 +896,7 @@
       },
       "source": {
         "file": "renders/board/organ-brain.webp",
-        "sha256": "c1e7355c5a4892f35872657a60fcbdd07ab965c2319668b2713f1728a41c1431"
+        "sha256": "7b74b5dd2d044663eed8a12479fc41c4727ef1e0cc91704dfbacd12f70615ef6"
       },
       "files": {
         "1x": {
@@ -876,8 +914,122 @@
         "3x": {
           "file": "board/organ-brain@3x.webp",
           "px": 300,
-          "bytes": 11650,
-          "sha256": "b17a8443d75014cc110a729f0194d9d98f0e90411a9132b676e23f61f8dccfce"
+          "bytes": 11668,
+          "sha256": "b081348a0a629916f673f66f0b52d11b0509dd2808b236775a0f048724d2bcbd"
+        }
+      }
+    },
+    "board/organ-ears": {
+      "view": "board",
+      "kind": "organ",
+      "displayPx": 100,
+      "measured": {
+        "body": "#826c9f",
+        "share": 0.34,
+        "edge": 0,
+        "against": {
+          "pictogram on its coin": 4.5,
+          "pictogram on the board": 9.95
+        }
+      },
+      "source": {
+        "file": "renders/board/organ-ears.webp",
+        "sha256": "60ff6dcba0d80cabe22e717369988c170fade9b736526a58f33398d3a958863c"
+      },
+      "files": {
+        "1x": {
+          "file": "board/organ-ears@1x.webp",
+          "px": 100,
+          "bytes": 3002,
+          "sha256": "805f727e8f4af86db8aa5af3adfda3354b899d6bb971c864a2629c0af99ef298"
+        },
+        "2x": {
+          "file": "board/organ-ears@2x.webp",
+          "px": 200,
+          "bytes": 6750,
+          "sha256": "16e1e00ab902c623a4a7b225821baf4bb097e679441670deaad08b0ece7d1dbe"
+        },
+        "3x": {
+          "file": "board/organ-ears@3x.webp",
+          "px": 300,
+          "bytes": 11740,
+          "sha256": "620255268f108e60dfbbcb7172aff7c72568bdc5acef4208bdbe8dba75ee78b0"
+        }
+      }
+    },
+    "board/organ-eyes": {
+      "view": "board",
+      "kind": "organ",
+      "displayPx": 100,
+      "measured": {
+        "body": "#5c7e9f",
+        "share": 0.34,
+        "edge": 0,
+        "against": {
+          "pictogram on its coin": 4.18,
+          "pictogram on the board": 9.96
+        }
+      },
+      "source": {
+        "file": "renders/board/organ-eyes.webp",
+        "sha256": "da639322fd69d6893dec82e253740c9c1a4e6cb192ddb5fd2dad2361adbd24ab"
+      },
+      "files": {
+        "1x": {
+          "file": "board/organ-eyes@1x.webp",
+          "px": 100,
+          "bytes": 2916,
+          "sha256": "488172afa6f5e70b9884c79e8a0edb71070c09928fdc190bd75204b1765ec448"
+        },
+        "2x": {
+          "file": "board/organ-eyes@2x.webp",
+          "px": 200,
+          "bytes": 6714,
+          "sha256": "1bc21cbefe8f6425b2454202c39aecf35301d140134836722c1485b6fc6252af"
+        },
+        "3x": {
+          "file": "board/organ-eyes@3x.webp",
+          "px": 300,
+          "bytes": 11802,
+          "sha256": "b096f473a77f9d68a3b0e6b82126fac9418e8ecb2b874f9061f1af104e788097"
+        }
+      }
+    },
+    "board/organ-gut": {
+      "view": "board",
+      "kind": "organ",
+      "displayPx": 100,
+      "measured": {
+        "body": "#b36c57",
+        "share": 0.34,
+        "edge": 0,
+        "against": {
+          "pictogram on its coin": 3.99,
+          "pictogram on the board": 9.96
+        }
+      },
+      "source": {
+        "file": "renders/board/organ-gut.webp",
+        "sha256": "bfe1ad9a3727aa65d6296586bf40e0fd4d597efcb0efe5d862506cf5ca826616"
+      },
+      "files": {
+        "1x": {
+          "file": "board/organ-gut@1x.webp",
+          "px": 100,
+          "bytes": 3134,
+          "sha256": "984c5178f1f456cb2665c8187f856f61b4bad364834b179f4bf697f0211daa57"
+        },
+        "2x": {
+          "file": "board/organ-gut@2x.webp",
+          "px": 200,
+          "bytes": 6992,
+          "sha256": "4daaa1505accab07cf891b5f65afd72c3174e9bf2416e1648d722c2609de9367"
+        },
+        "3x": {
+          "file": "board/organ-gut@3x.webp",
+          "px": 300,
+          "bytes": 12204,
+          "sha256": "c9321746c01b18b11d05949d58843ea38e63aca24e31a28742f317319b5e258b"
         }
       }
     },
@@ -896,7 +1048,7 @@
       },
       "source": {
         "file": "renders/board/organ-heart.webp",
-        "sha256": "cde34b19b649ce6d0b39a55fc78fcc92817c3808d31e08134b57663d3801a2d5"
+        "sha256": "33b2f899d22ef9d34c7a2c3b8875e5fa20ca729c1ff7d6953e6fcbd255a6ebeb"
       },
       "files": {
         "1x": {
@@ -909,13 +1061,13 @@
           "file": "board/organ-heart@2x.webp",
           "px": 200,
           "bytes": 6866,
-          "sha256": "637ed60d8726466a90398798465ed9ef0d10513773325e49f9abe509252749bb"
+          "sha256": "23c438e4ee8dd8606660db73b1e3b1441ea234367ba62d0bb2cc962fcb9a8506"
         },
         "3x": {
           "file": "board/organ-heart@3x.webp",
           "px": 300,
           "bytes": 11712,
-          "sha256": "486ee2485d0fbfee70cde23990a13d99badefa54a6678c024b654da97ba6466b"
+          "sha256": "d615469eabf06d9343a5752b293b89a4e41b9cc0cb7c98a7e06632baade0cfd4"
         }
       }
     },
@@ -934,7 +1086,7 @@
       },
       "source": {
         "file": "renders/board/organ-kidneys.webp",
-        "sha256": "9ee48d4f684559a13fd731491a89ee41b8532ba75c6da1ddcf890af56973c4ac"
+        "sha256": "ca3ab93a4a7f275b3c13e63112496a8ae729ea8202dcb7df4100e1498146cd13"
       },
       "files": {
         "1x": {
@@ -947,13 +1099,13 @@
           "file": "board/organ-kidneys@2x.webp",
           "px": 200,
           "bytes": 7020,
-          "sha256": "9dc73827636351845168f2ace7c43cdf08018ea7e1513c5d3919b42600a7bfc1"
+          "sha256": "5beb9e96a11d934bb8344537687e656f72e1c98cbd1a48579042ff7fc252fdcf"
         },
         "3x": {
           "file": "board/organ-kidneys@3x.webp",
           "px": 300,
-          "bytes": 12200,
-          "sha256": "ad8428b9f6da944a8d5b84c4bce18420cb0c2b71f56325bb5b90d4f6d297f844"
+          "bytes": 12204,
+          "sha256": "b55ce543d18af09a66fd0e0d2c0e4708bb3c65113f82c4006e28ec4a2c5bd530"
         }
       }
     },
@@ -972,14 +1124,14 @@
       },
       "source": {
         "file": "renders/board/organ-liver.webp",
-        "sha256": "d54541f62afe1ddd030bbd56326813c29adf5b5c4a10370633236de7f7077b0d"
+        "sha256": "e5a9014f8785bfdcf2a563c705a636b65bc4b49ce6696bba5265b648891e1293"
       },
       "files": {
         "1x": {
           "file": "board/organ-liver@1x.webp",
           "px": 100,
           "bytes": 2994,
-          "sha256": "8756d6b6ae470c4caa25d2b2bd7b436d8c256f05b400b897d39fb16b67b2552d"
+          "sha256": "af0b03fa8ecc740f9897e88d3e0ef7ec1bfd2b1c164839492d52cb685127c727"
         },
         "2x": {
           "file": "board/organ-liver@2x.webp",
@@ -991,7 +1143,7 @@
           "file": "board/organ-liver@3x.webp",
           "px": 300,
           "bytes": 11894,
-          "sha256": "0ee7af897ed73e021aae94b7df57febdb44a275f4de02126e0a593932a027303"
+          "sha256": "25efe90968d4b8e5cb8f1d55443a2271a98e34f396bde42d579cc4e80a27f016"
         }
       }
     },
@@ -1010,7 +1162,7 @@
       },
       "source": {
         "file": "renders/board/organ-lungs.webp",
-        "sha256": "0261bf764a354e0008694df011e411c5ba24b53451c784c80150717e61baa922"
+        "sha256": "8345e66271af09762f4787dcfd3ed0a2879dd5b5672e60cf2e42dc177922c231"
       },
       "files": {
         "1x": {
@@ -1022,14 +1174,14 @@
         "2x": {
           "file": "board/organ-lungs@2x.webp",
           "px": 200,
-          "bytes": 6794,
-          "sha256": "98994c4326eb3a79f1fd4f9c24963f1b4a28ea2f053f78437b99e92227cf3bcf"
+          "bytes": 6744,
+          "sha256": "005edfa780cc3132497aa3e6bf6f1eebe83ebe6c6af5d3e04914bc51591b47aa"
         },
         "3x": {
           "file": "board/organ-lungs@3x.webp",
           "px": 300,
-          "bytes": 11706,
-          "sha256": "7fd3442e4dbd6f852b5646b2ca02732965aa65f67574ac3767aeb9a95ba57277"
+          "bytes": 11708,
+          "sha256": "56eb3551ad0ed3d1e6872a361efb30eb4218a5df79a14df62cd83923e9a1e3f8"
         }
       }
     },
@@ -1048,7 +1200,7 @@
       },
       "source": {
         "file": "renders/board/organ-marrow.webp",
-        "sha256": "5c1b3d99a8d2f7a2bf7981d6d5d89973b89c305da551fe226b2b4bcf015ee0d0"
+        "sha256": "6766fd717e4d83c1d3d05b4e9e309ed7a23506d54bf3ce6c41015a853572d31e"
       },
       "files": {
         "1x": {
@@ -1061,13 +1213,127 @@
           "file": "board/organ-marrow@2x.webp",
           "px": 200,
           "bytes": 7324,
-          "sha256": "7a4b991e696504c0ac1119d387c36651a5e2a6717c592b4374d13eaf3205d68d"
+          "sha256": "1c47de5ee338178eeb88e4a241bdfc4638b26162f81dfacebcfe3564724ba46b"
         },
         "3x": {
           "file": "board/organ-marrow@3x.webp",
           "px": 300,
-          "bytes": 12462,
-          "sha256": "f9610ac07e415cf8c1ffbf16cc3ea41df984867c3393f1fd1e28f63daf6f26de"
+          "bytes": 12464,
+          "sha256": "8c69dd697b7799e421a16c4adb8fedf90c7a13d32bc68e0a04ca45ecc784db7f"
+        }
+      }
+    },
+    "board/organ-mouth": {
+      "view": "board",
+      "kind": "organ",
+      "displayPx": 100,
+      "measured": {
+        "body": "#c75f69",
+        "share": 0.34,
+        "edge": 0,
+        "against": {
+          "pictogram on its coin": 3.95,
+          "pictogram on the board": 9.96
+        }
+      },
+      "source": {
+        "file": "renders/board/organ-mouth.webp",
+        "sha256": "425459308e9b791aa4659ea4d1d106a965fbb588a83ce21064f15ccf577cb064"
+      },
+      "files": {
+        "1x": {
+          "file": "board/organ-mouth@1x.webp",
+          "px": 100,
+          "bytes": 2878,
+          "sha256": "79d1e87bbd50082e674408dfe7fee0e05fb85a49709e1b96118204c9eeb62957"
+        },
+        "2x": {
+          "file": "board/organ-mouth@2x.webp",
+          "px": 200,
+          "bytes": 6598,
+          "sha256": "ac0a5b044598ca0de5cc8119fcef32d83ea57cf711d2f6d3c508533094e590b7"
+        },
+        "3x": {
+          "file": "board/organ-mouth@3x.webp",
+          "px": 300,
+          "bytes": 11424,
+          "sha256": "785fd1fe2a3cd8c61cf9c9bdc86c8a798dc91580e4187e95e2ff356dd862f9b5"
+        }
+      }
+    },
+    "board/organ-muscles": {
+      "view": "board",
+      "kind": "organ",
+      "displayPx": 100,
+      "measured": {
+        "body": "#c75a4d",
+        "share": 0.34,
+        "edge": 0,
+        "against": {
+          "pictogram on its coin": 4.16,
+          "pictogram on the board": 9.96
+        }
+      },
+      "source": {
+        "file": "renders/board/organ-muscles.webp",
+        "sha256": "491f0628c8aa2bc0ad8c0c4dcc1c86eba2fe8a4a4085ba67be291fff9b9b451d"
+      },
+      "files": {
+        "1x": {
+          "file": "board/organ-muscles@1x.webp",
+          "px": 100,
+          "bytes": 3062,
+          "sha256": "91f7b2accba88a83c22b28c2343fce617423f802fcbd7a89eaf843a00721b74d"
+        },
+        "2x": {
+          "file": "board/organ-muscles@2x.webp",
+          "px": 200,
+          "bytes": 7130,
+          "sha256": "e2ecbc4ed34e399cac07b1199495e47fb64169decab2d3b9cf8920708dfec082"
+        },
+        "3x": {
+          "file": "board/organ-muscles@3x.webp",
+          "px": 300,
+          "bytes": 12340,
+          "sha256": "11d9b2a82d8997d7f619a2e299a4ed4966b6431a7478238c01d9747fe8a79dfb"
+        }
+      }
+    },
+    "board/organ-skin": {
+      "view": "board",
+      "kind": "organ",
+      "displayPx": 100,
+      "measured": {
+        "body": "#bf7259",
+        "share": 0.34,
+        "edge": 0,
+        "against": {
+          "pictogram on its coin": 3.6,
+          "pictogram on the board": 9.95
+        }
+      },
+      "source": {
+        "file": "renders/board/organ-skin.webp",
+        "sha256": "86a43aefae573656c2a9493f56fd32d8c5536f4920ff4995f6173bd0e3b98ca9"
+      },
+      "files": {
+        "1x": {
+          "file": "board/organ-skin@1x.webp",
+          "px": 100,
+          "bytes": 2996,
+          "sha256": "d5a0f1883e3bf81ccb128a7d0ff7d121b001f46f831289f8267c47a8cf4a4076"
+        },
+        "2x": {
+          "file": "board/organ-skin@2x.webp",
+          "px": 200,
+          "bytes": 6742,
+          "sha256": "92bcb0bf02be28d2bb94d38a18cd355007e15104a3e446c9ef3eacca67a0d24d"
+        },
+        "3x": {
+          "file": "board/organ-skin@3x.webp",
+          "px": 300,
+          "bytes": 11544,
+          "sha256": "ad98082ea0c89104cb95daa65d93cba6341d0ac2bf5b110ad1b4a4f3e03cbb10"
         }
       }
     },
@@ -1086,26 +1352,102 @@
       },
       "source": {
         "file": "renders/board/organ-spleen.webp",
-        "sha256": "6b6ff86980548244bc86adfe4a671c6ccbed8ee8d0335170a5e98610c0804dc7"
+        "sha256": "a92994a599a2a6d9bc6afc9bd142424f1cee826a422a84d7aa021aca56124b70"
       },
       "files": {
         "1x": {
           "file": "board/organ-spleen@1x.webp",
           "px": 100,
           "bytes": 2826,
-          "sha256": "cf99153063cd0c84738a5e59e63ecb950bb7564d4af0185abf8739c7c0ef800c"
+          "sha256": "f4bf9af70dcb77a0859a7d026af0b234a4836ffa22a6f58a3a81a1e86edaa1b6"
         },
         "2x": {
           "file": "board/organ-spleen@2x.webp",
           "px": 200,
-          "bytes": 6498,
-          "sha256": "d516860184262b5a48462ba228ac9e3fe4dcfec0a878c1bcc15c9250abc27e73"
+          "bytes": 6500,
+          "sha256": "cad95e7e8ee4056d3b52e4bce9e0df981348c6ecb6dabe8e1cb87eeefcc16018"
         },
         "3x": {
           "file": "board/organ-spleen@3x.webp",
           "px": 300,
           "bytes": 11476,
-          "sha256": "a9fd063b28d250ae291f9dd16c4a54b759414cdce23dffa05da0a6adef9307f7"
+          "sha256": "1d303e8702f4c7e2e0f244b86a81188a7ceb18a9f71bcc64eba6e2ff09e93d0d"
+        }
+      }
+    },
+    "board/organ-throat": {
+      "view": "board",
+      "kind": "organ",
+      "displayPx": 100,
+      "measured": {
+        "body": "#b96b5c",
+        "share": 0.34,
+        "edge": 0,
+        "against": {
+          "pictogram on its coin": 3.92,
+          "pictogram on the board": 9.96
+        }
+      },
+      "source": {
+        "file": "renders/board/organ-throat.webp",
+        "sha256": "e33c1980c32f5976512690200501276161d7ba9a9055b02ded89e4b3dc087128"
+      },
+      "files": {
+        "1x": {
+          "file": "board/organ-throat@1x.webp",
+          "px": 100,
+          "bytes": 3010,
+          "sha256": "be28543e95bf3da1df853d6657d3bd88e823bd749cbcd3e9ba6dccbd677277e5"
+        },
+        "2x": {
+          "file": "board/organ-throat@2x.webp",
+          "px": 200,
+          "bytes": 6668,
+          "sha256": "43c74d48d906fb2c9c6df51cae3f3d9454567de5d930aa3645f176302865b780"
+        },
+        "3x": {
+          "file": "board/organ-throat@3x.webp",
+          "px": 300,
+          "bytes": 11464,
+          "sha256": "6e21bbfdfc9db23777482d65d5b2422d02cbc160f18afa86cdfc7b6e6ba64c0e"
+        }
+      }
+    },
+    "board/organ-tract": {
+      "view": "board",
+      "kind": "organ",
+      "displayPx": 100,
+      "measured": {
+        "body": "#a56277",
+        "share": 0.34,
+        "edge": 0,
+        "against": {
+          "pictogram on its coin": 4.5,
+          "pictogram on the board": 9.96
+        }
+      },
+      "source": {
+        "file": "renders/board/organ-tract.webp",
+        "sha256": "6d7875f54d2737d2e93f53d977156ff54c1e3befa08187160f235736fa5d4015"
+      },
+      "files": {
+        "1x": {
+          "file": "board/organ-tract@1x.webp",
+          "px": 100,
+          "bytes": 2852,
+          "sha256": "34b00c5d2d78b7daab63bec3ac113197f6e3bbd767727e054c8df7db19a1198b"
+        },
+        "2x": {
+          "file": "board/organ-tract@2x.webp",
+          "px": 200,
+          "bytes": 6710,
+          "sha256": "7e3b6e1246d21632e6856e2e9c9067ab37f3ea4c7c5c112de0a662f9a8f17700"
+        },
+        "3x": {
+          "file": "board/organ-tract@3x.webp",
+          "px": 300,
+          "bytes": 11712,
+          "sha256": "a376c167cbad4060b71e9471f689a1235e94d522872099ec907255c90c91a6f6"
         }
       }
     },
@@ -1124,7 +1466,7 @@
       },
       "source": {
         "file": "renders/board/parasite-EUK.webp",
-        "sha256": "86551ecd6ddc0de35eff8693668f4e0b28a3596d1b0983e049c4e7caae1e5bbb"
+        "sha256": "3ef4c95e2f27c42305d2b8fe604fc289f4a356e2fa19721258c5c2bedf39e93e"
       },
       "files": {
         "1x": {
@@ -1143,7 +1485,7 @@
           "file": "board/parasite-EUK@3x.webp",
           "px": 300,
           "bytes": 7020,
-          "sha256": "6df1af27f88e0abcca98bdb2cd3f463c34878f89f91ba594dee34eb47a5bdddf"
+          "sha256": "ec8e7f0be22853bc035d9b84a2fb01ac70da1dada6f5bbce557eb516ae232a78"
         }
       }
     },
@@ -1162,7 +1504,7 @@
       },
       "source": {
         "file": "renders/board/parasite-EUK-coated.webp",
-        "sha256": "f06e9813423327692f08030958bc072ad6c5f22a31678669b816228b280464f7"
+        "sha256": "b6744750f78764630bc74dff78304a78f591a2e11a05e26fb13a6e72362540c2"
       },
       "files": {
         "1x": {
@@ -1180,8 +1522,8 @@
         "3x": {
           "file": "board/parasite-EUK-coated@3x.webp",
           "px": 300,
-          "bytes": 10198,
-          "sha256": "4a8dc31259c61d2795fab4462eda97fa017ff15af87b7b0f1db1228943b0cfd7"
+          "bytes": 10200,
+          "sha256": "450869dae03e6fb31569872e3350f562a428d763c827e4b905b720b3ec5a79ad"
         }
       }
     },
@@ -1199,26 +1541,26 @@
       },
       "source": {
         "file": "renders/board/tcell.webp",
-        "sha256": "609bd1b04a771f6b650fee7e3c126cdbe220ff203899c6fcdb8842b56f705224"
+        "sha256": "fec32f82bd57f4084d8880b0fe77f5a5facbb38d0cadc767fae3a08d606da2d5"
       },
       "files": {
         "1x": {
           "file": "board/tcell@1x.webp",
           "px": 100,
           "bytes": 2866,
-          "sha256": "3765f2d4e7d7a652f5c3af26c5a964a6eb0fc05246857486ed264ecbd4c8a2ee"
+          "sha256": "824e359697ea6594720daa3f5f683171d90718702d8c7eb88022f02001408318"
         },
         "2x": {
           "file": "board/tcell@2x.webp",
           "px": 200,
-          "bytes": 7038,
-          "sha256": "8e8553fb536e3a69cb0d2231b2736a45cfa9f0f17597257a2bebb321bb6d8de6"
+          "bytes": 7040,
+          "sha256": "2ed4409020d189f6dedcaa01945fa17ea8b4ec404670c6741529c4886876f014"
         },
         "3x": {
           "file": "board/tcell@3x.webp",
           "px": 300,
-          "bytes": 12652,
-          "sha256": "ecc14cc30b54678d22bb01dfc9eb4af5175c4071a0cc33154874da2ba152de63"
+          "bytes": 12644,
+          "sha256": "499500249b544dc038bc4d851eadbdbae58797298fa9d06787b2fc03eca74973"
         }
       }
     },
@@ -1237,7 +1579,7 @@
       },
       "source": {
         "file": "renders/board/toxin-TOX.webp",
-        "sha256": "a15ece41700daf5c217282faf52e2fc868247f106b060857bb31f3883c17c22e"
+        "sha256": "6f0b6a054d28e38e985d25606a6e39883b2a854bf175d6a1d23a0ec1b1d83f32"
       },
       "files": {
         "1x": {
@@ -1250,13 +1592,13 @@
           "file": "board/toxin-TOX@2x.webp",
           "px": 200,
           "bytes": 4136,
-          "sha256": "43a091599cce6e0f835bdff435fef88f9e70fac820007fb605d7c7a3824e7632"
+          "sha256": "34e888442c6d44208f2922035d58cc6f1b39ac103f79075e3e123a64df6ddd00"
         },
         "3x": {
           "file": "board/toxin-TOX@3x.webp",
           "px": 300,
           "bytes": 7248,
-          "sha256": "90616b2932dc390ea12a0367fd04365e6805351e373d8563578a1c4cdd961f96"
+          "sha256": "0490b5956c693c3c4f7fdf927ddbd54eca22ecc08a5e59004e41fe3d7c4c9322"
         }
       }
     },
@@ -1276,7 +1618,7 @@
       },
       "source": {
         "file": "renders/board/unknown.webp",
-        "sha256": "0cac413c2665704d78ce3913eac1f879121389ec91ad9d03b1818a0e5172703b"
+        "sha256": "b62bf7e1728ffc96dde6deeb070ede3eeae6cc6be264799118cceb94743cbf11"
       },
       "files": {
         "1x": {
@@ -1294,8 +1636,8 @@
         "3x": {
           "file": "board/unknown@3x.webp",
           "px": 300,
-          "bytes": 7582,
-          "sha256": "ef3565afe5044125c34a644363cb88775417a3f70100ae114d7f901dd84e7379"
+          "bytes": 7578,
+          "sha256": "40b1fc02516ede7d1619a25d29f25b262834fdf7abb97737365829a468bc4f33"
         }
       }
     },
@@ -1314,7 +1656,7 @@
       },
       "source": {
         "file": "renders/board/venom-TOX.webp",
-        "sha256": "b426941811ccd59a9509c9cec1a980cc04960805564dacaa26aa8a93aad812b9"
+        "sha256": "afecdbd5de9a1d6d8ef3baa1778052781d9c22ca6a396f190df2cbb9a592554f"
       },
       "files": {
         "1x": {
@@ -1333,7 +1675,7 @@
           "file": "board/venom-TOX@3x.webp",
           "px": 300,
           "bytes": 8092,
-          "sha256": "177810c5dc7d5f4ee7ff06d365a64410fed192c4e1005580bbde315feb47a8a2"
+          "sha256": "0b0fc8eb43691e063849b79962df37dde5ef873d603ee6c3da51fe3ab0f882ff"
         }
       }
     },
@@ -1352,7 +1694,7 @@
       },
       "source": {
         "file": "renders/board/virus-ENV.webp",
-        "sha256": "668e1fa0d44463ee5dcbee71ac8bae41470e9d3f604e9f9bf05b64c5110aa190"
+        "sha256": "1a73907e434a17189054bc8f1a9f0f515e0d9ee4b6f31379b9bd2a381553c6d2"
       },
       "files": {
         "1x": {
@@ -1370,8 +1712,8 @@
         "3x": {
           "file": "board/virus-ENV@3x.webp",
           "px": 300,
-          "bytes": 14860,
-          "sha256": "6ee21f4f5b6b539163449343b95829d560438fa0e922b3cce4055523b3fd4b6c"
+          "bytes": 14864,
+          "sha256": "2d7c10c7c582a5e4037bac686703d7df530ff6a75ed1bfc207b24a1fde4a7f45"
         }
       }
     },
@@ -1390,7 +1732,7 @@
       },
       "source": {
         "file": "renders/board/virus-NAK.webp",
-        "sha256": "1ae5280747f45496ec371d9bdd2d786b109c50725ec2efdf2d64d27f19bdbeed"
+        "sha256": "8044ca1519106810ff48fd56c46b51df39f89aa4a5dc4c128e4ea631be13025e"
       },
       "files": {
         "1x": {
@@ -1408,8 +1750,8 @@
         "3x": {
           "file": "board/virus-NAK@3x.webp",
           "px": 300,
-          "bytes": 8442,
-          "sha256": "6e83e5932e2fbfcbfb8b3867b5157eb28619a78c6b3c1b9e4061a11e910a3d14"
+          "bytes": 8374,
+          "sha256": "3c35fba9c3625ad6a40131e55dbe48b85083f64cb1db47bdb0e35cc93e959751"
         }
       }
     },
@@ -1428,7 +1770,7 @@
       },
       "source": {
         "file": "renders/board/worm-EUK.webp",
-        "sha256": "73fe94e3874903c81c4acfc804a65f739bb6ffe5a0cd0456740af72c9261072d"
+        "sha256": "54ba342549928ca10846d0cfbd7b33cd96f54bafda3f815939691106ffab6c19"
       },
       "files": {
         "1x": {
@@ -1441,13 +1783,13 @@
           "file": "board/worm-EUK@2x.webp",
           "px": 200,
           "bytes": 3944,
-          "sha256": "7dcbd0dffe33550546781e298d35a690271fe2305e37ec0716a206be2dcb3701"
+          "sha256": "5691e324f7cb14090fae94eb923366ebcdaea9dfc6fbd5bbabbcb8a72c9f91cf"
         },
         "3x": {
           "file": "board/worm-EUK@3x.webp",
           "px": 300,
           "bytes": 6342,
-          "sha256": "c9e631de4bbe79107b822f27682ccc854920179601c767d988642ef8f5edc56a"
+          "sha256": "7d99af0dcada9c36f9e4b0e1f8d3b723765ea77613ac7aa9560785251326de85"
         }
       }
     },
@@ -1466,7 +1808,7 @@
       },
       "source": {
         "file": "renders/board/worm-EUK-coated.webp",
-        "sha256": "4499184e508b2a6a63a8542fd7fe05d2000899fe5406d436f7cc75d76b208570"
+        "sha256": "f07e598e25bf1f335e21238e6ba1588065b2256ee5c7816a12ac1f2757ee5bf6"
       },
       "files": {
         "1x": {
@@ -1479,13 +1821,13 @@
           "file": "board/worm-EUK-coated@2x.webp",
           "px": 200,
           "bytes": 6048,
-          "sha256": "63f67a124b13d072d2aedc28f3df89d92f4fec94f01c2d0ca423326f6377e434"
+          "sha256": "0cb72a26f8a24db9ca925be14b538be15b0cf1956d60703576906c0db24e631b"
         },
         "3x": {
           "file": "board/worm-EUK-coated@3x.webp",
           "px": 300,
-          "bytes": 10148,
-          "sha256": "2d376dc3ccc17fac4973a96a927213b5c4be37373c0f64eea06ed3582d9d2e2a"
+          "bytes": 10134,
+          "sha256": "37776517d217f104c3582c3570bed7ec6bf1256741694a01f3e59ca0a8e4508e"
         }
       }
     },
@@ -1504,26 +1846,26 @@
       },
       "source": {
         "file": "renders/card/bacteria-EXB.webp",
-        "sha256": "b054f9a38ebc947097e5db862f63305eb808a9b113bdd7e64a94c35c9b6d73cd"
+        "sha256": "758ba6e678a6769676cc1ba0f599e768618bc5b368a13d0300ce6f1b3f0995d3"
       },
       "files": {
         "1x": {
           "file": "card/bacteria-EXB@1x.webp",
           "px": 120,
           "bytes": 1748,
-          "sha256": "0acbbf6448c208032573913f3f08d445c622233cb43590c4a5c0feebc1eee2e2"
+          "sha256": "2d68d6b96aa96d1ef6152b0ca7ef4c87a1441eec9ec14083a5c04d75bea2c4e7"
         },
         "2x": {
           "file": "card/bacteria-EXB@2x.webp",
           "px": 240,
           "bytes": 4200,
-          "sha256": "594ab5945189ec9d7491d845c0cc8ca882fe1d9e892cab94c00a7e93bc714a99"
+          "sha256": "15e33fd0bf751c2e7a9319c1ce66ab77c83afb0047fdf665593cd43b4062f4f1"
         },
         "3x": {
           "file": "card/bacteria-EXB@3x.webp",
           "px": 360,
           "bytes": 7292,
-          "sha256": "1bb12c46eafc1a6c433eacc6fafb6d7b47d62c3891f7619dfb4b8260a9893a1e"
+          "sha256": "e6ced6578289d2d6c15699c1b9143a8531d8bd5ed0504136f45768dd29184cbb"
         }
       }
     },
@@ -1542,7 +1884,7 @@
       },
       "source": {
         "file": "renders/card/bacteria-EXB-coated.webp",
-        "sha256": "eb32986f10e14bcf206ff3799c72aa091d0f7aa9c30a3981347ca9ca63ea94af"
+        "sha256": "b594f4d2edf5c277ead311042e99dc9cd2df13c3e05bf056e6d23d5cc6073175"
       },
       "files": {
         "1x": {
@@ -1555,13 +1897,13 @@
           "file": "card/bacteria-EXB-coated@2x.webp",
           "px": 240,
           "bytes": 7742,
-          "sha256": "375e7a2e20bacbf4052c691e7dd2319e513b59ba2026916eb38c62e761496f7b"
+          "sha256": "4a86728eab67825eaa570dbbafdba02c80bd36594628ea14903251b49bf18bc1"
         },
         "3x": {
           "file": "card/bacteria-EXB-coated@3x.webp",
           "px": 360,
-          "bytes": 13224,
-          "sha256": "404ac2bf40024f17f5051e5bcce5344ca2af390ee8ac7c29573bf96599802716"
+          "bytes": 13222,
+          "sha256": "4574967f7a33f610e6406498d4c7d7c73ce2eef3ecf69337640949939c7de5bb"
         }
       }
     },
@@ -1618,7 +1960,7 @@
       },
       "source": {
         "file": "renders/card/bacteria-ICB-coated.webp",
-        "sha256": "ed14703e40847d1845c924251e01b75a665d2596aac7081d1acaf0afcfcc5cdc"
+        "sha256": "6925d62e39caaae2e32e6aa2900b8c56d92d57a03bb6ce865fc2832d4ca9e2d4"
       },
       "files": {
         "1x": {
@@ -1631,13 +1973,13 @@
           "file": "card/bacteria-ICB-coated@2x.webp",
           "px": 240,
           "bytes": 7832,
-          "sha256": "45dd0ade26ba350409ab7095a980b7f83a810cf4b169dcd1e84649af49b9b809"
+          "sha256": "7bf63daa6b97a5c6dc45754bf9b373b6560dd9d0364b1c999f65606ba5c70454"
         },
         "3x": {
           "file": "card/bacteria-ICB-coated@3x.webp",
           "px": 360,
-          "bytes": 13184,
-          "sha256": "dacf429a61e01fce3ca705c552b0d53b40a99516ee93e95f09bf3d36f397cdf5"
+          "bytes": 13174,
+          "sha256": "b426dd092a41cf3c3e9e459cd1e7719dd357e32e853f0ef90e29cad855b8c470"
         }
       }
     },
@@ -1655,26 +1997,26 @@
       },
       "source": {
         "file": "renders/card/bcell.webp",
-        "sha256": "d6cda965eb454955533b9aa99fcd372eb84755ea1f8a3b6ad8b31bea2420687b"
+        "sha256": "fcfbc61765ab5d028404b3057cf354be4ac874045204cec9dc8bc0d8d9bc4a4c"
       },
       "files": {
         "1x": {
           "file": "card/bcell@1x.webp",
           "px": 120,
           "bytes": 5394,
-          "sha256": "e6d468466b43bf2266436bed7c1782cbb745d58b7cbfabc65fae5c99ce79d092"
+          "sha256": "6994bdab47cb7b911de04800ae066d465ac5e363e4276fda1a1bc0efcf163f61"
         },
         "2x": {
           "file": "card/bcell@2x.webp",
           "px": 240,
-          "bytes": 13196,
-          "sha256": "6d1893ddca4dd06519801aaea68fe2f85e7a245119e954bab9cd55905d8f2dda"
+          "bytes": 13198,
+          "sha256": "07dc13fa7e28ec11940cf32f096ff59cd41e06a1a791a9e384bf0db8ecd6b164"
         },
         "3x": {
           "file": "card/bcell@3x.webp",
           "px": 360,
-          "bytes": 23446,
-          "sha256": "8bf564e40532f94b9da26aaf9617db8f2a0273ef0bf57bf0de6409b2fe54390a"
+          "bytes": 23354,
+          "sha256": "465b2d76d919ca7997fce62ca4f448fe17d1ea64d8e51e2ff47d286e8a66c774"
         }
       }
     },
@@ -1692,26 +2034,26 @@
       },
       "source": {
         "file": "renders/card/eosinophil.webp",
-        "sha256": "068af3667a865f91e20f7f308caec731f157fff658281a6488358c4fce67c107"
+        "sha256": "b023d8321cca4a537f36738a65e447422e1c53a1fd0641dcd1598cd9c572d581"
       },
       "files": {
         "1x": {
           "file": "card/eosinophil@1x.webp",
           "px": 120,
           "bytes": 3494,
-          "sha256": "29081c54759c75871c3941032e3bef0e4ff51038aad94bc96737f8d6c4da9556"
+          "sha256": "5ed0915b86d47340093ec5209dc1568eec5eb05e08c0ccf0d5e24209f903911c"
         },
         "2x": {
           "file": "card/eosinophil@2x.webp",
           "px": 240,
-          "bytes": 8382,
-          "sha256": "57ca4f72cdb4dab0d65acfdac5b87ab65746eb8c16f44ba8b4bba7169821366f"
+          "bytes": 8376,
+          "sha256": "53de47bf8277ab0f2ee094ed4fc9a697ddb1850c992d8171103759249c5c4afd"
         },
         "3x": {
           "file": "card/eosinophil@3x.webp",
           "px": 360,
-          "bytes": 13786,
-          "sha256": "0228d70ab719c1a56e6c8e8947b05dd65f05d2a4b5d3c0009e63d0b9ab5aa916"
+          "bytes": 13788,
+          "sha256": "b300ff552948087905016c20a6f81a65d6571cd155ed049b204228f1c03d566b"
         }
       }
     },
@@ -1730,26 +2072,26 @@
       },
       "source": {
         "file": "renders/card/fungus-EUK.webp",
-        "sha256": "505c40e22dd2704a823476e09d2b6b63c731b094779d32c2331cce37a1be322d"
+        "sha256": "31774555fe31787d3de5803a1ec19df006d579cb93fef037170a7de577c6bec1"
       },
       "files": {
         "1x": {
           "file": "card/fungus-EUK@1x.webp",
           "px": 120,
-          "bytes": 2520,
-          "sha256": "e184d799d7b4b9658e52d3c0f51b1b863943f31c95a6d49ed64ad9fde79d87cb"
+          "bytes": 2518,
+          "sha256": "c7e6cce56799d610ac769abbb97ed8510fc110e1051c29d29c5085080bc0abd9"
         },
         "2x": {
           "file": "card/fungus-EUK@2x.webp",
           "px": 240,
           "bytes": 6016,
-          "sha256": "36bfb81ae7d569d51b96ded03577de23f5dc3730dfcba4e78b6342cc7793e704"
+          "sha256": "0c13464cf56f9ed73b6092ec63440e8926ecb6a82e26ca786405de85ad9a5df8"
         },
         "3x": {
           "file": "card/fungus-EUK@3x.webp",
           "px": 360,
-          "bytes": 9950,
-          "sha256": "d592cd302b17648b6ff7e12bb4c58b73db31273ead35d14be65ae25fcc6eb01b"
+          "bytes": 9948,
+          "sha256": "880e2ebd4d9a1ed4957ab5a8881a22c07acac258bce7ba311f08f31e9b4ef4c2"
         }
       }
     },
@@ -1767,26 +2109,26 @@
       },
       "source": {
         "file": "renders/card/helper.webp",
-        "sha256": "45ced3cf11dc0b6fce36e74d78f732539bf2e01807434d9fa2200bedcbe98e57"
+        "sha256": "ffbaf7ad44286f4db5bcf8801a15e4d9224835e19f202085dbedb820a053037b"
       },
       "files": {
         "1x": {
           "file": "card/helper@1x.webp",
           "px": 120,
           "bytes": 4456,
-          "sha256": "a2ed98fdf73e66b26fadbd049e636a3ef82767f038d0aa7db4f4c4b0b130651d"
+          "sha256": "68c93062f5837afb541574600dddc99d0bd53c5625d746320423af02520fbb70"
         },
         "2x": {
           "file": "card/helper@2x.webp",
           "px": 240,
-          "bytes": 10858,
-          "sha256": "d81adea52cfa06454a61dc9d4c72df65765026954a311471d06438e514d7f155"
+          "bytes": 10862,
+          "sha256": "d60a9568e2d2dce3e053e2252f90a9559ab917ce5ba9f31a443e9078af5d1c09"
         },
         "3x": {
           "file": "card/helper@3x.webp",
           "px": 360,
-          "bytes": 18808,
-          "sha256": "a6fcc1dde1e57fd295ab023eca83404dbc3f8ca51a0c658a2ca24a88873053de"
+          "bytes": 18776,
+          "sha256": "870a03dd113ad1a5a097d0c535bbf34d7835e0c395a6893fe02b6b2afb406af5"
         }
       }
     },
@@ -1805,7 +2147,7 @@
       },
       "source": {
         "file": "renders/card/hidden-ENV.webp",
-        "sha256": "d8396da3b0357da234e21df116296215281a8d3a081aa96ffbb659daef57cf84"
+        "sha256": "f0c81723310ba1c602351a6c8e43301c94f11928ca9ac1c438d175e01832ee16"
       },
       "files": {
         "1x": {
@@ -1818,13 +2160,13 @@
           "file": "card/hidden-ENV@2x.webp",
           "px": 240,
           "bytes": 7420,
-          "sha256": "21dc45ad25f04a5477b426c399f40e14c625939c9c95b213fc83af9cec7cd594"
+          "sha256": "fc58f6bdd1baa803bd9e68e4f3d4515106e7d84e863056d9ce9be8925a3b35d1"
         },
         "3x": {
           "file": "card/hidden-ENV@3x.webp",
           "px": 360,
           "bytes": 12518,
-          "sha256": "de61c6881898370152ceaac8250456a6d31c436f785c5bc2a25f8a80eeec510d"
+          "sha256": "eee1b05aa0e2ab7abae5cbe85f6baca08c62abcffdfb7bb0dced912a7e6576f0"
         }
       }
     },
@@ -1843,7 +2185,7 @@
       },
       "source": {
         "file": "renders/card/hidden-EUK.webp",
-        "sha256": "6d0c6937f5ca8359e803da37e922c36cf370a72b1fad9b58db3e0f69e05c7653"
+        "sha256": "9370875a4a3020531a6bf3ecd230fef7209ca3a7aa00066cf925ee0223b00237"
       },
       "files": {
         "1x": {
@@ -1855,14 +2197,14 @@
         "2x": {
           "file": "card/hidden-EUK@2x.webp",
           "px": 240,
-          "bytes": 7346,
-          "sha256": "480b989d908ee872c863b7a7b6648020a4389f9eda3c1395c5fbf26098968f68"
+          "bytes": 7348,
+          "sha256": "9e5c6b80c47c6383997af3afa8fe2ccfd1a2fec30ecfbf173ffe0edf306946bb"
         },
         "3x": {
           "file": "card/hidden-EUK@3x.webp",
           "px": 360,
-          "bytes": 12548,
-          "sha256": "03286f115190db720123a3d8c543dadae35a0c54d681d5ad7fadfcee003923f3"
+          "bytes": 12554,
+          "sha256": "1f9d3b16afe688ddbbd3aab22c196720e708947b0f4a441f289453e117c51689"
         }
       }
     },
@@ -1881,26 +2223,26 @@
       },
       "source": {
         "file": "renders/card/hidden-NAK.webp",
-        "sha256": "6f157a3978dcce05df22f4ae3bfadb3c0637580427fa4f716f530df274b2f168"
+        "sha256": "4db1d461bdb7436e2bead4d44d70fbc1fce78f118297ac4e86fc5e6d65e0da6b"
       },
       "files": {
         "1x": {
           "file": "card/hidden-NAK@1x.webp",
           "px": 120,
           "bytes": 3134,
-          "sha256": "9a9957ae5fff1d2e9bd85f8af249d6260828049ddf258ff7f21ccee5bcfe0da8"
+          "sha256": "07ee50243e68596b0b5ee6b2e7e7b36088e5b7471f0da550f21ba54793b9f9b3"
         },
         "2x": {
           "file": "card/hidden-NAK@2x.webp",
           "px": 240,
           "bytes": 7500,
-          "sha256": "3cf3468bfdb722959aaf440b70a9a62c53e353047b2f781d3651650ec16c92be"
+          "sha256": "d736e8c902254cfcaa7ab4625db393affcc9b75e81ae91d62b45ab0cf0218c57"
         },
         "3x": {
           "file": "card/hidden-NAK@3x.webp",
           "px": 360,
-          "bytes": 12564,
-          "sha256": "80284ff0eeeaa0421b7d4ba259faa9504c3c825d83d64907cc6c63740382e3c8"
+          "bytes": 12654,
+          "sha256": "84202c41dae2ca7e116002b121e5914acd24fcbeae06e6dce6f24b077af899eb"
         }
       }
     },
@@ -1918,7 +2260,7 @@
       },
       "source": {
         "file": "renders/card/macrophage.webp",
-        "sha256": "31f898cff6ed198be91cbcdfc729fb7baa2384278addfdf15d1b6ac76b59911c"
+        "sha256": "6e151048478966c3d65a13b94f91b1d38cd677558536648ad589395de3240f8e"
       },
       "files": {
         "1x": {
@@ -1931,13 +2273,13 @@
           "file": "card/macrophage@2x.webp",
           "px": 240,
           "bytes": 8280,
-          "sha256": "640bcb069dd5d5f20bd0af7506161a4a1f6880075d29369fba5226ffbb8d984f"
+          "sha256": "c190fdd04c2815a77793f24191800b68d61bff0c87184accbe52aca32b721e17"
         },
         "3x": {
           "file": "card/macrophage@3x.webp",
           "px": 360,
-          "bytes": 14726,
-          "sha256": "a503895a2792e08669c0fd28ee2389fa19719b0f841e09ef006643057eb89499"
+          "bytes": 14728,
+          "sha256": "b949590971aae6ac8aa807578aa46cdec0d5c7c903ec0f9126aacbc05c9d379e"
         }
       }
     },
@@ -1956,7 +2298,7 @@
       },
       "source": {
         "file": "renders/card/malaria-EUK.webp",
-        "sha256": "ee2c750dbad9a72221b92178bc16bde7aa734c2347cc24c94140a1f5dca3fa93"
+        "sha256": "529e0418b5b728de7a3883bed32cdc0090bb161e6f02443efe79f4678094744f"
       },
       "files": {
         "1x": {
@@ -1968,14 +2310,14 @@
         "2x": {
           "file": "card/malaria-EUK@2x.webp",
           "px": 240,
-          "bytes": 6214,
-          "sha256": "910548d0de1f548b1420e78e410f3c8519da147bcefa74d1769ee5b28f45e6e0"
+          "bytes": 6212,
+          "sha256": "7be979819dccff7610a9abd85821da1de786fa6d804d09bd09b85788eae4ecb8"
         },
         "3x": {
           "file": "card/malaria-EUK@3x.webp",
           "px": 360,
           "bytes": 10464,
-          "sha256": "aec16f29fcdb5d306f38d2db0c5e57f8fac4bb0ad80d9189a3066e06426b3704"
+          "sha256": "af734abc764d8950c24b728e3addee455c29834f58f24b9cb8fe7c85bdabc1e3"
         }
       }
     },
@@ -1993,26 +2335,26 @@
       },
       "source": {
         "file": "renders/card/neutrophil.webp",
-        "sha256": "446684c8df35ed246ccc9f6dec99f02603dca19e35d989e34859475fd25a1b26"
+        "sha256": "86f466956a0565d95fd6fb5d2d9385a8041c4a6ed18994ef8780e660f4179b06"
       },
       "files": {
         "1x": {
           "file": "card/neutrophil@1x.webp",
           "px": 120,
-          "bytes": 3226,
-          "sha256": "e542492b61408f173315238d48916518ca4b0e2bf459e6c8cde9f97904045146"
+          "bytes": 3214,
+          "sha256": "df77f072a0bf824ba38c38599b743ad2fe2b563c75e33329daaf04e077d1723b"
         },
         "2x": {
           "file": "card/neutrophil@2x.webp",
           "px": 240,
-          "bytes": 7656,
-          "sha256": "8f4e876f2037d8e630172924857a1582bd94f8600317a5529a30a95b054a2a4c"
+          "bytes": 7632,
+          "sha256": "a59f0426b5f167a9ff65c9b7703499c2d054af4649a84db655c1a7086a4ce084"
         },
         "3x": {
           "file": "card/neutrophil@3x.webp",
           "px": 360,
-          "bytes": 13032,
-          "sha256": "9db78c7a0e3a448ff215410953955887840a752aa8d99db0a376a00dcba3bb69"
+          "bytes": 13066,
+          "sha256": "6ced7505bebe63673d873160f80bad7392616bec3b9fdd997c5df38159c812fd"
         }
       }
     },
@@ -2030,26 +2372,26 @@
       },
       "source": {
         "file": "renders/card/nk.webp",
-        "sha256": "19f16acbb599035c5324b95c452f02799a60757e59152ef986553c0a15ee706f"
+        "sha256": "09199e35ab971075e76f70097adc0da4a344aef92f97cc9c102d697d2fda0285"
       },
       "files": {
         "1x": {
           "file": "card/nk@1x.webp",
           "px": 120,
-          "bytes": 3152,
-          "sha256": "ed719e0b19aa71343beabeaef99aca7e164920422e8c78800a433bf41f21e140"
+          "bytes": 3156,
+          "sha256": "9e3ede0605120e054c95a65dc2816e414111997aaaa7598815772e76e2292f54"
         },
         "2x": {
           "file": "card/nk@2x.webp",
           "px": 240,
           "bytes": 7462,
-          "sha256": "ea1d0799235cae8cb690acbb269f36bfe43f5c6e4993b8e400ec40c45d165964"
+          "sha256": "91629656dc3c0bd21d8f2442c16815ce24e5b7edcc55118e11b4d5bc8768a3a5"
         },
         "3x": {
           "file": "card/nk@3x.webp",
           "px": 360,
-          "bytes": 12884,
-          "sha256": "906a425750999d49b4e0a3007bc54008d642507cebb925d601603648573998de"
+          "bytes": 12880,
+          "sha256": "81905e8738e41b5ab88cacaea431ae076cbfbeca8fd1b4fa263122e8bb35c64c"
         }
       }
     },
@@ -2068,7 +2410,7 @@
       },
       "source": {
         "file": "renders/card/parasite-EUK.webp",
-        "sha256": "c5ee9ce98cdf02b82851d1087ac213e2a5ca5d6528a580cb3197e9bcd52d9f17"
+        "sha256": "0ca071186b00ef326bcf0569fb36935a4ccb842e8ae0252671ef3dc928c6ef76"
       },
       "files": {
         "1x": {
@@ -2080,14 +2422,14 @@
         "2x": {
           "file": "card/parasite-EUK@2x.webp",
           "px": 240,
-          "bytes": 4018,
-          "sha256": "a7a0bbfe87c722d02e757db2942eb6bbc1bf34f01491d27e715d4727922787df"
+          "bytes": 4020,
+          "sha256": "7c33207f999bcb21b64c986f9d37817cbe30aaed84b8c42d421428d7195fe64a"
         },
         "3x": {
           "file": "card/parasite-EUK@3x.webp",
           "px": 360,
           "bytes": 6750,
-          "sha256": "8c18b8db68fdff8385012f47989c178a6ba8495ad07eb6d671a934d707f1840b"
+          "sha256": "163c9d296fa67ebdc117de07099d45fd389d77fb9c77a6215d1ae716fcfaff2c"
         }
       }
     },
@@ -2106,7 +2448,7 @@
       },
       "source": {
         "file": "renders/card/parasite-EUK-coated.webp",
-        "sha256": "4aa1d0e0ed9bcd2ded00cd8199ffb321363f5268410497858c64d190ed99ba3f"
+        "sha256": "93ae94c1b3a359d5e10888c2755a2038df78aee4bfc0a77bbd5156c3d0a8cd4f"
       },
       "files": {
         "1x": {
@@ -2125,7 +2467,7 @@
           "file": "card/parasite-EUK-coated@3x.webp",
           "px": 360,
           "bytes": 9862,
-          "sha256": "2c5cc6af0ef6754847c7b2f1bed55b31df49b9647837e9aac09374afc11e52bf"
+          "sha256": "b0a3a62ac2791e892c66aa5112623edc2d66b213ced6c063e41efd83a6d36f5d"
         }
       }
     },
@@ -2143,7 +2485,7 @@
       },
       "source": {
         "file": "renders/card/tcell.webp",
-        "sha256": "2553910f3613a5f44621aed4e4cc4f806af06f2d4a644ed4d3d43bc6cfe8b2ee"
+        "sha256": "88c750fc63469e8067cac46535a812b86321b92ddff996ca3cd7593cfdeafbe8"
       },
       "files": {
         "1x": {
@@ -2155,14 +2497,14 @@
         "2x": {
           "file": "card/tcell@2x.webp",
           "px": 240,
-          "bytes": 9696,
-          "sha256": "c65d4670df9bef06eb02493005e4c104f9082e7184c246e789f8adedff35d1a4"
+          "bytes": 9690,
+          "sha256": "fc442ef6839cdf6c213ccc65fd087d1ea1d7507067d5827440b26a45d770650c"
         },
         "3x": {
           "file": "card/tcell@3x.webp",
           "px": 360,
           "bytes": 17080,
-          "sha256": "152322fada0e365b15654ee458409eeb629cec414077983c00d98d2c2387711b"
+          "sha256": "ca822b58bb3ba2512061c12177b5e4ff35c8b2c36b17b007c564f92a90e3f652"
         }
       }
     },
@@ -2181,7 +2523,7 @@
       },
       "source": {
         "file": "renders/card/toxin-TOX.webp",
-        "sha256": "12593db1c248a5be4f345682c7248fd1d208037e18504169a2e8bfbe943dfc2d"
+        "sha256": "545e987aa0cbe918ce57a128c45b50f0f5673a98181b06c274c663cbb627e780"
       },
       "files": {
         "1x": {
@@ -2193,14 +2535,14 @@
         "2x": {
           "file": "card/toxin-TOX@2x.webp",
           "px": 240,
-          "bytes": 5944,
-          "sha256": "8c2cde6847672a3263223594a3ef709be87eab3c8a26629fb513fbb8f4851a42"
+          "bytes": 5938,
+          "sha256": "12bbe9c5659cd511ac70906685431ead0a898a5a6f3fc1f1f751e4a59e4737ab"
         },
         "3x": {
           "file": "card/toxin-TOX@3x.webp",
           "px": 360,
-          "bytes": 10524,
-          "sha256": "a8c5095b6eb769dd127244a407120e45ceafa4b176aa3026a3c9546d86b2ceb2"
+          "bytes": 10522,
+          "sha256": "931f081f93d8360624fe2ff98a005a6985ae28f34e09eea596d3041ad436d1ea"
         }
       }
     },
@@ -2219,7 +2561,7 @@
       },
       "source": {
         "file": "renders/card/unknown.webp",
-        "sha256": "f1799424a2f880060d8ed1ffcdc8c7e8751ac9b88b24de4f1238ce2729ce5fbc"
+        "sha256": "842bdb80b6acb274872741b3a992409009a2c8577f0c6307ce73adc4700f5599"
       },
       "files": {
         "1x": {
@@ -2237,8 +2579,8 @@
         "3x": {
           "file": "card/unknown@3x.webp",
           "px": 360,
-          "bytes": 11664,
-          "sha256": "113456bd7d61590c670f43eb698adc561caf6f9895d200d8036c1bd58da157cf"
+          "bytes": 11668,
+          "sha256": "2703c90725959e50a659062bb7c105a6a7b5fee1d6187604e998f2e1d0b3d4e0"
         }
       }
     },
@@ -2257,26 +2599,26 @@
       },
       "source": {
         "file": "renders/card/venom-TOX.webp",
-        "sha256": "7181b2f4e4057b40885a2d66c36d088eabe7aaf52f0a3ca60f382cb3e881731b"
+        "sha256": "bf374990304230094151502692baa2a8912384ea37fbf2fe6fc6e225a7221807"
       },
       "files": {
         "1x": {
           "file": "card/venom-TOX@1x.webp",
           "px": 120,
           "bytes": 2130,
-          "sha256": "38e74e98eccae4c1cc0e69909216cbfa078637a97788fc243458136b3e15abd8"
+          "sha256": "080a4cb26a4df21afc706b470f01aa0094bcc31a721d63348a39a9e244847b4e"
         },
         "2x": {
           "file": "card/venom-TOX@2x.webp",
           "px": 240,
           "bytes": 5042,
-          "sha256": "501aa621ce66b0729bd1c0d58b5c3616f9f6fffdbde6f923a793dadaec093ec3"
+          "sha256": "273c8824904d159761b9c693aa072bcacbad7043ce9820bfa695919b75a3e769"
         },
         "3x": {
           "file": "card/venom-TOX@3x.webp",
           "px": 360,
           "bytes": 8574,
-          "sha256": "0eab7a04d52465f84e887c7c92205e094d1c1fea73a2d494a4a67ee33a4f3c97"
+          "sha256": "52120b1ba335a31fac32d8ca2ec0e94cf71fc8ead69ff49bdba3b0632cb60403"
         }
       }
     },
@@ -2295,14 +2637,14 @@
       },
       "source": {
         "file": "renders/card/virus-ENV.webp",
-        "sha256": "b3fa9c6d16e39083d98e6d2d790dd26175197c9c6553db7044461492262fd5a7"
+        "sha256": "2263ee061933cd90f437e56a11fc316b24f4026a54817215aeeb3ea043ae9c0f"
       },
       "files": {
         "1x": {
           "file": "card/virus-ENV@1x.webp",
           "px": 120,
-          "bytes": 4392,
-          "sha256": "4f4cd141e22991d81b7011a8c009793cf252ac59dd6f45a43c1d3d08e823dd89"
+          "bytes": 4390,
+          "sha256": "90bd65e765d90df056f650dbf91aa046ca7f647d4c62e541a284ddad0525fdc4"
         },
         "2x": {
           "file": "card/virus-ENV@2x.webp",
@@ -2314,7 +2656,7 @@
           "file": "card/virus-ENV@3x.webp",
           "px": 360,
           "bytes": 20172,
-          "sha256": "5a102a4b5ecac5c07564c6a2419a3c0c0d54347ae2854ac5b1a6a58962ca8a52"
+          "sha256": "3ec7f16915e2be0871fd059c35fd5a9066e648e82347d990468c4abdb1d0b9d9"
         }
       }
     },
@@ -2333,26 +2675,26 @@
       },
       "source": {
         "file": "renders/card/virus-NAK.webp",
-        "sha256": "b47b4aa4715f4f09697d6b5670336f0350a2c36d7e2c540e29d559e83d9f7c6c"
+        "sha256": "05db0b2dbcac7ea6494af4efa748f64ce4e33f5b8ea253bb0c7604e33950ead4"
       },
       "files": {
         "1x": {
           "file": "card/virus-NAK@1x.webp",
           "px": 120,
           "bytes": 2786,
-          "sha256": "5d92a298fbecca420551a6209e4a9de5622fd22bc8bb16bc8683372989df40bf"
+          "sha256": "cce573fa0f6155ca8c27daaafbb1857d278f55cac1471648cf0208fbb5cf5294"
         },
         "2x": {
           "file": "card/virus-NAK@2x.webp",
           "px": 240,
           "bytes": 6876,
-          "sha256": "865c17a86e49e9991265c27e8cd7a99b0c0e4bf53c975e81015672e0f5a033fc"
+          "sha256": "1eec8fc6a7dd4cb777400d5b3a6c4acfd9a29d8adb0424ffe3fa42bfe65443f3"
         },
         "3x": {
           "file": "card/virus-NAK@3x.webp",
           "px": 360,
           "bytes": 12054,
-          "sha256": "3023709fb57e9831bd11ba3c4b25c36c3107023a0a693a8e9240ae918ef102e6"
+          "sha256": "fce69d915a142cdd26a8bed96f9116dbd8a6588cf2ac7a31995cad6ee8716139"
         }
       }
     },
@@ -2371,7 +2713,7 @@
       },
       "source": {
         "file": "renders/card/worm-EUK.webp",
-        "sha256": "7bb5800542936ba8e65df32d653cbd48a075bc3f78323f62d9ca003ab2091244"
+        "sha256": "66bb052bfc2d67baf9b8c5730ad0156271ca871a34c1ecdda079bfad12dda8b4"
       },
       "files": {
         "1x": {
@@ -2384,13 +2726,13 @@
           "file": "card/worm-EUK@2x.webp",
           "px": 240,
           "bytes": 4016,
-          "sha256": "d8d285dfc16172faa0e185fb47966db7f5c45c9774908ffad3a4c613b4f605b6"
+          "sha256": "7702439357920977d1887aa002678f2de1c0b148e36646402766a454c75ff740"
         },
         "3x": {
           "file": "card/worm-EUK@3x.webp",
           "px": 360,
-          "bytes": 6516,
-          "sha256": "1400c2f214ed3c1666deb84567a81567b6bd9f536fdae91a237cf3ecfdf76903"
+          "bytes": 6508,
+          "sha256": "21b8f0906f5be1c0a16b6a5810e31d1b1327112a92ff033fbfe4bef51a614799"
         }
       }
     },
@@ -2409,26 +2751,26 @@
       },
       "source": {
         "file": "renders/card/worm-EUK-coated.webp",
-        "sha256": "82a1cc368a1ac4ac4cfea21cbe657c3968272156d7bf06da6aace7c486483d35"
+        "sha256": "8af6e3bf9e6d57b52fa8e9d92b927b51dd702b405506229711d98530aa3c4c89"
       },
       "files": {
         "1x": {
           "file": "card/worm-EUK-coated@1x.webp",
           "px": 120,
           "bytes": 2676,
-          "sha256": "215eb058fb2bc704bb8b2b332a7218516f5c461a0f0878cf7b432589b842343d"
+          "sha256": "ef9ef6eae758755f419dfc3e9b07ee23bf0c45c892746130893f4cb19bdf19cb"
         },
         "2x": {
           "file": "card/worm-EUK-coated@2x.webp",
           "px": 240,
           "bytes": 5978,
-          "sha256": "49899e78ff574e77992793de60cb6070e8ad7ec91b6d2bdc8e480705cfb38f84"
+          "sha256": "73c635a0e5a67f4207dba9e2730df4c002a13132a4ca5260b8be48c567df3fa6"
         },
         "3x": {
           "file": "card/worm-EUK-coated@3x.webp",
           "px": 360,
           "bytes": 10096,
-          "sha256": "5d9e37725f895592643d3eeb5f1ab6519671ec3d14248ef4eff56842e5c519e7"
+          "sha256": "7cdb695b75aaeef8614e0eeadbe6f7f436b6b6eb56dc58f950578015f263cd26"
         }
       }
     },
@@ -2485,7 +2827,7 @@
       },
       "source": {
         "file": "renders/table/board.webp",
-        "sha256": "e0d8e03c6e3e380d20fcb26d612fca5c3c4bbc3899f53f7e22976e40b7d5693e"
+        "sha256": "d06cda6c84c5d403c67f639735664322e574af84267f0adfd641573beae48743"
       },
       "files": {
         "1x": {
@@ -2498,19 +2840,66 @@
           "file": "table/board@2x.webp",
           "px": 800,
           "bytes": 51684,
-          "sha256": "f08ed6e92682d3a673c7ec75f9f50742ee6c7755dd97129c4b4278821e51ed84"
+          "sha256": "1639615553a50cf2987c482195fc0adde6d6ef862e7797c7b235597fbccfeee4"
         },
         "3x": {
           "file": "table/board@3x.webp",
           "px": 1200,
-          "bytes": 86000,
-          "sha256": "75249d8684c14844de13fadfe1c7064bef5eb6902c7b0278c88920b2dd179b66"
+          "bytes": 86078,
+          "sha256": "08f9384355b27a253e223588744a762002c2158b938bc34c42cf07094f54b892"
         },
         "5x": {
           "file": "table/board@5x.webp",
           "px": 2000,
-          "bytes": 166224,
-          "sha256": "2d9b2293e62e380100b7798c27b1c6a4981294796c3c090707aab693289baed0"
+          "bytes": 166312,
+          "sha256": "c4a229258e01a270878c86e440bafaa0727f23e4aac0c457d415fd2d0d868d9a"
+        }
+      }
+    },
+    "table/board-full": {
+      "view": "table",
+      "kind": "board",
+      "displayPx": 400,
+      "measured": {
+        "body": "#1a4449",
+        "share": 0.72,
+        "edge": 0,
+        "against": {
+          "routes on the board": 4.48,
+          "branches on the board": 5.21,
+          "steps on the board": 7.35,
+          "lymph nodes on the board": 6.79,
+          "bloodstream's rim on the board": 3.47
+        }
+      },
+      "source": {
+        "file": "renders/table/board-full.webp",
+        "sha256": "5a8ae0ae6f7f4a6bdb22c43369d3a502254833e7dd4f05fac3119718c39fd302"
+      },
+      "files": {
+        "1x": {
+          "file": "table/board-full@1x.webp",
+          "px": 400,
+          "bytes": 29910,
+          "sha256": "ee81e520ed4e1f1501d828bbfc183ae5a87318c2c05ccc7c8f435c60506e2645"
+        },
+        "2x": {
+          "file": "table/board-full@2x.webp",
+          "px": 800,
+          "bytes": 69838,
+          "sha256": "1f54591124f65ca5b392565417d9948fa551e517ae38bd2dfdfe428e8999afe0"
+        },
+        "3x": {
+          "file": "table/board-full@3x.webp",
+          "px": 1200,
+          "bytes": 115300,
+          "sha256": "79edd3dccb7e8822448d65e3f1df863c0900ae27f2a79d02f8fd46210aca0136"
+        },
+        "5x": {
+          "file": "table/board-full@5x.webp",
+          "px": 2000,
+          "bytes": 214502,
+          "sha256": "7ee84bf4b7a6c2a36afc63bece3589e334823c1f0a2eedc01554916ef940dec6"
         }
       }
     }
