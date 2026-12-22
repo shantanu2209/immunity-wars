@@ -238,5 +238,8 @@
   "spread.spreadFromTheToThe": "<b>{disease}</b> انتشر من {name} إلى <b>{name2}</b>.",
   "construct.theDamagedAlsoHurtTheIntegrity": "أصابت {name} المتضررة <b>{name2}</b> أيضًا: السلامة {hp}/{max}.",
   "actions.theSoreMouthLetsOneMore": "الفم المتقرح يسمح بدخول عدوى أخرى.",
-  "actions.theSoreThroatLetsOneMore": "الحلق الملتهب يسمح بدخول عدوى أخرى."
+  "actions.theSoreThroatLetsOneMore": "الحلق الملتهب يسمح بدخول عدوى أخرى.",
+  "actions.anUnknownInfectionEnteredNobodyYet": "دخلت عدوى مجهولة. لا أحد يعرف بعد ما هي.",
+  "actions.theInfectionHasBeenIdentified": "تم التعرّف على العدوى: <b>{dz}</b>.",
+  "actions.noLongerArrivesTheChainOf": "لم يعد <b>{dz}</b> يصل: انقطعت سلسلة العدوى."
 }

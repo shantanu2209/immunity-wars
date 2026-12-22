@@ -37,8 +37,14 @@ describe('every scenario is a game the engine makes', () => {
       if (first) {
         expect(await session.sendAction({ action: 'draw' })).toMatchObject({ ok: true });
         const after = invaders(session.getView().game).map((x) => x.disease);
-        for (const dz of first)
-          expect(after, `"${s.id}": turn 1 did not bring ${dz}`).toContain(dz);
+        // An outbreak's infections arrive unknown, so the screens are not told their name.
+        if (s.outbreak)
+          expect(after.length, `"${s.id}": turn 1 brought nothing`).toBe(
+            begin.length + first.length,
+          );
+        else
+          for (const dz of first)
+            expect(after, `"${s.id}": turn 1 did not bring ${dz}`).toContain(dz);
       }
     });
 
@@ -94,5 +100,64 @@ describe('the stars', () => {
   it('a lost game earns no win, and may still earn whole organs', () => {
     const view = { won: false, lost: 'organs', turn: 6, organs: { a: organ(3), b: organ(3) } };
     expect(scenarioStars(s, view)).toEqual({ over: true, met: [false, true, false], earned: 1 });
+  });
+});
+
+describe('the brain-never-hurt star reads what happened during the game', () => {
+  const s: ScenarioDef = {
+    id: 'brain',
+    mode: 'scenario',
+    difficulty: 'training',
+    seed: 1,
+    placed: [],
+    written: [],
+    stars: [{ kind: 'organNeverHurt', organ: 'brain' }],
+  };
+  const whole = { hp: 3, max: 3, failed: false };
+  const view = { won: true, lost: null, turn: 9, organs: { brain: whole } };
+
+  it('a win with the brain never hurt earns it', () => {
+    expect(scenarioStars(s, view, new Set())).toMatchObject({ met: [true], earned: 1 });
+  });
+
+  it('a brain hurt once and recovered by the end does not earn it', () => {
+    expect(scenarioStars(s, view, new Set(['brain']))).toMatchObject({ met: [false], earned: 0 });
+  });
+});
+
+/**
+ * AN OUTBREAK PLAYS AS IT HAPPENED (docs/LOOK_PLAN.md section 86, queue Q48).
+ * Nipah, Kerala 2018: it arrives unknown, is named on turn 3, and arrives no more from turn 6.
+ */
+describe('an outbreak scenario', () => {
+  const nipah = SCENARIOS.find((x) => x.id === 'nipahKerala2018');
+  type Seen = { readonly disease: string; readonly unknown?: boolean; readonly unseen?: boolean };
+  const all = (v: Readonly<Record<string, unknown>>): Seen[] => v['invaders'] as Seen[];
+
+  it('Nipah in Kerala, 2018, is in the file, offered, and has its sources', () => {
+    expect(nipah?.outbreak, 'NIPAH 2018 IS NOT AN OUTBREAK').toBeDefined();
+    expect(nipah?.offered).toBe(true);
+    expect(nipah?.sources?.length).toBeGreaterThan(0);
+  });
+
+  it('it arrives unknown, is named on turn 3, and stops arriving from turn 6', async () => {
+    if (!nipah) throw new Error('no Nipah');
+    const session = startScenario(nipah);
+    const turn = (): number => session.getView().game['turn'] as number;
+    const log = (): string => JSON.stringify(session.getView().game['log']);
+    expect(await session.sendAction({ action: 'draw' })).toMatchObject({ ok: true });
+    const first = all(session.getView().game);
+    expect(first.length, 'TURN 1 BROUGHT NOTHING').toBeGreaterThan(0);
+    for (const x of first)
+      expect(x.disease, 'AN UNKNOWN INFECTION IS NAMED ON THE SCREENS').not.toBe('Nipah');
+    expect(log()).toContain('An unknown infection entered');
+    while (turn() < 8 && !session.getView().game['lost']) {
+      await session.sendAction({ action: 'beginCommand' } as never);
+      await session.sendAction({ action: 'endCommand' } as never);
+      if (session.getView().game['lost']) break;
+      await session.sendAction({ action: 'draw' } as never);
+      if (turn() === 3) expect(log(), 'TURN 3 DID NOT NAME IT').toContain('has been identified');
+    }
+    expect(log()).toContain('no longer arrives');
   });
 });

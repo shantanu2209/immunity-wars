@@ -238,5 +238,8 @@
   "spread.spreadFromTheToThe": "<b>{disease}</b> se extendió de {name} a <b>{name2}</b>.",
   "construct.theDamagedAlsoHurtTheIntegrity": "Los {name} dañados también hirieron los <b>{name2}</b>: integridad {hp}/{max}.",
   "actions.theSoreMouthLetsOneMore": "La boca dolorida deja entrar una infección más.",
-  "actions.theSoreThroatLetsOneMore": "La garganta dolorida deja entrar una infección más."
+  "actions.theSoreThroatLetsOneMore": "La garganta dolorida deja entrar una infección más.",
+  "actions.anUnknownInfectionEnteredNobodyYet": "Ha entrado una infección desconocida. Nadie sabe todavía qué es.",
+  "actions.theInfectionHasBeenIdentified": "Se ha identificado la infección: <b>{dz}</b>.",
+  "actions.noLongerArrivesTheChainOf": "<b>{dz}</b> ya no llega: se ha cortado la cadena de contagio."
 }

@@ -77,7 +77,7 @@ import {
 import { branchLen, lymphPartners } from './primitives.js';
 import { pushUndo, undo, viewState } from './view.js';
 import { resolveSpread } from './spread.js';
-import type { AbPoolKey, Action, ActionResult, GameState } from './state.js';
+import type { AbPoolKey, Action, ActionResult, GameState, Outbreak } from './state.js';
 import type { Card } from './types.js';
 import type { CellKey, OrganKey, RouteKey } from './types.js';
 
@@ -104,7 +104,7 @@ export function applyAction(g: GameState, a: Action): ActionResult {
   const result = act(g, a);
   // UP CLOSE, YOUR CELLS CAN SEE IT (queue Q28): after anything is done, an infection that arrived
   // unseen is seen once one of your cells stands where it is. Only a game with the Eyes has one.
-  if (g.organs.eyes) revealBySight(g);
+  if (g.organs.eyes || g.outbreak) revealBySight(g);
   return result;
 }
 
@@ -118,6 +118,7 @@ function revealBySight(g: GameState): void {
     const near = Object.values(g.cells).some((c) => c.alive && samePlace(iv, c));
     if (!near) return;
     delete iv.unseen;
+    delete iv.unknown;
     g.seen[iv.disease] = true;
     pushLog(g, `Up close, your cells can see it: <b>${iv.disease}</b>.`, 'good');
   });
@@ -953,6 +954,8 @@ function actionDraw(g: GameState, a: Action): ActionResult {
   }
 
   g.drawnList = [];
+  // AN OUTBREAK'S EVENTS (queue Q48) fall as the turn's draw begins.
+  if (g.outbreak) outbreakEvents(g, g.outbreak);
 
   // The novel pathogen breaks in on its scheduled turn, on top of the normal spawns.
   if (g.flags.tierB && g.novelTurn === g.turn && !g.novelSeen) {
@@ -974,10 +977,20 @@ function actionDraw(g: GameState, a: Action): ActionResult {
 
   for (let k = 0; k < nSpawn; k += 1) {
     let c: Card | null | undefined;
-    const known = written ? [] : Object.keys(g.seen);
+    // AN OUTBREAK (queue Q48): on a turn not written, a slot is one of its diseases, by its chance
+    // for the turn; else an ordinary draw, by the background chance; else quiet. One roll a slot.
+    const pick = g.outbreak && !written ? outbreakSlot(g, g.outbreak) : 'ordinary';
+    if (pick === null) continue;
+    if (pick !== 'ordinary') c = pick;
+    const known = written || pick !== 'ordinary' ? [] : Object.keys(g.seen);
     if (g.turn <= g.maxTurn && known.length && Math.random() < REINFECT_PC) {
-      // A card that comes only from the mother (queue Q30) never comes back.
-      const pool = known.filter((dz) => dz !== 'Pathogen X' && !MOTHER.cards[dz]?.only);
+      // A card that comes only from the mother (queue Q30) never comes back, nor an outbreak's.
+      const pool = known.filter(
+        (dz) =>
+          dz !== 'Pathogen X' &&
+          !MOTHER.cards[dz]?.only &&
+          !g.outbreak?.arrivals.some((a) => a.dz === dz),
+      );
       if (pool.length) {
         const dz = pool[Math.floor(Math.random() * pool.length)];
         c = cardNamed(dz ?? '') || null;
@@ -989,7 +1002,7 @@ function actionDraw(g: GameState, a: Action): ActionResult {
       c = g.deck.pop() as unknown as Card | undefined;
       if (c) g.discard.push(c as never);
     }
-    if (!written) c = respectWormCap(g, c ?? undefined); // at most 1 worm a turn, 2 a game
+    if (!written && pick === 'ordinary') c = respectWormCap(g, c ?? undefined); // at most 1 worm a turn, 2 a game
     if (!c) continue; // capped and nothing else to send: a quiet slot
 
     // FROM MOTHER TO BABY (queue Q30): on the mother's written turns, her cards come her way.
@@ -1000,9 +1013,21 @@ function actionDraw(g: GameState, a: Action): ActionResult {
     // DAMAGED EYES (queue Q28, Shantanu, 18 December 2026): a new infection arrives unseen, face
     // down, unless the body's memory knows it, which needs no eyes.
     if (eyesDamaged(g) && !(memoryHit(g, c.dz) && c.type !== 'venom')) iv.unseen = true;
+    // AN OUTBREAK NOBODY HAS NAMED YET (queue Q48): until its disease is identified, it arrives as
+    // an unknown infection, and a cell that stands with it names it, as with damaged eyes.
+    const unknown =
+      g.outbreak !== undefined &&
+      outbreakUnnamed(g, g.outbreak, c.dz) &&
+      !(memoryHit(g, c.dz) && c.type !== 'venom');
+    if (unknown) {
+      iv.unseen = true;
+      iv.unknown = true;
+    }
     g.invaders.push(iv);
     g.everInfected = true;
-    const shown = iv.unseen ? ({ ...c, unseen: true } as Card) : c;
+    const shown = iv.unseen
+      ? ({ ...c, unseen: true, ...(unknown ? { unknown: true } : {}) } as Card)
+      : c;
     if (k === 0) g.drawn = shown;
     g.drawnList?.push(shown);
     // Met, but not identified (queue Q28): an unseen germ is in the body, so it may come back, but
@@ -1015,7 +1040,8 @@ function actionDraw(g: GameState, a: Action): ActionResult {
     // The entry line, one literal per sentence (queue Q8). Nothing between here and the draw
     // changes the card's name, its route or the invader's organ, so it reads what it always read.
     // The body's own flora (queue Q27) came through no door, and its line says so.
-    if (iv.unseen)
+    if (unknown) pushLog(g, `An unknown infection entered. Nobody yet knows what it is.`, 'big');
+    else if (iv.unseen)
       pushLog(
         g,
         `An unseen infection entered. With your eyes damaged, you cannot see what it is.`,
@@ -1074,6 +1100,48 @@ function actionDraw(g: GameState, a: Action): ActionResult {
   // Every slot may have been skipped by the worm cap — the turn must still be playable.
   if (!g.drawn) g.drawn = { dz: '(no new infection)', __sentinel: true };
   return ok();
+}
+
+/** Whether an outbreak's disease is yet to be identified, by a cell or on a later turn (Q48). */
+function outbreakUnnamed(g: GameState, o: Outbreak, dz: string): boolean {
+  // Once a cell has named it, it is known: what arrives after is named too.
+  if (g.seen[dz] === true) return false;
+  return o.events.some((e) => e.kind === 'reveal' && e.dz === dz && e.turn > g.turn);
+}
+
+/**
+ * One slot of an outbreak's turn (queue Q48): one of its diseases, by its chance this turn, unless
+ * it has been stopped; else `'ordinary'`, by the background chance; else `null`, a quiet slot.
+ */
+function outbreakSlot(g: GameState, o: Outbreak): Card | 'ordinary' | null {
+  const r = Math.random();
+  let at = 0;
+  for (const a of o.arrivals) {
+    const stopped = o.events.some((e) => e.kind === 'stop' && e.dz === a.dz && e.turn <= g.turn);
+    if (stopped) continue;
+    at += a.chance[g.turn - 1] ?? 0;
+    if (r < at) return cardNamed(a.dz) ?? null;
+  }
+  return r < at + (1 - at) * o.background ? 'ordinary' : null;
+}
+
+/** An outbreak's events for this turn (queue Q48): a disease named, or stopped. */
+function outbreakEvents(g: GameState, o: Outbreak): void {
+  for (const e of o.events) {
+    if (e.turn !== g.turn) continue;
+    if (e.kind === 'reveal') {
+      g.invaders.forEach((iv) => {
+        if (iv.unseen && iv.disease === e.dz) {
+          delete iv.unseen;
+          delete iv.unknown;
+        }
+      });
+      g.seen[e.dz] = true;
+      pushLog(g, `The infection has been identified: <b>${e.dz}</b>.`, 'good');
+    } else {
+      pushLog(g, `<b>${e.dz}</b> no longer arrives: the chain of infection has been cut.`, 'good');
+    }
+  }
 }
 
 /** The Eyes lose 1 to their own inflammation (queue Q28, immune privilege). */

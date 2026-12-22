@@ -238,5 +238,8 @@
   "spread.spreadFromTheToThe": "<b>{disease}</b> {name} ನಿಂದ <b>{name2}</b> ಗೆ ಹರಡಿತು.",
   "construct.theDamagedAlsoHurtTheIntegrity": "ಹಾನಿಗೊಳಗಾದ {name} <b>{name2}</b>ಗೂ ಪೆಟ್ಟು ನೀಡಿತು: ಸಮಗ್ರತೆ {hp}/{max}.",
   "actions.theSoreMouthLetsOneMore": "ನೋವಿನ ಬಾಯಿ ಇನ್ನೊಂದು ಸೋಂಕನ್ನು ಒಳಗೆ ಬಿಡುತ್ತದೆ.",
-  "actions.theSoreThroatLetsOneMore": "ನೋವಿನ ಗಂಟಲು ಇನ್ನೊಂದು ಸೋಂಕನ್ನು ಒಳಗೆ ಬಿಡುತ್ತದೆ."
+  "actions.theSoreThroatLetsOneMore": "ನೋವಿನ ಗಂಟಲು ಇನ್ನೊಂದು ಸೋಂಕನ್ನು ಒಳಗೆ ಬಿಡುತ್ತದೆ.",
+  "actions.anUnknownInfectionEnteredNobodyYet": "ಒಂದು ಅಪರಿಚಿತ ಸೋಂಕು ಒಳಬಂತು. ಅದು ಏನೆಂದು ಇನ್ನೂ ಯಾರಿಗೂ ತಿಳಿದಿಲ್ಲ.",
+  "actions.theInfectionHasBeenIdentified": "ಸೋಂಕನ್ನು ಗುರುತಿಸಲಾಗಿದೆ: <b>{dz}</b>.",
+  "actions.noLongerArrivesTheChainOf": "<b>{dz}</b> ಇನ್ನು ಬರುವುದಿಲ್ಲ: ಸೋಂಕಿನ ಸರಪಳಿ ಮುರಿದಿದೆ."
 }

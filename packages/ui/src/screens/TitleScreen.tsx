@@ -67,6 +67,7 @@ export function TitleScreen({
   learnFirst = false,
   onTogether,
   onClass = null,
+  onOutbreaks = null,
   rejoin = null,
   onRejoin = () => undefined,
   onSettings,
@@ -92,6 +93,8 @@ export function TitleScreen({
   onTogether: () => void;
   /** THE SCHOOL PILOT (15 December 2026): its class screen, on the test builds only; null elsewhere. */
   onClass?: (() => void) | null;
+  /** REAL OUTBREAKS (section 86): the scenarios, on UAT only for now; null elsewhere. */
+  onOutbreaks?: (() => void) | null;
   /**
    * THE ROOM THIS DEVICE WAS IN (P3.7 piece C, ruling (a)), offered so a player whose phone closed
    * the app can go back to it, by choice (ruling 4). Null when there is none.
@@ -235,6 +238,12 @@ export function TitleScreen({
           <KitButton onPress={onClass} data-title="class" style={STACK}>
             <ScreenIcon kind="together" />
             {t('title.class')}
+          </KitButton>
+        ) : null}
+        {onOutbreaks ? (
+          <KitButton onPress={onOutbreaks} data-title="outbreaks" style={STACK}>
+            <ScreenIcon kind="learn" />
+            {t('title.outbreaks')}
           </KitButton>
         ) : null}
         <KitButton onPress={onHelp} data-title="help" style={STACK}>

@@ -238,5 +238,8 @@
   "spread.spreadFromTheToThe": "<b>{disease}</b>が{name}から<b>{name2}</b>に広がった。",
   "construct.theDamagedAlsoHurtTheIntegrity": "傷ついた{name}は<b>{name2}</b>も傷つけた：健全度 {hp}/{max}。",
   "actions.theSoreMouthLetsOneMore": "痛む口から、感染がもう一つ入りこみます。",
-  "actions.theSoreThroatLetsOneMore": "痛むのどから、感染がもう一つ入りこみます。"
+  "actions.theSoreThroatLetsOneMore": "痛むのどから、感染がもう一つ入りこみます。",
+  "actions.anUnknownInfectionEnteredNobodyYet": "未知の感染が入ってきた。それが何なのか、まだ誰も知らない。",
+  "actions.theInfectionHasBeenIdentified": "感染の正体がわかった：<b>{dz}</b>。",
+  "actions.noLongerArrivesTheChainOf": "<b>{dz}</b>はもう来ない：感染の連鎖が断ち切られた。"
 }

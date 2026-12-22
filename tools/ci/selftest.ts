@@ -2007,6 +2007,55 @@ const CONTROLS: readonly Control[] = [
     expect: "A WEAKENED BODY'S CONDITIONS ARE NOT IN THE TOP BAR",
   },
   {
+    id: 'queue-q48-outbreak-arrives-unknown-until-named',
+    why: 'Queue Q48 (docs/LOOK_PLAN.md section 86): an outbreak’s disease arrives as an unknown infection until the turn it is identified. With the port naming it at once, the queue’s test must FAIL saying turn 1 was not an unknown infection.',
+    file: 'packages/engine/src/actions.ts',
+    mutate: (t) =>
+      t.replace(
+        "  if (g.seen[dz] === true) return false;\n  return o.events.some((e) => e.kind === 'reveal'",
+        "  if (g.seen[dz] !== true) return false;\n  return o.events.some((e) => e.kind === 'reveal'",
+      ),
+    gate: 'pnpm --filter @immunity-wars/equivalence exec vitest run src/queue-rules.test.ts',
+    expect: 'TURN 1 WAS NOT AN UNKNOWN INFECTION',
+  },
+  {
+    id: 'queue-q48-stopped-disease-arrives-no-more',
+    why: 'Queue Q48: once the chain of infection is cut, the outbreak’s disease arrives no more. With the port ignoring the stop, the queue’s test must FAIL saying Nipah arrived after it was stopped.',
+    file: 'packages/engine/src/actions.ts',
+    mutate: (t) => t.replace('    if (stopped) continue;', '    if (stopped && false) continue;'),
+    gate: 'pnpm --filter @immunity-wars/equivalence exec vitest run src/queue-rules.test.ts',
+    expect: 'NIPAH ARRIVED AFTER IT WAS STOPPED',
+  },
+  {
+    id: 'outbreak-only-on-uat',
+    why: 'Section 86: the real outbreaks are offered on UAT alone. With them offered to every build, the test must FAIL saying an outbreak is offered outside UAT.',
+    file: 'packages/app/src/uatModes.ts',
+    mutate: (t) =>
+      t.replace(
+        'return uat ? SCENARIOS.filter((s) => s.offered === true) : [];',
+        'return SCENARIOS.filter((s) => s.offered === true || uat);',
+      ),
+    gate: 'pnpm --filter @immunity-wars/app exec vitest run src/uatModes.test.ts',
+    expect: 'AN OUTBREAK IS OFFERED OUTSIDE UAT',
+  },
+  {
+    id: 'outbreak-result-gives-its-sources',
+    why: 'Section 86: the result of an outbreak says what really happened and where its figures come from. With that card taken off, the test must FAIL saying the result does not say what happened.',
+    file: 'packages/ui/src/screens/ResultScreen.tsx',
+    mutate: (t) => t.replace('<div data-result-debrief="" ', '<div data-result-after="" '),
+    gate: 'pnpm --filter @immunity-wars/ui exec vitest run src/screens/OutbreaksScreen.test.ts',
+    expect: 'THE RESULT OF AN OUTBREAK DOES NOT SAY WHAT HAPPENED',
+  },
+  {
+    id: 'scenario-says-an-unknown-arrival',
+    why: 'Section 86: a card an outbreak brings unknown says that nobody yet knows what it is. With the line taken off, the card’s test must FAIL saying an unknown outbreak card does not say so.',
+    file: 'packages/ui/src/play/Arrivals.tsx',
+    mutate: (t) =>
+      t.replace("{...(arrival.unknown === true ? { 'data-arrival-unknown': '' } : {})}", ''),
+    gate: 'pnpm --filter @immunity-wars/ui exec vitest run src/play/Arrivals.test.ts',
+    expect: 'AN UNKNOWN OUTBREAK CARD DOES NOT SAY SO',
+  },
+  {
     id: 'new-card-says-the-mother',
     why: 'Section 83: a newborn’s infection from its mother says so on its card. With the line taken off, the card’s test must FAIL saying a card from the mother does not say so.',
     file: 'packages/ui/src/play/Arrivals.tsx',
@@ -2578,7 +2627,11 @@ const CONTROLS: readonly Control[] = [
     id: 'result-says-what-changes-after-easy',
     why: 'Stage L6, ruled 2 October 2026: the guided game ends as a game on Easy, and the result of a game on Easy is where its player is told that Normal and Hard differ. With the card shown after a game on Hard and not on Easy, the result’s test must FAIL saying the result of a game on Easy does not say what changes.',
     file: 'packages/ui/src/screens/ResultScreen.tsx',
-    mutate: (t) => t.replace("{difficulty === 'training' ? (", "{difficulty === 'hard' ? ("),
+    mutate: (t) =>
+      t.replace(
+        "{difficulty === 'training' && scenario === null ? (",
+        "{difficulty === 'hard' && scenario === null ? (",
+      ),
     gate: 'pnpm --filter @immunity-wars/ui exec vitest run src/screens/ResultScreen.test.ts',
     expect: 'THE RESULT OF A GAME ON EASY DOES NOT SAY WHAT CHANGES',
   },

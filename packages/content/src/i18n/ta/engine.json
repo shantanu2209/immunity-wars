@@ -238,5 +238,8 @@
   "spread.spreadFromTheToThe": "<b>{disease}</b> {name} இலிருந்து <b>{name2}</b> க்குப் பரவியது.",
   "construct.theDamagedAlsoHurtTheIntegrity": "சேதமடைந்த {name} <b>{name2}</b>யையும் பாதித்தது: நலம் {hp}/{max}.",
   "actions.theSoreMouthLetsOneMore": "புண்ணான வாய் இன்னொரு தொற்றை உள்ளே விடுகிறது.",
-  "actions.theSoreThroatLetsOneMore": "புண்ணான தொண்டை இன்னொரு தொற்றை உள்ளே விடுகிறது."
+  "actions.theSoreThroatLetsOneMore": "புண்ணான தொண்டை இன்னொரு தொற்றை உள்ளே விடுகிறது.",
+  "actions.anUnknownInfectionEnteredNobodyYet": "ஒரு அறியப்படாத தொற்று நுழைந்தது. அது என்ன என்று இன்னும் யாருக்கும் தெரியாது.",
+  "actions.theInfectionHasBeenIdentified": "தொற்று அடையாளம் காணப்பட்டது: <b>{dz}</b>.",
+  "actions.noLongerArrivesTheChainOf": "<b>{dz}</b> இனி வருவதில்லை: தொற்றுச் சங்கிலி அறுந்தது."
 }

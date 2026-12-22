@@ -238,5 +238,8 @@
   "spread.spreadFromTheToThe": "<b>{disease}</b> {name} मधून <b>{name2}</b> मध्ये पसरला.",
   "construct.theDamagedAlsoHurtTheIntegrity": "खराब झालेल्या {name} ने <b>{name2}</b> लाही इजा केली: आरोग्य {hp}/{max}.",
   "actions.theSoreMouthLetsOneMore": "दुखरे तोंड आणखी एक संसर्ग आत येऊ देते.",
-  "actions.theSoreThroatLetsOneMore": "दुखरा घसा आणखी एक संसर्ग आत येऊ देतो."
+  "actions.theSoreThroatLetsOneMore": "दुखरा घसा आणखी एक संसर्ग आत येऊ देतो.",
+  "actions.anUnknownInfectionEnteredNobodyYet": "एक अनोळखी संसर्ग आला. तो काय आहे हे अजून कोणालाच माहीत नाही.",
+  "actions.theInfectionHasBeenIdentified": "संसर्गाची ओळख पटली: <b>{dz}</b>.",
+  "actions.noLongerArrivesTheChainOf": "<b>{dz}</b> आता येत नाही: संसर्गाची साखळी तुटली आहे."
 }

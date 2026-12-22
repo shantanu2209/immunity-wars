@@ -238,5 +238,8 @@
   "spread.spreadFromTheToThe": "<b>{disease}</b> {name} ਤੋਂ <b>{name2}</b> ਤੱਕ ਫੈਲ ਗਿਆ।",
   "construct.theDamagedAlsoHurtTheIntegrity": "ਨੁਕਸਾਨੀਆਂ {name} ਨੇ <b>{name2}</b> ਨੂੰ ਵੀ ਸੱਟ ਮਾਰੀ: ਸਿਹਤ {hp}/{max}।",
   "actions.theSoreMouthLetsOneMore": "ਦੁਖਦਾ ਮੂੰਹ ਇੱਕ ਹੋਰ ਲਾਗ ਨੂੰ ਅੰਦਰ ਆਉਣ ਦਿੰਦਾ ਹੈ।",
-  "actions.theSoreThroatLetsOneMore": "ਦੁਖਦਾ ਗਲਾ ਇੱਕ ਹੋਰ ਲਾਗ ਨੂੰ ਅੰਦਰ ਆਉਣ ਦਿੰਦਾ ਹੈ।"
+  "actions.theSoreThroatLetsOneMore": "ਦੁਖਦਾ ਗਲਾ ਇੱਕ ਹੋਰ ਲਾਗ ਨੂੰ ਅੰਦਰ ਆਉਣ ਦਿੰਦਾ ਹੈ।",
+  "actions.anUnknownInfectionEnteredNobodyYet": "ਇੱਕ ਅਣਜਾਣ ਲਾਗ ਦਾਖ਼ਲ ਹੋਈ। ਇਹ ਕੀ ਹੈ, ਹਾਲੇ ਕੋਈ ਨਹੀਂ ਜਾਣਦਾ।",
+  "actions.theInfectionHasBeenIdentified": "ਲਾਗ ਦੀ ਪਛਾਣ ਹੋ ਗਈ: <b>{dz}</b>।",
+  "actions.noLongerArrivesTheChainOf": "<b>{dz}</b> ਹੁਣ ਨਹੀਂ ਆਉਂਦਾ: ਲਾਗ ਦੀ ਕੜੀ ਟੁੱਟ ਗਈ ਹੈ।"
 }

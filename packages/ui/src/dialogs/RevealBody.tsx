@@ -21,6 +21,8 @@ export interface RevealArrival {
   novel: boolean;
   /** It arrived while the Eyes were damaged: the session hands it out unnamed (queue Q28). */
   unseen?: boolean;
+  /** Unseen because nobody yet knows what it is, in an outbreak (queue Q48), not for the Eyes. */
+  unknown?: boolean;
   /** A newborn's infection from its mother (queue Q30): across the placenta, or during birth. */
   mother?: 'placenta' | 'birth' | null;
   /** The body's own flora out of place (queue Q27): the organ it lived in. It came by no door. */

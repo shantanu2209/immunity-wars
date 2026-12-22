@@ -86,6 +86,12 @@ export interface Invader {
    * cells stands where it is. The screens hide its name while this is set.
    */
   unseen?: true;
+  /**
+   * Arrived in an outbreak before anyone had named it (queue Q48): unseen for the same reason as
+   * any, but because nobody yet knows what it is, not because the Eyes are damaged. Goes with
+   * `unseen`.
+   */
+  unknown?: true;
   wormClock?: number;
   /** Kala-azar living inside a resident macrophage. */
   inMac?: boolean;
@@ -243,6 +249,16 @@ export interface UndoSnapshot {
   apBudget?: Record<string, number>;
 }
 
+/** An outbreak a scenario plays (queue Q48). */
+export interface Outbreak {
+  /** Each disease of the outbreak, and its chance of filling a slot on turn 1, turn 2, and so on. */
+  arrivals: { dz: string; chance: number[] }[];
+  /** The chance that a slot no outbreak disease fills is an ordinary draw; otherwise it is quiet. */
+  background: number;
+  /** On its turn, as the draw begins: the disease is named (`reveal`), or arrives no more (`stop`). */
+  events: { turn: number; kind: 'reveal' | 'stop'; dz: string }[];
+}
+
 export interface GameState {
   phase: Phase;
   turn: number;
@@ -285,6 +301,12 @@ export interface GameState {
   newborn?: true;
   /** Queue Q30: how many of the game's first turns are written with the mother's cards. */
   mother?: number;
+  /**
+   * AN OUTBREAK (queue Q48, for scenarios; docs/DEVIATIONS.md #48): only in a game handed one. How
+   * likely each of its diseases is to arrive on each turn, how likely a slot is an ordinary draw,
+   * and what happens on set turns: the disease is identified, or it no longer arrives.
+   */
+  outbreak?: Outbreak;
   /**
    * THE WEAKENED BODY (queue Q31): the long-term conditions the body started with, by their keys in
    * the content's CONDITIONS. Only in a game whose pool brings the mechanic weakened.

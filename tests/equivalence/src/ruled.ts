@@ -21,7 +21,7 @@
  * publishes and the rig pins byte for byte.
  */
 export interface RuledChange {
-  /** The queue's number for it, `Q1` to `Q47`. */
+  /** The queue's number for it, `Q1` to `Q48`. */
   readonly queue: string;
   /** What the edit does, in words, for a report that names it. */
   readonly name: string;
@@ -1827,5 +1827,67 @@ export const RULED: readonly RuledChange[] = [
     find: 'else pushLog(g,`The inflamed tract lets one more infection in.`,"bad");',
     replace:
       'else if(damaged(g,"tract")) pushLog(g,`The inflamed tract lets one more infection in.`,"bad"); else if(damaged(g,"mouth")) pushLog(g,`The sore mouth lets one more infection in.`,"bad"); else pushLog(g,`The sore throat lets one more infection in.`,"bad");',
+  },
+  // Q48, AN OUTBREAK (for scenarios; docs/LOOK_PLAN.md §86; docs/DEVIATIONS.md #48): a game may be
+  // handed an outbreak: its diseases' chances turn by turn, the chance of an ordinary draw, the
+  // turns its disease is named or stops arriving, and its last turn. Every other game is untouched.
+  {
+    queue: 'Q48',
+    name: 'a game may be handed an outbreak, which has no crises and no Pathogen X',
+    find: '  if(g.flags.crisisEvents){ scheduleEvents(g); fireTurnStart(g); }\n',
+    replace:
+      '  if(cfg.outbreak){ const o=cfg.outbreak, dzs=o.arrivals.map(a=>a.dz), ok=n=>Number.isFinite(n)&&n>=0&&n<=1;\n    for(const a of o.arrivals){ const c=cardNamed(a.dz); if(!c||c.novel) throw new Error(\'newGame: no card can break out as "\'+a.dz+\'"\'); if(!a.chance.every(ok)) throw new Error(\'newGame: "\'+a.dz+\'" has a chance that is none\'); }\n    if(new Set(dzs).size!==dzs.length) throw new Error("newGame: an outbreak names a disease twice");\n    if(!ok(o.background)) throw new Error("newGame: the background chance is none");\n    const T=Math.max(0,...o.arrivals.map(a=>a.chance.length)); for(let t=0;t<T;t++){ let sum=0; for(const a of o.arrivals) sum+=(a.chance[t]||0); if(sum>1+1e-9) throw new Error("newGame: the chances on turn "+(t+1)+" add up past 1"); }\n    for(const e of o.events){ if(!dzs.includes(e.dz)) throw new Error(\'newGame: no outbreak disease is named "\'+e.dz+\'"\'); if(!Number.isInteger(e.turn)||e.turn<1) throw new Error("newGame: an outbreak event falls on no turn"); }\n    if(o.lastTurn!==undefined){ if(!Number.isInteger(o.lastTurn)||o.lastTurn<1) throw new Error("newGame: an outbreak ends on no turn"); g.maxTurn=o.lastTurn; }\n    g.deck=g.deck.filter(c=>!dzs.includes(c.dz));\n    g.outbreak={arrivals:o.arrivals.map(a=>({dz:a.dz,chance:a.chance.slice()})),background:o.background,events:o.events.map(e=>({turn:e.turn,kind:e.kind,dz:e.dz}))}; }\n  if(g.flags.crisisEvents && !g.outbreak){ scheduleEvents(g); fireTurnStart(g); }\n',
+  },
+  {
+    queue: 'Q48',
+    name: 'no Pathogen X in an outbreak',
+    find: '  if(g.flags.tierB){\n    const chance = diff==="hard"',
+    replace: '  if(g.flags.tierB && !g.outbreak){\n    const chance = diff==="hard"',
+  },
+  {
+    queue: 'Q48',
+    name: 'a cell that stands with an unknown infection names it, in an outbreak as with damaged eyes',
+    find: 'if(g.organs.eyes) revealBySight(g); return result; }',
+    replace: 'if(g.organs.eyes || g.outbreak) revealBySight(g); return result; }',
+  },
+  {
+    queue: 'Q48',
+    name: 'an infection a cell names is no longer unknown either',
+    find: 'if(!near) return; delete iv.unseen; g.seen[iv.disease]=true;',
+    replace: 'if(!near) return; delete iv.unseen; delete iv.unknown; g.seen[iv.disease]=true;',
+  },
+  {
+    queue: 'Q48',
+    name: "an outbreak's events fall as the turn's draw begins",
+    find: '      g.drawnList=[];\n      // the novel pathogen',
+    replace:
+      '      g.drawnList=[];\n      if(g.outbreak) for(const e of g.outbreak.events){ if(e.turn!==g.turn) continue;\n        if(e.kind==="reveal"){ for(const iv of g.invaders) if(iv.unseen && iv.disease===e.dz){ delete iv.unseen; delete iv.unknown; } g.seen[e.dz]=true; pushLog(g,`The infection has been identified: <b>${e.dz}</b>.`,"good"); }\n        else pushLog(g,`<b>${e.dz}</b> no longer arrives: the chain of infection has been cut.`,"good"); }\n      // the novel pathogen',
+  },
+  {
+    queue: 'Q48',
+    name: "a slot of an outbreak's turn: one of its diseases, an ordinary draw, or quiet",
+    find: '        let c;\n        const known=written?[]:Object.keys(g.seen);\n        if(g.turn<=g.maxTurn && known.length && Math.random()<REINFECT_PC){\n          const pool=known.filter(dz=>dz!=="Pathogen X"&&!(MOTHER.cards[dz]&&MOTHER.cards[dz].only));',
+    replace:
+      '        let c;\n        let pick="ordinary";\n        if(g.outbreak && !written){ const r=Math.random(); let at=0; pick=undefined;\n          for(const a of g.outbreak.arrivals){ if(g.outbreak.events.some(e=>e.kind==="stop"&&e.dz===a.dz&&e.turn<=g.turn)) continue; at+=(a.chance[g.turn-1]||0); if(r<at){ pick=cardNamed(a.dz)||null; break; } }\n          if(pick===undefined) pick = r<at+(1-at)*g.outbreak.background ? "ordinary" : null; }\n        if(pick===null) continue;\n        if(pick!=="ordinary") c=pick;\n        const known=(written||pick!=="ordinary")?[]:Object.keys(g.seen);\n        if(g.turn<=g.maxTurn && known.length && Math.random()<REINFECT_PC){\n          const pool=known.filter(dz=>dz!=="Pathogen X"&&!(MOTHER.cards[dz]&&MOTHER.cards[dz].only)&&!(g.outbreak&&g.outbreak.arrivals.some(a=>a.dz===dz)));',
+  },
+  {
+    queue: 'Q48',
+    name: "an outbreak's disease is dealt exactly, with no worm cap",
+    find: '        if(!written) c=respectWormCap(g, c);',
+    replace: '        if(!written && pick==="ordinary") c=respectWormCap(g, c);',
+  },
+  {
+    queue: 'Q48',
+    name: 'an outbreak nobody has named yet arrives as an unknown infection',
+    find: '        if(eyesDamaged(g) && !(memoryHit(g,c.dz) && c.type!=="venom")) iv.unseen=true;\n        const entryMsg = iv.unseen\n',
+    replace:
+      '        if(eyesDamaged(g) && !(memoryHit(g,c.dz) && c.type!=="venom")) iv.unseen=true;\n        const unknown = !!g.outbreak && g.seen[c.dz]!==true && g.outbreak.events.some(e=>e.kind==="reveal"&&e.dz===c.dz&&e.turn>g.turn) && !(memoryHit(g,c.dz) && c.type!=="venom");\n        if(unknown){ iv.unseen=true; iv.unknown=true; }\n        const entryMsg = unknown\n          ? `An unknown infection entered. Nobody yet knows what it is.`\n          : iv.unseen\n',
+  },
+  {
+    queue: 'Q48',
+    name: 'the card drawn for an unknown infection says it is unknown',
+    find: '        const shown=iv.unseen?{...c,unseen:true}:c;',
+    replace:
+      '        const shown=iv.unseen?(unknown?{...c,unseen:true,unknown:true}:{...c,unseen:true}):c;',
   },
 ];

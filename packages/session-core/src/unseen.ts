@@ -34,7 +34,19 @@ function unseenIds(x: unknown, into: Set<string>): Set<string> {
 }
 
 /** What an unseen invader is handed out as: where it is and how hurt, and not what it is. */
-const KEEP = ['id', 'zone', 'lane', 'organ', 'step', 'hp', 'maxhp', 'inNode', 'mother', 'unseen'];
+const KEEP = [
+  'id',
+  'zone',
+  'lane',
+  'organ',
+  'step',
+  'hp',
+  'maxhp',
+  'inNode',
+  'mother',
+  'unseen',
+  'unknown',
+];
 
 function masked(o: Raw): Raw {
   const out: Raw = {};
@@ -84,7 +96,13 @@ function walk(x: unknown, ids: ReadonlySet<string>, names: ReadonlySet<string>):
   if (typeof o['id'] === 'string' && ids.has(o['id']) && 'disease' in o) return masked(o);
   // The card drawn for an unseen arrival carries `unseen` and its disease as `dz`.
   if (o['unseen'] === true && typeof o['dz'] === 'string')
-    return { unseen: true, novel: true, dz: '', type: '' };
+    return {
+      unseen: true,
+      novel: true,
+      dz: '',
+      type: '',
+      ...(o['unknown'] === true ? { unknown: true } : {}),
+    };
   const out: Raw = {};
   for (const [k, v] of Object.entries(o)) out[k] = walk(v, ids, names);
   // A view's `seen` holds a disease met only unseen as `false` (queue Q28). Its name is the key,
