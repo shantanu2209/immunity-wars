@@ -184,6 +184,7 @@ export {
 export * as boardGeometry from './board/geometry';
 export {
   offeredActions,
+  BODY_ONLY_WITH,
   bodyOffers,
   type Offered,
   type BoardOffer,

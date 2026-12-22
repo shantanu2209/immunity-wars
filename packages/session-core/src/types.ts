@@ -100,6 +100,21 @@ export interface PrecomputedQueries {
    * the session no longer reads the marrow itself.
    */
   readonly regen: Readonly<Record<'neutrophil' | 'eosinophil', RegenBreakdown | null>>;
+  /**
+   * THE LYMPH NODES AS PLACES (queue Q26), in a game that has them and absent in every other: per
+   * way in with a node, whether nothing crosses through it (the engine's `nodeClosed`: wrecked,
+   * full, or holding a filarial worm) and what its own macrophage can eat there now (the engine's
+   * `nodeEatable`). The node's health and whether its macrophage has eaten this turn are on the
+   * view's own `nodes`. Read so the board need not re-derive either rule (22 December 2026).
+   */
+  /**
+   * The weakened body's long-term conditions (queue Q31), and any it picked up (Q39), by their keys
+   * in the content's table; only in a game that has them. The top bar names each.
+   */
+  readonly conditions?: readonly string[];
+  readonly nodes?: Readonly<
+    Record<string, { readonly closed: boolean; readonly eatable: readonly unknown[] }>
+  >;
 }
 
 export interface ProductionSummary {

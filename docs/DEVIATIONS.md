@@ -1328,7 +1328,7 @@ elephantiasis. A node is not an organ the body dies without.
 - **`nodeengulf` cannot be undone,** like every kill.
 - **The rules version stays 4.3.0.**
 
-**The oracle.** Made twice, in the port and as fourteen edits to the original in
+**The oracle.** Made twice, in the port and as twelve edits to the original in
 `tests/equivalence/src/ruled.ts`.
 
 **Decided by:** Shantanu, 17 December 2026, rulings N1 to N6 with the truer N3, N4 and N5.
@@ -1437,8 +1437,14 @@ broken gut lining does; what it costs is sight, which the game draws as not seei
 - **No game that is not handed the Eyes:** the corpus hands no game the organ, today's deck carries
   none of the three cards, and Trachoma, Conjunctivitis and Toxoplasmosis go where they went.
 - **An invader in the bloodstream is seen at once,** since your cells start there.
-- **The view still carries an unseen invader's disease.** The screens must hide it, as they hide a
-  hidden pathogen's; they do not draw the Eyes yet, and no mode a player is offered plays them.
+- **The screens are told nothing of an unseen invader's disease** (22 December 2026,
+  [`LOOK_PLAN.md`](LOOK_PLAN.md) §83): the session hands it over as the unknown pathogen.
+- **A disease met only unseen is met but not identified** (22 December 2026, found while hiding it
+  from the screens): the draw records it in `seen` as `false`, so it may come back as a reinfection
+  but cannot be vaccinated against, and a cell that sees it up close records it as `true`. Before,
+  the draw recorded it as identified, and the vaccine list named what the player could not see.
+  Ruled with Q28's *"yes to all"*, as following from the Eyes not seeing; made in the
+  original by two of its twelve edits, with a case in the Q28 tests.
 - **Losing the Eyes loses the game,** as losing any organ does.
 - **Cytomegalovirus retinitis and a newborn's eye infection are left for later:** the first needs the
   weakened body, the second the way in from mother to baby.

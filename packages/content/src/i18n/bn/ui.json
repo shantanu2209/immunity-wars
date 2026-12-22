@@ -841,5 +841,15 @@
   "mode.newborn.name": "নবজাতক",
   "mode.newborn.line": "সদ্য জন্মানো শিশু: আগে আসে মায়ের সংক্রমণ, আর সঙ্গে তার অ্যান্টিবডি।",
   "mode.weakened.name": "দুর্বল শরীর",
-  "mode.weakened.line": "কঠিন, এমন শরীরে যার এক বা দুটি দীর্ঘমেয়াদি রোগ আছে।"
+  "mode.weakened.line": "কঠিন, এমন শরীরে যার এক বা দুটি দীর্ঘমেয়াদি রোগ আছে।",
+  "action.nodeengulf": "লসিকা গ্রন্থির ম্যাক্রোফেজ",
+  "selection.noNodeTarget": "লসিকা গ্রন্থিতে এমন কিছু নেই যা তার ম্যাক্রোফেজ গিলতে পারে",
+  "commandBar.nodeHint": "উজ্জ্বল রোগজীবাণুতে ট্যাপ করুন: লসিকা গ্রন্থির ম্যাক্রোফেজ সেটি বিনামূল্যে গিলে ফেলবে",
+  "inspect.lymphNode": "লসিকা গ্রন্থি, স্বাস্থ্য {max}-এর মধ্যে {hp}, ভেতরে {held}",
+  "inspect.lymphNodeClosed": "বন্ধ: পরিষ্কার না হওয়া পর্যন্ত এখান দিয়ে কিছু পার হয় না",
+  "inspect.lymphNodeAte": "এর ম্যাক্রোফেজ এই পালায় আগেই গিলেছে",
+  "arrivals.unseen": "অদেখা এসেছে: চোখ ক্ষতিগ্রস্ত",
+  "arrivals.fromMotherPlacenta": "মায়ের থেকে, অমরা পেরিয়ে",
+  "arrivals.fromMotherBirth": "মায়ের থেকে, জন্মের সময়",
+  "effects.wholeGame": "পুরো খেলা"
 }

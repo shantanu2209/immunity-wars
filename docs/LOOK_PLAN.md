@@ -5774,3 +5774,38 @@ matches what was there before right from the beginnig. agree with the rest"*.
   Claude and read by no native speaker.
 - **Controls, each fired:** `full-body-is-drawn-on-the-full-board`, `hidden-modes-only-on-uat`.
 - **The engine is untouched,** and the rules stay 4.3.0.
+
+### Built: the lymph nodes on the board
+
+- **Each node is drawn at step 3 of its way in,** where its crossing is: an arc of its health, and a
+  dashed coral ring while it is closed (full, wrecked, or holding a filarial worm).
+- **A tap on a node** lists what has lodged in it and says how worn it is.
+- **The node's own macrophage** is a row of the body, *Swallow at the node*, offered while it has
+  something it may eat and has not eaten this turn; the engine's `nodeengulf`, free. In a game
+  without the nodes the body's rows are as before.
+- **Six sentences** in all twenty catalogues, translated by Claude and read by no native speaker.
+- **Controls, each fired:** `node-swallow-once-a-turn`, `node-row-only-with-the-nodes`.
+
+### Built: hidden invaders, the conditions, and the newborn's card
+
+- **An infection that arrived unseen** (queue Q28) is the unknown pathogen everywhere the screens
+  are given anything: in the view, in the queries and the scoped answers, in each frame of the
+  spread, and in the room's views for a table. Where it stands, its health and whether it is coated
+  are kept; its disease and kind are not. A line of the log that names it says *Unknown pathogen*,
+  rendered in the player's language, unless a seen invader of the same disease is also in the body.
+  `packages/session-core/src/unseen.ts`. A game with nothing unseen is handed back the very object.
+- **Found on the way, and fixed in the engine:** the body counted a disease that arrived unseen as
+  met and identified, so the vaccine list named it, on Normal and Hard where a vaccine can be made.
+  It is now met but not identified, `seen` false: it may come back, but no vaccine can be made
+  against it until a cell has seen it up close ([`DEVIATIONS.md`](DEVIATIONS.md) #28). Only the
+  hidden modes have the Eyes, so no game a player is offered plays differently. The rules stay 4.3.0.
+- **A weakened body's conditions** (queues Q31 and Q39) are a chip each in the top bar, for the
+  whole game; its card says what each does. Acquired ones join as they are acquired.
+- **A newborn's infection from its mother** (queue Q30) says on its card that it came from the
+  mother, across the placenta or during birth; one across the placenta does not say it came by a way
+  in. A card that arrived unseen says the Eyes are damaged.
+- **Four sentences** in all twenty catalogues, translated by Claude and read by no native speaker.
+- **Controls, each fired:** `unseen-infection-is-hidden-from-the-screens`,
+  `unseen-infection-is-not-named-in-the-log`, `conditions-are-in-the-top-bar`,
+  `new-card-says-the-mother`.
+- **Not seen on a phone.** Held by `tests/session/src/hidden-and-body.test.ts` and the card's test.

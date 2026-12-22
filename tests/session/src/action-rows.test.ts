@@ -15,7 +15,13 @@ import { describe, expect, it } from 'vitest';
 
 import type { GameState } from '@immunity-wars/equivalence/types';
 import { LocalSession, MemoryStorage } from '@immunity-wars/session';
-import { ACTION_CATALOGUE, MOVE_LIKE, actionRows, offeredActions } from '@immunity-wars/ui';
+import {
+  ACTION_CATALOGUE,
+  BODY_ONLY_WITH,
+  MOVE_LIKE,
+  actionRows,
+  offeredActions,
+} from '@immunity-wars/ui';
 
 import { SEARCH_SEEDS, clone, commandStates } from './constructed.js';
 
@@ -58,6 +64,9 @@ describe('S25 item 1: the action list', () => {
           const catalogue = ACTION_CATALOGUE[sel.piece] ?? [];
           // 1. Coverage: every catalogue action has at least one row.
           for (const a of catalogue) {
+            // A body's row only some games have (a lymph node's swallow) is held where they have it.
+            const needs = sel.piece === 'body' ? BODY_ONLY_WITH[a] : undefined;
+            if (needs !== undefined && view.game[needs] === undefined) continue;
             if (!rows.some((r) => r.action === a)) problems.push(`${sel.piece}: no row for ${a}`);
           }
           // 2. Every non-movement offer has an available row with the same label.

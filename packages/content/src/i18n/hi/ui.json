@@ -841,5 +841,15 @@
   "mode.newborn.name": "नवजात",
   "mode.newborn.line": "अभी जन्मा बच्चा: पहले माँ के संक्रमण आते हैं, और उनके साथ उसकी एंटीबॉडी भी।",
   "mode.weakened.name": "कमज़ोर शरीर",
-  "mode.weakened.line": "कठिन, एक ऐसे शरीर में जिसे एक या दो लंबी बीमारियाँ हैं।"
+  "mode.weakened.line": "कठिन, एक ऐसे शरीर में जिसे एक या दो लंबी बीमारियाँ हैं।",
+  "action.nodeengulf": "लसीका ग्रंथि मैक्रोफेज",
+  "selection.noNodeTarget": "लसीका ग्रंथि में ऐसा कुछ नहीं जिसे उसका मैक्रोफेज निगल सके",
+  "commandBar.nodeHint": "चमकते रोगाणु पर टैप करें: लसीका ग्रंथि का मैक्रोफेज उसे मुफ़्त में निगल लेगा",
+  "inspect.lymphNode": "लसीका ग्रंथि, सेहत {max} में से {hp}, अंदर {held}",
+  "inspect.lymphNodeClosed": "बंद: साफ़ होने तक यहाँ से कुछ पार नहीं होता",
+  "inspect.lymphNodeAte": "इसका मैक्रोफेज इस बारी पहले ही निगल चुका है",
+  "arrivals.unseen": "अनदेखा आया: आँखें घायल हैं",
+  "arrivals.fromMotherPlacenta": "माँ से, गर्भनाल के रास्ते",
+  "arrivals.fromMotherBirth": "माँ से, जन्म के समय",
+  "effects.wholeGame": "पूरे खेल"
 }

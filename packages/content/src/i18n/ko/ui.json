@@ -841,5 +841,15 @@
   "mode.newborn.name": "신생아",
   "mode.newborn.line": "갓 태어난 아기: 어머니의 감염이 먼저 오고, 어머니의 항체도 함께 옵니다.",
   "mode.weakened.name": "약해진 몸",
-  "mode.weakened.line": "어려움, 한두 가지 장기 질환이 있는 몸에서."
+  "mode.weakened.line": "어려움, 한두 가지 장기 질환이 있는 몸에서.",
+  "action.nodeengulf": "림프절 대식세포",
+  "selection.noNodeTarget": "림프절 안에 대식세포가 삼킬 수 있는 것이 없습니다",
+  "commandBar.nodeHint": "빛나는 병원체를 누르세요: 림프절의 대식세포가 무료로 삼킵니다",
+  "inspect.lymphNode": "림프절, 체력 {max} 중 {hp}, 안에 {held}",
+  "inspect.lymphNodeClosed": "닫힘: 깨끗해질 때까지 이곳으로는 아무것도 지나가지 못합니다",
+  "inspect.lymphNodeAte": "대식세포가 이번 턴에 이미 삼켰습니다",
+  "arrivals.unseen": "보이지 않게 들어옴: 눈이 손상됨",
+  "arrivals.fromMotherPlacenta": "엄마에게서, 태반을 통해",
+  "arrivals.fromMotherBirth": "엄마에게서, 태어날 때",
+  "effects.wholeGame": "게임 내내"
 }

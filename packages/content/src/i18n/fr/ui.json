@@ -841,5 +841,15 @@
   "mode.newborn.name": "Un nouveau-né",
   "mode.newborn.line": "Un bébé qui vient de naître : les infections de sa mère arrivent d'abord, et ses anticorps avec elles.",
   "mode.weakened.name": "Un corps affaibli",
-  "mode.weakened.line": "Difficile, dans un corps atteint d'une ou deux maladies de longue durée."
+  "mode.weakened.line": "Difficile, dans un corps atteint d'une ou deux maladies de longue durée.",
+  "action.nodeengulf": "Macrophage du ganglion",
+  "selection.noNodeTarget": "Rien dans un ganglion lymphatique que son macrophage puisse engloutir",
+  "commandBar.nodeHint": "Touchez le pathogène en surbrillance : le macrophage du ganglion lymphatique l'engloutit, gratuitement",
+  "inspect.lymphNode": "Ganglion lymphatique, santé {hp} sur {max}, {held} à l'intérieur",
+  "inspect.lymphNodeClosed": "Fermé : rien ne passe ici tant qu'il n'est pas dégagé",
+  "inspect.lymphNodeAte": "Son macrophage a déjà englouti ce tour",
+  "arrivals.unseen": "Arrivé sans être vu : les yeux sont touchés",
+  "arrivals.fromMotherPlacenta": "De la mère, à travers le placenta",
+  "arrivals.fromMotherBirth": "De la mère, pendant la naissance",
+  "effects.wholeGame": "Toute la partie"
 }

@@ -22,7 +22,12 @@ import { GRACE_CLEAR } from '@immunity-wars/content';
 import type { SessionView, ViewState } from '@immunity-wars/session';
 
 import { t } from '../i18n';
-import { diseaseDisplayName, localiseEnglishNames, organDisplayName } from '../names';
+import {
+  conditionDisplayText,
+  diseaseDisplayName,
+  localiseEnglishNames,
+  organDisplayName,
+} from '../names';
 import type { LogLine } from '../panels/LogPanel';
 
 export interface EffectChip {
@@ -101,6 +106,19 @@ export function effectChips(view: SessionView): EffectChip[] {
       text: t('effects.skipMarch'),
       duration: t('effects.thisTurn'),
     });
+
+  // THE BODY'S LONG-TERM CONDITIONS (queues Q31, Q39; ruled 22 December 2026): one chip each,
+  // for the whole game, with what it does beneath, so the strip's card says each one.
+  for (const k of view.queries.conditions ?? []) {
+    const c = conditionDisplayText(k);
+    out.push({
+      id: `condition:${k}`,
+      kind: 'bad',
+      text: c.name,
+      duration: t('effects.wholeGame'),
+      detail: c.tell === '' ? null : c.tell,
+    });
+  }
 
   // Cells offline.
   const sup = (g['suppress'] as Record<string, unknown> | undefined) ?? {};

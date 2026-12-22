@@ -165,6 +165,7 @@ interface Invaderish {
   type?: unknown;
   remembered?: unknown;
   novel?: unknown;
+  unseen?: unknown;
 }
 
 const EMPTY_CELL: Offered = { source: 'cell', board: [], buttons: [], reason: null };
@@ -336,6 +337,29 @@ export function bodyOffers(view: SessionView): Offered {
     }
   }
 
+  // A LYMPH NODE'S OWN MACROPHAGE (queue Q26; drawn 22 December 2026): free, once a turn, on a
+  // virus or a coated bacterium settled in its node. What it can eat is the engine's
+  // `nodeEatable`, carried by the session; whether it has eaten is the view's own, as for a
+  // resident. Only in a game that has the nodes, so no other game's rings change.
+  const nodes = (g['nodes'] as Record<string, Record<string, unknown>> | undefined) ?? {};
+  for (const [lane, q] of Object.entries(view.queries.nodes ?? {})) {
+    if (nodes[lane]?.['ate'] === true) continue;
+    for (const iv of ids(q.eatable)) {
+      board.push({
+        id: `nodeengulf:${lane}:${iv.id}`,
+        kind: 'attack',
+        action: 'nodeengulf',
+        cell: null,
+        invaderId: iv.id,
+        label: `${t('action.nodeengulf')}: ${diseaseDisplayName(iv.disease)}`,
+        verb: t('action.nodeengulf'),
+        target: String(iv.disease),
+        cost: null,
+        params: { action: 'nodeengulf', lane, invaderId: iv.id },
+      });
+    }
+  }
+
   // ORDER ANTIVENOM — invest 1 or 2 AP toward the next vial.
   const orderNeed = ANTIVENOM_ORDER - num(g['avOrder']);
   for (const amount of [1, 2]) {
@@ -417,7 +441,7 @@ export function producibleFamilies(view: SessionView): {
     else if (num(ab[family]) >= num(caps[family])) why = 'full';
     else if (
       family === 'X' &&
-      !(g['cloneFound'] === true && invaders.some((iv) => iv.novel === true))
+      !(g['cloneFound'] === true && invaders.some((iv) => iv.novel === true && iv.unseen !== true))
     )
       why = 'clone';
     out.push({ family, ok: why === null, why });
@@ -892,8 +916,11 @@ export const ACTION_CATALOGUE: Readonly<Record<string, readonly string[]>> = {
   helper: [],
   bcell: ['tag', 'neutralise', 'produce'],
   resident: ['resengulf'],
-  body: ['memoryKill', 'antivenom'],
+  body: ['memoryKill', 'antivenom', 'nodeengulf'],
 };
+
+/** Body actions that exist only in a game with a part of the body other games lack. */
+export const BODY_ONLY_WITH: Readonly<Record<string, string>> = { nodeengulf: 'nodes' };
 
 export interface ActionRow {
   /** `${action}` for a greyed row, `${action}:${target}` for an available one. */
@@ -952,6 +979,8 @@ function actionReason(view: SessionView, piece: string, action: string, act: boo
       );
     case 'memoryKill':
       return t('selection.noMemoryTarget');
+    case 'nodeengulf':
+      return t('selection.noNodeTarget');
     case 'antivenom': {
       const stock = num(g['antivenom']);
       if (stock <= 0) return t('selection.noAntivenomStock');
@@ -981,6 +1010,9 @@ export function actionRows(view: SessionView, seats: SeatRule = EVERY_SEAT): Act
   const act = cell ? canAct(g, cell) : true;
   const rows: ActionRow[] = [];
   for (const action of catalogue) {
+    // A body action of a part this game does not have (the lymph nodes as places) has no row.
+    const needs = piece === 'body' ? BODY_ONLY_WITH[action] : undefined;
+    if (needs !== undefined && g[needs] === undefined) continue;
     // Panel-homed offers (produce, the body panel's buttons) have their rows in their panel;
     // the list's rows are the board's actions, named.
     const offers = [

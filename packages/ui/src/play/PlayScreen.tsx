@@ -503,6 +503,8 @@ export function PlayScreen({
         lane: typeof iv['lane'] === 'string' ? iv['lane'] : null,
         remembered: iv['remembered'] === true,
         novel: iv['novel'] === true,
+        unseen: iv['unseen'] === true,
+        mother: iv['mother'] === 'placenta' ? 'placenta' : iv['mother'] ? 'birth' : null,
       }));
     if (arrivals.length === 0) return;
     // THE STAGE, not a dialog (piece 6, §20). The crisis section rides it exactly as it rode the
@@ -734,7 +736,9 @@ export function PlayScreen({
         ? t('commandBar.memoryHint')
         : offered.board.some((o) => o.action === 'antivenom')
           ? t('commandBar.antivenomHint')
-          : null;
+          : offered.board.some((o) => o.action === 'nodeengulf')
+            ? t('commandBar.nodeHint')
+            : null;
 
   // THE LOG — the engine's own prose, newest first (the view carries the latest 40). Read
   // from the SHOWN view so a burst's frames narrate as they land.
@@ -1563,6 +1567,7 @@ export function PlayScreen({
             selectedCell={selectedCell}
             selectedResident={selectedResident}
             readyTurn={authView.queries.readyTurn}
+            nodes={authView.queries.nodes}
             targets={boardTargets}
             // While a spread plays the player is watching, and the camera moves in on each beat.
             watching={playing}

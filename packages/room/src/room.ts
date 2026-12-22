@@ -42,7 +42,7 @@ import {
   type RoomProjection,
   type Seat,
 } from '@immunity-wars/protocol';
-import { MOVE_CLASS, precompute, scopeAll } from '@immunity-wars/session-core';
+import { MOVE_CLASS, hideUnseen, precompute, scopeAll } from '@immunity-wars/session-core';
 
 import {
   GRACE_MS,
@@ -163,11 +163,14 @@ function viewFor(
   to: 'all' | string = 'all',
   undo: { member: number; moves: number } | null = null,
 ): Outbound {
-  const view = viewState(game) as Readonly<Record<string, unknown>>;
+  const raw = viewState(game) as Readonly<Record<string, unknown>>;
   const g = game as unknown as Record<string, unknown>;
+  // What cannot be seen is not sent (queue Q28; `hideUnseen`), as `LocalSession` does.
+  const view = hideUnseen(raw);
+  const queries = hideUnseen(precompute(g, raw), raw);
   return {
     to,
-    message: { kind: 'view', view, queries: precompute(g, view), scoped: scopeAll(g), undo },
+    message: { kind: 'view', view, queries, scoped: hideUnseen(scopeAll(g), raw), undo },
   };
 }
 
@@ -551,7 +554,7 @@ export function step(room: RoomState, msg: Inbound, now: number): Step {
       // BURST FIRST, THEN THE VIEW, for the reason `LocalSession` states: a subscriber that skips
       // the animation must still land on the right state, and the burst's tail equals the view.
       if (result.frames && result.frames.length > 0)
-        out.push({ to: 'all', message: { kind: 'burst', frames: result.frames } });
+        out.push({ to: 'all', message: { kind: 'burst', frames: hideUnseen(result.frames) } });
       out.push(viewFor(game, 'all', undoOf(acted)));
       const g = game as unknown as Record<string, unknown>;
       const over = g['won'] === true || Boolean(g['lost']);

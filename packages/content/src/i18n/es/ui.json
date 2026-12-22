@@ -841,5 +841,15 @@
   "mode.newborn.name": "Un recién nacido",
   "mode.newborn.line": "Un bebé que acaba de nacer: primero llegan las infecciones de su madre, y con ellas sus anticuerpos.",
   "mode.weakened.name": "Un cuerpo debilitado",
-  "mode.weakened.line": "Difícil, en un cuerpo con una o dos enfermedades de larga duración."
+  "mode.weakened.line": "Difícil, en un cuerpo con una o dos enfermedades de larga duración.",
+  "action.nodeengulf": "Macrófago del ganglio",
+  "selection.noNodeTarget": "No hay nada en un ganglio linfático que su macrófago pueda engullir",
+  "commandBar.nodeHint": "Toca el patógeno resaltado: el macrófago del ganglio linfático lo engulle gratis",
+  "inspect.lymphNode": "Ganglio linfático, salud {hp} de {max}, con {held} dentro",
+  "inspect.lymphNodeClosed": "Cerrado: nada pasa por aquí hasta que se despeje",
+  "inspect.lymphNodeAte": "Su macrófago ya engulló en este turno",
+  "arrivals.unseen": "Llegó sin ser visto: los ojos están dañados",
+  "arrivals.fromMotherPlacenta": "De la madre, a través de la placenta",
+  "arrivals.fromMotherBirth": "De la madre, durante el parto",
+  "effects.wholeGame": "Toda la partida"
 }

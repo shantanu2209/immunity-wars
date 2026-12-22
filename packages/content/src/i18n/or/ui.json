@@ -841,5 +841,15 @@
   "mode.newborn.name": "ନବଜାତ",
   "mode.newborn.line": "ଏବେ ଜନ୍ମ ହୋଇଥିବା ଶିଶୁ: ପ୍ରଥମେ ମାଆର ସଂକ୍ରମଣ ଆସେ, ଆଉ ସେଗୁଡ଼ିକ ସହ ତାଙ୍କ ଆଣ୍ଟିବଡି ମଧ୍ୟ।",
   "mode.weakened.name": "ଦୁର୍ବଳ ଶରୀର",
-  "mode.weakened.line": "କଠିନ, ଗୋଟିଏ ବା ଦୁଇଟି ଦୀର୍ଘକାଳୀନ ରୋଗ ଥିବା ଶରୀରରେ।"
+  "mode.weakened.line": "କଠିନ, ଗୋଟିଏ ବା ଦୁଇଟି ଦୀର୍ଘକାଳୀନ ରୋଗ ଥିବା ଶରୀରରେ।",
+  "action.nodeengulf": "ଲସିକା ଗ୍ରନ୍ଥିର ମାକ୍ରୋଫେଜ୍",
+  "selection.noNodeTarget": "ଲସିକା ଗ୍ରନ୍ଥିରେ ଏମିତି କିଛି ନାହିଁ ଯାହାକୁ ତାର ମାକ୍ରୋଫେଜ୍ ଗିଳିପାରିବ",
+  "commandBar.nodeHint": "ଚମକୁଥିବା ରୋଗଜୀବାଣୁକୁ ଟ୍ୟାପ୍ କରନ୍ତୁ: ଲସିକା ଗ୍ରନ୍ଥିର ମାକ୍ରୋଫେଜ୍ ଏହାକୁ ମାଗଣାରେ ଗିଳିବ",
+  "inspect.lymphNode": "ଲସିକା ଗ୍ରନ୍ଥି, ସ୍ୱାସ୍ଥ୍ୟ {max} ରୁ {hp}, ଭିତରେ {held}",
+  "inspect.lymphNodeClosed": "ବନ୍ଦ: ସଫା ନହେବା ଯାଏଁ ଏଠାରୁ କିଛି ପାର ହୁଏ ନାହିଁ",
+  "inspect.lymphNodeAte": "ଏହାର ମାକ୍ରୋଫେଜ୍ ଏହି ପାଳିରେ ପୂର୍ବରୁ ଗିଳିସାରିଛି",
+  "arrivals.unseen": "ଅଦେଖା ଆସିଲା: ଆଖି କ୍ଷତିଗ୍ରସ୍ତ",
+  "arrivals.fromMotherPlacenta": "ମାଆଙ୍କଠାରୁ, ଗର୍ଭନାଡ଼ି ଦେଇ",
+  "arrivals.fromMotherBirth": "ମାଆଙ୍କଠାରୁ, ଜନ୍ମ ସମୟରେ",
+  "effects.wholeGame": "ପୂରା ଖେଳ"
 }

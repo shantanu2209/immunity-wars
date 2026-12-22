@@ -8,7 +8,12 @@
  * methods that were `LocalSession.precompute` and `LocalSession.scope`, with `this.g` as `g`.
  */
 import * as engine from '@immunity-wars/engine';
-import { apBreakdown, regenBreakdown } from '@immunity-wars/engine/internal';
+import {
+  apBreakdown,
+  nodeClosed,
+  nodeEatable,
+  regenBreakdown,
+} from '@immunity-wars/engine/internal';
 
 import {
   CELL_KEYS,
@@ -108,7 +113,28 @@ export function precompute(g: Record<string, unknown>, game: ViewState): Precomp
     skipMarch: fx['skipMarch'] === true,
   };
 
+  // THE LYMPH NODES AS PLACES (queue Q26), only in a game that has them, so every other game's
+  // queries are byte for byte what they were.
+  const gNodes = g['nodes'] as Record<string, unknown> | undefined;
+  let nodes: Record<string, { closed: boolean; eatable: unknown[] }> | undefined;
+  if (gNodes) {
+    nodes = {};
+    for (const lane of Object.keys(gNodes)) {
+      nodes[lane] = {
+        closed: nodeClosed(engineState, lane),
+        eatable: nodeEatable(engineState, lane),
+      };
+    }
+  }
+
+  // THE BODY'S LONG-TERM CONDITIONS (queues Q31, Q39): the view does not carry them, and the top
+  // bar names each. Only in a game that has them, as the nodes are.
+  const gConditions = g['conditions'];
+  const conditions = Array.isArray(gConditions) ? gConditions.map(String) : undefined;
+
   return {
+    ...(nodes ? { nodes } : {}),
+    ...(conditions ? { conditions } : {}),
     state,
     perInvader,
     perCell,

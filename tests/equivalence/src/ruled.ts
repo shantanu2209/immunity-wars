@@ -931,7 +931,7 @@ export const RULED: readonly RuledChange[] = [
     name: 'after anything is done, a cell that stands with an unseen infection sees it',
     find: 'function applyAction(g,a){\n  if(g.won||g.lost) return err("Game over.");\n',
     replace:
-      'function applyAction(g,a){ const result=actRaw(g,a); if(g.organs.eyes) revealBySight(g); return result; }\nfunction revealBySight(g){ g.invaders.forEach(iv=>{ if(!iv.unseen) return; const near=Object.values(g.cells).some(c=>c.alive && samePlace(iv,c)); if(!near) return; delete iv.unseen; pushLog(g,`Up close, your cells can see it: <b>${iv.disease}</b>.`,"good"); }); }\nfunction privilegeScar(g){ const org=g.organs.eyes; if(!org) return; org.hp=Math.max(0,org.hp-1); org.clear=0; pushLog(g,`Inflammation scarred the <b>${ORGANS.eyes.name}</b>, where the body tries to keep it calm: integrity ${org.hp}/${org.max}.`,"bad"); }\nfunction actRaw(g,a){\n  if(g.won||g.lost) return err("Game over.");\n',
+      'function applyAction(g,a){ const result=actRaw(g,a); if(g.organs.eyes) revealBySight(g); return result; }\nfunction revealBySight(g){ g.invaders.forEach(iv=>{ if(!iv.unseen) return; const near=Object.values(g.cells).some(c=>c.alive && samePlace(iv,c)); if(!near) return; delete iv.unseen; g.seen[iv.disease]=true; pushLog(g,`Up close, your cells can see it: <b>${iv.disease}</b>.`,"good"); }); }\nfunction privilegeScar(g){ const org=g.organs.eyes; if(!org) return; org.hp=Math.max(0,org.hp-1); org.clear=0; pushLog(g,`Inflammation scarred the <b>${ORGANS.eyes.name}</b>, where the body tries to keep it calm: integrity ${org.hp}/${org.max}.`,"bad"); }\nfunction actRaw(g,a){\n  if(g.won||g.lost) return err("Game over.");\n',
   },
   {
     queue: 'Q28',
@@ -943,9 +943,9 @@ export const RULED: readonly RuledChange[] = [
   {
     queue: 'Q28',
     name: "an unseen infection's card is drawn face down",
-    find: '        if(k===0) g.drawn=c; g.drawnList.push(c);\n',
+    find: '        if(k===0) g.drawn=c; g.drawnList.push(c);\n        g.seen[c.dz]=true;\n',
     replace:
-      '        const shown=iv.unseen?{...c,unseen:true}:c;\n        if(k===0) g.drawn=shown; g.drawnList.push(shown);\n',
+      '        const shown=iv.unseen?{...c,unseen:true}:c;\n        if(k===0) g.drawn=shown; g.drawnList.push(shown);\n        g.seen[c.dz]=g.seen[c.dz]===true||!iv.unseen;\n',
   },
   {
     queue: 'Q28',

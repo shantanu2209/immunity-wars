@@ -841,5 +841,15 @@
   "mode.newborn.name": "新生児",
   "mode.newborn.line": "生まれたばかりの赤ちゃん：まず母親の感染症がやって来て、母親の抗体も一緒に来ます。",
   "mode.weakened.name": "弱った体",
-  "mode.weakened.line": "難しい。一つか二つの長く続く病気を持つ体で。"
+  "mode.weakened.line": "難しい。一つか二つの長く続く病気を持つ体で。",
+  "action.nodeengulf": "リンパ節マクロファージ",
+  "selection.noNodeTarget": "リンパ節に、そのマクロファージが飲みこめるものはない",
+  "commandBar.nodeHint": "光っている病原体をタップ：リンパ節のマクロファージが無料で飲みこむ",
+  "inspect.lymphNode": "リンパ節、体力 {max}のうち{hp}、中に{held}",
+  "inspect.lymphNodeClosed": "閉じている：きれいになるまで、ここを何も通れない",
+  "inspect.lymphNodeAte": "そのマクロファージはこのターン、もう飲みこんだ",
+  "arrivals.unseen": "見えないまま来た：目が傷ついている",
+  "arrivals.fromMotherPlacenta": "母親から、胎盤を通って",
+  "arrivals.fromMotherBirth": "母親から、生まれるときに",
+  "effects.wholeGame": "ゲーム中ずっと"
 }

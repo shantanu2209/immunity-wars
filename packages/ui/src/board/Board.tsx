@@ -10,6 +10,7 @@
  * on the page, from this same model; where things are still comes from `./geometry`.
  */
 
+import { LYMPH_STEP } from '@immunity-wars/content';
 import type { ViewState } from '@immunity-wars/session';
 
 import { CLASS_NEW, classOf, pieceFor } from './clay';
@@ -33,6 +34,7 @@ interface Invaderish extends Located {
   stage?: unknown;
   inMac?: unknown;
   organ?: unknown;
+  inNode?: unknown;
 }
 
 interface Cellish extends Located {
@@ -164,7 +166,24 @@ export interface InspectInfo {
    * that let the permanent organ-damage chip leave the strip.
    */
   organ: { key: string; hp: number; max: number } | null;
+  /**
+   * THE LYMPH NODE AT THIS STEP, in a game that has the nodes as places (queue Q26; drawn
+   * 22 December 2026): its health, how many invaders have settled in it, whether its own
+   * macrophage has eaten this turn, and whether nothing crosses through it (the engine's
+   * `nodeClosed`, carried by the session; false when it was not handed in). Absent elsewhere.
+   */
+  lymphNode?: {
+    lane: string;
+    hp: number;
+    max: number;
+    held: number;
+    ate: boolean;
+    closed: boolean;
+  };
 }
+
+/** What the session says of each lymph node (`queries.nodes`), as the board reads it. */
+export type NodeQueries = Readonly<Record<string, { readonly closed: boolean }>>;
 
 /** Everything standing on the board, grouped by node — what the board draws AND what a tap resolves against. */
 export interface NodeModel {
@@ -221,7 +240,11 @@ function organAtPos(view: ViewState, pos: Pt, layout: BoardLayout): InspectInfo[
   return null;
 }
 
-export function buildNodeModel(view: ViewState, readyTurn: ReadyTurn = {}): Map<string, NodeModel> {
+export function buildNodeModel(
+  view: ViewState,
+  readyTurn: ReadyTurn = {},
+  nodeQueries: NodeQueries = {},
+): Map<string, NodeModel> {
   const invaders = (view['invaders'] as Invaderish[] | undefined) ?? [];
   const cells = (view['cells'] as Record<string, Cellish> | undefined) ?? {};
   const residents = (view['residents'] as Record<string, { step?: unknown }> | undefined) ?? {};
@@ -257,25 +280,45 @@ export function buildNodeModel(view: ViewState, readyTurn: ReadyTurn = {}): Map<
   }
 
   const byNode = new Map<string, NodeModel>();
-  for (const s of standing) {
-    const k = `${s.pos.x}:${s.pos.y}`;
+  const nodeAt = (pos: Pt): NodeModel => {
+    const k = `${pos.x}:${pos.y}`;
     let node = byNode.get(k);
     if (!node) {
       node = {
-        pos: s.pos,
+        pos,
         display: [],
         inspect: {
-          x: s.pos.x,
-          y: s.pos.y,
+          x: pos.x,
+          y: pos.y,
           cells: [],
           unavailable: {},
           resident: null,
           invaders: [],
-          organ: organAtPos(view, s.pos, layout),
+          organ: organAtPos(view, pos, layout),
         },
       };
       byNode.set(k, node);
     }
+    return node;
+  };
+  // THE LYMPH NODES AS PLACES (queue Q26): each is a node of its own at its way in's crossing,
+  // even with nothing standing there, so a tap on it says how it is.
+  const lymph = view['nodes'] as
+    Record<string, { hp?: unknown; max?: unknown; ate?: unknown }> | undefined;
+  for (const [lane, n] of Object.entries(lymph ?? {})) {
+    const pos = tokenPos({ zone: 'route', lane, step: LYMPH_STEP }, layout);
+    if (!pos) continue;
+    nodeAt(pos).inspect.lymphNode = {
+      lane,
+      hp: typeof n.hp === 'number' ? n.hp : 0,
+      max: typeof n.max === 'number' ? n.max : 0,
+      held: invaders.filter((iv) => iv.inNode === true && iv.lane === lane).length,
+      ate: n.ate === true,
+      closed: nodeQueries[lane]?.closed === true,
+    };
+  }
+  for (const s of standing) {
+    const node = nodeAt(s.pos);
     if (s.kind === 'cell') {
       if (s.resident !== undefined) {
         node.inspect.resident = s.resident;

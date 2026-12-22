@@ -24,6 +24,8 @@ import {
   UM,
 } from '@immunity-wars/content';
 
+import { UNSEEN_NAME } from '@immunity-wars/session';
+
 import { currentLocale, localeCatalogues, t } from './i18n';
 
 const NAMES = (l: string): Record<string, string> | undefined => localeCatalogues(l)?.names;
@@ -104,7 +106,18 @@ export const familyDisplayName = (family: string): string =>
 
 /** A disease by its name in the content pack, which is also its key everywhere in the engine. */
 export const diseaseDisplayName = (disease: string): string =>
-  localName(`disease.${disease}`, disease);
+  // An invader the session hides (it arrived unseen: queue Q28) comes with no disease at all.
+  disease === '' ? t('inspect.unknown') : localName(`disease.${disease}`, disease);
+
+/** A long-term condition's name and what it does (queues Q31, Q39), in the locale. */
+export function conditionDisplayText(key: string): { name: string; tell: string } {
+  const c = (CONDITIONS.list as Record<string, { name: string; tell: string } | undefined>)[key];
+  if (!c) return { name: key, tell: '' };
+  return {
+    name: localName(`condition.${key}.name`, c.name),
+    tell: localName(`condition.${key}.tell`, c.tell),
+  };
+}
 
 /**
  * The library's text in the locale: a disease card's sentence (`library.<name>.<d|c|w|p|r>`), its
@@ -207,6 +220,8 @@ function englishPairs(): [string, string, RegExp][] {
     const local = names[key];
     if (local !== undefined && local !== english && english.length > 0) out.push([english, local]);
   };
+  // An invader nobody can yet tell (queue Q28): the session says it so in the log.
+  if (t('inspect.unknown') !== UNSEEN_NAME) out.push([UNSEEN_NAME, t('inspect.unknown')]);
   for (const [k, v] of Object.entries(ORGANS as Record<string, { name?: string }>))
     add(`organ.${k}.name`, String(v.name ?? ''));
   for (const [k, v] of Object.entries(ROUTES as Record<string, { name?: string }>))

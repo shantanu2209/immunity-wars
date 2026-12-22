@@ -9,7 +9,13 @@
 
 import { RULES_VERSION } from '@immunity-wars/content';
 import * as engine from '@immunity-wars/engine';
-import { MOVE_CLASS, migrateSavedGame, precompute, scope } from '@immunity-wars/session-core';
+import {
+  MOVE_CLASS,
+  hideUnseen,
+  migrateSavedGame,
+  precompute,
+  scope,
+} from '@immunity-wars/session-core';
 
 import { newPlayerRef } from './player-ref.js';
 import { canContinue, saveFit } from './saveFit.js';
@@ -247,7 +253,7 @@ export class LocalSession implements Session {
     // measured 908/908 and asserted with a negative control.
     const frames = result.frames;
     if (Array.isArray(frames) && frames.length > 0) {
-      this.emit({ kind: 'burst', frames: frames as readonly BurstFrame[] });
+      this.emit({ kind: 'burst', frames: hideUnseen(frames as readonly BurstFrame[]) });
     }
     this.emit({ kind: 'view', view: this.cached });
 
@@ -385,12 +391,15 @@ export class LocalSession implements Session {
   }
 
   private build(): SessionView {
-    const game = call('viewState', this.g) as ViewState;
+    // WHAT CANNOT BE SEEN IS NOT SENT (queue Q28; `hideUnseen`): an invader that arrived unseen
+    // is handed to the screens as the unknown pathogen, in the view and in every answer beside it.
+    const raw = call('viewState', this.g) as ViewState;
+    const game = hideUnseen(raw);
     return {
       game,
       selection: this.selection,
-      queries: this.precompute(game),
-      scoped: this.scope(),
+      queries: hideUnseen(this.precompute(raw), raw),
+      scoped: hideUnseen(this.scope(), raw),
       undo: this.undoAvailability(),
     };
   }

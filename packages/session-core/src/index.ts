@@ -7,6 +7,7 @@
  */
 export { highestId, migrateSavedGame } from './ids.js';
 export { MOVE_CLASS } from './moves.js';
+export { UNSEEN_NAME, hideUnseen } from './unseen.js';
 export { precompute, scope, scopeAll, scopeFrom, type AllScoped } from './build.js';
 export {
   ALL_UI_QUERIES,

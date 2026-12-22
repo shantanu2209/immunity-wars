@@ -118,6 +118,7 @@ function revealBySight(g: GameState): void {
     const near = Object.values(g.cells).some((c) => c.alive && samePlace(iv, c));
     if (!near) return;
     delete iv.unseen;
+    g.seen[iv.disease] = true;
     pushLog(g, `Up close, your cells can see it: <b>${iv.disease}</b>.`, 'good');
   });
 }
@@ -1004,7 +1005,9 @@ function actionDraw(g: GameState, a: Action): ActionResult {
     const shown = iv.unseen ? ({ ...c, unseen: true } as Card) : c;
     if (k === 0) g.drawn = shown;
     g.drawnList?.push(shown);
-    g.seen[c.dz] = true;
+    // Met, but not identified (queue Q28): an unseen germ is in the body, so it may come back, but
+    // nobody can vaccinate against what they cannot tell. It is `true` once a cell has seen it.
+    g.seen[c.dz] = g.seen[c.dz] === true || !iv.unseen;
     if (c.novel) {
       g.novelSeen = true;
       iv.novel = true;

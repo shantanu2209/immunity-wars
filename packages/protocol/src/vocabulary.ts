@@ -104,7 +104,9 @@ export const SEAT_OF_ACTION: Readonly<Record<string, Seat>> = {
 /**
  * THE BODY'S ACTIONS, WHICH ARE THE CAPTAIN'S (ruled 26 September 2026 for the screens, 30 September
  * for the relay): the vaccine lab, the search for the clone, ordering and giving antivenom, and the
- * memory response. They belong to no piece.
+ * memory response. They belong to no piece. And a lymph node's own macrophage, which stands at its
+ * node and is no player's piece (queue Q26; on the screens 22 December 2026): a game a room plays has
+ * no nodes, so it is listed for when one does.
  */
 export const BODY_ACTIONS: ReadonlySet<string> = new Set([
   'clonalSelection',
@@ -112,6 +114,7 @@ export const BODY_ACTIONS: ReadonlySet<string> = new Set([
   'orderAntivenom',
   'antivenom',
   'memoryKill',
+  'nodeengulf',
 ]);
 
 /**

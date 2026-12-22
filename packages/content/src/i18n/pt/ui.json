@@ -841,5 +841,15 @@
   "mode.newborn.name": "Um recém-nascido",
   "mode.newborn.line": "Um bebê que acabou de nascer: primeiro chegam as infecções da mãe, e com elas os anticorpos dela.",
   "mode.weakened.name": "Um corpo enfraquecido",
-  "mode.weakened.line": "Difícil, num corpo com uma ou duas doenças de longa duração."
+  "mode.weakened.line": "Difícil, num corpo com uma ou duas doenças de longa duração.",
+  "action.nodeengulf": "Macrófago do linfonodo",
+  "selection.noNodeTarget": "Não há nada num linfonodo que o seu macrófago possa engolir",
+  "commandBar.nodeHint": "Toque no patógeno destacado: o macrófago do linfonodo engole-o de graça",
+  "inspect.lymphNode": "Linfonodo, saúde {hp} de {max}, com {held} dentro",
+  "inspect.lymphNodeClosed": "Fechado: nada passa por aqui até ficar limpo",
+  "inspect.lymphNodeAte": "O seu macrófago já engoliu neste turno",
+  "arrivals.unseen": "Chegou sem ser visto: os olhos estão danificados",
+  "arrivals.fromMotherPlacenta": "Da mãe, através da placenta",
+  "arrivals.fromMotherBirth": "Da mãe, durante o parto",
+  "effects.wholeGame": "Todo o jogo"
 }

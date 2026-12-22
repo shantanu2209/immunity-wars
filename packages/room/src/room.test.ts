@@ -610,10 +610,10 @@ describe('an action', () => {
   });
 
   it("the body's actions are refused from anyone but the captain", () => {
-    expect(BODY_ACTIONS.size).toBe(5);
+    expect(BODY_ACTIONS.size).toBe(6);
     for (const name of BODY_ACTIONS) {
       expect(
-        act('b', { action: name, disease: 'Influenza', invaderId: 'i1', ap: 1 }),
+        act('b', { action: name, disease: 'Influenza', invaderId: 'i1', ap: 1, lane: 'nose' }),
         name,
       ).toEqual(['notCaptain']);
     }
@@ -622,7 +622,7 @@ describe('an action', () => {
   it("the captain reaches the engine with the body's actions", () => {
     for (const name of BODY_ACTIONS) {
       expect(
-        act('a', { action: name, disease: 'Influenza', invaderId: 'i1', ap: 1 }),
+        act('a', { action: name, disease: 'Influenza', invaderId: 'i1', ap: 1, lane: 'nose' }),
         name,
       ).toEqual(['engine']);
     }

@@ -71,18 +71,18 @@ Neither multiplayer nor bot-conditional. This is the honest remaining gap.
 - `schema.ts:966` `if (!placed.includes(o)) {`
 - `schema.ts:998` `if (!placedRoutes.includes(r)) {`
 - `schema.ts:1088` `if (!(o in p.FULL.ORGAN_POS)) {`
-- `actions.ts:238` `if (g.phase !== 'command') return err('Not in command.');`
-- `actions.ts:315` `if (!c) return err('B-Cell is stationary.');`
-- `actions.ts:351` `if (!c) return err('B-Cell is stationary.');`
-- `actions.ts:400` `if (apNow(g) < 1) return err('No Action Points.');`
-- `actions.ts:436` `if (g.memory[dz]) return err('You are already immune to that.');`
-- `actions.ts:442` `if (apNow(g) < 1) return err('No Action Points.');`
-- `actions.ts:556` `if (apNow(g) < 1) return err('No Action Points.');`
-- `actions.ts:586` `if (!['macrophage', 'eosinophil'].includes(ck as string)) {`
-- `actions.ts:715` `if (!iv) return err('No such pathogen.');`
-- `actions.ts:720` `if (!attackable(iv)) return err('Cannot reach it in the bloodstream yet.');`
-- `actions.ts:723` `if (apNow(g) < MEMORY_RESPONSE_AP_HARD)`
-- `actions.ts:1079` `if (!org) return;`
+- `actions.ts:239` `if (g.phase !== 'command') return err('Not in command.');`
+- `actions.ts:316` `if (!c) return err('B-Cell is stationary.');`
+- `actions.ts:352` `if (!c) return err('B-Cell is stationary.');`
+- `actions.ts:401` `if (apNow(g) < 1) return err('No Action Points.');`
+- `actions.ts:437` `if (g.memory[dz]) return err('You are already immune to that.');`
+- `actions.ts:443` `if (apNow(g) < 1) return err('No Action Points.');`
+- `actions.ts:557` `if (apNow(g) < 1) return err('No Action Points.');`
+- `actions.ts:587` `if (!['macrophage', 'eosinophil'].includes(ck as string)) {`
+- `actions.ts:716` `if (!iv) return err('No such pathogen.');`
+- `actions.ts:721` `if (!attackable(iv)) return err('Cannot reach it in the bloodstream yet.');`
+- `actions.ts:724` `if (apNow(g) < MEMORY_RESPONSE_AP_HARD)`
+- `actions.ts:1082` `if (!org) return;`
 - `construct.ts:122` `if (!org) return;`
 - `construct.ts:131` `if (org.hp === 0 && !org.failed) {`
 - `construct.ts:131` `if (org.hp === 0 && !org.failed) {`

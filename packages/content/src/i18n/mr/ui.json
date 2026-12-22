@@ -841,5 +841,15 @@
   "mode.newborn.name": "नवजात",
   "mode.newborn.line": "नुकतेच जन्मलेले बाळ: आधी आईचे संसर्ग येतात, आणि त्यांच्यासोबत तिच्या अँटिबॉडीही.",
   "mode.weakened.name": "कमकुवत शरीर",
-  "mode.weakened.line": "कठीण, एक किंवा दोन दीर्घकालीन आजार असलेल्या शरीरात."
+  "mode.weakened.line": "कठीण, एक किंवा दोन दीर्घकालीन आजार असलेल्या शरीरात.",
+  "action.nodeengulf": "लसिका ग्रंथीचा मॅक्रोफेज",
+  "selection.noNodeTarget": "लसिका ग्रंथीत त्याचा मॅक्रोफेज गिळू शकेल असे काही नाही",
+  "commandBar.nodeHint": "चमकणाऱ्या रोगजंतूवर टॅप करा: लसिका ग्रंथीचा मॅक्रोफेज तो मोफत गिळेल",
+  "inspect.lymphNode": "लसिका ग्रंथी, आरोग्य {max} पैकी {hp}, आत {held}",
+  "inspect.lymphNodeClosed": "बंद: साफ होईपर्यंत इथून काहीही पलीकडे जात नाही",
+  "inspect.lymphNodeAte": "त्याच्या मॅक्रोफेजने या फेरीत आधीच गिळले आहे",
+  "arrivals.unseen": "न दिसता आला: डोळे जखमी आहेत",
+  "arrivals.fromMotherPlacenta": "आईकडून, वारेतून",
+  "arrivals.fromMotherBirth": "आईकडून, जन्माच्या वेळी",
+  "effects.wholeGame": "संपूर्ण खेळ"
 }

@@ -2211,6 +2211,33 @@ describe('Q28 (docs/LOOK_PLAN.md section 62): the Eyes', () => {
     }
   });
 
+  it('an infection met only unseen cannot be vaccinated against until a cell has seen it', () => {
+    for (const [name, E] of ENGINES) {
+      const g = drawWith(E, 1, false);
+      const seen = g['seen'] as unknown as Record<string, boolean>;
+      // Met, so it may come back; not identified, so nobody can make a vaccine against it.
+      expect(seen['Influenza'], `${name}: AN UNSEEN INFECTION WAS COUNTED AS SEEN`).toBe(false);
+      g['phase'] = 'command' as never;
+      g['ap'] = 6 as never;
+      const refused = E.applyAction(g, {
+        action: 'vaccinate',
+        disease: 'Influenza',
+        ap: 1,
+      } as never) as { ok: boolean };
+      expect(refused.ok, `${name}: A VACCINE WAS MADE AGAINST WHAT NOBODY COULD TELL`).toBe(false);
+      const iv = invs(g).find((x) => x.disease === 'Influenza') as Inv;
+      Object.assign(cells(g)['neutrophil'] as Raw, {
+        zone: iv.zone,
+        lane: iv.lane,
+        organ: iv.organ,
+        step: iv.step,
+        alive: true,
+      });
+      E.applyAction(g, { action: 'activate' } as never);
+      expect(seen['Influenza'], `${name}: SEEN UP CLOSE AND STILL NOT KNOWN`).toBe(true);
+    }
+  });
+
   it('a NET cast on the Eyes scars them; a granule blast there does too', () => {
     for (const [name, E] of ENGINES) {
       const g = fresh(E, { pool: WITH_EYES });
