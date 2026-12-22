@@ -110,17 +110,10 @@ import { STORE_LINK } from './storeLink';
 import { ClassProjector } from './classProjector';
 import { CLASS_BUILD, CLASS_TEACHER, CLASS_URL, Classroom, type JoinOutcome } from './classroom';
 import { TUTOR_BUILD, fetchTutor } from './tutor';
+import { offeredModes } from './uatModes';
 
 const TUTOR = TUTOR_BUILD ? fetchTutor() : null;
-/**
- * THE MODES A NEW GAME ALONE MAY BE: the content's choosable ones, and on UAT (our own build,
- * behind our sign-in) the full body, the newborn and the weakened body too, ruled 22 December 2026
- * (docs/LOOK_PLAN.md section 83). The public app and the Android app offer exactly what they did.
- */
-const UAT_MODES = new Set(['fullBody', 'newborn', 'weakened']);
-const OFFERED_MODES = TUTOR_BUILD
-  ? MODES.map((m) => (UAT_MODES.has(m.id) ? { ...m, choose: true } : m))
-  : MODES;
+const OFFERED_MODES = offeredModes(TUTOR_BUILD);
 /** THE SCHOOL PILOT (15 December 2026): on the test builds only; `classroom.ts` says what it sends. */
 const CLASSROOM = CLASS_URL !== null ? new Classroom(CLASS_URL, browserStore()) : null;
 

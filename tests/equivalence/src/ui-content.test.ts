@@ -333,6 +333,15 @@ describe('C3: the one place in the content with integer-like keys', () => {
   const stepMaps: [string, Record<string, Record<string, unknown>>][] = [
     ['BRANCH', content.BRANCH as unknown as Record<string, Record<string, unknown>>],
     ['ROUTE', content.ROUTE as unknown as Record<string, Record<string, unknown>>],
+    // The full-body board's own steps (docs/LOOK_PLAN.md §83), held to the same three rules.
+    [
+      'FULL_GEOMETRY.BRANCH',
+      content.FULL_GEOMETRY.BRANCH as unknown as Record<string, Record<string, unknown>>,
+    ],
+    [
+      'FULL_GEOMETRY.ROUTE',
+      content.FULL_GEOMETRY.ROUTE as unknown as Record<string, Record<string, unknown>>,
+    ],
   ];
 
   for (const [name, table] of stepMaps) {
@@ -375,6 +384,12 @@ describe('C3: the one place in the content with integer-like keys', () => {
     };
     for (const [k, v] of Object.entries(content)) {
       if (k === 'BRANCH' || k === 'ROUTE') continue;
+      if (k === 'FULL_GEOMETRY') {
+        for (const [fk, fv] of Object.entries(v as object)) {
+          if (fk !== 'BRANCH' && fk !== 'ROUTE') walk(`${k}.${fk}`, fv);
+        }
+        continue;
+      }
       if (typeof v !== 'function') walk(k, v);
     }
     expect(found).toEqual([]);

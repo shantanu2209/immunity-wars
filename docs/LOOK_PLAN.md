@@ -5734,3 +5734,43 @@ regenerated: 2,455 claims.
 
 Of the three parts §80 named as still needed, the pancreas is the one not built. Next: the screens,
 put to him first.
+
+
+## 83. Ruled 22 December 2026: the full-body board, on UAT
+
+Asked which screens came first once the organs were built, he chose *"A full-body board on UAT"*.
+Two layouts of the sixteen organs were drawn for him; of the first he said each spoke must stand the
+same angle from the next, and of the second that the ways in and the organs were mixed, and that
+each should be together, in the body's order from top to bottom. He chose **layout B**, and to the
+rest put to him he answered: *"I would do blender stuff now only so the board is consistent and
+matches what was there before right from the beginnig. agree with the rest"*.
+
+| What | Ruled |
+|---|---|
+| The layout | **B:** the six ways in on the left, 30° apart, nose, gut, contact, blood, wound, bite from the top; the sixteen organs on the right, 11.25° apart, brain, eyes, ears, mouth, throat, lungs, heart, liver, spleen, gut, kidneys, tract, marrow, bones, muscles, skin from the top |
+| The art | **Blender now,** matching the existing board, with no coins drawn in code meanwhile |
+| Where | **UAT only.** Its mode screen offers the full body, the newborn and the weakened body beside the standard game. The public web app and the Android app are unchanged |
+| The lymph nodes | Drawn at step 3 of their ways in; a tap says what has lodged and how worn the node is; a button uses its macrophage's free swallow |
+| Hidden invaders | An unseen invader's disease taken out of the view as well, and drawn as the unknown piece |
+| Conditions, the newborn | A chip in the top bar opens a card for each condition; the newborn's turn card says when an infection came from its mother |
+| The order | The layout with its art; then the lymph nodes; then hidden invaders, the conditions and the newborn's card |
+
+### Built: the layout
+
+- **One source still:** the full board's places are a block of their own, `FULL`, in
+  `packages/content/src/board/geometry.json`, written by `pnpm geometry:full`
+  (`tools/geometry-full/generate.ts`) and checked by `--check`; the content refuses a `FULL` block
+  that does not place every organ. Today's board is untouched.
+- **The play screen** draws a body with any organ today's board does not draw on the full board:
+  its own picture, `table/board-full`, the sixteen coins at 0.62 of today's size and the pieces at
+  0.6, on the same disc and camera.
+- **The art:** nine new organ pictograms (`clay/pictograms.ts`), nine coin colours and the full
+  board's scene in the Blender scripts, held to the same gate as the rest (`pnpm art:clay`). Rendered
+  on his PC, which has Blender; this container does not.
+- **On UAT** a new game alone may be any of the three hidden modes, each played from its packs
+  (queue Q20); the weakened body starts on Hard. Locked packs are open there: it is our own build,
+  behind our sign-in. `packages/app/src/uatModes.ts`.
+- **Six sentences** in all twenty catalogues, the three modes' names and lines, translated by
+  Claude and read by no native speaker.
+- **Controls, each fired:** `full-body-is-drawn-on-the-full-board`, `hidden-modes-only-on-uat`.
+- **The engine is untouched,** and the rules stay 4.3.0.
