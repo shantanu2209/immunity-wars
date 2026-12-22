@@ -384,6 +384,18 @@ export const CHIP_POS = pack['CHIP_POS'] as Record<OrganKey, Point>;
 export const BRANCH = pack['BRANCH'] as Record<OrganKey, Record<string, Point>>;
 export const ROUTE = pack['ROUTE'] as Record<RouteKey, Record<string, Point>>;
 export const ENTRY = pack['ENTRY'] as Record<RouteKey, Point & { t: string }>;
+/**
+ * The full-body board (docs/LOOK_PLAN.md §83): every organ, drawn only in a game whose organs are
+ * not all on today's board. Same canvas, same bloodstream, same radii; written by
+ * `pnpm geometry:full` from the layout ruled on 22 December 2026.
+ */
+export const FULL_GEOMETRY = pack['FULL'] as {
+  ORGAN_POS: Record<string, Point>;
+  CHIP_POS: Record<string, Point>;
+  BRANCH: Record<string, Record<string, Point>>;
+  ROUTE: Record<RouteKey, Record<string, Point>>;
+  ENTRY: Record<RouteKey, Point & { t: string }>;
+};
 
 /* --- the anatomical layout (P2.5 item 12): the frame asset and organ positions in its pixel space --- */
 export const FRAME = pack['FRAME'] as FrameDef;

@@ -5,13 +5,21 @@
  */
 import type { DisplayToken, NodeModel } from './Board';
 import { BASE_R, BODY_R, HUB_WELL_R } from './clay';
-import { HUB_POS, type Pt } from './geometry';
+import { HUB_POS, type BoardLayout, type Pt } from './geometry';
 
 /** A resident is drawn smaller than the cells a player moves: it belongs to its organ. */
 const RESIDENT = 0.72;
 /** Pieces sharing a step are drawn smaller, side by side. Index: how many share it. */
 const SHARED = [1, 1, 0.8, 0.68, 0.58];
 const sharedScale = (n: number): number => SHARED[Math.min(n, SHARED.length - 1)] ?? 0.58;
+
+/**
+ * On the full-body board (docs/LOOK_PLAN.md §83) a piece on a step is drawn at this share of its
+ * size, and pieces sharing a step stand one behind the other along its branch or lane, not side
+ * by side: neighbouring branches are only 11.25 degrees apart, so side by side would put them on
+ * the next branch. A step there is 40 units from the next along its line.
+ */
+export const FULL_PIECE = 0.6;
 
 const atHub = (node: NodeModel): boolean => node.pos.x === HUB_POS.x && node.pos.y === HUB_POS.y;
 
@@ -26,12 +34,28 @@ const atHub = (node: NodeModel): boolean => node.pos.x === HUB_POS.x && node.pos
  * ring at its edge, because cells leaving the bloodstream is the normal state of a game and a
  * ring loses pieces gracefully.
  */
-export function clayLayout(node: NodeModel, i: number): { pos: Pt; scale: number } {
+export function clayLayout(
+  node: NodeModel,
+  i: number,
+  layout: BoardLayout = 'standard',
+): { pos: Pt; scale: number } {
   const t = node.display[i];
   if (!t) return { pos: node.pos, scale: 1 };
   const own = (tok: DisplayToken): number => (tok.resident === true ? RESIDENT : 1);
   if (!atHub(node)) {
     const n = node.display.length;
+    if (layout === 'full') {
+      const s = sharedScale(n) * FULL_PIECE;
+      const step = (BODY_R * 2 - 12) * s;
+      const dx = node.pos.x - HUB_POS.x;
+      const dy = node.pos.y - HUB_POS.y;
+      const d = Math.hypot(dx, dy) || 1;
+      const off = (i - (n - 1) / 2) * step;
+      return {
+        pos: { x: node.pos.x + (dx / d) * off, y: node.pos.y + (dy / d) * off },
+        scale: s * own(t),
+      };
+    }
     const s = sharedScale(n);
     const step = (BODY_R * 2 - 12) * s;
     return { pos: { x: node.pos.x + (i - (n - 1) / 2) * step, y: node.pos.y }, scale: s * own(t) };

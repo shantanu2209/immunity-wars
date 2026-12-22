@@ -43,7 +43,7 @@ function places(changes: readonly Change[], now: Picture): Pt[] {
   for (const c of changes) {
     if (c.kind === 'leave') out.push(c.piece.at);
     else if (c.kind === 'hurt') {
-      const coin = organCoin(c.organ);
+      const coin = organCoin(c.organ, now.layout);
       if (coin) out.push(coin);
     } else {
       const here = at(c.key);

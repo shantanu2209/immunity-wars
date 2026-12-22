@@ -32,7 +32,7 @@ import {
   type Located,
   type ReadyTurn,
 } from '../board/Board';
-import { tokenPos } from '../board/geometry';
+import { layoutOf, tokenPos, type BoardLayout } from '../board/geometry';
 import { t } from '../i18n';
 import { SPOKEN_ONLY } from '../kit/spoken';
 import { cellDisplayName, diseaseDisplayName, residentDisplayName } from '../names';
@@ -44,8 +44,8 @@ interface Place {
   what: string[];
 }
 
-const keyOf = (loc: Located): string | null => {
-  const pos = tokenPos(loc);
+const keyOf = (loc: Located, layout: BoardLayout): string | null => {
+  const pos = tokenPos(loc, layout);
   return pos ? `${String(pos.x)}:${String(pos.y)}` : null;
 };
 
@@ -62,8 +62,9 @@ export function BoardList({
 }): ReactElement {
   const nodes = buildNodeModel(view, readyTurn);
   const places = new Map<string, Place>();
+  const layout = layoutOf(view as { organs?: unknown });
   const add = (loc: Located, name: string): void => {
-    const key = keyOf(loc);
+    const key = keyOf(loc, layout);
     if (key === null) return;
     const place = places.get(key) ?? { key, where: whereText(loc), what: [] };
     place.what.push(name);

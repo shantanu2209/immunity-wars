@@ -19,7 +19,7 @@
  * Pure, so it is tested as a model (`changes.test.ts`) before the board plays anything from it.
  */
 import type { KitSound } from '../kit/sound';
-import type { Pt } from './geometry';
+import type { BoardLayout, Pt } from './geometry';
 
 /** One piece as it is drawn: enough to say where it was and what it stood for. */
 export interface Drawn {
@@ -39,6 +39,8 @@ export interface Picture {
   pieces: readonly Drawn[];
   /** Each organ's health. */
   organs: Readonly<Record<string, number>>;
+  /** The board it is drawn on: today's, or the full body's (docs/LOOK_PLAN.md §83). */
+  layout?: BoardLayout;
 }
 
 export type Change =

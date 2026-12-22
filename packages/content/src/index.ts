@@ -165,6 +165,7 @@ export {
   DERIVED,
   ENTRY,
   FACT,
+  FULL_GEOMETRY,
   HUB,
   ORGAN_ART,
   UI_I18N_EN,
