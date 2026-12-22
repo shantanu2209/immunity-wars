@@ -55,7 +55,7 @@ cd "$BASE" && ls -1d 20*/ | sort | head -n -3 | xargs -r rm -rf
 /usr/local/sbin/iw-uat-relay-site
 STATUS=000
 for _ in $(seq 1 30); do
-  STATUS="$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8791/relay)"
+  STATUS="$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8791/relay || true)"
   [ "$STATUS" = 426 ] && break
   sleep 1
 done
