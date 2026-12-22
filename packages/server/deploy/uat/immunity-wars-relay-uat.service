@@ -2,7 +2,7 @@
 # relay as the public one, started with OTHER_BODIES=1 so that it makes rooms for the full body,
 # the newborn and the weakened body, of up to twenty-three. Installed by
 # packages/server/deploy/uat/deploy-uat-relay.sh. The public relay (immunity-wars-relay, port 8787)
-# is not touched. Listens on 127.0.0.1:8788 only, behind Caddy and the tutor's sign-in. Keeps no
+# is not touched. Listens on 127.0.0.1:8791 only, behind Caddy and the tutor's sign-in. Keeps no
 # counts of play and writes no file.
 [Unit]
 Description=The Immunity Wars relay for UAT
@@ -11,7 +11,7 @@ Wants=network-online.target
 
 [Service]
 DynamicUser=yes
-Environment=PORT=8788 HOST=127.0.0.1 TRUST_PROXY=1 NODE_ENV=production OTHER_BODIES=1
+Environment=PORT=8791 HOST=127.0.0.1 TRUST_PROXY=1 NODE_ENV=production OTHER_BODIES=1
 ExecStart=/usr/bin/node /opt/immunity-wars/relay-uat/current/relay.mjs
 Restart=always
 RestartSec=2

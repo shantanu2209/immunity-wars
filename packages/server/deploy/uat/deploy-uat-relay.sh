@@ -10,7 +10,7 @@
 #   SERVER=deploy@<server address> UAT_RELAY_URL=wss://uat.immunity-wars.flameofprometheus.com/relay \
 #     bash tools/tutor/deploy/deploy-uat.sh
 #
-# The same relay as the public one, its own service (immunity-wars-relay-uat, port 8788), started
+# The same relay as the public one, its own service (immunity-wars-relay-uat, port 8791), started
 # with OTHER_BODIES=1. THE PUBLIC RELAY IS NOT TOUCHED: not its files, its service or its port.
 # Restarted only if nobody is connected to it; FORCE=1 restarts anyway. The last three kept.
 set -euo pipefail
@@ -32,8 +32,8 @@ HERE=packages/server/deploy/uat
 "$SSH" -o BatchMode=yes "$SERVER" "sudo VERSION='$VERSION' FORCE='${FORCE:-0}' bash -s" <<'REMOTE'
 set -euo pipefail
 # The port must be free, or this relay's.
-if ss -Hltn '( sport = :8788 )' | grep -q . && ! systemctl is-active --quiet immunity-wars-relay-uat; then
-  echo "REFUSED: something else listens on 8788." >&2; exit 1
+if ss -Hltn '( sport = :8791 )' | grep -q . && ! systemctl is-active --quiet immunity-wars-relay-uat; then
+  echo "REFUSED: something else listens on 8791." >&2; exit 1
 fi
 BASE=/opt/immunity-wars/relay-uat
 install -d -m 0755 -o root -g root "$BASE"
@@ -45,7 +45,7 @@ install -m 0755 /tmp/uat-relay-site.sh /usr/local/sbin/iw-uat-relay-site
 rm -f /tmp/relay.mjs /tmp/relay.mjs.map /tmp/immunity-wars-relay-uat.service /tmp/uat-relay-site.sh
 systemctl daemon-reload
 systemctl enable --quiet immunity-wars-relay-uat
-CONNECTED="$(ss -Htn state established '( sport = :8788 )' | wc -l)"
+CONNECTED="$(ss -Htn state established '( sport = :8791 )' | wc -l)"
 if [ "$CONNECTED" != 0 ] && [ "$FORCE" != 1 ]; then
   echo "NOT restarted: $CONNECTED connection(s) open. The new version runs at the next restart."
 else
@@ -55,7 +55,7 @@ cd "$BASE" && ls -1d 20*/ | sort | head -n -3 | xargs -r rm -rf
 /usr/local/sbin/iw-uat-relay-site
 STATUS=000
 for _ in $(seq 1 30); do
-  STATUS="$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8788/relay)"
+  STATUS="$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8791/relay)"
   [ "$STATUS" = 426 ] && break
   sleep 1
 done
