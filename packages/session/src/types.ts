@@ -165,6 +165,17 @@ export interface NewGameConfig {
    * as the packs a mode plays give them (`poolFor`). Absent, a game holds everything.
    */
   readonly pool?: { readonly diseases: readonly string[]; readonly organs: readonly string[] };
+  /** An outbreak (queue Q48): a scenario's. Never a room's. */
+  readonly outbreak?: {
+    readonly arrivals: readonly { readonly dz: string; readonly chance: readonly number[] }[];
+    readonly background: number;
+    readonly events: readonly {
+      readonly turn: number;
+      readonly kind: 'reveal' | 'stop';
+      readonly dz: string;
+    }[];
+    readonly lastTurn?: number;
+  };
 }
 
 /**

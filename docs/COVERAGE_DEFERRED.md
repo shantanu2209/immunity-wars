@@ -55,7 +55,7 @@ because it is an engine change that deliberately re-baselines the corpus.
 - `simulate.ts:335` `cascadePct: lossTurns.length ? cascade / lossTurns.length : 0,`
 - `simulate.ts:368` `if (!n) return [];`
 
-## Uncategorised — still open (73 arms)
+## Uncategorised — still open (78 arms)
 
 Neither multiplayer nor bot-conditional. This is the honest remaining gap.
 
@@ -75,29 +75,34 @@ Neither multiplayer nor bot-conditional. This is the honest remaining gap.
 - `schema.ts:1049` `if (pt) inView(pt, ['ANATOMY_FULL', 'ALL_OVER', o]);`
 - `schema.ts:1054` `if (!placedRoutes.includes(r)) {`
 - `schema.ts:1144` `if (!(o in p.FULL.ORGAN_POS)) {`
-- `actions.ts:239` `if (g.phase !== 'command') return err('Not in command.');`
-- `actions.ts:316` `if (!c) return err('B-Cell is stationary.');`
-- `actions.ts:352` `if (!c) return err('B-Cell is stationary.');`
-- `actions.ts:401` `if (apNow(g) < 1) return err('No Action Points.');`
-- `actions.ts:437` `if (g.memory[dz]) return err('You are already immune to that.');`
-- `actions.ts:443` `if (apNow(g) < 1) return err('No Action Points.');`
-- `actions.ts:557` `if (apNow(g) < 1) return err('No Action Points.');`
-- `actions.ts:587` `if (!['macrophage', 'eosinophil'].includes(ck as string)) {`
-- `actions.ts:716` `if (!iv) return err('No such pathogen.');`
-- `actions.ts:721` `if (!attackable(iv)) return err('Cannot reach it in the bloodstream yet.');`
-- `actions.ts:724` `if (apNow(g) < MEMORY_RESPONSE_AP_HARD)`
-- `actions.ts:1082` `if (!org) return;`
-- `construct.ts:122` `if (!org) return;`
-- `construct.ts:131` `if (org.hp === 0 && !org.failed) {`
-- `construct.ts:131` `if (org.hp === 0 && !org.failed) {`
-- `construct.ts:242` `default:`
-- `construct.ts:204` `if (!g.deck.length) g.deck = shuffle(g.discard.splice(0));`
-- `construct.ts:377` `: undefined;`
-- `construct.ts:382` `} else if (lodgesInNode(g, c.dz, 'contact')) {`
-- `construct.ts:433` `? [iv.forced as OrganKey]`
-- `construct.ts:770` `if (!c) continue;`
-- `construct.ts:780` `if (card && pool.diseases.includes(dz)) extra.push({ ...card });`
-- `construct.ts:799` `if (picked.length) {`
+- `actions.ts:240` `if (g.phase !== 'command') return err('Not in command.');`
+- `actions.ts:317` `if (!c) return err('B-Cell is stationary.');`
+- `actions.ts:353` `if (!c) return err('B-Cell is stationary.');`
+- `actions.ts:402` `if (apNow(g) < 1) return err('No Action Points.');`
+- `actions.ts:438` `if (g.memory[dz]) return err('You are already immune to that.');`
+- `actions.ts:444` `if (apNow(g) < 1) return err('No Action Points.');`
+- `actions.ts:558` `if (apNow(g) < 1) return err('No Action Points.');`
+- `actions.ts:588` `if (!['macrophage', 'eosinophil'].includes(ck as string)) {`
+- `actions.ts:717` `if (!iv) return err('No such pathogen.');`
+- `actions.ts:722` `if (!attackable(iv)) return err('Cannot reach it in the bloodstream yet.');`
+- `actions.ts:725` `if (apNow(g) < MEMORY_RESPONSE_AP_HARD)`
+- `actions.ts:1021` `!(memoryHit(g, c.dz) && c.type !== 'venom');`
+- `actions.ts:1150` `if (!org) return;`
+- `construct.ts:131` `if (new Set(dzs).size !== dzs.length)`
+- `construct.ts:142` `if (!Number.isInteger(e.turn) || e.turn < 1)`
+- `construct.ts:145` `if (o.lastTurn !== undefined) {`
+- `construct.ts:146` `if (!Number.isInteger(o.lastTurn) || o.lastTurn < 1)`
+- `construct.ts:175` `if (!org) return;`
+- `construct.ts:184` `if (org.hp === 0 && !org.failed) {`
+- `construct.ts:184` `if (org.hp === 0 && !org.failed) {`
+- `construct.ts:295` `default:`
+- `construct.ts:257` `if (!g.deck.length) g.deck = shuffle(g.discard.splice(0));`
+- `construct.ts:430` `: undefined;`
+- `construct.ts:435` `} else if (lodgesInNode(g, c.dz, 'contact')) {`
+- `construct.ts:486` `? [iv.forced as OrganKey]`
+- `construct.ts:828` `if (!c) continue;`
+- `construct.ts:838` `if (card && pool.diseases.includes(dz)) extra.push({ ...card });`
+- `construct.ts:857` `if (picked.length) {`
 - `effects.ts:66` `if (/Cellulitis/.test(iv.disease) && by === 'antibody') s2.strepKilledByAntibody = true;`
 - `queries.ts:167` `return home === 'mouth' || g.organList.includes(home) ? home : null;`
 - `queries.ts:263` `const node = g.nodes ? g.nodes[lane] : undefined;`

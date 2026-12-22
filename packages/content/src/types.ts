@@ -402,7 +402,20 @@ export interface ModeDef {
 export type ScenarioStar =
   | { readonly kind: 'won' }
   | { readonly kind: 'wonBy'; readonly turn: number }
-  | { readonly kind: 'organsWhole'; readonly atLeast: number };
+  | { readonly kind: 'organsWhole'; readonly atLeast: number }
+  | { readonly kind: 'organNeverHurt'; readonly organ: string };
+
+/** AN OUTBREAK a scenario plays (queue Q48): see `NewGameConfig.outbreak` in the engine. */
+export interface ScenarioOutbreak {
+  readonly arrivals: readonly { readonly dz: string; readonly chance: readonly number[] }[];
+  readonly background: number;
+  readonly events: readonly {
+    readonly turn: number;
+    readonly kind: 'reveal' | 'stop';
+    readonly dz: string;
+  }[];
+  readonly lastTurn?: number;
+}
 
 /** A SCENARIO: a set start (queue Q19), set arrivals (queue Q13), its dice, and its stars. */
 export interface ScenarioDef {
@@ -413,4 +426,10 @@ export interface ScenarioDef {
   readonly placed: readonly { readonly dz: string; readonly step?: number }[];
   readonly written: readonly (readonly string[])[];
   readonly stars: readonly ScenarioStar[];
+  /** The outbreak it plays (queue Q48), where it is one. */
+  readonly outbreak?: ScenarioOutbreak;
+  /** Offered to choose, on the builds that offer scenarios. Absent, it is not. */
+  readonly offered?: boolean;
+  /** Where its real figures come from: each a citation as published, and where to read it. */
+  readonly sources?: readonly { readonly cite: string; readonly url: string }[];
 }

@@ -238,5 +238,8 @@
   "spread.spreadFromTheToThe": "<b>{disease}</b> {name} سے <b>{name2}</b> تک پھیل گیا۔",
   "construct.theDamagedAlsoHurtTheIntegrity": "خراب {name} نے <b>{name2}</b> کو بھی چوٹ پہنچائی: صحت {hp}/{max}۔",
   "actions.theSoreMouthLetsOneMore": "دکھتا منہ ایک اور انفیکشن کو اندر آنے دیتا ہے۔",
-  "actions.theSoreThroatLetsOneMore": "دکھتا گلا ایک اور انفیکشن کو اندر آنے دیتا ہے۔"
+  "actions.theSoreThroatLetsOneMore": "دکھتا گلا ایک اور انفیکشن کو اندر آنے دیتا ہے۔",
+  "actions.anUnknownInfectionEnteredNobodyYet": "ایک انجان انفیکشن داخل ہوا۔ ابھی کوئی نہیں جانتا کہ یہ کیا ہے۔",
+  "actions.theInfectionHasBeenIdentified": "انفیکشن کی شناخت ہو گئی: <b>{dz}</b>۔",
+  "actions.noLongerArrivesTheChainOf": "<b>{dz}</b> اب نہیں آتا: انفیکشن کی کڑی ٹوٹ گئی ہے۔"
 }

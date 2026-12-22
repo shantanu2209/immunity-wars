@@ -15,6 +15,7 @@ import { useState, type CSSProperties, type ReactElement } from 'react';
 
 import { t } from '../i18n';
 import { KitButton } from '../kit/Button';
+import { SPOKEN_ONLY } from '../kit/spoken';
 import { COLOUR, TYPE } from '../kit/tokens';
 import { LogPanel, type LogLine } from '../panels/LogPanel';
 
@@ -74,6 +75,7 @@ export function ResultScreen({
   onTitle,
   onTogether = null,
   rematch = null,
+  scenario = null,
 }: {
   won: boolean;
   /** Display name of the organ that fell; null on a win or a non-organ loss. */
@@ -101,6 +103,15 @@ export function ResultScreen({
    * Null alone, and once the room is out of reach.
    */
   rematch?: { mine: boolean; onRematch: () => void } | null;
+  /**
+   * A REAL OUTBREAK (section 86): its stars, and what really happened, what the game simplifies and
+   * where its figures come from. Change difficulty is then the way to the other outbreaks.
+   */
+  scenario?: {
+    id: string;
+    stars: readonly { label: string; met: boolean }[];
+    sources: readonly { cite: string; url: string }[];
+  } | null;
 }): ReactElement {
   const [showLog, setShowLog] = useState(false);
   const figure = (label: string, value: number): ReactElement => (
@@ -134,7 +145,58 @@ export function ResultScreen({
         {figure(t('result.organsDamaged'), stats.organsDamaged)}
         {figure(t('result.antibodies'), stats.antibodiesMade)}
       </div>
-      {difficulty === 'training' ? (
+      {scenario !== null ? (
+        <>
+          <div data-result-stars="" style={{ ...CARD, textAlign: 'left' }}>
+            <h2 style={SECTION}>
+              {t('outbreaks.result.stars', {
+                got: scenario.stars.filter((s) => s.met).length,
+                of: scenario.stars.length,
+              })}
+            </h2>
+            {scenario.stars.map((s) => (
+              <div
+                key={s.label}
+                data-star-met={s.met ? 'yes' : 'no'}
+                style={{ ...BODY, margin: '4px 0', display: 'flex', gap: 8 }}
+              >
+                <span
+                  aria-hidden="true"
+                  style={{ color: s.met ? COLOUR.goldEdge : COLOUR.inkSoft }}
+                >
+                  {s.met ? '\u2605' : '\u2606'}
+                </span>
+                <span>
+                  {s.label}
+                  <span data-spoken-only="" style={SPOKEN_ONLY}>
+                    {t(s.met ? 'outbreaks.result.met' : 'outbreaks.result.notMet')}
+                  </span>
+                </span>
+              </div>
+            ))}
+          </div>
+          <div data-result-debrief="" style={{ ...CARD, textAlign: 'left' }}>
+            <h2 style={SECTION}>{t('outbreaks.debrief.happened')}</h2>
+            <p style={BODY}>{t(`scenario.${scenario.id}.happened`)}</p>
+            <h2 style={SECTION}>{t('outbreaks.debrief.simplified')}</h2>
+            <p style={BODY}>{t(`scenario.${scenario.id}.simplified`)}</p>
+            <h2 style={SECTION}>{t('outbreaks.debrief.sources')}</h2>
+            {scenario.sources.map((s) => (
+              <p key={s.url} style={{ ...BODY, margin: '4px 0' }}>
+                <a
+                  href={s.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{ color: COLOUR.ink }}
+                >
+                  {s.cite}
+                </a>
+              </p>
+            ))}
+          </div>
+        </>
+      ) : null}
+      {difficulty === 'training' && scenario === null ? (
         <>
           <div data-result-differences="" style={{ ...CARD, textAlign: 'left' }}>
             <h2 style={SECTION}>
@@ -206,7 +268,7 @@ export function ResultScreen({
           </KitButton>
           <div style={PAIR}>
             <KitButton style={{ flex: '1 1 0', minWidth: 0 }} onPress={onChangeDifficulty}>
-              {t('result.changeDifficulty')}
+              {t(scenario !== null ? 'outbreaks.others' : 'result.changeDifficulty')}
             </KitButton>
             <KitButton style={{ flex: '1 1 0', minWidth: 0 }} onPress={onTitle}>
               <ScreenIcon kind="home" />

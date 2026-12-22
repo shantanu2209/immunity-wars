@@ -238,5 +238,8 @@
   "spread.spreadFromTheToThe": "<b>{disease}</b>이(가) {name}에서 <b>{name2}</b>(으)로 퍼졌다.",
   "construct.theDamagedAlsoHurtTheIntegrity": "손상된 {name}이 <b>{name2}</b>도 다치게 했습니다: 온전함 {hp}/{max}.",
   "actions.theSoreMouthLetsOneMore": "아픈 입으로 감염이 하나 더 들어옵니다.",
-  "actions.theSoreThroatLetsOneMore": "아픈 목으로 감염이 하나 더 들어옵니다."
+  "actions.theSoreThroatLetsOneMore": "아픈 목으로 감염이 하나 더 들어옵니다.",
+  "actions.anUnknownInfectionEnteredNobodyYet": "알 수 없는 감염이 들어왔다. 그것이 무엇인지 아직 아무도 모른다.",
+  "actions.theInfectionHasBeenIdentified": "감염의 정체가 밝혀졌다: <b>{dz}</b>.",
+  "actions.noLongerArrivesTheChainOf": "<b>{dz}</b>은(는) 더 이상 들어오지 않는다: 감염의 고리가 끊어졌다."
 }

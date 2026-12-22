@@ -59,6 +59,7 @@ import type {
   Invader,
   LogEntry,
   LymphNode,
+  Outbreak,
   RareState,
   Stats,
   Suppress,
@@ -88,6 +89,23 @@ export interface NewGameConfig {
    */
   placed?: readonly { readonly dz: string; readonly step?: number }[];
   /**
+   * AN OUTBREAK (queue Q48, for scenarios; docs/DEVIATIONS.md #48): its diseases' chances of
+   * arriving turn by turn, the chance of an ordinary draw, the turns on which a disease is named or
+   * stops arriving, and the last turn infections arrive (in place of the difficulty's). An outbreak
+   * has no crisis events and no Pathogen X, and its diseases are dealt by nothing else. Absent, a
+   * game is dealt as it always was.
+   */
+  outbreak?: {
+    readonly arrivals: readonly { readonly dz: string; readonly chance: readonly number[] }[];
+    readonly background: number;
+    readonly events: readonly {
+      readonly turn: number;
+      readonly kind: 'reveal' | 'stop';
+      readonly dz: string;
+    }[];
+    readonly lastTurn?: number;
+  };
+  /**
    * WHAT THE GAME IS MADE OF (queue Q20; docs/DEVIATIONS.md #20): the diseases that may be dealt
    * and the organs in play, by name, as the packs a mode plays give them. A disease or an organ not
    * named is left out; the order of what is left is the tables' own, so a pool that names
@@ -99,6 +117,41 @@ export interface NewGameConfig {
     readonly organs: readonly string[];
     /** The mechanics a pack adds beyond today's game (queue Q26: lymphNodes). */
     readonly mechanics?: readonly string[];
+  };
+}
+
+function makeOutbreak(g: GameState, o: NonNullable<NewGameConfig['outbreak']>): Outbreak {
+  const dzs = o.arrivals.map((a) => a.dz);
+  const isChance = (n: number): boolean => Number.isFinite(n) && n >= 0 && n <= 1;
+  for (const a of o.arrivals) {
+    const c = cardNamed(a.dz);
+    if (!c || c.novel) throw new Error(`newGame: no card can break out as "${a.dz}"`);
+    if (!a.chance.every(isChance)) throw new Error(`newGame: "${a.dz}" has a chance that is none`);
+  }
+  if (new Set(dzs).size !== dzs.length)
+    throw new Error('newGame: an outbreak names a disease twice');
+  if (!isChance(o.background)) throw new Error('newGame: the background chance is none');
+  const turns = Math.max(0, ...o.arrivals.map((a) => a.chance.length));
+  for (let t = 0; t < turns; t += 1) {
+    const sum = o.arrivals.reduce((n, a) => n + (a.chance[t] ?? 0), 0);
+    if (sum > 1 + 1e-9)
+      throw new Error(`newGame: the chances on turn ${String(t + 1)} add up past 1`);
+  }
+  for (const e of o.events) {
+    if (!dzs.includes(e.dz)) throw new Error(`newGame: no outbreak disease is named "${e.dz}"`);
+    if (!Number.isInteger(e.turn) || e.turn < 1)
+      throw new Error(`newGame: an outbreak event falls on no turn`);
+  }
+  if (o.lastTurn !== undefined) {
+    if (!Number.isInteger(o.lastTurn) || o.lastTurn < 1)
+      throw new Error('newGame: an outbreak ends on no turn');
+    g.maxTurn = o.lastTurn;
+  }
+  g.deck = g.deck.filter((c) => !dzs.includes(c.dz));
+  return {
+    arrivals: o.arrivals.map((a) => ({ dz: a.dz, chance: a.chance.slice() })),
+    background: o.background,
+    events: o.events.map((e) => ({ turn: e.turn, kind: e.kind, dz: e.dz })),
   };
 }
 
@@ -678,13 +731,18 @@ export function newGame(cfg: NewGameConfig): GameState {
   // CARRIERS (queue Q44, Shantanu, 19 December 2026; docs/DEVIATIONS.md #44): the same.
   if (pool && pool.mechanics && pool.mechanics.includes('vectors')) g.vectors = true;
 
-  if (g.flags.crisisEvents) {
+  // AN OUTBREAK (queue Q48). Refused here, loudly, as Q13 and Q19 refuse: a name no card carries,
+  // a chance that is not one, a turn whose chances add up past 1, an event for a disease the
+  // outbreak does not bring. Its diseases leave the deck, so they arrive by the outbreak alone.
+  if (cfg.outbreak) g.outbreak = makeOutbreak(g, cfg.outbreak);
+
+  if (g.flags.crisisEvents && !g.outbreak) {
     scheduleEvents(g);
     fireTurnStart(g);
   }
 
   // THE NOVEL PATHOGEN — guaranteed on Hard, likely on Normal, uncommon in Training.
-  if (g.flags.tierB) {
+  if (g.flags.tierB && !g.outbreak) {
     const chance = diff === 'hard' ? 1.0 : diff === 'normal' ? 0.6 : 0.2;
     if (Math.random() < chance) {
       g.novelTurn = 2 + Math.floor(Math.random() * Math.max(1, Math.floor(g.maxTurn * 0.5)));

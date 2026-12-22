@@ -238,5 +238,8 @@
   "spread.spreadFromTheToThe": "<b>{disease}</b> {name} માંથી <b>{name2}</b> માં ફેલાયો.",
   "construct.theDamagedAlsoHurtTheIntegrity": "નુકસાન પામેલા {name} એ <b>{name2}</b> ને પણ ઈજા પહોંચાડી: આરોગ્ય {hp}/{max}.",
   "actions.theSoreMouthLetsOneMore": "દુખતું મોં વધુ એક ચેપને અંદર આવવા દે છે.",
-  "actions.theSoreThroatLetsOneMore": "દુખતું ગળું વધુ એક ચેપને અંદર આવવા દે છે."
+  "actions.theSoreThroatLetsOneMore": "દુખતું ગળું વધુ એક ચેપને અંદર આવવા દે છે.",
+  "actions.anUnknownInfectionEnteredNobodyYet": "એક અજાણ્યો ચેપ પ્રવેશ્યો. તે શું છે તે હજી કોઈ જાણતું નથી.",
+  "actions.theInfectionHasBeenIdentified": "ચેપની ઓળખ થઈ ગઈ: <b>{dz}</b>.",
+  "actions.noLongerArrivesTheChainOf": "<b>{dz}</b> હવે આવતો નથી: ચેપની સાંકળ તૂટી ગઈ છે."
 }

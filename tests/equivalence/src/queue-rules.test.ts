@@ -3909,3 +3909,112 @@ describe('Q47 (docs/LOOK_PLAN.md section 82): the throat and sinuses', () => {
     }
   });
 });
+
+describe('Q48 (docs/LOOK_PLAN.md section 86): an outbreak', () => {
+  // A scenario's outbreak: its disease's chance of arriving turn by turn, the chance of an ordinary
+  // draw, the turn it is named and the turn it stops arriving, and its last turn. Until it is named
+  // it arrives as an unknown infection. Both engines agree byte for byte.
+  const OUTBREAK = {
+    arrivals: [{ dz: 'Nipah', chance: [0, 0.6, 0.6, 0.6, 0.3, 0.3] }],
+    background: 0.2,
+    events: [
+      { turn: 3, kind: 'reveal', dz: 'Nipah' },
+      { turn: 6, kind: 'stop', dz: 'Nipah' },
+    ],
+    lastTurn: 8,
+  };
+  const CFG = { difficulty: 'training', written: [['Nipah']], outbreak: OUTBREAK };
+  type Line = { t: number; msg: string };
+
+  function play(E: Engine, seed: number, turns: number): Game {
+    installRng(seed);
+    try {
+      const g = E.newGame(CFG) as Game;
+      for (let t = 0; t < turns && !g['lost'] && !g['won']; t += 1)
+        for (const action of ['draw', 'beginCommand', 'endCommand'])
+          E.applyAction(g, { action } as never);
+      return g;
+    } finally {
+      restoreRng();
+    }
+  }
+  const lines = (g: Game): Line[] => (g['log'] as Line[]).slice().reverse();
+
+  it('Q48: an outbreak plays alike in both engines, ends on its own turn, with no crisis and no Pathogen X', () => {
+    for (const seed of Array.from({ length: 30 }, (_, i) => i + 1)) {
+      const [a, b] = ENGINES.map(([, E]) => play(E, seed, 8));
+      expect(JSON.stringify(normalise(a as Game)), `seed ${String(seed)}`).toEqual(
+        JSON.stringify(normalise(b as Game)),
+      );
+    }
+    for (const [name, E] of ENGINES) {
+      installRng(3);
+      try {
+        const g = E.newGame(CFG) as Game;
+        expect(g['maxTurn'], `${name}: THE OUTBREAK DID NOT END ON ITS OWN TURN`).toBe(8);
+        expect(
+          Object.keys((g['events'] ?? {}) as object),
+          `${name}: AN OUTBREAK HAD A CRISIS`,
+        ).toEqual([]);
+        expect(g['novelTurn'], `${name}: AN OUTBREAK HAD PATHOGEN X`).toBeUndefined();
+        expect(
+          (g['deck'] as { dz: string }[]).map((c) => c.dz),
+          name,
+        ).not.toContain('Nipah');
+      } finally {
+        restoreRng();
+      }
+    }
+  });
+
+  it('Q48: it arrives unknown until it is named, and arrives no more once it is stopped', () => {
+    let lateArrivals = 0;
+    for (const [name, E] of ENGINES)
+      for (const seed of Array.from({ length: 30 }, (_, i) => i + 1)) {
+        const g = play(E, seed, 8);
+        const log = lines(g);
+        const first = log.find((l) => l.t === 1 && /infection entered/i.test(l.msg));
+        expect(
+          first?.msg,
+          `${name}, seed ${String(seed)}: TURN 1 WAS NOT AN UNKNOWN INFECTION`,
+        ).toBe('An unknown infection entered. Nobody yet knows what it is.');
+        expect(
+          log.some(
+            (l) => l.t === 3 && l.msg === 'The infection has been identified: <b>Nipah</b>.',
+          ),
+          `${name}: NIPAH WAS NEVER NAMED`,
+        ).toBe(true);
+        expect(
+          log.some((l) => l.t >= 3 && l.msg.startsWith('An unknown infection entered')),
+          `${name}, seed ${String(seed)}: AN UNKNOWN INFECTION CAME AFTER IT WAS NAMED`,
+        ).toBe(false);
+        expect(
+          log.some((l) => l.t >= 6 && l.msg.includes('<b>Nipah</b> entered')),
+          `${name}, seed ${String(seed)}: NIPAH ARRIVED AFTER IT WAS STOPPED`,
+        ).toBe(false);
+        lateArrivals += log.filter(
+          (l) => l.t >= 2 && l.t < 6 && /Nipah<\/b> entered|unknown infection entered/.test(l.msg),
+        ).length;
+      }
+    expect(lateArrivals, 'NIPAH NEVER ARRIVED BY ITS CHANCES').toBeGreaterThan(0);
+  });
+
+  it('Q48: an outbreak is refused when it is no outbreak', () => {
+    const bad = [
+      { ...OUTBREAK, arrivals: [{ dz: 'No such disease', chance: [0.5] }], events: [] },
+      { ...OUTBREAK, arrivals: [{ dz: 'Nipah', chance: [1.5] }] },
+      {
+        ...OUTBREAK,
+        arrivals: [
+          { dz: 'Nipah', chance: [0.7] },
+          { dz: 'Cholera', chance: [0.7] },
+        ],
+      },
+      { ...OUTBREAK, events: [{ turn: 3, kind: 'reveal', dz: 'Cholera' }] },
+      { ...OUTBREAK, background: -1 },
+    ];
+    for (const [name, E] of ENGINES)
+      for (const o of bad)
+        expect(() => E.newGame({ difficulty: 'training', outbreak: o }), name).toThrow(/newGame/);
+  });
+});

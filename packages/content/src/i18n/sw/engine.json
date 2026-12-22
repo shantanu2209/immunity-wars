@@ -238,5 +238,8 @@
   "spread.spreadFromTheToThe": "<b>{disease}</b> imeenea kutoka {name} hadi <b>{name2}</b>.",
   "construct.theDamagedAlsoHurtTheIntegrity": "{name} iliyoharibika iliumiza pia <b>{name2}</b>: uzima {hp}/{max}.",
   "actions.theSoreMouthLetsOneMore": "Mdomo unaouma unaruhusu maambukizi mengine moja kuingia.",
-  "actions.theSoreThroatLetsOneMore": "Koo linalouma linaruhusu maambukizi mengine moja kuingia."
+  "actions.theSoreThroatLetsOneMore": "Koo linalouma linaruhusu maambukizi mengine moja kuingia.",
+  "actions.anUnknownInfectionEnteredNobodyYet": "Maambukizi yasiyojulikana yameingia. Bado hakuna anayejua ni nini.",
+  "actions.theInfectionHasBeenIdentified": "Maambukizi yametambuliwa: <b>{dz}</b>.",
+  "actions.noLongerArrivesTheChainOf": "<b>{dz}</b> haifiki tena: mnyororo wa maambukizi umekatika."
 }

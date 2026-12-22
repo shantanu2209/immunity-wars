@@ -2408,3 +2408,29 @@ through the blood, where in life they are swallowed and cling on the way down, b
 fed from the Nose alone; where the lymph nodes are in play Glandular fever lodges in a node first.
 **Test:** the Q47 cases. Mutation controls `queue-q47-a-throat-card-lands-on-the-throat`,
 `queue-q47-the-throat-says-it-let-one-in`.
+
+## 48. An outbreak (queue Q48)
+
+**What changed.** A new game may be handed an outbreak: for each of its diseases a chance of
+arriving on each turn, a background chance that an ordinary card arrives, events on set turns, and
+the turn the game ends. Each slot of a turn's draw is then one of the outbreak's diseases by its
+chance this turn, or an ordinary card by the background chance, or nothing. Its diseases are taken
+out of the deck, so they arrive only as the outbreak brings them. Until an event `reveal` names it
+(or a cell has seen it), an outbreak's disease arrives as an **unknown infection**: unseen, marked
+unknown, and logged as *"An unknown infection entered. Nobody yet knows what it is."* On the event's
+turn it is identified, and every one in the body is named. From an event `stop`, it arrives no more:
+the chain of infection is cut. An outbreak has no crisis and no Pathogen X.
+
+**Why.** Shantanu, 22 December 2026 ([`LOOK_PLAN.md`](LOOK_PLAN.md) §86): *"let's do outbreak
+scenarios, let's build one and see if it comes out right, then build all the rest"*, under the six
+provisional rulings of 18 December on the scenario mechanism (the body is one real kind of person,
+scheduled events only, real figures each with a source).
+
+**What it does not change.** No game that is not handed an outbreak: the corpus hands none. **The
+rules version stays 4.3.0,** as for Q13 and Q19. A room cannot hand a game an outbreak.
+
+**The oracle.** Made twice, in the port and in `tests/equivalence/src/ruled.ts`.
+
+**Decided by:** Shantanu, 22 December 2026, provisional, with its shape left open for player
+choices, medicines, a map layer and random bodies. **Test:** the Q48 cases. Mutation controls
+`queue-q48-outbreak-arrives-unknown-until-named`, `queue-q48-stopped-disease-arrives-no-more`.

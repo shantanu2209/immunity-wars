@@ -10,6 +10,7 @@
  */
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
+import { t } from '../i18n';
 import { describe, expect, it } from 'vitest';
 
 import { TYPE } from '../kit/tokens';
@@ -83,6 +84,13 @@ describe('a new card says how it came', () => {
   it('unseen, as the unknown pathogen', () => {
     const html = draw({ unseen: true, novel: true }, '');
     expect(html).toContain('data-arrival-unseen');
+  });
+
+  it('in an outbreak, as an infection nobody yet knows (queue Q48)', () => {
+    const html = draw({ unseen: true, unknown: true, novel: true }, '');
+    expect(html, 'AN UNKNOWN OUTBREAK CARD DOES NOT SAY SO').toContain('data-arrival-unknown');
+    expect(html).toContain(t('arrivals.unknown'));
+    expect(html).not.toContain('Nipah');
   });
 
   it('own flora by its home, and a carried germ by its carrier, not by a way in (§84)', () => {

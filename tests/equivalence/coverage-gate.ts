@@ -244,11 +244,6 @@ const RULE_B: Demonstrated[] = [
   },
   {
     file: 'actions.ts',
-    match: 'if (pool.length) {',
-    why: "pool is empty only when Pathogen X is the ONLY disease ever seen, and turn 1's spawn precedes novelTurn, so a non-X disease is always seen first. Demonstrated over 300 games",
-  },
-  {
-    file: 'actions.ts',
     match: 'if (c) g.discard.push(c as never);',
     why: 'conservation: every drawn card is pushed to discard at draw time, so deck and discard cannot both be empty while cards remain drawable — the pop after reshuffle always yields. Demonstrated over 300 games',
   },

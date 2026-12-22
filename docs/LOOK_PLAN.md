@@ -5884,3 +5884,52 @@ Put to him as three choices, each with a recommendation, he answered: *"yes to a
 - **UAT players cannot join a public player's room,** and the other way round: two relays.
 - **Control, fired:** `captain-takes-the-unheld-seats`.
 
+
+
+## 86. Ruled 22 December 2026: real outbreaks, Nipah in Kerala first
+
+He picked outbreak scenarios as the next piece: *"let's do outbreak scenarios, let's build one and
+see if it comes out right, then build all the rest (i hope our data on outbreaks is up to date and
+comprehensive? if reqeuired do another pass, we should have all of them)."* The data had a second
+pass the same day: 47 outbreaks, 39 with every figure checked against a source. The mechanism keeps
+to the six provisional rulings of 18 December: the body is one real kind of person in the outbreak,
+never the city; scheduled events only, with no public-health choices for the player yet; real
+figures only, each with a source; a turn is not a fixed number of days. Nothing in it is to block
+player choices, medicines, a map layer or random bodies later.
+
+### Built: an outbreak, in the engine (queue Q48)
+
+[`DEVIATIONS.md`](DEVIATIONS.md) #48 has the whole of it. A scenario may carry an outbreak: each of
+its diseases' chance of arriving turn by turn, a background chance of an ordinary card, events on set
+turns, and its last turn. Until it is identified, the outbreak's disease arrives as an infection
+nobody yet knows; on the turn of a `reveal` it is named; from a `stop` it arrives no more. No crisis
+and no Pathogen X. The engine's three new sentences are in all twenty catalogues.
+
+### Built: Nipah in Kerala, 2018, on UAT
+
+| What | How the game plays it | Where the figure comes from |
+|---|---|---|
+| The body | The immune system of a relative caring for a patient in hospital, made up for the game, not a real person | The relatives and staff infected in the wards |
+| Turn 1 | One unknown infection arrives | The first patient's infection was not recognised |
+| Turns 2 to 5 | Half a chance each turn of another, then a quarter; a quarter of an ordinary card besides | Spread in the wards to family, patients and staff |
+| Turn 3 | It is named Nipah | Samples sent to the NIV, Pune, came back positive |
+| Turn 6 | It arrives no more | More than 2,600 contacts traced and kept apart for 21 days; no case after 1 June |
+| Turn 8 | The game ends; clear the body to win | Declared over in July |
+| The stars | Win; win without the brain ever being hurt; win by turn 11 | Nipah kills by swelling of the brain |
+
+- **Sources, on the result:** Arunkumar et al., *Outbreak investigation of Nipah virus disease in
+  Kerala, India, 2018* (J Infect Dis 2019); WHO Disease Outbreak News, 7 August 2018.
+- **What the result says the game simplifies:** a turn is not a day; the body is made up; most who
+  caught it died, where the game can be won; there was no medicine, and an antibody flown in from
+  Australia is not shown in any source to have been given, so the game has none.
+- **What a player sees:** *Real outbreaks* on the UAT title; a screen listing each outbreak with its
+  stars; the story on turn 1's card; a card of news on the turns it happens; at the end, the stars
+  won and what really happened. A game of an outbreak is played on its own dice and is not saved.
+- **Only UAT offers it.** The public web app and the Android app have no *Real outbreaks*, and a
+  test holds that.
+- **Controls, each fired:** `queue-q48-outbreak-arrives-unknown-until-named`,
+  `queue-q48-stopped-disease-arrives-no-more`, `outbreak-only-on-uat`,
+  `outbreak-result-gives-its-sources`, `scenario-says-an-unknown-arrival`.
+- **Unruled, and his to overrule:** every chance and turn above; the three stars; Easy as its
+  difficulty; the words, translated by Claude and read by no native speaker. **The other outbreaks
+  wait for his check of this one.**

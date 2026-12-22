@@ -238,5 +238,8 @@
   "spread.spreadFromTheToThe": "<b>{disease}</b> {name}ରୁ <b>{name2}</b>କୁ ବ୍ୟାପିଲା।",
   "construct.theDamagedAlsoHurtTheIntegrity": "କ୍ଷତିଗ୍ରସ୍ତ {name} <b>{name2}</b>କୁ ମଧ୍ୟ ଆଘାତ କଲା: ଅଖଣ୍ଡତା {hp}/{max}।",
   "actions.theSoreMouthLetsOneMore": "ଯନ୍ତ୍ରଣାଦାୟକ ପାଟି ଆଉ ଏକ ସଂକ୍ରମଣକୁ ଭିତରକୁ ଆସିବାକୁ ଦିଏ।",
-  "actions.theSoreThroatLetsOneMore": "ଯନ୍ତ୍ରଣାଦାୟକ ଗଳା ଆଉ ଏକ ସଂକ୍ରମଣକୁ ଭିତରକୁ ଆସିବାକୁ ଦିଏ।"
+  "actions.theSoreThroatLetsOneMore": "ଯନ୍ତ୍ରଣାଦାୟକ ଗଳା ଆଉ ଏକ ସଂକ୍ରମଣକୁ ଭିତରକୁ ଆସିବାକୁ ଦିଏ।",
+  "actions.anUnknownInfectionEnteredNobodyYet": "ଏକ ଅଜଣା ସଂକ୍ରମଣ ପ୍ରବେଶ କଲା। ଏହା କ'ଣ, ଏଯାଏଁ କେହି ଜାଣନ୍ତି ନାହିଁ।",
+  "actions.theInfectionHasBeenIdentified": "ସଂକ୍ରମଣ ଚିହ୍ନଟ ହେଲା: <b>{dz}</b>।",
+  "actions.noLongerArrivesTheChainOf": "<b>{dz}</b> ଆଉ ଆସେ ନାହିଁ: ସଂକ୍ରମଣର ଶୃଙ୍ଖଳ ଭାଙ୍ଗିଗଲା।"
 }

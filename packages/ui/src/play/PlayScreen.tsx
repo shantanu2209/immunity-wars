@@ -206,8 +206,14 @@ export function PlayScreen({
   tableRefusal = null,
   tableSaid = [],
   onSay = null,
+  story = null,
 }: {
   session: PlaySessionLike;
+  /**
+   * A REAL OUTBREAK's story (section 86): who the body is, said on turn 1's card, and what happened
+   * in the real outbreak on the turns it happens, each said once, as the turn begins.
+   */
+  story?: { opening: string; onTurn: Readonly<Record<number, string>> } | null;
   /**
    * THE GUIDED GAME (stage L6, `guide/model.ts`): the lesson this game is, or null for every
    * other game. The screen leads the player through it one lit control at a time, and tells the
@@ -477,6 +483,20 @@ export function PlayScreen({
     false,
   );
   const prevGameRef = useRef<ViewState | null>(null);
+  // WHAT HAPPENED IN THE REAL OUTBREAK this turn, said once as the turn begins (section 86). A
+  // dialog, because a turn may bring no new card, and then there is no stage of new cards to say it on.
+  const storyRef = useRef(story);
+  storyRef.current = story;
+  useEffect(() => {
+    const said = storyRef.current?.onTurn[Number(authView.game['turn'] ?? 0)];
+    if (said === undefined) return;
+    dialogs.enqueue({
+      id: `story:${String(authView.game['turn'])}`,
+      title: t('outbreaks.news'),
+      body: said,
+      dismissLabel: t('outbreaks.newsOk'),
+    });
+  }, [authView]);
   useEffect(() => {
     const g = authView.game;
     const prev = prevGameRef.current;
@@ -504,6 +524,7 @@ export function PlayScreen({
         remembered: iv['remembered'] === true,
         novel: iv['novel'] === true,
         unseen: iv['unseen'] === true,
+        unknown: iv['unknown'] === true,
         mother: iv['mother'] === 'placenta' ? 'placenta' : iv['mother'] ? 'birth' : null,
         flora: typeof iv['flora'] === 'string' ? iv['flora'] : null,
         carrier: typeof iv['carrier'] === 'string' ? iv['carrier'] : null,
@@ -1211,6 +1232,11 @@ export function PlayScreen({
         <MiddleCard>
           {firstTurn ? (
             <div data-middle-view="goal">
+              {story !== null ? (
+                <p data-story-opening="" style={{ margin: '0 0 8px' }}>
+                  {story.opening}
+                </p>
+              ) : null}
               <div style={SAY.label}>{t('goal.title')}</div>
               <GoalBody maxTurn={maxTurn} lastTurn={maxTurn + GRACE_CLEAR} together={p.together} />
             </div>

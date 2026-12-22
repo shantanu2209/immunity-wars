@@ -208,6 +208,13 @@ in English and Hindi, through Claude. **It is not part of the app**, the app's `
 still not built, and nothing a player sees changed. It keeps nothing; its key is on the server and
 in no file here.
 
+**Real outbreaks are scenarios, on UAT only, from 22 December 2026** (plan §86; queue Q48,
+`docs/DEVIATIONS.md` #48): a scenario may carry an outbreak, whose diseases arrive by their own
+chance turn by turn, unknown until a set turn names them, and no more once a set turn cuts the chain.
+The first is Nipah in Kerala, 2018 (`packages/content/src/scenarios/scenarios.json`), with its
+sources on its result; the others wait for his check of it. Rules 4.3.0 still. Nothing of it is in
+the public app.
+
 **What Phase 2 owed when it paused** (20 September 2026, `docs/PHASE2_PAUSE.md`) is carried by the
 plan: the handset performance pass is measured on the S25, and still settles locked decision #1
 (Capacitor vs React Native) **before Phase 4's release, which must not happen without it** (the

@@ -238,5 +238,8 @@
   "spread.spreadFromTheToThe": "<b>{disease}</b>从{name}扩散到了<b>{name2}</b>。",
   "construct.theDamagedAlsoHurtTheIntegrity": "受损的{name}也伤到了<b>{name2}</b>：完好度 {hp}/{max}。",
   "actions.theSoreMouthLetsOneMore": "疼痛的口腔又放进来一个感染。",
-  "actions.theSoreThroatLetsOneMore": "疼痛的咽喉又放进来一个感染。"
+  "actions.theSoreThroatLetsOneMore": "疼痛的咽喉又放进来一个感染。",
+  "actions.anUnknownInfectionEnteredNobodyYet": "一种未知的感染进入了身体。还没有人知道它是什么。",
+  "actions.theInfectionHasBeenIdentified": "感染已被查明：<b>{dz}</b>。",
+  "actions.noLongerArrivesTheChainOf": "<b>{dz}</b>不再到来：传播链已被切断。"
 }

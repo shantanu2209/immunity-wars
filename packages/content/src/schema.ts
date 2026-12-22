@@ -1736,7 +1736,27 @@ const StarS = z.discriminatedUnion('kind', [
   z.strictObject({ kind: z.literal('wonBy'), turn: z.number().int().min(1).max(60) }),
   /** At least this many organs ended the game at full integrity. */
   z.strictObject({ kind: z.literal('organsWhole'), atLeast: z.number().int().min(1).max(12) }),
+  /** This organ never lost any integrity, all game. */
+  z.strictObject({ kind: z.literal('organNeverHurt'), organ: IdS }),
 ]);
+
+const ChanceS = z.number().min(0).max(1);
+
+/** An outbreak (queue Q48): its diseases' chances turn by turn, the background, its events. */
+const OutbreakS = z.strictObject({
+  arrivals: z
+    .array(z.strictObject({ dz: z.string().min(1), chance: z.array(ChanceS).min(1) }))
+    .min(1),
+  background: ChanceS,
+  events: z.array(
+    z.strictObject({
+      turn: z.number().int().min(1),
+      kind: z.enum(['reveal', 'stop']),
+      dz: z.string().min(1),
+    }),
+  ),
+  lastTurn: z.number().int().min(1).max(60).optional(),
+});
 
 export const ScenariosS = z.strictObject({
   $meta: z.strictObject({ note: z.string() }),
@@ -1756,6 +1776,11 @@ export const ScenariosS = z.strictObject({
       written: z.array(z.array(z.string().min(1))),
       /** One to three stars, the first of them the one that counts as finishing it. */
       stars: z.array(StarS).min(1).max(3),
+      outbreak: OutbreakS.optional(),
+      offered: z.boolean().optional(),
+      sources: z
+        .array(z.strictObject({ cite: z.string().min(1), url: z.string().url() }))
+        .optional(),
     }),
   ),
 });
@@ -1769,6 +1794,7 @@ export function scenariosSchema(
   modes: readonly { id: string; kind: string }[] = (
     modesJsonForScenarios as { MODES: { id: string; kind: string }[] }
   ).MODES,
+  organs: readonly string[] = Object.keys(boardRulesJson.ORGANS),
 ) {
   return ScenariosS.superRefine((s, ctx) => {
     const ids = new Set<string>();
@@ -1790,8 +1816,34 @@ export function scenariosSchema(
           if (!cards.includes(dz)) issue(['written', t, k], `no card is named "${dz}"`);
         }),
       );
-      if (sc.placed.length === 0 && sc.written.length === 0)
+      if (sc.placed.length === 0 && sc.written.length === 0 && !sc.outbreak)
         issue([], `scenario "${sc.id}" sets nothing: it would be the standard game`);
+      const o = sc.outbreak;
+      if (o) {
+        const dzs = o.arrivals.map((a) => a.dz);
+        o.arrivals.forEach((a, k) => {
+          if (!cards.includes(a.dz))
+            issue(['outbreak', 'arrivals', k, 'dz'], `no card is named "${a.dz}"`);
+        });
+        if (new Set(dzs).size !== dzs.length)
+          issue(['outbreak', 'arrivals'], `scenario "${sc.id}" names a disease twice`);
+        const turns = Math.max(...o.arrivals.map((a) => a.chance.length));
+        for (let t = 0; t < turns; t += 1) {
+          const sum = o.arrivals.reduce((n, a) => n + (a.chance[t] ?? 0), 0);
+          if (sum > 1 + 1e-9)
+            issue(['outbreak', 'arrivals'], `the chances on turn ${String(t + 1)} add up past 1`);
+        }
+        o.events.forEach((e, k) => {
+          if (!dzs.includes(e.dz))
+            issue(['outbreak', 'events', k, 'dz'], `"${e.dz}" is not one of the outbreak's`);
+        });
+      }
+      sc.stars.forEach((st, k) => {
+        if (st.kind === 'organNeverHurt' && !organs.includes(st.organ))
+          issue(['stars', k, 'organ'], `no organ is named "${st.organ}"`);
+      });
+      if (sc.offered && !(sc.sources && sc.sources.length))
+        issue(['sources'], `scenario "${sc.id}" is offered with no source for its figures`);
     });
   });
 }

@@ -173,9 +173,14 @@ function ArrivalCard({
       {arrival.novel ? (
         <span
           {...(arrival.unseen === true ? { 'data-arrival-unseen': '' } : {})}
+          {...(arrival.unknown === true ? { 'data-arrival-unknown': '' } : {})}
           style={{ ...SMALL, fontWeight: 800, color: TONE.bad }}
         >
-          {arrival.unseen === true ? t('arrivals.unseen') : t('arrivals.novel')}
+          {arrival.unknown === true
+            ? t('arrivals.unknown')
+            : arrival.unseen === true
+              ? t('arrivals.unseen')
+              : t('arrivals.novel')}
         </span>
       ) : null}
       {arrival.remembered ? (

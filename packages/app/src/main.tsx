@@ -12,7 +12,7 @@
  * finished game reaches RESULT. A save is a browser-local IndexedDB record — device +
  * browser profile + origin, no account, nothing leaves the device.
  */
-import { LESSON, MODES, ORGANS } from '@immunity-wars/content';
+import { LESSON, MODES, ORGANS, SCENARIOS, type ScenarioDef } from '@immunity-wars/content';
 import {
   LocalSession,
   IndexedDbStorage,
@@ -24,7 +24,10 @@ import {
   playLessonTo,
   poolFor,
   saveFit,
+  scenarioStars,
   seededDice,
+  startScenario,
+  watchHurt,
   type RelaySession,
 } from '@immunity-wars/session';
 import type { PlayerRef, ViewState } from '@immunity-wars/session';
@@ -43,6 +46,8 @@ import {
   NavHost,
   logLinesOf,
   ChaptersScreen,
+  OutbreaksScreen,
+  starLabel,
   PauseSheet,
   TutorProvider,
   PlayScreen,
@@ -110,10 +115,11 @@ import { STORE_LINK } from './storeLink';
 import { ClassProjector } from './classProjector';
 import { CLASS_BUILD, CLASS_TEACHER, CLASS_URL, Classroom, type JoinOutcome } from './classroom';
 import { TUTOR_BUILD, fetchTutor } from './tutor';
-import { offeredModes } from './uatModes';
+import { offeredModes, offeredScenarios, storyOf } from './uatModes';
 
 const TUTOR = TUTOR_BUILD ? fetchTutor() : null;
 const OFFERED_MODES = offeredModes(TUTOR_BUILD);
+const OFFERED_SCENARIOS = offeredScenarios(TUTOR_BUILD);
 /** THE SCHOOL PILOT (15 December 2026): on the test builds only; `classroom.ts` says what it sends. */
 const CLASSROOM = CLASS_URL !== null ? new Classroom(CLASS_URL, browserStore()) : null;
 
@@ -227,9 +233,22 @@ type Screen =
   | { name: 'modeTogether'; playerName: string }
   /** The guided game's chapters (ruled 16 October 2026): one button each, done, next, or locked. */
   | { name: 'chapters' }
+  /** Real outbreaks (section 86): the scenarios offered, on UAT only. */
+  | { name: 'outbreaks' }
   | { name: 'play' }
   /** `together`: the game was played together, and the Result offers another game together. */
-  | { name: 'result'; finalView: ViewState; difficulty: string; together: boolean }
+  | {
+      name: 'result';
+      finalView: ViewState;
+      difficulty: string;
+      together: boolean;
+      /** A real outbreak's stars, met or not, and where its figures come from (section 86). */
+      scenario?: {
+        id: string;
+        stars: readonly { label: string; met: boolean }[];
+        sources: readonly { cite: string; url: string }[];
+      };
+    }
   /** Settings. Opened over a paused game, the game stays mounted underneath (hidden), so nothing
    *  about the session, the selection or a queued dialog is disturbed. Where closing returns to is
    *  the navigation stack's, not this type's (docs/for-P2.7.md §9, ruling 9): the screen used to
@@ -425,6 +444,7 @@ function App({
   };
 
   const startNew = (difficulty: string): void => {
+    scenarioRef.current = null;
     difficultyRef.current = difficulty;
     setGameId((n) => n + 1);
     // A mode beyond the standard game is played from the packs it names (queue Q20): on UAT
@@ -437,6 +457,25 @@ function App({
         { storage, saveId: SAVE_ID },
       ),
     );
+    setPaused(false);
+    nav.reset({ name: 'play' });
+  };
+
+  /**
+   * A REAL OUTBREAK (section 86): a scenario on its own dice, never saved, like the lesson. Its
+   * stars are read off the game when it ends; one of them asks whether an organ was ever hurt,
+   * which a finished game cannot say, so the session is watched for it from the start.
+   */
+  const scenarioRef = useRef<{ def: ScenarioDef; hurt: () => ReadonlySet<string> } | null>(null);
+  const startScenarioGame = (id: string): void => {
+    const def = SCENARIOS.find((s) => s.id === id);
+    if (def === undefined) return;
+    const session = startScenario(def, { storage, saveId: SAVE_ID });
+    scenarioRef.current = { def, hurt: watchHurt(session) };
+    difficultyRef.current = def.difficulty;
+    setGameId((n) => n + 1);
+    sessionRef.current = watchForSaveFailure(session);
+    setGuided(false);
     setPaused(false);
     nav.reset({ name: 'play' });
   };
@@ -725,6 +764,27 @@ function App({
   };
 
   const onGameEnd = (finalView: ViewState): void => {
+    // A REAL OUTBREAK was never saved, so its end must not delete the game the player has saved.
+    const sc = scenarioRef.current;
+    if (sc !== null) {
+      const result = scenarioStars(sc.def, finalView, sc.hurt());
+      sessionRef.current = null;
+      nav.reset({
+        name: 'result',
+        finalView,
+        difficulty: difficultyRef.current,
+        together: false,
+        scenario: {
+          id: sc.def.id,
+          stars: sc.def.stars.map((star, k) => ({
+            label: starLabel(star),
+            met: result.met[k] === true,
+          })),
+          sources: sc.def.sources ?? [],
+        },
+      });
+      return;
+    }
     // A FIRST GAME IS ONE YOU HAVE FINISHED (§21). Written here rather than at the start, so a
     // player who quits mid-game and comes back is still offered the guided game on the title.
     // Losing counts: Gate 1 says a loss is finishing.
@@ -920,6 +980,9 @@ function App({
             learnFirst={!played}
             onTogether={openTogether}
             onClass={CLASSROOM ? () => nav.push({ name: 'class' }) : null}
+            onOutbreaks={
+              OFFERED_SCENARIOS.length > 0 ? () => nav.push({ name: 'outbreaks' }) : null
+            }
             rejoin={roomRef.current === null && rejoin !== null ? { code: rejoin.code } : null}
             onRejoin={openRejoin}
             onSettings={() => nav.push({ name: 'settings' })}
@@ -929,6 +992,10 @@ function App({
           />
         </>
       );
+    }
+
+    if (screen.name === 'outbreaks') {
+      return <OutbreaksScreen scenarios={OFFERED_SCENARIOS} onPlay={startScenarioGame} />;
     }
 
     if (screen.name === 'chapters') {
@@ -1057,8 +1124,15 @@ function App({
           }}
           difficulty={screen.difficulty}
           log={logLinesOf(g)}
-          onPlayAgain={() => startNew(screen.difficulty)}
-          onChangeDifficulty={() => nav.push({ name: 'difficulty' })}
+          onPlayAgain={() =>
+            screen.scenario !== undefined
+              ? startScenarioGame(screen.scenario.id)
+              : startNew(screen.difficulty)
+          }
+          onChangeDifficulty={() =>
+            nav.push(screen.scenario !== undefined ? { name: 'outbreaks' } : { name: 'difficulty' })
+          }
+          scenario={screen.scenario ?? null}
           onTogether={screen.together ? leaveThenTogether : null}
           // After a game together, the title LEAVES the room, seats and all (ruled 30 September
           // 2026), so a player who has gone is not carried into another game holding pieces.
@@ -1126,6 +1200,7 @@ function App({
             tableSaid={tableSaid}
             onSay={roomRef.current !== null ? (m) => roomRef.current?.say(m) : null}
             onGameEnd={onGameEnd}
+            story={scenarioRef.current !== null ? storyOf(scenarioRef.current.def) : null}
             renderControls={() => (
               // THE MENU, an icon at the right of the play screen's top bar (piece 5 of the play
               // screen, for-P2.7.md §19): the turn and the AP are the bar's own now, and the deck's
