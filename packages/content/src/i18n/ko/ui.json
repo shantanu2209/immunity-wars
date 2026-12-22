@@ -835,5 +835,11 @@
   "mode.lead": "플레이 방식마다 자신만의 카드 세트를 사용합니다.",
   "mode.standard.name": "전체 게임",
   "mode.standard.line": "첫 턴부터 마지막 턴까지 모든 감염으로부터 몸을 지키세요.",
-  "mode.locked": "이 휴대폰에서 아직 잠금 해제되지 않았습니다."
+  "mode.locked": "이 휴대폰에서 아직 잠금 해제되지 않았습니다.",
+  "mode.fullBody.name": "온몸",
+  "mode.fullBody.line": "모든 장기, 모든 침입 경로, 모든 질병 묶음.",
+  "mode.newborn.name": "신생아",
+  "mode.newborn.line": "갓 태어난 아기: 어머니의 감염이 먼저 오고, 어머니의 항체도 함께 옵니다.",
+  "mode.weakened.name": "약해진 몸",
+  "mode.weakened.line": "어려움, 한두 가지 장기 질환이 있는 몸에서."
 }

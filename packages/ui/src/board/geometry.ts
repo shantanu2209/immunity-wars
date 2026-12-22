@@ -71,7 +71,8 @@ export const HUB_POS = HUB as Pt;
 export const LANES: readonly string[] = Object.keys(routeTable);
 export const BOARD_ORGANS: readonly string[] = Object.keys(organTable);
 /** The organs a layout draws: today's seven, or every organ the rules have. */
-export const organsOf = (layout: BoardLayout): readonly string[] => Object.keys(TABLES[layout].organ);
+export const organsOf = (layout: BoardLayout): readonly string[] =>
+  Object.keys(TABLES[layout].organ);
 
 /**
  * The board a game is drawn on: the full-body board when the game has an organ today's board
@@ -97,12 +98,18 @@ function steps(table: Record<string, Record<string, Pt>>, key: string): (Pt & { 
     });
 }
 
-export const routeSteps = (lane: string, layout: BoardLayout = 'standard'): (Pt & { step: number })[] =>
-  steps(TABLES[layout].route, lane);
-export const branchSteps = (organ: string, layout: BoardLayout = 'standard'): (Pt & { step: number })[] =>
-  steps(TABLES[layout].branch, organ);
-export const entryOf = (lane: string, layout: BoardLayout = 'standard'): (Pt & { t: string }) | null =>
-  TABLES[layout].entry[lane] ?? null;
+export const routeSteps = (
+  lane: string,
+  layout: BoardLayout = 'standard',
+): (Pt & { step: number })[] => steps(TABLES[layout].route, lane);
+export const branchSteps = (
+  organ: string,
+  layout: BoardLayout = 'standard',
+): (Pt & { step: number })[] => steps(TABLES[layout].branch, organ);
+export const entryOf = (
+  lane: string,
+  layout: BoardLayout = 'standard',
+): (Pt & { t: string }) | null => TABLES[layout].entry[lane] ?? null;
 export const organPos = (organ: string, layout: BoardLayout = 'standard'): Pt | null =>
   TABLES[layout].organ[organ] ?? null;
 /** The full-body board's coin for an organ: written in the geometry, as today's board's is drawn. */
