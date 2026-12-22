@@ -512,5 +512,13 @@
   "disease.Barmah Forest fever": "बार्मा फॉरेस्ट ताप",
   "disease.Sindbis fever": "सिंडबिस ताप",
   "disease.Onyong-nyong fever": "ओन्योंग न्योंग ताप",
-  "disease.Kingella kingae infection": "किंगेला किंगे संसर्ग"
+  "disease.Kingella kingae infection": "किंगेला किंगे संसर्ग",
+  "organ.muscles.name": "स्नायू",
+  "organ.muscles.effect": "स्नायू गमावल्याने खेळ कधीच संपत नाही. प्रत्येक वेळी त्यांना इजा झाली की मूत्रपिंडांनाही इजा होऊ शकते",
+  "resident.muscles": "स्नायूचा मॅक्रोफेज",
+  "disease.Trichinosis": "ट्रायकिनोसिस",
+  "disease.Tropical pyomyositis": "ट्रॉपिकल पायोमायोसायटिस",
+  "disease.Clostridium sordellii infection": "क्लॉस्ट्रिडियम सॉर्डेली संसर्ग",
+  "disease.Muscle microsporidiosis": "स्नायूंचा मायक्रोस्पोरिडिओसिस",
+  "disease.Taenia crassiceps infection": "टिनिया क्रॅसिसेप्स संसर्ग"
 }

@@ -512,5 +512,13 @@
   "disease.Barmah Forest fever": "பார்மா காட்டுக் காய்ச்சல்",
   "disease.Sindbis fever": "சிண்ட்பிஸ் காய்ச்சல்",
   "disease.Onyong-nyong fever": "ஓன்யாங் ந்யாங் காய்ச்சல்",
-  "disease.Kingella kingae infection": "கிங்கெல்லா கிங்கே தொற்று"
+  "disease.Kingella kingae infection": "கிங்கெல்லா கிங்கே தொற்று",
+  "organ.muscles.name": "தசைகள்",
+  "organ.muscles.effect": "தசைகளை இழந்தாலும் ஆட்டம் ஒருபோதும் முடியாது. அவை ஒவ்வொரு முறை சேதமடையும்போதும் சிறுநீரகங்களும் பாதிக்கப்படலாம்",
+  "resident.muscles": "தசை மேக்ரோஃபேஜ்",
+  "disease.Trichinosis": "டிரைக்கினோசிஸ்",
+  "disease.Tropical pyomyositis": "வெப்பமண்டலப் பயோமயோசைடிஸ்",
+  "disease.Clostridium sordellii infection": "குளோஸ்ட்ரிடியம் சோர்டெல்லி தொற்று",
+  "disease.Muscle microsporidiosis": "தசை மைக்ரோஸ்போரிடியோசிஸ்",
+  "disease.Taenia crassiceps infection": "டீனியா கிராசிசெப்ஸ் தொற்று"
 }

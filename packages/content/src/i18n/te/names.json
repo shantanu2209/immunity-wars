@@ -512,5 +512,13 @@
   "disease.Barmah Forest fever": "బార్మా ఫారెస్ట్ జ్వరం",
   "disease.Sindbis fever": "సింద్బిస్ జ్వరం",
   "disease.Onyong-nyong fever": "ఓన్యాంగ్ న్యాంగ్ జ్వరం",
-  "disease.Kingella kingae infection": "కింగెల్లా కింగే సంక్రమణ"
+  "disease.Kingella kingae infection": "కింగెల్లా కింగే సంక్రమణ",
+  "organ.muscles.name": "కండరాలు",
+  "organ.muscles.effect": "కండరాలు కోల్పోయినా ఆట ఎప్పుడూ ముగియదు. వాటికి ప్రతిసారి నష్టం జరిగినప్పుడు మూత్రపిండాలకూ దెబ్బ తగలవచ్చు",
+  "resident.muscles": "కండర మాక్రోఫేజ్",
+  "disease.Trichinosis": "ట్రైకినోసిస్",
+  "disease.Tropical pyomyositis": "ట్రాపికల్ పయోమయోసైటిస్",
+  "disease.Clostridium sordellii infection": "క్లోస్ట్రిడియం సోర్డెల్లి ఇన్ఫెక్షన్",
+  "disease.Muscle microsporidiosis": "కండర మైక్రోస్పోరిడియోసిస్",
+  "disease.Taenia crassiceps infection": "టీనియా క్రాసిసెప్స్ ఇన్ఫెక్షన్"
 }

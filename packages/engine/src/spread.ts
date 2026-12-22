@@ -37,7 +37,7 @@ import {
   VECTORS,
   WORM_DAMAGE_EVERY,
 } from '@immunity-wars/content';
-import { fireTurnStart, makeInvader, pushLog, rollOrgan } from './construct.js';
+import { alsoHurts, fireTurnStart, makeInvader, pushLog, rollOrgan } from './construct.js';
 import { branchLen, clone, d6, famOf, shuffle, uid } from './primitives.js';
 import {
   damaged,
@@ -173,6 +173,7 @@ export function fireRare(g: GameState, key: string, _extra?: unknown): boolean {
           org.hp = Math.max(0, org.hp - 1);
           org.clear = 0;
           if (g.rareBanner) g.rareBanner.why += ` The ${ORGANS[o].name} took the damage.`;
+          alsoHurts(g, o); // queue Q46
         }
       }
       break;
@@ -492,6 +493,7 @@ export function resolveSpread(g: GameState): Frame[] {
               org.failed = true;
               g.stats.failures.push(iv.organ as OrganKey);
             }
+            alsoHurts(g, iv.organ as OrganKey); // queue Q46
           }
         }
       });
@@ -835,6 +837,7 @@ export function resolveSpread(g: GameState): Frame[] {
       org.failed = true;
       g.stats.failures.push(iv.organ as OrganKey);
     }
+    alsoHurts(g, iv.organ as OrganKey); // queue Q46
     if (settles && spreadsTo) {
       iv.step = 0;
       iv.settled = spreadsTo.after;

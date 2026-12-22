@@ -5,7 +5,7 @@
     "packVersion": "1.6.0",
     "rulesVersion": "4.3.0"
   },
-  "total": 2397,
+  "total": 2429,
   "parts": [
     {
       "key": "diseases",
@@ -13481,6 +13481,186 @@
           "subject": "Kingella kingae infection",
           "label": "Can infect (game simplification)",
           "text": "In the game, this disease can damage only: Bones and joints, Heart."
+        },
+        {
+          "id": "DISEASE/Trichinosis/Discovered",
+          "subject": "Trichinosis",
+          "label": "Discovered",
+          "text": "Trichinella spiralis is a tiny roundworm caught by eating raw or undercooked pork or wild meat; its young travel in the blood and curl up inside muscle fibres."
+        },
+        {
+          "id": "DISEASE/Trichinosis/Causes",
+          "subject": "Trichinosis",
+          "label": "Causes",
+          "text": "Diarrhoea at first, then fever, swelling round the eyes, and sore, aching muscles."
+        },
+        {
+          "id": "DISEASE/Trichinosis/Found",
+          "subject": "Trichinosis",
+          "label": "Found",
+          "text": "Worldwide, wherever people eat undercooked pork, wild boar or bear meat."
+        },
+        {
+          "id": "DISEASE/Trichinosis/Prevent",
+          "subject": "Trichinosis",
+          "label": "Prevent",
+          "text": "Cooking meat right through."
+        },
+        {
+          "id": "DISEASE/Trichinosis/Treat",
+          "subject": "Trichinosis",
+          "label": "Treat",
+          "text": "Albendazole medicine kills the worms in the gut; medicine for the pain and swelling helps the muscles."
+        },
+        {
+          "id": "DISEASE/Trichinosis/CanInfect",
+          "subject": "Trichinosis",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Muscles."
+        },
+        {
+          "id": "DISEASE/Tropical pyomyositis/Discovered",
+          "subject": "Tropical pyomyositis",
+          "label": "Discovered",
+          "text": "An abscess deep inside a large muscle, usually made by Staphylococcus aureus; it was first described in the tropics, where it is still most common."
+        },
+        {
+          "id": "DISEASE/Tropical pyomyositis/Causes",
+          "subject": "Tropical pyomyositis",
+          "label": "Causes",
+          "text": "A painful, hard, swollen muscle, often in the thigh, with a fever that grows over days."
+        },
+        {
+          "id": "DISEASE/Tropical pyomyositis/Found",
+          "subject": "Tropical pyomyositis",
+          "label": "Found",
+          "text": "Hot countries, India among them; mostly children and young adults, sometimes after a small injury or hard exercise."
+        },
+        {
+          "id": "DISEASE/Tropical pyomyositis/Prevent",
+          "subject": "Tropical pyomyositis",
+          "label": "Prevent",
+          "text": "There is no vaccine; a muscle that grows more painful and swollen with a fever needs a doctor."
+        },
+        {
+          "id": "DISEASE/Tropical pyomyositis/Treat",
+          "subject": "Tropical pyomyositis",
+          "label": "Treat",
+          "text": "Antibiotics, and draining the pus."
+        },
+        {
+          "id": "DISEASE/Tropical pyomyositis/CanInfect",
+          "subject": "Tropical pyomyositis",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Muscles."
+        },
+        {
+          "id": "DISEASE/Clostridium sordellii infection/Discovered",
+          "subject": "Clostridium sordellii infection",
+          "label": "Discovered",
+          "text": "Clostridium sordellii lives in soil and sometimes in the gut; in a wound it makes toxins that kill tissue and make blood vessels leak."
+        },
+        {
+          "id": "DISEASE/Clostridium sordellii infection/Causes",
+          "subject": "Clostridium sordellii infection",
+          "label": "Causes",
+          "text": "Pain and swelling round a wound, often with no fever, then a sudden fall in blood pressure."
+        },
+        {
+          "id": "DISEASE/Clostridium sordellii infection/Found",
+          "subject": "Clostridium sordellii infection",
+          "label": "Found",
+          "text": "Worldwide but rare; after injuries, childbirth, or injecting drugs."
+        },
+        {
+          "id": "DISEASE/Clostridium sordellii infection/Prevent",
+          "subject": "Clostridium sordellii infection",
+          "label": "Prevent",
+          "text": "Keeping wounds clean."
+        },
+        {
+          "id": "DISEASE/Clostridium sordellii infection/Treat",
+          "subject": "Clostridium sordellii infection",
+          "label": "Treat",
+          "text": "Surgery to remove dead tissue, and antibiotics; it is a true emergency."
+        },
+        {
+          "id": "DISEASE/Clostridium sordellii infection/CanInfect",
+          "subject": "Clostridium sordellii infection",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Muscles."
+        },
+        {
+          "id": "DISEASE/Muscle microsporidiosis/Discovered",
+          "subject": "Muscle microsporidiosis",
+          "label": "Discovered",
+          "text": "Some microsporidia, tiny fungi that live only inside cells, such as Trachipleistophora, can grow inside muscle fibres in people whose immune system is very weak."
+        },
+        {
+          "id": "DISEASE/Muscle microsporidiosis/Causes",
+          "subject": "Muscle microsporidiosis",
+          "label": "Causes",
+          "text": "Weak, painful muscles and a fever, over weeks."
+        },
+        {
+          "id": "DISEASE/Muscle microsporidiosis/Found",
+          "subject": "Muscle microsporidiosis",
+          "label": "Found",
+          "text": "Worldwide but very rare; in people with advanced HIV or on medicines after a transplant."
+        },
+        {
+          "id": "DISEASE/Muscle microsporidiosis/Prevent",
+          "subject": "Muscle microsporidiosis",
+          "label": "Prevent",
+          "text": "Treating the illness that weakened the immune system."
+        },
+        {
+          "id": "DISEASE/Muscle microsporidiosis/Treat",
+          "subject": "Muscle microsporidiosis",
+          "label": "Treat",
+          "text": "Albendazole medicine, though it does not always work."
+        },
+        {
+          "id": "DISEASE/Muscle microsporidiosis/CanInfect",
+          "subject": "Muscle microsporidiosis",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Muscles."
+        },
+        {
+          "id": "DISEASE/Taenia crassiceps infection/Discovered",
+          "subject": "Taenia crassiceps infection",
+          "label": "Discovered",
+          "text": "Taenia crassiceps is a tapeworm of foxes; a person who swallows its eggs can grow its larval cysts under the skin and in the muscles."
+        },
+        {
+          "id": "DISEASE/Taenia crassiceps infection/Causes",
+          "subject": "Taenia crassiceps infection",
+          "label": "Causes",
+          "text": "Lumps that grow under the skin and in the muscles, often of an arm or leg."
+        },
+        {
+          "id": "DISEASE/Taenia crassiceps infection/Found",
+          "subject": "Taenia crassiceps infection",
+          "label": "Found",
+          "text": "Europe and North America; almost only in people with a weak immune system."
+        },
+        {
+          "id": "DISEASE/Taenia crassiceps infection/Prevent",
+          "subject": "Taenia crassiceps infection",
+          "label": "Prevent",
+          "text": "Washing hands, and washing wild fruit and vegetables."
+        },
+        {
+          "id": "DISEASE/Taenia crassiceps infection/Treat",
+          "subject": "Taenia crassiceps infection",
+          "label": "Treat",
+          "text": "Surgery to remove the cysts, with albendazole medicine."
+        },
+        {
+          "id": "DISEASE/Taenia crassiceps infection/CanInfect",
+          "subject": "Taenia crassiceps infection",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Muscles, Skin."
         }
       ]
     },
@@ -14077,6 +14257,12 @@
           "subject": "Ear macrophage",
           "label": "The name we use",
           "text": "The macrophage that lives in the Ears is called the Ear macrophage."
+        },
+        {
+          "id": "CELL/resident/muscles",
+          "subject": "Muscle macrophage",
+          "label": "The name we use",
+          "text": "The macrophage that lives in the Muscles is called the Muscle macrophage."
         }
       ]
     },
@@ -14211,6 +14397,12 @@
           "subject": "Ears",
           "label": "How infection reaches it",
           "text": "The middle ear is joined to the back of the nose by the Eustachian tube, so germs from a cold can climb into it. Behind the ear is the mastoid bone, and beyond it the brain, which is why an ear infection left alone can become meningitis. Losing your hearing is a real harm, but not one the body dies of."
+        },
+        {
+          "id": "ORGAN/muscles",
+          "subject": "Muscles",
+          "label": "How infection reaches it",
+          "text": "Muscle that is badly damaged breaks down and spills a protein called myoglobin into the blood. The kidneys filter it out, and too much of it clogs and harms them, which is why a crushed or infected muscle can lead to kidney failure. A body can live with badly damaged muscles: the danger is to the kidneys."
         }
       ]
     },

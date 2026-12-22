@@ -512,5 +512,13 @@
   "disease.Barmah Forest fever": "બાર્મા જંગલનો તાવ",
   "disease.Sindbis fever": "સિન્ડબિસ તાવ",
   "disease.Onyong-nyong fever": "ઓન્યોંગ ન્યોંગ તાવ",
-  "disease.Kingella kingae infection": "કિંગેલા કિંગી ચેપ"
+  "disease.Kingella kingae infection": "કિંગેલા કિંગી ચેપ",
+  "organ.muscles.name": "સ્નાયુઓ",
+  "organ.muscles.effect": "સ્નાયુઓ ગુમાવવાથી રમત ક્યારેય પૂરી થતી નથી. દર વખતે તેમને નુકસાન થાય ત્યારે કિડનીને પણ ઈજા થઈ શકે",
+  "resident.muscles": "સ્નાયુનો મેક્રોફેજ",
+  "disease.Trichinosis": "ટ્રાઇકિનોસિસ",
+  "disease.Tropical pyomyositis": "ટ્રોપિકલ પાયોમાયોસાઇટિસ",
+  "disease.Clostridium sordellii infection": "ક્લોસ્ટ્રિડિયમ સોર્ડેલી ચેપ",
+  "disease.Muscle microsporidiosis": "સ્નાયુનો માઇક્રોસ્પોરિડિયોસિસ",
+  "disease.Taenia crassiceps infection": "ટીનિયા ક્રેસિસેપ્સ ચેપ"
 }

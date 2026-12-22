@@ -30,7 +30,8 @@ export type OrganKey =
   | 'eyes'
   | 'bones'
   | 'mouth'
-  | 'ears';
+  | 'ears'
+  | 'muscles';
 
 /**
  * "vital" = the body dies if it fails. "defence" = damaging it weakens the immune system. "sense"
@@ -54,6 +55,8 @@ export interface OrganDef {
   readonly nonFatal?: true;
   /** An uncoated bacterium settled in it moves on to `organ` after `after` spreads (queue Q43). */
   readonly spreadsTo?: { readonly organ: OrganKey; readonly after: number };
+  /** Each point it loses may cost `organ` one too, on `on` or less (queue Q46, the Muscles). */
+  readonly alsoHurts?: { readonly organ: OrganKey; readonly on: number };
 }
 
 export type RouteKey = 'nose' | 'gut' | 'contact' | 'wound' | 'bite' | 'blood';

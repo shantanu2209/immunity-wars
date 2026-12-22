@@ -235,5 +235,6 @@
   "spread.passedOnWithABite": "<b>{disease}</b> imepitisha <b>{dz}</b> kwa kuuma.",
   "spread.settledInTheLeftUncoatedIt": "<b>{disease}</b> imetulia katika {name}. Ikiachwa bila kufunikwa, itaenea hadi {name2}.",
   "spread.settledOnThe": "<b>{disease}</b> imetulia kwenye {name}.",
-  "spread.spreadFromTheToThe": "<b>{disease}</b> imeenea kutoka {name} hadi <b>{name2}</b>."
+  "spread.spreadFromTheToThe": "<b>{disease}</b> imeenea kutoka {name} hadi <b>{name2}</b>.",
+  "construct.theDamagedAlsoHurtTheIntegrity": "{name} iliyoharibika iliumiza pia <b>{name2}</b>: uzima {hp}/{max}."
 }

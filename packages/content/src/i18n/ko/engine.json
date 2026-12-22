@@ -235,5 +235,6 @@
   "spread.passedOnWithABite": "<b>{disease}</b>이(가) 물어서 <b>{dz}</b>을(를) 옮겼다.",
   "spread.settledInTheLeftUncoatedIt": "<b>{disease}</b>이(가) {name}에 자리 잡았다. 감싸지 않고 두면 {name2}(으)로 퍼진다.",
   "spread.settledOnThe": "<b>{disease}</b>이(가) {name}에 자리 잡았다.",
-  "spread.spreadFromTheToThe": "<b>{disease}</b>이(가) {name}에서 <b>{name2}</b>(으)로 퍼졌다."
+  "spread.spreadFromTheToThe": "<b>{disease}</b>이(가) {name}에서 <b>{name2}</b>(으)로 퍼졌다.",
+  "construct.theDamagedAlsoHurtTheIntegrity": "손상된 {name}이 <b>{name2}</b>도 다치게 했습니다: 온전함 {hp}/{max}."
 }

@@ -359,7 +359,12 @@
     "Barmah Forest fever": ["bones", "skin"],
     "Sindbis fever": ["bones", "skin"],
     "Onyong-nyong fever": ["bones", "skin"],
-    "Kingella kingae infection": ["bones", "heart"]
+    "Kingella kingae infection": ["bones", "heart"],
+    "Trichinosis": ["muscles"],
+    "Tropical pyomyositis": ["muscles"],
+    "Clostridium sordellii infection": ["muscles"],
+    "Muscle microsporidiosis": ["muscles"],
+    "Taenia crassiceps infection": ["muscles", "skin"]
   },
   "TROPISM_REAL": {
     "Ringworm": ["skin"],
@@ -394,7 +399,11 @@
     "Brucellosis": ["bones", "spleen", "liver"],
     "Mumps": ["mouth", "brain", "tract"],
     "Cold sore": ["mouth", "brain"],
-    "Hand-foot-and-mouth": ["mouth", "skin"]
+    "Hand-foot-and-mouth": ["mouth", "skin"],
+    "Gas gangrene": ["muscles", "kidneys"],
+    "Necrotising fasciitis": ["skin", "muscles"],
+    "Sarcocystosis": ["gut", "muscles"],
+    "Coxsackie B virus infection": ["heart", "muscles", "brain"]
   },
   "FLORA": {
     "Urinary infection (E. coli)": "gut",

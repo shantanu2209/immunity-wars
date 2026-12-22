@@ -235,5 +235,6 @@
   "spread.passedOnWithABite": "<b>{disease}</b>がかみついて<b>{dz}</b>をうつした。",
   "spread.settledInTheLeftUncoatedIt": "<b>{disease}</b>が{name}に住みついた。包まずにおくと、{name2}に広がる。",
   "spread.settledOnThe": "<b>{disease}</b>が{name}に住みついた。",
-  "spread.spreadFromTheToThe": "<b>{disease}</b>が{name}から<b>{name2}</b>に広がった。"
+  "spread.spreadFromTheToThe": "<b>{disease}</b>が{name}から<b>{name2}</b>に広がった。",
+  "construct.theDamagedAlsoHurtTheIntegrity": "傷ついた{name}は<b>{name2}</b>も傷つけた：健全度 {hp}/{max}。"
 }

@@ -39,7 +39,14 @@ import {
   VACCINE_COST,
 } from '@immunity-wars/content';
 import { apNow, spend, spendAP } from './ap.js';
-import { cardNamed, makeInvader, noteWorm, pushLog, respectWormCap } from './construct.js';
+import {
+  alsoHurts,
+  cardNamed,
+  makeInvader,
+  noteWorm,
+  pushLog,
+  respectWormCap,
+} from './construct.js';
 import { cname, killInvader, hurtInvader, placeName, present } from './effects.js';
 import { d6, famOf, shuffle } from './primitives.js';
 import {
@@ -624,6 +631,7 @@ function act(g: GameState, a: Action): ActionResult {
             `The granule blast also burned the <b>${ORGANS[iv.organ].name}</b> — integrity ${org.hp}/${org.max}.`,
             'bad',
           );
+          alsoHurts(g, iv.organ); // queue Q46
         }
       }
       // IMMUNE PRIVILEGE (queue Q28, Shantanu, 18 December 2026): the body holds back inflammation

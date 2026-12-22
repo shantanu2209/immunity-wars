@@ -512,5 +512,13 @@
   "disease.Barmah Forest fever": "바마 숲 열",
   "disease.Sindbis fever": "신드비스 열",
   "disease.Onyong-nyong fever": "오니옹니옹 열",
-  "disease.Kingella kingae infection": "킹젤라 킹게 감염"
+  "disease.Kingella kingae infection": "킹젤라 킹게 감염",
+  "organ.muscles.name": "근육",
+  "organ.muscles.effect": "근육을 잃어도 게임은 절대 끝나지 않습니다. 근육이 손상될 때마다 콩팥도 다칠 수 있습니다",
+  "resident.muscles": "근육 대식세포",
+  "disease.Trichinosis": "선모충증",
+  "disease.Tropical pyomyositis": "열대 화농성 근염",
+  "disease.Clostridium sordellii infection": "클로스트리듐 소르델리 감염",
+  "disease.Muscle microsporidiosis": "근육 미포자충증",
+  "disease.Taenia crassiceps infection": "타에니아 크라시셉스 감염"
 }

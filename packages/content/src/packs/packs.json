@@ -724,7 +724,7 @@
       "id": "opportunists",
       "access": "locked",
       "rules": "4.3.0",
-      "needs": ["core", "skin", "tract"],
+      "needs": ["core", "skin", "tract", "muscles"],
       "brings": {
         "diseases": [
           "Stenotrophomonas infection",
@@ -736,7 +736,9 @@
           "Scedosporiosis",
           "Trichosporonosis",
           "Emergomycosis",
-          "Mycobacterium kansasii lung disease"
+          "Mycobacterium kansasii lung disease",
+          "Muscle microsporidiosis",
+          "Taenia crassiceps infection"
         ],
         "cells": [],
         "organs": [],
@@ -857,6 +859,23 @@
         ],
         "cells": [],
         "organs": [],
+        "routes": [],
+        "classes": [],
+        "events": [],
+        "rareEvents": [],
+        "medicines": [],
+        "mechanics": []
+      }
+    },
+    {
+      "id": "muscles",
+      "access": "locked",
+      "rules": "4.3.0",
+      "needs": ["core"],
+      "brings": {
+        "diseases": ["Trichinosis", "Tropical pyomyositis", "Clostridium sordellii infection"],
+        "cells": [],
+        "organs": ["muscles"],
         "routes": [],
         "classes": [],
         "events": [],

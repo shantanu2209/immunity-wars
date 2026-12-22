@@ -512,5 +512,13 @@
   "disease.Barmah Forest fever": "ਬਾਰਮਾ ਜੰਗਲ ਬੁਖ਼ਾਰ",
   "disease.Sindbis fever": "ਸਿੰਡਬਿਸ ਬੁਖ਼ਾਰ",
   "disease.Onyong-nyong fever": "ਓਨਯੋਂਗ ਨਯੋਂਗ ਬੁਖ਼ਾਰ",
-  "disease.Kingella kingae infection": "ਕਿੰਗੈਲਾ ਕਿੰਗੀ ਲਾਗ"
+  "disease.Kingella kingae infection": "ਕਿੰਗੈਲਾ ਕਿੰਗੀ ਲਾਗ",
+  "organ.muscles.name": "ਮਾਸਪੇਸ਼ੀਆਂ",
+  "organ.muscles.effect": "ਮਾਸਪੇਸ਼ੀਆਂ ਗੁਆਉਣ ਨਾਲ ਖੇਡ ਕਦੇ ਖ਼ਤਮ ਨਹੀਂ ਹੁੰਦੀ। ਹਰ ਵਾਰ ਇਨ੍ਹਾਂ ਨੂੰ ਨੁਕਸਾਨ ਹੋਣ ਤੇ ਗੁਰਦਿਆਂ ਨੂੰ ਵੀ ਸੱਟ ਲੱਗ ਸਕਦੀ ਹੈ",
+  "resident.muscles": "ਮਾਸਪੇਸ਼ੀ ਦਾ ਮੈਕਰੋਫੇਜ",
+  "disease.Trichinosis": "ਟ੍ਰਾਈਕਿਨੋਸਿਸ",
+  "disease.Tropical pyomyositis": "ਟ੍ਰੌਪੀਕਲ ਪਾਇਓਮਾਇਓਸਾਈਟਿਸ",
+  "disease.Clostridium sordellii infection": "ਕਲੋਸਟ੍ਰੀਡੀਅਮ ਸੋਰਡੇਲੀ ਲਾਗ",
+  "disease.Muscle microsporidiosis": "ਮਾਸਪੇਸ਼ੀ ਮਾਈਕ੍ਰੋਸਪੋਰੀਡੀਓਸਿਸ",
+  "disease.Taenia crassiceps infection": "ਟੀਨੀਆ ਕ੍ਰੈਸੀਸੈਪਸ ਲਾਗ"
 }

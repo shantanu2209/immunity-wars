@@ -21,7 +21,7 @@
  * publishes and the rig pins byte for byte.
  */
 export interface RuledChange {
-  /** The queue's number for it, `Q1` to `Q44`. */
+  /** The queue's number for it, `Q1` to `Q46`. */
   readonly queue: string;
   /** What the edit does, in words, for a report that names it. */
   readonly name: string;
@@ -1699,5 +1699,82 @@ export const RULED: readonly RuledChange[] = [
     find: '"Endocarditis":"skin","Candida":"gut"};',
     replace:
       '"Endocarditis":"skin","Candida":"gut","Lemierre syndrome":"mouth","Strep anginosus abscess":"mouth","Kingella kingae infection":"mouth","Pityriasis versicolor":"skin"};',
+  },
+  // Q46, THE MUSCLES (Shantanu, 22 December 2026; docs/LOOK_PLAN.md section 81; docs/DEVIATIONS.md
+  // #46). Changes nothing in a game whose pool does not bring the muscles pack.
+  {
+    queue: 'Q46',
+    name: 'the Muscles, a structure fed from a Wound, never fatal, whose damage may hurt the kidneys',
+    find: 'fedBy:["nose","contact"], nonFatal:true, spreadsTo:{organ:"brain",after:3} },\n',
+    replace:
+      'fedBy:["nose","contact"], nonFatal:true, spreadsTo:{organ:"brain",after:3} },\n  muscles: { name:"Muscles", kind:"structure", integrity:3, branch:3, effect:"Losing the muscles never ends the game. Each time they are damaged, the kidneys may be hurt too", bio:"Muscle that is badly damaged breaks down and spills a protein called myoglobin into the blood. The kidneys filter it out, and too much of it clogs and harms them, which is why a crushed or infected muscle can lead to kidney failure. A body can live with badly damaged muscles: the danger is to the kidneys.", fedBy:["wound"], nonFatal:true, alsoHurts:{organ:"kidneys",on:2} },\n',
+  },
+  {
+    queue: 'Q46',
+    name: 'the resident of the muscles',
+    find: 'ears:"Ear macrophage"};',
+    replace: 'ears:"Ear macrophage",muscles:"Muscle macrophage"};',
+  },
+  {
+    queue: 'Q46',
+    name: 'the cards of the muscles pack, and two more opportunists',
+    find: '{dz:"Kingella kingae infection",type:"bacteria",lane:"gut"},\n];\n',
+    replace:
+      '{dz:"Kingella kingae infection",type:"bacteria",lane:"gut"},\n{dz:"Trichinosis",type:"worm",lane:"gut"},\n{dz:"Tropical pyomyositis",type:"bacteria",lane:"wound"},\n{dz:"Clostridium sordellii infection",type:"bacteria",lane:"wound"},\n{dz:"Muscle microsporidiosis",type:"hidden",lane:"gut"},\n{dz:"Taenia crassiceps infection",type:"worm",lane:"gut"},\n];\n',
+  },
+  {
+    queue: 'Q46',
+    name: 'where those cards head for',
+    find: '"Kingella kingae infection":["bones","heart"],\n};',
+    replace:
+      '"Kingella kingae infection":["bones","heart"],\n"Trichinosis":["muscles"],"Tropical pyomyositis":["muscles"],"Clostridium sordellii infection":["muscles"],"Muscle microsporidiosis":["muscles"],"Taenia crassiceps infection":["muscles","skin"],\n};',
+  },
+  {
+    queue: 'Q46',
+    name: "those cards' antigen classes",
+    find: '"Kingella kingae infection":"EXB",\n};',
+    replace:
+      '"Kingella kingae infection":"EXB",\n"Trichinosis":"EUK","Tropical pyomyositis":"EXB","Clostridium sordellii infection":"EXB","Muscle microsporidiosis":"EUK","Taenia crassiceps infection":"EUK",\n};',
+  },
+  {
+    queue: 'Q46',
+    name: 'where gas gangrene, necrotising fasciitis, sarcocystosis and Coxsackie B really go, with the muscles in play',
+    find: '"Hand-foot-and-mouth":["mouth","skin"]};',
+    replace:
+      '"Hand-foot-and-mouth":["mouth","skin"],"Gas gangrene":["muscles","kidneys"],"Necrotising fasciitis":["skin","muscles"],"Sarcocystosis":["gut","muscles"],"Coxsackie B virus infection":["heart","muscles","brain"]};',
+  },
+  {
+    queue: 'Q46',
+    name: 'an organ whose damage may hurt another',
+    find: 'function organFallen(g,o){',
+    replace:
+      'function alsoHurts(g,o){ const a=ORGANS[o].alsoHurts; if(!a || !g.organList.includes(a.organ)) return; if(d6()>a.on) return;\n  const org=g.organs[a.organ]; if(!org) return; org.hp=Math.max(0,org.hp-1); org.clear=0; g.stats.organHits++;\n  pushLog(g,`The damaged ${ORGANS[o].name} also hurt the <b>${ORGANS[a.organ].name}</b>: integrity ${org.hp}/${org.max}.`,"bad");\n  if(org.hp===0 && !org.failed){ org.failed=true; g.stats.failures.push(a.organ); } }\nfunction organFallen(g,o){',
+  },
+  {
+    queue: 'Q46',
+    name: 'an organ reached by an invader may hurt another',
+    find: '    if(org.hp===0 && !org.failed){ org.failed=true; g.stats.failures.push(iv.organ); }\n    if(settles && spreadsTo){',
+    replace:
+      '    if(org.hp===0 && !org.failed){ org.failed=true; g.stats.failures.push(iv.organ); }\n    alsoHurts(g,iv.organ);\n    if(settles && spreadsTo){',
+  },
+  {
+    queue: 'Q46',
+    name: 'so may an organ a lodged worm chews',
+    find: 'bites.push(iv);\n          if(org.hp===0 && !org.failed){ org.failed=true; g.stats.failures.push(iv.organ); }\n',
+    replace:
+      'bites.push(iv);\n          if(org.hp===0 && !org.failed){ org.failed=true; g.stats.failures.push(iv.organ); }\n          alsoHurts(g,iv.organ);\n',
+  },
+  {
+    queue: 'Q46',
+    name: 'so may an organ a granule blast burns',
+    find: '— integrity ${org.hp}/${org.max}.`,"bad");\n      }\n      else if(iv.zone==="branch" && iv.organ==="eyes"',
+    replace:
+      '— integrity ${org.hp}/${org.max}.`,"bad");\n        alsoHurts(g,iv.organ);\n      }\n      else if(iv.zone==="branch" && iv.organ==="eyes"',
+  },
+  {
+    queue: 'Q46',
+    name: 'and so may an organ a cytokine storm burns',
+    find: 'took the damage.`; }',
+    replace: 'took the damage.`; alsoHurts(g,o); }',
   },
 ];

@@ -397,7 +397,12 @@
     "Barmah Forest fever": "ENV",
     "Sindbis fever": "ENV",
     "Onyong-nyong fever": "ENV",
-    "Kingella kingae infection": "EXB"
+    "Kingella kingae infection": "EXB",
+    "Trichinosis": "EUK",
+    "Tropical pyomyositis": "EXB",
+    "Clostridium sordellii infection": "EXB",
+    "Muscle microsporidiosis": "EUK",
+    "Taenia crassiceps infection": "EUK"
   },
   "NOVEL_ANTIGENS": ["Pathogen X"]
 }

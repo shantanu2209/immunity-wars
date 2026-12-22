@@ -235,5 +235,6 @@
   "spread.passedOnWithABite": "<b>{disease}</b> కాటుతో <b>{dz}</b> ను అందించింది.",
   "spread.settledInTheLeftUncoatedIt": "<b>{disease}</b> {name} లో స్థిరపడింది. పూత లేకుండా వదిలేస్తే అది {name2} కు వ్యాపిస్తుంది.",
   "spread.settledOnThe": "<b>{disease}</b> {name} పై స్థిరపడింది.",
-  "spread.spreadFromTheToThe": "<b>{disease}</b> {name} నుంచి <b>{name2}</b> కు వ్యాపించింది."
+  "spread.spreadFromTheToThe": "<b>{disease}</b> {name} నుంచి <b>{name2}</b> కు వ్యాపించింది.",
+  "construct.theDamagedAlsoHurtTheIntegrity": "దెబ్బతిన్న {name} <b>{name2}</b>ను కూడా దెబ్బతీసింది: సమగ్రత {hp}/{max}."
 }

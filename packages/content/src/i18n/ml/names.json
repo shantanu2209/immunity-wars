@@ -512,5 +512,13 @@
   "disease.Barmah Forest fever": "ബാർമ ഫോറസ്റ്റ് പനി",
   "disease.Sindbis fever": "സിൻഡ്ബിസ് പനി",
   "disease.Onyong-nyong fever": "ഒന്യോങ് ന്യോങ് പനി",
-  "disease.Kingella kingae infection": "കിങ്ങെല്ല കിങ്ങേ അണുബാധ"
+  "disease.Kingella kingae infection": "കിങ്ങെല്ല കിങ്ങേ അണുബാധ",
+  "organ.muscles.name": "പേശികൾ",
+  "organ.muscles.effect": "പേശികൾ നഷ്ടപ്പെട്ടാലും കളി ഒരിക്കലും അവസാനിക്കില്ല. ഓരോ തവണ അവയ്ക്ക് കേടുപറ്റുമ്പോഴും വൃക്കകൾക്കും ക്ഷതമേൽക്കാം",
+  "resident.muscles": "പേശി മാക്രോഫേജ്",
+  "disease.Trichinosis": "ട്രൈക്കിനോസിസ്",
+  "disease.Tropical pyomyositis": "ഉഷ്ണമേഖലാ പയോമയോസൈറ്റിസ്",
+  "disease.Clostridium sordellii infection": "ക്ലോസ്ട്രിഡിയം സോർഡെല്ലി അണുബാധ",
+  "disease.Muscle microsporidiosis": "പേശി മൈക്രോസ്പോറിഡിയോസിസ്",
+  "disease.Taenia crassiceps infection": "ടീനിയ ക്രാസിസെപ്സ് അണുബാധ"
 }

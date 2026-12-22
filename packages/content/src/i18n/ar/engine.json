@@ -235,5 +235,6 @@
   "spread.passedOnWithABite": "<b>{disease}</b> نقل <b>{dz}</b> بلدغة.",
   "spread.settledInTheLeftUncoatedIt": "<b>{disease}</b> استقر في {name}. إن تُرك دون تغليف فسينتشر إلى {name2}.",
   "spread.settledOnThe": "<b>{disease}</b> استقر على {name}.",
-  "spread.spreadFromTheToThe": "<b>{disease}</b> انتشر من {name} إلى <b>{name2}</b>."
+  "spread.spreadFromTheToThe": "<b>{disease}</b> انتشر من {name} إلى <b>{name2}</b>.",
+  "construct.theDamagedAlsoHurtTheIntegrity": "أصابت {name} المتضررة <b>{name2}</b> أيضًا: السلامة {hp}/{max}."
 }

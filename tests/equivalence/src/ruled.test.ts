@@ -63,9 +63,9 @@ describe('the original, as ruled', () => {
     // Q38, the locked hospital pack (section 72); Q39, conditions the body picks up in play
     // (section 74); Q40, the rare pack (section 75); Q41, the locked opportunists pack
     // (section 76); Q42, the mouth and teeth (section 77); Q43, the ears (section 78); Q44,
-    // lice and fleas (section 79); and Q45, the cards the parts already built can hold
-    // (section 80).
+    // lice and fleas (section 79); Q45, the cards the parts already built can hold (section
+    // 80); and Q46, the Muscles (section 81).
     for (const r of RULED)
-      expect(r.queue, r.name).toMatch(/^Q([1-9]|1[0-9]|2[0-9]|3[0-9]|4[0-5])$/);
+      expect(r.queue, r.name).toMatch(/^Q([1-9]|1[0-9]|2[0-9]|3[0-9]|4[0-6])$/);
   });
 });

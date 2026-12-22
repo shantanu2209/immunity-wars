@@ -512,5 +512,13 @@
   "disease.Barmah Forest fever": "バーマ森林熱",
   "disease.Sindbis fever": "シンドビス熱",
   "disease.Onyong-nyong fever": "オニョンニョン熱",
-  "disease.Kingella kingae infection": "キンゲラ・キンゲ感染症"
+  "disease.Kingella kingae infection": "キンゲラ・キンゲ感染症",
+  "organ.muscles.name": "筋肉",
+  "organ.muscles.effect": "筋肉を失ってもゲームは終わりません。筋肉が傷つくたびに、腎臓も傷つくことがあります",
+  "resident.muscles": "筋肉のマクロファージ",
+  "disease.Trichinosis": "旋毛虫症",
+  "disease.Tropical pyomyositis": "熱帯性化膿性筋炎",
+  "disease.Clostridium sordellii infection": "クロストリジウム・ソルデリー感染症",
+  "disease.Muscle microsporidiosis": "筋肉の微胞子虫症",
+  "disease.Taenia crassiceps infection": "タエニア・クラシセプス感染症"
 }

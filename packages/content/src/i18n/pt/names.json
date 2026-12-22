@@ -512,5 +512,13 @@
   "disease.Barmah Forest fever": "Febre da floresta de Barmah",
   "disease.Sindbis fever": "Febre de Sindbis",
   "disease.Onyong-nyong fever": "Febre O'nyong-nyong",
-  "disease.Kingella kingae infection": "Infecção por Kingella kingae"
+  "disease.Kingella kingae infection": "Infecção por Kingella kingae",
+  "organ.muscles.name": "Músculos",
+  "organ.muscles.effect": "Perder os músculos nunca termina o jogo. Cada vez que são danificados, os rins também podem sofrer",
+  "resident.muscles": "Macrófago muscular",
+  "disease.Trichinosis": "Triquinose",
+  "disease.Tropical pyomyositis": "Piomiosite tropical",
+  "disease.Clostridium sordellii infection": "Infecção por Clostridium sordellii",
+  "disease.Muscle microsporidiosis": "Microsporidiose muscular",
+  "disease.Taenia crassiceps infection": "Infecção por Taenia crassiceps"
 }
