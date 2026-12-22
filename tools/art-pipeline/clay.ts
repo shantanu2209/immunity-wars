@@ -345,18 +345,20 @@ async function ingest(): Promise<void> {
       n += 1;
     }
   }
-  const table = join(PNG, 'table', `${TABLE}.png`);
-  if (existsSync(table)) {
-    mkdirSync(join(RENDERS, 'table'), { recursive: true });
-    const px = await pixels(readFileSync(table));
-    // The board reaches nearly to the picture's edge, so only a thin band is faded: enough for
-    // its shadow to end softly, and nowhere near the rim.
-    feather(px, TABLE_FEATHER);
-    const out = await sharp(px.data, { raw: { width: px.width, height: px.height, channels: 4 } })
-      .webp({ lossless: true, effort: 4 })
-      .toBuffer();
-    writeFileSync(join(RENDERS, 'table', `${TABLE}.webp`), out);
-    n += 1;
+  for (const TABLE of TABLES) {
+    const table = join(PNG, 'table', `${TABLE}.png`);
+    if (existsSync(table)) {
+      mkdirSync(join(RENDERS, 'table'), { recursive: true });
+      const px = await pixels(readFileSync(table));
+      // The board reaches nearly to the picture's edge, so only a thin band is faded: enough for
+      // its shadow to end softly, and nowhere near the rim.
+      feather(px, TABLE_FEATHER);
+      const out = await sharp(px.data, { raw: { width: px.width, height: px.height, channels: 4 } })
+        .webp({ lossless: true, effort: 4 })
+        .toBuffer();
+      writeFileSync(join(RENDERS, 'table', `${TABLE}.webp`), out);
+      n += 1;
+    }
   }
   for (const name of names(join(PNG, 'scene'), '.png')) {
     mkdirSync(join(RENDERS, 'scene'), { recursive: true });
@@ -380,7 +382,9 @@ async function ingest(): Promise<void> {
  * its lines are what a player follows. So it is read at the places geometry.json gives, the one
  * source of where things are, with the margin clay/board.py drew round them.
  */
-const TABLE = 'board';
+/** The boards: today's, and the full body's (22 December 2026), laid out by geometry.json's FULL. */
+const TABLES = ['board', 'board-full'] as const;
+type TableName = (typeof TABLES)[number];
 const TABLE_WIDTH = 400;
 const TABLE_SCALES = [1, 2, 3, 5];
 const TABLE_FEATHER = 0.012;
@@ -393,6 +397,7 @@ interface Geometry {
   ORGAN_POS: Record<string, Pt>;
   ROUTE: Record<string, Record<string, Pt>>;
   BRANCH: Record<string, Record<string, Pt>>;
+  FULL: Pick<Geometry, 'ORGAN_POS' | 'ROUTE' | 'BRANCH'>;
 }
 const REPO = join(HERE, '../..');
 const geometry = (): Geometry =>
@@ -413,9 +418,11 @@ function boardPy(name: string): number {
   return Number(m[1]);
 }
 
-async function judgeTable(input: Buffer, g: Grounds): Promise<Verdict> {
+async function judgeTable(input: Buffer, g: Grounds, TABLE: TableName = 'board'): Promise<Verdict> {
   const p = await pixels(input);
-  const geo = geometry();
+  const top = geometry();
+  // A layout keeps the canvas and the bloodstream of the file's top level.
+  const geo: Geometry = TABLE === 'board' ? top : { ...top, ...top.FULL };
   const rule = rules();
   const pad = boardPy('PAD');
   const perUnit = p.width / (geo.VIEWBOX.w + pad * 2);
@@ -592,35 +599,37 @@ async function build(
       };
     }
   }
-  const tableFile = join(RENDERS, 'table', `${TABLE}.webp`);
-  if (existsSync(tableFile)) {
-    const input = readFileSync(tableFile);
-    const v = await judgeTable(input, g);
-    failures.push(...v.failures.map((x) => `[table] ${x}`));
-    mkdirSync(join(outDir, 'table'), { recursive: true });
-    const out: Asset['files'] = {};
-    // The fourth size is for when the camera has moved in (stage L4): the board is then drawn up
-    // to 1.8 times larger, and at three device px to one that is 1,944 px across on a 360 px phone.
-    for (const scale of TABLE_SCALES) {
-      const px = TABLE_WIDTH * scale;
-      const buf = await sharp(input)
-        .resize({ width: px, kernel: 'lanczos3' })
-        .webp({ quality: 88, alphaQuality: 100, effort: 4 })
-        .toBuffer();
-      const file = `${TABLE}@${scale}x.webp`;
-      writeFileSync(join(outDir, 'table', file), buf);
-      out[`${scale}x`] = { file: `table/${file}`, px, bytes: buf.length, sha256: sha(buf) };
-      files += 1;
-      bytes += buf.length;
+  for (const TABLE of TABLES) {
+    const tableFile = join(RENDERS, 'table', `${TABLE}.webp`);
+    if (existsSync(tableFile)) {
+      const input = readFileSync(tableFile);
+      const v = await judgeTable(input, g, TABLE);
+      failures.push(...v.failures.map((x) => `[table] ${x}`));
+      mkdirSync(join(outDir, 'table'), { recursive: true });
+      const out: Asset['files'] = {};
+      // The fourth size is for when the camera has moved in (stage L4): the board is then drawn up
+      // to 1.8 times larger, and at three device px to one that is 1,944 px across on a 360 px phone.
+      for (const scale of TABLE_SCALES) {
+        const px = TABLE_WIDTH * scale;
+        const buf = await sharp(input)
+          .resize({ width: px, kernel: 'lanczos3' })
+          .webp({ quality: 88, alphaQuality: 100, effort: 4 })
+          .toBuffer();
+        const file = `${TABLE}@${scale}x.webp`;
+        writeFileSync(join(outDir, 'table', file), buf);
+        out[`${scale}x`] = { file: `table/${file}`, px, bytes: buf.length, sha256: sha(buf) };
+        files += 1;
+        bytes += buf.length;
+      }
+      assets[`table/${TABLE}`] = {
+        view: 'table',
+        kind: 'board',
+        displayPx: TABLE_WIDTH,
+        measured: v.measured,
+        source: { file: `renders/table/${TABLE}.webp`, sha256: sha(input) },
+        files: out,
+      };
     }
-    assets[`table/${TABLE}`] = {
-      view: 'table',
-      kind: 'board',
-      displayPx: TABLE_WIDTH,
-      measured: v.measured,
-      source: { file: `renders/table/${TABLE}.webp`, sha256: sha(input) },
-      files: out,
-    };
   }
   for (const name of names(join(RENDERS, 'scene'), '.webp')) {
     const input = readFileSync(join(RENDERS, 'scene', `${name}.webp`));
@@ -803,14 +812,16 @@ async function control(): Promise<boolean> {
     drifted,
     drifted ? 'rejected for its ground' : 'NOT REJECTED FOR ITS GROUND',
   );
-  const tableFile = join(RENDERS, 'table', `${TABLE}.webp`);
-  if (existsSync(tableFile)) {
-    const real = await judgeTable(readFileSync(tableFile), g);
-    line(
-      'mustPass, the board as rendered',
-      real.failures.length === 0,
-      `routes ${real.measured.against['routes on the board']}:1, steps ${real.measured.against['steps on the board']}:1, ${real.failures.length === 0 ? 'accepted' : 'REJECTED'}`,
-    );
+  for (const TABLE of TABLES) {
+    const tableFile = join(RENDERS, 'table', `${TABLE}.webp`);
+    if (existsSync(tableFile)) {
+      const real = await judgeTable(readFileSync(tableFile), g, TABLE);
+      line(
+        `mustPass, the ${TABLE === 'board' ? 'board' : "full body's board"} as rendered`,
+        real.failures.length === 0,
+        `routes ${real.measured.against['routes on the board']}:1, steps ${real.measured.against['steps on the board']}:1, ${real.failures.length === 0 ? 'accepted' : 'REJECTED'}`,
+      );
+    }
   }
 
   // A SCENE, made here (stage L5). It is held to its edge and to having something in it, and to
@@ -1046,33 +1057,35 @@ async function check(): Promise<{
           `COLOUR VISION GATE: A MOVE AND A HOP ALONG THE LYMPH CANNOT BE TOLD APART: their rings are ${d.toFixed(1)} apart to ${VISION_NAMES[v]}, and the least allowed is ${String(APART_MIN)}`,
         );
     }
-  const tableFile = join(RENDERS, 'table', `${TABLE}.webp`);
-  if (existsSync(tableFile)) {
-    const key = `table/${TABLE}`;
-    seen.add(key);
-    const input = readFileSync(tableFile);
-    const asset = manifest.assets[key];
-    const v = await judgeTable(input, g);
-    problems.push(...v.failures.map((x) => `CONTRAST GATE: [table] ${x}`));
-    if (!asset) problems.push(`A RENDER IS NOT IN THE MANIFEST: ${key}`);
-    else {
-      if (JSON.stringify(asset.measured) !== JSON.stringify(v.measured))
-        problems.push(
-          `MANIFEST RECORDS WHAT WAS NOT MEASURED: ${key} measures ${JSON.stringify(v.measured)}, the manifest says ${JSON.stringify(asset.measured)}`,
-        );
-      if (asset.source.sha256 !== sha(input))
-        problems.push(
-          `MANIFEST RECORDS WHAT WAS NOT MEASURED: ${key} was built from a different render`,
-        );
-      for (const out of Object.values(asset.files)) {
-        const file = join(OUT, out.file);
-        files += 1;
-        if (!existsSync(file))
-          problems.push(`OUTPUT IS NOT WHAT THE MANIFEST RECORDS: ${out.file} is missing`);
-        else if (sha(readFileSync(file)) !== out.sha256)
+  for (const TABLE of TABLES) {
+    const tableFile = join(RENDERS, 'table', `${TABLE}.webp`);
+    if (existsSync(tableFile)) {
+      const key = `table/${TABLE}`;
+      seen.add(key);
+      const input = readFileSync(tableFile);
+      const asset = manifest.assets[key];
+      const v = await judgeTable(input, g, TABLE);
+      problems.push(...v.failures.map((x) => `CONTRAST GATE: [table] ${x}`));
+      if (!asset) problems.push(`A RENDER IS NOT IN THE MANIFEST: ${key}`);
+      else {
+        if (JSON.stringify(asset.measured) !== JSON.stringify(v.measured))
           problems.push(
-            `OUTPUT IS NOT WHAT THE MANIFEST RECORDS: ${out.file} is not the file that was built`,
+            `MANIFEST RECORDS WHAT WAS NOT MEASURED: ${key} measures ${JSON.stringify(v.measured)}, the manifest says ${JSON.stringify(asset.measured)}`,
           );
+        if (asset.source.sha256 !== sha(input))
+          problems.push(
+            `MANIFEST RECORDS WHAT WAS NOT MEASURED: ${key} was built from a different render`,
+          );
+        for (const out of Object.values(asset.files)) {
+          const file = join(OUT, out.file);
+          files += 1;
+          if (!existsSync(file))
+            problems.push(`OUTPUT IS NOT WHAT THE MANIFEST RECORDS: ${out.file} is missing`);
+          else if (sha(readFileSync(file)) !== out.sha256)
+            problems.push(
+              `OUTPUT IS NOT WHAT THE MANIFEST RECORDS: ${out.file} is not the file that was built`,
+            );
+        }
       }
     }
   }

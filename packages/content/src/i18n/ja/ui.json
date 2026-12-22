@@ -835,5 +835,11 @@
   "mode.lead": "遊び方ごとに、それぞれのカードのセットを使います。",
   "mode.standard.name": "ゲーム全体",
   "mode.standard.line": "最初のターンから最後のターンまで、あらゆる感染から体を守ろう。",
-  "mode.locked": "このスマートフォンではまだ解除されていません。"
+  "mode.locked": "このスマートフォンではまだ解除されていません。",
+  "mode.fullBody.name": "全身",
+  "mode.fullBody.line": "すべての臓器、すべての入り口、すべての病気のパック。",
+  "mode.newborn.name": "新生児",
+  "mode.newborn.line": "生まれたばかりの赤ちゃん：まず母親の感染症がやって来て、母親の抗体も一緒に来ます。",
+  "mode.weakened.name": "弱った体",
+  "mode.weakened.line": "難しい。一つか二つの長く続く病気を持つ体で。"
 }

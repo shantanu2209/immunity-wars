@@ -523,6 +523,34 @@ describe('the board pack', () => {
     expect(() => schema.parse(rawBoard())).toThrow(/does not list as a route/);
   });
 
+  /* The full-body board (docs/LOOK_PLAN.md §83) is held to the rules as today's board is. */
+  it('rejects a full-body branch drawn with the wrong number of steps', () => {
+    expect(
+      corruptBoard((p) => {
+        const full = p['FULL'] as Record<string, Record<string, Record<string, unknown>>>;
+        delete full['BRANCH']!['throat']!['2'];
+      }),
+    ).toThrow(/branch steps but the rules give throat branch 2/);
+  });
+
+  it('rejects a full-body point outside the canvas', () => {
+    expect(
+      corruptBoard((p) => {
+        const full = p['FULL'] as Record<string, Record<string, Record<string, number>>>;
+        full['CHIP_POS']!['skin']!['x'] = 9999;
+      }),
+    ).toThrow(/FULL|viewBox/);
+  });
+
+  it('rejects a full-body board that leaves out an organ the rules have', () => {
+    expect(
+      corruptBoard((p) => {
+        const full = p['FULL'] as Record<string, Record<string, unknown>>;
+        delete full['ORGAN_POS']!['muscles'];
+      }),
+    ).toThrow();
+  });
+
   it('the board corruption helper does not itself invalidate the pack', () => {
     expect(() => BoardPackS.parse(rawBoard())).not.toThrow();
   });

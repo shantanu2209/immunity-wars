@@ -835,5 +835,11 @@
   "mode.lead": "Kila njia ya kucheza ina seti yake ya kadi.",
   "mode.standard.name": "Mchezo kamili",
   "mode.standard.line": "Linda mwili dhidi ya kila maambukizi, kuanzia zamu ya kwanza hadi ya mwisho.",
-  "mode.locked": "Bado haijafunguliwa kwenye simu hii."
+  "mode.locked": "Bado haijafunguliwa kwenye simu hii.",
+  "mode.fullBody.name": "Mwili mzima",
+  "mode.fullBody.line": "Kila kiungo, kila njia ya kuingia na kila kifurushi cha magonjwa.",
+  "mode.newborn.name": "Mtoto mchanga",
+  "mode.newborn.line": "Mtoto aliyezaliwa sasa hivi: maambukizi ya mama yake huja kwanza, pamoja na kingamwili zake.",
+  "mode.weakened.name": "Mwili dhaifu",
+  "mode.weakened.line": "Ngumu, katika mwili wenye ugonjwa mmoja au miwili ya muda mrefu."
 }

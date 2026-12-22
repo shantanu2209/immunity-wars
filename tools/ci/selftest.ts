@@ -1843,6 +1843,26 @@ const CONTROLS: readonly Control[] = [
     expect: 'A SCREEN WITH ONE CHOICE IS SHOWN ON EVERY NEW GAME',
   },
   {
+    id: 'full-body-is-drawn-on-the-full-board',
+    why: 'Section 83: a body with an organ today’s board does not draw is drawn on the full-body board. With every body read as today’s, the full board’s test must FAIL saying a full body is drawn on today’s board.',
+    file: 'packages/ui/src/board/geometry.ts',
+    mutate: (t) =>
+      t.replace(
+        "some((o) => !(o in organTable)) ? 'full' : 'standard'",
+        "some((o) => !(o in organTable)) ? 'standard' : 'standard'",
+      ),
+    gate: 'pnpm --filter @immunity-wars/ui exec vitest run src/board/fullBoard.test.ts',
+    expect: 'A FULL BODY IS DRAWN ON TODAY’S BOARD',
+  },
+  {
+    id: 'hidden-modes-only-on-uat',
+    why: 'Section 83: the full body, the newborn and the weakened body are offered on UAT only. With them offered on every build, the test must FAIL saying a hidden mode is offered outside UAT.',
+    file: 'packages/app/src/uatModes.ts',
+    mutate: (t) => t.replace('if (!uat) return MODES;', 'if (!uat && false) return MODES;'),
+    gate: 'pnpm --filter @immunity-wars/app exec vitest run src/uatModes.test.ts',
+    expect: 'A HIDDEN MODE IS OFFERED OUTSIDE UAT',
+  },
+  {
     id: 'unlock-locked-pack-needs-the-record',
     why: 'Section 52, the unlock layer: a locked pack is unlocked only when this device’s record names it. With every pack read as unlocked, the unlock test must FAIL saying a locked pack was unlocked without the record.',
     file: 'packages/app/src/unlocks.ts',

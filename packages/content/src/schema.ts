@@ -722,6 +722,21 @@ const Point = z.strictObject({ x: z.number(), y: z.number() });
 /** Step keys are the strings "1", "2", … — the one place in the content with numeric keys. */
 const stepKey = z.string().regex(/^[1-9]\d*$/, 'step keys must be positive integers as strings');
 
+/**
+ * THE FULL-BODY BOARD (docs/LOOK_PLAN.md §83, layout ruled 22 December 2026): every organ the
+ * rules have, on the same canvas and round the same bloodstream as today's board. Written by
+ * `pnpm geometry:full` from the ruling and held to the rules by the same parity checks. It is
+ * drawn only in a game whose organs are not all on today's board; today's board and the print
+ * are untouched by it.
+ */
+const FullLayoutS = z.strictObject({
+  ORGAN_POS: byOrgan(Point),
+  CHIP_POS: byOrgan(Point),
+  BRANCH: byOrgan(z.record(stepKey, Point)),
+  ROUTE: byRoute(z.record(stepKey, Point)),
+  ENTRY: byRoute(z.strictObject({ x: z.number(), y: z.number(), t: z.string() })),
+});
+
 export const GeometryS = z.strictObject({
   VW: z.number().positive(),
   VH: z.number().positive(),
@@ -744,6 +759,7 @@ export const GeometryS = z.strictObject({
     w: z.number().positive(),
     h: z.number().positive(),
   }),
+  FULL: FullLayoutS,
 });
 
 const RegionKeyS = z.enum(['nose', 'gut', 'contact', 'wound', 'bite', 'blood', 'core']);
@@ -905,6 +921,8 @@ export function boardPackSchema(
   organs: Record<string, { branch: number }> = BOARD_ORGANS_FOR_PARITY,
   routes: Record<string, { len: number }> = ROUTES_FOR_PARITY,
   cells: readonly string[] = CELL_KEYS_FOR_PARITY,
+  /** Every organ the rules have: the full-body board's (docs/LOOK_PLAN.md §83). */
+  allOrgans: Record<string, { branch: number }> = ORGANS_FOR_PARITY,
 ) {
   return z
     .strictObject({
@@ -996,62 +1014,82 @@ export function boardPackSchema(
         }
       };
       inBox(p.HUB, 'HUB');
-      for (const [o, pt] of Object.entries(p.ORGAN_POS)) inBox(pt, `ORGAN_POS.${o}`);
-      for (const [o, pt] of Object.entries(p.CHIP_POS)) inBox(pt, `CHIP_POS.${o}`);
-      for (const [o, steps] of Object.entries(p.BRANCH)) {
-        for (const [s, pt] of Object.entries(steps)) inBox(pt, `BRANCH.${o}.${s}`);
-      }
-      for (const [r, steps] of Object.entries(p.ROUTE)) {
-        for (const [s, pt] of Object.entries(steps)) inBox(pt, `ROUTE.${r}.${s}`);
-      }
-      for (const [r, e] of Object.entries(p.ENTRY)) inBox(e, `ENTRY.${r}`);
+      type Layout = Pick<typeof p, 'ORGAN_POS' | 'CHIP_POS' | 'BRANCH' | 'ROUTE' | 'ENTRY'>;
+      const checkLayout = (
+        L: Layout,
+        pre: string[],
+        organs: Record<string, { branch: number }>,
+      ): void => {
+        const at = pre.length > 0 ? `${pre.join('.')}.` : '';
+        for (const [o, pt] of Object.entries(L.ORGAN_POS)) inBox(pt, `${at}ORGAN_POS.${o}`);
+        for (const [o, pt] of Object.entries(L.CHIP_POS)) inBox(pt, `${at}CHIP_POS.${o}`);
+        for (const [o, steps] of Object.entries(L.BRANCH)) {
+          for (const [s, pt] of Object.entries(steps)) inBox(pt, `${at}BRANCH.${o}.${s}`);
+        }
+        for (const [r, steps] of Object.entries(L.ROUTE)) {
+          for (const [s, pt] of Object.entries(steps)) inBox(pt, `${at}ROUTE.${r}.${s}`);
+        }
+        for (const [r, e] of Object.entries(L.ENTRY)) inBox(e, `${at}ENTRY.${r}`);
 
-      /**
-       * PHYSICAL/DIGITAL PARITY, enforced rather than remembered (CLAUDE.md hard rule).
-       *
-       * The number of drawn steps on a branch must equal the branch length the RULES give that
-       * organ, and likewise for routes. The Heart's 2-step branch (docs/FINDINGS.md #15) is the
-       * case that makes this real: it is the only organ that differs, so it is exactly the one a
-       * future edit would get wrong in one file and not the other.
-       */
-      for (const [o, steps] of Object.entries(p.BRANCH)) {
-        const def = organs[o];
-        if (!def) {
-          // NOT a defensive arm: this fires when geometry.json and rules/board.json disagree
-          // about which ORGANS EXIST, which is a different drift from a wrong step count and is
-          // exactly what one source is supposed to make impossible.
-          ctx.addIssue({
-            code: 'custom',
-            path: ['BRANCH', o],
-            message: `geometry draws a branch for "${o}", which rules/board.json does not list as an organ`,
-          });
-          continue;
+        /**
+         * PHYSICAL/DIGITAL PARITY, enforced rather than remembered (CLAUDE.md hard rule).
+         *
+         * The number of drawn steps on a branch must equal the branch length the RULES give that
+         * organ, and likewise for routes. The Heart's 2-step branch (docs/FINDINGS.md #15) is the
+         * case that makes this real: it is the only organ that differs, so it is exactly the one a
+         * future edit would get wrong in one file and not the other.
+         */
+        for (const [o, steps] of Object.entries(L.BRANCH)) {
+          const def = organs[o];
+          if (!def) {
+            // NOT a defensive arm: this fires when geometry.json and rules/board.json disagree
+            // about which ORGANS EXIST, which is a different drift from a wrong step count and is
+            // exactly what one source is supposed to make impossible.
+            ctx.addIssue({
+              code: 'custom',
+              path: [...pre, 'BRANCH', o],
+              message: `geometry draws a branch for "${o}", which rules/board.json does not list as an organ`,
+            });
+            continue;
+          }
+          const drawn = Object.keys(steps).length;
+          if (drawn !== def.branch) {
+            ctx.addIssue({
+              code: 'custom',
+              path: [...pre, 'BRANCH', o],
+              message: `geometry draws ${drawn} branch steps but the rules give ${o} branch ${def.branch}`,
+            });
+          }
         }
-        const drawn = Object.keys(steps).length;
-        if (drawn !== def.branch) {
-          ctx.addIssue({
-            code: 'custom',
-            path: ['BRANCH', o],
-            message: `geometry draws ${drawn} branch steps but the rules give ${o} branch ${def.branch}`,
-          });
+        for (const [r, steps] of Object.entries(L.ROUTE)) {
+          const def = routes[r];
+          if (!def) {
+            ctx.addIssue({
+              code: 'custom',
+              path: [...pre, 'ROUTE', r],
+              message: `geometry draws a route "${r}", which rules/board.json does not list as a route`,
+            });
+            continue;
+          }
+          const drawn = Object.keys(steps).length;
+          if (drawn !== def.len) {
+            ctx.addIssue({
+              code: 'custom',
+              path: [...pre, 'ROUTE', r],
+              message: `geometry draws ${drawn} route steps but the rules give ${r} length ${def.len}`,
+            });
+          }
         }
-      }
-      for (const [r, steps] of Object.entries(p.ROUTE)) {
-        const def = routes[r];
-        if (!def) {
+      };
+      checkLayout(p, [], organs);
+      checkLayout(p.FULL as Layout, ['FULL'], allOrgans);
+      /* The full board places every organ the rules have. */
+      for (const o of Object.keys(allOrgans)) {
+        if (!(o in p.FULL.ORGAN_POS)) {
           ctx.addIssue({
             code: 'custom',
-            path: ['ROUTE', r],
-            message: `geometry draws a route "${r}", which rules/board.json does not list as a route`,
-          });
-          continue;
-        }
-        const drawn = Object.keys(steps).length;
-        if (drawn !== def.len) {
-          ctx.addIssue({
-            code: 'custom',
-            path: ['ROUTE', r],
-            message: `geometry draws ${drawn} route steps but the rules give ${r} length ${def.len}`,
+            path: ['FULL', 'ORGAN_POS', o],
+            message: `the full-body board does not place "${o}", an organ the rules have`,
           });
         }
       }

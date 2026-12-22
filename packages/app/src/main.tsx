@@ -12,7 +12,7 @@
  * finished game reaches RESULT. A save is a browser-local IndexedDB record — device +
  * browser profile + origin, no account, nothing leaves the device.
  */
-import { LESSON, ORGANS } from '@immunity-wars/content';
+import { LESSON, MODES, ORGANS } from '@immunity-wars/content';
 import {
   LocalSession,
   IndexedDbStorage,
@@ -22,6 +22,7 @@ import {
   asPlayerRef,
   canContinue,
   playLessonTo,
+  poolFor,
   saveFit,
   seededDice,
   type RelaySession,
@@ -109,8 +110,10 @@ import { STORE_LINK } from './storeLink';
 import { ClassProjector } from './classProjector';
 import { CLASS_BUILD, CLASS_TEACHER, CLASS_URL, Classroom, type JoinOutcome } from './classroom';
 import { TUTOR_BUILD, fetchTutor } from './tutor';
+import { offeredModes } from './uatModes';
 
 const TUTOR = TUTOR_BUILD ? fetchTutor() : null;
+const OFFERED_MODES = offeredModes(TUTOR_BUILD);
 /** THE SCHOOL PILOT (15 December 2026): on the test builds only; `classroom.ts` says what it sends. */
 const CLASSROOM = CLASS_URL !== null ? new Classroom(CLASS_URL, browserStore()) : null;
 
@@ -310,6 +313,8 @@ function App({
   const [gameId, setGameId] = useState(0);
   const sessionRef = useRef<LocalSession | RelaySession | null>(null);
   const difficultyRef = useRef<string>('training');
+  /** The mode a new game alone plays: the standard game, or on UAT one of the hidden three. */
+  const modeRef = useRef<string>('standard');
 
   /**
    * PLAYING TOGETHER (P3.7 piece A). The room, and what is needed to come back to it, live in
@@ -413,8 +418,15 @@ function App({
   const startNew = (difficulty: string): void => {
     difficultyRef.current = difficulty;
     setGameId((n) => n + 1);
+    // A mode beyond the standard game is played from the packs it names (queue Q20): on UAT
+    // only, where the three hidden modes are offered (docs/LOOK_PLAN.md section 83).
+    const mode = MODES.find((m) => m.id === modeRef.current);
+    const pool = mode && mode.id !== 'standard' ? poolFor(mode.packs) : undefined;
     sessionRef.current = watchForSaveFailure(
-      LocalSession.createGame({ difficulty }, { storage, saveId: SAVE_ID }),
+      LocalSession.createGame(
+        { difficulty, ...(pool ? { pool } : {}) },
+        { storage, saveId: SAVE_ID },
+      ),
     );
     setPaused(false);
     nav.reset({ name: 'play' });
@@ -829,7 +841,8 @@ function App({
    * and otherwise straight to the difficulty, as before it existed.
    */
   const newGame = (): void => {
-    nav.push(shouldChooseMode('alone') ? { name: 'mode' } : { name: 'difficulty' });
+    modeRef.current = 'standard';
+    nav.push(shouldChooseMode('alone', OFFERED_MODES) ? { name: 'mode' } : { name: 'difficulty' });
   };
 
   const openTogether = (): void => {
@@ -927,13 +940,20 @@ function App({
       return (
         <ModeScreen
           players="alone"
+          modes={OFFERED_MODES}
           // The unlock layer (docs/LOOK_PLAN.md section 52): a mode that plays a locked pack this
           // device has not unlocked is listed and cannot be pressed. No source fills the record
           // yet, so every locked pack reads as locked; there is none today.
-          isOpen={(m) => modeIsOpen(m, (p) => isUnlocked(p, readUnlocks(prefStore)))}
-          // The standard game is the only kind to choose so far, and it is started by its
-          // difficulty. A mode of another kind is started here when one exists.
-          onChoose={() => nav.push({ name: 'difficulty' })}
+          // On UAT every pack is open: it is our own build, behind our sign-in.
+          isOpen={(m) => TUTOR_BUILD || modeIsOpen(m, (p) => isUnlocked(p, readUnlocks(prefStore)))}
+          // Each mode offered is of the standard kind, started by its difficulty; one that names
+          // its difficulty (the weakened body, Hard) starts at once.
+          onChoose={(id) => {
+            modeRef.current = id;
+            const fixed = MODES.find((m) => m.id === id)?.difficulty;
+            if (fixed) startNew(fixed);
+            else nav.push({ name: 'difficulty' });
+          }}
         />
       );
     }

@@ -18,7 +18,7 @@
  */
 import { CHIP_POS, FAMILY, NOVEL_ANTIGENS, VIEWBOX as CROP } from '@immunity-wars/content';
 
-import { HUB_POS, entryOf, type Pt } from './geometry';
+import { HUB_POS, entryOf, fullChipPos, type BoardLayout, type Pt } from './geometry';
 
 /** Board units of margin round the content pack's VIEWBOX. `PAD` in clay/board.py. */
 export const CLAY_PAD = 24;
@@ -119,13 +119,22 @@ export function pieceFor(
  * WHERE THE COINS STAND
  * ---------------------------------------------------------------------------------------------- */
 
-/** An organ's coin: the content pack's own position for it. */
-export const organCoin = (organ: string): Pt | null =>
-  (CHIP_POS as Record<string, Pt | undefined>)[organ] ?? null;
+/** An organ's coin: the content pack's own position for it, on the board it is drawn on. */
+export const organCoin = (organ: string, layout: BoardLayout = 'standard'): Pt | null =>
+  layout === 'full'
+    ? fullChipPos(organ)
+    : ((CHIP_POS as Record<string, Pt | undefined>)[organ] ?? null);
+
+/**
+ * On the full-body board (docs/LOOK_PLAN.md §83) sixteen organs share the half of the board seven
+ * had, so its coins and its pieces are drawn at this share of today's size. Its coins stand 60
+ * units apart; a coin and its health are 71 across at today's size.
+ */
+export const FULL_COIN = 0.62;
 
 /** A way in's coin: `ENTRY_OUT` units past its ENTRY point, along the line from the bloodstream. */
-export function entryCoin(lane: string): Pt | null {
-  const e = entryOf(lane);
+export function entryCoin(lane: string, layout: BoardLayout = 'standard'): Pt | null {
+  const e = entryOf(lane, layout);
   if (!e) return null;
   const dx = e.x - HUB_POS.x;
   const dy = e.y - HUB_POS.y;

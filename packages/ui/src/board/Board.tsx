@@ -13,7 +13,7 @@
 import type { ViewState } from '@immunity-wars/session';
 
 import { CLASS_NEW, classOf, pieceFor } from './clay';
-import { tokenPos, type Pt } from './geometry';
+import { layoutOf, tokenPos, type BoardLayout, type Pt } from './geometry';
 
 export interface Located {
   zone?: unknown;
@@ -206,10 +206,10 @@ export interface DisplayToken {
 }
 
 /** The organ whose step-0 node sits at `pos`, with its integrity — or null for any other node. */
-function organAtPos(view: ViewState, pos: Pt): InspectInfo['organ'] {
+function organAtPos(view: ViewState, pos: Pt, layout: BoardLayout): InspectInfo['organ'] {
   const organs = (view['organs'] as Record<string, Organish> | undefined) ?? {};
   for (const [key, o] of Object.entries(organs)) {
-    const at = tokenPos({ zone: 'branch', organ: key, step: 0 });
+    const at = tokenPos({ zone: 'branch', organ: key, step: 0 }, layout);
     if (at && at.x === pos.x && at.y === pos.y) {
       return {
         key,
@@ -225,6 +225,8 @@ export function buildNodeModel(view: ViewState, readyTurn: ReadyTurn = {}): Map<
   const invaders = (view['invaders'] as Invaderish[] | undefined) ?? [];
   const cells = (view['cells'] as Record<string, Cellish> | undefined) ?? {};
   const residents = (view['residents'] as Record<string, { step?: unknown }> | undefined) ?? {};
+  /** Today's board, or the full body's when the game has an organ today's does not draw. */
+  const layout = layoutOf(view as { organs?: unknown });
 
   // Everything standing on the board, grouped by resolved position. Invaders then collapse
   // to FAN-OF-TYPES per node (ruled 20 Aug 2026 on docs/STACK_COLOCATION.md): one display
@@ -242,15 +244,15 @@ export function buildNodeModel(view: ViewState, readyTurn: ReadyTurn = {}): Map<
   const standing: Standing[] = [];
   for (const [organ, r] of Object.entries(residents)) {
     const step = typeof r.step === 'number' ? r.step : 0;
-    const pos = tokenPos({ zone: 'branch', organ, step });
+    const pos = tokenPos({ zone: 'branch', organ, step }, layout);
     if (pos) standing.push({ kind: 'cell', pos, resident: organ });
   }
   for (const iv of invaders) {
-    const pos = tokenPos(iv);
+    const pos = tokenPos(iv, layout);
     if (pos) standing.push({ kind: 'invader', pos, iv });
   }
   for (const [ck, c] of Object.entries(cells)) {
-    const pos = tokenPos(c);
+    const pos = tokenPos(c, layout);
     if (pos) standing.push({ kind: 'cell', pos, cell: ck });
   }
 
@@ -269,7 +271,7 @@ export function buildNodeModel(view: ViewState, readyTurn: ReadyTurn = {}): Map<
           unavailable: {},
           resident: null,
           invaders: [],
-          organ: organAtPos(view, s.pos),
+          organ: organAtPos(view, s.pos, layout),
         },
       };
       byNode.set(k, node);

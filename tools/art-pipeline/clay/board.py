@@ -5,6 +5,7 @@
 #
 #     exec(compile(open(ROOT + "/tools/art-pipeline/clay/board.py").read(), "board.py", "exec"), ns)
 #     ns["render_table"]()      # tools/art-pipeline/clay/_png/table/board.png
+#     ns["render_table_full"]() # tools/art-pipeline/clay/_png/table/board-full.png, the full body's
 #
 # then, outside Blender:   pnpm art:clay --ingest   and   pnpm art:clay
 #
@@ -51,7 +52,7 @@ VW, VH = vb["w"] + PAD * 2, vb["h"] + PAD * 2
 HUB = GEO["HUB"]
 HX, HY = HUB["x"] * U, -HUB["y"] * U
 
-for _s in [s for s in bpy.data.scenes if s.name == P + "table"]:
+for _s in [s for s in bpy.data.scenes if s.name in (P + "table", P + "table_full")]:
     bpy.data.scenes.remove(_s)
 for _c in [c for c in bpy.data.collections if c.name.startswith(P + "table")]:
     for _o in list(_c.objects):
@@ -92,14 +93,14 @@ _b = cyl("table_board", (HX, HY, -0.08), BOARD_R * U, 0.08, M_BOARD, table, beve
 _r = cyl("table_rim", (HX, HY, -0.1), (BOARD_R + 6) * U, 0.06, M_RIM, table, bevel=0.02, seg=128)
 
 
-def lane(name, pts, material):
-    tube("table_" + name, [at(p) for p in pts], LANE_R * U, material, table, bez=False, caps=False)
+def lane(name, pts, material, coll):
+    tube("table_" + name, [at(p) for p in pts], LANE_R * U, material, coll, bez=False, caps=False)
 
 
-def node(name, p, r, material):
+def node(name, p, r, material, coll):
     # Taller than a lane is thick, so a step is a clean dot ON its lane and not a dot with a line
     # through it. The first render had them lower, and the gate read a step as its lane's colour.
-    cyl("table_" + name, at(p), r * U, 0.062, material, table, bevel=0.012, seg=40)
+    cyl("table_" + name, at(p), r * U, 0.062, material, coll, bevel=0.012, seg=40)
 
 
 def beyond(p, by):
@@ -109,39 +110,63 @@ def beyond(p, by):
     return {"x": HUB["x"] + dx * k, "y": HUB["y"] + dy * k}
 
 
-for _lane in RULES["ROUTE_KEYS"]:
-    steps = sorted(GEO["ROUTE"][_lane], key=int)
-    # A route runs on to its way in: that is where its coin stands, and where a germ comes from.
-    lane("route_" + _lane, [HUB] + [GEO["ROUTE"][_lane][s] for s in steps] + [beyond(GEO["ENTRY"][_lane], ENTRY_OUT)], M_ROUTE)
-    grp = RULES["LYMPH_GROUP"][_lane]
-    for s in steps:
-        ly = bool(grp) and int(s) == RULES["LYMPH_STEP"]
-        node(f"node_{_lane}_{s}", GEO["ROUTE"][_lane][s], LYMPH_R if ly else NODE_R, M_LYMPH if ly else M_NODE)
+def draw_board(G, organs, coll):
+    """Every line of one board: its routes, branches, steps, lymph and bloodstream. `G` is a
+    layout from geometry.json: today's board is the file's top level, the full body's is FULL."""
+    for _lane in RULES["ROUTE_KEYS"]:
+        steps = sorted(G["ROUTE"][_lane], key=int)
+        # A route runs on to its way in: that is where its coin stands, and where a germ comes from.
+        lane("route_" + _lane, [HUB] + [G["ROUTE"][_lane][s] for s in steps] + [beyond(G["ENTRY"][_lane], ENTRY_OUT)], M_ROUTE, coll)
+        grp = RULES["LYMPH_GROUP"][_lane]
+        for s in steps:
+            ly = bool(grp) and int(s) == RULES["LYMPH_STEP"]
+            node(f"node_{_lane}_{s}", G["ROUTE"][_lane][s], LYMPH_R if ly else NODE_R, M_LYMPH if ly else M_NODE, coll)
 
-for _o in RULES["ALL_ORGANS"]:
-    steps = sorted(GEO["BRANCH"][_o], key=int, reverse=True)
-    # A branch STOPS at the organ's own step: nothing can go further, so no line does.
-    lane("branch_" + _o, [HUB] + [GEO["BRANCH"][_o][s] for s in steps] + [GEO["ORGAN_POS"][_o]], M_BRANCH)
-    for s in steps:
-        node(f"bnode_{_o}_{s}", GEO["BRANCH"][_o][s], NODE_R, M_NODE)
-    node("tissue_" + _o, GEO["ORGAN_POS"][_o], TISSUE_R, M_NODE)
+    for _o in organs:
+        steps = sorted(G["BRANCH"][_o], key=int, reverse=True)
+        # A branch STOPS at the organ's own step: nothing can go further, so no line does.
+        lane("branch_" + _o, [HUB] + [G["BRANCH"][_o][s] for s in steps] + [G["ORGAN_POS"][_o]], M_BRANCH, coll)
+        for s in steps:
+            node(f"bnode_{_o}_{s}", G["BRANCH"][_o][s], NODE_R, M_NODE, coll)
+        node("tissue_" + _o, G["ORGAN_POS"][_o], TISSUE_R, M_NODE, coll)
 
-# The lymph: a dotted link between the lymph nodes of the routes that share a group.
-_groups = {}
-for _lane, grp in RULES["LYMPH_GROUP"].items():
-    if grp:
-        _groups.setdefault(grp, []).append(GEO["ROUTE"][_lane][str(RULES["LYMPH_STEP"])])
-for grp, pts in _groups.items():
-    pts.sort(key=lambda p: math.atan2(p["y"] - HUB["y"], p["x"] - HUB["x"]))
-    for a, b in zip(pts, pts[1:]):
-        n = int(math.hypot(b["x"] - a["x"], b["y"] - a["y"]) / 9)
-        for i in range(1, n):
-            t = i / n
-            sphere(f"table_ly_{grp}_{a['x']:.0f}_{i}", ((a["x"] + (b["x"] - a["x"]) * t) * U, -(a["y"] + (b["y"] - a["y"]) * t) * U, 0.0), (0.028, 0.028, 0.02), M_LYMPH, table, seg=12)
+    # The lymph: a dotted link between the lymph nodes of the routes that share a group.
+    _groups = {}
+    for _lane, grp in RULES["LYMPH_GROUP"].items():
+        if grp:
+            _groups.setdefault(grp, []).append(G["ROUTE"][_lane][str(RULES["LYMPH_STEP"])])
+    for grp, pts in _groups.items():
+        pts.sort(key=lambda p: math.atan2(p["y"] - HUB["y"], p["x"] - HUB["x"]))
+        for a, b in zip(pts, pts[1:]):
+            n = int(math.hypot(b["x"] - a["x"], b["y"] - a["y"]) / 9)
+            for i in range(1, n):
+                t = i / n
+                sphere(f"table_ly_{grp}_{a['x']:.0f}_{i}", ((a["x"] + (b["x"] - a["x"]) * t) * U, -(a["y"] + (b["y"] - a["y"]) * t) * U, 0.0), (0.028, 0.028, 0.02), M_LYMPH, coll, seg=12)
 
-# The bloodstream: a coral rim round a dark dish, the same well a cell's base has.
-cyl("table_hub_rim", (HX, HY, 0), HUB_R * U, 0.06, mat(CORAL, rough=0.5, sss=0.25), table, bevel=0.02, seg=96)
-cyl("table_hub_well", (HX, HY, 0.035), HUB_WELL_R * U, 0.03, mat(WELL, rough=0.8, sss=0.0, spec=0.12), table, bevel=0.0, seg=96)
+    # The bloodstream: a coral rim round a dark dish, the same well a cell's base has.
+    cyl("table_hub_rim", (HX, HY, 0), HUB_R * U, 0.06, mat(CORAL, rough=0.5, sss=0.25), coll, bevel=0.02, seg=96)
+    cyl("table_hub_well", (HX, HY, 0.035), HUB_WELL_R * U, 0.03, mat(WELL, rough=0.8, sss=0.0, spec=0.12), coll, bevel=0.0, seg=96)
+
+
+draw_board(GEO, RULES["ALL_ORGANS"], table)
+
+# THE FULL BODY'S BOARD (22 December 2026, LOOK_PLAN section 83): the same clay, lamps, disc and
+# camera as today's, with every organ the rules have, laid out by geometry.json's FULL block. It
+# is its own scene, so rendering one board never touches the other.
+fs = bpy.data.scenes.new(P + "table_full")
+setup_render(fs, 160)
+table_full = bpy.data.collections.new(P + "table_full_parts")
+fs.collection.children.link(table_full)
+_SHARED = ("table_key", "table_fill", "table_cam", "table_catcher", "table_board", "table_rim")
+for _ob in list(table.objects):
+    # The lamps, the camera, the catcher, the disc and its rim are the same objects in both.
+    if any(_ob.name.startswith(P + k) for k in _SHARED):
+        table_full.objects.link(_ob)
+fs.camera = tcam_ob
+_P0 = P
+P = P + "full_"
+draw_board(GEO["FULL"], list(RULES["ORGANS"]), table_full)
+P = _P0
 
 
 def render_table(px=2400, samples=128, wait=True):
@@ -161,4 +186,19 @@ def render_table(px=2400, samples=128, wait=True):
     return ts.render.filepath
 
 
-result = {"scene": ts.name, "parts": len(table.objects), "aspect": [VW, VH]}
+
+
+def render_table_full(px=2400, samples=128, wait=True):
+    """The full body's board with nothing on it: tools/art-pipeline/clay/_png/table/board-full.png."""
+    fs.cycles.samples = samples
+    fs.render.resolution_x = px
+    fs.render.resolution_y = round(px * VH / VW)
+    fs.render.filepath = os.path.join(PNG, "table", "board-full.png")
+    if wait:
+        bpy.ops.render.render(write_still=True, scene=fs.name)
+    else:
+        bpy.ops.render.render("INVOKE_DEFAULT", write_still=True, scene=fs.name)
+    return fs.render.filepath
+
+
+result = {"scene": ts.name, "parts": len(table.objects), "full_parts": len(table_full.objects), "aspect": [VW, VH]}

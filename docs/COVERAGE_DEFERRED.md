@@ -55,7 +55,7 @@ because it is an engine change that deliberately re-baselines the corpus.
 - `simulate.ts:335` `cascadePct: lossTurns.length ? cascade / lossTurns.length : 0,`
 - `simulate.ts:368` `if (!n) return [];`
 
-## Uncategorised — still open (68 arms)
+## Uncategorised — still open (69 arms)
 
 Neither multiplayer nor bot-conditional. This is the honest remaining gap.
 
@@ -66,10 +66,11 @@ Neither multiplayer nor bot-conditional. This is the honest remaining gap.
 - `schema.ts:632` `if (!Array.isArray(t) || !t.includes('skin')) {`
 - `schema.ts:664` `if (!p.CONDITIONS.list[p.ACQUIRED[k]]) {`
 - `schema.ts:685` `if (m.only && p.DECK_MASTER.some((c) => c.dz === dz)) {`
-- `schema.ts:923` `if (!carded.includes(c)) {`
-- `schema.ts:932` `if (!cells.includes(c)) {`
-- `schema.ts:948` `if (!placed.includes(o)) {`
-- `schema.ts:980` `if (!placedRoutes.includes(r)) {`
+- `schema.ts:941` `if (!carded.includes(c)) {`
+- `schema.ts:950` `if (!cells.includes(c)) {`
+- `schema.ts:966` `if (!placed.includes(o)) {`
+- `schema.ts:998` `if (!placedRoutes.includes(r)) {`
+- `schema.ts:1088` `if (!(o in p.FULL.ORGAN_POS)) {`
 - `actions.ts:238` `if (g.phase !== 'command') return err('Not in command.');`
 - `actions.ts:315` `if (!c) return err('B-Cell is stationary.');`
 - `actions.ts:351` `if (!c) return err('B-Cell is stationary.');`

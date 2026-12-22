@@ -539,7 +539,10 @@ ENTRY_R, ENTRY_PIC = 1.087, 0.826
 MARK_PIC = 0.88
 # An organ's coin has to be dark enough for a cream pictogram to read on it at 3:1 (measured by
 # the gate). The brain, the lungs and the marrow were lighter in the L1 picture and failed.
-ORGAN_COL = {"brain": "#A9567F", "lungs": "#B4524D", "heart": "#C8463C", "liver": "#A85A3E", "spleen": "#8A4C78", "kidneys": "#B4573F", "marrow": "#966719"}
+ORGAN_COL = {"brain": "#A9567F", "lungs": "#B4524D", "heart": "#C8463C", "liver": "#A85A3E", "spleen": "#8A4C78", "kidneys": "#B4573F", "marrow": "#966719",
+    # The full body's nine more (22 December 2026), each dark enough for the same cream pictogram.
+    "skin": "#A8604A", "gut": "#9C5A48", "tract": "#8E4E6E", "eyes": "#3F6E9A", "bones": "#7A6A52",
+    "mouth": "#B04A5E", "ears": "#6A5A9A", "muscles": "#B0443A", "throat": "#A2584E"}
 
 
 def decal(name, z, half, tex, col, coll):
@@ -624,7 +627,8 @@ for cls in ("ENV", "NAK", "EUK"):
 toxin()
 venom()
 unknown()
-for _o in RULES["ALL_ORGANS"]:
+# Every organ the rules have, so the full body's coins are made with today's seven.
+for _o in RULES["ORGANS"]:
     organ(_o)
 for _l in RULES["ROUTE_KEYS"]:
     entry(_l)
