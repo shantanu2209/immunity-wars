@@ -546,6 +546,30 @@ describe('a room for the full body (ruled 22 December 2026, docs/LOOK_PLAN.md se
     expect(g.owner['nk']).toBe('m2');
   });
 
+  it('gives the captain every seat nobody holds when the game starts (section 85)', () => {
+    const s = runIn(full(), [
+      join('a', 'K'),
+      join('b', 'S'),
+      seat('b', 'nk'),
+      { kind: 'start', ref: 'a', difficulty: 'normal' },
+    ]);
+    expect(errorsOf(s.out)).toEqual([]);
+    const owner = (s.room.game as { owner: Record<string, string> }).owner;
+    const byCaptain = Object.entries(owner).filter(([, who]) => who === 'm1');
+    expect(byCaptain, 'THE CAPTAIN DID NOT TAKE THE SEATS NOBODY HELD').toHaveLength(22);
+    expect(owner['nk']).toBe('m2');
+    expect(owner['res_throat']).toBe('m1');
+    // Today's room leaves an unheld seat unheld.
+    const today = run([
+      join('a', 'K'),
+      join('b', 'S'),
+      seat('b', 'nk'),
+      { kind: 'start', ref: 'a', difficulty: 'normal' },
+    ]);
+    const owner2 = (today.room.game as { owner: Record<string, string> }).owner;
+    expect(Object.values(owner2).filter((who) => who === 'm1')).toHaveLength(0);
+  });
+
   it('plays the weakened body on Hard, whatever the captain asked', () => {
     const s = runIn(createRoom('W', T0, 'weakened'), [
       join('a', 'K'),

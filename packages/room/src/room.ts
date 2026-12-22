@@ -102,6 +102,18 @@ const find = (room: RoomState, ref: string): Member | undefined =>
 const seatHolder = (room: RoomState, seat: string): Member | undefined =>
   room.members.find((m) => m.seats.includes(seat));
 
+/** The room with every seat no member holds given to the member `ref`, in the room's seat order. */
+const withUnheldSeatsFor = (room: RoomState, ref: string): RoomState => {
+  const held = new Set(room.members.flatMap((m) => m.seats));
+  const unheld = room.seats.filter((s) => !held.has(s));
+  return {
+    ...room,
+    members: room.members.map((m) =>
+      m.ref === ref ? { ...m, seats: [...m.seats, ...unheld] } : m,
+    ),
+  };
+};
+
 /** Everyone with a connection open right now. */
 const connected = (room: RoomState): readonly Member[] => room.members.filter((m) => m.connected);
 
@@ -508,23 +520,28 @@ export function step(room: RoomState, msg: Inbound, now: number): Step {
       if (!mode || seats === null) return reject(room, msg.ref, 'noSuchMode');
       if (room.body !== null ? modeId !== room.body : !isStandard(seats))
         return reject(room, msg.ref, 'noSuchMode');
-      const seated = room.members.filter((m) => m.seats.length > 0);
+      // IN A ROOM FOR ANOTHER BODY THE CAPTAIN TAKES EVERY SEAT NOBODY HOLDS (ruled 22 December
+      // 2026, docs/LOOK_PLAN.md section 85): with fewer than twenty-three players, a cell or a
+      // resident nobody took would stand idle all game. A seat an away member holds is still
+      // theirs. Today's room is as it was: an unheld seat's piece does nothing.
+      const room1 = room.body === null ? room : withUnheldSeatsFor(room, msg.ref);
+      const seated = room1.members.filter((m) => m.seats.length > 0);
       if (seated.length === 0) return reject(room, msg.ref, 'nobodySeated');
       // EVERY PLAYER BUT THE CAPTAIN HOLDS A PIECE (ruled 26 September 2026, after the P3.6
       // session). A player with none would be in the game with nothing to command, and Action Points
       // the captain could hand them that they could not spend. The captain may hold none: the
       // allocation, the body and the end of each turn are theirs. A resident counts as a piece.
-      const unseated = room.members.find(
-        (m) => m.connected && m.ref !== room.captain && m.seats.length === 0,
+      const unseated = room1.members.find(
+        (m) => m.connected && m.ref !== room1.captain && m.seats.length === 0,
       );
       if (unseated) return reject(room, msg.ref, 'someoneUnseated', unseated.name);
-      const captainMember = find(room, msg.ref);
+      const captainMember = find(room1, msg.ref);
       if (!captainMember) return reject(room, msg.ref, 'notInRoom');
       // AWAY AND HOLDING NOTHING: LEFT OUT. Counting them would let one closed app keep a room from
       // ever starting, since nobody can be removed from a room. If they come back they are a
       // newcomer to a game under way, and told it has started (R2).
-      const players = room.members.filter((m) => m.connected || m.seats.length > 0);
-      const table: RoomState = { ...room, members: players };
+      const players = room1.members.filter((m) => m.connected || m.seats.length > 0);
+      const table: RoomState = { ...room1, members: players };
       // The engine is told who owns what and who is captain. Nothing about the rules changes.
       // A mode beyond today's game is made of its packs (queue Q20), and one that names its
       // difficulty is played on it (queue Q31), as it is alone.

@@ -5852,3 +5852,35 @@ fourteen seats and the captain; he was told so.
   `lobby-draws-a-full-body-room`.
 - **Unruled, and his to overrule:** who holds a seat nobody took; that the captain is one of the
   23; Kartik's game staying at fifteen.
+
+
+## 85. Ruled 22 December 2026: the full body played together, on UAT
+
+Put to him as three choices, each with a recommendation, he answered: *"yes to all recommendations"*.
+
+| What was put | Ruled |
+|---|---|
+| Where a room for another body is played | **A relay of its own for UAT,** on the same game server: the public relay cannot make such rooms, because an app from before section 84 cannot draw twenty-three seats |
+| Who plays a seat nobody takes | **The captain takes every seat nobody holds, when the game starts** |
+| Whether the twenty-three include the captain | **Yes:** twenty-three people in all, and the captain may hold seats too, as built in section 84 |
+
+### Built
+
+- **The captain takes the seats nobody holds,** in a room for another body, as the game starts
+  (`withUnheldSeatsFor`, `packages/room/src/room.ts`). A seat an away member holds stays theirs.
+  Today's room is as it was: a seat nobody holds has a piece that does nothing.
+- **The UAT relay** is the public relay's own code, as its own service, `immunity-wars-relay-uat`,
+  on port 8788, started with `OTHER_BODIES=1`, keeping no counts and writing no file
+  (`packages/server/deploy/uat/`). It is at `/relay` on the UAT address, behind the same sign-in as
+  the rest of UAT: the WebSocket from the UAT page carries its cookie. Caddy's file is edited in
+  place, by added lines only. **The public relay is not touched:** not its files, its service or its
+  port.
+- **UAT is built against it** by `deploy-uat.sh` with
+  `UAT_RELAY_URL=wss://uat.immunity-wars.flameofprometheus.com/relay`, which offers rooms for the
+  full body, the newborn and the weakened body.
+- **Seen, on a test machine with Caddy 2.10.2:** a WebSocket through the sign-in in front of a Node
+  gate, as the tutor is, reached the relay with a signed-in cookie and was sent to the sign-in
+  without one.
+- **UAT players cannot join a public player's room,** and the other way round: two relays.
+- **Control, fired:** `captain-takes-the-unheld-seats`.
+

@@ -252,3 +252,10 @@ old name's block as `setup.sh` writes it; rename the tutor's, UAT's and class bl
 names; `caddy validate`; keep the old file under a dated name; `sudo systemctl reload caddy`. In the
 tutor's settings (`/etc/immunity-wars/tutor.env`), `PUBLIC_ORIGIN` and `UAT_ORIGIN` take the new
 names, and the tutor is restarted. The Google sign-in client takes the new names as origins.
+
+## The UAT relay (22 December 2026)
+
+A second relay for UAT only, `immunity-wars-relay-uat` on port 8788, started with `OTHER_BODIES=1`
+so that it makes rooms for the full body (`docs/LOOK_PLAN.md` §85). It is at `/relay` on the UAT
+address, behind the UAT sign-in, and is deployed by `uat/deploy-uat-relay.sh`; the public relay is not
+touched by it. Build UAT against it with `UAT_RELAY_URL=wss://uat.immunity-wars.flameofprometheus.com/relay`.
