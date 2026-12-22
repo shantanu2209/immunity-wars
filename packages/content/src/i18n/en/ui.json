@@ -835,5 +835,11 @@
   "mode.lead": "Each way to play uses its own set of cards.",
   "mode.standard.name": "The full game",
   "mode.standard.line": "Defend the body against every infection, from the first turn to the last.",
-  "mode.locked": "Not unlocked on this phone yet."
+  "mode.locked": "Not unlocked on this phone yet.",
+  "mode.fullBody.name": "The whole body",
+  "mode.fullBody.line": "Every organ, every way in and every pack of diseases.",
+  "mode.newborn.name": "A newborn",
+  "mode.newborn.line": "A baby just born: its mother's infections come first, and her antibodies with them.",
+  "mode.weakened.name": "A weakened body",
+  "mode.weakened.line": "Hard, in a body with one or two long-term conditions."
 }

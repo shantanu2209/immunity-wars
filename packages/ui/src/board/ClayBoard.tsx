@@ -73,13 +73,22 @@ import {
   BODY_R,
   CLAY_VIEW,
   HUB_WELL_R,
+  FULL_COIN,
   PIECE_SPAN,
   entryCoin,
   organCoin,
   place,
 } from './clay';
 import { clayLayout } from './clayLayout';
-import { BOARD_ORGANS, HUB_POS, LANES, tokenPos, type Pt } from './geometry';
+import {
+  HUB_POS,
+  LANES,
+  layoutOf,
+  organsOf,
+  tokenPos,
+  type BoardLayout,
+  type Pt,
+} from './geometry';
 import { resolveTap, type TapCandidate } from './tap';
 
 const ASPECT = CLAY_VIEW.w / CLAY_VIEW.h;
@@ -114,17 +123,27 @@ export const CLAY_HEALTH: Record<IntegrityState, string> = {
 
 /** The arc of health round an organ's coin: where it starts and how far it runs, in degrees. */
 const ARC = { r: 35.5, sweep: 150, gap: 7 };
-function arcPath(c: Pt, from: number, to: number): string {
+function arcPath(c: Pt, from: number, to: number, k = 1): string {
+  const rr = ARC.r * k;
   const at = (deg: number): string => {
     const a = (deg * Math.PI) / 180;
-    return `${(c.x + ARC.r * Math.cos(a)).toFixed(2)} ${(c.y + ARC.r * Math.sin(a)).toFixed(2)}`;
+    return `${(c.x + rr * Math.cos(a)).toFixed(2)} ${(c.y + rr * Math.sin(a)).toFixed(2)}`;
   };
-  return `M${at(from)} A${ARC.r} ${ARC.r} 0 0 1 ${at(to)}`;
+  return `M${at(from)} A${rr} ${rr} 0 0 1 ${at(to)}`;
 }
 
 /** What does not change while a game is played: the board, and the six ways in. */
-const Still = memo(function Still({ art }: { art: string }): ReactElement {
-  const board = (scale: number): string => `${art}clay/table/board@${scale}x.webp`;
+const Still = memo(function Still({
+  art,
+  layout,
+}: {
+  art: string;
+  layout: BoardLayout;
+}): ReactElement {
+  // The full body's board is its own Blender picture (docs/LOOK_PLAN.md §83), in the same clay.
+  const name = layout === 'full' ? 'board-full' : 'board';
+  const board = (scale: number): string => `${art}clay/table/${name}@${scale}x.webp`;
+  const span = PIECE_SPAN * (layout === 'full' ? FULL_COIN : 1);
   return (
     <>
       <img
@@ -137,7 +156,7 @@ const Still = memo(function Still({ art }: { art: string }): ReactElement {
         style={FILL}
       />
       {LANES.map((lane) => {
-        const at = entryCoin(lane);
+        const at = entryCoin(lane, layout);
         if (!at) return null;
         return (
           <img
@@ -146,7 +165,7 @@ const Still = memo(function Still({ art }: { art: string }): ReactElement {
             alt={routeName(lane)}
             draggable={false}
             src={`${art}clay/board/entry-${lane}@3x.webp`}
-            style={{ position: 'absolute', ...place(at, PIECE_SPAN), aspectRatio: '1' }}
+            style={{ position: 'absolute', ...place(at, span), aspectRatio: '1' }}
           />
         );
       })}
@@ -154,7 +173,18 @@ const Still = memo(function Still({ art }: { art: string }): ReactElement {
   );
 });
 
-function Health({ hp, max, at }: { hp: number; max: number; at: Pt }): ReactElement | null {
+function Health({
+  hp,
+  max,
+  at,
+  k = 1,
+}: {
+  hp: number;
+  max: number;
+  at: Pt;
+  /** How large the coin is drawn, as a share of today's board's: the arc goes round it. */
+  k?: number;
+}): ReactElement | null {
   if (max <= 0) return null;
   const state = integrityState(hp, max);
   // The arc is centred on the side of the coin away from the bloodstream, where nothing else is.
@@ -168,10 +198,10 @@ function Health({ hp, max, at }: { hp: number; max: number; at: Pt }): ReactElem
         return (
           <path
             key={i}
-            d={arcPath(at, from, from + each)}
+            d={arcPath(at, from, from + each, k)}
             fill="none"
             stroke={held ? CLAY_HEALTH[state] : COLOUR.onDarkSoft}
-            strokeWidth={held ? 5.5 : 1.6}
+            strokeWidth={(held ? 5.5 : 1.6) * k}
             strokeLinecap="round"
           />
         );
@@ -511,12 +541,16 @@ export function ClayBoard({
   const organs =
     (view['organs'] as Record<string, { hp?: unknown; max?: unknown }> | undefined) ?? {};
   const byNode = buildNodeModel(view, readyTurn);
+  // Today's board, or the full body's when the game has an organ today's board does not draw.
+  const layout = layoutOf(view as { organs?: unknown });
+  const boardOrgans = organsOf(layout);
+  const coinK = layout === 'full' ? FULL_COIN : 1;
 
   const drawnTokens: { t: DisplayToken; at: Pt; scale: number }[] = [];
   const candidates: TapCandidate<BoardTap>[] = [];
   for (const node of byNode.values()) {
     node.display.forEach((t, i) => {
-      const { pos, scale } = clayLayout(node, i);
+      const { pos, scale } = clayLayout(node, i, layout);
       drawnTokens.push({ t, at: pos, scale });
       if (t.cell !== undefined)
         candidates.push({
@@ -544,7 +578,8 @@ export function ClayBoard({
   for (const tg of targets) {
     let at: Pt | null = null;
     let scale = 1;
-    if (tg.kind === 'move' || tg.kind === 'hop') at = tg.located ? tokenPos(tg.located) : null;
+    if (tg.kind === 'move' || tg.kind === 'hop')
+      at = tg.located ? tokenPos(tg.located, layout) : null;
     else {
       const d = drawnTokens.find((x) => x.t.ids?.includes(tg.invaderId ?? '') === true);
       if (d) {
@@ -583,7 +618,8 @@ export function ClayBoard({
       ids: t.ids ?? [],
       coated: t.coated === true,
     })),
-    organs: Object.fromEntries(BOARD_ORGANS.map((o) => [o, Number(organs[o]?.hp ?? 0)])),
+    organs: Object.fromEntries(boardOrgans.map((o) => [o, Number(organs[o]?.hp ?? 0)])),
+    layout,
   };
   // After every draw, and before the phone paints it: so a piece that moved is never seen standing
   // in its new place before it sets off from the old one.
@@ -744,11 +780,11 @@ export function ClayBoard({
           fontFamily: TYPE.family,
         }}
       >
-        <Still art={art} />
+        <Still art={art} layout={layout} />
 
-        {/* the seven organs: a coin each, and its health round it */}
-        {BOARD_ORGANS.map((o) => {
-          const at = organCoin(o);
+        {/* the organs: a coin each, and its health round it */}
+        {boardOrgans.map((o) => {
+          const at = organCoin(o, layout);
           if (!at) return null;
           return (
             <img
@@ -761,7 +797,7 @@ export function ClayBoard({
               alt={organName(o)}
               draggable={false}
               src={`${art}clay/board/organ-${o}@3x.webp`}
-              style={{ position: 'absolute', ...place(at, PIECE_SPAN), aspectRatio: '1' }}
+              style={{ position: 'absolute', ...place(at, PIECE_SPAN * coinK), aspectRatio: '1' }}
             />
           );
         })}
@@ -770,8 +806,8 @@ export function ClayBoard({
           viewBox={`${CLAY_VIEW.x} ${CLAY_VIEW.y} ${CLAY_VIEW.w} ${CLAY_VIEW.h}`}
           style={{ ...FILL, pointerEvents: 'none' }}
         >
-          {BOARD_ORGANS.map((o) => {
-            const at = organCoin(o);
+          {boardOrgans.map((o) => {
+            const at = organCoin(o, layout);
             if (!at) return null;
             const hp = Number(organs[o]?.hp ?? 0);
             const max = Number(organs[o]?.max ?? 0);
@@ -783,7 +819,7 @@ export function ClayBoard({
                 data-max={max}
                 data-state={max > 0 ? integrityState(hp, max) : undefined}
               >
-                <Health hp={hp} max={max} at={at} />
+                <Health hp={hp} max={max} at={at} k={coinK} />
               </g>
             );
           })}

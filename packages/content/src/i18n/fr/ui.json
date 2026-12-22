@@ -835,5 +835,11 @@
   "mode.lead": "Chaque façon de jouer utilise son propre jeu de cartes.",
   "mode.standard.name": "Le jeu complet",
   "mode.standard.line": "Défends le corps contre chaque infection, du premier tour au dernier.",
-  "mode.locked": "Pas encore débloqué sur ce téléphone."
+  "mode.locked": "Pas encore débloqué sur ce téléphone.",
+  "mode.fullBody.name": "Le corps entier",
+  "mode.fullBody.line": "Chaque organe, chaque voie d'entrée et chaque lot de maladies.",
+  "mode.newborn.name": "Un nouveau-né",
+  "mode.newborn.line": "Un bébé qui vient de naître : les infections de sa mère arrivent d'abord, et ses anticorps avec elles.",
+  "mode.weakened.name": "Un corps affaibli",
+  "mode.weakened.line": "Difficile, dans un corps atteint d'une ou deux maladies de longue durée."
 }

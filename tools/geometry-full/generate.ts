@@ -62,11 +62,11 @@ const R = {
   /** The blood's three steps: the first, middle and last of the others. */
   laneStep3: [75, 149.5, 224],
   entry: 242,
-  organ: 268,
-  chip: 304,
+  organ: 258,
+  chip: 296,
   /** A branch's steps, from the organ in: three steps, or the first two of them for two. */
-  branch3: [230, 190, 150],
-  branch2: [230, 190],
+  branch3: [222, 186, 150],
+  branch2: [222, 186],
 };
 /** The ways in, 30 degrees apart round the left (today's board). */
 const LANE_FIRST = -105;

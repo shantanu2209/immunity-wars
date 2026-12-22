@@ -835,5 +835,11 @@
   "mode.lead": "Cada forma de jugar usa su propio conjunto de cartas.",
   "mode.standard.name": "El juego completo",
   "mode.standard.line": "Defiende el cuerpo de cada infección, del primer turno al último.",
-  "mode.locked": "Aún no está desbloqueado en este teléfono."
+  "mode.locked": "Aún no está desbloqueado en este teléfono.",
+  "mode.fullBody.name": "Todo el cuerpo",
+  "mode.fullBody.line": "Cada órgano, cada vía de entrada y cada paquete de enfermedades.",
+  "mode.newborn.name": "Un recién nacido",
+  "mode.newborn.line": "Un bebé que acaba de nacer: primero llegan las infecciones de su madre, y con ellas sus anticuerpos.",
+  "mode.weakened.name": "Un cuerpo debilitado",
+  "mode.weakened.line": "Difícil, en un cuerpo con una o dos enfermedades de larga duración."
 }

@@ -835,5 +835,11 @@
   "mode.lead": "每种玩法都使用自己的一套卡牌。",
   "mode.standard.name": "完整游戏",
   "mode.standard.line": "从第一回合到最后一回合，保护身体抵御每一种感染。",
-  "mode.locked": "此手机上尚未解锁。"
+  "mode.locked": "此手机上尚未解锁。",
+  "mode.fullBody.name": "全身",
+  "mode.fullBody.line": "每个器官、每条入口和每一组疾病。",
+  "mode.newborn.name": "新生儿",
+  "mode.newborn.line": "刚出生的婴儿：母亲的感染先到，她的抗体也随之而来。",
+  "mode.weakened.name": "虚弱的身体",
+  "mode.weakened.line": "困难，在一个患有一两种长期疾病的身体里。"
 }
