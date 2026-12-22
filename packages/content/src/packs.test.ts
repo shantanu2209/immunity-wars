@@ -119,6 +119,7 @@ describe('the packs as they ship', () => {
       'lice',
       'extra',
       'muscles',
+      'throat',
     ]);
     expect(PACKS[0]?.access).toBe('free');
     expect(PACKS[1]?.access).toBe('locked');
@@ -146,7 +147,7 @@ describe('the packs as they ship', () => {
     const newborn = PACKS[9]?.brings.diseases ?? [];
     const food = PACKS[11]?.brings.diseases ?? [];
     const bites = PACKS[12]?.brings.diseases ?? [];
-    const themed = [13, 14, 15, 16, 17, 19, 20, 21, 22, 23, 24, 25].flatMap(
+    const themed = [13, 14, 15, 16, 17, 19, 20, 21, 22, 23, 24, 25, 26].flatMap(
       (i) => PACKS[i]?.brings.diseases ?? [],
     );
     expect(PACKS[5]?.brings.diseases).toEqual(
@@ -287,6 +288,8 @@ describe('the packs as they ship', () => {
       [24, 'extra', 'free', [], [], 41],
       // Queue Q46: the Muscles, an organ and its cards, locked.
       [25, 'muscles', 'locked', ['muscles'], [], 3],
+      // Queue Q47: the throat and sinuses, an organ and its cards, locked.
+      [26, 'throat', 'locked', ['throat'], [], 4],
     ] as const) {
       expect(PACKS[i]?.id).toBe(id);
       expect(PACKS[i]?.access).toBe(access);
@@ -475,6 +478,7 @@ describe('a pack of its own is accepted (the rules permit, as well as refuse)', 
         'mouth',
         'ears',
         'muscles',
+        'throat',
         'appendix',
       ],
       routes: core(copy<Packs>(packsJson)).brings.routes,

@@ -520,5 +520,12 @@
   "disease.Tropical pyomyositis": "ট্রপিক্যাল পায়োমায়োসাইটিস",
   "disease.Clostridium sordellii infection": "ক্লস্ট্রিডিয়াম সর্ডেলি সংক্রমণ",
   "disease.Muscle microsporidiosis": "পেশির মাইক্রোস্পোরিডিওসিস",
-  "disease.Taenia crassiceps infection": "টিনিয়া ক্র্যাসিসেপস সংক্রমণ"
+  "disease.Taenia crassiceps infection": "টিনিয়া ক্র্যাসিসেপস সংক্রমণ",
+  "organ.throat.name": "গলা ও সাইনাস",
+  "organ.throat.effect": "নাক দিয়ে আসা জীবাণু এক ধাপ ভেতর থেকে শুরু করে। কঠিন স্তরে আরও একটি সংক্রমণ আসতে পারে",
+  "resident.throat": "টনসিলের ম্যাক্রোফেজ",
+  "disease.Halzoun": "হালজুন",
+  "disease.Arcanobacterium sore throat": "আর্কানোব্যাকটেরিয়াম গলাব্যথা",
+  "disease.Lagochilascariasis": "ল্যাগোকিলাস্কারিয়াসিস",
+  "disease.Throat fluke infection": "গলার ফ্লুক সংক্রমণ"
 }

@@ -236,5 +236,7 @@
   "spread.settledInTheLeftUncoatedIt": "<b>{disease}</b> {name} मध्ये स्थिरावला. आवरण न घातल्यास तो {name2} मध्ये पसरेल.",
   "spread.settledOnThe": "<b>{disease}</b> {name} वर स्थिरावला.",
   "spread.spreadFromTheToThe": "<b>{disease}</b> {name} मधून <b>{name2}</b> मध्ये पसरला.",
-  "construct.theDamagedAlsoHurtTheIntegrity": "खराब झालेल्या {name} ने <b>{name2}</b> लाही इजा केली: आरोग्य {hp}/{max}."
+  "construct.theDamagedAlsoHurtTheIntegrity": "खराब झालेल्या {name} ने <b>{name2}</b> लाही इजा केली: आरोग्य {hp}/{max}.",
+  "actions.theSoreMouthLetsOneMore": "दुखरे तोंड आणखी एक संसर्ग आत येऊ देते.",
+  "actions.theSoreThroatLetsOneMore": "दुखरा घसा आणखी एक संसर्ग आत येऊ देतो."
 }

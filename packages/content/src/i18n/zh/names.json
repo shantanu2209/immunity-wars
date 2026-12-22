@@ -520,5 +520,12 @@
   "disease.Tropical pyomyositis": "热带化脓性肌炎",
   "disease.Clostridium sordellii infection": "索氏梭菌感染",
   "disease.Muscle microsporidiosis": "肌肉微孢子虫病",
-  "disease.Taenia crassiceps infection": "粗头绦虫感染"
+  "disease.Taenia crassiceps infection": "粗头绦虫感染",
+  "organ.throat.name": "咽喉和鼻窦",
+  "organ.throat.effect": "从鼻子进入的病菌从更深一步的位置开始。在困难难度下，可能再多来一个感染",
+  "resident.throat": "扁桃体巨噬细胞",
+  "disease.Halzoun": "哈尔祖恩病",
+  "disease.Arcanobacterium sore throat": "溶血隐秘杆菌咽炎",
+  "disease.Lagochilascariasis": "兔唇蛔虫病",
+  "disease.Throat fluke infection": "咽喉吸虫感染"
 }

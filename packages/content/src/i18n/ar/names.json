@@ -520,5 +520,12 @@
   "disease.Tropical pyomyositis": "التهاب العضل القيحي المداري",
   "disease.Clostridium sordellii infection": "عدوى المطثية السوردلية",
   "disease.Muscle microsporidiosis": "داء الأبواغ الدقيقة العضلي",
-  "disease.Taenia crassiceps infection": "عدوى الشريطية غليظة الرأس"
+  "disease.Taenia crassiceps infection": "عدوى الشريطية غليظة الرأس",
+  "organ.throat.name": "الحلق والجيوب الأنفية",
+  "organ.throat.effect": "الجراثيم التي تدخل من الأنف تبدأ خطوة أبعد إلى الداخل. في المستوى الصعب قد تصل عدوى أخرى",
+  "resident.throat": "بلعم اللوزة",
+  "disease.Halzoun": "الحلزون",
+  "disease.Arcanobacterium sore throat": "التهاب الحلق بالبكتيريا القوسية",
+  "disease.Lagochilascariasis": "داء الصفريات الأرنبية الشفة",
+  "disease.Throat fluke infection": "عدوى مثقوبة الحلق"
 }

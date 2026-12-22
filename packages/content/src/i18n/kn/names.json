@@ -520,5 +520,12 @@
   "disease.Tropical pyomyositis": "ಉಷ್ಣವಲಯದ ಪಯೋಮಯೋಸೈಟಿಸ್",
   "disease.Clostridium sordellii infection": "ಕ್ಲಾಸ್ಟ್ರಿಡಿಯಮ್ ಸಾರ್ಡೆಲ್ಲಿ ಸೋಂಕು",
   "disease.Muscle microsporidiosis": "ಸ್ನಾಯು ಮೈಕ್ರೋಸ್ಪೊರಿಡಿಯೋಸಿಸ್",
-  "disease.Taenia crassiceps infection": "ಟೀನಿಯಾ ಕ್ರಾಸಿಸೆಪ್ಸ್ ಸೋಂಕು"
+  "disease.Taenia crassiceps infection": "ಟೀನಿಯಾ ಕ್ರಾಸಿಸೆಪ್ಸ್ ಸೋಂಕು",
+  "organ.throat.name": "ಗಂಟಲು ಮತ್ತು ಸೈನಸ್‌ಗಳು",
+  "organ.throat.effect": "ಮೂಗಿನ ಮೂಲಕ ಬಂದ ರೋಗಾಣುಗಳು ಒಂದು ಹೆಜ್ಜೆ ಇನ್ನೂ ಒಳಗಿನಿಂದ ಶುರುವಾಗುತ್ತವೆ. ಕಠಿಣ ಮಟ್ಟದಲ್ಲಿ ಇನ್ನೊಂದು ಸೋಂಕು ಬರಬಹುದು",
+  "resident.throat": "ಟಾನ್ಸಿಲ್ ಮ್ಯಾಕ್ರೋಫೇಜ್",
+  "disease.Halzoun": "ಹಲ್ಜೂನ್",
+  "disease.Arcanobacterium sore throat": "ಆರ್ಕನೋಬ್ಯಾಕ್ಟೀರಿಯಂ ಗಂಟಲು ನೋವು",
+  "disease.Lagochilascariasis": "ಲ್ಯಾಗೋಕಿಲ್ಯಾಸ್ಕರಿಯಾಸಿಸ್",
+  "disease.Throat fluke infection": "ಗಂಟಲಿನ ಫ್ಲೂಕ್ ಸೋಂಕು"
 }

@@ -2640,6 +2640,34 @@
       "w": "Europe and North America; almost only in people with a weak immune system.",
       "p": "Washing hands, and washing wild fruit and vegetables.",
       "r": "Surgery to remove the cysts, with albendazole medicine."
+    },
+    "Halzoun": {
+      "d": "Halzoun is caused by young tongue worms (Linguatula) or liver flukes that cling to the throat after someone eats the raw liver of a sheep or goat.",
+      "c": "Within hours of the meal, a tickle and pain in the throat, coughing, a swollen throat, and sometimes trouble breathing.",
+      "w": "The Middle East, North Africa and the Mediterranean, where raw liver is eaten.",
+      "p": "Cooking liver right through.",
+      "r": "Gargling and coughing often clear the worms; a doctor can remove them, and a throat that swells badly needs emergency care."
+    },
+    "Arcanobacterium sore throat": {
+      "d": "Arcanobacterium haemolyticum is a bacterium spread in droplets from coughs and sneezes; the sore throat it causes looks like strep throat.",
+      "c": "A sore throat and fever, often with a red rash on the arms and chest, mostly in teenagers and young adults.",
+      "w": "Worldwide.",
+      "p": "Washing hands and covering coughs.",
+      "r": "Antibiotics such as erythromycin."
+    },
+    "Lagochilascariasis": {
+      "d": "Lagochilascaris minor is a roundworm of wild cats; people are thought to catch it by eating undercooked meat of wild rodents that carry its young.",
+      "c": "Lumps and abscesses in the neck, the throat, the tonsils or behind the ear, which leak pus and worms and come back for years.",
+      "w": "Central and South America, mostly the Amazon.",
+      "p": "Cooking wild meat right through.",
+      "r": "Medicines against worms, such as ivermectin or albendazole, often for a long time, and surgery to drain the abscesses."
+    },
+    "Throat fluke infection": {
+      "d": "Clinostomum is a fluke of fish-eating birds; a person who eats raw or pickled freshwater fish can swallow its young, which cling to the throat.",
+      "c": "A sore, scratchy throat a few days after the meal, sometimes with a cough; the worm can be seen in the throat.",
+      "w": "East Asia, mostly Japan and Korea, where raw freshwater fish is eaten.",
+      "p": "Cooking freshwater fish right through.",
+      "r": "A doctor removes the worm, often with tweezers through a small camera."
     }
   },
   "DZSTATS": {
@@ -3006,6 +3034,10 @@
     "Tropical pyomyositis": [1, 3, 2, 1, "Rare"],
     "Clostridium sordellii infection": [1, 5, 4, 2, "Rare"],
     "Muscle microsporidiosis": [1, 3, 1, 2, "Rare"],
-    "Taenia crassiceps infection": [1, 2, 1, 2, "Rare"]
+    "Taenia crassiceps infection": [1, 2, 1, 2, "Rare"],
+    "Halzoun": [1, 2, 1, 1, "Rare"],
+    "Arcanobacterium sore throat": [3, 1, 2, 2, "Rare"],
+    "Lagochilascariasis": [1, 3, 1, 4, "Rare"],
+    "Throat fluke infection": [1, 1, 1, 1, "Rare"]
   }
 }

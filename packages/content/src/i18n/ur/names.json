@@ -520,5 +520,12 @@
   "disease.Tropical pyomyositis": "ٹراپیکل پائیومائوسائٹس",
   "disease.Clostridium sordellii infection": "کلوسٹریڈیم سورڈیلی انفیکشن",
   "disease.Muscle microsporidiosis": "پٹھوں کا مائیکرو اسپوریڈیوسس",
-  "disease.Taenia crassiceps infection": "ٹینیا کراسی سیپس انفیکشن"
+  "disease.Taenia crassiceps infection": "ٹینیا کراسی سیپس انفیکشن",
+  "organ.throat.name": "گلا اور سائنس",
+  "organ.throat.effect": "ناک سے آنے والے جراثیم ایک قدم مزید اندر سے شروع ہوتے ہیں۔ مشکل سطح پر ایک اور انفیکشن آ سکتا ہے",
+  "resident.throat": "ٹانسل کا میکروفیج",
+  "disease.Halzoun": "حلزون",
+  "disease.Arcanobacterium sore throat": "آرکینوبیکٹیریم گلے کی خرابی",
+  "disease.Lagochilascariasis": "لیگوکائلاسکیریاسس",
+  "disease.Throat fluke infection": "گلے کے فلوک کا انفیکشن"
 }

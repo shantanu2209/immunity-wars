@@ -236,5 +236,7 @@
   "spread.settledInTheLeftUncoatedIt": "<b>{disease}</b> {name} இல் தங்கியது. பூசப்படாமல் விட்டால் அது {name2} க்குப் பரவும்.",
   "spread.settledOnThe": "<b>{disease}</b> {name} மேல் தங்கியது.",
   "spread.spreadFromTheToThe": "<b>{disease}</b> {name} இலிருந்து <b>{name2}</b> க்குப் பரவியது.",
-  "construct.theDamagedAlsoHurtTheIntegrity": "சேதமடைந்த {name} <b>{name2}</b>யையும் பாதித்தது: நலம் {hp}/{max}."
+  "construct.theDamagedAlsoHurtTheIntegrity": "சேதமடைந்த {name} <b>{name2}</b>யையும் பாதித்தது: நலம் {hp}/{max}.",
+  "actions.theSoreMouthLetsOneMore": "புண்ணான வாய் இன்னொரு தொற்றை உள்ளே விடுகிறது.",
+  "actions.theSoreThroatLetsOneMore": "புண்ணான தொண்டை இன்னொரு தொற்றை உள்ளே விடுகிறது."
 }

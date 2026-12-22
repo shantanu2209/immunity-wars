@@ -236,5 +236,7 @@
   "spread.settledInTheLeftUncoatedIt": "<b>{disease}</b> imetulia katika {name}. Ikiachwa bila kufunikwa, itaenea hadi {name2}.",
   "spread.settledOnThe": "<b>{disease}</b> imetulia kwenye {name}.",
   "spread.spreadFromTheToThe": "<b>{disease}</b> imeenea kutoka {name} hadi <b>{name2}</b>.",
-  "construct.theDamagedAlsoHurtTheIntegrity": "{name} iliyoharibika iliumiza pia <b>{name2}</b>: uzima {hp}/{max}."
+  "construct.theDamagedAlsoHurtTheIntegrity": "{name} iliyoharibika iliumiza pia <b>{name2}</b>: uzima {hp}/{max}.",
+  "actions.theSoreMouthLetsOneMore": "Mdomo unaouma unaruhusu maambukizi mengine moja kuingia.",
+  "actions.theSoreThroatLetsOneMore": "Koo linalouma linaruhusu maambukizi mengine moja kuingia."
 }

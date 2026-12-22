@@ -520,5 +520,12 @@
   "disease.Tropical pyomyositis": "ਟ੍ਰੌਪੀਕਲ ਪਾਇਓਮਾਇਓਸਾਈਟਿਸ",
   "disease.Clostridium sordellii infection": "ਕਲੋਸਟ੍ਰੀਡੀਅਮ ਸੋਰਡੇਲੀ ਲਾਗ",
   "disease.Muscle microsporidiosis": "ਮਾਸਪੇਸ਼ੀ ਮਾਈਕ੍ਰੋਸਪੋਰੀਡੀਓਸਿਸ",
-  "disease.Taenia crassiceps infection": "ਟੀਨੀਆ ਕ੍ਰੈਸੀਸੈਪਸ ਲਾਗ"
+  "disease.Taenia crassiceps infection": "ਟੀਨੀਆ ਕ੍ਰੈਸੀਸੈਪਸ ਲਾਗ",
+  "organ.throat.name": "ਗਲਾ ਅਤੇ ਸਾਈਨਸ",
+  "organ.throat.effect": "ਨੱਕ ਰਾਹੀਂ ਆਏ ਕੀਟਾਣੂ ਇੱਕ ਕਦਮ ਹੋਰ ਅੰਦਰੋਂ ਸ਼ੁਰੂ ਹੁੰਦੇ ਹਨ। ਔਖੇ ਪੱਧਰ ਉੱਤੇ ਇੱਕ ਹੋਰ ਲਾਗ ਆ ਸਕਦੀ ਹੈ",
+  "resident.throat": "ਟੌਂਸਿਲ ਮੈਕਰੋਫੇਜ",
+  "disease.Halzoun": "ਹਲਜ਼ੂਨ",
+  "disease.Arcanobacterium sore throat": "ਆਰਕੈਨੋਬੈਕਟੀਰੀਅਮ ਗਲੇ ਦਾ ਦਰਦ",
+  "disease.Lagochilascariasis": "ਲੈਗੋਕਾਇਲਾਸਕੈਰੀਆਸਿਸ",
+  "disease.Throat fluke infection": "ਗਲੇ ਦੇ ਫਲੂਕ ਦੀ ਲਾਗ"
 }

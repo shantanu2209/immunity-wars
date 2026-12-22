@@ -520,5 +520,12 @@
   "disease.Tropical pyomyositis": "열대 화농성 근염",
   "disease.Clostridium sordellii infection": "클로스트리듐 소르델리 감염",
   "disease.Muscle microsporidiosis": "근육 미포자충증",
-  "disease.Taenia crassiceps infection": "타에니아 크라시셉스 감염"
+  "disease.Taenia crassiceps infection": "타에니아 크라시셉스 감염",
+  "organ.throat.name": "목과 부비동",
+  "organ.throat.effect": "코로 들어온 병원체는 한 칸 더 안쪽에서 시작합니다. 어려움에서는 감염이 하나 더 올 수 있습니다",
+  "resident.throat": "편도 대식세포",
+  "disease.Halzoun": "할주운",
+  "disease.Arcanobacterium sore throat": "아르카노박테리움 인두염",
+  "disease.Lagochilascariasis": "라고킬라스카리스증",
+  "disease.Throat fluke infection": "목 흡충 감염"
 }

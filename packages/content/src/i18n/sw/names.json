@@ -520,5 +520,12 @@
   "disease.Tropical pyomyositis": "Piomiositisi ya kitropiki",
   "disease.Clostridium sordellii infection": "Maambukizi ya Clostridium sordellii",
   "disease.Muscle microsporidiosis": "Mikrosporidiosisi ya misuli",
-  "disease.Taenia crassiceps infection": "Maambukizi ya Taenia crassiceps"
+  "disease.Taenia crassiceps infection": "Maambukizi ya Taenia crassiceps",
+  "organ.throat.name": "Koo na sinasi",
+  "organ.throat.effect": "Vijidudu vinavyoingia kwa Pua vinaanzia hatua moja zaidi ndani. Kwenye Ngumu maambukizi mengine moja yanaweza kufika",
+  "resident.throat": "Makrofaji wa tonsili",
+  "disease.Halzoun": "Halzoun",
+  "disease.Arcanobacterium sore throat": "Koo kuuma kwa Arcanobacterium",
+  "disease.Lagochilascariasis": "Lagochilascariasis",
+  "disease.Throat fluke infection": "Maambukizi ya mnyoo bapa wa koo"
 }

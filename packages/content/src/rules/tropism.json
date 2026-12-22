@@ -364,7 +364,11 @@
     "Tropical pyomyositis": ["muscles"],
     "Clostridium sordellii infection": ["muscles"],
     "Muscle microsporidiosis": ["muscles"],
-    "Taenia crassiceps infection": ["muscles", "skin"]
+    "Taenia crassiceps infection": ["muscles", "skin"],
+    "Halzoun": ["throat"],
+    "Arcanobacterium sore throat": ["throat"],
+    "Lagochilascariasis": ["throat"],
+    "Throat fluke infection": ["throat"]
   },
   "TROPISM_REAL": {
     "Ringworm": ["skin"],
@@ -403,7 +407,14 @@
     "Gas gangrene": ["muscles", "kidneys"],
     "Necrotising fasciitis": ["skin", "muscles"],
     "Sarcocystosis": ["gut", "muscles"],
-    "Coxsackie B virus infection": ["heart", "muscles", "brain"]
+    "Coxsackie B virus infection": ["heart", "muscles", "brain"],
+    "Strep throat": ["throat", "heart", "kidneys"],
+    "Scarlet fever": ["throat", "skin", "heart"],
+    "Diphtheria": ["throat"],
+    "Croup": ["throat"],
+    "Common cold": ["throat"],
+    "Mucormycosis": ["throat", "brain"],
+    "Glandular fever": ["throat", "spleen", "liver"]
   },
   "FLORA": {
     "Urinary infection (E. coli)": "gut",

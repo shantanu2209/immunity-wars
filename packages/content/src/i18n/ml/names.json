@@ -520,5 +520,12 @@
   "disease.Tropical pyomyositis": "ഉഷ്ണമേഖലാ പയോമയോസൈറ്റിസ്",
   "disease.Clostridium sordellii infection": "ക്ലോസ്ട്രിഡിയം സോർഡെല്ലി അണുബാധ",
   "disease.Muscle microsporidiosis": "പേശി മൈക്രോസ്പോറിഡിയോസിസ്",
-  "disease.Taenia crassiceps infection": "ടീനിയ ക്രാസിസെപ്സ് അണുബാധ"
+  "disease.Taenia crassiceps infection": "ടീനിയ ക്രാസിസെപ്സ് അണുബാധ",
+  "organ.throat.name": "തൊണ്ടയും സൈനസുകളും",
+  "organ.throat.effect": "മൂക്കിലൂടെ വന്ന രോഗാണുക്കൾ ഒരു പടി കൂടി ഉള്ളിൽ നിന്ന് തുടങ്ങുന്നു. കഠിന നിലയിൽ ഒരു അണുബാധ കൂടി വന്നേക്കാം",
+  "resident.throat": "ടോൺസിൽ മാക്രോഫേജ്",
+  "disease.Halzoun": "ഹൽസൂൺ",
+  "disease.Arcanobacterium sore throat": "ആർക്കനോബാക്ടീരിയം തൊണ്ടവേദന",
+  "disease.Lagochilascariasis": "ലാഗോകൈലാസ്കേറിയാസിസ്",
+  "disease.Throat fluke infection": "തൊണ്ടയിലെ ഫ്ലൂക്ക് അണുബാധ"
 }

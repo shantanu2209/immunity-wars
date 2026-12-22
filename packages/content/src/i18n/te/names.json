@@ -520,5 +520,12 @@
   "disease.Tropical pyomyositis": "ట్రాపికల్ పయోమయోసైటిస్",
   "disease.Clostridium sordellii infection": "క్లోస్ట్రిడియం సోర్డెల్లి ఇన్ఫెక్షన్",
   "disease.Muscle microsporidiosis": "కండర మైక్రోస్పోరిడియోసిస్",
-  "disease.Taenia crassiceps infection": "టీనియా క్రాసిసెప్స్ ఇన్ఫెక్షన్"
+  "disease.Taenia crassiceps infection": "టీనియా క్రాసిసెప్స్ ఇన్ఫెక్షన్",
+  "organ.throat.name": "గొంతు మరియు సైనస్‌లు",
+  "organ.throat.effect": "ముక్కు ద్వారా వచ్చిన క్రిములు ఒక అడుగు మరింత లోపల నుంచి మొదలవుతాయి. కఠిన స్థాయిలో మరో ఇన్ఫెక్షన్ రావచ్చు",
+  "resident.throat": "టాన్సిల్ మాక్రోఫేజ్",
+  "disease.Halzoun": "హల్జూన్",
+  "disease.Arcanobacterium sore throat": "ఆర్కనోబాక్టీరియం గొంతు నొప్పి",
+  "disease.Lagochilascariasis": "లాగోకిలాస్కారియాసిస్",
+  "disease.Throat fluke infection": "గొంతు ఫ్లూక్ ఇన్ఫెక్షన్"
 }

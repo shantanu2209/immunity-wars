@@ -236,5 +236,7 @@
   "spread.settledInTheLeftUncoatedIt": "<b>{disease}</b> {name}-এ বাসা বাঁধল। না মুড়ে রাখলে এটি {name2}-এ ছড়িয়ে পড়বে।",
   "spread.settledOnThe": "<b>{disease}</b> {name}-এ বাসা বাঁধল।",
   "spread.spreadFromTheToThe": "<b>{disease}</b> {name} থেকে <b>{name2}</b>-এ ছড়িয়ে পড়ল।",
-  "construct.theDamagedAlsoHurtTheIntegrity": "ক্ষতিগ্রস্ত {name} <b>{name2}</b>-কেও আঘাত করল: অখণ্ডতা {hp}/{max}।"
+  "construct.theDamagedAlsoHurtTheIntegrity": "ক্ষতিগ্রস্ত {name} <b>{name2}</b>-কেও আঘাত করল: অখণ্ডতা {hp}/{max}।",
+  "actions.theSoreMouthLetsOneMore": "ব্যথাযুক্ত মুখ আরও একটি সংক্রমণ ঢুকতে দেয়।",
+  "actions.theSoreThroatLetsOneMore": "ব্যথাযুক্ত গলা আরও একটি সংক্রমণ ঢুকতে দেয়।"
 }

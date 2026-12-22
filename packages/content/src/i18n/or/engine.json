@@ -236,5 +236,7 @@
   "spread.settledInTheLeftUncoatedIt": "<b>{disease}</b> {name}ରେ ବସା ବାନ୍ଧିଲା। ଆବୃତ ନ କଲେ ଏହା {name2}କୁ ବ୍ୟାପିବ।",
   "spread.settledOnThe": "<b>{disease}</b> {name}ରେ ବସା ବାନ୍ଧିଲା।",
   "spread.spreadFromTheToThe": "<b>{disease}</b> {name}ରୁ <b>{name2}</b>କୁ ବ୍ୟାପିଲା।",
-  "construct.theDamagedAlsoHurtTheIntegrity": "କ୍ଷତିଗ୍ରସ୍ତ {name} <b>{name2}</b>କୁ ମଧ୍ୟ ଆଘାତ କଲା: ଅଖଣ୍ଡତା {hp}/{max}।"
+  "construct.theDamagedAlsoHurtTheIntegrity": "କ୍ଷତିଗ୍ରସ୍ତ {name} <b>{name2}</b>କୁ ମଧ୍ୟ ଆଘାତ କଲା: ଅଖଣ୍ଡତା {hp}/{max}।",
+  "actions.theSoreMouthLetsOneMore": "ଯନ୍ତ୍ରଣାଦାୟକ ପାଟି ଆଉ ଏକ ସଂକ୍ରମଣକୁ ଭିତରକୁ ଆସିବାକୁ ଦିଏ।",
+  "actions.theSoreThroatLetsOneMore": "ଯନ୍ତ୍ରଣାଦାୟକ ଗଳା ଆଉ ଏକ ସଂକ୍ରମଣକୁ ଭିତରକୁ ଆସିବାକୁ ଦିଏ।"
 }

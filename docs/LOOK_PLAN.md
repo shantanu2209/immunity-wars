@@ -5706,3 +5706,31 @@ languages, translated by Claude and read by no native speaker. The medical revie
 
 Next: the throat and sinuses, put to him first; then the screens.
 
+
+## 82. Ruled 22 December 2026: the throat and sinuses
+
+Put to him as six rulings, each with a recommendation and the option closest to the science, he
+answered *"agree with all"*: T1, one organ, *Throat and sinuses*, of kind defence, health 3 and a
+branch of 2; T2, while damaged its Nose germs start one step further in, in all modes, and on Hard
+one more infection may arrive; T3, fed straight from the Nose; T4, losing it ends the game; T5,
+Halzoun, Arcanobacterium sore throat, Lagochilascariasis and the throat fluke infection as new
+cards, and Strep throat, Scarlet fever, Diphtheria, Croup, the Common cold, Mucormycosis and
+Glandular fever sent to it where it is in play; T6, a *Tonsil macrophage* and a locked pack, rules
+4.3.0.
+
+### Built: queue Q47
+
+[`DEVIATIONS.md`](DEVIATIONS.md) #47 has the whole of it. The organ's names, effect, note and
+resident, the four cards' names and library text and the engine's two new sentences are in all
+twenty languages, translated by Claude and read by no native speaker. The medical review is
+regenerated: 2,455 claims.
+
+- **Found on the way, and fixed:** a damaged mouth was said in the log to be the tract, since
+  queue Q42.
+- **Controls, each fired:** `queue-q47-a-throat-card-lands-on-the-throat`,
+  `queue-q47-the-throat-says-it-let-one-in`; and `queue-q25-the-tract-says-it-let-one-in`, eight
+  mode controls and `reachability-report-whole`, re-aimed at the files as they now read.
+- **Not deployed.** Nothing a player sees changed but four entries in the library.
+
+Of the three parts §80 named as still needed, the pancreas is the one not built. Next: the screens,
+put to him first.

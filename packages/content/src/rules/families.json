@@ -402,7 +402,11 @@
     "Tropical pyomyositis": "EXB",
     "Clostridium sordellii infection": "EXB",
     "Muscle microsporidiosis": "EUK",
-    "Taenia crassiceps infection": "EUK"
+    "Taenia crassiceps infection": "EUK",
+    "Halzoun": "EUK",
+    "Arcanobacterium sore throat": "EXB",
+    "Lagochilascariasis": "EUK",
+    "Throat fluke infection": "EUK"
   },
   "NOVEL_ANTIGENS": ["Pathogen X"]
 }

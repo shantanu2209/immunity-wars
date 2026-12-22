@@ -90,6 +90,7 @@ const OrganKeyS = z.enum([
   'mouth',
   'ears',
   'muscles',
+  'throat',
 ]);
 /**
  * The organs drawn on the board: today's body, the seven of `ALL_ORGANS` (queue Q21). An organ a
