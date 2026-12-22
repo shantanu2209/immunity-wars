@@ -520,5 +520,12 @@
   "disease.Tropical pyomyositis": "熱帯性化膿性筋炎",
   "disease.Clostridium sordellii infection": "クロストリジウム・ソルデリー感染症",
   "disease.Muscle microsporidiosis": "筋肉の微胞子虫症",
-  "disease.Taenia crassiceps infection": "タエニア・クラシセプス感染症"
+  "disease.Taenia crassiceps infection": "タエニア・クラシセプス感染症",
+  "organ.throat.name": "のどと副鼻腔",
+  "organ.throat.effect": "鼻から入った病原体は一歩奥から始まります。むずかしいでは、感染がもう一つ来ることがあります",
+  "resident.throat": "扁桃のマクロファージ",
+  "disease.Halzoun": "ハルズーン",
+  "disease.Arcanobacterium sore throat": "アルカノバクテリウム咽頭炎",
+  "disease.Lagochilascariasis": "ラゴキラスカリス症",
+  "disease.Throat fluke infection": "のどの吸虫症"
 }

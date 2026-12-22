@@ -236,5 +236,7 @@
   "spread.settledInTheLeftUncoatedIt": "<b>{disease}</b> {name} ൽ താമസമാക്കി. പൊതിയാതെ വിട്ടാൽ അത് {name2} ലേക്ക് പടരും.",
   "spread.settledOnThe": "<b>{disease}</b> {name} ൽ താമസമാക്കി.",
   "spread.spreadFromTheToThe": "<b>{disease}</b> {name} ൽ നിന്ന് <b>{name2}</b> ലേക്ക് പടർന്നു.",
-  "construct.theDamagedAlsoHurtTheIntegrity": "കേടുപറ്റിയ {name} <b>{name2}</b>യെയും ക്ഷതപ്പെടുത്തി: സമഗ്രത {hp}/{max}."
+  "construct.theDamagedAlsoHurtTheIntegrity": "കേടുപറ്റിയ {name} <b>{name2}</b>യെയും ക്ഷതപ്പെടുത്തി: സമഗ്രത {hp}/{max}.",
+  "actions.theSoreMouthLetsOneMore": "വേദനയുള്ള വായ് ഒരു അണുബാധ കൂടി ഉള്ളിലേക്ക് കടത്തിവിടുന്നു.",
+  "actions.theSoreThroatLetsOneMore": "വേദനയുള്ള തൊണ്ട ഒരു അണുബാധ കൂടി ഉള്ളിലേക്ക് കടത്തിവിടുന്നു."
 }

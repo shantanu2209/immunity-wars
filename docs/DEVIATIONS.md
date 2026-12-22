@@ -2365,3 +2365,40 @@ so Gas gangrene never reaches the kidneys straight; that only the Muscles hurt a
 **Test:** the Q46 cases. Mutation controls `queue-q46-muscle-damage-hurts-the-kidneys`,
 `queue-q46-losing-the-muscles-is-no-loss`.
 
+
+## 47. The throat and sinuses (queue Q47)
+
+**What changed.** The throat and sinuses are one organ, of kind defence, health 3 and a branch of 2,
+fed straight from the Nose. A germ by the Nose that heads for it lands on its branch. While it is
+damaged, germs by the Nose start one step further in, in all modes, and on Hard one more infection
+may arrive on a roll of 1, as for the Gut. Losing it ends the game: a throat that swells shut stops
+a person breathing. Its resident is a Tonsil macrophage. It is a locked pack `throat`, played by the
+hidden modes of the whole body.
+
+| Card | Kind | Way in | Organs | Class |
+|---|---|---|---|---|
+| Halzoun | parasite | Gut | the throat | EUK |
+| Arcanobacterium sore throat | bacterium | Nose | the throat | EXB |
+| Lagochilascariasis | worm | Gut | the throat | EUK |
+| Throat fluke infection | worm | Gut | the throat | EUK |
+
+Where the throat is in play, Strep throat goes to the throat, the heart and the kidneys; Scarlet
+fever to the throat, the Skin and the heart; Diphtheria, Croup and the Common cold to the throat;
+Mucormycosis to the throat and the brain; Glandular fever to the throat, the spleen and the liver.
+
+**Found on the way, and fixed.** The line that names the barrier that let in Hard's extra infection
+said *"The inflamed tract"* for a damaged mouth, since queue Q42. It says *"The sore mouth"* now,
+in both engines, with the new sentence in all twenty catalogues.
+
+**Why.** Shantanu, 22 December 2026 ([`LOOK_PLAN.md`](LOOK_PLAN.md) §82): *"agree with all"* to
+rulings T1 to T6.
+
+**What it does not change.** No game that is not handed the pack. **The rules version stays 4.3.0.**
+
+**The oracle.** Made twice, in the content and in `tests/equivalence/src/ruled.ts`.
+
+**Decided by:** Shantanu, 22 December 2026. Known, and left: the three Gut cards reach the throat
+through the blood, where in life they are swallowed and cling on the way down, because the throat is
+fed from the Nose alone; where the lymph nodes are in play Glandular fever lodges in a node first.
+**Test:** the Q47 cases. Mutation controls `queue-q47-a-throat-card-lands-on-the-throat`,
+`queue-q47-the-throat-says-it-let-one-in`.

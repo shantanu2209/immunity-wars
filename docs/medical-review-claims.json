@@ -5,7 +5,7 @@
     "packVersion": "1.6.0",
     "rulesVersion": "4.3.0"
   },
-  "total": 2429,
+  "total": 2455,
   "parts": [
     {
       "key": "diseases",
@@ -13661,6 +13661,150 @@
           "subject": "Taenia crassiceps infection",
           "label": "Can infect (game simplification)",
           "text": "In the game, this disease can damage only: Muscles, Skin."
+        },
+        {
+          "id": "DISEASE/Halzoun/Discovered",
+          "subject": "Halzoun",
+          "label": "Discovered",
+          "text": "Halzoun is caused by young tongue worms (Linguatula) or liver flukes that cling to the throat after someone eats the raw liver of a sheep or goat."
+        },
+        {
+          "id": "DISEASE/Halzoun/Causes",
+          "subject": "Halzoun",
+          "label": "Causes",
+          "text": "Within hours of the meal, a tickle and pain in the throat, coughing, a swollen throat, and sometimes trouble breathing."
+        },
+        {
+          "id": "DISEASE/Halzoun/Found",
+          "subject": "Halzoun",
+          "label": "Found",
+          "text": "The Middle East, North Africa and the Mediterranean, where raw liver is eaten."
+        },
+        {
+          "id": "DISEASE/Halzoun/Prevent",
+          "subject": "Halzoun",
+          "label": "Prevent",
+          "text": "Cooking liver right through."
+        },
+        {
+          "id": "DISEASE/Halzoun/Treat",
+          "subject": "Halzoun",
+          "label": "Treat",
+          "text": "Gargling and coughing often clear the worms; a doctor can remove them, and a throat that swells badly needs emergency care."
+        },
+        {
+          "id": "DISEASE/Halzoun/CanInfect",
+          "subject": "Halzoun",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Throat and sinuses."
+        },
+        {
+          "id": "DISEASE/Arcanobacterium sore throat/Discovered",
+          "subject": "Arcanobacterium sore throat",
+          "label": "Discovered",
+          "text": "Arcanobacterium haemolyticum is a bacterium spread in droplets from coughs and sneezes; the sore throat it causes looks like strep throat."
+        },
+        {
+          "id": "DISEASE/Arcanobacterium sore throat/Causes",
+          "subject": "Arcanobacterium sore throat",
+          "label": "Causes",
+          "text": "A sore throat and fever, often with a red rash on the arms and chest, mostly in teenagers and young adults."
+        },
+        {
+          "id": "DISEASE/Arcanobacterium sore throat/Found",
+          "subject": "Arcanobacterium sore throat",
+          "label": "Found",
+          "text": "Worldwide."
+        },
+        {
+          "id": "DISEASE/Arcanobacterium sore throat/Prevent",
+          "subject": "Arcanobacterium sore throat",
+          "label": "Prevent",
+          "text": "Washing hands and covering coughs."
+        },
+        {
+          "id": "DISEASE/Arcanobacterium sore throat/Treat",
+          "subject": "Arcanobacterium sore throat",
+          "label": "Treat",
+          "text": "Antibiotics such as erythromycin."
+        },
+        {
+          "id": "DISEASE/Arcanobacterium sore throat/CanInfect",
+          "subject": "Arcanobacterium sore throat",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Throat and sinuses."
+        },
+        {
+          "id": "DISEASE/Lagochilascariasis/Discovered",
+          "subject": "Lagochilascariasis",
+          "label": "Discovered",
+          "text": "Lagochilascaris minor is a roundworm of wild cats; people are thought to catch it by eating undercooked meat of wild rodents that carry its young."
+        },
+        {
+          "id": "DISEASE/Lagochilascariasis/Causes",
+          "subject": "Lagochilascariasis",
+          "label": "Causes",
+          "text": "Lumps and abscesses in the neck, the throat, the tonsils or behind the ear, which leak pus and worms and come back for years."
+        },
+        {
+          "id": "DISEASE/Lagochilascariasis/Found",
+          "subject": "Lagochilascariasis",
+          "label": "Found",
+          "text": "Central and South America, mostly the Amazon."
+        },
+        {
+          "id": "DISEASE/Lagochilascariasis/Prevent",
+          "subject": "Lagochilascariasis",
+          "label": "Prevent",
+          "text": "Cooking wild meat right through."
+        },
+        {
+          "id": "DISEASE/Lagochilascariasis/Treat",
+          "subject": "Lagochilascariasis",
+          "label": "Treat",
+          "text": "Medicines against worms, such as ivermectin or albendazole, often for a long time, and surgery to drain the abscesses."
+        },
+        {
+          "id": "DISEASE/Lagochilascariasis/CanInfect",
+          "subject": "Lagochilascariasis",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Throat and sinuses."
+        },
+        {
+          "id": "DISEASE/Throat fluke infection/Discovered",
+          "subject": "Throat fluke infection",
+          "label": "Discovered",
+          "text": "Clinostomum is a fluke of fish-eating birds; a person who eats raw or pickled freshwater fish can swallow its young, which cling to the throat."
+        },
+        {
+          "id": "DISEASE/Throat fluke infection/Causes",
+          "subject": "Throat fluke infection",
+          "label": "Causes",
+          "text": "A sore, scratchy throat a few days after the meal, sometimes with a cough; the worm can be seen in the throat."
+        },
+        {
+          "id": "DISEASE/Throat fluke infection/Found",
+          "subject": "Throat fluke infection",
+          "label": "Found",
+          "text": "East Asia, mostly Japan and Korea, where raw freshwater fish is eaten."
+        },
+        {
+          "id": "DISEASE/Throat fluke infection/Prevent",
+          "subject": "Throat fluke infection",
+          "label": "Prevent",
+          "text": "Cooking freshwater fish right through."
+        },
+        {
+          "id": "DISEASE/Throat fluke infection/Treat",
+          "subject": "Throat fluke infection",
+          "label": "Treat",
+          "text": "A doctor removes the worm, often with tweezers through a small camera."
+        },
+        {
+          "id": "DISEASE/Throat fluke infection/CanInfect",
+          "subject": "Throat fluke infection",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Throat and sinuses."
         }
       ]
     },
@@ -14263,6 +14407,12 @@
           "subject": "Muscle macrophage",
           "label": "The name we use",
           "text": "The macrophage that lives in the Muscles is called the Muscle macrophage."
+        },
+        {
+          "id": "CELL/resident/throat",
+          "subject": "Tonsil macrophage",
+          "label": "The name we use",
+          "text": "The macrophage that lives in the Throat and sinuses is called the Tonsil macrophage."
         }
       ]
     },
@@ -14403,6 +14553,12 @@
           "subject": "Muscles",
           "label": "How infection reaches it",
           "text": "Muscle that is badly damaged breaks down and spills a protein called myoglobin into the blood. The kidneys filter it out, and too much of it clogs and harms them, which is why a crushed or infected muscle can lead to kidney failure. A body can live with badly damaged muscles: the danger is to the kidneys."
+        },
+        {
+          "id": "ORGAN/throat",
+          "subject": "Throat and sinuses",
+          "label": "How infection reaches it",
+          "text": "The nose, the sinuses and the throat are lined with sticky mucus that traps germs, and the tonsils at the back of the throat are full of immune cells. When the lining is sore and swollen, germs get through it more easily. A throat that swells shut can stop a person breathing, which is why some throat infections are emergencies."
         }
       ]
     },

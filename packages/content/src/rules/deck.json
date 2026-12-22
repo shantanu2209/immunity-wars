@@ -1781,6 +1781,26 @@
       "dz": "Taenia crassiceps infection",
       "type": "worm",
       "lane": "gut"
+    },
+    {
+      "dz": "Halzoun",
+      "type": "parasite",
+      "lane": "gut"
+    },
+    {
+      "dz": "Arcanobacterium sore throat",
+      "type": "bacteria",
+      "lane": "nose"
+    },
+    {
+      "dz": "Lagochilascariasis",
+      "type": "worm",
+      "lane": "gut"
+    },
+    {
+      "dz": "Throat fluke infection",
+      "type": "worm",
+      "lane": "gut"
     }
   ]
 }

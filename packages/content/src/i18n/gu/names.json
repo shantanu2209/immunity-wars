@@ -520,5 +520,12 @@
   "disease.Tropical pyomyositis": "ટ્રોપિકલ પાયોમાયોસાઇટિસ",
   "disease.Clostridium sordellii infection": "ક્લોસ્ટ્રિડિયમ સોર્ડેલી ચેપ",
   "disease.Muscle microsporidiosis": "સ્નાયુનો માઇક્રોસ્પોરિડિયોસિસ",
-  "disease.Taenia crassiceps infection": "ટીનિયા ક્રેસિસેપ્સ ચેપ"
+  "disease.Taenia crassiceps infection": "ટીનિયા ક્રેસિસેપ્સ ચેપ",
+  "organ.throat.name": "ગળું અને સાઇનસ",
+  "organ.throat.effect": "નાકમાંથી આવેલા જંતુઓ એક પગલું વધુ અંદરથી શરૂ થાય છે. કઠિન સ્તરે વધુ એક ચેપ આવી શકે છે",
+  "resident.throat": "ટૉન્સિલનો મેક્રોફેજ",
+  "disease.Halzoun": "હલઝૂન",
+  "disease.Arcanobacterium sore throat": "આર્કેનોબેક્ટેરિયમ ગળાનો દુખાવો",
+  "disease.Lagochilascariasis": "લેગોકિલેસ્કેરિયાસિસ",
+  "disease.Throat fluke infection": "ગળાનો ફ્લૂક ચેપ"
 }

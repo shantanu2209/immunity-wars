@@ -883,6 +883,28 @@
         "medicines": [],
         "mechanics": []
       }
+    },
+    {
+      "id": "throat",
+      "access": "locked",
+      "rules": "4.3.0",
+      "needs": ["core"],
+      "brings": {
+        "diseases": [
+          "Halzoun",
+          "Arcanobacterium sore throat",
+          "Lagochilascariasis",
+          "Throat fluke infection"
+        ],
+        "cells": [],
+        "organs": ["throat"],
+        "routes": [],
+        "classes": [],
+        "events": [],
+        "rareEvents": [],
+        "medicines": [],
+        "mechanics": []
+      }
     }
   ]
 }

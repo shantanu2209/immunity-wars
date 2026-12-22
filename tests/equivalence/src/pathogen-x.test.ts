@@ -71,8 +71,9 @@ describe('#13 FIXED: the antibody pool no longer depends on the novel flag survi
     // day), which added the rare pack and the locked opportunists pack; 318 since queues Q42 to Q44
     // (the same day), which added the mouth, ears and lice packs; 359 since queue Q45 (22 December
     // 2026), which added the 41 cards the parts already built can hold; 364 since queue Q46 (the
-    // same day), which added the Muscles' three cards and two opportunists.
-    expect(Object.keys(content.FAMILY)).toHaveLength(364);
+    // same day), which added the Muscles' three cards and two opportunists; 368 since queue Q47
+    // (the same day), which added the throat's four cards.
+    expect(Object.keys(content.FAMILY)).toHaveLength(368);
   });
 
   it('every OTHER card is unaffected — the deviation is one card wide', () => {

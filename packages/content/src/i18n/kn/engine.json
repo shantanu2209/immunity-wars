@@ -236,5 +236,7 @@
   "spread.settledInTheLeftUncoatedIt": "<b>{disease}</b> {name} ನಲ್ಲಿ ನೆಲೆಸಿತು. ಲೇಪಿಸದೆ ಬಿಟ್ಟರೆ ಅದು {name2} ಗೆ ಹರಡುತ್ತದೆ.",
   "spread.settledOnThe": "<b>{disease}</b> {name} ಮೇಲೆ ನೆಲೆಸಿತು.",
   "spread.spreadFromTheToThe": "<b>{disease}</b> {name} ನಿಂದ <b>{name2}</b> ಗೆ ಹರಡಿತು.",
-  "construct.theDamagedAlsoHurtTheIntegrity": "ಹಾನಿಗೊಳಗಾದ {name} <b>{name2}</b>ಗೂ ಪೆಟ್ಟು ನೀಡಿತು: ಸಮಗ್ರತೆ {hp}/{max}."
+  "construct.theDamagedAlsoHurtTheIntegrity": "ಹಾನಿಗೊಳಗಾದ {name} <b>{name2}</b>ಗೂ ಪೆಟ್ಟು ನೀಡಿತು: ಸಮಗ್ರತೆ {hp}/{max}.",
+  "actions.theSoreMouthLetsOneMore": "ನೋವಿನ ಬಾಯಿ ಇನ್ನೊಂದು ಸೋಂಕನ್ನು ಒಳಗೆ ಬಿಡುತ್ತದೆ.",
+  "actions.theSoreThroatLetsOneMore": "ನೋವಿನ ಗಂಟಲು ಇನ್ನೊಂದು ಸೋಂಕನ್ನು ಒಳಗೆ ಬಿಡುತ್ತದೆ."
 }

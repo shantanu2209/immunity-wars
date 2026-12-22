@@ -520,5 +520,12 @@
   "disease.Tropical pyomyositis": "ट्रॉपिकल पायोमायोसायटिस",
   "disease.Clostridium sordellii infection": "क्लॉस्ट्रिडियम सॉर्डेली संसर्ग",
   "disease.Muscle microsporidiosis": "स्नायूंचा मायक्रोस्पोरिडिओसिस",
-  "disease.Taenia crassiceps infection": "टिनिया क्रॅसिसेप्स संसर्ग"
+  "disease.Taenia crassiceps infection": "टिनिया क्रॅसिसेप्स संसर्ग",
+  "organ.throat.name": "घसा आणि सायनस",
+  "organ.throat.effect": "नाकातून आलेले जंतू एक पाऊल आणखी आत सुरू होतात. कठीण स्तरावर आणखी एक संसर्ग येऊ शकतो",
+  "resident.throat": "टॉन्सिलचा मॅक्रोफेज",
+  "disease.Halzoun": "हलझून",
+  "disease.Arcanobacterium sore throat": "आर्केनोबॅक्टेरियम घसादुखी",
+  "disease.Lagochilascariasis": "लॅगोकिलॅस्केरियासिस",
+  "disease.Throat fluke infection": "घशाचा फ्लूक संसर्ग"
 }

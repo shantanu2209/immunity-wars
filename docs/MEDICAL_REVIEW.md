@@ -8,7 +8,7 @@ this same data.
 
 Generated 2026-12-22 from `packages/content/src` — pack `immunity-wars-core`, content `1.6.0`, rules `4.3.0`.
 
-**2429 claims.** Game mechanics are deliberately excluded: how a disease behaves on
+**2455 claims.** Game mechanics are deliberately excluded: how a disease behaves on
 the board, how many hits it takes, its antigen class, its entry route and the four stat bars are
 design decisions rather than medical claims, and are not here to be reviewed. **One exception:**
 each card's "Can infect" line is included, labelled as a game simplification, so that a case
@@ -4120,6 +4120,50 @@ Every word of text the app shows on a disease card. **The two fields to check fi
 | `DISEASE/Taenia crassiceps infection/Treat` | Treat | Surgery to remove the cysts, with albendazole medicine. |
 | `DISEASE/Taenia crassiceps infection/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Muscles, Skin. |
 
+### Halzoun
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Halzoun/Discovered` | Discovered | Halzoun is caused by young tongue worms (Linguatula) or liver flukes that cling to the throat after someone eats the raw liver of a sheep or goat. |
+| `DISEASE/Halzoun/Causes` | Causes | Within hours of the meal, a tickle and pain in the throat, coughing, a swollen throat, and sometimes trouble breathing. |
+| `DISEASE/Halzoun/Found` | Found | The Middle East, North Africa and the Mediterranean, where raw liver is eaten. |
+| `DISEASE/Halzoun/Prevent` | Prevent | Cooking liver right through. |
+| `DISEASE/Halzoun/Treat` | Treat | Gargling and coughing often clear the worms; a doctor can remove them, and a throat that swells badly needs emergency care. |
+| `DISEASE/Halzoun/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Throat and sinuses. |
+
+### Arcanobacterium sore throat
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Arcanobacterium sore throat/Discovered` | Discovered | Arcanobacterium haemolyticum is a bacterium spread in droplets from coughs and sneezes; the sore throat it causes looks like strep throat. |
+| `DISEASE/Arcanobacterium sore throat/Causes` | Causes | A sore throat and fever, often with a red rash on the arms and chest, mostly in teenagers and young adults. |
+| `DISEASE/Arcanobacterium sore throat/Found` | Found | Worldwide. |
+| `DISEASE/Arcanobacterium sore throat/Prevent` | Prevent | Washing hands and covering coughs. |
+| `DISEASE/Arcanobacterium sore throat/Treat` | Treat | Antibiotics such as erythromycin. |
+| `DISEASE/Arcanobacterium sore throat/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Throat and sinuses. |
+
+### Lagochilascariasis
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Lagochilascariasis/Discovered` | Discovered | Lagochilascaris minor is a roundworm of wild cats; people are thought to catch it by eating undercooked meat of wild rodents that carry its young. |
+| `DISEASE/Lagochilascariasis/Causes` | Causes | Lumps and abscesses in the neck, the throat, the tonsils or behind the ear, which leak pus and worms and come back for years. |
+| `DISEASE/Lagochilascariasis/Found` | Found | Central and South America, mostly the Amazon. |
+| `DISEASE/Lagochilascariasis/Prevent` | Prevent | Cooking wild meat right through. |
+| `DISEASE/Lagochilascariasis/Treat` | Treat | Medicines against worms, such as ivermectin or albendazole, often for a long time, and surgery to drain the abscesses. |
+| `DISEASE/Lagochilascariasis/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Throat and sinuses. |
+
+### Throat fluke infection
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Throat fluke infection/Discovered` | Discovered | Clinostomum is a fluke of fish-eating birds; a person who eats raw or pickled freshwater fish can swallow its young, which cling to the throat. |
+| `DISEASE/Throat fluke infection/Causes` | Causes | A sore, scratchy throat a few days after the meal, sometimes with a cough; the worm can be seen in the throat. |
+| `DISEASE/Throat fluke infection/Found` | Found | East Asia, mostly Japan and Korea, where raw freshwater fish is eaten. |
+| `DISEASE/Throat fluke infection/Prevent` | Prevent | Cooking freshwater fish right through. |
+| `DISEASE/Throat fluke infection/Treat` | Treat | A doctor removes the worm, often with tweezers through a small camera. |
+| `DISEASE/Throat fluke infection/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Throat and sinuses. |
+
 ## Part 2 — The pathogen types
 
 What the app tells a player about each kind of invader, and how it is beaten. These sentences name our playing pieces (Monocyte, Killer T-Cell) but they are making a claim about immunology, not about the rules.
@@ -4388,6 +4432,12 @@ Seven cells a player commands, each with a card, and seven resident macrophages 
 |---|---|---|
 | `CELL/resident/muscles` | The name we use | The macrophage that lives in the Muscles is called the Muscle macrophage. |
 
+### Tonsil macrophage
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `CELL/resident/throat` | The name we use | The macrophage that lives in the Throat and sinuses is called the Tonsil macrophage. |
+
 ## Part 4 — The antigen classes
 
 The app groups pathogens into six classes by what an antibody actually binds to, and shows this description of each. Which disease we put in which class is a game decision and is not included; whether the description of the class is true is not.
@@ -4523,6 +4573,12 @@ What the app says about how infection reaches each organ. The damage each organ 
 | Claim id | Field | What the app says |
 |---|---|---|
 | `ORGAN/muscles` | How infection reaches it | Muscle that is badly damaged breaks down and spills a protein called myoglobin into the blood. The kidneys filter it out, and too much of it clogs and harms them, which is why a crushed or infected muscle can lead to kidney failure. A body can live with badly damaged muscles: the danger is to the kidneys. |
+
+### Throat and sinuses
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `ORGAN/throat` | How infection reaches it | The nose, the sinuses and the throat are lined with sticky mucus that traps germs, and the tonsils at the back of the throat are full of immune cells. When the lining is sore and swollen, germs get through it more easily. A throat that swells shut can stop a person breathing, which is why some throat infections are emergencies. |
 
 ## Part 6 — Why each event happens
 
@@ -4736,4 +4792,4 @@ Sentences from How to play that explain immunology in general rather than descri
 
 ---
 
-*2429 claims: 2275 diseases, 25 types, 73 cells, 6 classes, 15 organs, 16 events, 15 why, 4 elsewhere.*
+*2455 claims: 2299 diseases, 25 types, 74 cells, 6 classes, 16 organs, 16 events, 15 why, 4 elsewhere.*

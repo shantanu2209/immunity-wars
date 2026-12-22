@@ -236,5 +236,7 @@
   "spread.settledInTheLeftUncoatedIt": "<b>{disease}</b> {name} ਵਿੱਚ ਵੱਸ ਗਿਆ। ਬਿਨਾਂ ਲਪੇਟੇ ਛੱਡਿਆ ਤਾਂ ਇਹ {name2} ਤੱਕ ਫੈਲ ਜਾਵੇਗਾ।",
   "spread.settledOnThe": "<b>{disease}</b> {name} ਉੱਤੇ ਵੱਸ ਗਿਆ।",
   "spread.spreadFromTheToThe": "<b>{disease}</b> {name} ਤੋਂ <b>{name2}</b> ਤੱਕ ਫੈਲ ਗਿਆ।",
-  "construct.theDamagedAlsoHurtTheIntegrity": "ਨੁਕਸਾਨੀਆਂ {name} ਨੇ <b>{name2}</b> ਨੂੰ ਵੀ ਸੱਟ ਮਾਰੀ: ਸਿਹਤ {hp}/{max}।"
+  "construct.theDamagedAlsoHurtTheIntegrity": "ਨੁਕਸਾਨੀਆਂ {name} ਨੇ <b>{name2}</b> ਨੂੰ ਵੀ ਸੱਟ ਮਾਰੀ: ਸਿਹਤ {hp}/{max}।",
+  "actions.theSoreMouthLetsOneMore": "ਦੁਖਦਾ ਮੂੰਹ ਇੱਕ ਹੋਰ ਲਾਗ ਨੂੰ ਅੰਦਰ ਆਉਣ ਦਿੰਦਾ ਹੈ।",
+  "actions.theSoreThroatLetsOneMore": "ਦੁਖਦਾ ਗਲਾ ਇੱਕ ਹੋਰ ਲਾਗ ਨੂੰ ਅੰਦਰ ਆਉਣ ਦਿੰਦਾ ਹੈ।"
 }

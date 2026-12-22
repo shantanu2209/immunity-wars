@@ -3734,3 +3734,147 @@ describe('Q46 (docs/LOOK_PLAN.md section 81): the Muscles', () => {
     }
   });
 });
+
+describe('Q47 (docs/LOOK_PLAN.md section 82): the throat and sinuses', () => {
+  // A barrier fed straight from the Nose, as the Gut is from the Gut: a germ by the Nose that heads
+  // for it lands on it; while it is damaged, germs by the Nose start one step further in, and on
+  // Hard one more infection may arrive. Its loss ends the game. Both engines agree byte for byte.
+  const ALL_DISEASES = [...port.DECK_MASTER, ...DECK_MORE].filter((c) => !c.novel).map((c) => c.dz);
+  const ORGANS_FULL = [
+    ...BODY_TODAY,
+    'skin',
+    'gut',
+    'tract',
+    'eyes',
+    'bones',
+    'mouth',
+    'ears',
+    'muscles',
+    'throat',
+  ];
+  const POOL = { diseases: ALL_DISEASES, organs: ORGANS_FULL, mechanics: [] };
+  const NO_THROAT = { ...POOL, organs: ORGANS_FULL.filter((o) => o !== 'throat') };
+  const THROAT_ONLY = { ...POOL, organs: [...BODY_TODAY, 'throat'] };
+  const MOUTH_ONLY = { ...POOL, organs: [...BODY_TODAY, 'mouth'] };
+  const card = (dz: string): Raw => {
+    const c = [...port.DECK_MASTER, ...DECK_MORE].find((x) => x.dz === dz);
+    if (!c) throw new Error(`there is no card "${dz}": this test is aimed at nothing`);
+    return { ...c };
+  };
+  const fresh = (E: Engine, cfg: Raw, diff = 'training'): Game =>
+    E.newGame({ difficulty: diff, ...cfg }) as Game;
+  const organs = (g: Game): Record<string, Raw> => g['organs'] as unknown as Record<string, Raw>;
+  const hurt = (g: Game, organ: string): void => {
+    const o = organs(g)[organ];
+    if (!o) throw new Error(`the ${organ} is not in this game`);
+    o['hp'] = (o['max'] as number) - 1;
+  };
+  const place = (E: Engine, g: Game, c: Raw): Raw => E.makeInvader(g, c) as unknown as Raw;
+  const deckOf = (g: Game): string[] => (g['deck'] as { dz: string }[]).map((c) => c.dz);
+  const CARDS = PACKS.find((p) => p.id === 'throat')?.brings.diseases ?? [];
+  const NOSE_LEN = port.ROUTES.nose.len;
+
+  it('Q47: the throat pack is four cards, locked, and every whole body plays it', () => {
+    expect(CARDS).toEqual([
+      'Halzoun',
+      'Arcanobacterium sore throat',
+      'Lagochilascariasis',
+      'Throat fluke infection',
+    ]);
+    expect(PACKS.find((p) => p.id === 'throat')?.access).toBe('locked');
+    expect(MODES.filter((m) => m.packs.includes('throat')).map((m) => m.id)).toEqual([
+      'fullBody',
+      'newborn',
+      'weakened',
+    ]);
+    for (const [name, E] of ENGINES) {
+      const g = fresh(E, { pool: POOL }, 'normal');
+      expect(g['organList'], name).toContain('throat');
+      const deck = deckOf(g);
+      for (const dz of CARDS) expect(deck, `${name} DOES NOT DEAL ${dz}`).toContain(dz);
+    }
+  });
+
+  it('Q47: a Nose card for the throat lands on it, and walks the Nose without it', () => {
+    for (const [name, E] of ENGINES)
+      for (const dz of ['Arcanobacterium sore throat', 'Strep throat', 'Croup', 'Common cold']) {
+        expect(
+          place(E, fresh(E, { pool: POOL }), card(dz)),
+          `${name}: ${dz.toUpperCase()} DID NOT LAND ON THE THROAT`,
+        ).toMatchObject({ zone: 'branch', organ: 'throat', step: 2 });
+        expect(place(E, fresh(E, { pool: NO_THROAT }), card(dz)), `${name}: ${dz}`).toMatchObject({
+          zone: 'route',
+          step: NOSE_LEN,
+        });
+      }
+  });
+
+  it('Q47: while the throat is damaged, germs by the Nose start one step further in, and no other', () => {
+    for (const [name, E] of ENGINES) {
+      const g = fresh(E, { pool: THROAT_ONLY });
+      hurt(g, 'throat');
+      expect(
+        place(E, g, card('Influenza')),
+        `${name}: A DAMAGED THROAT LET NOTHING IN FURTHER`,
+      ).toMatchObject({ zone: 'route', step: NOSE_LEN - 1 });
+      expect(place(E, g, card('Cholera')), name).toMatchObject({ step: port.ROUTES.gut.len });
+    }
+  });
+
+  function play(
+    E: Engine,
+    seed: number,
+    pool: Raw,
+    broken: string,
+  ): { log: string; state: string } {
+    installRng(seed);
+    try {
+      const g = fresh(E, { pool }, 'hard');
+      hurt(g, broken);
+      for (let t = 0; t < 4 && !g['lost'] && !g['won']; t += 1)
+        for (const action of ['draw', 'beginCommand', 'endCommand'])
+          E.applyAction(g, { action } as never);
+      return { log: JSON.stringify(g['log']), state: JSON.stringify(normalise(g)) };
+    } finally {
+      restoreRng();
+    }
+  }
+
+  it('Q47: on Hard a damaged throat or mouth lets one more in and names itself, never the tract', () => {
+    const SEEDS = Array.from({ length: 30 }, (_, i) => i + 1);
+    for (const [broken, pool, said] of [
+      ['throat', THROAT_ONLY, 'The sore throat lets one more infection in.'],
+      ['mouth', MOUTH_ONLY, 'The sore mouth lets one more infection in.'],
+    ] as const) {
+      let n = 0;
+      for (const seed of SEEDS) {
+        const [a, b] = ENGINES.map(([, E]) => play(E, seed, pool, broken));
+        expect(a?.log, `A DAMAGED ${broken.toUpperCase()} WAS SAID TO BE THE TRACT`).not.toContain(
+          'The inflamed tract',
+        );
+        expect(a?.state, `${broken}, seed ${String(seed)}`).toEqual(b?.state);
+        if (a?.log.includes(said)) n += 1;
+      }
+      expect(n, `A DAMAGED ${broken.toUpperCase()} NEVER LET ONE MORE IN ON HARD`).toBeGreaterThan(
+        0,
+      );
+    }
+  });
+
+  it('Q47: losing the throat ends the game', () => {
+    for (const [name, E] of ENGINES) {
+      installRng(4);
+      try {
+        const g = fresh(E, { pool: POOL });
+        const o = organs(g)['throat'] as Raw;
+        o['hp'] = 0;
+        o['failed'] = true;
+        for (const action of ['draw', 'beginCommand', 'endCommand'])
+          E.applyAction(g, { action } as never);
+        expect(g['lost'], `${name}: LOSING THE THROAT DID NOT END THE GAME`).toBeTruthy();
+      } finally {
+        restoreRng();
+      }
+    }
+  });
+});

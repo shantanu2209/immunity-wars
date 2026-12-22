@@ -520,5 +520,12 @@
   "disease.Tropical pyomyositis": "Piomiositis tropical",
   "disease.Clostridium sordellii infection": "Infección por Clostridium sordellii",
   "disease.Muscle microsporidiosis": "Microsporidiosis muscular",
-  "disease.Taenia crassiceps infection": "Infección por Taenia crassiceps"
+  "disease.Taenia crassiceps infection": "Infección por Taenia crassiceps",
+  "organ.throat.name": "Garganta y senos nasales",
+  "organ.throat.effect": "Los gérmenes que entran por la nariz empiezan un paso más adentro. En Difícil puede llegar una infección más",
+  "resident.throat": "Macrófago de la amígdala",
+  "disease.Halzoun": "Halzoun",
+  "disease.Arcanobacterium sore throat": "Faringitis por Arcanobacterium",
+  "disease.Lagochilascariasis": "Lagoquilascariasis",
+  "disease.Throat fluke infection": "Infección por duela de la garganta"
 }

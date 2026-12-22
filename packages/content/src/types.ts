@@ -31,7 +31,8 @@ export type OrganKey =
   | 'bones'
   | 'mouth'
   | 'ears'
-  | 'muscles';
+  | 'muscles'
+  | 'throat';
 
 /**
  * "vital" = the body dies if it fails. "defence" = damaging it weakens the immune system. "sense"

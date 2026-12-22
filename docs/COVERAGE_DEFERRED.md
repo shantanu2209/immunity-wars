@@ -59,17 +59,17 @@ because it is an engine change that deliberately re-baselines the corpus.
 
 Neither multiplayer nor bot-conditional. This is the honest remaining gap.
 
-- `schema.ts:548` `if (master.has(card.dz)) {`
-- `schema.ts:555` `if (card.novel || !(card.dz in p.TROPISM)) {`
-- `schema.ts:610` `if (home !== 'mouth' && !(p.ORGANS[home]?.fedBy ?? []).length) {`
-- `schema.ts:623` `if (!cards.has(dz)) {`
-- `schema.ts:631` `if (!Array.isArray(t) || !t.includes('skin')) {`
-- `schema.ts:663` `if (!p.CONDITIONS.list[p.ACQUIRED[k]]) {`
-- `schema.ts:684` `if (m.only && p.DECK_MASTER.some((c) => c.dz === dz)) {`
-- `schema.ts:922` `if (!carded.includes(c)) {`
-- `schema.ts:931` `if (!cells.includes(c)) {`
-- `schema.ts:947` `if (!placed.includes(o)) {`
-- `schema.ts:979` `if (!placedRoutes.includes(r)) {`
+- `schema.ts:549` `if (master.has(card.dz)) {`
+- `schema.ts:556` `if (card.novel || !(card.dz in p.TROPISM)) {`
+- `schema.ts:611` `if (home !== 'mouth' && !(p.ORGANS[home]?.fedBy ?? []).length) {`
+- `schema.ts:624` `if (!cards.has(dz)) {`
+- `schema.ts:632` `if (!Array.isArray(t) || !t.includes('skin')) {`
+- `schema.ts:664` `if (!p.CONDITIONS.list[p.ACQUIRED[k]]) {`
+- `schema.ts:685` `if (m.only && p.DECK_MASTER.some((c) => c.dz === dz)) {`
+- `schema.ts:923` `if (!carded.includes(c)) {`
+- `schema.ts:932` `if (!cells.includes(c)) {`
+- `schema.ts:948` `if (!placed.includes(o)) {`
+- `schema.ts:980` `if (!placedRoutes.includes(r)) {`
 - `actions.ts:238` `if (g.phase !== 'command') return err('Not in command.');`
 - `actions.ts:315` `if (!c) return err('B-Cell is stationary.');`
 - `actions.ts:351` `if (!c) return err('B-Cell is stationary.');`
@@ -81,7 +81,7 @@ Neither multiplayer nor bot-conditional. This is the honest remaining gap.
 - `actions.ts:715` `if (!iv) return err('No such pathogen.');`
 - `actions.ts:720` `if (!attackable(iv)) return err('Cannot reach it in the bloodstream yet.');`
 - `actions.ts:723` `if (apNow(g) < MEMORY_RESPONSE_AP_HARD)`
-- `actions.ts:1075` `if (!org) return;`
+- `actions.ts:1079` `if (!org) return;`
 - `construct.ts:122` `if (!org) return;`
 - `construct.ts:131` `if (org.hp === 0 && !org.failed) {`
 - `construct.ts:131` `if (org.hp === 0 && !org.failed) {`

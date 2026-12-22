@@ -21,7 +21,7 @@
  * publishes and the rig pins byte for byte.
  */
 export interface RuledChange {
-  /** The queue's number for it, `Q1` to `Q46`. */
+  /** The queue's number for it, `Q1` to `Q47`. */
   readonly queue: string;
   /** What the edit does, in words, for a report that names it. */
   readonly name: string;
@@ -1776,5 +1776,56 @@ export const RULED: readonly RuledChange[] = [
     name: 'and so may an organ a cytokine storm burns',
     find: 'took the damage.`; }',
     replace: 'took the damage.`; alsoHurts(g,o); }',
+  },
+  // Q47, THE THROAT AND SINUSES (Shantanu, 22 December 2026; docs/LOOK_PLAN.md section 82;
+  // docs/DEVIATIONS.md #47): one organ of the kind defence, fed straight from the Nose, a barrier
+  // as the Gut is; four cards in a locked pack, and seven cards sent to it where it is in play.
+  {
+    queue: 'Q47',
+    name: 'the Throat and sinuses, a barrier fed from the Nose',
+    find: 'fedBy:["wound"], nonFatal:true, alsoHurts:{organ:"kidneys",on:2} },\n',
+    replace:
+      'fedBy:["wound"], nonFatal:true, alsoHurts:{organ:"kidneys",on:2} },\n  throat: { name:"Throat and sinuses", kind:"defence", integrity:3, branch:2, effect:"Germs that enter by the Nose start one step further in. On Hard, one more infection may arrive", bio:"The nose, the sinuses and the throat are lined with sticky mucus that traps germs, and the tonsils at the back of the throat are full of immune cells. When the lining is sore and swollen, germs get through it more easily. A throat that swells shut can stop a person breathing, which is why some throat infections are emergencies.", fedBy:["nose"] },\n',
+  },
+  {
+    queue: 'Q47',
+    name: 'the resident of the throat',
+    find: 'muscles:"Muscle macrophage"};',
+    replace: 'muscles:"Muscle macrophage",throat:"Tonsil macrophage"};',
+  },
+  {
+    queue: 'Q47',
+    name: 'the cards of the throat pack',
+    find: '{dz:"Taenia crassiceps infection",type:"worm",lane:"gut"},\n];\n',
+    replace:
+      '{dz:"Taenia crassiceps infection",type:"worm",lane:"gut"},\n{dz:"Halzoun",type:"parasite",lane:"gut"},\n{dz:"Arcanobacterium sore throat",type:"bacteria",lane:"nose"},\n{dz:"Lagochilascariasis",type:"worm",lane:"gut"},\n{dz:"Throat fluke infection",type:"worm",lane:"gut"},\n];\n',
+  },
+  {
+    queue: 'Q47',
+    name: 'where those cards head for',
+    find: '"Taenia crassiceps infection":["muscles","skin"],\n};',
+    replace:
+      '"Taenia crassiceps infection":["muscles","skin"],\n"Halzoun":["throat"],"Arcanobacterium sore throat":["throat"],"Lagochilascariasis":["throat"],"Throat fluke infection":["throat"],\n};',
+  },
+  {
+    queue: 'Q47',
+    name: "those cards' antigen classes",
+    find: '"Taenia crassiceps infection":"EUK",\n};',
+    replace:
+      '"Taenia crassiceps infection":"EUK",\n"Halzoun":"EUK","Arcanobacterium sore throat":"EXB","Lagochilascariasis":"EUK","Throat fluke infection":"EUK",\n};',
+  },
+  {
+    queue: 'Q47',
+    name: 'where strep throat, scarlet fever, diphtheria, croup, the common cold, mucormycosis and glandular fever really go, with the throat in play',
+    find: '"Coxsackie B virus infection":["heart","muscles","brain"]};',
+    replace:
+      '"Coxsackie B virus infection":["heart","muscles","brain"],"Strep throat":["throat","heart","kidneys"],"Scarlet fever":["throat","skin","heart"],"Diphtheria":["throat"],"Croup":["throat"],"Common cold":["throat"],"Mucormycosis":["throat","brain"],"Glandular fever":["throat","spleen","liver"]};',
+  },
+  {
+    queue: 'Q47',
+    name: 'the extra infection on Hard names the mouth and the throat, where the mouth was said to be the tract',
+    find: 'else pushLog(g,`The inflamed tract lets one more infection in.`,"bad");',
+    replace:
+      'else if(damaged(g,"tract")) pushLog(g,`The inflamed tract lets one more infection in.`,"bad"); else if(damaged(g,"mouth")) pushLog(g,`The sore mouth lets one more infection in.`,"bad"); else pushLog(g,`The sore throat lets one more infection in.`,"bad");',
   },
 ];

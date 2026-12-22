@@ -138,6 +138,15 @@
         "organ": "kidneys",
         "on": 2
       }
+    },
+    "throat": {
+      "name": "Throat and sinuses",
+      "kind": "defence",
+      "integrity": 3,
+      "branch": 2,
+      "effect": "Germs that enter by the Nose start one step further in. On Hard, one more infection may arrive",
+      "bio": "The nose, the sinuses and the throat are lined with sticky mucus that traps germs, and the tonsils at the back of the throat are full of immune cells. When the lining is sore and swollen, germs get through it more easily. A throat that swells shut can stop a person breathing, which is why some throat infections are emergencies.",
+      "fedBy": ["nose"]
     }
   },
   "ALL_ORGANS": ["heart", "lungs", "liver", "marrow", "brain", "spleen", "kidneys"],
@@ -210,6 +219,7 @@
     "bones": "Osteal macrophage",
     "mouth": "Oral macrophage",
     "ears": "Ear macrophage",
-    "muscles": "Muscle macrophage"
+    "muscles": "Muscle macrophage",
+    "throat": "Tonsil macrophage"
   }
 }

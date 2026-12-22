@@ -236,5 +236,7 @@
   "spread.settledInTheLeftUncoatedIt": "<b>{disease}</b> se instaló en {name}. Si queda sin recubrir, se extenderá a {name2}.",
   "spread.settledOnThe": "<b>{disease}</b> se instaló en {name}.",
   "spread.spreadFromTheToThe": "<b>{disease}</b> se extendió de {name} a <b>{name2}</b>.",
-  "construct.theDamagedAlsoHurtTheIntegrity": "Los {name} dañados también hirieron los <b>{name2}</b>: integridad {hp}/{max}."
+  "construct.theDamagedAlsoHurtTheIntegrity": "Los {name} dañados también hirieron los <b>{name2}</b>: integridad {hp}/{max}.",
+  "actions.theSoreMouthLetsOneMore": "La boca dolorida deja entrar una infección más.",
+  "actions.theSoreThroatLetsOneMore": "La garganta dolorida deja entrar una infección más."
 }

@@ -236,5 +236,7 @@
   "spread.settledInTheLeftUncoatedIt": "<b>{disease}</b> {name} میں بس گیا۔ بغیر لپیٹے چھوڑا تو یہ {name2} تک پھیل جائے گا۔",
   "spread.settledOnThe": "<b>{disease}</b> {name} پر بس گیا۔",
   "spread.spreadFromTheToThe": "<b>{disease}</b> {name} سے <b>{name2}</b> تک پھیل گیا۔",
-  "construct.theDamagedAlsoHurtTheIntegrity": "خراب {name} نے <b>{name2}</b> کو بھی چوٹ پہنچائی: صحت {hp}/{max}۔"
+  "construct.theDamagedAlsoHurtTheIntegrity": "خراب {name} نے <b>{name2}</b> کو بھی چوٹ پہنچائی: صحت {hp}/{max}۔",
+  "actions.theSoreMouthLetsOneMore": "دکھتا منہ ایک اور انفیکشن کو اندر آنے دیتا ہے۔",
+  "actions.theSoreThroatLetsOneMore": "دکھتا گلا ایک اور انفیکشن کو اندر آنے دیتا ہے۔"
 }

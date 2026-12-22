@@ -520,5 +520,12 @@
   "disease.Tropical pyomyositis": "வெப்பமண்டலப் பயோமயோசைடிஸ்",
   "disease.Clostridium sordellii infection": "குளோஸ்ட்ரிடியம் சோர்டெல்லி தொற்று",
   "disease.Muscle microsporidiosis": "தசை மைக்ரோஸ்போரிடியோசிஸ்",
-  "disease.Taenia crassiceps infection": "டீனியா கிராசிசெப்ஸ் தொற்று"
+  "disease.Taenia crassiceps infection": "டீனியா கிராசிசெப்ஸ் தொற்று",
+  "organ.throat.name": "தொண்டையும் சைனஸ்களும்",
+  "organ.throat.effect": "மூக்கு வழியாக வரும் கிருமிகள் ஒரு படி மேலும் உள்ளே தொடங்குகின்றன. கடின நிலையில் இன்னொரு தொற்று வரலாம்",
+  "resident.throat": "டான்சில் மேக்ரோஃபேஜ்",
+  "disease.Halzoun": "ஹல்சூன்",
+  "disease.Arcanobacterium sore throat": "ஆர்கனோபாக்டீரியம் தொண்டை வலி",
+  "disease.Lagochilascariasis": "லாகோகிலாஸ்காரியாசிஸ்",
+  "disease.Throat fluke infection": "தொண்டை ஃப்ளூக் தொற்று"
 }

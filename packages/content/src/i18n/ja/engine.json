@@ -236,5 +236,7 @@
   "spread.settledInTheLeftUncoatedIt": "<b>{disease}</b>が{name}に住みついた。包まずにおくと、{name2}に広がる。",
   "spread.settledOnThe": "<b>{disease}</b>が{name}に住みついた。",
   "spread.spreadFromTheToThe": "<b>{disease}</b>が{name}から<b>{name2}</b>に広がった。",
-  "construct.theDamagedAlsoHurtTheIntegrity": "傷ついた{name}は<b>{name2}</b>も傷つけた：健全度 {hp}/{max}。"
+  "construct.theDamagedAlsoHurtTheIntegrity": "傷ついた{name}は<b>{name2}</b>も傷つけた：健全度 {hp}/{max}。",
+  "actions.theSoreMouthLetsOneMore": "痛む口から、感染がもう一つ入りこみます。",
+  "actions.theSoreThroatLetsOneMore": "痛むのどから、感染がもう一つ入りこみます。"
 }
