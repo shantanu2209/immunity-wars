@@ -13,7 +13,7 @@ NAME=uat.immunity-wars.flameofprometheus.com
 CADDY=/etc/caddy/Caddyfile
 
 grep -q "^$NAME {" "$CADDY" || { echo "Refused: the UAT address is not in Caddy's file yet (run deploy-uat.sh)."; exit 1; }
-if sed -n "/^$NAME {/,/^}/p" "$CADDY" | grep -q "reverse_proxy 127.0.0.1:8788"; then
+if sed -n "/^$NAME {/,/^}/p" "$CADDY" | grep -q "reverse_proxy 127.0.0.1:8791"; then
   echo "The UAT relay is already in the UAT block."; exit 0
 fi
 
@@ -28,7 +28,7 @@ awk -v name="$NAME {" '
     print "\t\tforward_auth 127.0.0.1:8789 {"
     print "\t\t\turi /api/gate"
     print "\t\t}"
-    print "\t\treverse_proxy 127.0.0.1:8788"
+    print "\t\treverse_proxy 127.0.0.1:8791"
     print "\t}"
   }
 ' "$CADDY" > "$NEW"

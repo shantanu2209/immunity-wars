@@ -5870,7 +5870,7 @@ Put to him as three choices, each with a recommendation, he answered: *"yes to a
   (`withUnheldSeatsFor`, `packages/room/src/room.ts`). A seat an away member holds stays theirs.
   Today's room is as it was: a seat nobody holds has a piece that does nothing.
 - **The UAT relay** is the public relay's own code, as its own service, `immunity-wars-relay-uat`,
-  on port 8788, started with `OTHER_BODIES=1`, keeping no counts and writing no file
+  on port 8791, started with `OTHER_BODIES=1`, keeping no counts and writing no file
   (`packages/server/deploy/uat/`). It is at `/relay` on the UAT address, behind the same sign-in as
   the rest of UAT: the WebSocket from the UAT page carries its cookie. Caddy's file is edited in
   place, by added lines only. **The public relay is not touched:** not its files, its service or its
