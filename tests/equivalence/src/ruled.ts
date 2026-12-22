@@ -21,7 +21,7 @@
  * publishes and the rig pins byte for byte.
  */
 export interface RuledChange {
-  /** The queue's number for it, `Q1` to `Q48`. */
+  /** The queue's number for it, `Q1` to `Q49`. */
   readonly queue: string;
   /** What the edit does, in words, for a report that names it. */
   readonly name: string;
@@ -1889,5 +1889,43 @@ export const RULED: readonly RuledChange[] = [
     find: '        const shown=iv.unseen?{...c,unseen:true}:c;',
     replace:
       '        const shown=iv.unseen?(unknown?{...c,unseen:true,unknown:true}:{...c,unseen:true}):c;',
+  },
+  // Q49, A DISEASE NEW TO THE BODY, IN AN OUTBREAK (docs/LOOK_PLAN.md §87; docs/DEVIATIONS.md #49):
+  // an outbreak's disease may be marked new to the body, so its antibodies need the clone found
+  // first, a step a turn, and it still hides as a virus; and marked as having no vaccine.
+  {
+    queue: 'Q49',
+    name: 'an outbreak keeps whether its disease is new to the body and whether a vaccine exists',
+    find: 'g.outbreak={arrivals:o.arrivals.map(a=>({dz:a.dz,chance:a.chance.slice()})),',
+    replace:
+      'g.outbreak={arrivals:o.arrivals.map(a=>Object.assign({dz:a.dz,chance:a.chance.slice()},a.novel?{novel:true}:{},a.noVaccine?{noVaccine:true}:{})),',
+  },
+  {
+    queue: 'Q49',
+    name: "an outbreak's disease new to the body arrives needing its clone found",
+    find: '        const iv=makeInvader(g, c, fromMother);\n        if(iv.type==="worm") noteWorm(g);\n',
+    replace:
+      '        const iv=makeInvader(g, c, fromMother);\n        if(iv.type==="worm") noteWorm(g);\n        if(g.outbreak && g.outbreak.arrivals.some(x=>x.dz===c.dz&&x.novel)){ iv.novel=true; g.novelSeen=true; }\n',
+  },
+  {
+    queue: 'Q49',
+    name: 'in an outbreak of a disease new to the body the clone search goes one step a turn',
+    find: '      if(apNow(g)<1) return err("No Action Points.");\n      spendAP(g,g._actingPid,1); g.clone++;',
+    replace:
+      '      const slow=!!g.outbreak && g.outbreak.arrivals.some(x=>x.novel);\n      if(slow && g.cloneTurn===g.turn) return err("Your B-Cells have searched this turn. The search goes on next turn.");\n      if(apNow(g)<1) return err("No Action Points.");\n      spendAP(g,g._actingPid,1); if(slow) g.cloneTurn=g.turn; g.clone++;',
+  },
+  {
+    queue: 'Q49',
+    name: "an outbreak's disease new to the body still hides as a virus",
+    find: '      if(iv.novel) return;\n      const r=d6(),hit=r<=INFECT_ON;',
+    replace:
+      '      if(iv.novel && !(g.outbreak && g.outbreak.arrivals.some(x=>x.dz===iv.disease&&x.novel))) return;\n      const r=d6(),hit=r<=INFECT_ON;',
+  },
+  {
+    queue: 'Q49',
+    name: "no vaccine against an outbreak's disease that has none",
+    find: '      if(g.memory[dz]) return err("You are already immune to that.");',
+    replace:
+      '      if(g.outbreak && g.outbreak.arrivals.some(x=>x.dz===dz&&x.noVaccine)) return err(`There is no vaccine against ${dz} yet.`);\n      if(g.memory[dz]) return err("You are already immune to that.");',
   },
 ];

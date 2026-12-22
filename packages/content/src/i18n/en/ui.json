@@ -886,7 +886,7 @@
   "arrivals.unknown": "Nobody yet knows what this is",
   "scenario.nipahKerala2018.name": "Nipah in Kerala, 2018",
   "scenario.nipahKerala2018.line": "A rare virus from fruit bats, in a hospital that does not yet know it is there.",
-  "scenario.nipahKerala2018.story": "Kozhikode, Kerala, May 2018. You are the immune system of a relative caring for a patient in hospital. Nobody yet knows the patient has Nipah, so the infections arrive unknown.",
+  "scenario.nipahKerala2018.story": "Kozhikode, Kerala, May 2018. You are the immune system of a relative caring for a patient in hospital. Nobody yet knows the patient has Nipah, so the infections arrive unknown. Your body has never met Nipah: no antibody fits it until your B-Cells find the matching clone, one step a turn, and there is no vaccine.",
   "scenario.nipahKerala2018.event3": "Samples sent to the National Institute of Virology in Pune have come back: it is Nipah. From now on, a Nipah infection is named as it arrives.",
   "scenario.nipahKerala2018.event6": "Health workers have traced more than 2,600 people who met the sick, and kept them apart for 21 days. Nipah stops arriving: the chain of infection is cut.",
   "scenario.nipahKerala2018.happened": "In May and June 2018, 19 people in Kozhikode and Malappuram fell ill with Nipah, 18 of them confirmed by tests, and 17 of the 19 died. The virus spread from the first patient in hospital wards, to his family, to other patients and to staff; a nurse who cared for him died. Health workers traced more than 2,600 contacts and followed each for 21 days. No new case appeared after 1 June, and the outbreak was declared over in July. Fruit bats in the area were later found to carry the virus.",

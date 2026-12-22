@@ -399,8 +399,14 @@ function act(g: GameState, a: Action): ActionResult {
       // Find the ONE B-cell clone that fits a brand-new antigen.
       if (!g.novelSeen) return err('There is no unknown antigen to search for.');
       if (g.cloneFound) return err('You have already found the clone.');
+      // A PRIMARY RESPONSE TAKES TIME (queue Q49): in an outbreak of a germ new to this body, the
+      // search goes one step a turn, so the first antibodies come days after it arrives.
+      const slow = g.outbreak?.arrivals.some((x) => x.novel) === true;
+      if (slow && g.cloneTurn === g.turn)
+        return err('Your B-Cells have searched this turn. The search goes on next turn.');
       if (apNow(g) < 1) return err('No Action Points.');
       spendAP(g, g._actingPid, 1);
+      if (slow) g.cloneTurn = g.turn;
       g.clone += 1;
       if (g.clone >= CLONE_COST) {
         g.cloneFound = true;
@@ -435,6 +441,9 @@ function act(g: GameState, a: Action): ActionResult {
           'There is no vaccine against venom: it acts in minutes, and even a remembered response takes days. Only antivenom works.',
         );
       }
+      // NO VACCINE EXISTS (queue Q49): an outbreak's disease no vaccine has been made against.
+      if (g.outbreak?.arrivals.some((x) => x.dz === dz && x.noVaccine))
+        return err(`There is no vaccine against ${dz} yet.`);
       if (g.memory[dz]) return err('You are already immune to that.');
       // THE WEAKENED BODY (queue Q31): transplant medicines and old age leave a body that cannot form
       // memory, so a vaccine does not take.
@@ -1010,6 +1019,12 @@ function actionDraw(g: GameState, a: Action): ActionResult {
       written && g.mother && g.turn <= g.mother ? MOTHER.cards[c.dz]?.route : undefined;
     const iv = makeInvader(g, c, fromMother);
     if (iv.type === 'worm') noteWorm(g);
+    // NEW TO THIS BODY (queue Q49): an outbreak's disease the body has never met needs its clone
+    // found before any antibody fits it, as the novel pathogen does: the first response is slow.
+    if (g.outbreak?.arrivals.some((x) => x.dz === c.dz && x.novel)) {
+      iv.novel = true;
+      g.novelSeen = true;
+    }
     // DAMAGED EYES (queue Q28, Shantanu, 18 December 2026): a new infection arrives unseen, face
     // down, unless the body's memory knows it, which needs no eyes.
     if (eyesDamaged(g) && !(memoryHit(g, c.dz) && c.type !== 'venom')) iv.unseen = true;

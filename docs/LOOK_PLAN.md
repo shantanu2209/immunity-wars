@@ -5933,3 +5933,37 @@ and no Pathogen X. The engine's three new sentences are in all twenty catalogues
 - **Unruled, and his to overrule:** every chance and turn above; the three stars; Easy as its
   difficulty; the words, translated by Claude and read by no native speaker. **The other outbreaks
   wait for his check of this one.**
+
+
+## 87. 22 December 2026: Nipah was too easy, and why
+
+He played Nipah on UAT the same evening: *"Not working properly. First off it is too easy. Second we
+are able to make env type antibody and neutralise it with b cell on first turn after which body
+remembers it so able to knock it out every turn for free after that."*
+
+**What was wrong.** "Unknown" only hid the disease's name on the screens. No rule stopped an ENV
+antibody fitting it, so it was neutralised on turn 1; and on Easy one kill makes the body remember a
+disease, so every later Nipah was killed free.
+
+### Built: queue Q49
+
+[`DEVIATIONS.md`](DEVIATIONS.md) #49 has the whole of it. Nipah is new to this body: no antibody fits
+it until the B-Cells find its clone, one step a turn, the third turn at the soonest; it hides inside
+cells as before; there is no vaccine. The scenario is played on Hard, where memory comes only from a
+vaccine. Its turn 1 card says so, in all twenty languages, translated by Claude.
+
+| Under the reference bot, 1,000 seeded games | Before (Easy) | After (Hard) |
+|---|---|---|
+| Won | 99.1% | 66.9% |
+| Won by turn 11 | 97.8% | 62.8% |
+| The brain hurt | 0.4% | 9.3% |
+| Nipah killed free by memory, a game | 2.16 | 0.04 |
+
+- **The bot is far weaker than a person:** in the standard game it wins almost nothing where people
+  win most games. So a person will find this easier than 67%.
+- **Unchanged:** every chance, turn and star of §86. Raising Nipah's chances made the bot win more
+  (more Nipah meant a clone found sooner and more used); raising the background makes it harder by
+  ordinary cards, which is not the outbreak.
+- **Unruled, and his to overrule:** Hard; the search one step a turn; the chances as they were.
+- **Controls, each fired:** `queue-q49-the-search-goes-a-step-a-turn`,
+  `queue-q49-no-vaccine-is-refused`, `queue-q49-a-new-virus-still-hides`.

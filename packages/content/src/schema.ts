@@ -1745,7 +1745,14 @@ const ChanceS = z.number().min(0).max(1);
 /** An outbreak (queue Q48): its diseases' chances turn by turn, the background, its events. */
 const OutbreakS = z.strictObject({
   arrivals: z
-    .array(z.strictObject({ dz: z.string().min(1), chance: z.array(ChanceS).min(1) }))
+    .array(
+      z.strictObject({
+        dz: z.string().min(1),
+        chance: z.array(ChanceS).min(1),
+        novel: z.boolean().optional(),
+        noVaccine: z.boolean().optional(),
+      }),
+    )
     .min(1),
   background: ChanceS,
   events: z.array(

@@ -380,7 +380,8 @@ export function resolveSpread(g: GameState): Frame[] {
     freeV.forEach((iv) => {
       // Pathogen X never converts to a hidden virus: that would let a Killer T-Cell snipe it and
       // skip the clonal-selection story the card exists to teach.
-      if (iv.novel) return;
+      // An outbreak's disease new to the body (queue Q49) is a real virus and hides as any does.
+      if (iv.novel && !g.outbreak?.arrivals.some((x) => x.dz === iv.disease && x.novel)) return;
       const r = d6();
       const hit = r <= INFECT_ON;
       dice.push({ label: iv.disease, face: r, hit });

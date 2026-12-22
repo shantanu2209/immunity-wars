@@ -407,7 +407,14 @@ export type ScenarioStar =
 
 /** AN OUTBREAK a scenario plays (queue Q48): see `NewGameConfig.outbreak` in the engine. */
 export interface ScenarioOutbreak {
-  readonly arrivals: readonly { readonly dz: string; readonly chance: readonly number[] }[];
+  readonly arrivals: readonly {
+    readonly dz: string;
+    readonly chance: readonly number[];
+    /** New to this body (queue Q49): its antibodies need the matching clone found first. */
+    readonly novel?: boolean;
+    /** No vaccine against it exists (queue Q49): vaccinating against it is refused. */
+    readonly noVaccine?: boolean;
+  }[];
   readonly background: number;
   readonly events: readonly {
     readonly turn: number;
