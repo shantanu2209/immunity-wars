@@ -78,7 +78,11 @@ interface Pt {
 }
 const round = (n: number): number => Math.round(n * 10) / 10;
 
-export function fullLayout(hub: Pt, branchLen: Record<string, number>, routeLen: Record<string, number>) {
+export function fullLayout(
+  hub: Pt,
+  branchLen: Record<string, number>,
+  routeLen: Record<string, number>,
+) {
   const at = (deg: number, r: number): Pt => {
     const t = (deg * Math.PI) / 180;
     return { x: round(hub.x + r * Math.cos(t)), y: round(hub.y + r * Math.sin(t)) };
@@ -116,8 +120,11 @@ function main(): void {
     ORGANS: Record<string, { branch: number }>;
     ROUTES: Record<string, { len: number }>;
   };
-  const missing = Object.keys(rules.ORGANS).filter((o) => !(ORGAN_ORDER as readonly string[]).includes(o));
-  if (missing.length > 0) throw new Error(`the rules have organs this layout does not place: ${missing.join(', ')}`);
+  const missing = Object.keys(rules.ORGANS).filter(
+    (o) => !(ORGAN_ORDER as readonly string[]).includes(o),
+  );
+  if (missing.length > 0)
+    throw new Error(`the rules have organs this layout does not place: ${missing.join(', ')}`);
   const full = fullLayout(
     geo.HUB,
     Object.fromEntries(Object.entries(rules.ORGANS).map(([k, v]) => [k, v.branch])),
@@ -125,7 +132,11 @@ function main(): void {
   );
   if (process.argv.includes('--check')) {
     const same = JSON.stringify(geo['FULL']) === JSON.stringify(full);
-    console.log(same ? 'geometry:full the FULL block is the ruled layout' : 'geometry:full THE FULL BLOCK IS NOT THE RULED LAYOUT');
+    console.log(
+      same
+        ? 'geometry:full the FULL block is the ruled layout'
+        : 'geometry:full THE FULL BLOCK IS NOT THE RULED LAYOUT',
+    );
     process.exit(same ? 0 : 1);
   }
   writeFileSync(GEOMETRY, JSON.stringify({ ...geo, FULL: full }, null, 2) + '\n');

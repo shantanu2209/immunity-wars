@@ -1015,7 +1015,11 @@ export function boardPackSchema(
       };
       inBox(p.HUB, 'HUB');
       type Layout = Pick<typeof p, 'ORGAN_POS' | 'CHIP_POS' | 'BRANCH' | 'ROUTE' | 'ENTRY'>;
-      const checkLayout = (L: Layout, pre: string[], organs: Record<string, { branch: number }>): void => {
+      const checkLayout = (
+        L: Layout,
+        pre: string[],
+        organs: Record<string, { branch: number }>,
+      ): void => {
         const at = pre.length > 0 ? `${pre.join('.')}.` : '';
         for (const [o, pt] of Object.entries(L.ORGAN_POS)) inBox(pt, `${at}ORGAN_POS.${o}`);
         for (const [o, pt] of Object.entries(L.CHIP_POS)) inBox(pt, `${at}CHIP_POS.${o}`);
