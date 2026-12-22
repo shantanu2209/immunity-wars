@@ -2027,6 +2027,42 @@ const CONTROLS: readonly Control[] = [
     expect: 'NIPAH ARRIVED AFTER IT WAS STOPPED',
   },
   {
+    id: 'queue-q49-the-search-goes-a-step-a-turn',
+    why: 'Queue Q49 (docs/LOOK_PLAN.md section 87): in an outbreak of a disease new to the body, the clone search goes one step a turn. With the port letting it go twice in a turn, the queue’s test must FAIL saying the search went two steps in one turn.',
+    file: 'packages/engine/src/actions.ts',
+    mutate: (t) =>
+      t.replace(
+        'if (slow && g.cloneTurn === g.turn)',
+        'if (slow && g.cloneTurn === g.turn && false)',
+      ),
+    gate: 'pnpm --filter @immunity-wars/equivalence exec vitest run src/queue-rules.test.ts',
+    expect: 'THE CLONE SEARCH WENT TWO STEPS IN ONE TURN',
+  },
+  {
+    id: 'queue-q49-no-vaccine-is-refused',
+    why: 'Queue Q49: there is no vaccine against an outbreak disease that has none. With the port making one, the queue’s test must FAIL saying a vaccine was made against Nipah.',
+    file: 'packages/engine/src/actions.ts',
+    mutate: (t) =>
+      t.replace(
+        'if (g.outbreak?.arrivals.some((x) => x.dz === dz && x.noVaccine))',
+        'if (g.outbreak?.arrivals.some((x) => x.dz === dz && x.noVaccine) && false)',
+      ),
+    gate: 'pnpm --filter @immunity-wars/equivalence exec vitest run src/queue-rules.test.ts',
+    expect: 'A VACCINE WAS MADE AGAINST NIPAH',
+  },
+  {
+    id: 'queue-q49-a-new-virus-still-hides',
+    why: 'Queue Q49: a disease new to the body in an outbreak is a real virus and hides inside cells, where Pathogen X does not. With the port keeping every novel virus out of cells, the queue’s test must FAIL saying Nipah never hid inside a cell.',
+    file: 'packages/engine/src/spread.ts',
+    mutate: (t) =>
+      t.replace(
+        'if (iv.novel && !g.outbreak?.arrivals.some((x) => x.dz === iv.disease && x.novel)) return;',
+        'if (iv.novel) return;',
+      ),
+    gate: 'pnpm --filter @immunity-wars/equivalence exec vitest run src/queue-rules.test.ts',
+    expect: 'NIPAH NEVER HID INSIDE A CELL',
+  },
+  {
     id: 'outbreak-only-on-uat',
     why: 'Section 86: the real outbreaks are offered on UAT alone. With them offered to every build, the test must FAIL saying an outbreak is offered outside UAT.',
     file: 'packages/app/src/uatModes.ts',

@@ -78,31 +78,31 @@ Neither multiplayer nor bot-conditional. This is the honest remaining gap.
 - `actions.ts:240` `if (g.phase !== 'command') return err('Not in command.');`
 - `actions.ts:317` `if (!c) return err('B-Cell is stationary.');`
 - `actions.ts:353` `if (!c) return err('B-Cell is stationary.');`
-- `actions.ts:402` `if (apNow(g) < 1) return err('No Action Points.');`
-- `actions.ts:438` `if (g.memory[dz]) return err('You are already immune to that.');`
-- `actions.ts:444` `if (apNow(g) < 1) return err('No Action Points.');`
-- `actions.ts:558` `if (apNow(g) < 1) return err('No Action Points.');`
-- `actions.ts:588` `if (!['macrophage', 'eosinophil'].includes(ck as string)) {`
-- `actions.ts:717` `if (!iv) return err('No such pathogen.');`
-- `actions.ts:722` `if (!attackable(iv)) return err('Cannot reach it in the bloodstream yet.');`
-- `actions.ts:725` `if (apNow(g) < MEMORY_RESPONSE_AP_HARD)`
-- `actions.ts:1021` `!(memoryHit(g, c.dz) && c.type !== 'venom');`
-- `actions.ts:1150` `if (!org) return;`
-- `construct.ts:131` `if (new Set(dzs).size !== dzs.length)`
-- `construct.ts:142` `if (!Number.isInteger(e.turn) || e.turn < 1)`
-- `construct.ts:145` `if (o.lastTurn !== undefined) {`
-- `construct.ts:146` `if (!Number.isInteger(o.lastTurn) || o.lastTurn < 1)`
-- `construct.ts:175` `if (!org) return;`
-- `construct.ts:184` `if (org.hp === 0 && !org.failed) {`
-- `construct.ts:184` `if (org.hp === 0 && !org.failed) {`
-- `construct.ts:295` `default:`
-- `construct.ts:257` `if (!g.deck.length) g.deck = shuffle(g.discard.splice(0));`
-- `construct.ts:430` `: undefined;`
-- `construct.ts:435` `} else if (lodgesInNode(g, c.dz, 'contact')) {`
-- `construct.ts:486` `? [iv.forced as OrganKey]`
-- `construct.ts:828` `if (!c) continue;`
-- `construct.ts:838` `if (card && pool.diseases.includes(dz)) extra.push({ ...card });`
-- `construct.ts:857` `if (picked.length) {`
+- `actions.ts:407` `if (apNow(g) < 1) return err('No Action Points.');`
+- `actions.ts:447` `if (g.memory[dz]) return err('You are already immune to that.');`
+- `actions.ts:453` `if (apNow(g) < 1) return err('No Action Points.');`
+- `actions.ts:567` `if (apNow(g) < 1) return err('No Action Points.');`
+- `actions.ts:597` `if (!['macrophage', 'eosinophil'].includes(ck as string)) {`
+- `actions.ts:726` `if (!iv) return err('No such pathogen.');`
+- `actions.ts:731` `if (!attackable(iv)) return err('Cannot reach it in the bloodstream yet.');`
+- `actions.ts:734` `if (apNow(g) < MEMORY_RESPONSE_AP_HARD)`
+- `actions.ts:1036` `!(memoryHit(g, c.dz) && c.type !== 'venom');`
+- `actions.ts:1165` `if (!org) return;`
+- `construct.ts:138` `if (new Set(dzs).size !== dzs.length)`
+- `construct.ts:149` `if (!Number.isInteger(e.turn) || e.turn < 1)`
+- `construct.ts:152` `if (o.lastTurn !== undefined) {`
+- `construct.ts:153` `if (!Number.isInteger(o.lastTurn) || o.lastTurn < 1)`
+- `construct.ts:187` `if (!org) return;`
+- `construct.ts:196` `if (org.hp === 0 && !org.failed) {`
+- `construct.ts:196` `if (org.hp === 0 && !org.failed) {`
+- `construct.ts:307` `default:`
+- `construct.ts:269` `if (!g.deck.length) g.deck = shuffle(g.discard.splice(0));`
+- `construct.ts:442` `: undefined;`
+- `construct.ts:447` `} else if (lodgesInNode(g, c.dz, 'contact')) {`
+- `construct.ts:498` `? [iv.forced as OrganKey]`
+- `construct.ts:840` `if (!c) continue;`
+- `construct.ts:850` `if (card && pool.diseases.includes(dz)) extra.push({ ...card });`
+- `construct.ts:869` `if (picked.length) {`
 - `effects.ts:66` `if (/Cellulitis/.test(iv.disease) && by === 'antibody') s2.strepKilledByAntibody = true;`
 - `queries.ts:167` `return home === 'mouth' || g.organList.includes(home) ? home : null;`
 - `queries.ts:263` `const node = g.nodes ? g.nodes[lane] : undefined;`
@@ -120,20 +120,20 @@ Neither multiplayer nor bot-conditional. This is the honest remaining gap.
 - `spread.ts:80` `if (!g.flags.rareEvents || !g.rare.armed || g.rare.fired) return false;`
 - `spread.ts:83` `if (!e) return false;`
 - `spread.ts:181` `default:`
-- `spread.ts:523` `if (!to || !g.organList.includes(to)) return;`
-- `spread.ts:545` `if (!carries || !carries.length) return;`
-- `spread.ts:546` `iv.vectorClock = (iv.vectorClock || VECTORS.every) - 1;`
-- `spread.ts:551` `const pool = fromDeck.length ? fromDeck : fromDiscard;`
-- `spread.ts:552` `if (!pool.length) return;`
-- `spread.ts:554` `if (fromDeck.length) {`
-- `spread.ts:561` `if (memoryHit(g, c.dz) && c.type !== 'venom') germ.remembered = true;`
-- `spread.ts:561` `if (memoryHit(g, c.dz) && c.type !== 'venom') germ.remembered = true;`
-- `spread.ts:793` `if (org) org.clear = 0;`
-- `spread.ts:880` `if (fromDeck.length) {`
-- `spread.ts:885` `if (memoryHit(g, c.dz) && c.type !== 'venom') iv.remembered = true;`
-- `spread.ts:885` `if (memoryHit(g, c.dz) && c.type !== 'venom') iv.remembered = true;`
-- `spread.ts:1053` `if (node) node.ate = false; // and so may each lymph node's own macrophage (queue Q26)`
-- `spread.ts:1072` `if (!known.length) return;`
-- `spread.ts:1096` `if (card) extra.push({ ...card });`
-- `spread.ts:1098` `if (extra.length) g.deck = shuffle(g.deck.concat(extra));`
-- `spread.ts:1108` `if (!a) return;`
+- `spread.ts:524` `if (!to || !g.organList.includes(to)) return;`
+- `spread.ts:546` `if (!carries || !carries.length) return;`
+- `spread.ts:547` `iv.vectorClock = (iv.vectorClock || VECTORS.every) - 1;`
+- `spread.ts:552` `const pool = fromDeck.length ? fromDeck : fromDiscard;`
+- `spread.ts:553` `if (!pool.length) return;`
+- `spread.ts:555` `if (fromDeck.length) {`
+- `spread.ts:562` `if (memoryHit(g, c.dz) && c.type !== 'venom') germ.remembered = true;`
+- `spread.ts:562` `if (memoryHit(g, c.dz) && c.type !== 'venom') germ.remembered = true;`
+- `spread.ts:794` `if (org) org.clear = 0;`
+- `spread.ts:881` `if (fromDeck.length) {`
+- `spread.ts:886` `if (memoryHit(g, c.dz) && c.type !== 'venom') iv.remembered = true;`
+- `spread.ts:886` `if (memoryHit(g, c.dz) && c.type !== 'venom') iv.remembered = true;`
+- `spread.ts:1054` `if (node) node.ate = false; // and so may each lymph node's own macrophage (queue Q26)`
+- `spread.ts:1073` `if (!known.length) return;`
+- `spread.ts:1097` `if (card) extra.push({ ...card });`
+- `spread.ts:1099` `if (extra.length) g.deck = shuffle(g.deck.concat(extra));`
+- `spread.ts:1109` `if (!a) return;`

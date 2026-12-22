@@ -4018,3 +4018,115 @@ describe('Q48 (docs/LOOK_PLAN.md section 86): an outbreak', () => {
         expect(() => E.newGame({ difficulty: 'training', outbreak: o }), name).toThrow(/newGame/);
   });
 });
+
+describe('Q49 (docs/LOOK_PLAN.md section 87): a disease new to the body, in an outbreak', () => {
+  // An outbreak's disease may be new to the body: no antibody fits it until the B-Cells find the
+  // matching clone, a step a turn, and it still hides inside cells as a virus does. And it may have
+  // no vaccine. Both engines agree byte for byte.
+  const OUTBREAK = {
+    arrivals: [{ dz: 'Nipah', chance: [0, 0.6, 0.6, 0.6, 0.3], novel: true, noVaccine: true }],
+    background: 0.2,
+    events: [
+      { turn: 3, kind: 'reveal', dz: 'Nipah' },
+      { turn: 6, kind: 'stop', dz: 'Nipah' },
+    ],
+    lastTurn: 8,
+  };
+  const CFG = { difficulty: 'hard', written: [['Nipah']], outbreak: OUTBREAK };
+  type Out = { ok: boolean; error?: string };
+
+  function play(E: Engine, seed: number, turns: number): { g: Game; said: string[] } {
+    installRng(seed);
+    const said: string[] = [];
+    try {
+      const g = E.newGame(CFG) as Game;
+      for (let t = 0; t < turns && !g['lost'] && !g['won']; t += 1) {
+        E.applyAction(g, { action: 'draw' } as never);
+        E.applyAction(g, { action: 'beginCommand' } as never);
+        for (const a of [
+          { action: 'clonalSelection' },
+          { action: 'clonalSelection' },
+          { action: 'vaccinate', disease: 'Nipah' },
+        ]) {
+          const r = E.applyAction(g, a as never) as Out;
+          if (!r.ok && r.error) said.push(r.error);
+        }
+        E.applyAction(g, { action: 'endCommand' } as never);
+      }
+      return { g, said };
+    } finally {
+      restoreRng();
+    }
+  }
+
+  it('Q49: it plays alike in both engines', () => {
+    for (const seed of Array.from({ length: 30 }, (_, i) => i + 1)) {
+      const [a, b] = ENGINES.map(([, E]) => play(E, seed, 8));
+      expect(JSON.stringify(normalise(a?.g as Game)), `seed ${String(seed)}`).toEqual(
+        JSON.stringify(normalise(b?.g as Game)),
+      );
+      expect(a?.said, `seed ${String(seed)}`).toEqual(b?.said);
+    }
+  });
+
+  it('Q49: it arrives new to the body, its clone is found a step a turn, and there is no vaccine', () => {
+    for (const [name, E] of ENGINES) {
+      installRng(5);
+      try {
+        const g = E.newGame(CFG) as Game;
+        E.applyAction(g, { action: 'draw' } as never);
+        const nipah = (g['invaders'] as { disease: string; novel?: boolean }[]).find(
+          (iv) => iv.disease === 'Nipah',
+        );
+        expect(nipah?.novel, `${name}: NIPAH DID NOT ARRIVE NEW TO THE BODY`).toBe(true);
+      } finally {
+        restoreRng();
+      }
+      const { g, said } = play(E, 5, 3);
+      expect(said, `${name}: THE CLONE SEARCH WENT TWO STEPS IN ONE TURN`).toContain(
+        'Your B-Cells have searched this turn. The search goes on next turn.',
+      );
+      expect(g['cloneFound'], `${name}: THE CLONE WAS NOT FOUND IN THREE TURNS`).toBe(true);
+      expect(said, `${name}: A VACCINE WAS MADE AGAINST NIPAH`).toContain(
+        'There is no vaccine against Nipah yet.',
+      );
+      expect((g['vaccine'] as Record<string, number>)['Nipah'] ?? 0, name).toBe(0);
+      const early = play(E, 5, 2).g;
+      expect(early['cloneFound'], `${name}: THE CLONE WAS FOUND IN TWO TURNS`).toBe(false);
+    }
+  });
+
+  it('Q49: it still hides inside cells, as a virus does', () => {
+    for (const [name, E] of ENGINES) {
+      let hid = 0;
+      for (const seed of Array.from({ length: 30 }, (_, i) => i + 1)) {
+        const { g } = play(E, seed, 6);
+        hid += (g['invaders'] as { disease: string; type: string }[]).filter(
+          (iv) => iv.disease === 'Nipah' && iv.type === 'hidden',
+        ).length;
+      }
+      expect(hid, `${name}: NIPAH NEVER HID INSIDE A CELL`).toBeGreaterThan(0);
+    }
+  });
+
+  it('Q49: an outbreak with no disease new to the body searches as before', () => {
+    // The standard game's clone search (Pathogen X) is untouched: two steps in one turn are allowed.
+    for (const [name, E] of ENGINES) {
+      installRng(2);
+      try {
+        const g = E.newGame({ difficulty: 'hard' }) as Game;
+        g['novelSeen'] = true;
+        E.applyAction(g, { action: 'draw' } as never);
+        E.applyAction(g, { action: 'beginCommand' } as never);
+        const a = E.applyAction(g, { action: 'clonalSelection' } as never) as Out;
+        const b = E.applyAction(g, { action: 'clonalSelection' } as never) as Out;
+        expect([a.ok, b.ok], `${name}: THE STANDARD GAME'S SEARCH WAS SLOWED`).toEqual([
+          true,
+          true,
+        ]);
+      } finally {
+        restoreRng();
+      }
+    }
+  });
+});

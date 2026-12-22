@@ -160,4 +160,19 @@ describe('an outbreak scenario', () => {
     }
     expect(log()).toContain('no longer arrives');
   });
+
+  it('Nipah is new to this body, has no vaccine, and is played on Hard (queue Q49, section 87)', async () => {
+    if (!nipah) throw new Error('no Nipah');
+    const nip = nipah.outbreak?.arrivals.find((a) => a.dz === 'Nipah');
+    expect(nip?.novel, 'NIPAH IS NOT NEW TO THIS BODY').toBe(true);
+    expect(nip?.noVaccine, 'NIPAH HAS A VACCINE').toBe(true);
+    expect(nipah.difficulty, 'NIPAH IS NOT PLAYED ON HARD').toBe('hard');
+    const session = startScenario(nipah);
+    await session.sendAction({ action: 'draw' });
+    await session.sendAction({ action: 'beginCommand' } as never);
+    const vaccine = await session.sendAction({ action: 'vaccinate', disease: 'Nipah' } as never);
+    expect(vaccine, 'A VACCINE WAS OFFERED AGAINST NIPAH').toMatchObject({ ok: false });
+    const g = session.getView().game;
+    expect(g['memory'], 'THE BODY REMEMBERED NIPAH AT ONCE').toEqual({});
+  });
 });

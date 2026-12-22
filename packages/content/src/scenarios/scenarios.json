@@ -35,7 +35,7 @@
     {
       "id": "nipahKerala2018",
       "mode": "scenario",
-      "difficulty": "training",
+      "difficulty": "hard",
       "seed": 1,
       "placed": [],
       "written": [["Nipah"]],
@@ -43,7 +43,9 @@
         "arrivals": [
           {
             "dz": "Nipah",
-            "chance": [0, 0.5, 0.5, 0.5, 0.25]
+            "chance": [0, 0.5, 0.5, 0.5, 0.25],
+            "novel": true,
+            "noVaccine": true
           }
         ],
         "background": 0.25,

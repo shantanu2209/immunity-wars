@@ -252,7 +252,7 @@ export interface UndoSnapshot {
 /** An outbreak a scenario plays (queue Q48). */
 export interface Outbreak {
   /** Each disease of the outbreak, and its chance of filling a slot on turn 1, turn 2, and so on. */
-  arrivals: { dz: string; chance: number[] }[];
+  arrivals: { dz: string; chance: number[]; novel?: true; noVaccine?: true }[];
   /** The chance that a slot no outbreak disease fills is an ordinary draw; otherwise it is quiet. */
   background: number;
   /** On its turn, as the draw begins: the disease is named (`reveal`), or arrives no more (`stop`). */
@@ -307,6 +307,8 @@ export interface GameState {
    * and what happens on set turns: the disease is identified, or it no longer arrives.
    */
   outbreak?: Outbreak;
+  /** Queue Q49: the turn the clone search last went a step, in an outbreak of a germ new to the body. */
+  cloneTurn?: number;
   /**
    * THE WEAKENED BODY (queue Q31): the long-term conditions the body started with, by their keys in
    * the content's CONDITIONS. Only in a game whose pool brings the mechanic weakened.

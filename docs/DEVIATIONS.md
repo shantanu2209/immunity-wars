@@ -2434,3 +2434,30 @@ rules version stays 4.3.0,** as for Q13 and Q19. A room cannot hand a game an ou
 **Decided by:** Shantanu, 22 December 2026, provisional, with its shape left open for player
 choices, medicines, a map layer and random bodies. **Test:** the Q48 cases. Mutation controls
 `queue-q48-outbreak-arrives-unknown-until-named`, `queue-q48-stopped-disease-arrives-no-more`.
+
+## 49. A disease new to the body, in an outbreak (queue Q49)
+
+**What changed.** An outbreak's disease may be marked `novel`, and `noVaccine`. A `novel` one
+arrives as a germ this body has never met: no class of antibody fits it until the B-Cells have found
+the matching clone (the clonal selection Pathogen X already asks for), and in such an outbreak the
+search goes **one step a turn**, so the clone is found on the third turn at the soonest. It still
+hides inside cells, as any virus does (Pathogen X never does). A `noVaccine` one cannot be
+vaccinated against: *"There is no vaccine against Nipah yet."* Nipah in Kerala, 2018, carries both,
+and is played on Hard, where the body remembers a disease only by a vaccine.
+
+**Why.** Shantanu played the first outbreak on UAT, 22 December 2026 ([`LOOK_PLAN.md`](LOOK_PLAN.md)
+§87): *"it is too easy"*, and ENV antibodies neutralised Nipah on the first turn, after which the body
+remembered it and killed every later one for free. "Unknown" (Q48) had only hidden the disease's name
+on the screens: nothing in the rules stopped antibodies fitting it, and on Easy one kill gave memory.
+A real body meeting a new virus makes no fitting antibody for days, and there is no licensed Nipah
+vaccine.
+
+**What it does not change.** No game that is not handed such an outbreak; the standard game's clone
+search still allows several steps a turn. **The rules version stays 4.3.0,** as for Q48.
+
+**The oracle.** Made twice, in the port and in `tests/equivalence/src/ruled.ts`.
+
+**Decided by:** Claude, on the coordinator's brief to make it properly harder with the science right,
+provisional and his to overrule. **Test:** the Q49 cases. Mutation controls
+`queue-q49-the-search-goes-a-step-a-turn`, `queue-q49-no-vaccine-is-refused`,
+`queue-q49-a-new-virus-still-hides`.

@@ -66,6 +66,6 @@ describe('the original, as ruled', () => {
     // lice and fleas (section 79); Q45, the cards the parts already built can hold (section
     // 80); and Q46, the Muscles (section 81).
     for (const r of RULED)
-      expect(r.queue, r.name).toMatch(/^Q([1-9]|1[0-9]|2[0-9]|3[0-9]|4[0-8])$/);
+      expect(r.queue, r.name).toMatch(/^Q([1-9]|1[0-9]|2[0-9]|3[0-9]|4[0-9])$/);
   });
 });

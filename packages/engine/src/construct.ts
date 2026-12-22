@@ -96,7 +96,14 @@ export interface NewGameConfig {
    * game is dealt as it always was.
    */
   outbreak?: {
-    readonly arrivals: readonly { readonly dz: string; readonly chance: readonly number[] }[];
+    readonly arrivals: readonly {
+      readonly dz: string;
+      readonly chance: readonly number[];
+      /** New to this body (queue Q49): its antibodies need the matching clone found first. */
+      readonly novel?: boolean;
+      /** No vaccine against it exists (queue Q49): vaccinating against it is refused. */
+      readonly noVaccine?: boolean;
+    }[];
     readonly background: number;
     readonly events: readonly {
       readonly turn: number;
@@ -149,7 +156,12 @@ function makeOutbreak(g: GameState, o: NonNullable<NewGameConfig['outbreak']>): 
   }
   g.deck = g.deck.filter((c) => !dzs.includes(c.dz));
   return {
-    arrivals: o.arrivals.map((a) => ({ dz: a.dz, chance: a.chance.slice() })),
+    arrivals: o.arrivals.map((a) => ({
+      dz: a.dz,
+      chance: a.chance.slice(),
+      ...(a.novel ? { novel: true as const } : {}),
+      ...(a.noVaccine ? { noVaccine: true as const } : {}),
+    })),
     background: o.background,
     events: o.events.map((e) => ({ turn: e.turn, kind: e.kind, dz: e.dz })),
   };

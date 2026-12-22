@@ -213,7 +213,9 @@ in no file here.
 chance turn by turn, unknown until a set turn names them, and no more once a set turn cuts the chain.
 The first is Nipah in Kerala, 2018 (`packages/content/src/scenarios/scenarios.json`), with its
 sources on its result; the others wait for his check of it. Rules 4.3.0 still. Nothing of it is in
-the public app.
+the public app. **Made harder the same evening** (plan §87; queue Q49, `docs/DEVIATIONS.md` #49): Nipah is new
+to the body, so no antibody fits it until its clone is found, one step a turn; it has no vaccine;
+and the scenario is played on Hard.
 
 **What Phase 2 owed when it paused** (20 September 2026, `docs/PHASE2_PAUSE.md`) is carried by the
 plan: the handset performance pass is measured on the S25, and still settles locked decision #1
