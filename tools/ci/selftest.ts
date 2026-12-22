@@ -1703,6 +1703,18 @@ const CONTROLS: readonly Control[] = [
     expect: 'A FULL-BODY ROOM DOES NOT OFFER ITS SEATS',
   },
   {
+    id: 'captain-takes-the-unheld-seats',
+    why: 'Ruled 22 December 2026 (docs/LOOK_PLAN.md §85): in a room for another body the captain takes every seat nobody holds when the game starts, so no piece stands idle. With that left out, the room’s test must FAIL saying the captain did not take the seats nobody held.',
+    file: 'packages/room/src/room.ts',
+    mutate: (t) =>
+      t.replace(
+        'room.body === null ? room : withUnheldSeatsFor(room, msg.ref)',
+        'room.body === null ? room : room',
+      ),
+    gate: 'pnpm --filter @immunity-wars/room exec vitest run src/room.test.ts',
+    expect: 'THE CAPTAIN DID NOT TAKE THE SEATS NOBODY HELD',
+  },
+  {
     id: 'lobby-draws-a-full-body-room',
     why: 'Ruled 22 December 2026 (docs/LOOK_PLAN.md §84): the lobby draws the seats the room says it has. With the lobby drawing today’s fourteen whatever the room says, the lobby model’s test must FAIL saying the lobby does not draw a full-body room.',
     file: 'packages/ui/src/together/model.ts',
@@ -2740,8 +2752,8 @@ const CONTROLS: readonly Control[] = [
     file: 'packages/room/src/room.ts',
     mutate: (t) =>
       t.replace(
-        '      const players = room.members.filter((m) => m.connected || m.seats.length > 0);',
-        '      const players = room.members;',
+        '      const players = room1.members.filter((m) => m.connected || m.seats.length > 0);',
+        '      const players = room1.members;',
       ),
     gate: 'pnpm --filter @immunity-wars/room test',
     expect: 'leaves out a player who is away and holds nothing',
