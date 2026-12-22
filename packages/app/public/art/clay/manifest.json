@@ -2865,41 +2865,41 @@
         "share": 0.72,
         "edge": 0,
         "against": {
-          "routes on the board": 4.48,
+          "routes on the board": 4.47,
           "branches on the board": 5.21,
-          "steps on the board": 7.35,
-          "lymph nodes on the board": 6.79,
+          "steps on the board": 7.37,
+          "lymph nodes on the board": 6.77,
           "bloodstream's rim on the board": 3.47
         }
       },
       "source": {
         "file": "renders/table/board-full.webp",
-        "sha256": "5a8ae0ae6f7f4a6bdb22c43369d3a502254833e7dd4f05fac3119718c39fd302"
+        "sha256": "c7218027a78fa34be2b7e7c083eb477aecd3ed518e191ef60abf79864d9881aa"
       },
       "files": {
         "1x": {
           "file": "table/board-full@1x.webp",
           "px": 400,
-          "bytes": 29910,
-          "sha256": "ee81e520ed4e1f1501d828bbfc183ae5a87318c2c05ccc7c8f435c60506e2645"
+          "bytes": 29392,
+          "sha256": "c92c5acb2c89cbffe9362022d0950cb95f80add967d8cd5eee8e28c1314781d1"
         },
         "2x": {
           "file": "table/board-full@2x.webp",
           "px": 800,
-          "bytes": 69838,
-          "sha256": "1f54591124f65ca5b392565417d9948fa551e517ae38bd2dfdfe428e8999afe0"
+          "bytes": 68964,
+          "sha256": "3e65e795d0b76128d8cc634c9a9c026a9435ab2073f078ed5c8c9bf014be0c1b"
         },
         "3x": {
           "file": "table/board-full@3x.webp",
           "px": 1200,
-          "bytes": 115300,
-          "sha256": "79edd3dccb7e8822448d65e3f1df863c0900ae27f2a79d02f8fd46210aca0136"
+          "bytes": 113538,
+          "sha256": "00cb0a24d5b1b2525c6b713e4c06011ee2a39806ad06429f3ea2d6d9f52370a4"
         },
         "5x": {
           "file": "table/board-full@5x.webp",
           "px": 2000,
-          "bytes": 214502,
-          "sha256": "7ee84bf4b7a6c2a36afc63bece3589e334823c1f0a2eedc01554916ef940dec6"
+          "bytes": 210712,
+          "sha256": "84dfd489ca1b8d95e099dfe0ed8b1f98984efccc34d78f944d39ff971c054978"
         }
       }
     }
