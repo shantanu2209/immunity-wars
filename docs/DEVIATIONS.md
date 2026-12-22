@@ -2251,3 +2251,80 @@ Pubic lice, already a card of the `sexual` pack, is a carrier that carries nothi
 carrier passes germs on only while new infections arrive; that Head lice, Pubic lice and Tungiasis
 carry nothing; that Cat-scratch disease is not made flea-borne.
 **Test:** the Q44 cases. Mutation control `queue-q44-a-louse-passes-on-what-it-carries`.
+
+## 45. The cards the parts already built can hold (queue Q45)
+
+**Legacy behaviour.** The deck is today's cards and no other.
+
+**Port behaviour.** The same, for every game that is not handed a pool that names these cards.
+Forty-one more cards are in `DECK_MORE`, brought by the free pack `extra`, which needs the Skin, the
+Gut, the tract, the Eyes, the bones and joints, the mouth and the body's own flora. It is played by
+the three hidden modes of the whole body, `fullBody`, `newborn` and `weakened`. Every card is one of
+today's kinds, by one of today's ways in, heading for organs the whole body has, so **no rule
+changed**: four tables, the deck, where each heads for, its antigen class, and, for four of them, the
+body's own flora.
+
+| Card | Kind | Way in | Heads for | Class |
+|---|---|---|---|---|
+| Vesicular stomatitis | virus | Contact | the mouth, the Skin | ENV |
+| Gongylonemiasis | worm | Gut | the mouth | EUK |
+| Lemierre syndrome | bacterium | Gut | the lungs | EXB |
+| Strep anginosus abscess | bacterium | Gut | the brain, the liver, the lungs | EXB |
+| Brazilian purpuric fever | bacterium | Contact | the Eyes, the Skin, the kidneys | EXB |
+| Microsporidial keratitis | hidden pathogen | Contact | the Eyes | EUK |
+| Thelaziasis | worm | Bite | the Eyes | EUK |
+| Toxocariasis | worm | Gut | the Eyes, the liver, the brain | EUK |
+| Newcastle disease conjunctivitis | virus | Contact | the Eyes | ENV |
+| Dermatophilosis | bacterium | Contact | the Skin | EXB |
+| Erythrasma | bacterium | Contact | the Skin | EXB |
+| Pinta | bacterium | Contact | the Skin | EXB |
+| Rickettsialpox | bacterium | Bite | the Skin | ICB |
+| Black piedra | fungus | Contact | the Skin | EUK |
+| Tinea nigra | fungus | Contact | the Skin | EUK |
+| Entomophthoromycosis | fungus | Wound | the Skin | EUK |
+| Lobomycosis | fungus | Wound | the Skin | EUK |
+| Pityriasis versicolor | fungus | Contact | the Skin | EUK |
+| Mucocutaneous leishmaniasis | parasite | Bite | the Skin, the mouth | EUK |
+| Cowpox | virus | Contact | the Skin | ENV |
+| Pseudocowpox | virus | Contact | the Skin | ENV |
+| Tanapox | virus | Bite | the Skin | ENV |
+| Vaccinia infection | virus | Contact | the Skin | ENV |
+| Gnathostomiasis | worm | Gut | the Skin, the brain, the Eyes | EUK |
+| Mansonellosis | worm | Bite | the Skin | EUK |
+| Sparganosis | worm | Gut | the Skin, the brain, the Eyes | EUK |
+| Cercarial dermatitis | worm | Contact | the Skin | EUK |
+| B. cereus food poisoning | bacterium | Gut | the Gut | EXB |
+| Whipple disease | bacterium | Gut | the Gut, the heart, the brain | ICB |
+| Dientamoebiasis | parasite | Gut | the Gut | EUK |
+| Sarcocystosis | hidden pathogen | Gut | the Gut | EUK |
+| Intestinal capillariasis | worm | Gut | the Gut | EUK |
+| Oesophagostomiasis | worm | Gut | the Gut | EUK |
+| Thorny-headed worm infection | worm | Gut | the Gut | EUK |
+| Trichostrongyliasis | worm | Gut | the Gut | EUK |
+| Mycoplasma hominis infection | bacterium | Contact | the tract | EXB |
+| Ureaplasma infection | bacterium | Contact | the tract, the lungs | EXB |
+| Barmah Forest fever | virus | Bite | the bones and joints, the Skin | ENV |
+| Sindbis fever | virus | Bite | the bones and joints, the Skin | ENV |
+| Onyong-nyong fever | virus | Bite | the bones and joints, the Skin | ENV |
+| Kingella kingae infection | bacterium | Gut | the bones and joints, the heart | EXB |
+
+Four live harmlessly on the body and come from its own flora where that is in play: Lemierre
+syndrome, the Strep anginosus abscess and the Kingella kingae infection from the mouth, Pityriasis
+versicolor from the Skin.
+
+**Why.** Shantanu, 19 December 2026 ([`LOOK_PLAN.md`](LOOK_PLAN.md) §80): *"we should do the 75 now
+then build the new body parts and then the 95"*. Of the about 95 diseases the catalogue left that
+needed a part of the body not yet built, these 41 go to the parts built since. The rest need the
+muscles, the throat and sinuses or the pancreas, which are not built; are umbrellas or other names of
+cards already in the deck; have no proven disease; or need a new kind. Each card's organ, kind and
+way in was checked against what WHO and CDC say of it.
+
+**What it does not change.** No game that is not handed the pack. Milker's nodule is named
+Pseudocowpox, the name of its virus, since the name a card holds cannot carry an apostrophe in the
+original. **The rules version stays 4.3.0.**
+
+**The oracle.** Made twice, in the content and in `tests/equivalence/src/ruled.ts`.
+
+**Decided by:** Shantanu, 19 December 2026. Unruled, and his to overrule: the choice of the 41 and
+each one's kind, way in, organs and class; which four come from the body's own flora.
+**Test:** the Q45 cases. Mutation control `queue-q45-both-engines-deal-the-extra-pack`.

@@ -3513,3 +3513,86 @@ describe('Q42 to Q44 (docs/LOOK_PLAN.md sections 77 to 79): the mouth and teeth,
       ).toEqual(['fullBody', 'newborn', 'weakened']);
   });
 });
+
+describe('Q45 (docs/LOOK_PLAN.md section 80): the cards the parts already built can hold', () => {
+  // Forty-one named diseases that go to the mouth, the eyes, the skin, the gut, the tract or the
+  // bones and joints, made as Q40's were: in the content and as edits to the original. Four of them
+  // live on the body and come from its own flora. Both engines agree byte for byte.
+  const CARDS = PACKS.find((p) => p.id === 'extra')?.brings.diseases ?? [];
+  const ALL_DISEASES = [...port.DECK_MASTER, ...DECK_MORE].filter((c) => !c.novel).map((c) => c.dz);
+  const ORGANS_FULL = [...BODY_TODAY, 'skin', 'gut', 'tract', 'eyes', 'bones', 'mouth'];
+  const FULL = { diseases: ALL_DISEASES, organs: ORGANS_FULL, mechanics: ['ownFlora'] };
+  const fresh = (E: Engine, cfg: Raw, diff = 'normal'): Game =>
+    E.newGame({ difficulty: diff, ...cfg }) as Game;
+  const deckOf = (g: Game): string[] => (g['deck'] as { dz: string }[]).map((c) => c.dz);
+
+  it('Q45: the extra pack is 41 cards, each a card the engine has', () => {
+    expect(CARDS).toHaveLength(41);
+    for (const dz of CARDS)
+      expect(
+        DECK_MORE.map((c) => c.dz),
+        dz,
+      ).toContain(dz);
+  });
+
+  it('Q45: a whole body deals every one of them, in both engines alike', () => {
+    for (const [name, E] of ENGINES) {
+      const deck = deckOf(fresh(E, { pool: FULL }));
+      for (const dz of CARDS) {
+        const what = name === 'the port' ? 'THE PORT' : 'THE ORIGINAL';
+        expect(deck, `${what} DOES NOT DEAL ${dz}`).toContain(dz);
+      }
+    }
+  });
+
+  it('Q45: each arrives when it is written on a whole body, the same in both engines', () => {
+    for (const diff of ['training', 'normal', 'hard'])
+      for (const dz of CARDS) {
+        const [a, b] = ENGINES.map(([name, E]) => {
+          installRng(7);
+          try {
+            const g = fresh(E, { pool: FULL, written: [[dz]] }, diff);
+            E.applyAction(g, { action: 'draw' } as never);
+            expect(
+              (g['invaders'] as { disease: string }[]).map((i) => i.disease),
+              `${name}, ${diff}: ${dz} DID NOT ARRIVE`,
+            ).toContain(dz);
+            return JSON.stringify(normalise(g));
+          } finally {
+            restoreRng();
+          }
+        });
+        expect(a, `${diff}: ${dz}`).toEqual(b);
+      }
+  });
+
+  it('Q45: the four that live on the body come from their home, through no door', () => {
+    for (const [dz, home] of [
+      ['Lemierre syndrome', 'mouth'],
+      ['Strep anginosus abscess', 'mouth'],
+      ['Kingella kingae infection', 'mouth'],
+      ['Pityriasis versicolor', 'skin'],
+    ] as const) {
+      installRng(7);
+      try {
+        const g = fresh(port as unknown as Engine, { pool: FULL, written: [[dz]] });
+        (port as unknown as Engine).applyAction(g, { action: 'draw' } as never);
+        const iv = (g['invaders'] as { disease: string; flora?: string }[]).find(
+          (i) => i.disease === dz,
+        );
+        expect(iv?.flora, `${dz} DID NOT COME FROM THE ${home.toUpperCase()}`).toBe(home);
+      } finally {
+        restoreRng();
+      }
+    }
+  });
+
+  it('Q45: the extra pack is free, and every whole body plays it', () => {
+    expect(PACKS.find((p) => p.id === 'extra')?.access).toBe('free');
+    expect(MODES.filter((m) => m.packs.includes('extra')).map((m) => m.id)).toEqual([
+      'fullBody',
+      'newborn',
+      'weakened',
+    ]);
+  });
+});

@@ -69,8 +69,9 @@ describe('#13 FIXED: the antibody pool no longer depends on the novel flag survi
     // same day), which added the breathing, skin and touch, and haemorrhagic fevers packs; 261 since queues Q37 and Q38 (19 December 2026), which added the
     // sexual and urinary pack and the locked hospital pack; 304 since queues Q40 and Q41 (the same
     // day), which added the rare pack and the locked opportunists pack; 318 since queues Q42 to Q44
-    // (the same day), which added the mouth, ears and lice packs.
-    expect(Object.keys(content.FAMILY)).toHaveLength(318);
+    // (the same day), which added the mouth, ears and lice packs; 359 since queue Q45 (22 December
+    // 2026), which added the 41 cards the parts already built can hold.
+    expect(Object.keys(content.FAMILY)).toHaveLength(359);
   });
 
   it('every OTHER card is unaffected — the deviation is one card wide', () => {

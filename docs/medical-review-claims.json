@@ -1,11 +1,11 @@
 {
-  "generated": "2026-12-19",
+  "generated": "2026-12-22",
   "pack": {
     "packId": "immunity-wars-core",
     "packVersion": "1.6.0",
     "rulesVersion": "4.3.0"
   },
-  "total": 2146,
+  "total": 2397,
   "parts": [
     {
       "key": "diseases",
@@ -11975,6 +11975,1512 @@
           "subject": "Tungiasis",
           "label": "Can infect (game simplification)",
           "text": "In the game, this disease can damage only: Skin."
+        },
+        {
+          "id": "DISEASE/Vesicular stomatitis/Discovered",
+          "subject": "Vesicular stomatitis",
+          "label": "Discovered",
+          "text": "Its virus is a cousin of the rabies virus and mostly infects cattle, horses and pigs; people catch it from sick animals or in the laboratory."
+        },
+        {
+          "id": "DISEASE/Vesicular stomatitis/Causes",
+          "subject": "Vesicular stomatitis",
+          "label": "Causes",
+          "text": "A fever like flu, sometimes with small blisters in the mouth."
+        },
+        {
+          "id": "DISEASE/Vesicular stomatitis/Found",
+          "subject": "Vesicular stomatitis",
+          "label": "Found",
+          "text": "The Americas; in farmers, vets and laboratory workers."
+        },
+        {
+          "id": "DISEASE/Vesicular stomatitis/Prevent",
+          "subject": "Vesicular stomatitis",
+          "label": "Prevent",
+          "text": "Gloves when handling sick animals."
+        },
+        {
+          "id": "DISEASE/Vesicular stomatitis/Treat",
+          "subject": "Vesicular stomatitis",
+          "label": "Treat",
+          "text": "No medicine is needed; it gets better by itself in about a week."
+        },
+        {
+          "id": "DISEASE/Vesicular stomatitis/CanInfect",
+          "subject": "Vesicular stomatitis",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Mouth and teeth, Skin."
+        },
+        {
+          "id": "DISEASE/Gongylonemiasis/Discovered",
+          "subject": "Gongylonemiasis",
+          "label": "Discovered",
+          "text": "Gongylonema pulchrum is a thin worm whose young live in beetles and cockroaches; a person is infected by swallowing one by accident."
+        },
+        {
+          "id": "DISEASE/Gongylonemiasis/Causes",
+          "subject": "Gongylonemiasis",
+          "label": "Causes",
+          "text": "A worm that can be felt moving under the lining of the lips, cheeks or gums."
+        },
+        {
+          "id": "DISEASE/Gongylonemiasis/Found",
+          "subject": "Gongylonemiasis",
+          "label": "Found",
+          "text": "Worldwide, but very rare: only a few dozen people are known to have had it."
+        },
+        {
+          "id": "DISEASE/Gongylonemiasis/Prevent",
+          "subject": "Gongylonemiasis",
+          "label": "Prevent",
+          "text": "Washing vegetables and drinking clean water."
+        },
+        {
+          "id": "DISEASE/Gongylonemiasis/Treat",
+          "subject": "Gongylonemiasis",
+          "label": "Treat",
+          "text": "The worm is pulled out of the mouth."
+        },
+        {
+          "id": "DISEASE/Gongylonemiasis/CanInfect",
+          "subject": "Gongylonemiasis",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Mouth and teeth."
+        },
+        {
+          "id": "DISEASE/Lemierre syndrome/Discovered",
+          "subject": "Lemierre syndrome",
+          "label": "Discovered",
+          "text": "André Lemierre described it in 1936: a sore throat after which a vein in the neck clots, and pieces of the infected clot travel to the lungs."
+        },
+        {
+          "id": "DISEASE/Lemierre syndrome/Causes",
+          "subject": "Lemierre syndrome",
+          "label": "Causes",
+          "text": "A sore throat that seems to get better, then a high fever, a painful swollen neck and pain in the chest."
+        },
+        {
+          "id": "DISEASE/Lemierre syndrome/Found",
+          "subject": "Lemierre syndrome",
+          "label": "Found",
+          "text": "Mostly healthy teenagers and young adults; Fusobacterium necrophorum lives in the throat."
+        },
+        {
+          "id": "DISEASE/Lemierre syndrome/Prevent",
+          "subject": "Lemierre syndrome",
+          "label": "Prevent",
+          "text": "There is no vaccine; a sore throat that gets worse, not better, needs a doctor."
+        },
+        {
+          "id": "DISEASE/Lemierre syndrome/Treat",
+          "subject": "Lemierre syndrome",
+          "label": "Treat",
+          "text": "Antibiotics for weeks, given into a vein."
+        },
+        {
+          "id": "DISEASE/Lemierre syndrome/CanInfect",
+          "subject": "Lemierre syndrome",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Lungs."
+        },
+        {
+          "id": "DISEASE/Strep anginosus abscess/Discovered",
+          "subject": "Strep anginosus abscess",
+          "label": "Discovered",
+          "text": "The Streptococcus anginosus group live harmlessly in the mouth and gut, but more than other streptococci they make abscesses, pockets of pus, once they reach the blood."
+        },
+        {
+          "id": "DISEASE/Strep anginosus abscess/Causes",
+          "subject": "Strep anginosus abscess",
+          "label": "Causes",
+          "text": "A fever with an abscess in the brain, the liver or the chest, wherever the bacteria settle."
+        },
+        {
+          "id": "DISEASE/Strep anginosus abscess/Found",
+          "subject": "Strep anginosus abscess",
+          "label": "Found",
+          "text": "Worldwide; often after dental work, or in people with diabetes."
+        },
+        {
+          "id": "DISEASE/Strep anginosus abscess/Prevent",
+          "subject": "Strep anginosus abscess",
+          "label": "Prevent",
+          "text": "Good care of the teeth and gums."
+        },
+        {
+          "id": "DISEASE/Strep anginosus abscess/Treat",
+          "subject": "Strep anginosus abscess",
+          "label": "Treat",
+          "text": "Antibiotics, and draining the abscess."
+        },
+        {
+          "id": "DISEASE/Strep anginosus abscess/CanInfect",
+          "subject": "Strep anginosus abscess",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Brain, Liver, Lungs."
+        },
+        {
+          "id": "DISEASE/Brazilian purpuric fever/Discovered",
+          "subject": "Brazilian purpuric fever",
+          "label": "Discovered",
+          "text": "It was first seen in 1984 in the town of Promissão in Brazil: children who had had pink eye fell ill with a blood infection a week or two later."
+        },
+        {
+          "id": "DISEASE/Brazilian purpuric fever/Causes",
+          "subject": "Brazilian purpuric fever",
+          "label": "Causes",
+          "text": "Pink eye, then a sudden high fever, purple spots on the skin, and shock."
+        },
+        {
+          "id": "DISEASE/Brazilian purpuric fever/Found",
+          "subject": "Brazilian purpuric fever",
+          "label": "Found",
+          "text": "Brazil, and once in Australia; in young children."
+        },
+        {
+          "id": "DISEASE/Brazilian purpuric fever/Prevent",
+          "subject": "Brazilian purpuric fever",
+          "label": "Prevent",
+          "text": "Treating pink eye with antibiotics, and keeping flies away from children's eyes."
+        },
+        {
+          "id": "DISEASE/Brazilian purpuric fever/Treat",
+          "subject": "Brazilian purpuric fever",
+          "label": "Treat",
+          "text": "Antibiotics, given quickly."
+        },
+        {
+          "id": "DISEASE/Brazilian purpuric fever/Fact",
+          "subject": "Brazilian purpuric fever",
+          "label": "Card fact",
+          "text": "About seven in ten of the children who caught it died."
+        },
+        {
+          "id": "DISEASE/Brazilian purpuric fever/CanInfect",
+          "subject": "Brazilian purpuric fever",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Eyes, Skin, Kidneys."
+        },
+        {
+          "id": "DISEASE/Microsporidial keratitis/Discovered",
+          "subject": "Microsporidial keratitis",
+          "label": "Discovered",
+          "text": "Microsporidia are tiny fungi that can only live inside cells; some kinds infect the clear front of the eye."
+        },
+        {
+          "id": "DISEASE/Microsporidial keratitis/Causes",
+          "subject": "Microsporidial keratitis",
+          "label": "Causes",
+          "text": "A red, gritty, painful eye with blurred sight."
+        },
+        {
+          "id": "DISEASE/Microsporidial keratitis/Found",
+          "subject": "Microsporidial keratitis",
+          "label": "Found",
+          "text": "Worldwide; often after muddy water splashes the eye, and in people who wear contact lenses."
+        },
+        {
+          "id": "DISEASE/Microsporidial keratitis/Prevent",
+          "subject": "Microsporidial keratitis",
+          "label": "Prevent",
+          "text": "Protecting the eyes from muddy water, and keeping contact lenses clean."
+        },
+        {
+          "id": "DISEASE/Microsporidial keratitis/Treat",
+          "subject": "Microsporidial keratitis",
+          "label": "Treat",
+          "text": "Eye drops; sometimes the surface of the eye is gently scraped."
+        },
+        {
+          "id": "DISEASE/Microsporidial keratitis/CanInfect",
+          "subject": "Microsporidial keratitis",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Eyes."
+        },
+        {
+          "id": "DISEASE/Thelaziasis/Discovered",
+          "subject": "Thelaziasis",
+          "label": "Discovered",
+          "text": "Thelazia callipaeda is left on the eye by fruit flies that feed on tears; it mostly infects dogs, cats and foxes."
+        },
+        {
+          "id": "DISEASE/Thelaziasis/Causes",
+          "subject": "Thelaziasis",
+          "label": "Causes",
+          "text": "A watery, itchy eye that feels as if something is in it, because a thin worm is moving across it."
+        },
+        {
+          "id": "DISEASE/Thelaziasis/Found",
+          "subject": "Thelaziasis",
+          "label": "Found",
+          "text": "Asia and Europe; most often in children and older people in the countryside."
+        },
+        {
+          "id": "DISEASE/Thelaziasis/Prevent",
+          "subject": "Thelaziasis",
+          "label": "Prevent",
+          "text": "Keeping flies away from the eyes, and treating pet dogs."
+        },
+        {
+          "id": "DISEASE/Thelaziasis/Treat",
+          "subject": "Thelaziasis",
+          "label": "Treat",
+          "text": "The worms are lifted off the eye with tweezers."
+        },
+        {
+          "id": "DISEASE/Thelaziasis/CanInfect",
+          "subject": "Thelaziasis",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Eyes."
+        },
+        {
+          "id": "DISEASE/Toxocariasis/Discovered",
+          "subject": "Toxocariasis",
+          "label": "Discovered",
+          "text": "Toxocara canis and Toxocara cati are roundworms of dogs and cats; their eggs are passed in the animals' droppings and become infective in soil after a few weeks."
+        },
+        {
+          "id": "DISEASE/Toxocariasis/Causes",
+          "subject": "Toxocariasis",
+          "label": "Causes",
+          "text": "Often nothing; larvae wandering through the body can cause fever and a swollen liver, and one in an eye can damage sight."
+        },
+        {
+          "id": "DISEASE/Toxocariasis/Found",
+          "subject": "Toxocariasis",
+          "label": "Found",
+          "text": "Worldwide, mostly in young children who play in soil or sandpits."
+        },
+        {
+          "id": "DISEASE/Toxocariasis/Prevent",
+          "subject": "Toxocariasis",
+          "label": "Prevent",
+          "text": "Deworming pets, washing hands after playing outside, and covering sandpits."
+        },
+        {
+          "id": "DISEASE/Toxocariasis/Treat",
+          "subject": "Toxocariasis",
+          "label": "Treat",
+          "text": "The medicine albendazole; disease of the eye may need steroid drops or surgery."
+        },
+        {
+          "id": "DISEASE/Toxocariasis/CanInfect",
+          "subject": "Toxocariasis",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Eyes, Liver, Brain."
+        },
+        {
+          "id": "DISEASE/Newcastle disease conjunctivitis/Discovered",
+          "subject": "Newcastle disease conjunctivitis",
+          "label": "Discovered",
+          "text": "Newcastle disease virus kills poultry; poultry workers and the people who vaccinate birds sometimes get it in their eyes."
+        },
+        {
+          "id": "DISEASE/Newcastle disease conjunctivitis/Causes",
+          "subject": "Newcastle disease conjunctivitis",
+          "label": "Causes",
+          "text": "A red, sore, watery eye that clears in a few days."
+        },
+        {
+          "id": "DISEASE/Newcastle disease conjunctivitis/Found",
+          "subject": "Newcastle disease conjunctivitis",
+          "label": "Found",
+          "text": "Worldwide; in poultry workers."
+        },
+        {
+          "id": "DISEASE/Newcastle disease conjunctivitis/Prevent",
+          "subject": "Newcastle disease conjunctivitis",
+          "label": "Prevent",
+          "text": "Goggles when handling sick birds or the live vaccine."
+        },
+        {
+          "id": "DISEASE/Newcastle disease conjunctivitis/Treat",
+          "subject": "Newcastle disease conjunctivitis",
+          "label": "Treat",
+          "text": "None is needed."
+        },
+        {
+          "id": "DISEASE/Newcastle disease conjunctivitis/CanInfect",
+          "subject": "Newcastle disease conjunctivitis",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Eyes."
+        },
+        {
+          "id": "DISEASE/Dermatophilosis/Discovered",
+          "subject": "Dermatophilosis",
+          "label": "Discovered",
+          "text": "Dermatophilus congolensis mostly infects cattle, sheep and horses in wet weather; people catch it by handling them."
+        },
+        {
+          "id": "DISEASE/Dermatophilosis/Causes",
+          "subject": "Dermatophilosis",
+          "label": "Causes",
+          "text": "Small pus-filled spots on the hands and arms that crust over."
+        },
+        {
+          "id": "DISEASE/Dermatophilosis/Found",
+          "subject": "Dermatophilosis",
+          "label": "Found",
+          "text": "Wherever animals are farmed, more in the tropics."
+        },
+        {
+          "id": "DISEASE/Dermatophilosis/Prevent",
+          "subject": "Dermatophilosis",
+          "label": "Prevent",
+          "text": "Gloves when handling animals with crusty skin."
+        },
+        {
+          "id": "DISEASE/Dermatophilosis/Treat",
+          "subject": "Dermatophilosis",
+          "label": "Treat",
+          "text": "It usually heals by itself; antibiotics speed it up."
+        },
+        {
+          "id": "DISEASE/Dermatophilosis/CanInfect",
+          "subject": "Dermatophilosis",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Skin."
+        },
+        {
+          "id": "DISEASE/Erythrasma/Discovered",
+          "subject": "Erythrasma",
+          "label": "Discovered",
+          "text": "Its bacterium, Corynebacterium minutissimum, makes a substance that glows coral red under ultraviolet light, which is how doctors tell erythrasma from a fungus."
+        },
+        {
+          "id": "DISEASE/Erythrasma/Causes",
+          "subject": "Erythrasma",
+          "label": "Causes",
+          "text": "Pink or brown, scaly patches in the armpits, the groin or between the toes."
+        },
+        {
+          "id": "DISEASE/Erythrasma/Found",
+          "subject": "Erythrasma",
+          "label": "Found",
+          "text": "Worldwide, more in hot, humid places and in people with diabetes."
+        },
+        {
+          "id": "DISEASE/Erythrasma/Prevent",
+          "subject": "Erythrasma",
+          "label": "Prevent",
+          "text": "Keeping folds of skin clean and dry."
+        },
+        {
+          "id": "DISEASE/Erythrasma/Treat",
+          "subject": "Erythrasma",
+          "label": "Treat",
+          "text": "An antibiotic cream, or the antibiotic erythromycin by mouth."
+        },
+        {
+          "id": "DISEASE/Erythrasma/CanInfect",
+          "subject": "Erythrasma",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Skin."
+        },
+        {
+          "id": "DISEASE/Pinta/Discovered",
+          "subject": "Pinta",
+          "label": "Discovered",
+          "text": "It is caused by Treponema carateum, a close cousin of the bacterium of syphilis, and it is the only one of them that harms only the skin."
+        },
+        {
+          "id": "DISEASE/Pinta/Causes",
+          "subject": "Pinta",
+          "label": "Causes",
+          "text": "Scaly patches that change colour over years, from red or blue to white."
+        },
+        {
+          "id": "DISEASE/Pinta/Found",
+          "subject": "Pinta",
+          "label": "Found",
+          "text": "Remote parts of Central and South America; it is now very rare."
+        },
+        {
+          "id": "DISEASE/Pinta/Prevent",
+          "subject": "Pinta",
+          "label": "Prevent",
+          "text": "Finding and treating everyone who has it."
+        },
+        {
+          "id": "DISEASE/Pinta/Treat",
+          "subject": "Pinta",
+          "label": "Treat",
+          "text": "One injection of penicillin."
+        },
+        {
+          "id": "DISEASE/Pinta/CanInfect",
+          "subject": "Pinta",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Skin."
+        },
+        {
+          "id": "DISEASE/Rickettsialpox/Discovered",
+          "subject": "Rickettsialpox",
+          "label": "Discovered",
+          "text": "It was found in 1946 in a block of flats in New York City, carried by mites that live on house mice."
+        },
+        {
+          "id": "DISEASE/Rickettsialpox/Causes",
+          "subject": "Rickettsialpox",
+          "label": "Causes",
+          "text": "A dark scab where the mite bit, then a fever and a rash of small blisters."
+        },
+        {
+          "id": "DISEASE/Rickettsialpox/Found",
+          "subject": "Rickettsialpox",
+          "label": "Found",
+          "text": "Cities in the United States, Ukraine, Korea and elsewhere, wherever house mice live near people."
+        },
+        {
+          "id": "DISEASE/Rickettsialpox/Prevent",
+          "subject": "Rickettsialpox",
+          "label": "Prevent",
+          "text": "Keeping mice out of homes."
+        },
+        {
+          "id": "DISEASE/Rickettsialpox/Treat",
+          "subject": "Rickettsialpox",
+          "label": "Treat",
+          "text": "The antibiotic doxycycline."
+        },
+        {
+          "id": "DISEASE/Rickettsialpox/CanInfect",
+          "subject": "Rickettsialpox",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Skin."
+        },
+        {
+          "id": "DISEASE/Black piedra/Discovered",
+          "subject": "Black piedra",
+          "label": "Discovered",
+          "text": "Its fungus, Piedraia hortae, grows hard, dark lumps on the hairs; piedra is the Spanish word for stone."
+        },
+        {
+          "id": "DISEASE/Black piedra/Causes",
+          "subject": "Black piedra",
+          "label": "Causes",
+          "text": "Gritty black lumps along the hairs of the scalp."
+        },
+        {
+          "id": "DISEASE/Black piedra/Found",
+          "subject": "Black piedra",
+          "label": "Found",
+          "text": "Hot, wet parts of South America, Africa and Asia."
+        },
+        {
+          "id": "DISEASE/Black piedra/Prevent",
+          "subject": "Black piedra",
+          "label": "Prevent",
+          "text": "Keeping hair clean and dry."
+        },
+        {
+          "id": "DISEASE/Black piedra/Treat",
+          "subject": "Black piedra",
+          "label": "Treat",
+          "text": "Cutting the hair, and an antifungal shampoo."
+        },
+        {
+          "id": "DISEASE/Black piedra/CanInfect",
+          "subject": "Black piedra",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Skin."
+        },
+        {
+          "id": "DISEASE/Tinea nigra/Discovered",
+          "subject": "Tinea nigra",
+          "label": "Discovered",
+          "text": "Its fungus, Hortaea werneckii, lives in salty places such as beaches and seawater, and stains the skin it grows on."
+        },
+        {
+          "id": "DISEASE/Tinea nigra/Causes",
+          "subject": "Tinea nigra",
+          "label": "Causes",
+          "text": "A painless, flat brown or black patch on a palm or sole, often mistaken for a mole."
+        },
+        {
+          "id": "DISEASE/Tinea nigra/Found",
+          "subject": "Tinea nigra",
+          "label": "Found",
+          "text": "Hot places by the sea."
+        },
+        {
+          "id": "DISEASE/Tinea nigra/Prevent",
+          "subject": "Tinea nigra",
+          "label": "Prevent",
+          "text": "Wearing shoes on beaches."
+        },
+        {
+          "id": "DISEASE/Tinea nigra/Treat",
+          "subject": "Tinea nigra",
+          "label": "Treat",
+          "text": "An antifungal cream."
+        },
+        {
+          "id": "DISEASE/Tinea nigra/CanInfect",
+          "subject": "Tinea nigra",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Skin."
+        },
+        {
+          "id": "DISEASE/Entomophthoromycosis/Discovered",
+          "subject": "Entomophthoromycosis",
+          "label": "Discovered",
+          "text": "Its fungi, Basidiobolus and Conidiobolus, live in soil, rotting plants and insects; they get in through small cuts, or are breathed into the nose."
+        },
+        {
+          "id": "DISEASE/Entomophthoromycosis/Causes",
+          "subject": "Entomophthoromycosis",
+          "label": "Causes",
+          "text": "A firm, painless swelling under the skin of a limb, or of the nose and face, that grows over months."
+        },
+        {
+          "id": "DISEASE/Entomophthoromycosis/Found",
+          "subject": "Entomophthoromycosis",
+          "label": "Found",
+          "text": "Tropical Africa, Asia and South America."
+        },
+        {
+          "id": "DISEASE/Entomophthoromycosis/Prevent",
+          "subject": "Entomophthoromycosis",
+          "label": "Prevent",
+          "text": "Protecting cuts."
+        },
+        {
+          "id": "DISEASE/Entomophthoromycosis/Treat",
+          "subject": "Entomophthoromycosis",
+          "label": "Treat",
+          "text": "Antifungal medicines such as itraconazole, or potassium iodide."
+        },
+        {
+          "id": "DISEASE/Entomophthoromycosis/CanInfect",
+          "subject": "Entomophthoromycosis",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Skin."
+        },
+        {
+          "id": "DISEASE/Lobomycosis/Discovered",
+          "subject": "Lobomycosis",
+          "label": "Discovered",
+          "text": "Its fungus, Lacazia loboi, has never been grown in a laboratory; it also infects dolphins."
+        },
+        {
+          "id": "DISEASE/Lobomycosis/Causes",
+          "subject": "Lobomycosis",
+          "label": "Causes",
+          "text": "Smooth, hard lumps like scars on the ears, arms or legs, growing over years."
+        },
+        {
+          "id": "DISEASE/Lobomycosis/Found",
+          "subject": "Lobomycosis",
+          "label": "Found",
+          "text": "The Amazon basin."
+        },
+        {
+          "id": "DISEASE/Lobomycosis/Prevent",
+          "subject": "Lobomycosis",
+          "label": "Prevent",
+          "text": "Protecting cuts in the forest."
+        },
+        {
+          "id": "DISEASE/Lobomycosis/Treat",
+          "subject": "Lobomycosis",
+          "label": "Treat",
+          "text": "Cutting the lumps out."
+        },
+        {
+          "id": "DISEASE/Lobomycosis/CanInfect",
+          "subject": "Lobomycosis",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Skin."
+        },
+        {
+          "id": "DISEASE/Pityriasis versicolor/Discovered",
+          "subject": "Pityriasis versicolor",
+          "label": "Discovered",
+          "text": "It is caused by Malassezia, a yeast that lives on almost everyone's skin and only now and then grows too much."
+        },
+        {
+          "id": "DISEASE/Pityriasis versicolor/Causes",
+          "subject": "Pityriasis versicolor",
+          "label": "Causes",
+          "text": "Patches of skin, often on the chest and back, that are paler or darker than the skin round them and a little scaly."
+        },
+        {
+          "id": "DISEASE/Pityriasis versicolor/Found",
+          "subject": "Pityriasis versicolor",
+          "label": "Found",
+          "text": "Worldwide, most in hot, humid places and in teenagers and young adults."
+        },
+        {
+          "id": "DISEASE/Pityriasis versicolor/Prevent",
+          "subject": "Pityriasis versicolor",
+          "label": "Prevent",
+          "text": "Keeping skin cool and dry."
+        },
+        {
+          "id": "DISEASE/Pityriasis versicolor/Treat",
+          "subject": "Pityriasis versicolor",
+          "label": "Treat",
+          "text": "An antifungal shampoo or cream."
+        },
+        {
+          "id": "DISEASE/Pityriasis versicolor/CanInfect",
+          "subject": "Pityriasis versicolor",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Skin."
+        },
+        {
+          "id": "DISEASE/Mucocutaneous leishmaniasis/Discovered",
+          "subject": "Mucocutaneous leishmaniasis",
+          "label": "Discovered",
+          "text": "Years after a skin sore of Leishmania braziliensis has healed, the parasite can come back in the nose and mouth."
+        },
+        {
+          "id": "DISEASE/Mucocutaneous leishmaniasis/Causes",
+          "subject": "Mucocutaneous leishmaniasis",
+          "label": "Causes",
+          "text": "Sores inside the nose and mouth that slowly destroy the soft tissue."
+        },
+        {
+          "id": "DISEASE/Mucocutaneous leishmaniasis/Found",
+          "subject": "Mucocutaneous leishmaniasis",
+          "label": "Found",
+          "text": "Central and South America; spread by sandflies."
+        },
+        {
+          "id": "DISEASE/Mucocutaneous leishmaniasis/Prevent",
+          "subject": "Mucocutaneous leishmaniasis",
+          "label": "Prevent",
+          "text": "Avoiding sandfly bites, and treating skin sores fully."
+        },
+        {
+          "id": "DISEASE/Mucocutaneous leishmaniasis/Treat",
+          "subject": "Mucocutaneous leishmaniasis",
+          "label": "Treat",
+          "text": "Medicines such as amphotericin B or miltefosine."
+        },
+        {
+          "id": "DISEASE/Mucocutaneous leishmaniasis/CanInfect",
+          "subject": "Mucocutaneous leishmaniasis",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Skin, Mouth and teeth."
+        },
+        {
+          "id": "DISEASE/Cowpox/Discovered",
+          "subject": "Cowpox",
+          "label": "Discovered",
+          "text": "In 1796 Edward Jenner used cowpox from a milkmaid's hand to protect a boy against smallpox."
+        },
+        {
+          "id": "DISEASE/Cowpox/Causes",
+          "subject": "Cowpox",
+          "label": "Causes",
+          "text": "A painful sore on the hand that turns black and heals slowly."
+        },
+        {
+          "id": "DISEASE/Cowpox/Found",
+          "subject": "Cowpox",
+          "label": "Found",
+          "text": "Europe and western Asia; today it is caught from cats and rodents more than from cows."
+        },
+        {
+          "id": "DISEASE/Cowpox/Prevent",
+          "subject": "Cowpox",
+          "label": "Prevent",
+          "text": "Washing hands after handling animals."
+        },
+        {
+          "id": "DISEASE/Cowpox/Treat",
+          "subject": "Cowpox",
+          "label": "Treat",
+          "text": "None is needed; it heals by itself in weeks."
+        },
+        {
+          "id": "DISEASE/Cowpox/Fact",
+          "subject": "Cowpox",
+          "label": "Card fact",
+          "text": "The word vaccine comes from vacca, Latin for cow, because the first vaccine was cowpox."
+        },
+        {
+          "id": "DISEASE/Cowpox/CanInfect",
+          "subject": "Cowpox",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Skin."
+        },
+        {
+          "id": "DISEASE/Pseudocowpox/Discovered",
+          "subject": "Pseudocowpox",
+          "label": "Discovered",
+          "text": "Pseudocowpox virus lives on cows' udders and gives people the lumps called milker's nodules; it is a cousin of the virus of orf."
+        },
+        {
+          "id": "DISEASE/Pseudocowpox/Causes",
+          "subject": "Pseudocowpox",
+          "label": "Causes",
+          "text": "One or a few firm, red-purple lumps on the fingers that heal by themselves."
+        },
+        {
+          "id": "DISEASE/Pseudocowpox/Found",
+          "subject": "Pseudocowpox",
+          "label": "Found",
+          "text": "Worldwide, in people who milk cows."
+        },
+        {
+          "id": "DISEASE/Pseudocowpox/Prevent",
+          "subject": "Pseudocowpox",
+          "label": "Prevent",
+          "text": "Gloves when milking."
+        },
+        {
+          "id": "DISEASE/Pseudocowpox/Treat",
+          "subject": "Pseudocowpox",
+          "label": "Treat",
+          "text": "None is needed."
+        },
+        {
+          "id": "DISEASE/Pseudocowpox/CanInfect",
+          "subject": "Pseudocowpox",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Skin."
+        },
+        {
+          "id": "DISEASE/Tanapox/Discovered",
+          "subject": "Tanapox",
+          "label": "Discovered",
+          "text": "It was first seen in 1957 along the Tana River in Kenya; its virus lives in monkeys and is probably carried by biting insects."
+        },
+        {
+          "id": "DISEASE/Tanapox/Causes",
+          "subject": "Tanapox",
+          "label": "Causes",
+          "text": "A fever, then one or two large, firm lumps on the skin that heal over weeks."
+        },
+        {
+          "id": "DISEASE/Tanapox/Found",
+          "subject": "Tanapox",
+          "label": "Found",
+          "text": "Central and East Africa."
+        },
+        {
+          "id": "DISEASE/Tanapox/Prevent",
+          "subject": "Tanapox",
+          "label": "Prevent",
+          "text": "Avoiding insect bites."
+        },
+        {
+          "id": "DISEASE/Tanapox/Treat",
+          "subject": "Tanapox",
+          "label": "Treat",
+          "text": "None is needed."
+        },
+        {
+          "id": "DISEASE/Tanapox/CanInfect",
+          "subject": "Tanapox",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Skin."
+        },
+        {
+          "id": "DISEASE/Vaccinia infection/Discovered",
+          "subject": "Vaccinia infection",
+          "label": "Discovered",
+          "text": "Vaccinia virus is the virus of the smallpox vaccine; nobody is sure where it came from, but it is not cowpox."
+        },
+        {
+          "id": "DISEASE/Vaccinia infection/Causes",
+          "subject": "Vaccinia infection",
+          "label": "Causes",
+          "text": "A sore where the virus got in, with fever and swollen glands."
+        },
+        {
+          "id": "DISEASE/Vaccinia infection/Found",
+          "subject": "Vaccinia infection",
+          "label": "Found",
+          "text": "People given the smallpox vaccine and those close to them; and dairy farmers in Brazil and India, who catch it from cows and buffaloes."
+        },
+        {
+          "id": "DISEASE/Vaccinia infection/Prevent",
+          "subject": "Vaccinia infection",
+          "label": "Prevent",
+          "text": "Covering the place where the vaccine was given."
+        },
+        {
+          "id": "DISEASE/Vaccinia infection/Treat",
+          "subject": "Vaccinia infection",
+          "label": "Treat",
+          "text": "It heals by itself; rarely an antiviral medicine is needed."
+        },
+        {
+          "id": "DISEASE/Vaccinia infection/CanInfect",
+          "subject": "Vaccinia infection",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Skin."
+        },
+        {
+          "id": "DISEASE/Gnathostomiasis/Discovered",
+          "subject": "Gnathostomiasis",
+          "label": "Discovered",
+          "text": "Its larvae come from raw or undercooked freshwater fish, frogs, snakes and poultry, and wander under the skin for years."
+        },
+        {
+          "id": "DISEASE/Gnathostomiasis/Causes",
+          "subject": "Gnathostomiasis",
+          "label": "Causes",
+          "text": "Itchy, painful swellings that move from place to place under the skin; rarely the worm reaches the brain or an eye."
+        },
+        {
+          "id": "DISEASE/Gnathostomiasis/Found",
+          "subject": "Gnathostomiasis",
+          "label": "Found",
+          "text": "South-East Asia, especially Thailand, and Latin America."
+        },
+        {
+          "id": "DISEASE/Gnathostomiasis/Prevent",
+          "subject": "Gnathostomiasis",
+          "label": "Prevent",
+          "text": "Cooking fish thoroughly."
+        },
+        {
+          "id": "DISEASE/Gnathostomiasis/Treat",
+          "subject": "Gnathostomiasis",
+          "label": "Treat",
+          "text": "The medicines albendazole or ivermectin."
+        },
+        {
+          "id": "DISEASE/Gnathostomiasis/CanInfect",
+          "subject": "Gnathostomiasis",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Skin, Brain, Eyes."
+        },
+        {
+          "id": "DISEASE/Mansonellosis/Discovered",
+          "subject": "Mansonellosis",
+          "label": "Discovered",
+          "text": "Mansonella worms are spread by tiny biting midges and blackflies; millions of people carry them."
+        },
+        {
+          "id": "DISEASE/Mansonellosis/Causes",
+          "subject": "Mansonellosis",
+          "label": "Causes",
+          "text": "Often nothing; sometimes itching, rashes, swellings and pain in the joints."
+        },
+        {
+          "id": "DISEASE/Mansonellosis/Found",
+          "subject": "Mansonellosis",
+          "label": "Found",
+          "text": "Africa, the Caribbean, and Central and South America."
+        },
+        {
+          "id": "DISEASE/Mansonellosis/Prevent",
+          "subject": "Mansonellosis",
+          "label": "Prevent",
+          "text": "Avoiding midge bites."
+        },
+        {
+          "id": "DISEASE/Mansonellosis/Treat",
+          "subject": "Mansonellosis",
+          "label": "Treat",
+          "text": "The antibiotic doxycycline, which kills bacteria the worms need to live."
+        },
+        {
+          "id": "DISEASE/Mansonellosis/CanInfect",
+          "subject": "Mansonellosis",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Skin."
+        },
+        {
+          "id": "DISEASE/Sparganosis/Discovered",
+          "subject": "Sparganosis",
+          "label": "Discovered",
+          "text": "Its larvae, of the tapeworm Spirometra, come from water with tiny infected crustaceans in it, from raw frog or snake, or from raw frog flesh put on a wound or an eye as a remedy."
+        },
+        {
+          "id": "DISEASE/Sparganosis/Causes",
+          "subject": "Sparganosis",
+          "label": "Causes",
+          "text": "A lump under the skin that slowly moves; rarely one in the brain or an eye."
+        },
+        {
+          "id": "DISEASE/Sparganosis/Found",
+          "subject": "Sparganosis",
+          "label": "Found",
+          "text": "Mostly East and South-East Asia."
+        },
+        {
+          "id": "DISEASE/Sparganosis/Prevent",
+          "subject": "Sparganosis",
+          "label": "Prevent",
+          "text": "Boiling drinking water, cooking meat, and never putting raw flesh on a wound."
+        },
+        {
+          "id": "DISEASE/Sparganosis/Treat",
+          "subject": "Sparganosis",
+          "label": "Treat",
+          "text": "Surgery to take the worm out."
+        },
+        {
+          "id": "DISEASE/Sparganosis/CanInfect",
+          "subject": "Sparganosis",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Skin, Brain, Eyes."
+        },
+        {
+          "id": "DISEASE/Cercarial dermatitis/Discovered",
+          "subject": "Cercarial dermatitis",
+          "label": "Discovered",
+          "text": "It is also called swimmer's itch: the larvae of flukes of birds and snails burrow into a person's skin by mistake, and die there."
+        },
+        {
+          "id": "DISEASE/Cercarial dermatitis/Causes",
+          "subject": "Cercarial dermatitis",
+          "label": "Causes",
+          "text": "An itchy rash of small red spots within hours of swimming in a lake."
+        },
+        {
+          "id": "DISEASE/Cercarial dermatitis/Found",
+          "subject": "Cercarial dermatitis",
+          "label": "Found",
+          "text": "Lakes and shallow seas worldwide."
+        },
+        {
+          "id": "DISEASE/Cercarial dermatitis/Prevent",
+          "subject": "Cercarial dermatitis",
+          "label": "Prevent",
+          "text": "Rubbing dry with a towel straight after swimming."
+        },
+        {
+          "id": "DISEASE/Cercarial dermatitis/Treat",
+          "subject": "Cercarial dermatitis",
+          "label": "Treat",
+          "text": "A cream for the itch; it goes away by itself."
+        },
+        {
+          "id": "DISEASE/Cercarial dermatitis/CanInfect",
+          "subject": "Cercarial dermatitis",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Skin."
+        },
+        {
+          "id": "DISEASE/B. cereus food poisoning/Discovered",
+          "subject": "B. cereus food poisoning",
+          "label": "Discovered",
+          "text": "Bacillus cereus lives in soil and on rice; its spores survive cooking, and if cooked rice is left warm the bacteria grow and make a toxin that heating again does not destroy."
+        },
+        {
+          "id": "DISEASE/B. cereus food poisoning/Causes",
+          "subject": "B. cereus food poisoning",
+          "label": "Causes",
+          "text": "Vomiting within a few hours of eating, or diarrhoea within a day."
+        },
+        {
+          "id": "DISEASE/B. cereus food poisoning/Found",
+          "subject": "B. cereus food poisoning",
+          "label": "Found",
+          "text": "Worldwide."
+        },
+        {
+          "id": "DISEASE/B. cereus food poisoning/Prevent",
+          "subject": "B. cereus food poisoning",
+          "label": "Prevent",
+          "text": "Eating rice soon after it is cooked, or cooling it quickly and keeping it cold."
+        },
+        {
+          "id": "DISEASE/B. cereus food poisoning/Treat",
+          "subject": "B. cereus food poisoning",
+          "label": "Treat",
+          "text": "Drinking plenty; it passes within a day."
+        },
+        {
+          "id": "DISEASE/B. cereus food poisoning/Fact",
+          "subject": "B. cereus food poisoning",
+          "label": "Card fact",
+          "text": "It is sometimes called fried rice syndrome."
+        },
+        {
+          "id": "DISEASE/B. cereus food poisoning/CanInfect",
+          "subject": "B. cereus food poisoning",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Gut."
+        },
+        {
+          "id": "DISEASE/Whipple disease/Discovered",
+          "subject": "Whipple disease",
+          "label": "Discovered",
+          "text": "George Whipple described it in 1907; its bacterium, Tropheryma whipplei, was first grown in a laboratory only in 2000."
+        },
+        {
+          "id": "DISEASE/Whipple disease/Causes",
+          "subject": "Whipple disease",
+          "label": "Causes",
+          "text": "Pain in the joints for years, then diarrhoea and weight loss, and sometimes trouble with memory and sight."
+        },
+        {
+          "id": "DISEASE/Whipple disease/Found",
+          "subject": "Whipple disease",
+          "label": "Found",
+          "text": "Worldwide, but rare; mostly in middle-aged men."
+        },
+        {
+          "id": "DISEASE/Whipple disease/Prevent",
+          "subject": "Whipple disease",
+          "label": "Prevent",
+          "text": "No way to prevent it is known."
+        },
+        {
+          "id": "DISEASE/Whipple disease/Treat",
+          "subject": "Whipple disease",
+          "label": "Treat",
+          "text": "Antibiotics for a year or more."
+        },
+        {
+          "id": "DISEASE/Whipple disease/Fact",
+          "subject": "Whipple disease",
+          "label": "Card fact",
+          "text": "Whipple later won a Nobel Prize, for a treatment for anaemia."
+        },
+        {
+          "id": "DISEASE/Whipple disease/CanInfect",
+          "subject": "Whipple disease",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Gut, Heart, Brain."
+        },
+        {
+          "id": "DISEASE/Dientamoebiasis/Discovered",
+          "subject": "Dientamoebiasis",
+          "label": "Discovered",
+          "text": "Dientamoeba fragilis was named an amoeba in 1918, but it is really a cousin of Trichomonas that has lost the whips it would swim with."
+        },
+        {
+          "id": "DISEASE/Dientamoebiasis/Causes",
+          "subject": "Dientamoebiasis",
+          "label": "Causes",
+          "text": "Stomach ache and diarrhoea that come and go."
+        },
+        {
+          "id": "DISEASE/Dientamoebiasis/Found",
+          "subject": "Dientamoebiasis",
+          "label": "Found",
+          "text": "Worldwide, often in children."
+        },
+        {
+          "id": "DISEASE/Dientamoebiasis/Prevent",
+          "subject": "Dientamoebiasis",
+          "label": "Prevent",
+          "text": "Washing hands."
+        },
+        {
+          "id": "DISEASE/Dientamoebiasis/Treat",
+          "subject": "Dientamoebiasis",
+          "label": "Treat",
+          "text": "Medicines such as metronidazole."
+        },
+        {
+          "id": "DISEASE/Dientamoebiasis/CanInfect",
+          "subject": "Dientamoebiasis",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Gut."
+        },
+        {
+          "id": "DISEASE/Sarcocystosis/Discovered",
+          "subject": "Sarcocystosis",
+          "label": "Discovered",
+          "text": "Sarcocystis hominis and Sarcocystis suihominis come from raw beef and pork; they live their lives between people and cattle or pigs."
+        },
+        {
+          "id": "DISEASE/Sarcocystosis/Causes",
+          "subject": "Sarcocystosis",
+          "label": "Causes",
+          "text": "Nausea, stomach ache and diarrhoea a few hours after eating raw meat."
+        },
+        {
+          "id": "DISEASE/Sarcocystosis/Found",
+          "subject": "Sarcocystosis",
+          "label": "Found",
+          "text": "Worldwide, wherever raw meat is eaten."
+        },
+        {
+          "id": "DISEASE/Sarcocystosis/Prevent",
+          "subject": "Sarcocystosis",
+          "label": "Prevent",
+          "text": "Cooking or freezing meat."
+        },
+        {
+          "id": "DISEASE/Sarcocystosis/Treat",
+          "subject": "Sarcocystosis",
+          "label": "Treat",
+          "text": "None is needed."
+        },
+        {
+          "id": "DISEASE/Sarcocystosis/CanInfect",
+          "subject": "Sarcocystosis",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Gut."
+        },
+        {
+          "id": "DISEASE/Intestinal capillariasis/Discovered",
+          "subject": "Intestinal capillariasis",
+          "label": "Discovered",
+          "text": "Capillaria philippinensis was found in the Philippines in the 1960s; it comes from raw fish, and it can multiply inside the gut, so a few worms become thousands."
+        },
+        {
+          "id": "DISEASE/Intestinal capillariasis/Causes",
+          "subject": "Intestinal capillariasis",
+          "label": "Causes",
+          "text": "Long-lasting watery diarrhoea and weight loss that, untreated, can kill."
+        },
+        {
+          "id": "DISEASE/Intestinal capillariasis/Found",
+          "subject": "Intestinal capillariasis",
+          "label": "Found",
+          "text": "The Philippines, Thailand and Egypt."
+        },
+        {
+          "id": "DISEASE/Intestinal capillariasis/Prevent",
+          "subject": "Intestinal capillariasis",
+          "label": "Prevent",
+          "text": "Cooking fish."
+        },
+        {
+          "id": "DISEASE/Intestinal capillariasis/Treat",
+          "subject": "Intestinal capillariasis",
+          "label": "Treat",
+          "text": "The medicine albendazole."
+        },
+        {
+          "id": "DISEASE/Intestinal capillariasis/CanInfect",
+          "subject": "Intestinal capillariasis",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Gut."
+        },
+        {
+          "id": "DISEASE/Oesophagostomiasis/Discovered",
+          "subject": "Oesophagostomiasis",
+          "label": "Discovered",
+          "text": "Oesophagostomum is mostly a worm of monkeys, but in parts of northern Togo and Ghana it was once common in people."
+        },
+        {
+          "id": "DISEASE/Oesophagostomiasis/Causes",
+          "subject": "Oesophagostomiasis",
+          "label": "Causes",
+          "text": "Lumps in the wall of the gut, and stomach pain."
+        },
+        {
+          "id": "DISEASE/Oesophagostomiasis/Found",
+          "subject": "Oesophagostomiasis",
+          "label": "Found",
+          "text": "Northern Togo and Ghana."
+        },
+        {
+          "id": "DISEASE/Oesophagostomiasis/Prevent",
+          "subject": "Oesophagostomiasis",
+          "label": "Prevent",
+          "text": "Clean water and toilets."
+        },
+        {
+          "id": "DISEASE/Oesophagostomiasis/Treat",
+          "subject": "Oesophagostomiasis",
+          "label": "Treat",
+          "text": "The medicine albendazole, and sometimes surgery."
+        },
+        {
+          "id": "DISEASE/Oesophagostomiasis/CanInfect",
+          "subject": "Oesophagostomiasis",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Gut."
+        },
+        {
+          "id": "DISEASE/Thorny-headed worm infection/Discovered",
+          "subject": "Thorny-headed worm infection",
+          "label": "Discovered",
+          "text": "Thorny-headed worms hook onto the gut wall with a spiny snout; people catch them by eating raw beetles, or by swallowing one by accident."
+        },
+        {
+          "id": "DISEASE/Thorny-headed worm infection/Causes",
+          "subject": "Thorny-headed worm infection",
+          "label": "Causes",
+          "text": "Stomach pain."
+        },
+        {
+          "id": "DISEASE/Thorny-headed worm infection/Found",
+          "subject": "Thorny-headed worm infection",
+          "label": "Found",
+          "text": "Rare; Thailand, China and elsewhere."
+        },
+        {
+          "id": "DISEASE/Thorny-headed worm infection/Prevent",
+          "subject": "Thorny-headed worm infection",
+          "label": "Prevent",
+          "text": "Not eating raw insects."
+        },
+        {
+          "id": "DISEASE/Thorny-headed worm infection/Treat",
+          "subject": "Thorny-headed worm infection",
+          "label": "Treat",
+          "text": "Medicines for worms, or surgery."
+        },
+        {
+          "id": "DISEASE/Thorny-headed worm infection/CanInfect",
+          "subject": "Thorny-headed worm infection",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Gut."
+        },
+        {
+          "id": "DISEASE/Trichostrongyliasis/Discovered",
+          "subject": "Trichostrongyliasis",
+          "label": "Discovered",
+          "text": "Trichostrongylus worms live in sheep, goats and cattle; people catch them from vegetables grown with animal dung."
+        },
+        {
+          "id": "DISEASE/Trichostrongyliasis/Causes",
+          "subject": "Trichostrongyliasis",
+          "label": "Causes",
+          "text": "Usually nothing; sometimes stomach ache and diarrhoea."
+        },
+        {
+          "id": "DISEASE/Trichostrongyliasis/Found",
+          "subject": "Trichostrongyliasis",
+          "label": "Found",
+          "text": "Asia, the Middle East and Africa."
+        },
+        {
+          "id": "DISEASE/Trichostrongyliasis/Prevent",
+          "subject": "Trichostrongyliasis",
+          "label": "Prevent",
+          "text": "Washing vegetables well."
+        },
+        {
+          "id": "DISEASE/Trichostrongyliasis/Treat",
+          "subject": "Trichostrongyliasis",
+          "label": "Treat",
+          "text": "The medicine albendazole."
+        },
+        {
+          "id": "DISEASE/Trichostrongyliasis/CanInfect",
+          "subject": "Trichostrongyliasis",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Gut."
+        },
+        {
+          "id": "DISEASE/Mycoplasma hominis infection/Discovered",
+          "subject": "Mycoplasma hominis infection",
+          "label": "Discovered",
+          "text": "Mycoplasmas are among the smallest bacteria known, and have no cell wall, so penicillin cannot touch them."
+        },
+        {
+          "id": "DISEASE/Mycoplasma hominis infection/Causes",
+          "subject": "Mycoplasma hominis infection",
+          "label": "Causes",
+          "text": "Inflammation of the womb or the kidneys, and fever after childbirth."
+        },
+        {
+          "id": "DISEASE/Mycoplasma hominis infection/Found",
+          "subject": "Mycoplasma hominis infection",
+          "label": "Found",
+          "text": "Worldwide."
+        },
+        {
+          "id": "DISEASE/Mycoplasma hominis infection/Prevent",
+          "subject": "Mycoplasma hominis infection",
+          "label": "Prevent",
+          "text": "Safer sex."
+        },
+        {
+          "id": "DISEASE/Mycoplasma hominis infection/Treat",
+          "subject": "Mycoplasma hominis infection",
+          "label": "Treat",
+          "text": "Antibiotics such as doxycycline."
+        },
+        {
+          "id": "DISEASE/Mycoplasma hominis infection/CanInfect",
+          "subject": "Mycoplasma hominis infection",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Urinary and reproductive tract."
+        },
+        {
+          "id": "DISEASE/Ureaplasma infection/Discovered",
+          "subject": "Ureaplasma infection",
+          "label": "Discovered",
+          "text": "Ureaplasma is a mycoplasma that splits urea, the main chemical in urine."
+        },
+        {
+          "id": "DISEASE/Ureaplasma infection/Causes",
+          "subject": "Ureaplasma infection",
+          "label": "Causes",
+          "text": "Burning when passing urine; in babies born early, it can harm the lungs."
+        },
+        {
+          "id": "DISEASE/Ureaplasma infection/Found",
+          "subject": "Ureaplasma infection",
+          "label": "Found",
+          "text": "Worldwide; many adults carry it with no harm."
+        },
+        {
+          "id": "DISEASE/Ureaplasma infection/Prevent",
+          "subject": "Ureaplasma infection",
+          "label": "Prevent",
+          "text": "Safer sex."
+        },
+        {
+          "id": "DISEASE/Ureaplasma infection/Treat",
+          "subject": "Ureaplasma infection",
+          "label": "Treat",
+          "text": "Antibiotics."
+        },
+        {
+          "id": "DISEASE/Ureaplasma infection/CanInfect",
+          "subject": "Ureaplasma infection",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Urinary and reproductive tract, Lungs."
+        },
+        {
+          "id": "DISEASE/Barmah Forest fever/Discovered",
+          "subject": "Barmah Forest fever",
+          "label": "Discovered",
+          "text": "It is named after the Barmah Forest in Victoria, Australia, where its virus was found in mosquitoes in 1974."
+        },
+        {
+          "id": "DISEASE/Barmah Forest fever/Causes",
+          "subject": "Barmah Forest fever",
+          "label": "Causes",
+          "text": "Fever, a rash, and painful joints that can last for months."
+        },
+        {
+          "id": "DISEASE/Barmah Forest fever/Found",
+          "subject": "Barmah Forest fever",
+          "label": "Found",
+          "text": "Australia."
+        },
+        {
+          "id": "DISEASE/Barmah Forest fever/Prevent",
+          "subject": "Barmah Forest fever",
+          "label": "Prevent",
+          "text": "Avoiding mosquito bites."
+        },
+        {
+          "id": "DISEASE/Barmah Forest fever/Treat",
+          "subject": "Barmah Forest fever",
+          "label": "Treat",
+          "text": "Rest and pain relief."
+        },
+        {
+          "id": "DISEASE/Barmah Forest fever/CanInfect",
+          "subject": "Barmah Forest fever",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Bones and joints, Skin."
+        },
+        {
+          "id": "DISEASE/Sindbis fever/Discovered",
+          "subject": "Sindbis fever",
+          "label": "Discovered",
+          "text": "Its virus was found in 1952 near Sindbis, a village in Egypt; in Finland its disease is called Pogosta."
+        },
+        {
+          "id": "DISEASE/Sindbis fever/Causes",
+          "subject": "Sindbis fever",
+          "label": "Causes",
+          "text": "Fever, a rash and pain in the joints."
+        },
+        {
+          "id": "DISEASE/Sindbis fever/Found",
+          "subject": "Sindbis fever",
+          "label": "Found",
+          "text": "Africa, Europe, especially Finland and Sweden, Asia and Australia."
+        },
+        {
+          "id": "DISEASE/Sindbis fever/Prevent",
+          "subject": "Sindbis fever",
+          "label": "Prevent",
+          "text": "Avoiding mosquito bites."
+        },
+        {
+          "id": "DISEASE/Sindbis fever/Treat",
+          "subject": "Sindbis fever",
+          "label": "Treat",
+          "text": "Pain relief."
+        },
+        {
+          "id": "DISEASE/Sindbis fever/CanInfect",
+          "subject": "Sindbis fever",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Bones and joints, Skin."
+        },
+        {
+          "id": "DISEASE/Onyong-nyong fever/Discovered",
+          "subject": "Onyong-nyong fever",
+          "label": "Discovered",
+          "text": "Its name is from a language of northern Uganda and means joint-breaker; from 1959 it spread through East Africa to about two million people."
+        },
+        {
+          "id": "DISEASE/Onyong-nyong fever/Causes",
+          "subject": "Onyong-nyong fever",
+          "label": "Causes",
+          "text": "Fever, a rash, swollen glands and very painful joints."
+        },
+        {
+          "id": "DISEASE/Onyong-nyong fever/Found",
+          "subject": "Onyong-nyong fever",
+          "label": "Found",
+          "text": "East Africa."
+        },
+        {
+          "id": "DISEASE/Onyong-nyong fever/Prevent",
+          "subject": "Onyong-nyong fever",
+          "label": "Prevent",
+          "text": "Avoiding mosquito bites."
+        },
+        {
+          "id": "DISEASE/Onyong-nyong fever/Treat",
+          "subject": "Onyong-nyong fever",
+          "label": "Treat",
+          "text": "Pain relief."
+        },
+        {
+          "id": "DISEASE/Onyong-nyong fever/Fact",
+          "subject": "Onyong-nyong fever",
+          "label": "Card fact",
+          "text": "It is the only virus of its kind carried mainly by Anopheles, the mosquito that carries malaria."
+        },
+        {
+          "id": "DISEASE/Onyong-nyong fever/CanInfect",
+          "subject": "Onyong-nyong fever",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Bones and joints, Skin."
+        },
+        {
+          "id": "DISEASE/Kingella kingae infection/Discovered",
+          "subject": "Kingella kingae infection",
+          "label": "Discovered",
+          "text": "Kingella kingae lives in the throats of small children, and is now known to be the commonest cause of bone and joint infection before the age of four."
+        },
+        {
+          "id": "DISEASE/Kingella kingae infection/Causes",
+          "subject": "Kingella kingae infection",
+          "label": "Causes",
+          "text": "A limp, or a sore, swollen joint, with a mild fever."
+        },
+        {
+          "id": "DISEASE/Kingella kingae infection/Found",
+          "subject": "Kingella kingae infection",
+          "label": "Found",
+          "text": "Worldwide, in children under four, often after a cold or mouth ulcers."
+        },
+        {
+          "id": "DISEASE/Kingella kingae infection/Prevent",
+          "subject": "Kingella kingae infection",
+          "label": "Prevent",
+          "text": "No way to prevent it is known."
+        },
+        {
+          "id": "DISEASE/Kingella kingae infection/Treat",
+          "subject": "Kingella kingae infection",
+          "label": "Treat",
+          "text": "Antibiotics."
+        },
+        {
+          "id": "DISEASE/Kingella kingae infection/CanInfect",
+          "subject": "Kingella kingae infection",
+          "label": "Can infect (game simplification)",
+          "text": "In the game, this disease can damage only: Bones and joints, Heart."
         }
       ]
     },
