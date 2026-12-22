@@ -55,7 +55,7 @@ because it is an engine change that deliberately re-baselines the corpus.
 - `simulate.ts:335` `cascadePct: lossTurns.length ? cascade / lossTurns.length : 0,`
 - `simulate.ts:368` `if (!n) return [];`
 
-## Uncategorised — still open (69 arms)
+## Uncategorised — still open (73 arms)
 
 Neither multiplayer nor bot-conditional. This is the honest remaining gap.
 
@@ -66,11 +66,15 @@ Neither multiplayer nor bot-conditional. This is the honest remaining gap.
 - `schema.ts:632` `if (!Array.isArray(t) || !t.includes('skin')) {`
 - `schema.ts:664` `if (!p.CONDITIONS.list[p.ACQUIRED[k]]) {`
 - `schema.ts:685` `if (m.only && p.DECK_MASTER.some((c) => c.dz === dz)) {`
-- `schema.ts:941` `if (!carded.includes(c)) {`
-- `schema.ts:950` `if (!cells.includes(c)) {`
-- `schema.ts:966` `if (!placed.includes(o)) {`
-- `schema.ts:998` `if (!placedRoutes.includes(r)) {`
-- `schema.ts:1088` `if (!(o in p.FULL.ORGAN_POS)) {`
+- `schema.ts:956` `if (!carded.includes(c)) {`
+- `schema.ts:965` `if (!cells.includes(c)) {`
+- `schema.ts:981` `if (!placed.includes(o)) {`
+- `schema.ts:1024` `if (!beyondBoard.includes(o)) {`
+- `schema.ts:1033` `if (pt) inFrame(pt, ['ANATOMY_FULL', 'POS', o]);`
+- `schema.ts:1035` `if (`
+- `schema.ts:1049` `if (pt) inView(pt, ['ANATOMY_FULL', 'ALL_OVER', o]);`
+- `schema.ts:1054` `if (!placedRoutes.includes(r)) {`
+- `schema.ts:1144` `if (!(o in p.FULL.ORGAN_POS)) {`
 - `actions.ts:239` `if (g.phase !== 'command') return err('Not in command.');`
 - `actions.ts:316` `if (!c) return err('B-Cell is stationary.');`
 - `actions.ts:352` `if (!c) return err('B-Cell is stationary.');`
@@ -117,14 +121,14 @@ Neither multiplayer nor bot-conditional. This is the honest remaining gap.
 - `spread.ts:551` `const pool = fromDeck.length ? fromDeck : fromDiscard;`
 - `spread.ts:552` `if (!pool.length) return;`
 - `spread.ts:554` `if (fromDeck.length) {`
-- `spread.ts:559` `if (memoryHit(g, c.dz) && c.type !== 'venom') germ.remembered = true;`
-- `spread.ts:559` `if (memoryHit(g, c.dz) && c.type !== 'venom') germ.remembered = true;`
-- `spread.ts:791` `if (org) org.clear = 0;`
-- `spread.ts:878` `if (fromDeck.length) {`
-- `spread.ts:883` `if (memoryHit(g, c.dz) && c.type !== 'venom') iv.remembered = true;`
-- `spread.ts:883` `if (memoryHit(g, c.dz) && c.type !== 'venom') iv.remembered = true;`
-- `spread.ts:1051` `if (node) node.ate = false; // and so may each lymph node's own macrophage (queue Q26)`
-- `spread.ts:1070` `if (!known.length) return;`
-- `spread.ts:1094` `if (card) extra.push({ ...card });`
-- `spread.ts:1096` `if (extra.length) g.deck = shuffle(g.deck.concat(extra));`
-- `spread.ts:1106` `if (!a) return;`
+- `spread.ts:561` `if (memoryHit(g, c.dz) && c.type !== 'venom') germ.remembered = true;`
+- `spread.ts:561` `if (memoryHit(g, c.dz) && c.type !== 'venom') germ.remembered = true;`
+- `spread.ts:793` `if (org) org.clear = 0;`
+- `spread.ts:880` `if (fromDeck.length) {`
+- `spread.ts:885` `if (memoryHit(g, c.dz) && c.type !== 'venom') iv.remembered = true;`
+- `spread.ts:885` `if (memoryHit(g, c.dz) && c.type !== 'venom') iv.remembered = true;`
+- `spread.ts:1053` `if (node) node.ate = false; // and so may each lymph node's own macrophage (queue Q26)`
+- `spread.ts:1072` `if (!known.length) return;`
+- `spread.ts:1096` `if (card) extra.push({ ...card });`
+- `spread.ts:1098` `if (extra.length) g.deck = shuffle(g.deck.concat(extra));`
+- `spread.ts:1108` `if (!a) return;`

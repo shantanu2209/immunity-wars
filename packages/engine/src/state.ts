@@ -74,6 +74,8 @@ export interface Invader {
   vectorClock?: number;
   /** The body's own flora (queue Q27): where it lived harmlessly before it got out of place. */
   flora?: OrganKey | 'mouth';
+  /** Passed on by a louse or flea (queue Q44): the carrier's card, so a screen can say so (§84). */
+  carrier?: string;
   /**
    * From the mother (queue Q30): how a newborn caught it, across the placenta before birth or
    * during birth. Where it goes is where it goes in a newborn.

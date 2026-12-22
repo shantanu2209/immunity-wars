@@ -71,6 +71,17 @@ const ClientBody = z.discriminatedUnion('kind', [
     kind: z.literal('create'),
     ref: z.string().min(1).max(64),
     name: z.string().trim().min(1).max(24),
+    /**
+     * A ROOM FOR ANOTHER BODY (section 84): the mode the room is made for, when its seats are not
+     * today's fourteen. Absent is a room for today's game. A relay that does not hold such rooms
+     * refuses it with `noSuchMode`; one before this field strips it and makes today's room, which a
+     * client tells by the room's own `seats` being absent.
+     */
+    mode: z
+      .string()
+      .regex(/^[a-z][a-zA-Z0-9]*$/u)
+      .max(32)
+      .optional(),
   }),
   z.object({ kind: z.literal('leave') }),
   z.object({ kind: z.literal('claimSeat'), seat: Seat }),
@@ -131,6 +142,12 @@ export const RoomProjectionSchema = z.object({
    */
   mode: z.string().optional(),
   packs: z.array(z.string()).optional(),
+  /**
+   * EVERY SEAT THIS ROOM OFFERS, taken or free (section 84), sent only by a room made for a body
+   * other than today's, which carries its mode and packs from the moment it is made. Absent is
+   * today's fourteen.
+   */
+  seats: z.array(Seat).optional(),
 });
 
 export type RoomProjection = z.infer<typeof RoomProjectionSchema>;

@@ -30,3 +30,4 @@ export {
   type Selection,
   type ViewState,
 } from './types.js';
+export { poolFor, type Pool } from './pool.js';

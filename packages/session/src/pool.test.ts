@@ -1,7 +1,7 @@
 import { ALL_ORGANS, DECK_MASTER } from '@immunity-wars/content';
 import { describe, expect, it } from 'vitest';
 
-import { poolFor } from './pool.js';
+import { poolFor } from '@immunity-wars/session-core';
 
 describe("poolFor (queue Q20): what a mode's game is made of", () => {
   it("the core pack is today's whole game: every disease that can be dealt and every organ of the board", () => {

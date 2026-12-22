@@ -32,9 +32,12 @@ import type { Action, GameState } from '@immunity-wars/engine';
 
 import {
   BODY_ACTIONS,
+  CELL_SEATS,
   MAX_MEMBERS,
+  MAX_MEMBERS_FULL,
   SAY_MESSAGES,
   SEATS,
+  STANDARD_SEATS,
   SEAT_OF_ACTION,
   pidOf,
   residentSeat,
@@ -42,7 +45,7 @@ import {
   type RoomProjection,
   type Seat,
 } from '@immunity-wars/protocol';
-import { MOVE_CLASS, hideUnseen, precompute, scopeAll } from '@immunity-wars/session-core';
+import { MOVE_CLASS, hideUnseen, poolFor, precompute, scopeAll } from '@immunity-wars/session-core';
 
 import {
   GRACE_MS,
@@ -54,8 +57,30 @@ import {
   type UndoRun,
 } from './types.js';
 
-/** A room with nobody in it yet. The code is the caller's to mint; the room never invents one. */
-export function createRoom(code: string, now: number): RoomState {
+/**
+ * THE SEATS A MODE'S GAME HAS (section 84): the seven cells, and a resident for each organ its packs
+ * bring, in the order `SEATS` lists them. Today's game has the fourteen. Null for a mode the content
+ * does not have, or one the room does not build: only the standard kind is played together.
+ */
+export function seatsOfMode(modeId: string): readonly string[] | null {
+  const mode = MODES.find((m) => m.id === modeId);
+  if (!mode || !mode.players.includes('together') || mode.kind !== 'standard') return null;
+  const organs = new Set(poolFor(mode.packs).organs.map(residentSeat));
+  return SEATS.filter((s) => (CELL_SEATS as readonly string[]).includes(s) || organs.has(s));
+}
+
+/** Whether a set of seats is today's fourteen. */
+const isStandard = (seats: readonly string[]): boolean =>
+  seats.length === STANDARD_SEATS.length && STANDARD_SEATS.every((s) => seats.includes(s));
+
+/**
+ * A room with nobody in it yet. The code is the caller's to mint; the room never invents one. A
+ * `body` names the mode a room for another body is made for (section 84); the caller has checked it
+ * with `seatsOfMode`, and one it cannot play is made as a room for today's game.
+ */
+export function createRoom(code: string, now: number, body: string | null = null): RoomState {
+  const seats = body === null ? null : seatsOfMode(body);
+  const other = seats !== null && !isStandard(seats);
   return {
     code,
     members: [],
@@ -66,6 +91,8 @@ export function createRoom(code: string, now: number): RoomState {
     emptySince: now,
     undoRun: null,
     mode: null,
+    body: other ? body : null,
+    seats: other ? seats : STANDARD_SEATS,
   };
 }
 
@@ -97,10 +124,15 @@ export function project(room: RoomState): RoomProjection {
       connected: m.connected,
       seats: m.seats as Seat[],
     })),
-    freeSeats: SEATS.filter((s) => !taken.has(s)),
-    ...(room.mode === null
+    freeSeats: (room.seats as Seat[]).filter((s) => !taken.has(s)),
+    ...(room.mode === null && room.body === null
       ? {}
-      : { mode: room.mode, packs: [...(MODES.find((m) => m.id === room.mode)?.packs ?? [])] }),
+      : (() => {
+          const shown = room.mode ?? room.body ?? 'standard';
+          return { mode: shown, packs: [...(MODES.find((m) => m.id === shown)?.packs ?? [])] };
+        })()),
+    // A room for another body says which seats it has; today's room says nothing, as it always did.
+    ...(room.body === null ? {} : { seats: [...room.seats] as Seat[] }),
   };
 }
 
@@ -237,7 +269,7 @@ function apply(
 const current = (room: RoomState, ref: string): Outbound[] =>
   room.game === null ? [] : [viewFor(room.game as GameState, ref, undoOf(room))];
 
-const isSeat = (s: string): s is Seat => (SEATS as readonly string[]).includes(s);
+const isSeat = (room: RoomState, s: string): s is Seat => room.seats.includes(s);
 
 /**
  * THE CAPTAIN, after any change to who is connected.
@@ -361,9 +393,11 @@ export function step(room: RoomState, msg: Inbound, now: number): Step {
       // The engine fixes its players at `newGame`, so someone arriving later could be seated but
       // never given Action Points, nor the captaincy. Rejoining, above, is not affected.
       if (room.phase === 'playing') return reject(room, msg.ref, 'lobbyClosed');
-      // A ROOM HOLDS AT MOST FIFTEEN (ruled 26 September 2026). A newcomer only: a member rejoining,
+      // A ROOM HOLDS AT MOST FIFTEEN (ruled 26 September 2026), and a room for the full body
+      // twenty-three (ruled 22 December 2026, section 84). A newcomer only: a member rejoining,
       // above, is never counted out of their own room.
-      if (room.members.length >= MAX_MEMBERS) return reject(room, msg.ref, 'roomFull');
+      const most = room.body === null ? MAX_MEMBERS : MAX_MEMBERS_FULL;
+      if (room.members.length >= most) return reject(room, msg.ref, 'roomFull');
       const member: Member = {
         ref: msg.ref,
         name: msg.name,
@@ -400,7 +434,7 @@ export function step(room: RoomState, msg: Inbound, now: number): Step {
       const me = find(room, msg.ref);
       if (!me) return reject(room, msg.ref, 'notInRoom');
       if (room.phase !== 'lobby') return reject(room, msg.ref, 'lobbyClosed');
-      if (!isSeat(msg.seat)) return reject(room, msg.ref, 'noSuchSeat');
+      if (!isSeat(room, msg.seat)) return reject(room, msg.ref, 'noSuchSeat');
       const holder = seatHolder(room, msg.seat);
       if (holder && holder.ref !== msg.ref) return reject(room, msg.ref, 'seatTaken', holder.name);
       if (me.seats.includes(msg.seat)) return { room, out: [] };
@@ -423,7 +457,7 @@ export function step(room: RoomState, msg: Inbound, now: number): Step {
     case 'assignSeat': {
       // THE TABLE'S CHOICE (ruling 4): the captain hands an AWAY member's seat on, or frees it.
       if (room.captain !== msg.ref) return reject(room, msg.ref, 'notCaptain');
-      if (!isSeat(msg.seat)) return reject(room, msg.ref, 'noSuchSeat');
+      if (!isSeat(room, msg.seat)) return reject(room, msg.ref, 'noSuchSeat');
       const holder = seatHolder(room, msg.seat);
       if (holder?.connected === true)
         return reject(room, msg.ref, 'seatHeldByPresent', holder.name);
@@ -464,9 +498,15 @@ export function step(room: RoomState, msg: Inbound, now: number): Step {
       // offered to a table, and of a kind the room builds: only the standard game, until scenarios.
       // Whether its packs are unlocked is the captain's app's to ask, before it sends: the room
       // holds no record of anyone's, and the captain's unlock covers the table.
-      const modeId = msg.mode ?? 'standard';
+      //
+      // A ROOM FOR ANOTHER BODY PLAYS THE MODE IT WAS MADE FOR (section 84), and a room for today's
+      // game plays only a mode with today's fourteen seats: a game's seats are fixed when the room
+      // is made, because they are what the players have taken.
+      const modeId = msg.mode ?? room.body ?? 'standard';
       const mode = MODES.find((m) => m.id === modeId);
-      if (!mode || !mode.players.includes('together') || mode.kind !== 'standard')
+      const seats = seatsOfMode(modeId);
+      if (!mode || seats === null) return reject(room, msg.ref, 'noSuchMode');
+      if (room.body !== null ? modeId !== room.body : !isStandard(seats))
         return reject(room, msg.ref, 'noSuchMode');
       const seated = room.members.filter((m) => m.seats.length > 0);
       if (seated.length === 0) return reject(room, msg.ref, 'nobodySeated');
@@ -486,8 +526,11 @@ export function step(room: RoomState, msg: Inbound, now: number): Step {
       const players = room.members.filter((m) => m.connected || m.seats.length > 0);
       const table: RoomState = { ...room, members: players };
       // The engine is told who owns what and who is captain. Nothing about the rules changes.
+      // A mode beyond today's game is made of its packs (queue Q20), and one that names its
+      // difficulty is played on it (queue Q31), as it is alone.
       const game = newGame({
-        difficulty: msg.difficulty,
+        difficulty: mode.difficulty ?? msg.difficulty,
+        ...(mode.id === 'standard' ? {} : { pool: poolFor(mode.packs) }),
         multiplayer: true,
         captain: pidOfMember(captainMember),
         owner: ownerMap(table),

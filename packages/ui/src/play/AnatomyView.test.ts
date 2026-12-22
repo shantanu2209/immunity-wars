@@ -10,10 +10,17 @@
  * The outline is flattened to a polygon here (its curves sampled), and each place must lie inside
  * it with room for its coin. Control: pnpm ci:selftest body-outline-holds-every-place.
  */
-import { ANATOMY_ENTRY, ANATOMY_HUB, ANATOMY_POS, FRAME } from '@immunity-wars/content';
+import {
+  ANATOMY_ENTRY,
+  ANATOMY_FULL,
+  ANATOMY_HUB,
+  ANATOMY_POS,
+  FRAME,
+  ORGANS,
+} from '@immunity-wars/content';
 import { describe, expect, it } from 'vitest';
 
-import { BODY_OUTLINE } from './AnatomyView';
+import { BODY_OUTLINE, markerPos } from './AnatomyView';
 
 interface Pt {
   x: number;
@@ -95,6 +102,11 @@ const places: [string, Pt][] = [
   ['the bloodstream', ANATOMY_HUB as Pt],
 ];
 
+/** The whole body's organs that sit in one place (§84): on the figure too. */
+const fullPlaces: [string, Pt][] = Object.entries(ANATOMY_FULL.POS as Record<string, Pt>).map(
+  ([k, p]): [string, Pt] => [`the whole body's ${k}`, p],
+);
+
 describe('the body in planning', () => {
   const poly = flatten(BODY_OUTLINE);
   const frame = FRAME as { w: number; h: number };
@@ -116,7 +128,7 @@ describe('the body in planning', () => {
   it('holds every place inside it, with room for most of its coin', () => {
     // A coin is 24 to 30 units across. Its centre must be inside and 8 units clear of the edge: an
     // arm is about 30 wide, so a way in on an arm stands close to the edge and still on the body.
-    const outside = places
+    const outside = [...places, ...fullPlaces]
       .filter(([, p]) => !inside(poly, p) || clearance(poly, p) < 8)
       .map(
         ([name, p]) =>
@@ -133,5 +145,15 @@ describe('the body in planning', () => {
         clearance(poly, { x: 2 * mid - p.x, y: p.y }) > 1.5,
     );
     expect(lop.length, 'points of the outline whose mirror image is off it').toBe(0);
+  });
+});
+
+describe("the whole body's figure (§84)", () => {
+  it("draws every organ the rules know, the board's seven and the nine a pack adds", () => {
+    const missing = Object.keys(ORGANS).filter(
+      (o) => markerPos({ place: o, kind: 'organ', depth: 'organ', count: 0, hp: null }) === null,
+    );
+    expect(missing, 'organs the body figure has no place for').toEqual([]);
+    expect(Object.keys(ORGANS).length).toBe(16);
   });
 });

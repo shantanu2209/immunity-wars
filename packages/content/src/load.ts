@@ -39,6 +39,7 @@ import type {
   FamilyDef,
   FamilyKey,
   Flags,
+  AnatomyFull,
   FrameDef,
   Lesson,
   ModeDef,
@@ -403,6 +404,8 @@ export const ANATOMY_POS = pack['ANATOMY_POS'] as Record<OrganKey, Point>;
 /** Entry chips on the outline at the point of entry, and the bloodstream at the great vessels. */
 export const ANATOMY_ENTRY = pack['ANATOMY_ENTRY'] as Record<RouteKey, Point>;
 export const ANATOMY_HUB = pack['ANATOMY_HUB'] as Point;
+/** The whole body's figure: the organs a pack adds, placed on it or beside it (§84). */
+export const ANATOMY_FULL = pack['ANATOMY_FULL'] as AnatomyFull;
 
 /* --- the guided game --- */
 /** The lesson's turns, written (`docs/LOOK_PLAN.md` §19): what arrives, and what the player is led to. */

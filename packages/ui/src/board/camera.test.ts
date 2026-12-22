@@ -11,6 +11,10 @@
 import { describe, expect, it } from 'vitest';
 
 import {
+  LOOK_MOST,
+  boardAt,
+  keepInView,
+  lookAfter,
   ZOOM_CHOOSING,
   ZOOM_WATCHING,
   cameraTransform,
@@ -157,5 +161,46 @@ describe('the transform', () => {
     const v = (p.y - CLAY_VIEW.y) / CLAY_VIEW.h;
     expect(tx + z * u).toBeCloseTo(seenAt(p, f).x, 4);
     expect(ty + z * v).toBeCloseTo(seenAt(p, f).y, 4);
+  });
+});
+
+describe("the player's own look, on the full body's board (§84)", () => {
+  const mid = { x: 0.5, y: 0.5 };
+
+  it('grows by as much as two fingers spread, and holds the point under them', () => {
+    const at = { x: 0.3, y: 0.4 };
+    const under = boardAt(at, null);
+    const f = lookAfter(null, at, 0.2, at, 0.4);
+    expect(f?.zoom, 'A PINCH DOES NOT ENLARGE THE BOARD').toBeCloseTo(2, 6);
+    const still = boardAt(at, f);
+    expect(still.x).toBeCloseTo(under.x, 6);
+    expect(still.y).toBeCloseTo(under.y, 6);
+  });
+
+  it('goes no further in than LOOK_MOST, and back to wide when pinched small', () => {
+    expect(lookAfter(null, mid, 0.1, mid, 0.9)?.zoom).toBe(LOOK_MOST);
+    expect(lookAfter({ ...boardAt(mid, null), zoom: 2 }, mid, 0.4, mid, 0.1)).toBeNull();
+  });
+
+  it('drags with one finger, and never past the picture', () => {
+    const f = lookAfter(null, mid, 0.2, mid, 0.4);
+    const moved = lookAfter(f, mid, 0, { x: 0.4, y: 0.5 }, 0);
+    expect(moved?.zoom).toBeCloseTo(2, 6);
+    expect(moved && f ? moved.x > f.x : false, 'A DRAG DOES NOT MOVE THE BOARD').toBe(true);
+    const far = lookAfter(f, mid, 0, { x: -50, y: -50 }, 0);
+    expect(far).not.toBeNull();
+    if (far) {
+      expect(far.x + CLAY_VIEW.w / far.zoom / 2).toBeLessThanOrEqual(
+        CLAY_VIEW.x + CLAY_VIEW.w + 1e-6,
+      );
+      expect(far.y + CLAY_VIEW.h / far.zoom / 2).toBeLessThanOrEqual(
+        CLAY_VIEW.y + CLAY_VIEW.h + 1e-6,
+      );
+    }
+  });
+
+  it('keeps a look inside the picture', () => {
+    const f = keepInView({ x: CLAY_VIEW.x, y: CLAY_VIEW.y, zoom: 2 });
+    expect(f?.x).toBeCloseTo(CLAY_VIEW.x + CLAY_VIEW.w / 4, 6);
   });
 });

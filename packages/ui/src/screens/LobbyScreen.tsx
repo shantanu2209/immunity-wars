@@ -18,6 +18,7 @@
  */
 import { useState, type CSSProperties, type ReactElement } from 'react';
 
+import { MODES } from '@immunity-wars/content';
 import type { Seat } from '@immunity-wars/protocol';
 
 import { t } from '../i18n';
@@ -122,6 +123,10 @@ export function LobbyScreen({
   onUpdate?: () => void;
 }): ReactElement {
   const [difficulty, setDifficulty] = useState<Difficulty>('training');
+  // The body a room was made for, which says its own seats, and the difficulty it is played on
+  // where it names one: the weakened body is Hard, and the room plays it so whatever is sent.
+  const body = room.seats !== undefined ? (MODES.find((m) => m.id === room.mode) ?? null) : null;
+  const fixed: Difficulty | null = (body?.difficulty as Difficulty | undefined) ?? null;
   const [copied, setCopied] = useState(false);
   const captain = room.members.find((m) => m.id === room.captain) ?? null;
   const iAmCaptain = room.captain === me;
@@ -165,6 +170,13 @@ export function LobbyScreen({
             {t('lobby.reconnect')}
           </KitButton>
         </div>
+      ) : null}
+
+      {/* A ROOM FOR ANOTHER BODY says which (docs/LOOK_PLAN.md section 84): its seats are its own. */}
+      {body !== null ? (
+        <p style={{ ...LEAD, marginTop: 12 }} data-lobby="body">
+          <b>{t(`mode.${body.id}.name`)}</b> {t(`mode.${body.id}.line`)}
+        </p>
       ) : null}
 
       <h2 style={GROUP}>{t('lobby.players')}</h2>
@@ -237,7 +249,19 @@ export function LobbyScreen({
       {iAmCaptain ? (
         <section data-lobby="captain">
           <h2 style={GROUP}>{t('lobby.difficulty')}</h2>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 6 }}>
+          {fixed !== null ? (
+            <p style={LEAD} data-lobby="fixed-difficulty">
+              {t('mode.diff.hard')}
+            </p>
+          ) : null}
+          <div
+            style={{
+              display: fixed !== null ? 'none' : 'flex',
+              flexWrap: 'wrap',
+              gap: 8,
+              marginTop: 6,
+            }}
+          >
             {DIFFS.map((d) => (
               <KitButton
                 key={d}
@@ -256,7 +280,7 @@ export function LobbyScreen({
             data-lobby="start"
             style={{ marginTop: 16 }}
             unavailable={!live || block !== null}
-            onPress={() => onStart(difficulty)}
+            onPress={() => onStart(fixed ?? difficulty)}
           >
             {t('lobby.start')}
           </KitButton>

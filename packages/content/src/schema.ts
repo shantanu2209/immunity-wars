@@ -808,6 +808,21 @@ export const AnatomyS = z.strictObject({
    */
   ANATOMY_ENTRY: byRoute(Point),
   ANATOMY_HUB: Point,
+  /**
+   * THE WHOLE BODY'S FIGURE (docs/LOOK_PLAN.md §84, ruled 22 December 2026): the organs a pack adds
+   * beyond the board's seven, on the same figure. `POS` places those that sit in one place, inside
+   * the frame, at a coin of `SIZE`; `ALL_OVER` places those that are everywhere in the body (the
+   * skin, the bones and joints, the muscles) in a column beside the figure, under a label at
+   * `LABEL`, in the wider `VIEW` the figure is drawn in when any of them is in play. Between them,
+   * every organ the rules know and the board does not draw, exactly once.
+   */
+  ANATOMY_FULL: z.strictObject({
+    SIZE: z.number().positive(),
+    POS: z.partialRecord(OrganKeyS, Point),
+    ALL_OVER: z.partialRecord(OrganKeyS, Point),
+    LABEL: Point,
+    VIEW: z.strictObject({ x0: z.number().int(), w: z.number().int().positive() }),
+  }),
 });
 
 /**
@@ -992,6 +1007,47 @@ export function boardPackSchema(
       for (const [o, pt] of Object.entries(p.ANATOMY_POS)) inFrame(pt, ['ANATOMY_POS', o]);
       for (const [r, pt] of Object.entries(p.ANATOMY_ENTRY)) inFrame(pt, ['ANATOMY_ENTRY', r]);
       inFrame(p.ANATOMY_HUB, ['ANATOMY_HUB']);
+      /** The whole body's figure: every organ beyond the board's, once, inside its own space. */
+      const full = p.ANATOMY_FULL;
+      const fullPlaced = [...Object.keys(full.POS), ...Object.keys(full.ALL_OVER)];
+      const beyondBoard = Object.keys(allOrgans).filter((o) => !(o in organs));
+      for (const o of beyondBoard) {
+        if (fullPlaced.filter((x) => x === o).length !== 1) {
+          ctx.addIssue({
+            code: 'custom',
+            path: ['ANATOMY_FULL', o],
+            message: `the organ "${o}" must be placed exactly once on the whole body's figure`,
+          });
+        }
+      }
+      for (const o of fullPlaced) {
+        if (!beyondBoard.includes(o)) {
+          ctx.addIssue({
+            code: 'custom',
+            path: ['ANATOMY_FULL', o],
+            message: `the whole body's figure places "${o}", which is not an organ beyond the board's`,
+          });
+        }
+      }
+      for (const [o, pt] of Object.entries(full.POS))
+        if (pt) inFrame(pt, ['ANATOMY_FULL', 'POS', o]);
+      const inView = (pt: { x: number; y: number }, where: string[]): void => {
+        if (
+          pt.x < full.VIEW.x0 ||
+          pt.x > full.VIEW.x0 + full.VIEW.w ||
+          pt.y < 0 ||
+          pt.y > p.FRAME.h
+        ) {
+          ctx.addIssue({
+            code: 'custom',
+            path: where,
+            message: `point (${pt.x}, ${pt.y}) is outside the whole body's view`,
+          });
+        }
+      };
+      for (const [o, pt] of Object.entries(full.ALL_OVER))
+        if (pt) inView(pt, ['ANATOMY_FULL', 'ALL_OVER', o]);
+      inView(full.LABEL, ['ANATOMY_FULL', 'LABEL']);
       const ruleRoutes = Object.keys(routes).sort();
       const placedRoutes = Object.keys(p.ANATOMY_ENTRY).sort();
       for (const r of ruleRoutes) {

@@ -14,7 +14,15 @@ import { describe, expect, it } from 'vitest';
 
 import { t } from '../i18n';
 
-import { ModeScreen, choosableModes, modeIsOpen, shouldChooseMode } from './ModeScreen';
+import {
+  ModeDifferencesCard,
+  ModeScreen,
+  SAID_MECHANICS,
+  choosableModes,
+  modeDifferences,
+  modeIsOpen,
+  shouldChooseMode,
+} from './ModeScreen';
 
 const standard = MODES.find((m) => m.id === 'standard');
 if (!standard) throw new Error('there is no standard mode: this test is aimed at nothing');
@@ -93,5 +101,71 @@ describe('a locked mode', () => {
     expect(html).toContain(t('mode.locked'));
     const open = /<button[^>]*data-mode="standard"[^>]*>/u.exec(html)?.[0] ?? '';
     expect(open).not.toContain('disabled');
+  });
+});
+
+describe('what is different in a mode (section 84)', () => {
+  const mode = (id: string): ModeDef => {
+    const m = MODES.find((x) => x.id === id);
+    if (!m) throw new Error(`there is no ${id} mode: this test is aimed at nothing`);
+    return m;
+  };
+
+  it('says nothing for the standard game, which adds nothing', () => {
+    const d = modeDifferences(standard);
+    expect(d.organs).toEqual([]);
+    expect(d.mechanics).toEqual([]);
+    const html = renderToStaticMarkup(
+      createElement(ModeScreen, { players: 'alone', modes: [standard], onChoose: () => undefined }),
+    );
+    expect(html, 'THE STANDARD GAME OFFERS A DIFFERENCE IT DOES NOT HAVE').not.toContain(
+      'data-mode-diff-button',
+    );
+  });
+
+  it('names every organ the full body adds, and none of the core seven', () => {
+    const d = modeDifferences(mode('fullBody'));
+    expect([...d.organs].sort(), 'THE FULL BODY DOES NOT SAY WHAT IT ADDS').toEqual([
+      'bones',
+      'ears',
+      'eyes',
+      'gut',
+      'mouth',
+      'muscles',
+      'skin',
+      'throat',
+      'tract',
+    ]);
+    expect(d.mechanics).toEqual(['lymphNodes', 'ownFlora', 'vectors', 'acquired']);
+    expect(d.conditions).toEqual([]);
+  });
+
+  it('says the newborn and the weakened body each have their own rule', () => {
+    expect(modeDifferences(mode('newborn')).mechanics).toContain('newborn');
+    const w = modeDifferences(mode('weakened'));
+    expect(w.mechanics).toContain('weakened');
+    expect(w.difficulty).toBe('hard');
+    expect(w.conditions.length).toBeGreaterThan(0);
+  });
+
+  it('opens a card that says each organ with what damage to it does', () => {
+    const html = renderToStaticMarkup(
+      createElement(ModeDifferencesCard, { mode: mode('weakened') }),
+    );
+    for (const o of modeDifferences(mode('weakened')).organs) {
+      expect(html).toContain(`data-mode-diff-organ="${o}"`);
+    }
+    expect(html).toContain(t('mode.diff.mech.weakened'));
+    expect(html).toContain(t('mode.diff.hard'));
+    expect(html).toContain('data-mode-diff-condition="chemotherapy"');
+  });
+
+  it('has a sentence for every rule beyond the core that a pack brings', () => {
+    const core = PACKS.find((p) => p.id === 'core');
+    const beyond = new Set(PACKS.filter((p) => p.id !== 'core').flatMap((p) => p.brings.mechanics));
+    for (const m of beyond) {
+      expect(core?.brings.mechanics).not.toContain(m);
+      expect(SAID_MECHANICS as readonly string[], `THE RULE ${m} IS NOT SAID`).toContain(m);
+    }
   });
 });

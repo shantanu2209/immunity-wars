@@ -94,6 +94,14 @@ export interface RoomState {
    * before the first start (docs/LOOK_PLAN.md section 52). The captain's unlock covers the table.
    */
   readonly mode: string | null;
+  /**
+   * THE BODY THIS ROOM WAS MADE FOR, or null for today's game (section 84): a mode whose organs go
+   * beyond today's seven, named when the room is created, which its game is played in. Only a relay
+   * that holds such rooms makes one.
+   */
+  readonly body: string | null;
+  /** Every seat this room offers: today's fourteen, or the cells and a resident for each organ. */
+  readonly seats: readonly string[];
 }
 
 /** One member's moves at the end of the table's actions, which an undo may take back. */

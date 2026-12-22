@@ -3505,6 +3505,10 @@ describe('Q42 to Q44 (docs/LOOK_PLAN.md sections 77 to 79): the mouth and teeth,
         expect(log(g), `${name}: THE LICE PASSED NOTHING ON`).toMatch(
           /<b>Body lice<\/b> passed on <b>(Epidemic typhus|Trench fever|Louse-borne relapsing fever)<\/b> with a bite/,
         );
+        expect(
+          invaders(g).some((x) => x['carrier'] === 'Body lice'),
+          `${name}: A PASSED-ON GERM DOES NOT SAY WHAT CARRIED IT`,
+        ).toBe(true);
         return JSON.stringify(normalise(g));
       } finally {
         restoreRng();

@@ -10,7 +10,7 @@
  */
 import { describe, expect, it } from 'vitest';
 
-import { ANATOMY_ENTRY, ANATOMY_HUB, ANATOMY_POS } from './index.js';
+import { ANATOMY_ENTRY, ANATOMY_FULL, ANATOMY_HUB, ANATOMY_POS } from './index.js';
 
 const ICON_PX = 30;
 const GAP_PX = 2;
@@ -56,5 +56,69 @@ describe('the anatomical layout at 30px icons', () => {
   it('control: two coincident icons are reported by name', () => {
     const bad = { ...placed, marrow: { ...(placed['kidneys'] as Pt) } };
     expect(touchingPairs(bad)).toEqual(['kidneys–marrow (0px apart)']);
+  });
+});
+
+/**
+ * THE WHOLE BODY'S FIGURE (docs/LOOK_PLAN.md §84): the board's places and the organs a pack adds,
+ * each at the size it is drawn. A coin is round, so two touch when their centres are nearer than
+ * the sum of their radii and the gap; the head is narrow, and this is the measure that says the
+ * smaller coins placed there still stand apart.
+ */
+const ENTRY_PX = 24;
+
+export function touchingRound(placed: Record<string, { p: Pt; size: number }>): string[] {
+  const keys = Object.keys(placed);
+  const out: string[] = [];
+  for (let i = 0; i < keys.length; i += 1) {
+    for (let j = i + 1; j < keys.length; j += 1) {
+      const a = placed[keys[i] ?? ''];
+      const b = placed[keys[j] ?? ''];
+      if (!a || !b) continue;
+      const apart = Math.hypot(a.p.x - b.p.x, a.p.y - b.p.y);
+      if (apart < (a.size + b.size) / 2 + GAP_PX)
+        out.push(`${keys[i]}–${keys[j]} (${apart.toFixed(1)} apart)`);
+    }
+  }
+  return out;
+}
+
+const whole: Record<string, { p: Pt; size: number }> = {
+  ...Object.fromEntries(
+    Object.entries(ANATOMY_POS as Record<string, Pt>).map(([k, p]) => [k, { p, size: ICON_PX }]),
+  ),
+  ...Object.fromEntries(
+    Object.entries(ANATOMY_ENTRY as Record<string, Pt>).map(([r, p]) => [
+      `entry:${r}`,
+      { p, size: ENTRY_PX },
+    ]),
+  ),
+  bloodstream: { p: ANATOMY_HUB as Pt, size: ICON_PX },
+  ...Object.fromEntries(
+    Object.entries(ANATOMY_FULL.POS as Record<string, Pt>).map(([k, p]) => [
+      k,
+      { p, size: ANATOMY_FULL.SIZE },
+    ]),
+  ),
+  ...Object.fromEntries(
+    Object.entries(ANATOMY_FULL.ALL_OVER as Record<string, Pt>).map(([k, p]) => [
+      k,
+      { p, size: ICON_PX },
+    ]),
+  ),
+};
+
+describe("the whole body's figure", () => {
+  it('places every organ the rules know, the ways in and the bloodstream: 23 things', () => {
+    expect(Object.keys(whole).length).toBe(23);
+  });
+
+  it('no two coins touch, each at the size it is drawn', () => {
+    expect(touchingRound(whole)).toEqual([]);
+  });
+
+  it('control: the eyes moved onto the brain are reported by name', () => {
+    const bad = { ...whole, eyes: { p: { x: 112, y: 50 }, size: ANATOMY_FULL.SIZE } };
+    expect(touchingRound(bad).some((x) => x.startsWith('brain–eyes'))).toBe(true);
   });
 });

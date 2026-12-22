@@ -110,3 +110,69 @@ export function seenAt(p: Pt, f: Focus | null): Pt {
     y: 0.5 + f.zoom * (v - (f.y - CLAY_VIEW.y) / CLAY_VIEW.h),
   };
 }
+
+/**
+ * THE PLAYER'S OWN LOOK, on the full body's board alone (docs/LOOK_PLAN.md §84, ruled 22 December
+ * 2026). Sixteen organs on one board are small on a phone, so two fingers pinch it larger, one
+ * finger drags it about while it is larger, and a double tap brings it back. Today's board has no
+ * such thing: it is drawn large enough as it is.
+ *
+ * In fractions of the play area, so the arithmetic holds at any size the board is drawn: a point
+ * is (0, 0) at the play area's top left and (1, 1) at its bottom right, and a distance is a
+ * fraction of its width.
+ */
+
+/** The furthest in a player may pinch the board: a coin is then about as large as today's. */
+export const LOOK_MOST = 3;
+/** Closer to wide than this, a look is wide. */
+const LOOK_LEAST = 1.02;
+
+/** A focus kept inside the picture and between wide and `LOOK_MOST`; null when it is wide. */
+export function keepInView(f: Focus): Focus | null {
+  const zoom = Math.min(LOOK_MOST, f.zoom);
+  if (zoom < LOOK_LEAST) return null;
+  const halfW = CLAY_VIEW.w / zoom / 2;
+  const halfH = CLAY_VIEW.h / zoom / 2;
+  const within = (v: number, lo: number, hi: number): number => Math.max(lo, Math.min(hi, v));
+  return {
+    x: within(f.x, CLAY_VIEW.x + halfW, CLAY_VIEW.x + CLAY_VIEW.w - halfW),
+    y: within(f.y, CLAY_VIEW.y + halfH, CLAY_VIEW.y + CLAY_VIEW.h - halfH),
+    zoom,
+  };
+}
+
+/** The point of the board under a place in the play area, under a focus (null is wide). */
+export function boardAt(u: Pt, f: Focus | null): Pt {
+  const g = f ?? {
+    x: CLAY_VIEW.x + CLAY_VIEW.w / 2,
+    y: CLAY_VIEW.y + CLAY_VIEW.h / 2,
+    zoom: 1,
+  };
+  return {
+    x: g.x + ((u.x - 0.5) * CLAY_VIEW.w) / g.zoom,
+    y: g.y + ((u.y - 0.5) * CLAY_VIEW.h) / g.zoom,
+  };
+}
+
+/**
+ * The look after the fingers moved: the point of the board that was under their middle at the
+ * start stays under it, and the board grows by as much as the fingers spread. One finger is a
+ * spread of zero both times, and only drags.
+ */
+export function lookAfter(
+  start: Focus | null,
+  mid0: Pt,
+  spread0: number,
+  mid1: Pt,
+  spread1: number,
+): Focus | null {
+  const z0 = start?.zoom ?? 1;
+  const zoom = spread0 > 0 && spread1 > 0 ? (z0 * spread1) / spread0 : z0;
+  const held = boardAt(mid0, start);
+  const z = Math.min(LOOK_MOST, zoom);
+  return keepInView({
+    x: held.x - ((mid1.x - 0.5) * CLAY_VIEW.w) / z,
+    y: held.y - ((mid1.y - 0.5) * CLAY_VIEW.h) / z,
+    zoom: z,
+  });
+}

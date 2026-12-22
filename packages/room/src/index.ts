@@ -6,7 +6,7 @@
  * adapter (`packages/server`) is one such adapter — the test suite is another, which is what makes
  * Gate B's portability claim checkable rather than aspirational.
  */
-export { createRoom, project, step, sweep } from './room.js';
+export { createRoom, project, seatsOfMode, step, sweep } from './room.js';
 export {
   CELL_SEATS,
   GRACE_MS,

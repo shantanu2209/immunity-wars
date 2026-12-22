@@ -20,6 +20,8 @@ interface ImportMetaEnv {
   PROD: boolean;
   MODE: string;
   readonly VITE_RELAY_URL?: string;
+  /** `1` on a UAT build pointed at a relay that holds rooms for another body (section 84). */
+  readonly VITE_OTHER_BODY_ROOMS?: string;
   readonly VITE_APP_VERSION?: string;
   readonly VITE_COUNT_URL?: string;
   /** The class service, for a development run of the school pilot (`classroom.ts`). */

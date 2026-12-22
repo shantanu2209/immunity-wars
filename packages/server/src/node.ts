@@ -46,6 +46,8 @@ export interface RelayOptions {
    */
   readonly trustProxy?: boolean;
   readonly limits?: Limits;
+  /** Whether rooms for another body are held (section 84); off unless named. See `HubOptions`. */
+  readonly otherBodies?: boolean;
   readonly now?: () => number;
   /**
    * THE USAGE COUNTS (docs/LOOK_PLAN.md §43): given, the relay answers `POST /count` by adding one
@@ -199,6 +201,7 @@ export async function listen(options: RelayOptions): Promise<Relay> {
     now: options.now ?? ((): number => Date.now()),
     mintCode: () => mintCode((n) => crypto.getRandomValues(new Uint8Array(n))),
     ...(options.limits ? { limits: options.limits } : {}),
+    ...(options.otherBodies === true ? { otherBodies: true } : {}),
   });
   const now = options.now ?? ((): number => Date.now());
   const tally = options.counts

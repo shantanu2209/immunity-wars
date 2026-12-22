@@ -556,6 +556,8 @@ export function resolveSpread(g: GameState): Frame[] {
         g.discard.push(c as never);
       }
       const germ = makeInvader(g, c);
+      // Which carrier passed it on, so a screen can say so (ruled 22 December 2026, §84).
+      germ.carrier = iv.disease;
       if (memoryHit(g, c.dz) && c.type !== 'venom') germ.remembered = true;
       g.invaders.push(germ);
       g.everInfected = true;

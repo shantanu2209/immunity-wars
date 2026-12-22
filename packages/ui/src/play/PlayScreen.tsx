@@ -505,6 +505,8 @@ export function PlayScreen({
         novel: iv['novel'] === true,
         unseen: iv['unseen'] === true,
         mother: iv['mother'] === 'placenta' ? 'placenta' : iv['mother'] ? 'birth' : null,
+        flora: typeof iv['flora'] === 'string' ? iv['flora'] : null,
+        carrier: typeof iv['carrier'] === 'string' ? iv['carrier'] : null,
       }));
     if (arrivals.length === 0) return;
     // THE STAGE, not a dialog (piece 6, §20). The crisis section rides it exactly as it rode the

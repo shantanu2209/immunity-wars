@@ -331,3 +331,45 @@ describe('the limits', () => {
     expect(member.closedWith).toBeNull();
   });
 });
+
+describe('rooms for another body (ruled 22 December 2026, docs/LOOK_PLAN.md section 84)', () => {
+  const create = async (hub: Hub, mode: string): Promise<FakeLink> => {
+    const link = new FakeLink();
+    hub.open(link);
+    await hub.message(link, frame({ kind: 'create', ref: 'cap', name: 'Cap', mode }));
+    return link;
+  };
+
+  it('FIRES: a relay that does not hold them refuses one, and makes no room', async () => {
+    const { hub } = makeHub();
+    const link = await create(hub, 'fullBody');
+    expect(
+      link.got.map((m) => (m.kind === 'error' ? m.code : m.kind)),
+      'A RELAY WITHOUT ROOMS FOR ANOTHER BODY MADE ONE',
+    ).toEqual(['noSuchMode']);
+    expect(link.lastRoom()).toBeUndefined();
+  });
+
+  it('a relay that holds them makes one with twenty-three seats', async () => {
+    let n = 0;
+    const hub = new Hub({
+      now: () => 1_000_000,
+      mintCode: () => `ROOM${String((n += 1))}`,
+      codec: plain(),
+      otherBodies: true,
+    });
+    const link = await create(hub, 'fullBody');
+    expect(link.lastRoom()?.seats).toHaveLength(23);
+    expect(link.lastRoom()?.mode).toBe('fullBody');
+    // And still refuses a mode no table can play.
+    const lesson = await create(hub, 'lesson');
+    expect(lesson.got.map((m) => (m.kind === 'error' ? m.code : m.kind))).toEqual(['noSuchMode']);
+  });
+
+  it("a create naming today's game is today's room, on any relay", async () => {
+    const { hub } = makeHub();
+    const link = await create(hub, 'standard');
+    expect(link.lastRoom()?.freeSeats).toHaveLength(14);
+    expect(link.lastRoom()?.seats).toBeUndefined();
+  });
+});

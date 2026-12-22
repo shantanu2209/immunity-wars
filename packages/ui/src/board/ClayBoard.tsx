@@ -43,6 +43,7 @@ import {
   useState,
   type CSSProperties,
   type MouseEvent as ReactMouseEvent,
+  type PointerEvent as ReactPointerEvent,
   type ReactElement,
 } from 'react';
 
@@ -67,7 +68,7 @@ import {
   type NodeQueries,
   type ReadyTurn,
 } from './Board';
-import { ZOOM_WATCHING, cameraTransform, focusFor, type Focus } from './camera';
+import { ZOOM_WATCHING, cameraTransform, focusFor, lookAfter, type Focus } from './camera';
 import { boardChanges, soundFor, type Picture } from './changes';
 import {
   BASE_R,
@@ -615,6 +616,14 @@ export function ClayBoard({
   const ghostId = useRef(0);
   const [camera, setCamera] = useState<Focus | null>(null);
   const goWide = useRef<number | null>(null);
+  // The player's own look, on the full body's board alone (§84): pinched, dragged, double tapped.
+  const [look, setLook] = useState<Focus | null>(null);
+  const [handling, setHandling] = useState(false);
+  const fingers = useRef(new Map<number, Pt>());
+  const gesture = useRef<{ start: Focus | null; mid: Pt; spread: number } | null>(null);
+  const moved = useRef(false);
+  const lastTap = useRef<{ at: number; x: number; y: number } | null>(null);
+  const swallowTap = useRef(false);
   useLayoutEffect(
     () => () => {
       if (goWide.current !== null) window.clearTimeout(goWide.current);
@@ -714,6 +723,11 @@ export function ClayBoard({
   });
 
   const handleTap = (e: ReactMouseEvent<HTMLDivElement>): void => {
+    // A pinch, a drag or the double tap that brought the board back is not a tap on the board.
+    if (swallowTap.current) {
+      swallowTap.current = false;
+      return;
+    }
     if (!onTap) return;
     // A direct hit on a cell is unambiguous, and it is how the drivers tap: a click on
     // [data-cell] that carries no position.
@@ -755,6 +769,94 @@ export function ClayBoard({
     onTap(hit ? hit.payload : { kind: 'nothing' });
   };
 
+  /** Where a finger is, as a fraction of the board as it is laid out, before any look or camera. */
+  const fraction = (clientX: number, clientY: number): Pt | null => {
+    const el = surface.current;
+    const outer = el?.parentElement;
+    if (!el || !outer || el.offsetWidth <= 0 || el.offsetHeight <= 0) return null;
+    // The board stands in the middle of its box (place-items: center), before any transform.
+    const box = outer.getBoundingClientRect();
+    const left = box.left + (box.width - el.offsetWidth) / 2;
+    const top = box.top + (box.height - el.offsetHeight) / 2;
+    return {
+      x: (clientX - left) / el.offsetWidth,
+      y: (clientY - top) / el.offsetHeight,
+    };
+  };
+  const startGesture = (from: Focus | null): void => {
+    const pts = [...fingers.current.values()];
+    const a = pts[0];
+    if (a === undefined) {
+      gesture.current = null;
+      return;
+    }
+    const b = pts[1];
+    gesture.current = b
+      ? {
+          start: from,
+          mid: { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 },
+          spread: Math.hypot(a.x - b.x, a.y - b.y),
+        }
+      : { start: from, mid: a, spread: 0 };
+  };
+  const looking = layout === 'full';
+  const lookHandlers = looking
+    ? {
+        onPointerMove: (e: ReactPointerEvent<HTMLDivElement>): void => {
+          if (!fingers.current.has(e.pointerId)) return;
+          const at = fraction(e.clientX, e.clientY);
+          const g = gesture.current;
+          if (!at || !g) return;
+          fingers.current.set(e.pointerId, at);
+          const pts = [...fingers.current.values()];
+          const a = pts[0];
+          const b = pts[1];
+          if (a === undefined) return;
+          const mid = b ? { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 } : a;
+          const spread = b ? Math.hypot(a.x - b.x, a.y - b.y) : 0;
+          // One finger drags only a board that is enlarged; on a wide board it is a tap.
+          if (!b && g.start === null) return;
+          if (!moved.current && Math.hypot(mid.x - g.mid.x, mid.y - g.mid.y) < 0.02 && !b) return;
+          moved.current = true;
+          setHandling(true);
+          setLook(lookAfter(g.start, g.mid, g.spread, mid, spread));
+        },
+        onPointerUp: (e: ReactPointerEvent<HTMLDivElement>): void => {
+          if (!fingers.current.delete(e.pointerId)) return;
+          if (fingers.current.size > 0) {
+            // One finger lifted from a pinch: the other drags on from the look as it is.
+            startGesture(look);
+            return;
+          }
+          setHandling(false);
+          if (moved.current) {
+            swallowTap.current = true;
+            lastTap.current = null;
+            return;
+          }
+          const now = e.timeStamp;
+          const was = lastTap.current;
+          if (
+            look !== null &&
+            was !== null &&
+            now - was.at < 320 &&
+            Math.hypot(e.clientX - was.x, e.clientY - was.y) < 30
+          ) {
+            setLook(null);
+            swallowTap.current = true;
+            lastTap.current = null;
+            return;
+          }
+          lastTap.current = { at: now, x: e.clientX, y: e.clientY };
+        },
+        onPointerCancel: (e: ReactPointerEvent<HTMLDivElement>): void => {
+          fingers.current.delete(e.pointerId);
+          if (fingers.current.size === 0) setHandling(false);
+        },
+      }
+    : {};
+  const shown = look ?? camera;
+
   return (
     <div
       data-clay-board=""
@@ -773,22 +875,34 @@ export function ClayBoard({
         ref={surface}
         data-clay-surface=""
         data-camera={camera === null ? 'wide' : 'in'}
+        data-look={looking ? (look === null ? 'wide' : 'in') : undefined}
         onClick={handleTap}
         // A finger on the board brings the whole of it back at once.
-        onPointerDown={() => {
+        onPointerDown={(e) => {
           if (camera !== null) setCamera(null);
+          if (!looking) return;
+          const at = fraction(e.clientX, e.clientY);
+          if (!at) return;
+          if (fingers.current.size === 0) moved.current = false;
+          swallowTap.current = false;
+          fingers.current.set(e.pointerId, at);
+          startGesture(look);
         }}
+        {...lookHandlers}
         style={{
           position: 'relative',
-          transform: cameraTransform(camera),
+          transform: cameraTransform(shown),
           transformOrigin: '0 0',
-          transition: `transform ${String(MOTION.camera.ms)}ms ${MOTION.camera.curve}`,
+          transition: handling
+            ? 'none'
+            : `transform ${String(MOTION.camera.ms)}ms ${MOTION.camera.curve}`,
           // As wide as the box, or as wide as its height allows: the board keeps its shape.
           width: `min(100cqw, calc(100cqh * ${ASPECT.toFixed(5)}))`,
           aspectRatio: String(ASPECT),
           userSelect: 'none',
           WebkitUserSelect: 'none',
-          touchAction: 'manipulation',
+          // The full body's board takes two fingers itself; today's lets the phone have them.
+          touchAction: looking ? 'none' : 'manipulation',
           // the numbers on the pieces are set in the kit's typeface, like every other
           fontFamily: TYPE.family,
         }}
