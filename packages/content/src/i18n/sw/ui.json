@@ -841,5 +841,15 @@
   "mode.newborn.name": "Mtoto mchanga",
   "mode.newborn.line": "Mtoto aliyezaliwa sasa hivi: maambukizi ya mama yake huja kwanza, pamoja na kingamwili zake.",
   "mode.weakened.name": "Mwili dhaifu",
-  "mode.weakened.line": "Ngumu, katika mwili wenye ugonjwa mmoja au miwili ya muda mrefu."
+  "mode.weakened.line": "Ngumu, katika mwili wenye ugonjwa mmoja au miwili ya muda mrefu.",
+  "action.nodeengulf": "Makrofaji wa tezi",
+  "selection.noNodeTarget": "Hakuna kitu katika tezi ya limfu ambacho makrofaji wake anaweza kumeza",
+  "commandBar.nodeHint": "Gusa kimelea kinachong'aa: makrofaji wa tezi ya limfu anakimeza bure",
+  "inspect.lymphNode": "Tezi ya limfu, afya {hp} kati ya {max}, ndani {held}",
+  "inspect.lymphNodeClosed": "Imefungwa: hakuna kinachopita hapa hadi isafishwe",
+  "inspect.lymphNodeAte": "Makrofaji wake ameshameza zamu hii",
+  "arrivals.unseen": "Imefika bila kuonekana: macho yameumia",
+  "arrivals.fromMotherPlacenta": "Kutoka kwa mama, kupitia kondo la nyuma",
+  "arrivals.fromMotherBirth": "Kutoka kwa mama, wakati wa kuzaliwa",
+  "effects.wholeGame": "Mchezo wote"
 }

@@ -320,6 +320,30 @@ export function InspectSheet({
           </span>
         </div>
       ) : null}
+      {info.lymphNode !== undefined ? (
+        // THE LYMPH NODE AT THIS STEP (queue Q26; drawn 22 December 2026): how worn it is, what
+        // has settled in it, and whether its own macrophage has eaten this turn. Every number is
+        // the engine's, read from the view; whether it is closed is the engine's `nodeClosed`.
+        <div data-sheet-node={info.lymphNode.lane} style={{ ...ROW, flexWrap: 'wrap' }}>
+          <span>
+            {t('inspect.lymphNode', {
+              hp: info.lymphNode.hp,
+              max: info.lymphNode.max,
+              held: info.lymphNode.held,
+            })}
+            {info.lymphNode.closed ? (
+              <span style={{ display: 'block', fontSize: '0.8125rem', color: TONE.bad }}>
+                {t('inspect.lymphNodeClosed')}
+              </span>
+            ) : null}
+            {info.lymphNode.ate ? (
+              <span style={{ display: 'block', fontSize: '0.8125rem', color: COLOUR.inkSoft }}>
+                {t('inspect.lymphNodeAte')}
+              </span>
+            ) : null}
+          </span>
+        </div>
+      ) : null}
     </div>
   );
 }

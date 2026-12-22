@@ -841,5 +841,15 @@
   "mode.newborn.name": "新生儿",
   "mode.newborn.line": "刚出生的婴儿：母亲的感染先到，她的抗体也随之而来。",
   "mode.weakened.name": "虚弱的身体",
-  "mode.weakened.line": "困难，在一个患有一两种长期疾病的身体里。"
+  "mode.weakened.line": "困难，在一个患有一两种长期疾病的身体里。",
+  "action.nodeengulf": "淋巴结巨噬细胞",
+  "selection.noNodeTarget": "淋巴结里没有它的巨噬细胞能吞噬的东西",
+  "commandBar.nodeHint": "点击高亮的病原体：淋巴结的巨噬细胞会免费吞噬它",
+  "inspect.lymphNode": "淋巴结，健康 {hp}/{max}，里面有 {held} 个",
+  "inspect.lymphNodeClosed": "已关闭：清除之前，什么都不能从这里通过",
+  "inspect.lymphNodeAte": "它的巨噬细胞本回合已经吞噬过了",
+  "arrivals.unseen": "未被看见就到了：眼睛受损",
+  "arrivals.fromMotherPlacenta": "来自母亲，经过胎盘",
+  "arrivals.fromMotherBirth": "来自母亲，在出生时",
+  "effects.wholeGame": "整局游戏"
 }

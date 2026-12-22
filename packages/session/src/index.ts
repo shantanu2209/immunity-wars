@@ -36,6 +36,7 @@ export {
   type LessonReplay,
 } from './lesson.js';
 export { poolFor, type Pool } from './pool.js';
+export { UNSEEN_NAME } from '@immunity-wars/session-core';
 export { scenarioStars, startScenario, type ScenarioResult } from './scenario.js';
 export { RelayError, RelayRoom, RelaySession, type RelayOptions, type RoomEvent } from './relay.js';
 export { asPlayerRef, newPlayerRef } from './player-ref.js';

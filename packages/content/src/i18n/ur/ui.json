@@ -841,5 +841,15 @@
   "mode.newborn.name": "نومولود",
   "mode.newborn.line": "ابھی پیدا ہوا بچہ: پہلے ماں کے انفیکشن آتے ہیں، اور ان کے ساتھ اس کی اینٹی باڈیز بھی۔",
   "mode.weakened.name": "کمزور جسم",
-  "mode.weakened.line": "مشکل، ایک ایسے جسم میں جسے ایک یا دو طویل بیماریاں ہوں۔"
+  "mode.weakened.line": "مشکل، ایک ایسے جسم میں جسے ایک یا دو طویل بیماریاں ہوں۔",
+  "action.nodeengulf": "لمف نوڈ کا میکروفیج",
+  "selection.noNodeTarget": "لمف نوڈ میں ایسا کچھ نہیں جسے اس کا میکروفیج نگل سکے",
+  "commandBar.nodeHint": "چمکتے جراثیم پر ٹیپ کریں: لمف نوڈ کا میکروفیج اسے مفت نگل لے گا",
+  "inspect.lymphNode": "لمف نوڈ، صحت {max} میں سے {hp}، اندر {held}",
+  "inspect.lymphNodeClosed": "بند: صاف ہونے تک یہاں سے کچھ پار نہیں ہوتا",
+  "inspect.lymphNodeAte": "اس کا میکروفیج اس باری پہلے ہی نگل چکا ہے",
+  "arrivals.unseen": "ان دیکھا آیا: آنکھیں زخمی ہیں",
+  "arrivals.fromMotherPlacenta": "ماں سے، آنول کے راستے",
+  "arrivals.fromMotherBirth": "ماں سے، پیدائش کے وقت",
+  "effects.wholeGame": "پورا کھیل"
 }

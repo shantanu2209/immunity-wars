@@ -841,5 +841,15 @@
   "mode.newborn.name": "مولود جديد",
   "mode.newborn.line": "طفل وُلد للتو: تأتي عدوى أمه أولًا، ومعها أجسامها المضادة.",
   "mode.weakened.name": "جسم ضعيف",
-  "mode.weakened.line": "صعب، في جسم مصاب بمرض أو مرضين طويلَي الأمد."
+  "mode.weakened.line": "صعب، في جسم مصاب بمرض أو مرضين طويلَي الأمد.",
+  "action.nodeengulf": "بلعم العقدة",
+  "selection.noNodeTarget": "لا شيء في عقدة لمفية يستطيع بلعمها ابتلاعه",
+  "commandBar.nodeHint": "انقر على العامل الممرض المضيء: يبتلعه بلعم العقدة اللمفية مجانًا",
+  "inspect.lymphNode": "عقدة لمفية، الصحة {hp} من {max}، وفيها {held}",
+  "inspect.lymphNodeClosed": "مغلقة: لا يعبر شيء من هنا حتى تصفو",
+  "inspect.lymphNodeAte": "ابتلع بلعمها بالفعل في هذا الدور",
+  "arrivals.unseen": "وصل دون أن يُرى: العينان مصابتان",
+  "arrivals.fromMotherPlacenta": "من الأم، عبر المشيمة",
+  "arrivals.fromMotherBirth": "من الأم، أثناء الولادة",
+  "effects.wholeGame": "طوال اللعبة"
 }

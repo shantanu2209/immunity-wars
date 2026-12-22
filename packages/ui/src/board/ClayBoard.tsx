@@ -64,6 +64,7 @@ import {
   type BoardTarget,
   type DisplayToken,
   type IntegrityState,
+  type NodeQueries,
   type ReadyTurn,
 } from './Board';
 import { ZOOM_WATCHING, cameraTransform, focusFor, type Focus } from './camera';
@@ -123,6 +124,8 @@ export const CLAY_HEALTH: Record<IntegrityState, string> = {
 
 /** The arc of health round an organ's coin: where it starts and how far it runs, in degrees. */
 const ARC = { r: 35.5, sweep: 150, gap: 7 };
+/** A lymph node's arc, as a share of an organ coin's: it goes round the node the board draws. */
+const NODE_ARC_K = 0.5;
 function arcPath(c: Pt, from: number, to: number, k = 1): string {
   const rr = ARC.r * k;
   const at = (deg: number): string => {
@@ -178,17 +181,20 @@ function Health({
   max,
   at,
   k = 1,
+  turn = 0,
 }: {
   hp: number;
   max: number;
   at: Pt;
   /** How large the coin is drawn, as a share of today's board's: the arc goes round it. */
   k?: number;
+  /** Degrees to turn the arc from facing away from the bloodstream: a lymph node's lies beside its way in. */
+  turn?: number;
 }): ReactElement | null {
   if (max <= 0) return null;
   const state = integrityState(hp, max);
   // The arc is centred on the side of the coin away from the bloodstream, where nothing else is.
-  const out = (Math.atan2(at.y - HUB_POS.y, at.x - HUB_POS.x) * 180) / Math.PI;
+  const out = (Math.atan2(at.y - HUB_POS.y, at.x - HUB_POS.x) * 180) / Math.PI + turn;
   const each = (ARC.sweep - ARC.gap * (max - 1)) / max;
   return (
     <>
@@ -507,6 +513,7 @@ export function ClayBoard({
   selectedResident = null,
   targets = [],
   readyTurn = {},
+  nodes = {},
   onTap,
   fill = false,
   art = '/art/',
@@ -526,6 +533,8 @@ export function ClayBoard({
   targets?: BoardTarget[];
   /** The session's per-cell return turn: what a spent cell's badge shows. */
   readyTurn?: ReadyTurn;
+  /** What the session says of each lymph node, in a game that has them (queue Q26). */
+  nodes?: NodeQueries;
   /**
    * THE ONE TAP PATH (ruling of 4 September 2026; tap.ts). Every tap on the board resolves to the
    * nearest candidate within reach: a legal target, one of the player's cells where it is drawn,
@@ -540,7 +549,7 @@ export function ClayBoard({
 }): ReactElement {
   const organs =
     (view['organs'] as Record<string, { hp?: unknown; max?: unknown }> | undefined) ?? {};
-  const byNode = buildNodeModel(view, readyTurn);
+  const byNode = buildNodeModel(view, readyTurn, nodes);
   // Today's board, or the full body's when the game has an organ today's board does not draw.
   const layout = layoutOf(view as { organs?: unknown });
   const boardOrgans = organsOf(layout);
@@ -567,7 +576,11 @@ export function ClayBoard({
           payload: { kind: 'resident', organ: t.organ, node: node.inspect },
         });
     });
-    if (node.inspect.invaders.length > 0 || node.inspect.resident !== null)
+    if (
+      node.inspect.invaders.length > 0 ||
+      node.inspect.resident !== null ||
+      node.inspect.lymphNode !== undefined
+    )
       candidates.push({
         kind: 'node',
         pos: node.pos,
@@ -820,6 +833,34 @@ export function ClayBoard({
                 data-state={max > 0 ? integrityState(hp, max) : undefined}
               >
                 <Health hp={hp} max={max} at={at} k={coinK} />
+              </g>
+            );
+          })}
+          {/* THE LYMPH NODES AS PLACES (queue Q26): each node's health as an arc beside its way in,
+              where the lane runs on either side of it, and a ring when nothing crosses through. */}
+          {[...byNode.values()].map((node) => {
+            const n = node.inspect.lymphNode;
+            if (!n) return null;
+            return (
+              <g
+                key={`node-${n.lane}`}
+                data-lymph-node={n.lane}
+                data-hp={n.hp}
+                data-max={n.max}
+                data-closed={n.closed ? 'true' : undefined}
+              >
+                <Health hp={n.hp} max={n.max} at={node.pos} k={NODE_ARC_K * coinK} turn={90} />
+                {n.closed && (
+                  <circle
+                    cx={node.pos.x}
+                    cy={node.pos.y}
+                    r={ARC.r * NODE_ARC_K * coinK + 4}
+                    fill="none"
+                    stroke={COLOUR.coralLit}
+                    strokeWidth={2}
+                    strokeDasharray="4 3"
+                  />
+                )}
               </g>
             );
           })}

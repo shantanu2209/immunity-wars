@@ -841,5 +841,15 @@
   "mode.newborn.name": "નવજાત",
   "mode.newborn.line": "હમણાં જ જન્મેલું બાળક: પહેલાં માતાના ચેપ આવે છે, અને તેમની સાથે તેની ઍન્ટિબૉડી પણ.",
   "mode.weakened.name": "નબળું શરીર",
-  "mode.weakened.line": "મુશ્કેલ, એક કે બે લાંબા ગાળાના રોગો ધરાવતા શરીરમાં."
+  "mode.weakened.line": "મુશ્કેલ, એક કે બે લાંબા ગાળાના રોગો ધરાવતા શરીરમાં.",
+  "action.nodeengulf": "લસિકા ગાંઠનો મેક્રોફેજ",
+  "selection.noNodeTarget": "લસિકા ગાંઠમાં તેનો મેક્રોફેજ ગળી શકે એવું કંઈ નથી",
+  "commandBar.nodeHint": "ચમકતા રોગાણુ પર ટેપ કરો: લસિકા ગાંઠનો મેક્રોફેજ તેને મફત ગળી જશે",
+  "inspect.lymphNode": "લસિકા ગાંઠ, આરોગ્ય {max}માંથી {hp}, અંદર {held}",
+  "inspect.lymphNodeClosed": "બંધ: સાફ ન થાય ત્યાં સુધી અહીંથી કંઈ પસાર થતું નથી",
+  "inspect.lymphNodeAte": "તેના મેક્રોફેજે આ વારામાં પહેલેથી ગળી લીધું છે",
+  "arrivals.unseen": "વણદેખ્યું આવ્યું: આંખોને નુકસાન છે",
+  "arrivals.fromMotherPlacenta": "માતા પાસેથી, ઓર મારફતે",
+  "arrivals.fromMotherBirth": "માતા પાસેથી, જન્મ સમયે",
+  "effects.wholeGame": "આખી રમત"
 }

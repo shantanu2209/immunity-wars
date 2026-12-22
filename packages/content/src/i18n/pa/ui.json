@@ -841,5 +841,15 @@
   "mode.newborn.name": "ਨਵਜੰਮਿਆ",
   "mode.newborn.line": "ਹੁਣੇ ਜੰਮਿਆ ਬੱਚਾ: ਪਹਿਲਾਂ ਮਾਂ ਦੀਆਂ ਲਾਗਾਂ ਆਉਂਦੀਆਂ ਹਨ, ਅਤੇ ਉਨ੍ਹਾਂ ਨਾਲ ਉਸ ਦੀਆਂ ਐਂਟੀਬਾਡੀਆਂ ਵੀ।",
   "mode.weakened.name": "ਕਮਜ਼ੋਰ ਸਰੀਰ",
-  "mode.weakened.line": "ਔਖਾ, ਇੱਕ ਜਾਂ ਦੋ ਲੰਮੀਆਂ ਬਿਮਾਰੀਆਂ ਵਾਲੇ ਸਰੀਰ ਵਿੱਚ।"
+  "mode.weakened.line": "ਔਖਾ, ਇੱਕ ਜਾਂ ਦੋ ਲੰਮੀਆਂ ਬਿਮਾਰੀਆਂ ਵਾਲੇ ਸਰੀਰ ਵਿੱਚ।",
+  "action.nodeengulf": "ਲਸੀਕਾ ਗ੍ਰੰਥੀ ਦਾ ਮੈਕਰੋਫੇਜ",
+  "selection.noNodeTarget": "ਲਸੀਕਾ ਗ੍ਰੰਥੀ ਵਿੱਚ ਅਜਿਹਾ ਕੁਝ ਨਹੀਂ ਜਿਸਨੂੰ ਉਸਦਾ ਮੈਕਰੋਫੇਜ ਨਿਗਲ ਸਕੇ",
+  "commandBar.nodeHint": "ਚਮਕਦੇ ਰੋਗਾਣੂ 'ਤੇ ਟੈਪ ਕਰੋ: ਲਸੀਕਾ ਗ੍ਰੰਥੀ ਦਾ ਮੈਕਰੋਫੇਜ ਉਸਨੂੰ ਮੁਫ਼ਤ ਨਿਗਲ ਲਵੇਗਾ",
+  "inspect.lymphNode": "ਲਸੀਕਾ ਗ੍ਰੰਥੀ, ਸਿਹਤ {max} ਵਿੱਚੋਂ {hp}, ਅੰਦਰ {held}",
+  "inspect.lymphNodeClosed": "ਬੰਦ: ਸਾਫ਼ ਹੋਣ ਤੱਕ ਇੱਥੋਂ ਕੁਝ ਪਾਰ ਨਹੀਂ ਹੁੰਦਾ",
+  "inspect.lymphNodeAte": "ਇਸਦਾ ਮੈਕਰੋਫੇਜ ਇਸ ਵਾਰੀ ਪਹਿਲਾਂ ਹੀ ਨਿਗਲ ਚੁੱਕਾ ਹੈ",
+  "arrivals.unseen": "ਅਣਦੇਖਿਆ ਆਇਆ: ਅੱਖਾਂ ਜ਼ਖ਼ਮੀ ਹਨ",
+  "arrivals.fromMotherPlacenta": "ਮਾਂ ਤੋਂ, ਜੇਰ ਰਾਹੀਂ",
+  "arrivals.fromMotherBirth": "ਮਾਂ ਤੋਂ, ਜਨਮ ਸਮੇਂ",
+  "effects.wholeGame": "ਸਾਰੀ ਖੇਡ"
 }

@@ -841,5 +841,15 @@
   "mode.newborn.name": "A newborn",
   "mode.newborn.line": "A baby just born: its mother's infections come first, and her antibodies with them.",
   "mode.weakened.name": "A weakened body",
-  "mode.weakened.line": "Hard, in a body with one or two long-term conditions."
+  "mode.weakened.line": "Hard, in a body with one or two long-term conditions.",
+  "action.nodeengulf": "Node macrophage",
+  "selection.noNodeTarget": "Nothing in a lymph node its macrophage can engulf",
+  "commandBar.nodeHint": "Tap the highlighted pathogen: the lymph node's macrophage engulfs it, free",
+  "inspect.lymphNode": "Lymph node, health {hp} of {max}, holding {held}",
+  "inspect.lymphNodeClosed": "Closed: nothing crosses here until it clears",
+  "inspect.lymphNodeAte": "Its macrophage has already engulfed this turn",
+  "arrivals.unseen": "Arrived unseen: the Eyes are damaged",
+  "arrivals.fromMotherPlacenta": "From the mother, across the placenta",
+  "arrivals.fromMotherBirth": "From the mother, during birth",
+  "effects.wholeGame": "All game"
 }

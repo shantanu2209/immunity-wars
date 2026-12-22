@@ -55,3 +55,39 @@ describe("a new card's face", () => {
     );
   }
 });
+
+/*
+ * WHAT A NEW CARD SAYS OF HOW IT CAME (ruled 22 December 2026, the full-body board on UAT): a
+ * newborn's infection from its mother says so, across the placenta or during birth (queue Q30),
+ * and one that arrived unseen says the Eyes are damaged (Q28). A card that is neither says neither.
+ * Control: pnpm ci:selftest new-card-says-the-mother.
+ */
+describe('a new card says how it came', () => {
+  const draw = (extra: Record<string, unknown>, disease = 'Rubella'): string =>
+    renderToStaticMarkup(
+      createElement(ArrivalsGrid, {
+        arrivals: [
+          { disease, type: 'virus', lane: 'blood', remembered: false, novel: false, ...extra },
+        ],
+        onCard: () => undefined,
+      }),
+    );
+
+  it('from the mother, by the way it came', () => {
+    expect(draw({ mother: 'placenta' }), 'A CARD FROM THE MOTHER DOES NOT SAY SO').toContain(
+      'data-arrival-mother="placenta"',
+    );
+    expect(draw({ mother: 'birth' })).toContain('data-arrival-mother="birth"');
+  });
+
+  it('unseen, as the unknown pathogen', () => {
+    const html = draw({ unseen: true, novel: true }, '');
+    expect(html).toContain('data-arrival-unseen');
+  });
+
+  it('neither, on an ordinary card', () => {
+    const html = draw({});
+    expect(html).not.toContain('data-arrival-mother');
+    expect(html).not.toContain('data-arrival-unseen');
+  });
+});

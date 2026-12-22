@@ -150,12 +150,25 @@ function ArrivalCard({
           {family}
         </span>
       ) : null}
-      {arrival.lane !== null ? (
+      {arrival.mother ? (
+        // A newborn's infection from its mother (queue Q30; ruled 22 December 2026).
+        <span data-arrival-mother={arrival.mother} style={{ ...SMALL, fontWeight: 800 }}>
+          {arrival.mother === 'placenta'
+            ? t('arrivals.fromMotherPlacenta')
+            : t('arrivals.fromMotherBirth')}
+        </span>
+      ) : null}
+      {arrival.lane !== null && arrival.mother !== 'placenta' ? (
         // The route it came in by: what planning is planned against.
         <span style={SMALL}>{t('arrivals.via', { place: routeDisplayName(arrival.lane) })}</span>
       ) : null}
       {arrival.novel ? (
-        <span style={{ ...SMALL, fontWeight: 800, color: TONE.bad }}>{t('arrivals.novel')}</span>
+        <span
+          {...(arrival.unseen === true ? { 'data-arrival-unseen': '' } : {})}
+          style={{ ...SMALL, fontWeight: 800, color: TONE.bad }}
+        >
+          {arrival.unseen === true ? t('arrivals.unseen') : t('arrivals.novel')}
+        </span>
       ) : null}
       {arrival.remembered ? (
         // Actionable, so it is a tag on the front: the ring on the board is one tap.

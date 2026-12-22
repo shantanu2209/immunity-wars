@@ -1863,6 +1863,66 @@ const CONTROLS: readonly Control[] = [
     expect: 'A HIDDEN MODE IS OFFERED OUTSIDE UAT',
   },
   {
+    id: 'node-swallow-once-a-turn',
+    why: 'Section 83: a lymph node’s own macrophage swallows once a turn, and the body offers it only while it has not. With the offer made whether or not it has eaten, the node test must FAIL saying it was offered twice in a turn.',
+    file: 'packages/ui/src/play/offered.ts',
+    mutate: (t) => t.replace("    if (nodes[lane]?.['ate'] === true) continue;\n", ''),
+    gate: 'pnpm --filter @immunity-wars/session-tests exec vitest run src/node-offers.test.ts',
+    expect: 'IT WAS OFFERED TWICE IN A TURN',
+  },
+  {
+    id: 'node-row-only-with-the-nodes',
+    why: 'Section 83: the node’s swallow is a row of the body only in a game that has the nodes as places, so no other game’s rows change. With the row in every game, the node test must FAIL saying a game without the nodes offers it.',
+    file: 'packages/ui/src/play/offered.ts',
+    mutate: (t) => t.replace('if (needs !== undefined && g[needs] === undefined) continue;', ''),
+    gate: 'pnpm --filter @immunity-wars/session-tests exec vitest run src/node-offers.test.ts',
+    expect: 'A GAME WITHOUT THE NODES OFFERS THE NODE’S SWALLOW',
+  },
+  {
+    id: 'unseen-infection-is-hidden-from-the-screens',
+    why: 'Section 83: an infection that arrived unseen, with the Eyes damaged, is the unknown pathogen everywhere the screens look, its name in none of what they are given. With an unseen invader handed over as the engine holds it, the test must FAIL saying the screens were told what it is.',
+    file: 'packages/session-core/src/unseen.ts',
+    mutate: (t) =>
+      t.replace(
+        "if (typeof o['id'] === 'string' && ids.has(o['id']) && 'disease' in o) return masked(o);",
+        '',
+      ),
+    gate: 'pnpm --filter @immunity-wars/session-tests exec vitest run src/hidden-and-body.test.ts',
+    expect: 'THE SCREENS WERE TOLD WHAT AN UNSEEN INFECTION IS',
+  },
+  {
+    id: 'unseen-infection-is-not-named-in-the-log',
+    why: 'Section 83: a line of the log about an infection nobody can yet tell says the unknown pathogen. With the lines left as the engine wrote them, the test must FAIL saying the log named it.',
+    file: 'packages/session-core/src/unseen.ts',
+    mutate: (t) => t.replace("return { ...o, msg: maskLine(o['msg'], names) };", 'return o;'),
+    gate: 'pnpm --filter @immunity-wars/session-tests exec vitest run src/hidden-and-body.test.ts',
+    expect: 'THE LOG NAMED AN UNSEEN INFECTION',
+  },
+  {
+    id: 'conditions-are-in-the-top-bar',
+    why: 'Section 83: a weakened body’s long-term conditions are a chip each in the top bar. With the chips left out, the test must FAIL saying the conditions are not in the top bar.',
+    file: 'packages/ui/src/play/effects.ts',
+    mutate: (t) =>
+      t.replace(
+        'for (const k of view.queries.conditions ?? []) {',
+        'for (const k of [] as string[]) {',
+      ),
+    gate: 'pnpm --filter @immunity-wars/session-tests exec vitest run src/hidden-and-body.test.ts',
+    expect: "A WEAKENED BODY'S CONDITIONS ARE NOT IN THE TOP BAR",
+  },
+  {
+    id: 'new-card-says-the-mother',
+    why: 'Section 83: a newborn’s infection from its mother says so on its card. With the line taken off, the card’s test must FAIL saying a card from the mother does not say so.',
+    file: 'packages/ui/src/play/Arrivals.tsx',
+    mutate: (t) =>
+      t.replace(
+        '<span data-arrival-mother={arrival.mother}',
+        '<span data-arrival-from={arrival.mother}',
+      ),
+    gate: 'pnpm --filter @immunity-wars/ui exec vitest run src/play/Arrivals.test.ts',
+    expect: 'A CARD FROM THE MOTHER DOES NOT SAY SO',
+  },
+  {
     id: 'unlock-locked-pack-needs-the-record',
     why: 'Section 52, the unlock layer: a locked pack is unlocked only when this device’s record names it. With every pack read as unlocked, the unlock test must FAIL saying a locked pack was unlocked without the record.',
     file: 'packages/app/src/unlocks.ts',

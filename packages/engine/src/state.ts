@@ -302,6 +302,11 @@ export interface GameState {
   made: Record<string, number>;
   memory: Record<string, boolean>;
   vaccine: Record<string, number>;
+  /**
+   * Every disease the body has met, the pool a reinfection is drawn from. `true` once it was seen;
+   * `false` while it has come only unseen, with the Eyes damaged (queue Q28), so it cannot yet be
+   * vaccinated against.
+   */
   seen: Record<string, boolean>;
   clone: number;
   cloneFound: boolean;

@@ -33,6 +33,8 @@ export {
   kidneyLeak,
   marrowBroken,
   memoryHit,
+  nodeClosed,
+  nodeEatable,
   placeDist,
   regenBreakdown,
   samePlace,

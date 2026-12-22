@@ -19,6 +19,10 @@ export interface RevealArrival {
   lane: string | null;
   remembered: boolean;
   novel: boolean;
+  /** It arrived while the Eyes were damaged: the session hands it out unnamed (queue Q28). */
+  unseen?: boolean;
+  /** A newborn's infection from its mother (queue Q30): across the placenta, or during birth. */
+  mother?: 'placenta' | 'birth' | null;
 }
 
 export interface RevealCrisis {
