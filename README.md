@@ -57,9 +57,9 @@ Where the work stands, phase by phase, is in [CLAUDE.md](CLAUDE.md) and
 
 ### About the security alerts
 
-GitHub's Dependabot page may show open alerts. Each one is accepted on the record, with what
-would end it, in [docs/SECURITY_NOTES.md](docs/SECURITY_NOTES.md): they sit in build tools that
-run once on inputs we chose, not in anything that serves players. Run `pnpm audit` as well as
+GitHub's Dependabot page had no open alerts on 22 December 2026, when the last 29 were cleared.
+Any that appear later are recorded, cleared or accepted with what would end them, in
+[docs/SECURITY_NOTES.md](docs/SECURITY_NOTES.md). Run `pnpm audit` as well as
 reading the alerts.
 
 ---

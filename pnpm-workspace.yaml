@@ -112,10 +112,28 @@ overrides:
   # output). Dev-only: vite's optional minifier, and workbox-build > @rollup/plugin-terser
   # minifying the service worker. Every consumer asks for ^5.
   'terser@>=5.0.0 <5.51.3': '^5.51.3'
-  # tar: GHSA-ph3c-p786-j4rp (high: a PAX size of Infinity passes validation), the one of tar's
-  # twenty fixed in 7.x. Dev-only: @capacitor/cli, which asks for ^7.5.3 (its 9.0.0 too). The other
-  # nineteen are fixed only in tar 8, outside that range, and are accepted in the notes.
-  'tar@>=7.0.0 <7.5.24': '^7.5.24'
+  # The clear-out of 22 December 2026 (docs/SECURITY_NOTES.md, "Added 22 December 2026 — every
+  # alert cleared"). tar's pin of 4 December is gone: @capacitor/cli 8.7.1 asks for tar ^8.0.2,
+  # past all twenty-two of its advisories. Drop each pin below when the lock resolves past it.
+  # semver: GHSA alerts on 6.3.1 (Babel) and 7.8.5 (Capacitor's CLI, sharp), regular-expression
+  # denial of service in range parsing. Dev-only. Each fix is inside every consumer's range.
+  'semver@>=6.0.0 <6.3.2': '^6.3.2'
+  'semver@>=7.0.0 <7.8.6': '^7.8.6'
+  # minimatch 11: one low alert (a proto key in the shared matcher cache). Dev-only: eslint,
+  # typescript-eslint, glob 14. Inside every consumer's ^11.
+  'minimatch@>=11.0.0 <11.0.10': '^11.0.10'
+  # glob 11 under workbox-build, and minimatch 10 under it: the two alerts accepted on 25 November
+  # and 4 December. workbox-build 7.4.1 asks for glob ^11.0.1, so this is OUTSIDE its range, taken
+  # on Shantanu's word of 22 December to clear every alert. workbox-build calls only globSync,
+  # which glob 14 keeps unchanged; the PWA build is checked by the build gate and the worker's
+  # entry count.
+  'glob@>=11.0.0 <13.0.7': '^14.0.6'
+  # plist: one high alert (uncontrolled recursion in the binary parser). Dev-only: Capacitor's CLI
+  # (cordova.js, spm.js), native-run and simple-plist, all asking for ^3.1.0. OUTSIDE that range,
+  # taken on the same word: plist 5 is ESM, loaded through Node 22's require(esm), and every
+  # caller uses only parse and build, which it still exports. Its users are iOS paths and the
+  # Cordova plugin step of `cap sync`, which has no Cordova plugins here.
+  'plist@<5.0.1': '^5.2.2'
 
 minimumReleaseAgeExclude:
   - '@vitest/coverage-v8@4.1.11'

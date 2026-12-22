@@ -889,3 +889,49 @@ own config. The reasoning of 25 November stands for all three.
   exercised (above); and the Gate 1 audit, since nothing a player sees changed.
 
 > ### The property, re-read 4 December 2026: no open advisory is in a process that listens. 22 are open, all in one-shot tools the maintainer runs on inputs the maintainer chose, each accepted above with what would end it.
+
+## Added 22 December 2026 — every alert cleared
+
+GitHub showed 29 open alerts on `main` at `b8c5301` (22 high, 6 moderate, 1 low). `pnpm audit`
+agreed. None was in the app, the relay, the tutor or the Android app's own runtime: the relay ships
+`ws`, the tutor the Anthropic SDK, the app React, react-dom and zod. Every one was in a build or
+test tool. Most had been accepted on 25 November and 4 December; the rest were new since. Shantanu asked for
+all of them to be cleared, not accepted (*"ideally let's address all 29, I don't like pending
+issues even minor ones"*), so the acceptances of 25 November and 4 December are withdrawn.
+
+| Alerts | Package | Reaches us through | Done |
+|---|---|---|---|
+| 22 (21 high, 1 moderate) | `tar` 7.5.24 | `@capacitor/cli` 8.5.3, which asked for `^7.5.3` | **Cleared:** `@capacitor/cli` to 8.7.1, which asks for `tar` ^8.0.2; 8.1.12 resolved. The pin of 4 December is removed |
+| 1 high | `plist` 3.1.1 | `@capacitor/cli` (`cordova.js`, `util/spm.js`), `native-run`, `simple-plist` (under `xcode`) | **Cleared:** an override to ^5.2.2, **outside** their ^3.1.0 |
+| 1 moderate | `glob` 11.1.0 | `vite-plugin-pwa` > `workbox-build` 7.4.1 | **Cleared:** an override to ^14.0.6, **outside** its ^11.0.1 |
+| 2 moderate | `minimatch` 10.2.6 | `glob` 11, above | **Cleared** with it: `glob` 14 asks for `minimatch` ^11 |
+| 1 low | `minimatch` 11.0.9 | `eslint`, `typescript-eslint`, `glob` 14 | **Cleared:** an override to ^11.0.10, inside every range; 11.0.20 resolved |
+| 2 moderate | `semver` 6.3.1 and 7.8.5 | Babel (6); `@capacitor/cli`, `sharp` (7) | **Cleared:** overrides to ^6.3.2 and ^7.8.6, inside every range |
+
+### What was checked for the two outside their range
+
+- **`glob` 14 under `workbox-build`.** `workbox-build` calls one function, `globSync(pattern, { cwd,
+  follow, ignore })` in `get-file-details.js`. Both versions were run on the built app with the
+  service worker's own pattern: 340 files each with no ignore list and 109 each with one, the same
+  files in the same order. The web build's worker precaches 264 entries from those files.
+- **`plist` 5 under Capacitor's CLI.** `plist` 5 is an ES module; on Node 22 it loads through
+  `require()`. Every caller uses only `parse` and `build`, which it still exports, and the CLI's
+  `tslib.__importDefault` form gets them too: `build` then `parse` gives the same value back.
+  `cordova.js` and `util/spm.js` load, `cap --version` answers 8.7.1, and `cap sync android` ran
+  through on a fresh Android web build. Its callers otherwise are iOS paths, which nothing here has.
+- **Capacitor's CLI on 8.7.1 with its runtime on 8.5.3.** The app's own `@capacitor/android` and
+  `@capacitor/core` are not moved, so the Android app's code is the same. The CLI's minor version
+  being ahead of the runtime is allowed inside one major.
+
+| Checked | Found |
+|---|---|
+| `pnpm audit`, before | 29: matches GitHub's alerts |
+| `pnpm audit`, after | No known vulnerabilities |
+| `pnpm verify` | Passed |
+| The web build | Passed; 264 entries precached |
+| The Android web build, then `cap sync android` | Passed |
+| **Not run here** | The Gradle build and the S25 check (`pnpm android:apk`, `pnpm android:check`), which need the PC. The next `pnpm android:apk` there is the first Gradle build after the CLI's `cap sync` on 8.7.1 |
+
+**Drop each override** when its consumers' own ranges reach the fix: `plist` when Capacitor's CLI,
+`native-run` and `simple-plist` ask for `plist` 5; `glob` when `workbox-build` asks for `glob` 13.0.7
+or later.
