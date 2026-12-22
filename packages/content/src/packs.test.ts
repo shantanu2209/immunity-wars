@@ -118,6 +118,7 @@ describe('the packs as they ship', () => {
       'ears',
       'lice',
       'extra',
+      'muscles',
     ]);
     expect(PACKS[0]?.access).toBe('free');
     expect(PACKS[1]?.access).toBe('locked');
@@ -145,7 +146,7 @@ describe('the packs as they ship', () => {
     const newborn = PACKS[9]?.brings.diseases ?? [];
     const food = PACKS[11]?.brings.diseases ?? [];
     const bites = PACKS[12]?.brings.diseases ?? [];
-    const themed = [13, 14, 15, 16, 17, 19, 20, 21, 22, 23, 24].flatMap(
+    const themed = [13, 14, 15, 16, 17, 19, 20, 21, 22, 23, 24, 25].flatMap(
       (i) => PACKS[i]?.brings.diseases ?? [],
     );
     expect(PACKS[5]?.brings.diseases).toEqual(
@@ -269,8 +270,9 @@ describe('the packs as they ship', () => {
     // weakened body.
     expect(PACKS[20]?.id).toBe('opportunists');
     expect(PACKS[20]?.access).toBe('locked');
-    expect(PACKS[20]?.needs).toEqual(['core', 'skin', 'tract']);
-    expect(PACKS[20]?.brings.diseases).toHaveLength(10);
+    // Queue Q46: two more opportunists, of the Muscles, so the pack needs them too.
+    expect(PACKS[20]?.needs).toEqual(['core', 'skin', 'tract', 'muscles']);
+    expect(PACKS[20]?.brings.diseases).toHaveLength(12);
     expect(MODES.filter((m) => m.packs.includes('opportunists')).map((m) => m.id)).toEqual([
       'weakened',
     ]);
@@ -283,6 +285,8 @@ describe('the packs as they ship', () => {
       [23, 'lice', 'free', [], ['vectors'], 4],
       // Queue Q45: the cards the parts already built can hold, free, needing every part they go to.
       [24, 'extra', 'free', [], [], 41],
+      // Queue Q46: the Muscles, an organ and its cards, locked.
+      [25, 'muscles', 'locked', ['muscles'], [], 3],
     ] as const) {
       expect(PACKS[i]?.id).toBe(id);
       expect(PACKS[i]?.access).toBe(access);
@@ -470,6 +474,7 @@ describe('a pack of its own is accepted (the rules permit, as well as refuse)', 
         'bones',
         'mouth',
         'ears',
+        'muscles',
         'appendix',
       ],
       routes: core(copy<Packs>(packsJson)).brings.routes,

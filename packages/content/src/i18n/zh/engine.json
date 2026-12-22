@@ -235,5 +235,6 @@
   "spread.passedOnWithABite": "<b>{disease}</b>通过叮咬传出了<b>{dz}</b>。",
   "spread.settledInTheLeftUncoatedIt": "<b>{disease}</b>在{name}定居了。如果不包裹，它会扩散到{name2}。",
   "spread.settledOnThe": "<b>{disease}</b>在{name}上定居了。",
-  "spread.spreadFromTheToThe": "<b>{disease}</b>从{name}扩散到了<b>{name2}</b>。"
+  "spread.spreadFromTheToThe": "<b>{disease}</b>从{name}扩散到了<b>{name2}</b>。",
+  "construct.theDamagedAlsoHurtTheIntegrity": "受损的{name}也伤到了<b>{name2}</b>：完好度 {hp}/{max}。"
 }

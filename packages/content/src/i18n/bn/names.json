@@ -512,5 +512,13 @@
   "disease.Barmah Forest fever": "বারমা ফরেস্ট জ্বর",
   "disease.Sindbis fever": "সিন্দবিস জ্বর",
   "disease.Onyong-nyong fever": "ওনিয়ং নিয়ং জ্বর",
-  "disease.Kingella kingae infection": "কিংগেলা কিংগে সংক্রমণ"
+  "disease.Kingella kingae infection": "কিংগেলা কিংগে সংক্রমণ",
+  "organ.muscles.name": "পেশি",
+  "organ.muscles.effect": "পেশি হারালে খেলা কখনো শেষ হয় না। প্রতিবার এদের ক্ষতি হলে কিডনিরও আঘাত লাগতে পারে",
+  "resident.muscles": "পেশির ম্যাক্রোফেজ",
+  "disease.Trichinosis": "ট্রাইকিনোসিস",
+  "disease.Tropical pyomyositis": "ট্রপিক্যাল পায়োমায়োসাইটিস",
+  "disease.Clostridium sordellii infection": "ক্লস্ট্রিডিয়াম সর্ডেলি সংক্রমণ",
+  "disease.Muscle microsporidiosis": "পেশির মাইক্রোস্পোরিডিওসিস",
+  "disease.Taenia crassiceps infection": "টিনিয়া ক্র্যাসিসেপস সংক্রমণ"
 }

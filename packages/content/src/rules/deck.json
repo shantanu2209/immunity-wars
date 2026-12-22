@@ -1756,6 +1756,31 @@
       "dz": "Kingella kingae infection",
       "type": "bacteria",
       "lane": "gut"
+    },
+    {
+      "dz": "Trichinosis",
+      "type": "worm",
+      "lane": "gut"
+    },
+    {
+      "dz": "Tropical pyomyositis",
+      "type": "bacteria",
+      "lane": "wound"
+    },
+    {
+      "dz": "Clostridium sordellii infection",
+      "type": "bacteria",
+      "lane": "wound"
+    },
+    {
+      "dz": "Muscle microsporidiosis",
+      "type": "hidden",
+      "lane": "gut"
+    },
+    {
+      "dz": "Taenia crassiceps infection",
+      "type": "worm",
+      "lane": "gut"
     }
   ]
 }

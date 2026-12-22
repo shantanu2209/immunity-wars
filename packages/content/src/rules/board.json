@@ -124,6 +124,20 @@
         "organ": "brain",
         "after": 3
       }
+    },
+    "muscles": {
+      "name": "Muscles",
+      "kind": "structure",
+      "integrity": 3,
+      "branch": 3,
+      "effect": "Losing the muscles never ends the game. Each time they are damaged, the kidneys may be hurt too",
+      "bio": "Muscle that is badly damaged breaks down and spills a protein called myoglobin into the blood. The kidneys filter it out, and too much of it clogs and harms them, which is why a crushed or infected muscle can lead to kidney failure. A body can live with badly damaged muscles: the danger is to the kidneys.",
+      "fedBy": ["wound"],
+      "nonFatal": true,
+      "alsoHurts": {
+        "organ": "kidneys",
+        "on": 2
+      }
     }
   },
   "ALL_ORGANS": ["heart", "lungs", "liver", "marrow", "brain", "spleen", "kidneys"],
@@ -195,6 +209,7 @@
     "eyes": "Ocular macrophage",
     "bones": "Osteal macrophage",
     "mouth": "Oral macrophage",
-    "ears": "Ear macrophage"
+    "ears": "Ear macrophage",
+    "muscles": "Muscle macrophage"
   }
 }

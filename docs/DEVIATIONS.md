@@ -2328,3 +2328,40 @@ original. **The rules version stays 4.3.0.**
 **Decided by:** Shantanu, 19 December 2026. Unruled, and his to overrule: the choice of the 41 and
 each one's kind, way in, organs and class; which four come from the body's own flora.
 **Test:** the Q45 cases. Mutation control `queue-q45-both-engines-deal-the-extra-pack`.
+
+## 46. The Muscles (queue Q46)
+
+**What changed.** The Muscles are an organ, of kind structure, health 3 and a branch of 3, fed from
+the blood as every organ is and straight from a Wound. Muscle that is damaged breaks down and spills
+myoglobin, which clogs the kidneys: so each time the Muscles are damaged, the kidneys lose 1 health
+too on a roll of 1 or 2, where the kidneys are in play. Losing the Muscles never ends the game. Its
+resident is a Muscle macrophage. It is a locked pack `muscles`, played by the hidden modes of the
+whole body.
+
+| Card | Kind | Way in | Organs | Class |
+|---|---|---|---|---|
+| Trichinosis | worm | Gut | the Muscles | EUK |
+| Tropical pyomyositis | bacterium | Wound | the Muscles | EXB |
+| Clostridium sordellii infection | bacterium | Wound | the Muscles | EXB |
+| Muscle microsporidiosis (locked opportunists pack) | hidden pathogen | Gut | the Muscles | EUK |
+| Taenia crassiceps infection (locked opportunists pack) | worm | Gut | the Muscles, the Skin | EUK |
+
+Where the Muscles are in play, Gas gangrene goes to the Muscles and the kidneys; Necrotising
+fasciitis to the Skin and the Muscles; Sarcocystosis to the Gut and the Muscles; the Coxsackie B
+virus infection to the heart, the Muscles and the brain.
+
+**Why.** Shantanu, 22 December 2026 ([`LOOK_PLAN.md`](LOOK_PLAN.md) §81): *"Muscles, then throat"*,
+then *"will go with your recommendations on each"* to rulings M1 to M6.
+
+**What it does not change.** No game that is not handed the pack. **The rules version stays 4.3.0.**
+
+**The oracle.** Made twice, in the content and in `tests/equivalence/src/ruled.ts`.
+
+**Decided by:** Shantanu, 22 December 2026. Unruled, and his to overrule: Tropical pyomyositis by a
+Wound, where in life it comes through the blood, often after a small injury; Muscle microsporidiosis
+by the Gut, where how it is caught is not known; Clostridium sordellii not drawn as a toxin maker;
+that a card by a Wound whose real organs include the Muscles always lands on the Muscles, its door,
+so Gas gangrene never reaches the kidneys straight; that only the Muscles hurt another organ.
+**Test:** the Q46 cases. Mutation controls `queue-q46-muscle-damage-hurts-the-kidneys`,
+`queue-q46-losing-the-muscles-is-no-loss`.
+

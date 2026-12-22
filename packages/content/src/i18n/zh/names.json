@@ -512,5 +512,13 @@
   "disease.Barmah Forest fever": "巴马森林热",
   "disease.Sindbis fever": "辛德毕斯热",
   "disease.Onyong-nyong fever": "奥尼昂尼昂热",
-  "disease.Kingella kingae infection": "金氏金氏菌感染"
+  "disease.Kingella kingae infection": "金氏金氏菌感染",
+  "organ.muscles.name": "肌肉",
+  "organ.muscles.effect": "失去肌肉不会结束游戏。肌肉每次受损，肾脏也可能受伤",
+  "resident.muscles": "肌肉巨噬细胞",
+  "disease.Trichinosis": "旋毛虫病",
+  "disease.Tropical pyomyositis": "热带化脓性肌炎",
+  "disease.Clostridium sordellii infection": "索氏梭菌感染",
+  "disease.Muscle microsporidiosis": "肌肉微孢子虫病",
+  "disease.Taenia crassiceps infection": "粗头绦虫感染"
 }

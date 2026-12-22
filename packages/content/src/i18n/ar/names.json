@@ -512,5 +512,13 @@
   "disease.Barmah Forest fever": "حمى غابة بارما",
   "disease.Sindbis fever": "حمى سندبيس",
   "disease.Onyong-nyong fever": "حمى أونيونغ نيونغ",
-  "disease.Kingella kingae infection": "عدوى الكنجلة الكنجية"
+  "disease.Kingella kingae infection": "عدوى الكنجلة الكنجية",
+  "organ.muscles.name": "العضلات",
+  "organ.muscles.effect": "خسارة العضلات لا تُنهي اللعبة أبدًا. كلما تضررت، قد تتأذى الكليتان أيضًا",
+  "resident.muscles": "البلعم العضلي",
+  "disease.Trichinosis": "داء الشعرينات",
+  "disease.Tropical pyomyositis": "التهاب العضل القيحي المداري",
+  "disease.Clostridium sordellii infection": "عدوى المطثية السوردلية",
+  "disease.Muscle microsporidiosis": "داء الأبواغ الدقيقة العضلي",
+  "disease.Taenia crassiceps infection": "عدوى الشريطية غليظة الرأس"
 }

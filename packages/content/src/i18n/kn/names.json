@@ -512,5 +512,13 @@
   "disease.Barmah Forest fever": "ಬಾರ್ಮಾ ಕಾಡಿನ ಜ್ವರ",
   "disease.Sindbis fever": "ಸಿಂಡ್‌ಬಿಸ್ ಜ್ವರ",
   "disease.Onyong-nyong fever": "ಓನ್ಯಾಂಗ್ ನ್ಯಾಂಗ್ ಜ್ವರ",
-  "disease.Kingella kingae infection": "ಕಿಂಗೆಲ್ಲಾ ಕಿಂಗೆ ಸೋಂಕು"
+  "disease.Kingella kingae infection": "ಕಿಂಗೆಲ್ಲಾ ಕಿಂಗೆ ಸೋಂಕು",
+  "organ.muscles.name": "ಸ್ನಾಯುಗಳು",
+  "organ.muscles.effect": "ಸ್ನಾಯುಗಳನ್ನು ಕಳೆದುಕೊಂಡರೂ ಆಟ ಎಂದಿಗೂ ಮುಗಿಯುವುದಿಲ್ಲ. ಅವಕ್ಕೆ ಪ್ರತಿ ಬಾರಿ ಹಾನಿಯಾದಾಗ ಮೂತ್ರಪಿಂಡಗಳಿಗೂ ಪೆಟ್ಟಾಗಬಹುದು",
+  "resident.muscles": "ಸ್ನಾಯು ಮ್ಯಾಕ್ರೋಫೇಜ್",
+  "disease.Trichinosis": "ಟ್ರೈಕಿನೋಸಿಸ್",
+  "disease.Tropical pyomyositis": "ಉಷ್ಣವಲಯದ ಪಯೋಮಯೋಸೈಟಿಸ್",
+  "disease.Clostridium sordellii infection": "ಕ್ಲಾಸ್ಟ್ರಿಡಿಯಮ್ ಸಾರ್ಡೆಲ್ಲಿ ಸೋಂಕು",
+  "disease.Muscle microsporidiosis": "ಸ್ನಾಯು ಮೈಕ್ರೋಸ್ಪೊರಿಡಿಯೋಸಿಸ್",
+  "disease.Taenia crassiceps infection": "ಟೀನಿಯಾ ಕ್ರಾಸಿಸೆಪ್ಸ್ ಸೋಂಕು"
 }

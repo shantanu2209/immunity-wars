@@ -512,5 +512,13 @@
   "disease.Barmah Forest fever": "Homa ya Msitu wa Barmah",
   "disease.Sindbis fever": "Homa ya Sindbis",
   "disease.Onyong-nyong fever": "Homa ya O'nyong-nyong",
-  "disease.Kingella kingae infection": "Maambukizi ya Kingella kingae"
+  "disease.Kingella kingae infection": "Maambukizi ya Kingella kingae",
+  "organ.muscles.name": "Misuli",
+  "organ.muscles.effect": "Kupoteza misuli hakumalizi mchezo kamwe. Kila inapoharibiwa, figo nazo zinaweza kuumia",
+  "resident.muscles": "Makrofaji wa misuli",
+  "disease.Trichinosis": "Trikinosisi",
+  "disease.Tropical pyomyositis": "Piomiositisi ya kitropiki",
+  "disease.Clostridium sordellii infection": "Maambukizi ya Clostridium sordellii",
+  "disease.Muscle microsporidiosis": "Mikrosporidiosisi ya misuli",
+  "disease.Taenia crassiceps infection": "Maambukizi ya Taenia crassiceps"
 }

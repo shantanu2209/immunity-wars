@@ -2605,6 +2605,41 @@
       "w": "Worldwide, in children under four, often after a cold or mouth ulcers.",
       "p": "No way to prevent it is known.",
       "r": "Antibiotics."
+    },
+    "Trichinosis": {
+      "d": "Trichinella spiralis is a tiny roundworm caught by eating raw or undercooked pork or wild meat; its young travel in the blood and curl up inside muscle fibres.",
+      "c": "Diarrhoea at first, then fever, swelling round the eyes, and sore, aching muscles.",
+      "w": "Worldwide, wherever people eat undercooked pork, wild boar or bear meat.",
+      "p": "Cooking meat right through.",
+      "r": "Albendazole medicine kills the worms in the gut; medicine for the pain and swelling helps the muscles."
+    },
+    "Tropical pyomyositis": {
+      "d": "An abscess deep inside a large muscle, usually made by Staphylococcus aureus; it was first described in the tropics, where it is still most common.",
+      "c": "A painful, hard, swollen muscle, often in the thigh, with a fever that grows over days.",
+      "w": "Hot countries, India among them; mostly children and young adults, sometimes after a small injury or hard exercise.",
+      "p": "There is no vaccine; a muscle that grows more painful and swollen with a fever needs a doctor.",
+      "r": "Antibiotics, and draining the pus."
+    },
+    "Clostridium sordellii infection": {
+      "d": "Clostridium sordellii lives in soil and sometimes in the gut; in a wound it makes toxins that kill tissue and make blood vessels leak.",
+      "c": "Pain and swelling round a wound, often with no fever, then a sudden fall in blood pressure.",
+      "w": "Worldwide but rare; after injuries, childbirth, or injecting drugs.",
+      "p": "Keeping wounds clean.",
+      "r": "Surgery to remove dead tissue, and antibiotics; it is a true emergency."
+    },
+    "Muscle microsporidiosis": {
+      "d": "Some microsporidia, tiny fungi that live only inside cells, such as Trachipleistophora, can grow inside muscle fibres in people whose immune system is very weak.",
+      "c": "Weak, painful muscles and a fever, over weeks.",
+      "w": "Worldwide but very rare; in people with advanced HIV or on medicines after a transplant.",
+      "p": "Treating the illness that weakened the immune system.",
+      "r": "Albendazole medicine, though it does not always work."
+    },
+    "Taenia crassiceps infection": {
+      "d": "Taenia crassiceps is a tapeworm of foxes; a person who swallows its eggs can grow its larval cysts under the skin and in the muscles.",
+      "c": "Lumps that grow under the skin and in the muscles, often of an arm or leg.",
+      "w": "Europe and North America; almost only in people with a weak immune system.",
+      "p": "Washing hands, and washing wild fruit and vegetables.",
+      "r": "Surgery to remove the cysts, with albendazole medicine."
     }
   },
   "DZSTATS": {
@@ -2966,6 +3001,11 @@
     "Barmah Forest fever": [2, 1, 2, 1, "Rare"],
     "Sindbis fever": [2, 1, 2, 1, "Rare"],
     "Onyong-nyong fever": [3, 1, 2, 1, "Rare"],
-    "Kingella kingae infection": [1, 2, 2, 2, "Rare"]
+    "Kingella kingae infection": [1, 2, 2, 2, "Rare"],
+    "Trichinosis": [1, 3, 2, 2, "Rare"],
+    "Tropical pyomyositis": [1, 3, 2, 1, "Rare"],
+    "Clostridium sordellii infection": [1, 5, 4, 2, "Rare"],
+    "Muscle microsporidiosis": [1, 3, 1, 2, "Rare"],
+    "Taenia crassiceps infection": [1, 2, 1, 2, "Rare"]
   }
 }

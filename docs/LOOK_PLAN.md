@@ -5678,3 +5678,31 @@ for five of them, are in all twenty languages, translated by Claude and read by 
 - **Control, fired:** `queue-q45-both-engines-deal-the-extra-pack`; and five mode controls re-aimed
   at the modes as they now read.
 - **Not deployed.** Nothing a player sees changed but forty-one entries in the library.
+
+
+## 81. Ruled 22 December 2026: the Muscles
+
+Asked which of the parts still unbuilt came first, he chose *"Muscles, then throat"*. Put to him as
+six rulings, each with a recommendation and the option closest to the science, he answered *"will go
+with your recommendations on each"*: M1, one organ, *Muscles*, of kind structure, health 3 and a
+branch of 3; M2, each time they are damaged the kidneys are hurt too on a roll of 1 or 2, as myoglobin
+from broken muscle clogs them; M3, losing them never ends the game; M4, fed from the blood and a
+Wound; M5, Trichinosis, Tropical pyomyositis and the Clostridium sordellii infection as new cards,
+Muscle microsporidiosis and the Taenia crassiceps infection in the locked opportunists pack, and Gas
+gangrene, Necrotising fasciitis, Sarcocystosis and the Coxsackie B virus infection sent to them where
+they are in play; M6, a *Muscle macrophage* and a locked pack, rules 4.3.0.
+
+### Built: queue Q46
+
+[`DEVIATIONS.md`](DEVIATIONS.md) #46 has the whole of it. The organ's names, effect, note and
+resident, the five cards' names and library text and the engine's one new sentence are in all twenty
+languages, translated by Claude and read by no native speaker. The medical review is regenerated:
+2,429 claims.
+
+- **Controls, each fired:** `queue-q46-muscle-damage-hurts-the-kidneys`,
+  `queue-q46-losing-the-muscles-is-no-loss`; and five mode controls and `reachability-report-whole`,
+  re-aimed at the files as they now read.
+- **Not deployed.** Nothing a player sees changed but five entries in the library.
+
+Next: the throat and sinuses, put to him first; then the screens.
+

@@ -48,7 +48,8 @@
         "mouth",
         "ears",
         "lice",
-        "extra"
+        "extra",
+        "muscles"
       ],
       "players": ["alone", "together"],
       "choose": false
@@ -78,6 +79,7 @@
         "ears",
         "lice",
         "extra",
+        "muscles",
         "newborn"
       ],
       "players": ["alone", "together"],
@@ -108,6 +110,7 @@
         "ears",
         "lice",
         "extra",
+        "muscles",
         "weakened",
         "hospital",
         "opportunists"

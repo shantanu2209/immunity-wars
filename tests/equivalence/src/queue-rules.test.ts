@@ -3250,10 +3250,11 @@ describe('Q40 and Q41 (docs/LOOK_PLAN.md sections 75 and 76): the rare pack, and
   // weakened body. Both engines agree byte for byte.
   const PACKS_HERE = [
     ['Q40', 'rare', 33],
-    ['Q41', 'opportunists', 10],
+    // Queue Q46 added two opportunists of the Muscles, so the whole body here has them too.
+    ['Q41', 'opportunists', 12],
   ] as const;
   const ALL_DISEASES = [...port.DECK_MASTER, ...DECK_MORE].filter((c) => !c.novel).map((c) => c.dz);
-  const ORGANS_FULL = [...BODY_TODAY, 'skin', 'gut', 'tract', 'eyes', 'bones'];
+  const ORGANS_FULL = [...BODY_TODAY, 'skin', 'gut', 'tract', 'eyes', 'bones', 'muscles'];
   const FULL = { diseases: ALL_DISEASES, organs: ORGANS_FULL, mechanics: [] };
   const fresh = (E: Engine, cfg: Raw, diff = 'normal'): Game =>
     E.newGame({ difficulty: diff, ...cfg }) as Game;
@@ -3594,5 +3595,142 @@ describe('Q45 (docs/LOOK_PLAN.md section 80): the cards the parts already built 
       'newborn',
       'weakened',
     ]);
+  });
+});
+
+describe('Q46 (docs/LOOK_PLAN.md section 81): the Muscles', () => {
+  // An organ of the body's structure, fed from the blood and a Wound, whose loss never ends the
+  // game. Muscle that is damaged spills myoglobin, which the kidneys must clear, so each time the
+  // muscles are damaged the kidneys are hurt too on a roll of 1 or 2. Both engines agree byte for
+  // byte.
+  const ALL_DISEASES = [...port.DECK_MASTER, ...DECK_MORE].filter((c) => !c.novel).map((c) => c.dz);
+  const ORGANS_FULL = [
+    ...BODY_TODAY,
+    'skin',
+    'gut',
+    'tract',
+    'eyes',
+    'bones',
+    'mouth',
+    'ears',
+    'muscles',
+  ];
+  const POOL = { diseases: ALL_DISEASES, organs: ORGANS_FULL, mechanics: [] };
+  const NO_MUSCLES = { ...POOL, organs: ORGANS_FULL.filter((o) => o !== 'muscles') };
+  const card = (dz: string): Raw => {
+    const c = [...port.DECK_MASTER, ...DECK_MORE].find((x) => x.dz === dz);
+    if (!c) throw new Error(`there is no card "${dz}": this test is aimed at nothing`);
+    return { ...c };
+  };
+  const fresh = (E: Engine, cfg: Raw, diff = 'training'): Game =>
+    E.newGame({ difficulty: diff, ...cfg }) as Game;
+  const invaders = (g: Game): Raw[] => g['invaders'] as unknown as Raw[];
+  const organs = (g: Game): Record<string, Raw> => g['organs'] as unknown as Record<string, Raw>;
+  const log = (g: Game): string => JSON.stringify(g['log']);
+  const deckOf = (g: Game): string[] => (g['deck'] as { dz: string }[]).map((c) => c.dz);
+  const CARDS = PACKS.find((p) => p.id === 'muscles')?.brings.diseases ?? [];
+
+  it('Q46: the muscles pack is three cards, locked, and every whole body plays it', () => {
+    expect(CARDS).toEqual([
+      'Trichinosis',
+      'Tropical pyomyositis',
+      'Clostridium sordellii infection',
+    ]);
+    expect(PACKS.find((p) => p.id === 'muscles')?.access).toBe('locked');
+    expect(MODES.filter((m) => m.packs.includes('muscles')).map((m) => m.id)).toEqual([
+      'fullBody',
+      'newborn',
+      'weakened',
+    ]);
+    for (const [name, E] of ENGINES) {
+      const deck = deckOf(fresh(E, { pool: POOL }, 'normal'));
+      for (const dz of CARDS) expect(deck, `${name} DOES NOT DEAL ${dz}`).toContain(dz);
+    }
+  });
+
+  it('Q46: each time the muscles are damaged the kidneys may be hurt too, on a 1 or 2', () => {
+    let hurt = 0;
+    let spared = 0;
+    for (let seed = 1; seed <= 40; seed += 1) {
+      const runs = ENGINES.map(([name, E]) => {
+        installRng(seed);
+        try {
+          const g = fresh(E, { pool: POOL });
+          for (const action of ['draw', 'beginCommand']) E.applyAction(g, { action } as never);
+          const iv = E.makeInvader(g, card('Tropical pyomyositis')) as unknown as Raw;
+          Object.assign(iv, { zone: 'branch', organ: 'muscles', step: 1 });
+          invaders(g).push(iv);
+          const kidneys = organs(g)['kidneys'] as Raw;
+          const before = kidneys['hp'] as number;
+          const muscles = (organs(g)['muscles'] as Raw)['hp'] as number;
+          E.applyAction(g, { action: 'endCommand' } as never);
+          const after = kidneys['hp'] as number;
+          if ((organs(g)['muscles'] as Raw)['hp'] === muscles) return null;
+          const line = log(g).includes('The damaged Muscles also hurt the <b>Kidneys</b>');
+          if (!line)
+            expect(
+              after,
+              `${name}, seed ${seed}: THE KIDNEYS FELL WITH NO WORD OF THE MUSCLES`,
+            ).toBe(before);
+          else
+            expect(
+              after,
+              `${name}, seed ${seed}: THE LOG SAYS SO, THE KIDNEYS DID NOT FALL`,
+            ).toBeLessThan(before);
+          if (line) hurt += 1;
+          else spared += 1;
+          return JSON.stringify(normalise(g));
+        } finally {
+          restoreRng();
+        }
+      });
+      expect(runs[0], `seed ${seed}`).toEqual(runs[1]);
+    }
+    expect(hurt, 'THE KIDNEYS WERE NEVER HURT BY THE MUSCLES').toBeGreaterThan(0);
+    expect(spared, 'THE KIDNEYS WERE HURT EVERY TIME').toBeGreaterThan(0);
+  });
+
+  it('Q46: losing the muscles never ends the game', () => {
+    for (const [name, E] of ENGINES) {
+      installRng(4);
+      try {
+        const g = fresh(E, { pool: POOL });
+        const m = organs(g)['muscles'] as Raw;
+        m['hp'] = 0;
+        m['failed'] = true;
+        for (const action of ['draw', 'beginCommand', 'endCommand'])
+          E.applyAction(g, { action } as never);
+        expect(g['lost'], `${name}: LOSING THE MUSCLES ENDED THE GAME`).toBeFalsy();
+      } finally {
+        restoreRng();
+      }
+    }
+  });
+
+  it('Q46: gas gangrene goes to the muscles where they are in play, and elsewhere where not', () => {
+    for (const [name, E] of ENGINES) {
+      const seen = new Set<string>();
+      const without = new Set<string>();
+      for (let seed = 1; seed <= 30; seed += 1) {
+        installRng(seed);
+        try {
+          seen.add(
+            (E.makeInvader(fresh(E, { pool: POOL }), card('Gas gangrene')) as unknown as Raw)[
+              'organ'
+            ] as string,
+          );
+          without.add(
+            (E.makeInvader(fresh(E, { pool: NO_MUSCLES }), card('Gas gangrene')) as unknown as Raw)[
+              'organ'
+            ] as string,
+          );
+        } finally {
+          restoreRng();
+        }
+      }
+      // A Wound card lands on the muscles, its door's own organ, as Typhoid lands on the gut.
+      expect([...seen], `${name}: WITH THE MUSCLES`).toEqual(['muscles']);
+      expect(without.has('muscles'), `${name}: WITHOUT THE MUSCLES`).toBe(false);
+    }
   });
 });

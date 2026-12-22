@@ -8,7 +8,7 @@ this same data.
 
 Generated 2026-12-22 from `packages/content/src` — pack `immunity-wars-core`, content `1.6.0`, rules `4.3.0`.
 
-**2397 claims.** Game mechanics are deliberately excluded: how a disease behaves on
+**2429 claims.** Game mechanics are deliberately excluded: how a disease behaves on
 the board, how many hits it takes, its antigen class, its entry route and the four stat bars are
 design decisions rather than medical claims, and are not here to be reviewed. **One exception:**
 each card's "Can infect" line is included, labelled as a game simplification, so that a case
@@ -4065,6 +4065,61 @@ Every word of text the app shows on a disease card. **The two fields to check fi
 | `DISEASE/Kingella kingae infection/Treat` | Treat | Antibiotics. |
 | `DISEASE/Kingella kingae infection/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Bones and joints, Heart. |
 
+### Trichinosis
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Trichinosis/Discovered` | Discovered | Trichinella spiralis is a tiny roundworm caught by eating raw or undercooked pork or wild meat; its young travel in the blood and curl up inside muscle fibres. |
+| `DISEASE/Trichinosis/Causes` | Causes | Diarrhoea at first, then fever, swelling round the eyes, and sore, aching muscles. |
+| `DISEASE/Trichinosis/Found` | Found | Worldwide, wherever people eat undercooked pork, wild boar or bear meat. |
+| `DISEASE/Trichinosis/Prevent` | Prevent | Cooking meat right through. |
+| `DISEASE/Trichinosis/Treat` | Treat | Albendazole medicine kills the worms in the gut; medicine for the pain and swelling helps the muscles. |
+| `DISEASE/Trichinosis/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Muscles. |
+
+### Tropical pyomyositis
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Tropical pyomyositis/Discovered` | Discovered | An abscess deep inside a large muscle, usually made by Staphylococcus aureus; it was first described in the tropics, where it is still most common. |
+| `DISEASE/Tropical pyomyositis/Causes` | Causes | A painful, hard, swollen muscle, often in the thigh, with a fever that grows over days. |
+| `DISEASE/Tropical pyomyositis/Found` | Found | Hot countries, India among them; mostly children and young adults, sometimes after a small injury or hard exercise. |
+| `DISEASE/Tropical pyomyositis/Prevent` | Prevent | There is no vaccine; a muscle that grows more painful and swollen with a fever needs a doctor. |
+| `DISEASE/Tropical pyomyositis/Treat` | Treat | Antibiotics, and draining the pus. |
+| `DISEASE/Tropical pyomyositis/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Muscles. |
+
+### Clostridium sordellii infection
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Clostridium sordellii infection/Discovered` | Discovered | Clostridium sordellii lives in soil and sometimes in the gut; in a wound it makes toxins that kill tissue and make blood vessels leak. |
+| `DISEASE/Clostridium sordellii infection/Causes` | Causes | Pain and swelling round a wound, often with no fever, then a sudden fall in blood pressure. |
+| `DISEASE/Clostridium sordellii infection/Found` | Found | Worldwide but rare; after injuries, childbirth, or injecting drugs. |
+| `DISEASE/Clostridium sordellii infection/Prevent` | Prevent | Keeping wounds clean. |
+| `DISEASE/Clostridium sordellii infection/Treat` | Treat | Surgery to remove dead tissue, and antibiotics; it is a true emergency. |
+| `DISEASE/Clostridium sordellii infection/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Muscles. |
+
+### Muscle microsporidiosis
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Muscle microsporidiosis/Discovered` | Discovered | Some microsporidia, tiny fungi that live only inside cells, such as Trachipleistophora, can grow inside muscle fibres in people whose immune system is very weak. |
+| `DISEASE/Muscle microsporidiosis/Causes` | Causes | Weak, painful muscles and a fever, over weeks. |
+| `DISEASE/Muscle microsporidiosis/Found` | Found | Worldwide but very rare; in people with advanced HIV or on medicines after a transplant. |
+| `DISEASE/Muscle microsporidiosis/Prevent` | Prevent | Treating the illness that weakened the immune system. |
+| `DISEASE/Muscle microsporidiosis/Treat` | Treat | Albendazole medicine, though it does not always work. |
+| `DISEASE/Muscle microsporidiosis/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Muscles. |
+
+### Taenia crassiceps infection
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Taenia crassiceps infection/Discovered` | Discovered | Taenia crassiceps is a tapeworm of foxes; a person who swallows its eggs can grow its larval cysts under the skin and in the muscles. |
+| `DISEASE/Taenia crassiceps infection/Causes` | Causes | Lumps that grow under the skin and in the muscles, often of an arm or leg. |
+| `DISEASE/Taenia crassiceps infection/Found` | Found | Europe and North America; almost only in people with a weak immune system. |
+| `DISEASE/Taenia crassiceps infection/Prevent` | Prevent | Washing hands, and washing wild fruit and vegetables. |
+| `DISEASE/Taenia crassiceps infection/Treat` | Treat | Surgery to remove the cysts, with albendazole medicine. |
+| `DISEASE/Taenia crassiceps infection/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Muscles, Skin. |
+
 ## Part 2 — The pathogen types
 
 What the app tells a player about each kind of invader, and how it is beaten. These sentences name our playing pieces (Monocyte, Killer T-Cell) but they are making a claim about immunology, not about the rules.
@@ -4327,6 +4382,12 @@ Seven cells a player commands, each with a card, and seven resident macrophages 
 |---|---|---|
 | `CELL/resident/ears` | The name we use | The macrophage that lives in the Ears is called the Ear macrophage. |
 
+### Muscle macrophage
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `CELL/resident/muscles` | The name we use | The macrophage that lives in the Muscles is called the Muscle macrophage. |
+
 ## Part 4 — The antigen classes
 
 The app groups pathogens into six classes by what an antibody actually binds to, and shows this description of each. Which disease we put in which class is a game decision and is not included; whether the description of the class is true is not.
@@ -4456,6 +4517,12 @@ What the app says about how infection reaches each organ. The damage each organ 
 | Claim id | Field | What the app says |
 |---|---|---|
 | `ORGAN/ears` | How infection reaches it | The middle ear is joined to the back of the nose by the Eustachian tube, so germs from a cold can climb into it. Behind the ear is the mastoid bone, and beyond it the brain, which is why an ear infection left alone can become meningitis. Losing your hearing is a real harm, but not one the body dies of. |
+
+### Muscles
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `ORGAN/muscles` | How infection reaches it | Muscle that is badly damaged breaks down and spills a protein called myoglobin into the blood. The kidneys filter it out, and too much of it clogs and harms them, which is why a crushed or infected muscle can lead to kidney failure. A body can live with badly damaged muscles: the danger is to the kidneys. |
 
 ## Part 6 — Why each event happens
 
@@ -4669,4 +4736,4 @@ Sentences from How to play that explain immunology in general rather than descri
 
 ---
 
-*2397 claims: 2245 diseases, 25 types, 72 cells, 6 classes, 14 organs, 16 events, 15 why, 4 elsewhere.*
+*2429 claims: 2275 diseases, 25 types, 73 cells, 6 classes, 15 organs, 16 events, 15 why, 4 elsewhere.*

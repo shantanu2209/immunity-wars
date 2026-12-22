@@ -235,5 +235,6 @@
   "spread.passedOnWithABite": "<b>{disease}</b> ने काटकर <b>{dz}</b> आगे दे दिया।",
   "spread.settledInTheLeftUncoatedIt": "<b>{disease}</b> {name} में बस गया। बिना लपेटे छोड़ा तो यह {name2} तक फैल जाएगा।",
   "spread.settledOnThe": "<b>{disease}</b> {name} पर बस गया।",
-  "spread.spreadFromTheToThe": "<b>{disease}</b> {name} से <b>{name2}</b> तक फैल गया।"
+  "spread.spreadFromTheToThe": "<b>{disease}</b> {name} से <b>{name2}</b> तक फैल गया।",
+  "construct.theDamagedAlsoHurtTheIntegrity": "क्षतिग्रस्त {name} ने <b>{name2}</b> को भी चोट पहुँचाई: सेहत {hp}/{max}।"
 }

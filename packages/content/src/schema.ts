@@ -89,6 +89,7 @@ const OrganKeyS = z.enum([
   'bones',
   'mouth',
   'ears',
+  'muscles',
 ]);
 /**
  * The organs drawn on the board: today's body, the seven of `ALL_ORGANS` (queue Q21). An organ a
@@ -166,6 +167,11 @@ const OrganDefS = z.strictObject({
    * alone reaches the brain).
    */
   spreadsTo: z.strictObject({ organ: OrganKeyS, after: z.number().int().positive() }).optional(),
+  /**
+   * Each point it loses, a die is rolled, and on `on` or less `organ` loses one too, where it is in
+   * play (queue Q46: muscle that breaks down harms the kidneys).
+   */
+  alsoHurts: z.strictObject({ organ: OrganKeyS, on: z.number().int().min(1).max(6) }).optional(),
 });
 
 const RouteDefS = z.strictObject({

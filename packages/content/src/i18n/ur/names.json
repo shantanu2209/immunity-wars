@@ -512,5 +512,13 @@
   "disease.Barmah Forest fever": "بارما جنگل بخار",
   "disease.Sindbis fever": "سنڈبس بخار",
   "disease.Onyong-nyong fever": "اونیونگ نیونگ بخار",
-  "disease.Kingella kingae infection": "کنگیلا کنگی انفیکشن"
+  "disease.Kingella kingae infection": "کنگیلا کنگی انفیکشن",
+  "organ.muscles.name": "پٹھے",
+  "organ.muscles.effect": "پٹھے کھونے سے کھیل کبھی ختم نہیں ہوتا۔ ہر بار انہیں نقصان پہنچنے پر گردوں کو بھی چوٹ لگ سکتی ہے",
+  "resident.muscles": "پٹھے کا میکروفیج",
+  "disease.Trichinosis": "ٹرائیکینوسس",
+  "disease.Tropical pyomyositis": "ٹراپیکل پائیومائوسائٹس",
+  "disease.Clostridium sordellii infection": "کلوسٹریڈیم سورڈیلی انفیکشن",
+  "disease.Muscle microsporidiosis": "پٹھوں کا مائیکرو اسپوریڈیوسس",
+  "disease.Taenia crassiceps infection": "ٹینیا کراسی سیپس انفیکشن"
 }

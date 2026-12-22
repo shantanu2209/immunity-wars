@@ -43,7 +43,7 @@ import {
   WORM_DAMAGE_EVERY,
 } from '@immunity-wars/content';
 import { knobs } from './knobs.js';
-import { branchLen, organsFor, shuffle, uid } from './primitives.js';
+import { branchLen, d6, organsFor, shuffle, uid } from './primitives.js';
 import {
   barrierBroken,
   capFam,
@@ -106,6 +106,32 @@ export interface NewGameConfig {
 export function pushLog(g: GameState, msg: string, kind?: string): void {
   g.log.unshift({ t: g.turn, msg, kind: kind || '' } as LogEntry);
   if (g.log.length > 60) g.log.pop();
+}
+
+/**
+ * AN ORGAN WHOSE DAMAGE HURTS ANOTHER (queue Q46, Shantanu, 22 December 2026; docs/DEVIATIONS.md
+ * #46). Muscle that breaks down releases myoglobin, which clogs and harms the kidneys. Each time the
+ * Muscles lose a point, a die is rolled, and on `on` or less the organ they name loses one too, where
+ * it is in play. No organ in today's game names one, so nothing here rolls in it.
+ */
+export function alsoHurts(g: GameState, o: OrganKey): void {
+  const a = ORGANS[o].alsoHurts;
+  if (!a || !g.organList.includes(a.organ)) return;
+  if (d6() > a.on) return;
+  const org = g.organs[a.organ];
+  if (!org) return;
+  org.hp = Math.max(0, org.hp - 1);
+  org.clear = 0;
+  g.stats.organHits += 1;
+  pushLog(
+    g,
+    `The damaged ${ORGANS[o].name} also hurt the <b>${ORGANS[a.organ].name}</b>: integrity ${org.hp}/${org.max}.`,
+    'bad',
+  );
+  if (org.hp === 0 && !org.failed) {
+    org.failed = true;
+    g.stats.failures.push(a.organ);
+  }
 }
 
 /* ------------------------------------------------------------------ *

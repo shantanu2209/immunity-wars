@@ -235,5 +235,6 @@
   "spread.passedOnWithABite": "<b>{disease}</b> transmitiu <b>{dz}</b> com uma picada.",
   "spread.settledInTheLeftUncoatedIt": "<b>{disease}</b> se instalou em {name}. Se ficar sem revestir, vai se espalhar para {name2}.",
   "spread.settledOnThe": "<b>{disease}</b> se instalou em {name}.",
-  "spread.spreadFromTheToThe": "<b>{disease}</b> se espalhou de {name} para <b>{name2}</b>."
+  "spread.spreadFromTheToThe": "<b>{disease}</b> se espalhou de {name} para <b>{name2}</b>.",
+  "construct.theDamagedAlsoHurtTheIntegrity": "Os {name} danificados também feriram os <b>{name2}</b>: integridade {hp}/{max}."
 }

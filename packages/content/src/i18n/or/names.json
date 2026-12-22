@@ -512,5 +512,13 @@
   "disease.Barmah Forest fever": "ବାର୍ମା ଜଙ୍ଗଲ ଜ୍ୱର",
   "disease.Sindbis fever": "ସିଣ୍ଡବିସ ଜ୍ୱର",
   "disease.Onyong-nyong fever": "ଓନିଅଙ୍ଗ ନିଅଙ୍ଗ ଜ୍ୱର",
-  "disease.Kingella kingae infection": "କିଙ୍ଗେଲା କିଙ୍ଗି ସଂକ୍ରମଣ"
+  "disease.Kingella kingae infection": "କିଙ୍ଗେଲା କିଙ୍ଗି ସଂକ୍ରମଣ",
+  "organ.muscles.name": "ମାଂସପେଶୀ",
+  "organ.muscles.effect": "ମାଂସପେଶୀ ହରାଇଲେ ଖେଳ କେବେ ଶେଷ ହୁଏ ନାହିଁ। ପ୍ରତିଥର ଏମାନଙ୍କର କ୍ଷତି ହେଲେ କିଡନୀକୁ ମଧ୍ୟ ଆଘାତ ଲାଗିପାରେ",
+  "resident.muscles": "ମାଂସପେଶୀ ମାକ୍ରୋଫେଜ",
+  "disease.Trichinosis": "ଟ୍ରାଇକିନୋସିସ",
+  "disease.Tropical pyomyositis": "ଟ୍ରପିକାଲ ପାୟୋମାୟୋସାଇଟିସ",
+  "disease.Clostridium sordellii infection": "କ୍ଲୋଷ୍ଟ୍ରିଡିୟମ ସର୍ଡେଲି ସଂକ୍ରମଣ",
+  "disease.Muscle microsporidiosis": "ମାଂସପେଶୀ ମାଇକ୍ରୋସ୍ପୋରିଡିଓସିସ",
+  "disease.Taenia crassiceps infection": "ଟିନିଆ କ୍ରାସିସେପ୍ସ ସଂକ୍ରମଣ"
 }
