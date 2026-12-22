@@ -6,9 +6,9 @@ and verdicts belong in [`MEDICAL_REVIEW_GUIDE.md`](MEDICAL_REVIEW_GUIDE.md)**, w
 by hand and which the generator never touches. What a reviewer receives is the .docx built from
 this same data.
 
-Generated 2026-12-19 from `packages/content/src` — pack `immunity-wars-core`, content `1.6.0`, rules `4.3.0`.
+Generated 2026-12-22 from `packages/content/src` — pack `immunity-wars-core`, content `1.6.0`, rules `4.3.0`.
 
-**2146 claims.** Game mechanics are deliberately excluded: how a disease behaves on
+**2397 claims.** Game mechanics are deliberately excluded: how a disease behaves on
 the board, how many hits it takes, its antigen class, its entry route and the four stat bars are
 design decisions rather than medical claims, and are not here to be reviewed. **One exception:**
 each card's "Can infect" line is included, labelled as a game simplification, so that a case
@@ -3609,6 +3609,462 @@ Every word of text the app shows on a disease card. **The two fields to check fi
 | `DISEASE/Tungiasis/Treat` | Treat | Taking the flea out carefully, and keeping the wound clean. |
 | `DISEASE/Tungiasis/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Skin. |
 
+### Vesicular stomatitis
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Vesicular stomatitis/Discovered` | Discovered | Its virus is a cousin of the rabies virus and mostly infects cattle, horses and pigs; people catch it from sick animals or in the laboratory. |
+| `DISEASE/Vesicular stomatitis/Causes` | Causes | A fever like flu, sometimes with small blisters in the mouth. |
+| `DISEASE/Vesicular stomatitis/Found` | Found | The Americas; in farmers, vets and laboratory workers. |
+| `DISEASE/Vesicular stomatitis/Prevent` | Prevent | Gloves when handling sick animals. |
+| `DISEASE/Vesicular stomatitis/Treat` | Treat | No medicine is needed; it gets better by itself in about a week. |
+| `DISEASE/Vesicular stomatitis/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Mouth and teeth, Skin. |
+
+### Gongylonemiasis
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Gongylonemiasis/Discovered` | Discovered | Gongylonema pulchrum is a thin worm whose young live in beetles and cockroaches; a person is infected by swallowing one by accident. |
+| `DISEASE/Gongylonemiasis/Causes` | Causes | A worm that can be felt moving under the lining of the lips, cheeks or gums. |
+| `DISEASE/Gongylonemiasis/Found` | Found | Worldwide, but very rare: only a few dozen people are known to have had it. |
+| `DISEASE/Gongylonemiasis/Prevent` | Prevent | Washing vegetables and drinking clean water. |
+| `DISEASE/Gongylonemiasis/Treat` | Treat | The worm is pulled out of the mouth. |
+| `DISEASE/Gongylonemiasis/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Mouth and teeth. |
+
+### Lemierre syndrome
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Lemierre syndrome/Discovered` | Discovered | André Lemierre described it in 1936: a sore throat after which a vein in the neck clots, and pieces of the infected clot travel to the lungs. |
+| `DISEASE/Lemierre syndrome/Causes` | Causes | A sore throat that seems to get better, then a high fever, a painful swollen neck and pain in the chest. |
+| `DISEASE/Lemierre syndrome/Found` | Found | Mostly healthy teenagers and young adults; Fusobacterium necrophorum lives in the throat. |
+| `DISEASE/Lemierre syndrome/Prevent` | Prevent | There is no vaccine; a sore throat that gets worse, not better, needs a doctor. |
+| `DISEASE/Lemierre syndrome/Treat` | Treat | Antibiotics for weeks, given into a vein. |
+| `DISEASE/Lemierre syndrome/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Lungs. |
+
+### Strep anginosus abscess
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Strep anginosus abscess/Discovered` | Discovered | The Streptococcus anginosus group live harmlessly in the mouth and gut, but more than other streptococci they make abscesses, pockets of pus, once they reach the blood. |
+| `DISEASE/Strep anginosus abscess/Causes` | Causes | A fever with an abscess in the brain, the liver or the chest, wherever the bacteria settle. |
+| `DISEASE/Strep anginosus abscess/Found` | Found | Worldwide; often after dental work, or in people with diabetes. |
+| `DISEASE/Strep anginosus abscess/Prevent` | Prevent | Good care of the teeth and gums. |
+| `DISEASE/Strep anginosus abscess/Treat` | Treat | Antibiotics, and draining the abscess. |
+| `DISEASE/Strep anginosus abscess/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Brain, Liver, Lungs. |
+
+### Brazilian purpuric fever
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Brazilian purpuric fever/Discovered` | Discovered | It was first seen in 1984 in the town of Promissão in Brazil: children who had had pink eye fell ill with a blood infection a week or two later. |
+| `DISEASE/Brazilian purpuric fever/Causes` | Causes | Pink eye, then a sudden high fever, purple spots on the skin, and shock. |
+| `DISEASE/Brazilian purpuric fever/Found` | Found | Brazil, and once in Australia; in young children. |
+| `DISEASE/Brazilian purpuric fever/Prevent` | Prevent | Treating pink eye with antibiotics, and keeping flies away from children's eyes. |
+| `DISEASE/Brazilian purpuric fever/Treat` | Treat | Antibiotics, given quickly. |
+| `DISEASE/Brazilian purpuric fever/Fact` | Card fact | About seven in ten of the children who caught it died. |
+| `DISEASE/Brazilian purpuric fever/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Eyes, Skin, Kidneys. |
+
+### Microsporidial keratitis
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Microsporidial keratitis/Discovered` | Discovered | Microsporidia are tiny fungi that can only live inside cells; some kinds infect the clear front of the eye. |
+| `DISEASE/Microsporidial keratitis/Causes` | Causes | A red, gritty, painful eye with blurred sight. |
+| `DISEASE/Microsporidial keratitis/Found` | Found | Worldwide; often after muddy water splashes the eye, and in people who wear contact lenses. |
+| `DISEASE/Microsporidial keratitis/Prevent` | Prevent | Protecting the eyes from muddy water, and keeping contact lenses clean. |
+| `DISEASE/Microsporidial keratitis/Treat` | Treat | Eye drops; sometimes the surface of the eye is gently scraped. |
+| `DISEASE/Microsporidial keratitis/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Eyes. |
+
+### Thelaziasis
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Thelaziasis/Discovered` | Discovered | Thelazia callipaeda is left on the eye by fruit flies that feed on tears; it mostly infects dogs, cats and foxes. |
+| `DISEASE/Thelaziasis/Causes` | Causes | A watery, itchy eye that feels as if something is in it, because a thin worm is moving across it. |
+| `DISEASE/Thelaziasis/Found` | Found | Asia and Europe; most often in children and older people in the countryside. |
+| `DISEASE/Thelaziasis/Prevent` | Prevent | Keeping flies away from the eyes, and treating pet dogs. |
+| `DISEASE/Thelaziasis/Treat` | Treat | The worms are lifted off the eye with tweezers. |
+| `DISEASE/Thelaziasis/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Eyes. |
+
+### Toxocariasis
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Toxocariasis/Discovered` | Discovered | Toxocara canis and Toxocara cati are roundworms of dogs and cats; their eggs are passed in the animals' droppings and become infective in soil after a few weeks. |
+| `DISEASE/Toxocariasis/Causes` | Causes | Often nothing; larvae wandering through the body can cause fever and a swollen liver, and one in an eye can damage sight. |
+| `DISEASE/Toxocariasis/Found` | Found | Worldwide, mostly in young children who play in soil or sandpits. |
+| `DISEASE/Toxocariasis/Prevent` | Prevent | Deworming pets, washing hands after playing outside, and covering sandpits. |
+| `DISEASE/Toxocariasis/Treat` | Treat | The medicine albendazole; disease of the eye may need steroid drops or surgery. |
+| `DISEASE/Toxocariasis/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Eyes, Liver, Brain. |
+
+### Newcastle disease conjunctivitis
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Newcastle disease conjunctivitis/Discovered` | Discovered | Newcastle disease virus kills poultry; poultry workers and the people who vaccinate birds sometimes get it in their eyes. |
+| `DISEASE/Newcastle disease conjunctivitis/Causes` | Causes | A red, sore, watery eye that clears in a few days. |
+| `DISEASE/Newcastle disease conjunctivitis/Found` | Found | Worldwide; in poultry workers. |
+| `DISEASE/Newcastle disease conjunctivitis/Prevent` | Prevent | Goggles when handling sick birds or the live vaccine. |
+| `DISEASE/Newcastle disease conjunctivitis/Treat` | Treat | None is needed. |
+| `DISEASE/Newcastle disease conjunctivitis/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Eyes. |
+
+### Dermatophilosis
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Dermatophilosis/Discovered` | Discovered | Dermatophilus congolensis mostly infects cattle, sheep and horses in wet weather; people catch it by handling them. |
+| `DISEASE/Dermatophilosis/Causes` | Causes | Small pus-filled spots on the hands and arms that crust over. |
+| `DISEASE/Dermatophilosis/Found` | Found | Wherever animals are farmed, more in the tropics. |
+| `DISEASE/Dermatophilosis/Prevent` | Prevent | Gloves when handling animals with crusty skin. |
+| `DISEASE/Dermatophilosis/Treat` | Treat | It usually heals by itself; antibiotics speed it up. |
+| `DISEASE/Dermatophilosis/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Skin. |
+
+### Erythrasma
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Erythrasma/Discovered` | Discovered | Its bacterium, Corynebacterium minutissimum, makes a substance that glows coral red under ultraviolet light, which is how doctors tell erythrasma from a fungus. |
+| `DISEASE/Erythrasma/Causes` | Causes | Pink or brown, scaly patches in the armpits, the groin or between the toes. |
+| `DISEASE/Erythrasma/Found` | Found | Worldwide, more in hot, humid places and in people with diabetes. |
+| `DISEASE/Erythrasma/Prevent` | Prevent | Keeping folds of skin clean and dry. |
+| `DISEASE/Erythrasma/Treat` | Treat | An antibiotic cream, or the antibiotic erythromycin by mouth. |
+| `DISEASE/Erythrasma/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Skin. |
+
+### Pinta
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Pinta/Discovered` | Discovered | It is caused by Treponema carateum, a close cousin of the bacterium of syphilis, and it is the only one of them that harms only the skin. |
+| `DISEASE/Pinta/Causes` | Causes | Scaly patches that change colour over years, from red or blue to white. |
+| `DISEASE/Pinta/Found` | Found | Remote parts of Central and South America; it is now very rare. |
+| `DISEASE/Pinta/Prevent` | Prevent | Finding and treating everyone who has it. |
+| `DISEASE/Pinta/Treat` | Treat | One injection of penicillin. |
+| `DISEASE/Pinta/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Skin. |
+
+### Rickettsialpox
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Rickettsialpox/Discovered` | Discovered | It was found in 1946 in a block of flats in New York City, carried by mites that live on house mice. |
+| `DISEASE/Rickettsialpox/Causes` | Causes | A dark scab where the mite bit, then a fever and a rash of small blisters. |
+| `DISEASE/Rickettsialpox/Found` | Found | Cities in the United States, Ukraine, Korea and elsewhere, wherever house mice live near people. |
+| `DISEASE/Rickettsialpox/Prevent` | Prevent | Keeping mice out of homes. |
+| `DISEASE/Rickettsialpox/Treat` | Treat | The antibiotic doxycycline. |
+| `DISEASE/Rickettsialpox/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Skin. |
+
+### Black piedra
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Black piedra/Discovered` | Discovered | Its fungus, Piedraia hortae, grows hard, dark lumps on the hairs; piedra is the Spanish word for stone. |
+| `DISEASE/Black piedra/Causes` | Causes | Gritty black lumps along the hairs of the scalp. |
+| `DISEASE/Black piedra/Found` | Found | Hot, wet parts of South America, Africa and Asia. |
+| `DISEASE/Black piedra/Prevent` | Prevent | Keeping hair clean and dry. |
+| `DISEASE/Black piedra/Treat` | Treat | Cutting the hair, and an antifungal shampoo. |
+| `DISEASE/Black piedra/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Skin. |
+
+### Tinea nigra
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Tinea nigra/Discovered` | Discovered | Its fungus, Hortaea werneckii, lives in salty places such as beaches and seawater, and stains the skin it grows on. |
+| `DISEASE/Tinea nigra/Causes` | Causes | A painless, flat brown or black patch on a palm or sole, often mistaken for a mole. |
+| `DISEASE/Tinea nigra/Found` | Found | Hot places by the sea. |
+| `DISEASE/Tinea nigra/Prevent` | Prevent | Wearing shoes on beaches. |
+| `DISEASE/Tinea nigra/Treat` | Treat | An antifungal cream. |
+| `DISEASE/Tinea nigra/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Skin. |
+
+### Entomophthoromycosis
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Entomophthoromycosis/Discovered` | Discovered | Its fungi, Basidiobolus and Conidiobolus, live in soil, rotting plants and insects; they get in through small cuts, or are breathed into the nose. |
+| `DISEASE/Entomophthoromycosis/Causes` | Causes | A firm, painless swelling under the skin of a limb, or of the nose and face, that grows over months. |
+| `DISEASE/Entomophthoromycosis/Found` | Found | Tropical Africa, Asia and South America. |
+| `DISEASE/Entomophthoromycosis/Prevent` | Prevent | Protecting cuts. |
+| `DISEASE/Entomophthoromycosis/Treat` | Treat | Antifungal medicines such as itraconazole, or potassium iodide. |
+| `DISEASE/Entomophthoromycosis/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Skin. |
+
+### Lobomycosis
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Lobomycosis/Discovered` | Discovered | Its fungus, Lacazia loboi, has never been grown in a laboratory; it also infects dolphins. |
+| `DISEASE/Lobomycosis/Causes` | Causes | Smooth, hard lumps like scars on the ears, arms or legs, growing over years. |
+| `DISEASE/Lobomycosis/Found` | Found | The Amazon basin. |
+| `DISEASE/Lobomycosis/Prevent` | Prevent | Protecting cuts in the forest. |
+| `DISEASE/Lobomycosis/Treat` | Treat | Cutting the lumps out. |
+| `DISEASE/Lobomycosis/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Skin. |
+
+### Pityriasis versicolor
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Pityriasis versicolor/Discovered` | Discovered | It is caused by Malassezia, a yeast that lives on almost everyone's skin and only now and then grows too much. |
+| `DISEASE/Pityriasis versicolor/Causes` | Causes | Patches of skin, often on the chest and back, that are paler or darker than the skin round them and a little scaly. |
+| `DISEASE/Pityriasis versicolor/Found` | Found | Worldwide, most in hot, humid places and in teenagers and young adults. |
+| `DISEASE/Pityriasis versicolor/Prevent` | Prevent | Keeping skin cool and dry. |
+| `DISEASE/Pityriasis versicolor/Treat` | Treat | An antifungal shampoo or cream. |
+| `DISEASE/Pityriasis versicolor/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Skin. |
+
+### Mucocutaneous leishmaniasis
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Mucocutaneous leishmaniasis/Discovered` | Discovered | Years after a skin sore of Leishmania braziliensis has healed, the parasite can come back in the nose and mouth. |
+| `DISEASE/Mucocutaneous leishmaniasis/Causes` | Causes | Sores inside the nose and mouth that slowly destroy the soft tissue. |
+| `DISEASE/Mucocutaneous leishmaniasis/Found` | Found | Central and South America; spread by sandflies. |
+| `DISEASE/Mucocutaneous leishmaniasis/Prevent` | Prevent | Avoiding sandfly bites, and treating skin sores fully. |
+| `DISEASE/Mucocutaneous leishmaniasis/Treat` | Treat | Medicines such as amphotericin B or miltefosine. |
+| `DISEASE/Mucocutaneous leishmaniasis/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Skin, Mouth and teeth. |
+
+### Cowpox
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Cowpox/Discovered` | Discovered | In 1796 Edward Jenner used cowpox from a milkmaid's hand to protect a boy against smallpox. |
+| `DISEASE/Cowpox/Causes` | Causes | A painful sore on the hand that turns black and heals slowly. |
+| `DISEASE/Cowpox/Found` | Found | Europe and western Asia; today it is caught from cats and rodents more than from cows. |
+| `DISEASE/Cowpox/Prevent` | Prevent | Washing hands after handling animals. |
+| `DISEASE/Cowpox/Treat` | Treat | None is needed; it heals by itself in weeks. |
+| `DISEASE/Cowpox/Fact` | Card fact | The word vaccine comes from vacca, Latin for cow, because the first vaccine was cowpox. |
+| `DISEASE/Cowpox/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Skin. |
+
+### Pseudocowpox
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Pseudocowpox/Discovered` | Discovered | Pseudocowpox virus lives on cows' udders and gives people the lumps called milker's nodules; it is a cousin of the virus of orf. |
+| `DISEASE/Pseudocowpox/Causes` | Causes | One or a few firm, red-purple lumps on the fingers that heal by themselves. |
+| `DISEASE/Pseudocowpox/Found` | Found | Worldwide, in people who milk cows. |
+| `DISEASE/Pseudocowpox/Prevent` | Prevent | Gloves when milking. |
+| `DISEASE/Pseudocowpox/Treat` | Treat | None is needed. |
+| `DISEASE/Pseudocowpox/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Skin. |
+
+### Tanapox
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Tanapox/Discovered` | Discovered | It was first seen in 1957 along the Tana River in Kenya; its virus lives in monkeys and is probably carried by biting insects. |
+| `DISEASE/Tanapox/Causes` | Causes | A fever, then one or two large, firm lumps on the skin that heal over weeks. |
+| `DISEASE/Tanapox/Found` | Found | Central and East Africa. |
+| `DISEASE/Tanapox/Prevent` | Prevent | Avoiding insect bites. |
+| `DISEASE/Tanapox/Treat` | Treat | None is needed. |
+| `DISEASE/Tanapox/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Skin. |
+
+### Vaccinia infection
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Vaccinia infection/Discovered` | Discovered | Vaccinia virus is the virus of the smallpox vaccine; nobody is sure where it came from, but it is not cowpox. |
+| `DISEASE/Vaccinia infection/Causes` | Causes | A sore where the virus got in, with fever and swollen glands. |
+| `DISEASE/Vaccinia infection/Found` | Found | People given the smallpox vaccine and those close to them; and dairy farmers in Brazil and India, who catch it from cows and buffaloes. |
+| `DISEASE/Vaccinia infection/Prevent` | Prevent | Covering the place where the vaccine was given. |
+| `DISEASE/Vaccinia infection/Treat` | Treat | It heals by itself; rarely an antiviral medicine is needed. |
+| `DISEASE/Vaccinia infection/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Skin. |
+
+### Gnathostomiasis
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Gnathostomiasis/Discovered` | Discovered | Its larvae come from raw or undercooked freshwater fish, frogs, snakes and poultry, and wander under the skin for years. |
+| `DISEASE/Gnathostomiasis/Causes` | Causes | Itchy, painful swellings that move from place to place under the skin; rarely the worm reaches the brain or an eye. |
+| `DISEASE/Gnathostomiasis/Found` | Found | South-East Asia, especially Thailand, and Latin America. |
+| `DISEASE/Gnathostomiasis/Prevent` | Prevent | Cooking fish thoroughly. |
+| `DISEASE/Gnathostomiasis/Treat` | Treat | The medicines albendazole or ivermectin. |
+| `DISEASE/Gnathostomiasis/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Skin, Brain, Eyes. |
+
+### Mansonellosis
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Mansonellosis/Discovered` | Discovered | Mansonella worms are spread by tiny biting midges and blackflies; millions of people carry them. |
+| `DISEASE/Mansonellosis/Causes` | Causes | Often nothing; sometimes itching, rashes, swellings and pain in the joints. |
+| `DISEASE/Mansonellosis/Found` | Found | Africa, the Caribbean, and Central and South America. |
+| `DISEASE/Mansonellosis/Prevent` | Prevent | Avoiding midge bites. |
+| `DISEASE/Mansonellosis/Treat` | Treat | The antibiotic doxycycline, which kills bacteria the worms need to live. |
+| `DISEASE/Mansonellosis/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Skin. |
+
+### Sparganosis
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Sparganosis/Discovered` | Discovered | Its larvae, of the tapeworm Spirometra, come from water with tiny infected crustaceans in it, from raw frog or snake, or from raw frog flesh put on a wound or an eye as a remedy. |
+| `DISEASE/Sparganosis/Causes` | Causes | A lump under the skin that slowly moves; rarely one in the brain or an eye. |
+| `DISEASE/Sparganosis/Found` | Found | Mostly East and South-East Asia. |
+| `DISEASE/Sparganosis/Prevent` | Prevent | Boiling drinking water, cooking meat, and never putting raw flesh on a wound. |
+| `DISEASE/Sparganosis/Treat` | Treat | Surgery to take the worm out. |
+| `DISEASE/Sparganosis/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Skin, Brain, Eyes. |
+
+### Cercarial dermatitis
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Cercarial dermatitis/Discovered` | Discovered | It is also called swimmer's itch: the larvae of flukes of birds and snails burrow into a person's skin by mistake, and die there. |
+| `DISEASE/Cercarial dermatitis/Causes` | Causes | An itchy rash of small red spots within hours of swimming in a lake. |
+| `DISEASE/Cercarial dermatitis/Found` | Found | Lakes and shallow seas worldwide. |
+| `DISEASE/Cercarial dermatitis/Prevent` | Prevent | Rubbing dry with a towel straight after swimming. |
+| `DISEASE/Cercarial dermatitis/Treat` | Treat | A cream for the itch; it goes away by itself. |
+| `DISEASE/Cercarial dermatitis/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Skin. |
+
+### B. cereus food poisoning
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/B. cereus food poisoning/Discovered` | Discovered | Bacillus cereus lives in soil and on rice; its spores survive cooking, and if cooked rice is left warm the bacteria grow and make a toxin that heating again does not destroy. |
+| `DISEASE/B. cereus food poisoning/Causes` | Causes | Vomiting within a few hours of eating, or diarrhoea within a day. |
+| `DISEASE/B. cereus food poisoning/Found` | Found | Worldwide. |
+| `DISEASE/B. cereus food poisoning/Prevent` | Prevent | Eating rice soon after it is cooked, or cooling it quickly and keeping it cold. |
+| `DISEASE/B. cereus food poisoning/Treat` | Treat | Drinking plenty; it passes within a day. |
+| `DISEASE/B. cereus food poisoning/Fact` | Card fact | It is sometimes called fried rice syndrome. |
+| `DISEASE/B. cereus food poisoning/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Gut. |
+
+### Whipple disease
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Whipple disease/Discovered` | Discovered | George Whipple described it in 1907; its bacterium, Tropheryma whipplei, was first grown in a laboratory only in 2000. |
+| `DISEASE/Whipple disease/Causes` | Causes | Pain in the joints for years, then diarrhoea and weight loss, and sometimes trouble with memory and sight. |
+| `DISEASE/Whipple disease/Found` | Found | Worldwide, but rare; mostly in middle-aged men. |
+| `DISEASE/Whipple disease/Prevent` | Prevent | No way to prevent it is known. |
+| `DISEASE/Whipple disease/Treat` | Treat | Antibiotics for a year or more. |
+| `DISEASE/Whipple disease/Fact` | Card fact | Whipple later won a Nobel Prize, for a treatment for anaemia. |
+| `DISEASE/Whipple disease/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Gut, Heart, Brain. |
+
+### Dientamoebiasis
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Dientamoebiasis/Discovered` | Discovered | Dientamoeba fragilis was named an amoeba in 1918, but it is really a cousin of Trichomonas that has lost the whips it would swim with. |
+| `DISEASE/Dientamoebiasis/Causes` | Causes | Stomach ache and diarrhoea that come and go. |
+| `DISEASE/Dientamoebiasis/Found` | Found | Worldwide, often in children. |
+| `DISEASE/Dientamoebiasis/Prevent` | Prevent | Washing hands. |
+| `DISEASE/Dientamoebiasis/Treat` | Treat | Medicines such as metronidazole. |
+| `DISEASE/Dientamoebiasis/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Gut. |
+
+### Sarcocystosis
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Sarcocystosis/Discovered` | Discovered | Sarcocystis hominis and Sarcocystis suihominis come from raw beef and pork; they live their lives between people and cattle or pigs. |
+| `DISEASE/Sarcocystosis/Causes` | Causes | Nausea, stomach ache and diarrhoea a few hours after eating raw meat. |
+| `DISEASE/Sarcocystosis/Found` | Found | Worldwide, wherever raw meat is eaten. |
+| `DISEASE/Sarcocystosis/Prevent` | Prevent | Cooking or freezing meat. |
+| `DISEASE/Sarcocystosis/Treat` | Treat | None is needed. |
+| `DISEASE/Sarcocystosis/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Gut. |
+
+### Intestinal capillariasis
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Intestinal capillariasis/Discovered` | Discovered | Capillaria philippinensis was found in the Philippines in the 1960s; it comes from raw fish, and it can multiply inside the gut, so a few worms become thousands. |
+| `DISEASE/Intestinal capillariasis/Causes` | Causes | Long-lasting watery diarrhoea and weight loss that, untreated, can kill. |
+| `DISEASE/Intestinal capillariasis/Found` | Found | The Philippines, Thailand and Egypt. |
+| `DISEASE/Intestinal capillariasis/Prevent` | Prevent | Cooking fish. |
+| `DISEASE/Intestinal capillariasis/Treat` | Treat | The medicine albendazole. |
+| `DISEASE/Intestinal capillariasis/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Gut. |
+
+### Oesophagostomiasis
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Oesophagostomiasis/Discovered` | Discovered | Oesophagostomum is mostly a worm of monkeys, but in parts of northern Togo and Ghana it was once common in people. |
+| `DISEASE/Oesophagostomiasis/Causes` | Causes | Lumps in the wall of the gut, and stomach pain. |
+| `DISEASE/Oesophagostomiasis/Found` | Found | Northern Togo and Ghana. |
+| `DISEASE/Oesophagostomiasis/Prevent` | Prevent | Clean water and toilets. |
+| `DISEASE/Oesophagostomiasis/Treat` | Treat | The medicine albendazole, and sometimes surgery. |
+| `DISEASE/Oesophagostomiasis/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Gut. |
+
+### Thorny-headed worm infection
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Thorny-headed worm infection/Discovered` | Discovered | Thorny-headed worms hook onto the gut wall with a spiny snout; people catch them by eating raw beetles, or by swallowing one by accident. |
+| `DISEASE/Thorny-headed worm infection/Causes` | Causes | Stomach pain. |
+| `DISEASE/Thorny-headed worm infection/Found` | Found | Rare; Thailand, China and elsewhere. |
+| `DISEASE/Thorny-headed worm infection/Prevent` | Prevent | Not eating raw insects. |
+| `DISEASE/Thorny-headed worm infection/Treat` | Treat | Medicines for worms, or surgery. |
+| `DISEASE/Thorny-headed worm infection/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Gut. |
+
+### Trichostrongyliasis
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Trichostrongyliasis/Discovered` | Discovered | Trichostrongylus worms live in sheep, goats and cattle; people catch them from vegetables grown with animal dung. |
+| `DISEASE/Trichostrongyliasis/Causes` | Causes | Usually nothing; sometimes stomach ache and diarrhoea. |
+| `DISEASE/Trichostrongyliasis/Found` | Found | Asia, the Middle East and Africa. |
+| `DISEASE/Trichostrongyliasis/Prevent` | Prevent | Washing vegetables well. |
+| `DISEASE/Trichostrongyliasis/Treat` | Treat | The medicine albendazole. |
+| `DISEASE/Trichostrongyliasis/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Gut. |
+
+### Mycoplasma hominis infection
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Mycoplasma hominis infection/Discovered` | Discovered | Mycoplasmas are among the smallest bacteria known, and have no cell wall, so penicillin cannot touch them. |
+| `DISEASE/Mycoplasma hominis infection/Causes` | Causes | Inflammation of the womb or the kidneys, and fever after childbirth. |
+| `DISEASE/Mycoplasma hominis infection/Found` | Found | Worldwide. |
+| `DISEASE/Mycoplasma hominis infection/Prevent` | Prevent | Safer sex. |
+| `DISEASE/Mycoplasma hominis infection/Treat` | Treat | Antibiotics such as doxycycline. |
+| `DISEASE/Mycoplasma hominis infection/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Urinary and reproductive tract. |
+
+### Ureaplasma infection
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Ureaplasma infection/Discovered` | Discovered | Ureaplasma is a mycoplasma that splits urea, the main chemical in urine. |
+| `DISEASE/Ureaplasma infection/Causes` | Causes | Burning when passing urine; in babies born early, it can harm the lungs. |
+| `DISEASE/Ureaplasma infection/Found` | Found | Worldwide; many adults carry it with no harm. |
+| `DISEASE/Ureaplasma infection/Prevent` | Prevent | Safer sex. |
+| `DISEASE/Ureaplasma infection/Treat` | Treat | Antibiotics. |
+| `DISEASE/Ureaplasma infection/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Urinary and reproductive tract, Lungs. |
+
+### Barmah Forest fever
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Barmah Forest fever/Discovered` | Discovered | It is named after the Barmah Forest in Victoria, Australia, where its virus was found in mosquitoes in 1974. |
+| `DISEASE/Barmah Forest fever/Causes` | Causes | Fever, a rash, and painful joints that can last for months. |
+| `DISEASE/Barmah Forest fever/Found` | Found | Australia. |
+| `DISEASE/Barmah Forest fever/Prevent` | Prevent | Avoiding mosquito bites. |
+| `DISEASE/Barmah Forest fever/Treat` | Treat | Rest and pain relief. |
+| `DISEASE/Barmah Forest fever/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Bones and joints, Skin. |
+
+### Sindbis fever
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Sindbis fever/Discovered` | Discovered | Its virus was found in 1952 near Sindbis, a village in Egypt; in Finland its disease is called Pogosta. |
+| `DISEASE/Sindbis fever/Causes` | Causes | Fever, a rash and pain in the joints. |
+| `DISEASE/Sindbis fever/Found` | Found | Africa, Europe, especially Finland and Sweden, Asia and Australia. |
+| `DISEASE/Sindbis fever/Prevent` | Prevent | Avoiding mosquito bites. |
+| `DISEASE/Sindbis fever/Treat` | Treat | Pain relief. |
+| `DISEASE/Sindbis fever/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Bones and joints, Skin. |
+
+### Onyong-nyong fever
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Onyong-nyong fever/Discovered` | Discovered | Its name is from a language of northern Uganda and means joint-breaker; from 1959 it spread through East Africa to about two million people. |
+| `DISEASE/Onyong-nyong fever/Causes` | Causes | Fever, a rash, swollen glands and very painful joints. |
+| `DISEASE/Onyong-nyong fever/Found` | Found | East Africa. |
+| `DISEASE/Onyong-nyong fever/Prevent` | Prevent | Avoiding mosquito bites. |
+| `DISEASE/Onyong-nyong fever/Treat` | Treat | Pain relief. |
+| `DISEASE/Onyong-nyong fever/Fact` | Card fact | It is the only virus of its kind carried mainly by Anopheles, the mosquito that carries malaria. |
+| `DISEASE/Onyong-nyong fever/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Bones and joints, Skin. |
+
+### Kingella kingae infection
+
+| Claim id | Field | What the app says |
+|---|---|---|
+| `DISEASE/Kingella kingae infection/Discovered` | Discovered | Kingella kingae lives in the throats of small children, and is now known to be the commonest cause of bone and joint infection before the age of four. |
+| `DISEASE/Kingella kingae infection/Causes` | Causes | A limp, or a sore, swollen joint, with a mild fever. |
+| `DISEASE/Kingella kingae infection/Found` | Found | Worldwide, in children under four, often after a cold or mouth ulcers. |
+| `DISEASE/Kingella kingae infection/Prevent` | Prevent | No way to prevent it is known. |
+| `DISEASE/Kingella kingae infection/Treat` | Treat | Antibiotics. |
+| `DISEASE/Kingella kingae infection/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Bones and joints, Heart. |
+
 ## Part 2 — The pathogen types
 
 What the app tells a player about each kind of invader, and how it is beaten. These sentences name our playing pieces (Monocyte, Killer T-Cell) but they are making a claim about immunology, not about the rules.
@@ -4213,4 +4669,4 @@ Sentences from How to play that explain immunology in general rather than descri
 
 ---
 
-*2146 claims: 1994 diseases, 25 types, 72 cells, 6 classes, 14 organs, 16 events, 15 why, 4 elsewhere.*
+*2397 claims: 2245 diseases, 25 types, 72 cells, 6 classes, 14 organs, 16 events, 15 why, 4 elsewhere.*

@@ -5654,3 +5654,27 @@ Head lice, Pubic lice and Tungiasis carry nothing, and Cat-scratch disease is no
 - **Not deployed.** Nothing a player sees changed but four entries in the library.
 
 Next: the about 95 cards that need these parts; then the screens.
+
+
+## 80. Built 22 December 2026: the cards the parts already built can hold
+
+His ruling of 19 December: *"we should do the 75 now then build the new body parts and then the
+95"*. With the mouth and teeth, the Ears and lice and fleas built (§77 to §79), the about 95 diseases
+that waited for a new part of the body were read one by one.
+
+### Built: queue Q45
+
+[`DEVIATIONS.md`](DEVIATIONS.md) #45 has the whole of it: forty-one cards, from Vesicular stomatitis
+to the Kingella kingae infection, in the free pack `extra`, dealt by the three hidden modes of the
+whole body. Four of them come from the body's own flora. Their names and library text, with a fact
+for five of them, are in all twenty languages, translated by Claude and read by no native speaker.
+
+- **What is left of the 95:** about ten need the muscles, the throat and sinuses or the pancreas;
+  asked on 22 December which first, he chose *"Muscles, then throat"*, and their numbers are put to
+  him before either is built. About fifteen are umbrellas or other names of cards already in the deck,
+  a few have no proven disease, and eleven need a new kind.
+- **Unruled, and his to overrule:** the choice of the 41 and each one's kind, way in, organs and
+  class; Milker's nodule named Pseudocowpox.
+- **Control, fired:** `queue-q45-both-engines-deal-the-extra-pack`; and five mode controls re-aimed
+  at the modes as they now read.
+- **Not deployed.** Nothing a player sees changed but forty-one entries in the library.

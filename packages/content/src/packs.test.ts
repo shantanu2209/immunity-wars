@@ -117,6 +117,7 @@ describe('the packs as they ship', () => {
       'mouth',
       'ears',
       'lice',
+      'extra',
     ]);
     expect(PACKS[0]?.access).toBe('free');
     expect(PACKS[1]?.access).toBe('locked');
@@ -144,7 +145,7 @@ describe('the packs as they ship', () => {
     const newborn = PACKS[9]?.brings.diseases ?? [];
     const food = PACKS[11]?.brings.diseases ?? [];
     const bites = PACKS[12]?.brings.diseases ?? [];
-    const themed = [13, 14, 15, 16, 17, 19, 20, 21, 22, 23].flatMap(
+    const themed = [13, 14, 15, 16, 17, 19, 20, 21, 22, 23, 24].flatMap(
       (i) => PACKS[i]?.brings.diseases ?? [],
     );
     expect(PACKS[5]?.brings.diseases).toEqual(
@@ -280,6 +281,8 @@ describe('the packs as they ship', () => {
       [21, 'mouth', 'locked', ['mouth'], [], 6],
       [22, 'ears', 'locked', ['ears'], [], 4],
       [23, 'lice', 'free', [], ['vectors'], 4],
+      // Queue Q45: the cards the parts already built can hold, free, needing every part they go to.
+      [24, 'extra', 'free', [], [], 41],
     ] as const) {
       expect(PACKS[i]?.id).toBe(id);
       expect(PACKS[i]?.access).toBe(access);

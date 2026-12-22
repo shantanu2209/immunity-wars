@@ -1551,6 +1551,211 @@
       "dz": "Tungiasis",
       "type": "parasite",
       "lane": "contact"
+    },
+    {
+      "dz": "Vesicular stomatitis",
+      "type": "virus",
+      "lane": "contact"
+    },
+    {
+      "dz": "Gongylonemiasis",
+      "type": "worm",
+      "lane": "gut"
+    },
+    {
+      "dz": "Lemierre syndrome",
+      "type": "bacteria",
+      "lane": "gut"
+    },
+    {
+      "dz": "Strep anginosus abscess",
+      "type": "bacteria",
+      "lane": "gut"
+    },
+    {
+      "dz": "Brazilian purpuric fever",
+      "type": "bacteria",
+      "lane": "contact"
+    },
+    {
+      "dz": "Microsporidial keratitis",
+      "type": "hidden",
+      "lane": "contact"
+    },
+    {
+      "dz": "Thelaziasis",
+      "type": "worm",
+      "lane": "bite"
+    },
+    {
+      "dz": "Toxocariasis",
+      "type": "worm",
+      "lane": "gut"
+    },
+    {
+      "dz": "Newcastle disease conjunctivitis",
+      "type": "virus",
+      "lane": "contact"
+    },
+    {
+      "dz": "Dermatophilosis",
+      "type": "bacteria",
+      "lane": "contact"
+    },
+    {
+      "dz": "Erythrasma",
+      "type": "bacteria",
+      "lane": "contact"
+    },
+    {
+      "dz": "Pinta",
+      "type": "bacteria",
+      "lane": "contact"
+    },
+    {
+      "dz": "Rickettsialpox",
+      "type": "bacteria",
+      "lane": "bite"
+    },
+    {
+      "dz": "Black piedra",
+      "type": "fungus",
+      "lane": "contact"
+    },
+    {
+      "dz": "Tinea nigra",
+      "type": "fungus",
+      "lane": "contact"
+    },
+    {
+      "dz": "Entomophthoromycosis",
+      "type": "fungus",
+      "lane": "wound"
+    },
+    {
+      "dz": "Lobomycosis",
+      "type": "fungus",
+      "lane": "wound"
+    },
+    {
+      "dz": "Pityriasis versicolor",
+      "type": "fungus",
+      "lane": "contact"
+    },
+    {
+      "dz": "Mucocutaneous leishmaniasis",
+      "type": "parasite",
+      "lane": "bite"
+    },
+    {
+      "dz": "Cowpox",
+      "type": "virus",
+      "lane": "contact"
+    },
+    {
+      "dz": "Pseudocowpox",
+      "type": "virus",
+      "lane": "contact"
+    },
+    {
+      "dz": "Tanapox",
+      "type": "virus",
+      "lane": "bite"
+    },
+    {
+      "dz": "Vaccinia infection",
+      "type": "virus",
+      "lane": "contact"
+    },
+    {
+      "dz": "Gnathostomiasis",
+      "type": "worm",
+      "lane": "gut"
+    },
+    {
+      "dz": "Mansonellosis",
+      "type": "worm",
+      "lane": "bite"
+    },
+    {
+      "dz": "Sparganosis",
+      "type": "worm",
+      "lane": "gut"
+    },
+    {
+      "dz": "Cercarial dermatitis",
+      "type": "worm",
+      "lane": "contact"
+    },
+    {
+      "dz": "B. cereus food poisoning",
+      "type": "bacteria",
+      "lane": "gut"
+    },
+    {
+      "dz": "Whipple disease",
+      "type": "bacteria",
+      "lane": "gut"
+    },
+    {
+      "dz": "Dientamoebiasis",
+      "type": "parasite",
+      "lane": "gut"
+    },
+    {
+      "dz": "Sarcocystosis",
+      "type": "hidden",
+      "lane": "gut"
+    },
+    {
+      "dz": "Intestinal capillariasis",
+      "type": "worm",
+      "lane": "gut"
+    },
+    {
+      "dz": "Oesophagostomiasis",
+      "type": "worm",
+      "lane": "gut"
+    },
+    {
+      "dz": "Thorny-headed worm infection",
+      "type": "worm",
+      "lane": "gut"
+    },
+    {
+      "dz": "Trichostrongyliasis",
+      "type": "worm",
+      "lane": "gut"
+    },
+    {
+      "dz": "Mycoplasma hominis infection",
+      "type": "bacteria",
+      "lane": "contact"
+    },
+    {
+      "dz": "Ureaplasma infection",
+      "type": "bacteria",
+      "lane": "contact"
+    },
+    {
+      "dz": "Barmah Forest fever",
+      "type": "virus",
+      "lane": "bite"
+    },
+    {
+      "dz": "Sindbis fever",
+      "type": "virus",
+      "lane": "bite"
+    },
+    {
+      "dz": "Onyong-nyong fever",
+      "type": "virus",
+      "lane": "bite"
+    },
+    {
+      "dz": "Kingella kingae infection",
+      "type": "bacteria",
+      "lane": "gut"
     }
   ]
 }

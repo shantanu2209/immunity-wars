@@ -1672,4 +1672,32 @@ export const RULED: readonly RuledChange[] = [
     replace:
       '  if(pool && pool.mechanics && pool.mechanics.includes("ownFlora")) g.flora=true;\n  if(pool && pool.mechanics && pool.mechanics.includes("vectors")) g.vectors=true;\n',
   },
+  {
+    queue: 'Q45',
+    name: 'the cards the parts already built can hold',
+    find: '{dz:"Tungiasis",type:"parasite",lane:"contact"},\n];\n',
+    replace:
+      '{dz:"Tungiasis",type:"parasite",lane:"contact"},\n{dz:"Vesicular stomatitis",type:"virus",lane:"contact"},\n{dz:"Gongylonemiasis",type:"worm",lane:"gut"},\n{dz:"Lemierre syndrome",type:"bacteria",lane:"gut"},\n{dz:"Strep anginosus abscess",type:"bacteria",lane:"gut"},\n{dz:"Brazilian purpuric fever",type:"bacteria",lane:"contact"},\n{dz:"Microsporidial keratitis",type:"hidden",lane:"contact"},\n{dz:"Thelaziasis",type:"worm",lane:"bite"},\n{dz:"Toxocariasis",type:"worm",lane:"gut"},\n{dz:"Newcastle disease conjunctivitis",type:"virus",lane:"contact"},\n{dz:"Dermatophilosis",type:"bacteria",lane:"contact"},\n{dz:"Erythrasma",type:"bacteria",lane:"contact"},\n{dz:"Pinta",type:"bacteria",lane:"contact"},\n{dz:"Rickettsialpox",type:"bacteria",lane:"bite"},\n{dz:"Black piedra",type:"fungus",lane:"contact"},\n{dz:"Tinea nigra",type:"fungus",lane:"contact"},\n{dz:"Entomophthoromycosis",type:"fungus",lane:"wound"},\n{dz:"Lobomycosis",type:"fungus",lane:"wound"},\n{dz:"Pityriasis versicolor",type:"fungus",lane:"contact"},\n{dz:"Mucocutaneous leishmaniasis",type:"parasite",lane:"bite"},\n{dz:"Cowpox",type:"virus",lane:"contact"},\n{dz:"Pseudocowpox",type:"virus",lane:"contact"},\n{dz:"Tanapox",type:"virus",lane:"bite"},\n{dz:"Vaccinia infection",type:"virus",lane:"contact"},\n{dz:"Gnathostomiasis",type:"worm",lane:"gut"},\n{dz:"Mansonellosis",type:"worm",lane:"bite"},\n{dz:"Sparganosis",type:"worm",lane:"gut"},\n{dz:"Cercarial dermatitis",type:"worm",lane:"contact"},\n{dz:"B. cereus food poisoning",type:"bacteria",lane:"gut"},\n{dz:"Whipple disease",type:"bacteria",lane:"gut"},\n{dz:"Dientamoebiasis",type:"parasite",lane:"gut"},\n{dz:"Sarcocystosis",type:"hidden",lane:"gut"},\n{dz:"Intestinal capillariasis",type:"worm",lane:"gut"},\n{dz:"Oesophagostomiasis",type:"worm",lane:"gut"},\n{dz:"Thorny-headed worm infection",type:"worm",lane:"gut"},\n{dz:"Trichostrongyliasis",type:"worm",lane:"gut"},\n{dz:"Mycoplasma hominis infection",type:"bacteria",lane:"contact"},\n{dz:"Ureaplasma infection",type:"bacteria",lane:"contact"},\n{dz:"Barmah Forest fever",type:"virus",lane:"bite"},\n{dz:"Sindbis fever",type:"virus",lane:"bite"},\n{dz:"Onyong-nyong fever",type:"virus",lane:"bite"},\n{dz:"Kingella kingae infection",type:"bacteria",lane:"gut"},\n];\n',
+  },
+  {
+    queue: 'Q45',
+    name: 'where those cards head for',
+    find: '"Head lice":["skin"],"Body lice":["skin"],"Rat fleas":["skin"],"Tungiasis":["skin"],\n};',
+    replace:
+      '"Head lice":["skin"],"Body lice":["skin"],"Rat fleas":["skin"],"Tungiasis":["skin"],\n"Vesicular stomatitis":["mouth","skin"],"Gongylonemiasis":["mouth"],"Lemierre syndrome":["lungs"],"Strep anginosus abscess":["brain","liver","lungs"],"Brazilian purpuric fever":["eyes","skin","kidneys"],"Microsporidial keratitis":["eyes"],"Thelaziasis":["eyes"],"Toxocariasis":["eyes","liver","brain"],"Newcastle disease conjunctivitis":["eyes"],"Dermatophilosis":["skin"],"Erythrasma":["skin"],"Pinta":["skin"],"Rickettsialpox":["skin"],"Black piedra":["skin"],"Tinea nigra":["skin"],"Entomophthoromycosis":["skin"],"Lobomycosis":["skin"],"Pityriasis versicolor":["skin"],"Mucocutaneous leishmaniasis":["skin","mouth"],"Cowpox":["skin"],"Pseudocowpox":["skin"],"Tanapox":["skin"],"Vaccinia infection":["skin"],"Gnathostomiasis":["skin","brain","eyes"],"Mansonellosis":["skin"],"Sparganosis":["skin","brain","eyes"],"Cercarial dermatitis":["skin"],"B. cereus food poisoning":["gut"],"Whipple disease":["gut","heart","brain"],"Dientamoebiasis":["gut"],"Sarcocystosis":["gut"],"Intestinal capillariasis":["gut"],"Oesophagostomiasis":["gut"],"Thorny-headed worm infection":["gut"],"Trichostrongyliasis":["gut"],"Mycoplasma hominis infection":["tract"],"Ureaplasma infection":["tract","lungs"],"Barmah Forest fever":["bones","skin"],"Sindbis fever":["bones","skin"],"Onyong-nyong fever":["bones","skin"],"Kingella kingae infection":["bones","heart"],\n};',
+  },
+  {
+    queue: 'Q45',
+    name: "those cards' antigen classes",
+    find: '"Head lice":"EUK","Body lice":"EUK","Rat fleas":"EUK","Tungiasis":"EUK",\n};',
+    replace:
+      '"Head lice":"EUK","Body lice":"EUK","Rat fleas":"EUK","Tungiasis":"EUK",\n"Vesicular stomatitis":"ENV","Gongylonemiasis":"EUK","Lemierre syndrome":"EXB","Strep anginosus abscess":"EXB","Brazilian purpuric fever":"EXB","Microsporidial keratitis":"EUK","Thelaziasis":"EUK","Toxocariasis":"EUK","Newcastle disease conjunctivitis":"ENV","Dermatophilosis":"EXB","Erythrasma":"EXB","Pinta":"EXB","Rickettsialpox":"ICB","Black piedra":"EUK","Tinea nigra":"EUK","Entomophthoromycosis":"EUK","Lobomycosis":"EUK","Pityriasis versicolor":"EUK","Mucocutaneous leishmaniasis":"EUK","Cowpox":"ENV","Pseudocowpox":"ENV","Tanapox":"ENV","Vaccinia infection":"ENV","Gnathostomiasis":"EUK","Mansonellosis":"EUK","Sparganosis":"EUK","Cercarial dermatitis":"EUK","B. cereus food poisoning":"EXB","Whipple disease":"ICB","Dientamoebiasis":"EUK","Sarcocystosis":"EUK","Intestinal capillariasis":"EUK","Oesophagostomiasis":"EUK","Thorny-headed worm infection":"EUK","Trichostrongyliasis":"EUK","Mycoplasma hominis infection":"EXB","Ureaplasma infection":"EXB","Barmah Forest fever":"ENV","Sindbis fever":"ENV","Onyong-nyong fever":"ENV","Kingella kingae infection":"EXB",\n};',
+  },
+  {
+    queue: 'Q45',
+    name: 'the germs among them that live on the body',
+    find: '"Endocarditis":"skin","Candida":"gut"};',
+    replace:
+      '"Endocarditis":"skin","Candida":"gut","Lemierre syndrome":"mouth","Strep anginosus abscess":"mouth","Kingella kingae infection":"mouth","Pityriasis versicolor":"skin"};',
+  },
 ];
