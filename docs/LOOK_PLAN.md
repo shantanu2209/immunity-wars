@@ -5967,3 +5967,69 @@ vaccine. Its turn 1 card says so, in all twenty languages, translated by Claude.
 - **Unruled, and his to overrule:** Hard; the search one step a turn; the chances as they were.
 - **Controls, each fired:** `queue-q49-the-search-goes-a-step-a-turn`,
   `queue-q49-no-vaccine-is-refused`, `queue-q49-a-new-virus-still-hides`.
+
+
+## 88. Ruled 23 December 2026: Nipah becomes a choice, the patient or the town
+
+He played Nipah after §87: it worked, a little harder, and *"it is not very interesting"*. Put to
+him: decisions about the outbreak, working out the germ from clues, dated story moments; he answered
+*"Yes i like it, let's try"*, then, to the exact choices, costs and effects, *"Yes please all good
+now. Please build."* Asked whether the Killer T-Cell should strike Nipah before it is known, he was
+told it should not, and that went with the same word.
+
+**Measured first, before anything was built:** Nipah was no threat to the reference bot where it
+arrived, so a choice that costs Action Points only lost games. So it is made the danger: it arrives
+two steps from the brain, as after its incubation, on top of ordinary infections, and inside cells,
+where only the NK Cell reaches it until the clone is found.
+
+### Built: queue Q50
+
+[`DEVIATIONS.md`](DEVIATIONS.md) #50 has the rules. On the Body tile an outbreak's panel offers its
+four choices, and says what each costs the patient:
+
+| | Cost | |
+|---|---|---|
+| Name the germ | 1 AP | Four suspects; one guess a turn; a wrong one is struck out |
+| Send samples to the lab | 2 AP | Named next turn |
+| Protect the hospital | 2 AP | Once named: half the chance |
+| Trace contacts | 3 AP | Once named: no more from two turns later |
+
+- **The clues,** on the turns' cards: fever and headache (turn 1); the family is ill, so it passes
+  person to person, which rules out the mosquito ones (turn 2); the ward is ill and short of breath,
+  which rules out herpes (turn 3). Named on turn 5 if nobody names it. Its title is *Mystery fever,
+  Kozhikode 2018*, and it is *fever* until named.
+- **Dated story moments** on each turn, from the sources on its result.
+
+### The patient and the town, and a seventh star
+
+His word on the first measure, *"there should be more incentive to save the town"*, and then *"there
+should also be an exclusive star if you do both"*:
+
+| Rating | Stars |
+|---|---|
+| The patient | Won; the brain never hurt; won with all 7 organs whole |
+| The town, earned won or lost | Named by turn 4; the hospital protected; the chain cut by turn 5 |
+| Both | The patient saved and the chain cut by turn 5 |
+
+- **Three badges kept on the device**, nothing sent: named from the clues without the lab; the
+  chain cut; both saved.
+- **The end says how many arrivals the choices spared,** an expected count, apart from what really
+  happened.
+
+| Under the reference bot, 400 games a plan | Found |
+|---|---|
+| Doing nothing for the town | The best for the patient: 1.32 patient stars |
+| The lab, tracing and protecting | The best for the town: 2.57 town stars |
+| The seventh star | 26 to 33% of games with tracing; none without |
+
+- **No plan tops both:** that is the choice.
+- **Not built, and said to him:** one search finds the clone for antibodies and the Killer T-Cell
+  together, a simplification; the other outbreaks wait for his play of this one.
+- **Unruled, and his to overrule:** that it arrives inside cells; every number and star above; the
+  words, in all twenty languages, translated by Claude and read by no native speaker.
+- **Controls, each fired:** `queue-q50-the-killer-t-cell-needs-the-clone`,
+  `queue-q50-a-wrong-guess-rules-it-out`, `queue-q50-tracing-stops-it`,
+  `queue-q50-protecting-cuts-the-chance`, `scenario-town-stars-without-a-win`,
+  `scenario-saved-both-is-earned`, `outbreak-badges-are-kept`,
+  `outbreak-panel-strikes-a-ruled-out-suspect`.
+

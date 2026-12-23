@@ -112,6 +112,11 @@ export interface PrecomputedQueries {
    * in the content's table; only in a game that has them. The top bar names each.
    */
   readonly conditions?: readonly string[];
+  /**
+   * WHAT THE PLAYER MAY DO ABOUT AN OUTBREAK (queue Q50), only in a scenario that has a response.
+   * The answer is not handed out: the germ's name is here only once it has been named.
+   */
+  readonly outbreak?: OutbreakView;
   readonly nodes?: Readonly<
     Record<string, { readonly closed: boolean; readonly eatable: readonly unknown[] }>
   >;
@@ -137,4 +142,31 @@ export interface ScopedQueries {
   readonly moveDestinations: readonly unknown[] | null;
   /** The full `productionBreakdown` for `selection.family` — the open tooltip. */
   readonly productionDetail: unknown | null;
+}
+
+/** An outbreak's response as the screens may see it (queue Q50): never the answer before it is named. */
+export interface OutbreakView {
+  readonly suspects: readonly string[];
+  readonly ruledOut: readonly string[];
+  readonly named: boolean;
+  /** The turn it was named on, and how: a right guess, the lab's answer, or in time by itself. */
+  readonly namedTurn: number | null;
+  readonly namedHow: 'guess' | 'lab' | 'time' | null;
+  /** The germ's card, once named. */
+  readonly dz: string | null;
+  readonly nameBy: number;
+  readonly cost: {
+    readonly guess: number;
+    readonly lab: number;
+    readonly protect: number;
+    readonly trace: number;
+  };
+  readonly traceAfter: number;
+  readonly guessedTurn: number | null;
+  readonly labTurn: number | null;
+  readonly protected: boolean;
+  /** The first turn it arrives no more, once contacts are traced. */
+  readonly traceStop: number | null;
+  /** How many fewer arrivals the measures have made, as an expected count (not a die). */
+  readonly prevented: number;
 }

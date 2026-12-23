@@ -113,8 +113,12 @@ export function applyAction(g: GameState, a: Action): ActionResult {
  * #28). Damaged eyes cannot see it from afar; a cell that reaches it can.
  */
 function revealBySight(g: GameState): void {
+  const doctorsName = g.outbreak?.response !== undefined;
   g.invaders.forEach((iv) => {
     if (!iv.unseen) return;
+    // AN OUTBREAK THE PLAYER MUST NAME (queue Q50): your cells cannot read a germ's name off it.
+    // The doctors name it, by a right guess, the lab, or in time, and nothing else does.
+    if (iv.unknown && doctorsName) return;
     const near = Object.values(g.cells).some((c) => c.alive && samePlace(iv, c));
     if (!near) return;
     delete iv.unseen;
@@ -395,6 +399,11 @@ function act(g: GameState, a: Action): ActionResult {
       }
       return ok();
     }
+    case 'outbreakGuess':
+    case 'outbreakLab':
+    case 'outbreakProtect':
+    case 'outbreakTrace':
+      return outbreakMeasure(g, a);
     case 'clonalSelection': {
       // Find the ONE B-cell clone that fits a brand-new antigen.
       if (!g.novelSeen) return err('There is no unknown antigen to search for.');
@@ -965,6 +974,10 @@ function actionDraw(g: GameState, a: Action): ActionResult {
   g.drawnList = [];
   // AN OUTBREAK'S EVENTS (queue Q48) fall as the turn's draw begins.
   if (g.outbreak) outbreakEvents(g, g.outbreak);
+  // AND WHAT THE PLAYER DID ABOUT IT (queue Q50): the lab's answer, the time it takes to name it
+  // anyway, the contacts traced; then its arrival on top of the turn's other infections.
+  if (g.outbreak?.response) responseAtDraw(g, g.outbreak, g.outbreak.response);
+  if (g.outbreak && !written) for (const a of g.outbreak.arrivals) if (a.onTop) arriveOnTop(g, a);
 
   // The novel pathogen breaks in on its scheduled turn, on top of the normal spawns.
   if (g.flags.tierB && g.novelTurn === g.turn && !g.novelSeen) {
@@ -1121,6 +1134,8 @@ function actionDraw(g: GameState, a: Action): ActionResult {
 function outbreakUnnamed(g: GameState, o: Outbreak, dz: string): boolean {
   // Once a cell has named it, it is known: what arrives after is named too.
   if (g.seen[dz] === true) return false;
+  // Named by the player's doctors (queue Q50), and by nothing else.
+  if (o.response && o.response.dz === dz) return !o.response.named;
   return o.events.some((e) => e.kind === 'reveal' && e.dz === dz && e.turn > g.turn);
 }
 
@@ -1132,12 +1147,166 @@ function outbreakSlot(g: GameState, o: Outbreak): Card | 'ordinary' | null {
   const r = Math.random();
   let at = 0;
   for (const a of o.arrivals) {
+    if (a.onTop) continue; // rolled once a turn on its own (queue Q50)
     const stopped = o.events.some((e) => e.kind === 'stop' && e.dz === a.dz && e.turn <= g.turn);
     if (stopped) continue;
     at += a.chance[g.turn - 1] ?? 0;
     if (r < at) return cardNamed(a.dz) ?? null;
   }
   return r < at + (1 - at) * o.background ? 'ordinary' : null;
+}
+
+/** Whether an outbreak's disease no longer arrives: stopped by an event, or by contacts traced. */
+function outbreakStopped(g: GameState, o: Outbreak, dz: string): boolean {
+  if (o.events.some((e) => e.kind === 'stop' && e.dz === dz && e.turn <= g.turn)) return true;
+  const r = o.response;
+  return r !== undefined && r.dz === dz && r.traceStop !== undefined && g.turn >= r.traceStop;
+}
+
+/**
+ * AN ARRIVAL ON TOP (queue Q50; docs/DEVIATIONS.md #50): once a turn, by its own roll, beside the
+ * turn's other infections and not in place of one. Protecting the hospital multiplies the chance.
+ * Where `at` names a step of an organ's branch it arrives there: Nipah, nine days after it was
+ * caught, is already near the brain when anyone falls ill.
+ */
+function arriveOnTop(g: GameState, a: Outbreak['arrivals'][number]): void {
+  const o = g.outbreak;
+  if (!o) return;
+  const r = o.response?.dz === a.dz ? o.response : undefined;
+  const base = a.chance[g.turn - 1] ?? 0;
+  const times = r?.protected ? r.protectTimes : 1;
+  const traced = r?.traceStop !== undefined && g.turn >= r.traceStop;
+  // What the measures spared, as an expected count: the chance they took away this turn.
+  if (r && base > 0) r.prevented = (r.prevented ?? 0) + (traced ? base : base * (1 - times));
+  if (outbreakStopped(g, o, a.dz)) return;
+  if (!(Math.random() < base * times)) return;
+  const c = cardNamed(a.dz);
+  if (!c) return;
+  const iv = makeInvader(g, c);
+  // Already inside the body's cells (queue Q50): it arrives hidden, as a hidden pathogen does.
+  if (a.insideCells) iv.type = 'hidden';
+  if (a.at) {
+    iv.zone = 'branch';
+    iv.organ = a.at.organ;
+    iv.step = a.at.step;
+    iv.forced = null;
+  }
+  if (a.novel) {
+    iv.novel = true;
+    g.novelSeen = true;
+  }
+  const unknown = outbreakUnnamed(g, o, c.dz);
+  if (unknown) {
+    iv.unseen = true;
+    iv.unknown = true;
+  }
+  g.invaders.push(iv);
+  g.everInfected = true;
+  const shown = unknown ? ({ ...c, unseen: true, unknown: true } as Card) : c;
+  if (!g.drawn) g.drawn = shown;
+  g.drawnList?.push(shown);
+  g.seen[c.dz] = g.seen[c.dz] === true || !unknown;
+  if (unknown) pushLog(g, `An unknown infection entered. Nobody yet knows what it is.`, 'big');
+  else pushLog(g, `Infection: <b>${c.dz}</b> entered via the ${ROUTES[c.lane].name}.`, 'big');
+}
+
+/** The outbreak's disease is named (queue Q50): every infection of it is seen, and so is it. */
+function nameOutbreak(
+  g: GameState,
+  r: NonNullable<Outbreak['response']>,
+  how: 'guess' | 'lab' | 'time',
+): void {
+  r.named = true;
+  r.namedTurn = g.turn;
+  r.namedHow = how;
+  g.invaders.forEach((iv) => {
+    if (iv.unseen && iv.disease === r.dz) {
+      delete iv.unseen;
+      delete iv.unknown;
+    }
+  });
+  g.seen[r.dz] = true;
+  pushLog(g, `The infection has been identified: <b>${r.dz}</b>.`, 'good');
+}
+
+/** At the draw (queue Q50): the lab's answer, or naming in time; and contacts traced take hold. */
+function responseAtDraw(g: GameState, o: Outbreak, r: NonNullable<Outbreak['response']>): void {
+  if (!r.named && r.labTurn !== undefined && g.turn > r.labTurn) nameOutbreak(g, r, 'lab');
+  else if (!r.named && g.turn >= r.nameBy) nameOutbreak(g, r, 'time');
+  if (
+    r.traceStop === g.turn &&
+    !o.events.some((e) => e.kind === 'stop' && e.dz === r.dz && e.turn <= g.turn)
+  )
+    pushLog(g, `<b>${r.dz}</b> no longer arrives: the chain of infection has been cut.`, 'good');
+}
+
+/**
+ * THE PLAYER'S RESPONSE TO AN OUTBREAK (queue Q50; Shantanu, 23 December 2026). Each costs Action
+ * Points, as the scenario says:
+ *  - name the germ from its suspects: a right guess names it now; a wrong one rules that suspect
+ *    out; one guess a turn;
+ *  - send samples to the lab: it is named, for certain, at the next turn's draw;
+ *  - protect the hospital, once it is named: its chance of arriving is multiplied down;
+ *  - trace contacts, once it is named: it stops arriving a set number of turns later.
+ * Naming it does not hurry the B-Cells' search: that is the body's, not the doctors'.
+ */
+function outbreakMeasure(g: GameState, a: Action): ActionResult {
+  const r = g.outbreak?.response;
+  if (!r) return err('There is no outbreak to respond to.');
+  const pay = (n: number): ActionResult | null => {
+    if (apNow(g) < n) return err('Not enough Action Points.');
+    if (n > 0) spendAP(g, g._actingPid, n);
+    return null;
+  };
+  switch (a.action) {
+    case 'outbreakGuess': {
+      const s = a.suspect as string;
+      if (r.named) return err('That has been done already.');
+      if (!r.suspects.includes(s) || r.ruledOut.includes(s))
+        return err('That is not one of the suspects.');
+      if (r.guessedTurn === g.turn)
+        return err('You have guessed this turn. You may guess again next turn.');
+      const no = pay(r.cost.guess);
+      if (no) return no;
+      r.guessedTurn = g.turn;
+      if (s === r.answer) nameOutbreak(g, r, 'guess');
+      else {
+        r.ruledOut.push(s);
+        pushLog(g, `That is not it. You may guess again next turn.`, 'bad');
+      }
+      return ok();
+    }
+    case 'outbreakLab': {
+      if (r.named || r.labTurn !== undefined) return err('That has been done already.');
+      const no = pay(r.cost.lab);
+      if (no) return no;
+      r.labTurn = g.turn;
+      pushLog(g, `Samples are on their way to the lab. The answer comes next turn.`, 'good');
+      return ok();
+    }
+    case 'outbreakProtect': {
+      if (!r.named) return err('Name the germ first.');
+      if (r.protected) return err('That has been done already.');
+      const no = pay(r.cost.protect);
+      if (no) return no;
+      r.protected = true;
+      pushLog(g, `The hospital is protected: fewer people catch it from here.`, 'good');
+      return ok();
+    }
+    default: {
+      if (!r.named) return err('Name the germ first.');
+      if (r.traceStop !== undefined) return err('That has been done already.');
+      const no = pay(r.cost.trace);
+      if (no) return no;
+      r.traceStop = g.turn + r.traceAfter;
+      pushLog(
+        g,
+        `Contacts are being traced and kept apart: <b>${r.dz}</b> stops arriving in ${r.traceAfter} turns.`,
+        'good',
+      );
+      return ok();
+    }
+  }
 }
 
 /** An outbreak's events for this turn (queue Q48): a disease named, or stopped. */

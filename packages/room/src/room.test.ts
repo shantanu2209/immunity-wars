@@ -730,7 +730,7 @@ describe('an action', () => {
   });
 
   it("the body's actions are refused from anyone but the captain", () => {
-    expect(BODY_ACTIONS.size).toBe(6);
+    expect(BODY_ACTIONS.size).toBe(10);
     for (const name of BODY_ACTIONS) {
       expect(
         act('b', { action: name, disease: 'Influenza', invaderId: 'i1', ap: 1, lane: 'nose' }),

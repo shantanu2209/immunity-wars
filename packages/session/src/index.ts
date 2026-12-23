@@ -12,6 +12,7 @@ export type {
   Listener,
   NewGameConfig,
   PlayerRef,
+  OutbreakView,
   PrecomputedQueries,
   ProductionSummary,
   ScopedQueries,
@@ -37,7 +38,13 @@ export {
 } from './lesson.js';
 export { poolFor, type Pool } from '@immunity-wars/session-core';
 export { UNSEEN_NAME } from '@immunity-wars/session-core';
-export { scenarioStars, startScenario, watchHurt, type ScenarioResult } from './scenario.js';
+export {
+  scenarioBadges,
+  scenarioStars,
+  startScenario,
+  watchHurt,
+  type ScenarioResult,
+} from './scenario.js';
 export { RelayError, RelayRoom, RelaySession, type RelayOptions, type RoomEvent } from './relay.js';
 export { asPlayerRef, newPlayerRef } from './player-ref.js';
 export { MemoryStorage, type SavedGame, type Storage } from './storage.js';

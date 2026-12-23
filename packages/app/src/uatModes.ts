@@ -1,5 +1,5 @@
 import { MODES, SCENARIOS, type ScenarioDef } from '@immunity-wars/content';
-import { t } from '@immunity-wars/ui';
+import { hasKey, t } from '@immunity-wars/ui';
 
 /** The three hidden modes UAT offers, ruled 22 December 2026 (docs/LOOK_PLAN.md §83). */
 export const UAT_MODES: readonly string[] = ['fullBody', 'newborn', 'weakened'];
@@ -24,14 +24,19 @@ export function offeredScenarios(uat: boolean): readonly ScenarioDef[] {
 
 /**
  * A REAL OUTBREAK's story, in the player's language: who the body is, said on turn 1, and what
- * happened in the real outbreak on each turn one of its events falls on.
+ * happened in the real outbreak on each turn that has a moment (`scenario.<id>.event<turn>`), dated
+ * where the sources date it, with its clues (queue Q50). A moment is the catalogue's: a turn with no
+ * sentence has none, so a scenario's moments are written once, in its words.
  */
 export function storyOf(def: ScenarioDef): {
   opening: string;
   onTurn: Readonly<Record<number, string>>;
 } {
   const onTurn: Record<number, string> = {};
-  for (const e of def.outbreak?.events ?? [])
-    onTurn[e.turn] = t(`scenario.${def.id}.event${e.turn}`);
+  const last = (def.outbreak?.lastTurn ?? 0) + 4;
+  for (let turn = 2; turn <= last; turn += 1) {
+    const key = `scenario.${def.id}.event${String(turn)}`;
+    if (hasKey(key)) onTurn[turn] = t(key);
+  }
   return { opening: t(`scenario.${def.id}.story`), onTurn };
 }

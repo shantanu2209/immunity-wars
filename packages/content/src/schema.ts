@@ -1729,15 +1729,64 @@ export const PacksAndModesS = packsSchema();
 import modesJsonForScenarios from './packs/modes.json';
 
 /** One star of a scenario: what the player must have done when the game ends. */
+/**
+ * Whose star it is (queue Q50): the patient's, the body the player is, or the town's, the people the
+ * outbreak reaches, or the one star for both in one game. A star with none is the patient's.
+ */
+const StarGroupS = { group: z.enum(['patient', 'town', 'both']).optional() };
 const StarS = z.discriminatedUnion('kind', [
   /** The body is cleared and the game won. */
-  z.strictObject({ kind: z.literal('won') }),
+  z.strictObject({ kind: z.literal('won'), ...StarGroupS }),
   /** Won, by the end of this turn at the latest. */
-  z.strictObject({ kind: z.literal('wonBy'), turn: z.number().int().min(1).max(60) }),
-  /** At least this many organs ended the game at full integrity. */
-  z.strictObject({ kind: z.literal('organsWhole'), atLeast: z.number().int().min(1).max(12) }),
+  z.strictObject({
+    kind: z.literal('wonBy'),
+    turn: z.number().int().min(1).max(60),
+    ...StarGroupS,
+  }),
+  /** Won, with at least this many organs at full integrity. */
+  z.strictObject({
+    kind: z.literal('organsWhole'),
+    atLeast: z.number().int().min(1).max(20),
+    ...StarGroupS,
+  }),
   /** This organ never lost any integrity, all game. */
-  z.strictObject({ kind: z.literal('organNeverHurt'), organ: IdS }),
+  z.strictObject({ kind: z.literal('organNeverHurt'), organ: IdS, ...StarGroupS }),
+  /**
+   * The outbreak's chain was cut by the end of this turn (queue Q50): its contacts traced, so
+   * that it arrives no more from the turn after. Won or lost: it is the town's star, not the body's.
+   */
+  z.strictObject({
+    kind: z.literal('stoppedBy'),
+    turn: z.number().int().min(1).max(60),
+    ...StarGroupS,
+  }),
+  /** The outbreak's germ named by the end of this turn, by any means (queue Q50). Won or lost. */
+  z.strictObject({
+    kind: z.literal('namedBy'),
+    turn: z.number().int().min(1).max(60),
+    ...StarGroupS,
+  }),
+  /** The hospital protected (queue Q50). Won or lost. */
+  z.strictObject({ kind: z.literal('protected'), ...StarGroupS }),
+  /** The patient saved and the chain cut by the end of this turn, in one game (queue Q50). */
+  z.strictObject({
+    kind: z.literal('savedBoth'),
+    turn: z.number().int().min(1).max(60),
+    ...StarGroupS,
+  }),
+]);
+
+/**
+ * A BADGE (queue Q50): earned once on this device and kept, for something done for the town. It is
+ * kept on the device alone, and nothing about it is sent anywhere.
+ */
+const BadgeS = z.discriminatedUnion('kind', [
+  /** The germ named by a right guess, with no samples sent to the lab. */
+  z.strictObject({ kind: z.literal('namedFromClues'), id: IdS }),
+  /** The chain cut by the end of this turn. */
+  z.strictObject({ kind: z.literal('stoppedBy'), id: IdS, turn: z.number().int().min(1).max(60) }),
+  /** The game won and the chain cut by the end of this turn, in one game. */
+  z.strictObject({ kind: z.literal('savedBoth'), id: IdS, turn: z.number().int().min(1).max(60) }),
 ]);
 
 const ChanceS = z.number().min(0).max(1);
@@ -1751,6 +1800,12 @@ const OutbreakS = z.strictObject({
         chance: z.array(ChanceS).min(1),
         novel: z.boolean().optional(),
         noVaccine: z.boolean().optional(),
+        /** On top of the turn's ordinary infections, not in place of one (queue Q50). */
+        onTop: z.literal(true).optional(),
+        /** Where it arrives: an organ's branch, at this step from the organ (queue Q50). */
+        at: z.strictObject({ organ: IdS, step: z.number().int().min(1) }).optional(),
+        /** It arrives already inside the body's cells (queue Q50). */
+        insideCells: z.literal(true).optional(),
       }),
     )
     .min(1),
@@ -1763,6 +1818,23 @@ const OutbreakS = z.strictObject({
     }),
   ),
   lastTurn: z.number().int().min(1).max(60).optional(),
+  /** What the player may do about the outbreak itself (queue Q50). */
+  response: z
+    .strictObject({
+      dz: z.string().min(1),
+      answer: IdS,
+      suspects: z.array(IdS).min(2),
+      nameBy: z.number().int().min(1),
+      cost: z.strictObject({
+        guess: z.number().int().min(0),
+        lab: z.number().int().min(0),
+        protect: z.number().int().min(0),
+        trace: z.number().int().min(0),
+      }),
+      protectTimes: ChanceS,
+      traceAfter: z.number().int().min(0),
+    })
+    .optional(),
 });
 
 export const ScenariosS = z.strictObject({
@@ -1781,8 +1853,12 @@ export const ScenariosS = z.strictObject({
       ),
       /** What arrives on its first turns, turn by turn (queue Q13). */
       written: z.array(z.array(z.string().min(1))),
-      /** One to three stars, the first of them the one that counts as finishing it. */
-      stars: z.array(StarS).min(1).max(3),
+      /**
+       * One to seven stars, the first of them the one that counts as finishing it: at most three in
+       * a group (the patient, the town, or none named) and one for both (queue Q50).
+       */
+      stars: z.array(StarS).min(1).max(7),
+      badges: z.array(BadgeS).max(6).optional(),
       outbreak: OutbreakS.optional(),
       offered: z.boolean().optional(),
       sources: z
@@ -1844,11 +1920,43 @@ export function scenariosSchema(
           if (!dzs.includes(e.dz))
             issue(['outbreak', 'events', k, 'dz'], `"${e.dz}" is not one of the outbreak's`);
         });
+        o.arrivals.forEach((a, k) => {
+          if (a.at && !organs.includes(a.at.organ))
+            issue(['outbreak', 'arrivals', k, 'at', 'organ'], `no organ is named "${a.at.organ}"`);
+        });
+        const r = o.response;
+        if (r) {
+          if (!dzs.includes(r.dz))
+            issue(['outbreak', 'response', 'dz'], `"${r.dz}" is not one of the outbreak's`);
+          if (!r.suspects.includes(r.answer))
+            issue(['outbreak', 'response', 'answer'], `the answer is not among the suspects`);
+          if (new Set(r.suspects).size !== r.suspects.length)
+            issue(['outbreak', 'response', 'suspects'], `a suspect is named twice`);
+        }
       }
+      const inGroup = (g: string | undefined): number =>
+        sc.stars.filter((st) => st.group === g).length;
+      for (const g of [undefined, 'patient', 'town'] as const)
+        if (inGroup(g) > 3)
+          issue(['stars'], `scenario "${sc.id}" has more than three stars in a group`);
+      if (inGroup('both') > 1)
+        issue(['stars'], `scenario "${sc.id}" has more than one star for both`);
       sc.stars.forEach((st, k) => {
         if (st.kind === 'organNeverHurt' && !organs.includes(st.organ))
           issue(['stars', k, 'organ'], `no organ is named "${st.organ}"`);
+        if (
+          (st.kind === 'stoppedBy' ||
+            st.kind === 'namedBy' ||
+            st.kind === 'protected' ||
+            st.kind === 'savedBoth') &&
+          !o?.response
+        )
+          issue(['stars', k], `scenario "${sc.id}" has no response for this star to read`);
       });
+      if (sc.badges?.length && !o?.response)
+        issue(['badges'], `scenario "${sc.id}" has badges but no response to earn them`);
+      const badgeIds = (sc.badges ?? []).map((b) => b.id);
+      if (new Set(badgeIds).size !== badgeIds.length) issue(['badges'], `a badge is named twice`);
       if (sc.offered && !(sc.sources && sc.sources.length))
         issue(['sources'], `scenario "${sc.id}" is offered with no source for its figures`);
     });

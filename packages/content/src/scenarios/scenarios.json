@@ -1,6 +1,6 @@
 {
   "$meta": {
-    "note": "THE SCENARIOS (docs/LOOK_PLAN.md section 52, the second foundation): a set starting position (placed, queue Q19), set arrivals (written, queue Q13), its dice (seed), and up to three stars. Each is played in a mode of kind scenario. The one here is a sample that holds the machinery to the engine; its mode is not offered, and it has no sentences: a scenario a player is offered is its own ruling, with its words in the catalogues under scenario.<id>. Since 22 December 2026 a scenario may also play an outbreak (queue Q48, section 86): its diseases' chances turn by turn, a background chance for everything else, and events on set turns. One that is offered names the sources of its real figures."
+    "note": "THE SCENARIOS (docs/LOOK_PLAN.md section 52, the second foundation): a set starting position (placed, queue Q19), set arrivals (written, queue Q13), its dice (seed), and up to seven stars, in three groups (the patient, the town, and one for both), and badges kept on the device. Each is played in a mode of kind scenario. The one here is a sample that holds the machinery to the engine; its mode is not offered, and it has no sentences: a scenario a player is offered is its own ruling, with its words in the catalogues under scenario.<id>. Since 22 December 2026 a scenario may also play an outbreak (queue Q48, section 86): its diseases' chances turn by turn, a background chance for everything else, and events on set turns. One that is offered names the sources of its real figures. Since 23 December 2026 an outbreak may also offer the player its choices (queue Q50, section 88): name the germ, send samples to the lab, protect the hospital, trace contacts."
   },
   "SCENARIOS": [
     {
@@ -38,42 +38,73 @@
       "difficulty": "hard",
       "seed": 1,
       "placed": [],
-      "written": [["Nipah"]],
+      "written": [],
       "outbreak": {
         "arrivals": [
           {
             "dz": "Nipah",
-            "chance": [0, 0.5, 0.5, 0.5, 0.25],
+            "chance": [1, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
             "novel": true,
-            "noVaccine": true
+            "noVaccine": true,
+            "onTop": true,
+            "at": {
+              "organ": "brain",
+              "step": 2
+            },
+            "insideCells": true
           }
         ],
-        "background": 0.25,
-        "events": [
-          {
-            "turn": 3,
-            "kind": "reveal",
-            "dz": "Nipah"
+        "background": 0.15,
+        "events": [],
+        "lastTurn": 8,
+        "response": {
+          "dz": "Nipah",
+          "answer": "nipah",
+          "suspects": ["nipah", "je", "herpes", "malaria"],
+          "nameBy": 5,
+          "cost": {
+            "guess": 1,
+            "lab": 2,
+            "protect": 2,
+            "trace": 3
           },
-          {
-            "turn": 6,
-            "kind": "stop",
-            "dz": "Nipah"
-          }
-        ],
-        "lastTurn": 8
+          "protectTimes": 0.5,
+          "traceAfter": 2
+        }
       },
       "stars": [
         {
-          "kind": "won"
+          "kind": "won",
+          "group": "patient"
         },
         {
           "kind": "organNeverHurt",
-          "organ": "brain"
+          "organ": "brain",
+          "group": "patient"
         },
         {
-          "kind": "wonBy",
-          "turn": 11
+          "kind": "organsWhole",
+          "atLeast": 7,
+          "group": "patient"
+        },
+        {
+          "kind": "namedBy",
+          "turn": 4,
+          "group": "town"
+        },
+        {
+          "kind": "protected",
+          "group": "town"
+        },
+        {
+          "kind": "stoppedBy",
+          "turn": 5,
+          "group": "town"
+        },
+        {
+          "kind": "savedBoth",
+          "turn": 5,
+          "group": "both"
         }
       ],
       "offered": true,
@@ -85,6 +116,22 @@
         {
           "cite": "World Health Organization, Nipah virus, India. Disease Outbreak News, 7 August 2018.",
           "url": "https://www.who.int/emergencies/disease-outbreak-news/item/07-august-2018-nipah-virus-india-en"
+        }
+      ],
+      "badges": [
+        {
+          "kind": "namedFromClues",
+          "id": "fromClues"
+        },
+        {
+          "kind": "stoppedBy",
+          "id": "chainCut",
+          "turn": 5
+        },
+        {
+          "kind": "savedBoth",
+          "id": "savedBoth",
+          "turn": 5
         }
       ]
     }

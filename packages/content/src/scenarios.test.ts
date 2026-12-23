@@ -59,13 +59,26 @@ describe('the scenarios file', () => {
     ).toEqual(['two scenarios are named "sample"']);
   });
 
-  it('refuses no stars and more than three', () => {
+  it('refuses no stars and more than three in a group', () => {
     expect(messages(withOne({ stars: [] })).length).toBeGreaterThan(0);
     expect(
       messages(
         withOne({ stars: [{ kind: 'won' }, { kind: 'won' }, { kind: 'won' }, { kind: 'won' }] }),
       ).length,
     ).toBeGreaterThan(0);
+    expect(
+      messages(
+        withOne({
+          stars: [
+            { kind: 'won', group: 'patient' },
+            { kind: 'won', group: 'patient' },
+            { kind: 'won', group: 'patient' },
+            { kind: 'won', group: 'town' },
+          ],
+        }),
+      ),
+      'THREE STARS FOR THE PATIENT AND ONE FOR THE TOWN WERE REFUSED',
+    ).toEqual([]);
   });
 });
 

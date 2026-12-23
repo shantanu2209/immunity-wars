@@ -40,6 +40,7 @@ import type {
 } from '@immunity-wars/session-core';
 export {
   NO_SELECTION,
+  type OutbreakView,
   type PrecomputedQueries,
   type ProductionSummary,
   type ScopedQueries,

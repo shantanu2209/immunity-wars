@@ -27,6 +27,7 @@ import {
   STATE_ONLY,
 } from './queries.js';
 import type {
+  OutbreakView,
   PrecomputedQueries,
   ProductionSummary,
   ScopedQueries,
@@ -37,6 +38,38 @@ import type {
 const ns = engine as unknown as Record<string, unknown>;
 const call = (name: string, ...args: unknown[]): unknown =>
   (ns[name] as (...a: unknown[]) => unknown)(...args);
+
+const numOrNull = (v: unknown): number | null => (typeof v === 'number' ? v : null);
+
+/** The response as the screens may see it: the germ is named here only once the game has named it. */
+function outbreakView(r: Record<string, unknown>): OutbreakView {
+  const cost = (r['cost'] ?? {}) as Record<string, unknown>;
+  const named = r['named'] === true;
+  return {
+    suspects: ((r['suspects'] as unknown[] | undefined) ?? []).map(String),
+    ruledOut: ((r['ruledOut'] as unknown[] | undefined) ?? []).map(String),
+    named,
+    namedTurn: numOrNull(r['namedTurn']),
+    namedHow:
+      r['namedHow'] === 'guess' || r['namedHow'] === 'lab' || r['namedHow'] === 'time'
+        ? r['namedHow']
+        : null,
+    dz: named ? String(r['dz']) : null,
+    nameBy: Number(r['nameBy'] ?? 0),
+    cost: {
+      guess: Number(cost['guess'] ?? 0),
+      lab: Number(cost['lab'] ?? 0),
+      protect: Number(cost['protect'] ?? 0),
+      trace: Number(cost['trace'] ?? 0),
+    },
+    traceAfter: Number(r['traceAfter'] ?? 0),
+    guessedTurn: numOrNull(r['guessedTurn']),
+    labTurn: numOrNull(r['labTurn']),
+    protected: r['protected'] === true,
+    traceStop: numOrNull(r['traceStop']),
+    prevented: Number(r['prevented'] ?? 0),
+  };
+}
 
 export function precompute(g: Record<string, unknown>, game: ViewState): PrecomputedQueries {
   const invaders = (game['invaders'] as unknown[] | undefined) ?? [];
@@ -132,9 +165,15 @@ export function precompute(g: Record<string, unknown>, game: ViewState): Precomp
   const gConditions = g['conditions'];
   const conditions = Array.isArray(gConditions) ? gConditions.map(String) : undefined;
 
+  // AN OUTBREAK'S RESPONSE (queue Q50): only in a scenario that has one, and never its answer.
+  const gResponse = (g['outbreak'] as Record<string, unknown> | undefined)?.['response'] as
+    Record<string, unknown> | undefined;
+  const outbreak = gResponse ? outbreakView(gResponse) : undefined;
+
   return {
     ...(nodes ? { nodes } : {}),
     ...(conditions ? { conditions } : {}),
+    ...(outbreak ? { outbreak } : {}),
     state,
     perInvader,
     perCell,

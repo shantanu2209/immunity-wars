@@ -24,6 +24,7 @@ export {
 } from './queries.js';
 export {
   NO_SELECTION,
+  type OutbreakView,
   type PrecomputedQueries,
   type ProductionSummary,
   type ScopedQueries,

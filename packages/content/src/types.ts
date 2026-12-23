@@ -399,11 +399,29 @@ export interface ModeDef {
 }
 
 /** One star of a scenario: what the player must have done when the game ends. */
-export type ScenarioStar =
+export type ScenarioStar = (
   | { readonly kind: 'won' }
   | { readonly kind: 'wonBy'; readonly turn: number }
   | { readonly kind: 'organsWhole'; readonly atLeast: number }
-  | { readonly kind: 'organNeverHurt'; readonly organ: string };
+  | { readonly kind: 'organNeverHurt'; readonly organ: string }
+  /** The outbreak's chain cut by the end of this turn (queue Q50), won or lost. */
+  | { readonly kind: 'stoppedBy'; readonly turn: number }
+  /** The outbreak's germ named by the end of this turn (queue Q50), won or lost. */
+  | { readonly kind: 'namedBy'; readonly turn: number }
+  /** The hospital protected (queue Q50), won or lost. */
+  | { readonly kind: 'protected' }
+  /** The patient saved and the chain cut by the end of this turn, in one game (queue Q50). */
+  | { readonly kind: 'savedBoth'; readonly turn: number }
+) & {
+  /** The patient's star, the town's, or the one for both (queue Q50). None is the patient's. */
+  readonly group?: 'patient' | 'town' | 'both';
+};
+
+/** A badge (queue Q50): earned once on the device and kept there, for something done for the town. */
+export type ScenarioBadge =
+  | { readonly kind: 'namedFromClues'; readonly id: string }
+  | { readonly kind: 'stoppedBy'; readonly id: string; readonly turn: number }
+  | { readonly kind: 'savedBoth'; readonly id: string; readonly turn: number };
 
 /** AN OUTBREAK a scenario plays (queue Q48): see `NewGameConfig.outbreak` in the engine. */
 export interface ScenarioOutbreak {
@@ -414,6 +432,12 @@ export interface ScenarioOutbreak {
     readonly novel?: boolean;
     /** No vaccine against it exists (queue Q49): vaccinating against it is refused. */
     readonly noVaccine?: boolean;
+    /** On top of the turn's ordinary infections (queue Q50). */
+    readonly onTop?: true;
+    /** Where it arrives: this organ's branch, at this step (queue Q50). */
+    readonly at?: { readonly organ: string; readonly step: number };
+    /** Already inside the body's cells when it arrives (queue Q50). */
+    readonly insideCells?: true;
   }[];
   readonly background: number;
   readonly events: readonly {
@@ -422,6 +446,21 @@ export interface ScenarioOutbreak {
     readonly dz: string;
   }[];
   readonly lastTurn?: number;
+  /** What the player may do about the outbreak itself (queue Q50). */
+  readonly response?: {
+    readonly dz: string;
+    readonly answer: string;
+    readonly suspects: readonly string[];
+    readonly nameBy: number;
+    readonly cost: {
+      readonly guess: number;
+      readonly lab: number;
+      readonly protect: number;
+      readonly trace: number;
+    };
+    readonly protectTimes: number;
+    readonly traceAfter: number;
+  };
 }
 
 /** A SCENARIO: a set start (queue Q19), set arrivals (queue Q13), its dice, and its stars. */
@@ -433,6 +472,8 @@ export interface ScenarioDef {
   readonly placed: readonly { readonly dz: string; readonly step?: number }[];
   readonly written: readonly (readonly string[])[];
   readonly stars: readonly ScenarioStar[];
+  /** Badges it may earn (queue Q50), kept on the device. */
+  readonly badges?: readonly ScenarioBadge[];
   /** The outbreak it plays (queue Q48), where it is one. */
   readonly outbreak?: ScenarioOutbreak;
   /** Offered to choose, on the builds that offer scenarios. Absent, it is not. */

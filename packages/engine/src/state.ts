@@ -252,11 +252,53 @@ export interface UndoSnapshot {
 /** An outbreak a scenario plays (queue Q48). */
 export interface Outbreak {
   /** Each disease of the outbreak, and its chance of filling a slot on turn 1, turn 2, and so on. */
-  arrivals: { dz: string; chance: number[]; novel?: true; noVaccine?: true }[];
+  arrivals: {
+    dz: string;
+    chance: number[];
+    novel?: true;
+    noVaccine?: true;
+    /** Arrives on top of the turn's other infections (queue Q50), once a turn, by its own roll. */
+    onTop?: true;
+    /** Where it arrives (queue Q50): a step of an organ's branch, in place of its way in. */
+    at?: { organ: OrganKey; step: number };
+    /** Already inside the body's cells when it arrives (queue Q50): it arrives hidden. */
+    insideCells?: true;
+  }[];
   /** The chance that a slot no outbreak disease fills is an ordinary draw; otherwise it is quiet. */
   background: number;
   /** On its turn, as the draw begins: the disease is named (`reveal`), or arrives no more (`stop`). */
   events: { turn: number; kind: 'reveal' | 'stop'; dz: string }[];
+  /** What the player may do about it (queue Q50), and what has been done. */
+  response?: OutbreakResponse;
+}
+
+/**
+ * THE PLAYER'S RESPONSE TO AN OUTBREAK (queue Q50): naming the germ from its suspects, sending
+ * samples to the lab, protecting the hospital and tracing contacts. `dz` is the disease it is about
+ * and `answer` the suspect that is it; the rest is what has been done.
+ */
+export interface OutbreakResponse {
+  dz: string;
+  answer: string;
+  suspects: string[];
+  /** The turn it is named on by itself, at that turn's draw, if nothing named it first. */
+  nameBy: number;
+  cost: { guess: number; lab: number; protect: number; trace: number };
+  /** What protecting the hospital multiplies its chance of arriving by. */
+  protectTimes: number;
+  /** How many turns after tracing begins it stops arriving. */
+  traceAfter: number;
+  ruledOut: string[];
+  named: boolean;
+  /** The turn it was named on, and how: a right guess, the lab's answer, or in time by itself. */
+  namedTurn?: number;
+  namedHow?: 'guess' | 'lab' | 'time';
+  guessedTurn?: number;
+  labTurn?: number;
+  protected?: true;
+  traceStop?: number;
+  /** The arrivals the measures took away, as an expected count (the chances they removed). */
+  prevented?: number;
 }
 
 export interface GameState {
