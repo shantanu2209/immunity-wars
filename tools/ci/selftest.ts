@@ -2012,8 +2012,8 @@ const CONTROLS: readonly Control[] = [
     file: 'packages/engine/src/actions.ts',
     mutate: (t) =>
       t.replace(
-        "  if (g.seen[dz] === true) return false;\n  return o.events.some((e) => e.kind === 'reveal'",
-        "  if (g.seen[dz] !== true) return false;\n  return o.events.some((e) => e.kind === 'reveal'",
+        '  if (g.seen[dz] === true) return false;\n  // Named by',
+        '  if (g.seen[dz] !== true) return false;\n  // Named by',
       ),
     gate: 'pnpm --filter @immunity-wars/equivalence exec vitest run src/queue-rules.test.ts',
     expect: 'TURN 1 WAS NOT AN UNKNOWN INFECTION',
@@ -2061,6 +2061,81 @@ const CONTROLS: readonly Control[] = [
       ),
     gate: 'pnpm --filter @immunity-wars/equivalence exec vitest run src/queue-rules.test.ts',
     expect: 'NIPAH NEVER HID INSIDE A CELL',
+  },
+  {
+    id: 'queue-q50-the-killer-t-cell-needs-the-clone',
+    why: 'Queue Q50: the Killer T-Cell cannot strike a germ new to the body until its matching clone is found; the NK Cell can. With that gate taken out of the port, the queue’s test must FAIL saying the Killer T-Cell struck it before its clone was found.',
+    file: 'packages/engine/src/queries.ts',
+    mutate: (t) => t.replace('if (iv.novel && g.outbreak && !g.cloneFound) return false;', ''),
+    gate: 'pnpm --filter @immunity-wars/equivalence exec vitest run src/queue-rules.test.ts',
+    expect: 'BEFORE ITS CLONE WAS FOUND',
+  },
+  {
+    id: 'queue-q50-a-wrong-guess-rules-it-out',
+    why: 'Queue Q50: a wrong guess rules that suspect out. With the port no longer keeping it, the queue’s test must FAIL saying a suspect ruled out was guessed again.',
+    file: 'packages/engine/src/actions.ts',
+    mutate: (t) => t.replace('        r.ruledOut.push(s);\n', ''),
+    gate: 'pnpm --filter @immunity-wars/equivalence exec vitest run src/queue-rules.test.ts',
+    expect: 'A SUSPECT RULED OUT WAS GUESSED AGAIN',
+  },
+  {
+    id: 'queue-q50-tracing-stops-it',
+    why: 'Queue Q50: contacts traced stop the outbreak arriving two turns later. With the port setting the stop far off, the queue’s test must FAIL saying tracing did not stop it two turns on.',
+    file: 'packages/engine/src/actions.ts',
+    mutate: (t) =>
+      t.replace('r.traceStop = g.turn + r.traceAfter;', 'r.traceStop = g.turn + r.traceAfter + 9;'),
+    gate: 'pnpm --filter @immunity-wars/equivalence exec vitest run src/queue-rules.test.ts',
+    expect: 'TRACING DID NOT STOP IT TWO TURNS ON',
+  },
+  {
+    id: 'queue-q50-protecting-cuts-the-chance',
+    why: 'Queue Q50: protecting the hospital cuts the outbreak’s chance of arriving. With the port ignoring it, the queue’s test must FAIL saying protecting the hospital spared nobody.',
+    file: 'packages/engine/src/actions.ts',
+    mutate: (t) =>
+      t.replace('const times = r?.protected ? r.protectTimes : 1;', 'const times = 1;'),
+    gate: 'pnpm --filter @immunity-wars/equivalence exec vitest run src/queue-rules.test.ts',
+    expect: 'PROTECTING THE HOSPITAL SPARED NOBODY',
+  },
+  {
+    id: 'scenario-town-stars-without-a-win',
+    why: 'Section 88: the town’s stars are earned whether or not the patient is saved. With the chain-cut star asking for a win, the scenarios test must FAIL saying the town stars are not earned when the patient is lost.',
+    file: 'packages/session/src/scenario.ts',
+    mutate: (t) =>
+      t.replace(
+        "return typeof outbreak?.traceStop === 'number' && outbreak.traceStop <= star.turn;",
+        "return won && typeof outbreak?.traceStop === 'number' && outbreak.traceStop <= star.turn;",
+      ),
+    gate: 'pnpm --filter @immunity-wars/session-tests exec vitest run src/scenarios.test.ts',
+    expect: 'TOWN STARS NOT EARNED WHEN THE PATIENT IS LOST',
+  },
+  {
+    id: 'scenario-saved-both-is-earned',
+    why: 'Section 88: the seventh star is earned by saving the patient and cutting the chain in one game. With it never met, the scenarios test must FAIL saying saved both was not earned.',
+    file: 'packages/session/src/scenario.ts',
+    mutate: (t) =>
+      t.replace(
+        "return won && typeof outbreak?.traceStop === 'number' && outbreak.traceStop <= star.turn;",
+        'return false;',
+      ),
+    gate: 'pnpm --filter @immunity-wars/session-tests exec vitest run src/scenarios.test.ts',
+    expect: 'SAVED BOTH NOT EARNED',
+  },
+  {
+    id: 'outbreak-badges-are-kept',
+    why: 'Section 88: a badge a game earned is kept on the device and added to. With the store keeping only what was there before, the badges test must FAIL saying a badge earned was not kept.',
+    file: 'packages/app/src/badges.ts',
+    mutate: (t) =>
+      t.replace('const next = [...new Set([...had, ...earned])];', 'const next = [...had];'),
+    gate: 'pnpm --filter @immunity-wars/app exec vitest run src/badges.test.ts',
+    expect: 'A BADGE EARNED WAS NOT KEPT',
+  },
+  {
+    id: 'outbreak-panel-strikes-a-ruled-out-suspect',
+    why: 'Section 88: a suspect ruled out cannot be guessed again from the panel. With every suspect offered, the panel’s test must FAIL saying a suspect ruled out can still be guessed.',
+    file: 'packages/ui/src/panels/OutbreakPanel.tsx',
+    mutate: (t) => t.replace('o.ruledOut.includes(s) ? (', 'false ? ('),
+    gate: 'pnpm --filter @immunity-wars/ui exec vitest run src/panels/OutbreakPanel.test.ts',
+    expect: 'A SUSPECT RULED OUT CAN STILL BE GUESSED',
   },
   {
     id: 'outbreak-only-on-uat',

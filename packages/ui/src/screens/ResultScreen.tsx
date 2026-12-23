@@ -29,6 +29,29 @@ import { DifferencesCard } from './DifferencesCard';
  * happened is a quiet line: a player who has just lost asks for it, and a resting button the size
  * of Play again said it was as likely a next step.
  */
+const STAR_ROW: CSSProperties = { margin: '4px 0', display: 'flex', gap: 8 };
+/** The one star for saving both at once: drawn apart from the other six, in a ring of its own. */
+const BOTH_STAR: CSSProperties = {
+  ...BODY,
+  ...STAR_ROW,
+  alignItems: 'center',
+  padding: '6px 10px',
+  borderRadius: 12,
+  boxShadow: `inset 0 0 0 2px ${COLOUR.coralEdge}`,
+  fontWeight: 800,
+};
+
+type StarRow = { label: string; met: boolean; group?: 'patient' | 'town' | 'both' };
+/** The stars in their groups, in the order patient, town, both; ungrouped stars as one group. */
+function groupsOf(
+  stars: readonly StarRow[],
+): { group: 'patient' | 'town' | 'both' | null; stars: StarRow[] }[] {
+  if (stars.every((s) => s.group === undefined)) return [{ group: null, stars: [...stars] }];
+  return (['patient', 'town', 'both'] as const)
+    .map((g) => ({ group: g, stars: stars.filter((s) => (s.group ?? 'patient') === g) }))
+    .filter((x) => x.stars.length > 0);
+}
+
 const PAIR: CSSProperties = { display: 'flex', gap: 10, marginTop: 12 };
 const QUIET_LINE: CSSProperties = {
   ...TYPE.body,
@@ -109,8 +132,13 @@ export function ResultScreen({
    */
   scenario?: {
     id: string;
-    stars: readonly { label: string; met: boolean }[];
+    /** Each star's group (queue Q50): the patient's, the town's, or the one star for both. */
+    stars: readonly { label: string; met: boolean; group?: 'patient' | 'town' | 'both' }[];
     sources: readonly { cite: string; url: string }[];
+    /** How many fewer infections the town's choices let arrive, as an expected count; null with none. */
+    prevented?: number | null;
+    /** The outbreak's badges: earned in this game, earned in an earlier one, or not yet. */
+    badges?: readonly { id: string; name: string; tell: string; now: boolean; before: boolean }[];
   } | null;
 }): ReactElement {
   const [showLog, setShowLog] = useState(false);
@@ -154,27 +182,92 @@ export function ResultScreen({
                 of: scenario.stars.length,
               })}
             </h2>
-            {scenario.stars.map((s) => (
-              <div
-                key={s.label}
-                data-star-met={s.met ? 'yes' : 'no'}
-                style={{ ...BODY, margin: '4px 0', display: 'flex', gap: 8 }}
-              >
-                <span
-                  aria-hidden="true"
-                  style={{ color: s.met ? COLOUR.goldEdge : COLOUR.inkSoft }}
-                >
-                  {s.met ? '\u2605' : '\u2606'}
-                </span>
-                <span>
-                  {s.label}
-                  <span data-spoken-only="" style={SPOKEN_ONLY}>
-                    {t(s.met ? 'outbreaks.result.met' : 'outbreaks.result.notMet')}
-                  </span>
-                </span>
+            {groupsOf(scenario.stars).map(({ group, stars }) => (
+              <div key={group ?? 'all'} data-star-group={group ?? 'all'} style={{ marginTop: 6 }}>
+                {group !== null ? (
+                  <div style={{ ...TYPE.label, color: COLOUR.inkSoft }}>
+                    {t(`outbreaks.group.${group}`, {
+                      got: stars.filter((s) => s.met).length,
+                      of: stars.length,
+                    })}
+                  </div>
+                ) : null}
+                {stars.map((s) => (
+                  <div
+                    key={s.label}
+                    data-star-met={s.met ? 'yes' : 'no'}
+                    style={group === 'both' ? BOTH_STAR : { ...BODY, ...STAR_ROW }}
+                  >
+                    <span
+                      aria-hidden="true"
+                      style={
+                        group === 'both'
+                          ? { fontSize: '1.4rem', color: s.met ? COLOUR.coralInk : COLOUR.inkSoft }
+                          : { color: s.met ? COLOUR.goldEdge : COLOUR.inkSoft }
+                      }
+                    >
+                      {group === 'both'
+                        ? s.met
+                          ? '\u272A'
+                          : '\u25CB'
+                        : s.met
+                          ? '\u2605'
+                          : '\u2606'}
+                    </span>
+                    <span>
+                      {s.label}
+                      <span data-spoken-only="" style={SPOKEN_ONLY}>
+                        {t(s.met ? 'outbreaks.result.met' : 'outbreaks.result.notMet')}
+                      </span>
+                    </span>
+                  </div>
+                ))}
               </div>
             ))}
           </div>
+          {scenario.prevented !== undefined && scenario.prevented !== null ? (
+            // WHAT THE TOWN'S CHOICES CHANGED, in this game: kept apart from the real figures below.
+            <div data-result-prevented="" style={{ ...CARD, textAlign: 'left' }}>
+              <h2 style={SECTION}>{t('outbreaks.result.changedHeading')}</h2>
+              <p style={{ ...BODY, margin: 0 }}>
+                {Math.round(scenario.prevented) >= 1
+                  ? t('outbreaks.result.prevented', { n: Math.round(scenario.prevented) })
+                  : t('outbreaks.result.preventedNone')}
+              </p>
+            </div>
+          ) : null}
+          {scenario.badges !== undefined && scenario.badges.length > 0 ? (
+            <div data-result-badges="" style={{ ...CARD, textAlign: 'left' }}>
+              <h2 style={SECTION}>{t('outbreaks.result.badges')}</h2>
+              {scenario.badges.map((b) => (
+                <div
+                  key={b.id}
+                  data-badge={b.id}
+                  data-badge-state={b.now ? 'new' : b.before ? 'kept' : 'not'}
+                  style={{
+                    ...BODY,
+                    ...STAR_ROW,
+                    color: b.now || b.before ? COLOUR.ink : COLOUR.inkSoft,
+                  }}
+                >
+                  <span
+                    aria-hidden="true"
+                    style={{ color: b.now || b.before ? COLOUR.mintInk : COLOUR.inkSoft }}
+                  >
+                    {b.now || b.before ? '\u25C6' : '\u25C7'}
+                  </span>
+                  <span>
+                    <span style={{ fontWeight: 800 }}>{b.name}</span>
+                    {b.now ? ` (${t('outbreaks.badge.new')})` : ''}
+                    <span style={{ display: 'block', fontSize: '0.8125rem' }}>{b.tell}</span>
+                    <span data-spoken-only="" style={SPOKEN_ONLY}>
+                      {t(b.now || b.before ? 'outbreaks.badge.earned' : 'outbreaks.badge.notYet')}
+                    </span>
+                  </span>
+                </div>
+              ))}
+            </div>
+          ) : null}
           <div data-result-debrief="" style={{ ...CARD, textAlign: 'left' }}>
             <h2 style={SECTION}>{t('outbreaks.debrief.happened')}</h2>
             <p style={BODY}>{t(`scenario.${scenario.id}.happened`)}</p>

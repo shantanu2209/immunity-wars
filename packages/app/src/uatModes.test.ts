@@ -34,11 +34,11 @@ describe('the real outbreaks a game may be (queue Q48)', () => {
     for (const id of hidden) expect(offeredScenarios(true).map((s) => s.id)).not.toContain(id);
   });
 
-  it("an outbreak's story says a sentence on each turn an event happens", () => {
+  it("an outbreak's story says a sentence on each turn it has a moment (queue Q50)", () => {
     const nipah = SCENARIOS.find((s) => s.id === 'nipahKerala2018');
     if (!nipah) throw new Error('no Nipah');
     const story = storyOf(nipah);
     expect(story.opening).toContain('Kozhikode');
-    expect(Object.keys(story.onTurn).map(Number).sort()).toEqual([3, 6]);
+    expect(Object.keys(story.onTurn).map(Number).sort()).toEqual([2, 3, 4, 5, 6, 7, 8]);
   });
 });

@@ -641,6 +641,9 @@ export function snipeTargets(g: GameState): Invader[] {
     ) {
       return false;
     }
+    // A GERM NEW TO THIS BODY IN AN OUTBREAK (queue Q50): the Killer T-Cell needs its matching
+    // clone found first, as the antibodies do. The NK Cell needs no match, and acts at once.
+    if (iv.novel && g.outbreak && !g.cloneFound) return false;
     if (t.zone === 'hub') {
       if (iv.zone === 'hub') return true;
       if (iv.zone === 'route') return iv.step <= R;

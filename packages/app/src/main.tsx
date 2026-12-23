@@ -24,6 +24,7 @@ import {
   playLessonTo,
   poolFor,
   saveFit,
+  scenarioBadges,
   scenarioStars,
   seededDice,
   startScenario,
@@ -47,6 +48,7 @@ import {
   logLinesOf,
   ChaptersScreen,
   OutbreaksScreen,
+  badgeLabel,
   starLabel,
   PauseSheet,
   TutorProvider,
@@ -98,6 +100,7 @@ import {
 } from './settings';
 import { prepareLanguage } from './language';
 import { clearRejoin, readRejoin, writeRejoin, type RejoinRecord } from './rejoin';
+import { addBadges, readBadges } from './badges';
 import { readPlayed, writePlayed } from './played';
 import { UsageCounts, countUrlOf, outcomeOf, type SendOutcome } from './usage';
 import { readChaptersDone, writeChaptersDone } from './lessonPlace';
@@ -245,8 +248,16 @@ type Screen =
       /** A real outbreak's stars, met or not, and where its figures come from (section 86). */
       scenario?: {
         id: string;
-        stars: readonly { label: string; met: boolean }[];
+        stars: readonly { label: string; met: boolean; group?: 'patient' | 'town' | 'both' }[];
         sources: readonly { cite: string; url: string }[];
+        prevented: number | null;
+        badges: readonly {
+          id: string;
+          name: string;
+          tell: string;
+          now: boolean;
+          before: boolean;
+        }[];
       };
     }
   /** Settings. Opened over a paused game, the game stays mounted underneath (hidden), so nothing
@@ -767,7 +778,12 @@ function App({
     // A REAL OUTBREAK was never saved, so its end must not delete the game the player has saved.
     const sc = scenarioRef.current;
     if (sc !== null) {
-      const result = scenarioStars(sc.def, finalView, sc.hurt());
+      // The town's choices, read before the session goes (queue Q50): the stars and badges for the
+      // town are read from them, and the result says what they changed.
+      const outbreak = sessionRef.current?.getView().queries.outbreak;
+      const result = scenarioStars(sc.def, finalView, sc.hurt(), outbreak);
+      const earned = scenarioBadges(sc.def, finalView, outbreak);
+      const before = addBadges(prefStore, sc.def.id, earned) ?? [];
       sessionRef.current = null;
       nav.reset({
         name: 'result',
@@ -779,8 +795,16 @@ function App({
           stars: sc.def.stars.map((star, k) => ({
             label: starLabel(star),
             met: result.met[k] === true,
+            ...(star.group !== undefined ? { group: star.group } : {}),
           })),
           sources: sc.def.sources ?? [],
+          prevented: outbreak !== undefined ? outbreak.prevented : null,
+          badges: (sc.def.badges ?? []).map((b) => ({
+            id: b.id,
+            ...badgeLabel(b),
+            now: earned.includes(b.id) && !before.includes(b.id),
+            before: before.includes(b.id),
+          })),
         },
       });
       return;
@@ -995,7 +1019,13 @@ function App({
     }
 
     if (screen.name === 'outbreaks') {
-      return <OutbreaksScreen scenarios={OFFERED_SCENARIOS} onPlay={startScenarioGame} />;
+      return (
+        <OutbreaksScreen
+          scenarios={OFFERED_SCENARIOS}
+          onPlay={startScenarioGame}
+          badgesEarned={readBadges(prefStore).earned}
+        />
+      );
     }
 
     if (screen.name === 'chapters') {

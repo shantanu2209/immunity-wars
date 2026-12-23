@@ -216,6 +216,10 @@ sources on its result; the others wait for his check of it. Rules 4.3.0 still. N
 the public app. **Made harder the same evening** (plan §87; queue Q49, `docs/DEVIATIONS.md` #49): Nipah is new
 to the body, so no antibody fits it until its clone is found, one step a turn; it has no vaccine;
 and the scenario is played on Hard.
+**Made a choice the same week** (plan §88; queue Q50, `docs/DEVIATIONS.md` #50): Nipah arrives near the
+brain, inside cells, on top of ordinary infections; the player may name the germ from clues, send
+samples to the lab, protect the hospital and trace contacts, each for Action Points the patient
+needs too; the patient and the town are rated apart, three stars each, with a seventh for both.
 
 **What Phase 2 owed when it paused** (20 September 2026, `docs/PHASE2_PAUSE.md`) is carried by the
 plan: the handset performance pass is measured on the S25, and still settles locked decision #1

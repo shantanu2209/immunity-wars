@@ -21,7 +21,7 @@
  * publishes and the rig pins byte for byte.
  */
 export interface RuledChange {
-  /** The queue's number for it, `Q1` to `Q49`. */
+  /** The queue's number for it, `Q1` to `Q50`. */
   readonly queue: string;
   /** What the edit does, in words, for a report that names it. */
   readonly name: string;
@@ -1927,5 +1927,65 @@ export const RULED: readonly RuledChange[] = [
     find: '      if(g.memory[dz]) return err("You are already immune to that.");',
     replace:
       '      if(g.outbreak && g.outbreak.arrivals.some(x=>x.dz===dz&&x.noVaccine)) return err(`There is no vaccine against ${dz} yet.`);\n      if(g.memory[dz]) return err("You are already immune to that.");',
+  },
+  // Q50, AN OUTBREAK THE PLAYER RESPONDS TO (Shantanu, 23 December 2026; docs/LOOK_PLAN.md §88;
+  // docs/DEVIATIONS.md #50): its disease may arrive on top of the turn's other infections, at a set
+  // step, already inside cells; the player may name it, send samples to the lab, protect the
+  // hospital and trace contacts; and the Killer T-Cell waits for the clone, as the antibodies do.
+  {
+    queue: 'Q50',
+    name: 'an outbreak keeps where and how its disease arrives, and what the player may do about it',
+    find: '    g.deck=g.deck.filter(c=>!dzs.includes(c.dz));\n    g.outbreak={arrivals:o.arrivals.map(a=>Object.assign({dz:a.dz,chance:a.chance.slice()},a.novel?{novel:true}:{},a.noVaccine?{noVaccine:true}:{})),background:o.background,events:o.events.map(e=>({turn:e.turn,kind:e.kind,dz:e.dz}))}; }',
+    replace:
+      '    for(const a of o.arrivals){ if(a.at===undefined) continue; if(!organList.includes(a.at.organ)) throw new Error(\'newGame: "\'+a.dz+\'" arrives at an organ not in play\'); if(!Number.isInteger(a.at.step)||a.at.step<1||a.at.step>branchLen(a.at.organ)) throw new Error(\'newGame: "\'+a.dz+\'" cannot arrive at step \'+String(a.at.step)); }\n    const r=o.response;\n    if(r){ if(!dzs.includes(r.dz)) throw new Error(\'newGame: no outbreak disease is named "\'+r.dz+\'"\'); if(!r.suspects.includes(r.answer)||new Set(r.suspects).size!==r.suspects.length) throw new Error("newGame: the suspects do not hold the answer once"); if(!Number.isInteger(r.nameBy)||r.nameBy<1) throw new Error("newGame: an outbreak is named on no turn");\n      if(![r.cost.guess,r.cost.lab,r.cost.protect,r.cost.trace].every(n=>Number.isInteger(n)&&n>=0)) throw new Error("newGame: a response costs what is not a number of Action Points"); if(!ok(r.protectTimes)) throw new Error("newGame: protecting multiplies by no chance"); if(!Number.isInteger(r.traceAfter)||r.traceAfter<0) throw new Error("newGame: tracing stops it after no number of turns"); }\n    g.deck=g.deck.filter(c=>!dzs.includes(c.dz));\n    g.outbreak={arrivals:o.arrivals.map(a=>Object.assign({dz:a.dz,chance:a.chance.slice()},a.novel?{novel:true}:{},a.noVaccine?{noVaccine:true}:{},a.onTop?{onTop:true}:{},a.at?{at:{organ:a.at.organ,step:a.at.step}}:{},a.insideCells?{insideCells:true}:{})),background:o.background,events:o.events.map(e=>({turn:e.turn,kind:e.kind,dz:e.dz}))};\n    if(r) g.outbreak.response={dz:r.dz,answer:r.answer,suspects:r.suspects.slice(),nameBy:r.nameBy,cost:Object.assign({},r.cost),protectTimes:r.protectTimes,traceAfter:r.traceAfter,ruledOut:[],named:false}; }',
+  },
+  {
+    queue: 'Q50',
+    name: 'in an outbreak the player must name, the doctors name the germ and your cells do not',
+    find: 'function revealBySight(g){ g.invaders.forEach(iv=>{ if(!iv.unseen) return; const near',
+    replace:
+      'function revealBySight(g){ const doctorsName=!!(g.outbreak&&g.outbreak.response); g.invaders.forEach(iv=>{ if(!iv.unseen) return; if(iv.unknown && doctorsName) return; const near',
+  },
+  {
+    queue: 'Q50',
+    name: "the player's response to an outbreak, and its disease arriving on top of the turn's other infections",
+    find: 'function revealBySight(g){',
+    replace:
+      'function outbreakStopped(g,o,dz){ if(o.events.some(e=>e.kind==="stop"&&e.dz===dz&&e.turn<=g.turn)) return true; const r=o.response; return !!r && r.dz===dz && r.traceStop!==undefined && g.turn>=r.traceStop; }\nfunction arriveOnTop(g,a){ const o=g.outbreak; if(!o) return;\n  const r=o.response&&o.response.dz===a.dz?o.response:undefined, base=a.chance[g.turn-1]||0, times=r&&r.protected?r.protectTimes:1, traced=!!r&&r.traceStop!==undefined&&g.turn>=r.traceStop;\n  if(r && base>0) r.prevented=(r.prevented||0)+(traced?base:base*(1-times));\n  if(outbreakStopped(g,o,a.dz)) return;\n  if(!(Math.random()<base*times)) return;\n  const c=cardNamed(a.dz); if(!c) return;\n  const iv=makeInvader(g,c);\n  if(a.insideCells) iv.type="hidden";\n  if(a.at){ iv.zone="branch"; iv.organ=a.at.organ; iv.step=a.at.step; iv.forced=null; }\n  if(a.novel){ iv.novel=true; g.novelSeen=true; }\n  const unknown=g.seen[c.dz]!==true && (o.response&&o.response.dz===c.dz ? !o.response.named : o.events.some(e=>e.kind==="reveal"&&e.dz===c.dz&&e.turn>g.turn));\n  if(unknown){ iv.unseen=true; iv.unknown=true; }\n  g.invaders.push(iv); g.everInfected=true;\n  const shown=unknown?{...c,unseen:true,unknown:true}:c;\n  if(!g.drawn) g.drawn=shown; if(g.drawnList) g.drawnList.push(shown);\n  g.seen[c.dz]=g.seen[c.dz]===true||!unknown;\n  if(unknown) pushLog(g,`An unknown infection entered. Nobody yet knows what it is.`,"big");\n  else pushLog(g,`Infection: <b>${c.dz}</b> entered via the ${ROUTES[c.lane].name}.`,"big"); }\nfunction nameOutbreak(g,r,how){ r.named=true; r.namedTurn=g.turn; r.namedHow=how; g.invaders.forEach(iv=>{ if(iv.unseen && iv.disease===r.dz){ delete iv.unseen; delete iv.unknown; } }); g.seen[r.dz]=true; pushLog(g,`The infection has been identified: <b>${r.dz}</b>.`,"good"); }\nfunction responseAtDraw(g,o,r){ if(!r.named && r.labTurn!==undefined && g.turn>r.labTurn) nameOutbreak(g,r,"lab"); else if(!r.named && g.turn>=r.nameBy) nameOutbreak(g,r,"time");\n  if(r.traceStop===g.turn && !o.events.some(e=>e.kind==="stop"&&e.dz===r.dz&&e.turn<=g.turn)) pushLog(g,`<b>${r.dz}</b> no longer arrives: the chain of infection has been cut.`,"good"); }\nfunction outbreakMeasure(g,a){ const r=g.outbreak&&g.outbreak.response; if(!r) return err("There is no outbreak to respond to.");\n  const pay=n=>{ if(apNow(g)<n) return err("Not enough Action Points."); if(n>0) spendAP(g,g._actingPid,n); return null; };\n  if(a.action==="outbreakGuess"){ const s=a.suspect; if(r.named) return err("That has been done already."); if(!r.suspects.includes(s)||r.ruledOut.includes(s)) return err("That is not one of the suspects."); if(r.guessedTurn===g.turn) return err("You have guessed this turn. You may guess again next turn.");\n    const no=pay(r.cost.guess); if(no) return no; r.guessedTurn=g.turn; if(s===r.answer) nameOutbreak(g,r,"guess"); else { r.ruledOut.push(s); pushLog(g,`That is not it. You may guess again next turn.`,"bad"); } return ok(); }\n  if(a.action==="outbreakLab"){ if(r.named||r.labTurn!==undefined) return err("That has been done already."); const no=pay(r.cost.lab); if(no) return no; r.labTurn=g.turn; pushLog(g,`Samples are on their way to the lab. The answer comes next turn.`,"good"); return ok(); }\n  if(a.action==="outbreakProtect"){ if(!r.named) return err("Name the germ first."); if(r.protected) return err("That has been done already."); const no=pay(r.cost.protect); if(no) return no; r.protected=true; pushLog(g,`The hospital is protected: fewer people catch it from here.`,"good"); return ok(); }\n  if(!r.named) return err("Name the germ first."); if(r.traceStop!==undefined) return err("That has been done already."); const no=pay(r.cost.trace); if(no) return no; r.traceStop=g.turn+r.traceAfter; pushLog(g,`Contacts are being traced and kept apart: <b>${r.dz}</b> stops arriving in ${r.traceAfter} turns.`,"good"); return ok(); }\nfunction revealBySight(g){',
+  },
+  {
+    queue: 'Q50',
+    name: "the lab's answer, naming in time, and contacts traced, as the turn's draw begins; then the arrival on top",
+    find: '        else pushLog(g,`<b>${e.dz}</b> no longer arrives: the chain of infection has been cut.`,"good"); }\n      // the novel pathogen',
+    replace:
+      '        else pushLog(g,`<b>${e.dz}</b> no longer arrives: the chain of infection has been cut.`,"good"); }\n      if(g.outbreak && g.outbreak.response) responseAtDraw(g,g.outbreak,g.outbreak.response);\n      if(g.outbreak && !written) for(const a of g.outbreak.arrivals) if(a.onTop) arriveOnTop(g,a);\n      // the novel pathogen',
+  },
+  {
+    queue: 'Q50',
+    name: "an arrival on top takes no slot of the turn's draw",
+    find: '          for(const a of g.outbreak.arrivals){ if(g.outbreak.events.some(',
+    replace:
+      '          for(const a of g.outbreak.arrivals){ if(a.onTop) continue; if(g.outbreak.events.some(',
+  },
+  {
+    queue: 'Q50',
+    name: 'an infection the player must name stays unknown until the doctors name it',
+    find: '        const unknown = !!g.outbreak && g.seen[c.dz]!==true && g.outbreak.events.some(e=>e.kind==="reveal"&&e.dz===c.dz&&e.turn>g.turn) && ',
+    replace:
+      '        const unknown = !!g.outbreak && g.seen[c.dz]!==true && (g.outbreak.response&&g.outbreak.response.dz===c.dz ? !g.outbreak.response.named : g.outbreak.events.some(e=>e.kind==="reveal"&&e.dz===c.dz&&e.turn>g.turn)) && ',
+  },
+  {
+    queue: 'Q50',
+    name: 'the four things a player may do about an outbreak',
+    find: '    case "clonalSelection": {   // find',
+    replace:
+      '    case "outbreakGuess": case "outbreakLab": case "outbreakProtect": case "outbreakTrace": return outbreakMeasure(g,a);\n    case "clonalSelection": {   // find',
+  },
+  {
+    queue: 'Q50',
+    name: 'the Killer T-Cell needs its matching clone found first, for a germ new to the body in an outbreak',
+    find: 'if(!(iv.type==="hidden"||iv.inMac||(iv.type==="malaria"&&iv.stage==="liver"))||!attackable(iv)) return false;\n',
+    replace:
+      'if(!(iv.type==="hidden"||iv.inMac||(iv.type==="malaria"&&iv.stage==="liver"))||!attackable(iv)) return false;\n    if(iv.novel && g.outbreak && !g.cloneFound) return false;\n',
   },
 ];

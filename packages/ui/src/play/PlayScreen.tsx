@@ -54,6 +54,7 @@ import { apTermLines, effectBanner, effectChips, logLinesOf, turnLine, turnShort
 import { PieceStrip, type PieceChip } from '../panels/PieceStrip';
 import { buildNodeModel } from '../board/Board';
 import { BodyPanel, type BodyPanelData } from '../panels/BodyPanel';
+import { OutbreakPanel } from '../panels/OutbreakPanel';
 import { LogPanel } from '../panels/LogPanel';
 import { GRACE_CLEAR, ORGANS } from '@immunity-wars/content';
 import { kitAudio } from '../kit/sound';
@@ -1419,6 +1420,15 @@ export function PlayScreen({
                   onPathogenCard={openPathogenCard}
                 />
               </div>
+            ) : null}
+            {authView.queries.outbreak ? (
+              // A REAL OUTBREAK's choices for the town (queue Q50), above the body's own panel.
+              <OutbreakPanel
+                outbreak={authView.queries.outbreak}
+                turn={Number(game['turn'] ?? 0)}
+                disabled={playing}
+                onAct={send}
+              />
             ) : null}
             <BodyPanel data={bodyData} disabled={playing} onOffer={sendOffer} />
           </div>

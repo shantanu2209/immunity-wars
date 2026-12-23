@@ -2461,3 +2461,39 @@ search still allows several steps a turn. **The rules version stays 4.3.0,** as 
 provisional and his to overrule. **Test:** the Q49 cases. Mutation controls
 `queue-q49-the-search-goes-a-step-a-turn`, `queue-q49-no-vaccine-is-refused`,
 `queue-q49-a-new-virus-still-hides`.
+
+## 50. An outbreak the player responds to (queue Q50)
+
+**What changed.** An outbreak's disease may arrive **on top** of the turn's other infections, by its
+own roll, **at a step of an organ's branch** in place of its way in, and **already inside cells**:
+Nipah in Kerala, 2018, arrives at step 2 of the brain's branch, hidden. An outbreak may carry a
+**response**, the player's four choices, each paid in this body's Action Points:
+
+| Choice | Cost | What it does |
+|---|---|---|
+| Name the germ | 1 | One of four suspects (Nipah, Japanese encephalitis, herpes encephalitis, cerebral malaria), once a turn. Right, it is named; wrong, that suspect is ruled out |
+| The lab | 2 | It is named at the next turn's draw |
+| Protect the hospital | 2 | Once named: its chance of arriving is halved |
+| Trace contacts | 3 | Once named: it arrives no more from two turns later |
+
+Otherwise it is named on turn 5. Naming it does not hurry the B-Cells' search for its clone. **For a
+germ new to the body in an outbreak, the Killer T-Cell, like an antibody, needs that clone found
+first; the NK Cell does not.** Until it is named the screens say *fever*. What the choices spared is
+kept as an expected count, which rolls no die.
+
+**Why.** Shantanu, 23 December 2026 ([`LOOK_PLAN.md`](LOOK_PLAN.md) §88): the outbreak worked and was
+*"not very interesting"*. Measured first: Nipah was no threat to the reference bot where it arrived,
+so choices that cost Action Points only made the game worse. Arriving near the brain, as after its
+nine-day incubation, and inside cells, as a virus that has infected the body does, makes it the
+danger. The Killer T-Cell needs a matching clone to recognise any antigen; a body that has never met
+the virus has none yet.
+
+**What it does not change.** No game that is not handed such an outbreak. **The rules version stays
+4.3.0,** as for Q48 and Q49.
+
+**The oracle.** Made twice, in the port and in `tests/equivalence/src/ruled.ts`.
+
+**Decided by:** Shantanu, *"Yes please all good now. Please build."*; that it arrives inside cells,
+by the coordinator, explained to him and unruled. **Test:** the Q50 cases. Mutation controls
+`queue-q50-the-killer-t-cell-needs-the-clone`, `queue-q50-a-wrong-guess-rules-it-out`,
+`queue-q50-tracing-stops-it`, `queue-q50-protecting-cuts-the-chance`.

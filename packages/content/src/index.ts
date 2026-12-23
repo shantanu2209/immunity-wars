@@ -52,6 +52,7 @@ export type {
   ModeDef,
   ScenarioDef,
   ScenarioStar,
+  ScenarioBadge,
   PackDef,
   CellCard,
   RareDef,

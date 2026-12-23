@@ -103,6 +103,12 @@ export interface NewGameConfig {
       readonly novel?: boolean;
       /** No vaccine against it exists (queue Q49): vaccinating against it is refused. */
       readonly noVaccine?: boolean;
+      /** On top of the turn's other infections (queue Q50), once a turn, by its own roll. */
+      readonly onTop?: boolean;
+      /** Where it arrives (queue Q50): a step of an organ's branch, in place of its way in. */
+      readonly at?: { readonly organ: string; readonly step: number };
+      /** Already inside the body's cells when it arrives (queue Q50): it arrives hidden. */
+      readonly insideCells?: boolean;
     }[];
     readonly background: number;
     readonly events: readonly {
@@ -111,6 +117,25 @@ export interface NewGameConfig {
       readonly dz: string;
     }[];
     readonly lastTurn?: number;
+    /**
+     * WHAT THE PLAYER MAY DO ABOUT IT (queue Q50; docs/DEVIATIONS.md #50): name the germ from its
+     * suspects, send samples to the lab, protect the hospital, trace contacts. Absent, an outbreak
+     * plays as queue Q48 has it.
+     */
+    readonly response?: {
+      readonly dz: string;
+      readonly answer: string;
+      readonly suspects: readonly string[];
+      readonly nameBy: number;
+      readonly cost: {
+        readonly guess: number;
+        readonly lab: number;
+        readonly protect: number;
+        readonly trace: number;
+      };
+      readonly protectTimes: number;
+      readonly traceAfter: number;
+    };
   };
   /**
    * WHAT THE GAME IS MADE OF (queue Q20; docs/DEVIATIONS.md #20): the diseases that may be dealt
@@ -154,6 +179,28 @@ function makeOutbreak(g: GameState, o: NonNullable<NewGameConfig['outbreak']>): 
       throw new Error('newGame: an outbreak ends on no turn');
     g.maxTurn = o.lastTurn;
   }
+  for (const a of o.arrivals) {
+    if (a.at === undefined) continue;
+    const organ = a.at.organ as OrganKey;
+    if (!g.organList.includes(organ))
+      throw new Error(`newGame: "${a.dz}" arrives at an organ not in play`);
+    if (!Number.isInteger(a.at.step) || a.at.step < 1 || a.at.step > branchLen(organ))
+      throw new Error(`newGame: "${a.dz}" cannot arrive at step ${String(a.at.step)}`);
+  }
+  const r = o.response;
+  if (r) {
+    if (!dzs.includes(r.dz)) throw new Error(`newGame: no outbreak disease is named "${r.dz}"`);
+    if (!r.suspects.includes(r.answer) || new Set(r.suspects).size !== r.suspects.length)
+      throw new Error('newGame: the suspects do not hold the answer once');
+    if (!Number.isInteger(r.nameBy) || r.nameBy < 1)
+      throw new Error('newGame: an outbreak is named on no turn');
+    const costs = [r.cost.guess, r.cost.lab, r.cost.protect, r.cost.trace];
+    if (!costs.every((n) => Number.isInteger(n) && n >= 0))
+      throw new Error('newGame: a response costs what is not a number of Action Points');
+    if (!isChance(r.protectTimes)) throw new Error('newGame: protecting multiplies by no chance');
+    if (!Number.isInteger(r.traceAfter) || r.traceAfter < 0)
+      throw new Error('newGame: tracing stops it after no number of turns');
+  }
   g.deck = g.deck.filter((c) => !dzs.includes(c.dz));
   return {
     arrivals: o.arrivals.map((a) => ({
@@ -161,9 +208,27 @@ function makeOutbreak(g: GameState, o: NonNullable<NewGameConfig['outbreak']>): 
       chance: a.chance.slice(),
       ...(a.novel ? { novel: true as const } : {}),
       ...(a.noVaccine ? { noVaccine: true as const } : {}),
+      ...(a.onTop ? { onTop: true as const } : {}),
+      ...(a.at ? { at: { organ: a.at.organ as OrganKey, step: a.at.step } } : {}),
+      ...(a.insideCells ? { insideCells: true as const } : {}),
     })),
     background: o.background,
     events: o.events.map((e) => ({ turn: e.turn, kind: e.kind, dz: e.dz })),
+    ...(r
+      ? {
+          response: {
+            dz: r.dz,
+            answer: r.answer,
+            suspects: r.suspects.slice(),
+            nameBy: r.nameBy,
+            cost: { ...r.cost },
+            protectTimes: r.protectTimes,
+            traceAfter: r.traceAfter,
+            ruledOut: [],
+            named: false,
+          },
+        }
+      : {}),
   };
 }
 

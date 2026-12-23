@@ -6,7 +6,7 @@ Every branch arm excluded from the coverage denominator, with the rule that excl
 This list exists because a percentage cannot be reviewed and a list can.
 
 **It is a liability, not a convenience.** Everything here is a place the gate has stopped
-looking. It stays short; growth is a warning. The gate fails if it exceeds 260 entries (9.4% of the 2772 raw arms — a ratio, so a
+looking. It stays short; growth is a warning. The gate fails if it exceeds 279 entries (9.4% of the 2978 raw arms — a ratio, so a
 provider changing the arm universe moves the number visibly), or if any entry stops matching,
 or if an excluded arm turns out to be covered after all — which would mean it was never dead.
 
@@ -22,22 +22,23 @@ weaker than a demonstration and is labelled so deliberately.
 
 ### actions.ts
 
-- `140` `const pool = g.apBudget[g.captain as string] || 0; // unallocated AP sits with the captain`
-- `161` `const fromBudget = g.apBudget[from] ?? 0;`
-- `165` `g.apBudget[g.captain as string] = (g.apBudget[g.captain as string] || 0) + amt;`
-- `186` `g.apBudget[to] = (g.apBudget[to] || 0) + (g.apBudget[from] || 0);`
-- `376` `if ((g.ab[f] ?? 0) >= cap) return err(`Your ${f} antibody store is full (${cap}).`);`
-- `377` `const made = Math.min(rateForFam(g, f), cap - (g.ab[f] ?? 0));`
-- `378` `g.ab[f] = (g.ab[f] ?? 0) + made;`
-- `379` `g.made[f] = (g.made[f] ?? 0) + 1;`
-- `452` `const put = Math.max(1, Math.min((a.ap as number) || 1, apNow(g)));`
-- `505` `const held = g.ab[f] ?? 0;`
-- `566` `const put = Math.max(1, Math.min((a.ap as number) || 1, apNow(g)));`
-- `682` `const heldForTag = g.ab[f] ?? 0;`
-- `1008` `if (written) c = cardNamed(written[k] ?? '');`
-- `1014` `if (!written && pick === 'ordinary') c = respectWormCap(g, c ?? undefined); // at most 1 worm a turn, 2 a game`
-- `1137` `at += a.chance[g.turn - 1] ?? 0;`
-- `1138` `if (r < at) return cardNamed(a.dz) ?? null;`
+- `144` `const pool = g.apBudget[g.captain as string] || 0; // unallocated AP sits with the captain`
+- `165` `const fromBudget = g.apBudget[from] ?? 0;`
+- `169` `g.apBudget[g.captain as string] = (g.apBudget[g.captain as string] || 0) + amt;`
+- `190` `g.apBudget[to] = (g.apBudget[to] || 0) + (g.apBudget[from] || 0);`
+- `380` `if ((g.ab[f] ?? 0) >= cap) return err(`Your ${f} antibody store is full (${cap}).`);`
+- `381` `const made = Math.min(rateForFam(g, f), cap - (g.ab[f] ?? 0));`
+- `382` `g.ab[f] = (g.ab[f] ?? 0) + made;`
+- `383` `g.made[f] = (g.made[f] ?? 0) + 1;`
+- `461` `const put = Math.max(1, Math.min((a.ap as number) || 1, apNow(g)));`
+- `514` `const held = g.ab[f] ?? 0;`
+- `575` `const put = Math.max(1, Math.min((a.ap as number) || 1, apNow(g)));`
+- `691` `const heldForTag = g.ab[f] ?? 0;`
+- `1021` `if (written) c = cardNamed(written[k] ?? '');`
+- `1027` `if (!written && pick === 'ordinary') c = respectWormCap(g, c ?? undefined); // at most 1 worm a turn, 2 a game`
+- `1153` `at += a.chance[g.turn - 1] ?? 0;`
+- `1154` `if (r < at) return cardNamed(a.dz) ?? null;`
+- `1176` `const base = a.chance[g.turn - 1] ?? 0;`
 
 ### ap.ts
 
@@ -45,18 +46,18 @@ weaker than a demonstration and is labelled so deliberately.
 
 ### construct.ts
 
-- `143` `const sum = o.arrivals.reduce((n, a) => n + (a.chance[t] ?? 0), 0);`
-- `253` `Object.assign(g.cells.neutrophil ?? {}, { zone: 'hub', lane: null, organ: null, step: 0 });`
-- `257` `Object.assign(g.cells.tcell ?? {}, { zone: 'hub', lane: null, organ: null, step: 0 });`
-- `262` `if ((g.ab[f] ?? 0) > 2) g.ab[f] = 2;`
-- `367` `if (!c || c.type !== 'worm' || wormAllowed(g)) return c ?? null;`
-- `372` `return (alt ?? null) as Card | null;`
-- `381` `return (alt ?? null) as Card | null;`
-- `405` `hp: INV_HP[c.type] || 1,`
-- `406` `maxhp: INV_HP[c.type] || 1,`
-- `553` `DECK_MASTER.find((c) => c.type === type) ??`
-- `568` `const card = (g.deck || []).find((c) => c.dz === dz) ?? cardNamed(dz);`
-- `827` `deals[k] = (CONDITIONS.list[k]?.opportunists ?? []).filter((dz) =>`
+- `168` `const sum = o.arrivals.reduce((n, a) => n + (a.chance[t] ?? 0), 0);`
+- `318` `Object.assign(g.cells.neutrophil ?? {}, { zone: 'hub', lane: null, organ: null, step: 0 });`
+- `322` `Object.assign(g.cells.tcell ?? {}, { zone: 'hub', lane: null, organ: null, step: 0 });`
+- `327` `if ((g.ab[f] ?? 0) > 2) g.ab[f] = 2;`
+- `432` `if (!c || c.type !== 'worm' || wormAllowed(g)) return c ?? null;`
+- `437` `return (alt ?? null) as Card | null;`
+- `446` `return (alt ?? null) as Card | null;`
+- `470` `hp: INV_HP[c.type] || 1,`
+- `471` `maxhp: INV_HP[c.type] || 1,`
+- `618` `DECK_MASTER.find((c) => c.type === type) ??`
+- `633` `const card = (g.deck || []).find((c) => c.dz === dz) ?? cardNamed(dz);`
+- `892` `deals[k] = (CONDITIONS.list[k]?.opportunists ?? []).filter((dz) =>`
 
 ### effects.ts
 
@@ -96,16 +97,16 @@ weaker than a demonstration and is labelled so deliberately.
 - `597` `return (g.invaders ?? []).some((iv) => canNeutralise(g, iv));`
 - `601` `return (g.invaders ?? []).some((iv) => canTag(g, iv));`
 - `634` `(SNIPE_RANGE_BY_DIFF[g.difficulty] ?? SNIPE_RANGE) +`
-- `867` `readyTurn: e.regenAt ?? null,`
-- `890` `const t = SPAWN_TABLE[g.difficulty] ?? SPAWN_TABLE.normal;`
-- `891` `return t[d6() - 1] ?? 1;`
-- `909` `return (g.wormsSpawned ?? 0) < WORM_MAX_PER_GAME && (g.wormsThisTurn ?? 0) < WORM_MAX_PER_TURN;`
-- `909` `return (g.wormsSpawned ?? 0) < WORM_MAX_PER_GAME && (g.wormsThisTurn ?? 0) < WORM_MAX_PER_TURN;`
+- `870` `readyTurn: e.regenAt ?? null,`
+- `893` `const t = SPAWN_TABLE[g.difficulty] ?? SPAWN_TABLE.normal;`
+- `894` `return t[d6() - 1] ?? 1;`
+- `912` `return (g.wormsSpawned ?? 0) < WORM_MAX_PER_GAME && (g.wormsThisTurn ?? 0) < WORM_MAX_PER_TURN;`
+- `912` `return (g.wormsSpawned ?? 0) < WORM_MAX_PER_GAME && (g.wormsThisTurn ?? 0) < WORM_MAX_PER_TURN;`
 
 ### schema.ts
 
 - `611` `if (home !== 'mouth' && !(p.ORGANS[home]?.fedBy ?? []).length) {`
-- `1839` `const sum = o.arrivals.reduce((n, a) => n + (a.chance[t] ?? 0), 0);`
+- `1915` `const sum = o.arrivals.reduce((n, a) => n + (a.chance[t] ?? 0), 0);`
 
 ### simulate.ts
 
@@ -162,7 +163,7 @@ report as rule A: every arm that leaves this list is named.
 
 ### actions.ts
 
-- `250` `if (g.suppress) {`
+- `254` `if (g.suppress) {`
 
 ### effects.ts
 
@@ -172,10 +173,10 @@ report as rule A: every arm that leaves this list is named.
 
 - `610` `if (!m) return [];`
 - `632` `if (!t) return [];`
-- `647` `if (iv.zone === 'branch') return iv.step <= R;`
-- `688` `if (!n) return [];`
-- `695` `if (iv.zone === 'route' || iv.zone === 'branch') return iv.step <= NK_RANGE;`
-- `787` `} else if (c.zone === 'branch' && c.organ) {`
+- `650` `if (iv.zone === 'branch') return iv.step <= R;`
+- `691` `if (!n) return [];`
+- `698` `if (iv.zone === 'route' || iv.zone === 'branch') return iv.step <= NK_RANGE;`
+- `790` `} else if (c.zone === 'branch' && c.organ) {`
 
 ### simulate.ts
 
@@ -199,7 +200,7 @@ report as rule A: every arm that leaves this list is named.
 
 Each carries the demonstration that established it.
 
-### actions.ts:298
+### actions.ts:302
 
 ```
 if (!c) return err('Illegal move.');
@@ -207,7 +208,7 @@ if (!c) return err('Illegal move.');
 
 unreachable in move: the `!d` guard two lines up already rejected any cell key that moveDestinations returns [] for — and moveDestinations opens with the same g.cells lookup — so by the time c is read, the key is known to resolve
 
-### actions.ts:334
+### actions.ts:338
 
 ```
 if (!to) return err('No lymphatic link from this route.');
@@ -215,7 +216,7 @@ if (!to) return err('No lymphatic link from this route.');
 
 unreachable: a route with no lymph link was rejected two guards earlier (the LYMPH_GROUP check), so lymphPartners is never empty here
 
-### actions.ts:491
+### actions.ts:500
 
 ```
 if (iv.type === 'malaria' && iv.stage === 'liver') {
@@ -223,7 +224,7 @@ if (iv.type === 'malaria' && iv.stage === 'liver') {
 
 unreachable: the ok2 type gate three lines earlier rejects malaria unless stage is blood or sporozoite, so a liver-stage malaria never arrives here. Demonstrated: applyAction returns 'Antibodies cannot neutralise that.'
 
-### actions.ts:494
+### actions.ts:503
 
 ```
 if (iv.inMac) {
@@ -231,7 +232,7 @@ if (iv.inMac) {
 
 unreachable in neutralise: inMac is only ever set on a hidesInMac card, and the sole such card (Kala-azar) is a parasite, which ok2 rejects first
 
-### actions.ts:637
+### actions.ts:646
 
 ```
 if (org) {
@@ -239,7 +240,7 @@ if (org) {
 
 repeat lookup: line 511's condition already required g.organs[iv.organ] truthy; this re-reads the same key two lines later for the compiler's sake
 
-### actions.ts:661
+### actions.ts:670
 
 ```
 `<b>Eosinophil DEGRANULATED</b> — a full toxic payload for ${DEGRANULATE_DAMAGE} damage (${DEGRANULATE_AP} AP). ${died ? `The ${iv.disease} is destroyed.` : `${iv.disease} at ${iv.hp}/${iv.maxhp}.`} The cell is spent and regenerates on turn ${e.regenAt}. <i>This is how eosinophils really kill worms — and why parasites cause tissue damage.</i>`,
@@ -247,7 +248,7 @@ repeat lookup: line 511's condition already required g.organs[iv.organ] truthy; 
 
 the survives-arm of the ternary is dead by data: degranulate deals DEGRANULATE_DAMAGE (3, content's since queue Q7) and INV_HP tops out at 3 (worm), so every strikeable target dies. Demonstrated by data scan
 
-### actions.ts:679
+### actions.ts:688
 
 ```
 if (f === 'X' && !g.cloneFound) {
@@ -255,7 +256,7 @@ if (f === 'X' && !g.cloneFound) {
 
 unreachable in tag: f === 'X' requires iv.novel, but tag only accepts bacteria/worm/parasite and the only novel card is a virus. docs/FINDINGS.md #21
 
-### actions.ts:679
+### actions.ts:688
 
 ```
 if (f === 'X' && !g.cloneFound) {
@@ -263,7 +264,7 @@ if (f === 'X' && !g.cloneFound) {
 
 unreachable in tag: f === 'X' requires iv.novel, but tag only accepts bacteria/worm/parasite and the only novel card is a virus. docs/FINDINGS.md #21
 
-### actions.ts:825
+### actions.ts:834
 
 ```
 `The <b>${RESIDENT_NAME[a.organ as OrganKey] || 'resident macrophage'}</b> moved to ${ORGANS[a.organ as OrganKey].name} ${ns === 0 ? 'tissue' : `branch ${ns}`}.`,
@@ -271,7 +272,7 @@ unreachable in tag: f === 'X' requires iv.novel, but tag only accepts bacteria/w
 
 the || fallback is dead by data: RESIDENT_NAME is total over OrganKey. Demonstrated by data scan
 
-### actions.ts:846
+### actions.ts:855
 
 ```
 `The <b>${RESIDENT_NAME[a.organ as OrganKey] || 'resident macrophage'}</b> returned to the ${ORGANS[a.organ as OrganKey].name}.`,
@@ -279,7 +280,7 @@ the || fallback is dead by data: RESIDENT_NAME is total over OrganKey. Demonstra
 
 the || fallback is dead by data: RESIDENT_NAME is total over OrganKey (Recall's log line, queue Q6, as resmove's). Demonstrated by data scan
 
-### actions.ts:861
+### actions.ts:870
 
 ```
 `The ${RESIDENT_NAME[a.organ as OrganKey] || 'resident'} has already engulfed this turn.`,
@@ -287,7 +288,7 @@ the || fallback is dead by data: RESIDENT_NAME is total over OrganKey (Recall's 
 
 the || fallback is dead by data: RESIDENT_NAME is total over OrganKey. Demonstrated by data scan
 
-### actions.ts:972
+### actions.ts:985
 
 ```
 if (c) {
@@ -295,7 +296,7 @@ if (c) {
 
 the novel-injection find always succeeds: DECK_MASTER contains exactly one novel card. Demonstrated by data scan
 
-### actions.ts:1005
+### actions.ts:1018
 
 ```
 c = cardNamed(dz ?? '') || null;
@@ -303,7 +304,7 @@ c = cardNamed(dz ?? '') || null;
 
 the || null arm is unreachable: g.seen is only ever written from a drawn card, so every key resolves. Demonstrated over 200 games x 25 turns with no unresolvable key
 
-### actions.ts:1005
+### actions.ts:1018
 
 ```
 c = cardNamed(dz ?? '') || null;
@@ -311,7 +312,7 @@ c = cardNamed(dz ?? '') || null;
 
 the || null arm is unreachable: g.seen is only ever written from a drawn card, so every key resolves. Demonstrated over 200 games x 25 turns with no unresolvable key
 
-### actions.ts:1012
+### actions.ts:1025
 
 ```
 if (c) g.discard.push(c as never);
@@ -319,7 +320,7 @@ if (c) g.discard.push(c as never);
 
 conservation: every drawn card is pushed to discard at draw time, so deck and discard cannot both be empty while cards remain drawable — the pop after reshuffle always yields. Demonstrated over 300 games
 
-### actions.ts:1051
+### actions.ts:1064
 
 ```
 if (c.novel) {
@@ -327,7 +328,7 @@ if (c.novel) {
 
 unreachable inside the spawn loop: newGame filters novel cards out of the deck entirely (measured: 0 in deck); the novel pathogen is injected on novelTurn instead
 
-### construct.ts:227
+### construct.ts:292
 
 ```
 if (pick !== undefined) g.events[t] = pick;
@@ -335,7 +336,7 @@ if (pick !== undefined) g.events[t] = pick;
 
 picks and slots both have length 3 by construction — two slices of 2 and 1 concatenated, indexed by a forEach over 3 slots
 
-### construct.ts:245
+### construct.ts:310
 
 ```
 if (!e) return;
@@ -343,7 +344,7 @@ if (!e) return;
 
 every caller passes keys drawn from the pools that built g.events, and both pools are subsets of EVENTS. Demonstrated by data scan
 
-### construct.ts:271
+### construct.ts:336
 
 ```
 if (c) g.discard.push(c);
@@ -351,7 +352,7 @@ if (c) g.discard.push(c);
 
 same conservation as the spawn path: deck and discard cannot both be empty at a coInfection. Demonstrated over 300 games
 
-### construct.ts:283
+### construct.ts:348
 
 ```
 if ((c as unknown as Card).novel) {
@@ -359,7 +360,7 @@ if ((c as unknown as Card).novel) {
 
 the novel card never enters deck or discard — newGame filters it out and the injection path bypasses cards entirely (same argument as the spawn-loop entry above). Demonstrated over 300 games
 
-### construct.ts:371
+### construct.ts:436
 
 ```
 if (alt) g.discard.push(alt);
@@ -367,7 +368,7 @@ if (alt) g.discard.push(alt);
 
 both sites: splice at an index findIndex just returned as >= 0 always yields an element
 
-### construct.ts:380
+### construct.ts:445
 
 ```
 if (alt) g.discard.push(alt);
@@ -375,7 +376,7 @@ if (alt) g.discard.push(alt);
 
 both sites: splice at an index findIndex just returned as >= 0 always yields an element
 
-### construct.ts:554
+### construct.ts:619
 
 ```
 ({ dz: type, type: type as InvaderType, lane: 'bite' as RouteKey } as Card);
@@ -383,7 +384,7 @@ both sites: splice at an index findIndex just returned as >= 0 always yields an 
 
 testing-hook fallback: every real invader type appears in DECK_MASTER, so the literal card is constructible only by calling forceInjectType with a nonsense type. Demonstrated by data scan
 
-### construct.ts:559
+### construct.ts:624
 
 ```
 if ((card as Card).novel) {
@@ -391,7 +392,7 @@ if ((card as Card).novel) {
 
 testing hook: forceInjectType('virus') finds the first virus in DECK_MASTER, which is not the novel card, and the novel card is never in the deck
 
-### construct.ts:569
+### construct.ts:634
 
 ```
 if (!card) return null;
@@ -415,7 +416,7 @@ if (!helper || !target) return false;
 
 helper is roster-total (constructed at newGame, never deleted), and target is read with keys callers draw from CELL_KEYS. Demonstrated over 300 games
 
-### queries.ts:711
+### queries.ts:714
 
 ```
 if (!c) return [];
@@ -423,7 +424,7 @@ if (!c) return [];
 
 roster-total lookup: wormStrikeable is called with keys from CELL_KEYS and g.cells is total over them. Demonstrated over 300 games
 
-### queries.ts:776
+### queries.ts:779
 
 ```
 if (st >= 0) out.push({ zone: 'branch', organ: o, step: st });
@@ -431,7 +432,7 @@ if (st >= 0) out.push({ zone: 'branch', organ: o, step: st });
 
 dead by data: every branch is at least 2 steps (schema-enforced against the drawn board) and speed tops out at 3, so st = L - k >= 0 always. Demonstrated by data scan
 
-### queries.ts:806
+### queries.ts:809
 
 ```
 if (ns >= 1 && ns <= L) out.push({ zone: 'route', lane: to, step: ns, lymph: true });
@@ -439,7 +440,7 @@ if (ns >= 1 && ns <= L) out.push({ zone: 'route', lane: to, step: ns, lymph: tru
 
 dead by data: every route is 5 steps, the lymph crossing is step 3, and extra <= 2, so ns is always within [1, 5]. Demonstrated by data scan
 
-### queries.ts:807
+### queries.ts:810
 
 ```
 if (ns === 0) out.push({ zone: 'hub', lymph: true });

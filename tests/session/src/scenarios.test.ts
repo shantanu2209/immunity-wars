@@ -10,7 +10,7 @@
  * Controls: pnpm ci:selftest scenario-placed-reaches-the-engine, queue-q19-placed-stands-where-put.
  */
 import { SCENARIOS, type ScenarioDef } from '@immunity-wars/content';
-import { scenarioStars, startScenario } from '@immunity-wars/session';
+import { scenarioBadges, scenarioStars, startScenario } from '@immunity-wars/session';
 import { describe, expect, it } from 'vitest';
 
 type Inv = { readonly disease: string; readonly step: number };
@@ -97,9 +97,9 @@ describe('the stars', () => {
     expect(scenarioStars(s, view)).toEqual({ over: true, met: [true, false, false], earned: 1 });
   });
 
-  it('a lost game earns no win, and may still earn whole organs', () => {
+  it('a lost game earns no win, and no whole organs: that star says "win with" (queue Q50)', () => {
     const view = { won: false, lost: 'organs', turn: 6, organs: { a: organ(3), b: organ(3) } };
-    expect(scenarioStars(s, view)).toEqual({ over: true, met: [false, true, false], earned: 1 });
+    expect(scenarioStars(s, view)).toEqual({ over: true, met: [false, false, false], earned: 0 });
   });
 });
 
@@ -140,7 +140,7 @@ describe('an outbreak scenario', () => {
     expect(nipah?.sources?.length).toBeGreaterThan(0);
   });
 
-  it('it arrives unknown, is named on turn 3, and stops arriving from turn 6', async () => {
+  it('it arrives unknown, near the brain, and is named on turn 5 when nobody acts (queue Q50)', async () => {
     if (!nipah) throw new Error('no Nipah');
     const session = startScenario(nipah);
     const turn = (): number => session.getView().game['turn'] as number;
@@ -151,14 +151,81 @@ describe('an outbreak scenario', () => {
     for (const x of first)
       expect(x.disease, 'AN UNKNOWN INFECTION IS NAMED ON THE SCREENS').not.toBe('Nipah');
     expect(log()).toContain('An unknown infection entered');
-    while (turn() < 8 && !session.getView().game['lost']) {
+    const seen = JSON.stringify(session.getView().queries);
+    expect(seen, 'THE SCREENS WERE HANDED THE ANSWER').not.toContain('Nipah');
+    expect(seen, 'THE SCREENS WERE HANDED THE ANSWER').not.toContain('"answer"');
+    expect(session.getView().queries.outbreak?.named).toBe(false);
+    while (turn() < 5 && !session.getView().game['lost']) {
       await session.sendAction({ action: 'beginCommand' } as never);
       await session.sendAction({ action: 'endCommand' } as never);
       if (session.getView().game['lost']) break;
       await session.sendAction({ action: 'draw' } as never);
-      if (turn() === 3) expect(log(), 'TURN 3 DID NOT NAME IT').toContain('has been identified');
+      if (turn() < 5)
+        expect(log(), 'IT WAS NAMED BEFORE TURN 5').not.toContain('has been identified');
     }
-    expect(log()).toContain('no longer arrives');
+    if (!session.getView().game['lost']) {
+      expect(log(), 'TURN 5 DID NOT NAME IT').toContain('has been identified');
+      expect(session.getView().queries.outbreak?.dz).toBe('Nipah');
+    }
+  });
+
+  it('the lab, then tracing contacts, earns the town stars it should, won or lost (queue Q50)', async () => {
+    if (!nipah) throw new Error('no Nipah');
+    const session = startScenario(nipah);
+    await session.sendAction({ action: 'draw' });
+    await session.sendAction({ action: 'beginCommand' } as never);
+    expect(await session.sendAction({ action: 'outbreakLab' } as never)).toMatchObject({
+      ok: true,
+    });
+    await session.sendAction({ action: 'endCommand' } as never);
+    if (session.getView().game['lost']) return;
+    await session.sendAction({ action: 'draw' } as never);
+    expect(session.getView().queries.outbreak?.named, 'THE LAB DID NOT NAME IT').toBe(true);
+    await session.sendAction({ action: 'beginCommand' } as never);
+    expect(await session.sendAction({ action: 'outbreakTrace' } as never)).toMatchObject({
+      ok: true,
+    });
+    const o = session.getView().queries.outbreak;
+    expect(o?.traceStop).toBe(4);
+    const lost = { ...session.getView().game, won: false, lost: 'organs' };
+    // Patient: won, brain never hurt, organs whole. Town: named by turn 4, the hospital protected,
+    // the chain cut by turn 5. Both: the patient saved and the chain cut.
+    expect(
+      scenarioStars(nipah, lost, new Set(), o).met,
+      'TOWN STARS NOT EARNED WHEN THE PATIENT IS LOST',
+    ).toEqual([false, false, false, true, false, true, false]);
+    expect(scenarioStars(nipah, lost, new Set()).met, 'TOWN STARS WITH NO RESPONSE READ').toEqual([
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+    ]);
+    const won = { ...lost, won: true, lost: null };
+    expect(scenarioStars(nipah, won, new Set(), o).met[6], 'SAVED BOTH NOT EARNED').toBe(true);
+    // The lab named it, so the badge for working it out from the clues is not earned.
+    expect(scenarioBadges(nipah, lost, o)).toEqual(['chainCut']);
+    expect(scenarioBadges(nipah, won, o)).toEqual(['chainCut', 'savedBoth']);
+  });
+
+  it('the badge for the clues is earned only by guessing it, without the lab (queue Q50)', () => {
+    if (!nipah) throw new Error('no Nipah');
+    const over = { won: false, lost: 'organs', turn: 7, organs: {} };
+    const base = {
+      named: true,
+      namedTurn: 3,
+      namedHow: 'guess' as const,
+      labTurn: null,
+      protected: false,
+      traceStop: null,
+    };
+    const o = base as never;
+    expect(scenarioBadges(nipah, over, o)).toEqual(['fromClues']);
+    expect(scenarioBadges(nipah, over, { ...base, labTurn: 2 } as never)).toEqual([]);
+    expect(scenarioBadges(nipah, over, { ...base, namedHow: 'time' } as never)).toEqual([]);
+    expect(scenarioBadges(nipah, { ...over, lost: null }, o), 'A BADGE BEFORE THE END').toEqual([]);
   });
 
   it('Nipah is new to this body, has no vaccine, and is played on Hard (queue Q49, section 87)', async () => {

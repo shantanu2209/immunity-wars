@@ -65,6 +65,11 @@ export function currentLocale(): UiLocale {
   return locale;
 }
 
+/** Whether the catalogue has a sentence for a key, in the English every locale falls back to. */
+export function hasKey(key: string): boolean {
+  return (UI_I18N_EN as Record<string, string>)[key] !== undefined;
+}
+
 export function t(key: string, params?: Record<string, string | number>): string {
   const s = REGISTERED[locale]?.ui[key] ?? (UI_I18N_EN as Record<string, string>)[key];
   if (s === undefined) return `⟪${key}⟫`;

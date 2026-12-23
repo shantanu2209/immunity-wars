@@ -4130,3 +4130,221 @@ describe('Q49 (docs/LOOK_PLAN.md section 87): a disease new to the body, in an o
     }
   });
 });
+
+describe('Q50 (docs/LOOK_PLAN.md section 88): an outbreak the player responds to', () => {
+  // The outbreak's disease arrives on top of the turn's other infections, at a set step, already
+  // inside cells, and nobody knows what it is until the player's doctors name it. The player may
+  // guess its name, send samples to the lab, protect the hospital and trace contacts. The Killer
+  // T-Cell waits for the matching clone, as the antibodies do. Both engines agree byte for byte.
+  const RESPONSE = {
+    dz: 'Nipah',
+    answer: 'nipah',
+    suspects: ['nipah', 'je', 'herpes', 'malaria'],
+    nameBy: 5,
+    cost: { guess: 1, lab: 2, protect: 2, trace: 3 },
+    protectTimes: 0.5,
+    traceAfter: 2,
+  };
+  const OUTBREAK = {
+    arrivals: [
+      {
+        dz: 'Nipah',
+        chance: [1, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+        novel: true,
+        noVaccine: true,
+        onTop: true,
+        at: { organ: 'brain', step: 2 },
+        insideCells: true,
+      },
+    ],
+    background: 0.15,
+    events: [],
+    lastTurn: 8,
+    response: RESPONSE,
+  };
+  const CFG = { difficulty: 'hard', outbreak: OUTBREAK };
+  type Out = { ok: boolean; error?: string };
+  type Iv = { disease: string; type: string; zone: string; organ?: string; step: number };
+  type Act = Record<string, unknown>;
+
+  function play(
+    E: Engine,
+    seed: number,
+    turns: number,
+    plan: (turn: number) => Act[],
+  ): { g: Game; said: string[] } {
+    installRng(seed);
+    const said: string[] = [];
+    try {
+      const g = E.newGame(CFG) as Game;
+      for (let t = 0; t < turns && !g['lost'] && !g['won']; t += 1) {
+        E.applyAction(g, { action: 'draw' } as never);
+        E.applyAction(g, { action: 'beginCommand' } as never);
+        for (const a of plan(g['turn'] as number)) {
+          const r = E.applyAction(g, a as never) as Out;
+          if (!r.ok && r.error) said.push(r.error);
+        }
+        E.applyAction(g, { action: 'endCommand' } as never);
+      }
+      return { g, said };
+    } finally {
+      restoreRng();
+    }
+  }
+  const response = (g: Game): Record<string, unknown> =>
+    (g['outbreak'] as { response: Record<string, unknown> }).response;
+  const BUSY = (turn: number): Act[] =>
+    turn === 1
+      ? [
+          { action: 'outbreakProtect' },
+          { action: 'outbreakGuess', suspect: 'je' },
+          { action: 'outbreakGuess', suspect: 'herpes' },
+        ]
+      : turn === 2
+        ? [
+            { action: 'outbreakGuess', suspect: 'je' },
+            { action: 'outbreakGuess', suspect: 'nipah' },
+          ]
+        : turn === 3
+          ? [{ action: 'outbreakTrace' }]
+          : turn === 4
+            ? [{ action: 'outbreakProtect' }, { action: 'outbreakLab' }]
+            : [];
+
+  it('Q50: it plays alike in both engines', () => {
+    for (const seed of Array.from({ length: 30 }, (_, i) => i + 1))
+      for (const plan of [
+        BUSY,
+        (): Act[] => [],
+        (t: number): Act[] => (t === 1 ? [{ action: 'outbreakLab' }] : []),
+      ]) {
+        const [a, b] = ENGINES.map(([, E]) => play(E, seed, 8, plan));
+        expect(JSON.stringify(normalise(a?.g as Game)), `seed ${String(seed)}`).toEqual(
+          JSON.stringify(normalise(b?.g as Game)),
+        );
+        expect(a?.said, `seed ${String(seed)}`).toEqual(b?.said);
+      }
+  });
+
+  it('Q50: it arrives on top, near the brain, inside cells, unknown; and cells cannot name it', () => {
+    for (const [name, E] of ENGINES) {
+      installRng(4);
+      try {
+        const g = E.newGame(CFG) as Game;
+        E.applyAction(g, { action: 'draw' } as never);
+        const nipah = (g['invaders'] as (Iv & { unknown?: boolean })[]).filter(
+          (iv) => iv.disease === 'Nipah',
+        );
+        expect(nipah.length, `${name}: NIPAH DID NOT ARRIVE ON TURN 1`).toBe(1);
+        expect(
+          [nipah[0]?.zone, nipah[0]?.organ, nipah[0]?.step, nipah[0]?.type, nipah[0]?.unknown],
+          `${name}: NIPAH DID NOT ARRIVE INSIDE CELLS, UNKNOWN, TWO STEPS FROM THE BRAIN`,
+        ).toEqual(['branch', 'brain', 2, 'hidden', true]);
+        expect(
+          (g['invaders'] as Iv[]).length,
+          `${name}: NIPAH TOOK THE TURN'S OWN INFECTION'S PLACE`,
+        ).toBeGreaterThanOrEqual(1);
+      } finally {
+        restoreRng();
+      }
+      // With nothing done, it is named on turn 5 and not before, whatever stands beside it.
+      for (const seed of [1, 2, 3]) {
+        const { g } = play(E, seed, 4, () => []);
+        expect(response(g)['named'], `${name}: IT WAS NAMED BEFORE TURN 5`).toBe(false);
+        const later = play(E, seed, 5, () => []).g;
+        if (later['lost']) continue;
+        expect(response(later)['named'], `${name}: IT WAS NOT NAMED ON TURN 5`).toBe(true);
+      }
+    }
+  });
+
+  it('Q50: a guess, the lab, protecting the hospital and tracing contacts', () => {
+    // A seed whose body lives to turn 5 with nothing done for it but the doctors' work, found on
+    // the original as ruled, so that a fault put in the port is reported for what it is.
+    const port = ENGINES[1]?.[1] as Engine;
+    const seed =
+      Array.from({ length: 60 }, (_, i) => i + 1).find((s) => !play(port, s, 8, BUSY).g['lost']) ??
+      0;
+    expect(seed, 'NO SEED LIVES TO THE END').toBeGreaterThan(0);
+    for (const [name, E] of ENGINES) {
+      const { g, said } = play(E, seed, 4, BUSY);
+      const r = response(g);
+      expect(said, `${name}: THE HOSPITAL WAS PROTECTED BEFORE THE GERM WAS NAMED`).toContain(
+        'Name the germ first.',
+      );
+      expect(said, `${name}: TWO GUESSES WERE MADE IN ONE TURN`).toContain(
+        'You have guessed this turn. You may guess again next turn.',
+      );
+      expect(said, `${name}: A SUSPECT RULED OUT WAS GUESSED AGAIN`).toContain(
+        'That is not one of the suspects.',
+      );
+      expect(r['ruledOut'], `${name}: A WRONG GUESS DID NOT RULE IT OUT`).toEqual(['je']);
+      expect(r['named'], `${name}: A RIGHT GUESS DID NOT NAME IT`).toBe(true);
+      expect(r['traceStop'], `${name}: TRACING DID NOT STOP IT TWO TURNS ON`).toBe(5);
+      expect(r['protected'], name).toBe(true);
+      expect(said, `${name}: THE LAB WAS SENT FOR A GERM ALREADY NAMED`).toContain(
+        'That has been done already.',
+      );
+      const traced = play(E, seed, 8, BUSY).g;
+      const log = (traced['log'] as unknown as { t: number; msg: string }[]).slice().reverse();
+      expect(
+        log.some((l) => l.t >= 5 && /Nipah<\/b> entered|unknown infection entered/.test(l.msg)),
+        `${name}: NIPAH ARRIVED AFTER ITS CONTACTS WERE TRACED`,
+      ).toBe(false);
+      expect(
+        response(traced)['prevented'],
+        `${name}: NOTHING WAS SAID TO BE SPARED`,
+      ).toBeGreaterThan(0);
+      // Protecting the hospital alone, with no tracing, still spares some: its chance is cut.
+      const guarded = play(E, seed, 5, (t) =>
+        t === 1
+          ? [{ action: 'outbreakGuess', suspect: 'nipah' }, { action: 'outbreakProtect' }]
+          : [],
+      ).g;
+      expect(
+        response(guarded)['prevented'],
+        `${name}: PROTECTING THE HOSPITAL SPARED NOBODY`,
+      ).toBeGreaterThan(0);
+      // The lab names it at the next turn's draw.
+      const lab = play(E, seed, 2, (t) => (t === 1 ? [{ action: 'outbreakLab' }] : [])).g;
+      expect(response(lab)['named'], `${name}: THE LAB'S ANSWER DID NOT COME NEXT TURN`).toBe(true);
+    }
+  });
+
+  it('Q50: the Killer T-Cell cannot strike it until its clone is found; the NK Cell can', () => {
+    for (const [name, E] of ENGINES) {
+      installRng(4);
+      try {
+        const g = E.newGame(CFG) as Game;
+        E.applyAction(g, { action: 'draw' } as never);
+        const q = (E as unknown as { snipeTargets: (g: Game) => Iv[] }).snipeTargets;
+        const tcell = (g['cells'] as unknown as Record<string, Record<string, unknown>>)['tcell'];
+        if (tcell) Object.assign(tcell, { zone: 'branch', organ: 'brain', step: 2, alive: true });
+        expect(
+          q(g).some((iv) => iv.disease === 'Nipah'),
+          `${name}: THE KILLER T-CELL STRUCK A GERM NEW TO THE BODY BEFORE ITS CLONE WAS FOUND`,
+        ).toBe(false);
+        g['cloneFound'] = true;
+        expect(
+          q(g).some((iv) => iv.disease === 'Nipah'),
+          `${name}: THE CLONE FOUND DID NOT HELP`,
+        ).toBe(true);
+      } finally {
+        restoreRng();
+      }
+    }
+  });
+
+  it('Q50: an outbreak response is refused when it is no response', () => {
+    const bad = [
+      { ...OUTBREAK, response: { ...RESPONSE, dz: 'Cholera' } },
+      { ...OUTBREAK, response: { ...RESPONSE, answer: 'measles' } },
+      { ...OUTBREAK, response: { ...RESPONSE, nameBy: 0 } },
+      { ...OUTBREAK, response: { ...RESPONSE, cost: { ...RESPONSE.cost, lab: -1 } } },
+      { ...OUTBREAK, arrivals: [{ ...OUTBREAK.arrivals[0], at: { organ: 'brain', step: 9 } }] },
+    ];
+    for (const [name, E] of ENGINES)
+      for (const o of bad)
+        expect(() => E.newGame({ difficulty: 'hard', outbreak: o }), name).toThrow(/newGame/);
+  });
+});

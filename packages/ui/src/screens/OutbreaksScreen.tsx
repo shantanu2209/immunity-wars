@@ -7,7 +7,12 @@
  * Dumb by design: the shell says which scenarios are offered and starts the one pressed.
  */
 import type { CSSProperties, ReactElement } from 'react';
-import { ORGANS, type ScenarioDef, type ScenarioStar } from '@immunity-wars/content';
+import {
+  ORGANS,
+  type ScenarioBadge,
+  type ScenarioDef,
+  type ScenarioStar,
+} from '@immunity-wars/content';
 
 import { t } from '../i18n';
 import { KitButton } from '../kit/Button';
@@ -40,16 +45,36 @@ export function starLabel(star: ScenarioStar): string {
         organ: localName(`organ.${star.organ}.name`, english),
       });
     }
+    case 'stoppedBy':
+      return t('outbreaks.star.stoppedBy', { turn: star.turn });
+    case 'namedBy':
+      return t('outbreaks.star.namedBy', { turn: star.turn });
+    case 'protected':
+      return t('outbreaks.star.protected');
+    case 'savedBoth':
+      return t('outbreaks.star.savedBoth', { turn: star.turn });
   }
+}
+
+/** A badge's name and what earns it, in the player's language (queue Q50). */
+export function badgeLabel(badge: ScenarioBadge): { name: string; tell: string } {
+  const turn = 'turn' in badge ? badge.turn : 0;
+  return {
+    name: t(`outbreaks.badge.${badge.kind}.name`),
+    tell: t(`outbreaks.badge.${badge.kind}.tell`, { turn }),
+  };
 }
 
 export function OutbreaksScreen({
   scenarios,
   onPlay,
+  badgesEarned = {},
 }: {
   /** The scenarios offered, by the id their sentences are found by. */
   scenarios: readonly ScenarioDef[];
   onPlay: (id: string) => void;
+  /** The badges each scenario has earned on this device (queue Q50). */
+  badgesEarned?: Readonly<Record<string, readonly string[]>>;
 }): ReactElement {
   return (
     <div style={PAGE} data-screen="outbreaks">
@@ -66,8 +91,16 @@ export function OutbreaksScreen({
           <span style={{ ...TYPE.action, fontWeight: 900 }}>{t(`scenario.${sc.id}.name`)}</span>
           <span style={TYPE.body}>{t(`scenario.${sc.id}.line`)}</span>
           <span style={{ ...TYPE.body, fontSize: '0.8125rem' }}>
-            {t('outbreaks.stars', { stars: sc.stars.map(starLabel).join(' · ') })}
+            {t('outbreaks.stars', { n: sc.stars.length })}
           </span>
+          {sc.badges !== undefined && sc.badges.length > 0 ? (
+            <span style={{ ...TYPE.body, fontSize: '0.8125rem' }} data-badges-earned="">
+              {t('outbreaks.badges', {
+                got: sc.badges.filter((b) => (badgesEarned[sc.id] ?? []).includes(b.id)).length,
+                of: sc.badges.length,
+              })}
+            </span>
+          ) : null}
         </KitButton>
       ))}
     </div>
