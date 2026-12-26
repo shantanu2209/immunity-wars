@@ -507,8 +507,12 @@
   "title.library": "Disease library",
   "title.blurb": "A cooperative game about the immune system. Play on your own, or together with up to fifteen players",
   "library.title": "Disease library",
-  "library.lead": "Every pathogen in the deck, grouped by how you beat it. Tap one for its card.",
+  "library.lead": "Every pathogen in the game, grouped by kind.",
   "library.filter": "Find a pathogen",
+  "library.filtersToggle": "Filters",
+  "library.scope.label": "Filter by game",
+  "library.class.label": "Filter by antigen class",
+  "library.jumpLabel": "Jump to kind",
   "library.filterNone": "No pathogen has that name",
   "library.count": "{n} pathogens",
   "library.pathogenX": "One pathogen has no entry here: nobody has ever seen it.",
@@ -943,5 +947,12 @@
   "scenario.nipahKerala2018.event5": "21 May. A nurse who cared for the sick has died of the fever.",
   "scenario.nipahKerala2018.event6": "23 May. Kerala warns travellers away from the northern districts, and health workers set out to find everyone who met the sick.",
   "scenario.nipahKerala2018.event7": "More than 2,600 people who met the sick are being followed, each for 21 days.",
-  "scenario.nipahKerala2018.event8": "1 June passes with no new case."
+  "scenario.nipahKerala2018.event8": "1 June passes with no new case.",
+  "library.scope.all": "All ({n})",
+  "library.scope.core": "In today’s game ({n})",
+  "library.scope.more": "More diseases ({n})",
+  "library.notDealt": "Not in today’s game",
+  "library.showing": "Showing {shown} of {total}",
+  "library.clearFilters": "Clear",
+  "library.moreNote": "This disease is free to read in the library, and is not dealt in today’s standard game."
 }

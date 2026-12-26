@@ -509,6 +509,10 @@
   "library.title": "질병 도감",
   "library.lead": "카드 더미의 모든 병원체를, 이기는 방법에 따라 묶었어요. 하나를 탭하면 카드가 나와요.",
   "library.filter": "병원체 찾기",
+  "library.filtersToggle": "Filters",
+  "library.scope.label": "Filter by game",
+  "library.class.label": "Filter by antigen class",
+  "library.jumpLabel": "Jump to kind",
   "library.filterNone": "그런 이름의 병원체가 없어요",
   "library.count": "병원체 {n}종",
   "library.pathogenX": "병원체 하나는 여기에 없어요: 아무도 본 적이 없거든요.",
@@ -943,5 +947,12 @@
   "scenario.nipahKerala2018.event5": "5월 21일. 환자들을 돌보던 간호사 한 명이 이 열병으로 숨졌어요.",
   "scenario.nipahKerala2018.event6": "5월 23일. 케랄라주는 여행자들에게 북부 지역을 피하라고 경고하고, 보건 요원들은 환자와 만난 사람을 모두 찾아 나서요.",
   "scenario.nipahKerala2018.event7": "환자와 만난 2,600명이 넘는 사람을 한 사람당 21일 동안 지켜보고 있어요.",
-  "scenario.nipahKerala2018.event8": "6월 1일이 새 환자 없이 지나가요."
+  "scenario.nipahKerala2018.event8": "6월 1일이 새 환자 없이 지나가요.",
+  "library.scope.all": "전체 ({n})",
+  "library.scope.core": "현재 게임 ({n})",
+  "library.scope.more": "추가 질병 ({n})",
+  "library.notDealt": "현재 게임 미포함",
+  "library.showing": "{total}개 중 {shown}개 표시",
+  "library.clearFilters": "초기화",
+  "library.moreNote": "이 질병은 도감에서 무료로 읽을 수 있지만 현재 기본 게임에는 나오지 않습니다."
 }
