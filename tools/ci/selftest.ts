@@ -1276,6 +1276,22 @@ const CONTROLS: readonly Control[] = [
     expect: 'THE LIST LEAVES A GERM OUT',
   },
   {
+    id: 'oval-share-spends-the-pool',
+    why: 'docs/OVERHAUL.md, step 5: the captain’s card opens on a suggested share of the Action Points. With one point fewer handed out, its test must FAIL saying the share is not the pool.',
+    file: 'packages/app/src/oval/suggest.ts',
+    mutate: (t) => t.replace('for (let n = 0; n < pool; n++)', 'for (let n = 1; n < pool; n++)'),
+    gate: 'pnpm --filter @immunity-wars/app exec vitest run src/oval/suggest.test.ts',
+    expect: 'THE SUGGESTED SHARE IS NOT THE POOL',
+  },
+  {
+    id: 'room-signal-is-about-a-germ',
+    why: 'docs/OVERHAUL.md, step 5: a signal points at a germ in the body, and the room passes on nothing else. With the germ no longer looked for, the room’s test must FAIL saying so.',
+    file: 'packages/room/src/room.ts',
+    mutate: (t) => t.replace('!invaders.some((iv) => iv.id === about)', 'invaders.length < 0'),
+    gate: 'pnpm --filter @immunity-wars/room exec vitest run src/room.test.ts',
+    expect: 'A SIGNAL ABOUT NOTHING IN THE BODY WAS PASSED ON',
+  },
+  {
     id: 'oval-play-screen-only-on-uat',
     why: 'Section 91: the oval play screen is on UAT until he rules it public. With it built whatever the build is, the build test must FAIL saying it is in the public build.',
     file: 'packages/app/src/main.tsx',

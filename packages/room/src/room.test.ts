@@ -949,6 +949,33 @@ describe("the table's fixed messages (protocol v3)", () => {
     expect(out.every((o) => o.to === 'b')).toBe(true);
   });
 
+  it('a signal is about a germ in the body, and nothing else can be pointed at', () => {
+    const start: Inbound[] = [
+      join('a', 'K'),
+      join('b', 'S'),
+      seat('a', 'bcell'),
+      seat('b', 'tcell'),
+      { kind: 'start', ref: 'a', difficulty: 'training' },
+      { kind: 'action', ref: 'a', id: 1, action: { action: 'draw' } },
+    ];
+    const { room } = run(start);
+    const germ = (room.game as { invaders: { id: string }[] }).invaders[0]?.id ?? '';
+    expect(germ).not.toBe('');
+    const point = (message: string, about?: string): readonly { message: unknown }[] =>
+      step(room, { kind: 'say', ref: 'b', message, about }, 0).out;
+    expect(point('help', germ)).toEqual([
+      { to: 'all', message: { kind: 'said', from: 2, message: 'help', about: germ } },
+    ]);
+    for (const [m, at] of [
+      ['help', 'i99999'],
+      ['help', undefined],
+      ['wait', germ],
+    ] as const)
+      expect(point(m, at), 'A SIGNAL ABOUT NOTHING IN THE BODY WAS PASSED ON').toEqual([
+        { to: 'b', message: expect.objectContaining({ kind: 'error', code: 'noSuchMessage' }) },
+      ]);
+  });
+
   it('are refused from anyone not in the room', () => {
     const { out } = run([join('a', 'K'), say('z', 'wait')]);
     expect(errorsOf(out)).toEqual(['notInRoom']);

@@ -9,7 +9,7 @@
  * language, before this leaves UAT.
  */
 import { FAMILIES, type Lesson } from '@immunity-wars/content';
-import type { Seat } from '@immunity-wars/protocol';
+import { SIGNALS, pidOf, type Seat, type Signal } from '@immunity-wars/protocol';
 import type { BurstFrame, SessionView, ViewState } from '@immunity-wars/session';
 import {
   Announcer,
@@ -95,9 +95,11 @@ import { BoardPicture, type Tap } from './BoardPicture';
 import { laneOf, oval } from './layouts';
 import { ovalStops, ovalWords } from './lesson';
 import { OVAL_CSS } from './styles';
+import { suggestShare } from './suggest';
 import {
   antibodyFor,
   attacksNow,
+  coatable,
   cellsOf,
   germClass,
   germsOf,
@@ -124,6 +126,14 @@ const INK = '#2C2233';
 const LABEL = '900 14.5px/1.1 Nunito, sans-serif';
 const FRAME_MS = 900;
 const DICE_MS = 1400;
+
+/** What a player says about a germ by pointing at it; `n` is its name. */
+const SIGNAL_WORDS: Readonly<Record<Signal, { say: string; of: (n: string) => string }>> = {
+  canCoat: { say: 'I can coat it', of: (n) => `I can coat ${n}.` },
+  canTake: { say: 'I’ll take it', of: (n) => `I’ll take ${n}.` },
+  help: { say: 'Help here', of: (n) => `Help with ${n}, please.` },
+};
+const isSignal = (m: string): m is Signal => (SIGNALS as readonly string[]).includes(m);
 
 /** Why there is nothing to take back, in the words of what was last done. */
 const whyNoUndo = (u: SessionView['undo'] | undefined): string =>
@@ -295,8 +305,13 @@ export function OvalPlay({
   table?: Table | null;
   onAssignSeat?: ((seat: Seat, to: number) => void) | null;
   tableRefusal?: { code: string; detail?: string } | null;
-  tableSaid?: readonly { at: number; from: number; message: string }[];
-  onSay?: ((message: string) => void) | null;
+  tableSaid?: readonly {
+    at: number;
+    from: number;
+    message: string;
+    about?: string | undefined;
+  }[];
+  onSay?: ((message: string, about?: string) => void) | null;
 }): ReactElement {
   const [auth, setAuth] = useState<SessionView>(() => session.getView());
   // WHOSE Action Points, whose pieces and whose steps, together; alone all of them are the player's.
@@ -515,6 +530,40 @@ export function OvalPlay({
     const at = Date.now();
     setTableNews((was) => [...was, ...lines.map((x) => ({ at, text: x }))]);
   }, [table]);
+  // SIGNALS: about a germ, for the turn they are given in. Its name is kept, for the record of the table.
+  const [signals, setSignals] = useState<
+    { at: number; from: number; signal: Signal; about: string; name: string; turn: number }[]
+  >([]);
+  const pointed = useRef(tableSaid.length);
+  useEffect(() => {
+    const fresh = tableSaid.slice(pointed.current).flatMap((m) => {
+      const iv = germsOf(latest.current).find((q) => q.id === m.about);
+      return isSignal(m.message) && iv
+        ? [
+            {
+              at: m.at,
+              from: m.from,
+              signal: m.message,
+              about: iv.id,
+              name: nameOf(iv),
+              turn: Number(latest.current['turn'] ?? 0),
+            },
+          ]
+        : [];
+    });
+    pointed.current = tableSaid.length;
+    if (fresh.length === 0) return;
+    setSignals((was) => [...was, ...fresh]);
+    const last = fresh.filter((m) => m.from !== table?.me).at(-1);
+    if (!last) return;
+    kitAudio.answer('tap');
+    setNote(
+      text('chat.saidBy', {
+        name: nameOfId(last.from),
+        text: SIGNAL_WORDS[last.signal].of(last.name),
+      }),
+    );
+  }, [tableSaid, table, nameOfId]);
   const heard = useRef(tableSaid.length);
   useEffect(() => {
     const last = tableSaid
@@ -536,6 +585,14 @@ export function OvalPlay({
   }, [note]);
   const tableLines: TableLine[] = [
     ...tableNews.map((x) => ({ ...x, mine: false })),
+    ...signals.map((x) => ({
+      at: x.at,
+      text: text('chat.saidBy', {
+        name: nameOfId(x.from),
+        text: SIGNAL_WORDS[x.signal].of(x.name),
+      }),
+      mine: x.from === table?.me,
+    })),
     ...tableSaid.flatMap((m) => {
       const words = sayText(m.message);
       return words === null
@@ -556,7 +613,22 @@ export function OvalPlay({
   const budgets = Object.fromEntries((share?.budgets ?? []).map((b) => [b.pid, b.ap]));
   const [draft, setDraft] = useState<Readonly<Record<string, number>>>({});
   const [confirming, setConfirming] = useState(false);
-  useEffect(() => setDraft({}), [phase]);
+  // It opens on a share that fits what each player's pieces can do now, and is the captain's to change.
+  useEffect(() => {
+    if (phase !== 'allocation' || !p.captain || table === null) {
+      setDraft({});
+      return;
+    }
+    const slot = planningModel(auth).allocation;
+    if (!slot) return;
+    const plan = suggestShare(
+      auth,
+      slot.pool,
+      table.room.members.map((m) => ({ pid: pidOf(m.id), holds: new Set<string>(m.seats) })),
+    );
+    setDraft(Object.fromEntries(Object.entries(plan).filter(([pid]) => pid !== slot.captain)));
+    // Once, as the points come to be handed out: what the captain then changes is theirs.
+  }, [phase]);
   const confirm = async (): Promise<void> => {
     setConfirming(true);
     const players = ((auth.game['players'] as unknown[] | undefined) ?? []).map(String);
@@ -721,6 +793,14 @@ export function OvalPlay({
   const nameOf = (iv: Germ): string =>
     iv.unseen ? 'Unknown germ' : diseaseDisplayName(iv.disease);
 
+  /** What stands said about a germ this turn: each player's last word on it. */
+  const signalled = (q: { ids: readonly string[] }): typeof signals => [
+    ...new Map(
+      signals
+        .filter((x) => x.turn === Number(g['turn'] ?? 0) && q.ids.includes(x.about))
+        .map((x) => [x.from, x]),
+    ).values(),
+  ];
   const germCard = (key: string): ReactElement | null => {
     const grp = groups.find((q) => q.key === key) ?? groups.find((q) => q.ids.includes(key));
     if (!grp) return null;
@@ -795,6 +875,25 @@ export function OvalPlay({
             </span>
             <Ap n={1} />
           </Clay>
+        ) : null}
+        {signalled(grp).map((x) => (
+          <Soft key={`${String(x.from)}${x.signal}`}>
+            {text('chat.saidBy', {
+              name: x.from === table?.me ? 'You' : nameOfId(x.from),
+              text: SIGNAL_WORDS[x.signal].say,
+            })}
+          </Soft>
+        ))}
+        {command && table !== null && onSay !== null ? (
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6 }}>
+            {([p.seats.mine('bcell') && coatable(iv) ? 'canCoat' : 'canTake', 'help'] as const).map(
+              (s) => (
+                <Clay key={s} kind="rest" hook={`signal:${s}`} onPress={() => onSay(s, iv.id)}>
+                  <span style={{ fontSize: 12.5 }}>{SIGNAL_WORDS[s].say}</span>
+                </Clay>
+              ),
+            )}
+          </div>
         ) : null}
         {iv.unseen || iv.novel ? null : (
           <Clay
@@ -1531,6 +1630,15 @@ export function OvalPlay({
         reached={reached}
         isNew={newOnes}
         owners={owners}
+        signals={Object.fromEntries(
+          groups.map((q) => [
+            q.key,
+            signalled(q).map((x) => ({
+              who: Array.from(nameOfId(x.from))[0] ?? '?',
+              signal: x.signal,
+            })),
+          ]),
+        )}
         canHold={command}
         onTap={onTap}
       />

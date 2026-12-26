@@ -42,12 +42,18 @@ export interface PictureProps {
   readonly isNew: ReadonlySet<string>;
   /** Played together, the first letter of whose a piece is, by its seat; nothing for one's own. */
   readonly owners?: Readonly<Record<string, string>>;
+  /** What players have said about a germ this turn, by its piece: whose letter, and which signal. */
+  readonly signals?: Readonly<
+    Record<string, readonly { readonly who: string; readonly signal: string }[]>
+  >;
   /** Whether a cell can be taken in hand now. */
   readonly canHold: boolean;
   readonly onTap: (t: Tap) => void;
 }
 
 const art = (piece: string): string => `/art/clay/board/${piece}@3x.webp`;
+/** A signal in one sign, beside the letter of whoever gave it. */
+const SIGN: Readonly<Record<string, string>> = { canCoat: 'Y', canTake: '✓', help: '!' };
 const WAY = ['#8FB6EE', '#3F5F92', '#DCEBFF'] as const;
 const ARM = ['#E0AD4E', '#80591E', '#FFEBBE'] as const;
 /** Red blood cells in the bloodstream: where, across and down, and how large. For the look alone. */
@@ -724,6 +730,28 @@ export function BoardPicture(p: PictureProps): ReactElement {
                 style={{ filter: OUTLINE }}
               />
             </div>
+            {(p.signals?.[g.key] ?? []).map((s, i) => (
+              <span
+                key={`${s.who}${String(i)}`}
+                data-signal={s.signal}
+                className="iw-hop"
+                style={{
+                  position: 'absolute',
+                  left: -d * 0.5 - 14,
+                  top: -d * 0.5 - 13 - i * 17,
+                  height: 17,
+                  padding: '0 6px',
+                  borderRadius: '9px 9px 2px 9px',
+                  background: '#FFF1D8',
+                  color: '#2C2233',
+                  font: '900 11.5px/17px Nunito, sans-serif',
+                  whiteSpace: 'nowrap',
+                  boxShadow: '0 0 0 1.5px #10272B, 0 2px 4px #0009',
+                }}
+              >
+                {s.who} {SIGN[s.signal] ?? ''}
+              </span>
+            ))}
             {g.ids.length > 1 ? (
               <span
                 style={{

@@ -183,6 +183,15 @@ export const SAY_MESSAGES = [
 ] as const;
 export type SayMessage = (typeof SAY_MESSAGES)[number];
 
+/**
+ * SIGNALS: what a player says ABOUT A GERM, by pointing at it (agreed 26 December 2026, docs/OVERHAUL.md). An
+ * id from this list and the germ's own id, which the room checks is in the body; still nothing typed.
+ */
+export const SIGNALS = ['canCoat', 'canTake', 'help'] as const;
+export type Signal = (typeof SIGNALS)[number];
+/** The shape of a germ's id, as the engine makes it. */
+export const GERM_ID = /^i[0-9]{1,7}$/;
+
 /** The shape any message id has on the wire: a short word, never a sentence. */
 export const SAY_ID = /^[a-z][A-Za-z0-9]{0,23}$/;
 
