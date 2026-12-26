@@ -253,6 +253,7 @@
   "difficulty.overwriteCancel": "বাতিল",
   "play.beginCommand": "কোষদের নির্দেশ দাও",
   "play.endCommand": "দান শেষ",
+  "play.endTurnWin": "দান শেষ (জয়!)",
   "play.turn": "দান",
   "play.pause": "মেনু",
   "play.pauseUpdate": "মেনু। নতুন সংস্করণ তৈরি",
@@ -281,6 +282,8 @@
   "result.title": "শুরুর পাতা",
   "reveal.plan": "দানের পরিকল্পনা করো",
   "arrivals.via": "{place} দিয়ে",
+  "route.entry.gut": "অন্ত্রের প্রবেশপথ",
+  "route.entry.blood": "রক্তের প্রবেশপথ",
   "arrivals.counter.bacteria": "{family} অ্যান্টিবডি একে মুড়ে দেয়, যাতে তোমার কোষেরা একে গিলে খেতে পারে",
   "arrivals.counter.worm": "{family} অ্যান্টিবডি একে মুড়ে দেয়, যাতে তোমার কোষেরা একে আঘাত করতে পারে",
   "arrivals.counter.parasite": "{family} অ্যান্টিবডি একে মুড়ে দেয়, যাতে তোমার কোষেরা একে আঘাত করতে পারে",
@@ -943,8 +946,5 @@
   "scenario.nipahKerala2018.event5": "21 মে। অসুস্থদের সেবা করা এক নার্স এই জ্বরে মারা গেছেন।",
   "scenario.nipahKerala2018.event6": "23 মে। কেরালা ভ্রমণকারীদের উত্তরের জেলাগুলো এড়িয়ে চলতে সতর্ক করে, আর স্বাস্থ্যকর্মীরা অসুস্থদের সঙ্গে দেখা হওয়া সবাইকে খুঁজতে বেরোন।",
   "scenario.nipahKerala2018.event7": "অসুস্থদের সঙ্গে দেখা হওয়া 2,600-এর বেশি মানুষের ওপর নজর রাখা হচ্ছে, প্রত্যেকের ওপর 21 দিন।",
-  "scenario.nipahKerala2018.event8": "1 জুন পেরিয়ে যায়, নতুন কোনো রোগী নেই।",
-  "play.endTurnWin": "পালা শেষ (জয়!)",
-  "route.entry.gut": "অন্ত্রের প্রবেশপথ",
-  "route.entry.blood": "রক্তের প্রবেশপথ"
+  "scenario.nipahKerala2018.event8": "1 জুন পেরিয়ে যায়, নতুন কোনো রোগী নেই।"
 }

@@ -25,7 +25,7 @@ import type { SessionView } from '@immunity-wars/session';
 
 import { buildNodeModel, type InspectInvader, type Located } from '../board/Board';
 import { t } from '../i18n';
-import { entryDisplayName, organDisplayName } from '../names';
+import { organDisplayName, routeDisplayName } from '../names';
 
 export type Depth = 'entry' | 'blood' | 'organ';
 
@@ -81,7 +81,7 @@ export interface PlanningModel {
 
 const num = (v: unknown): number => (typeof v === 'number' ? v : 0);
 const organName = organDisplayName;
-const routeName = entryDisplayName;
+const routeName = routeDisplayName;
 void ORGANS;
 void ROUTES;
 

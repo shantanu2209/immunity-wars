@@ -253,6 +253,7 @@
   "difficulty.overwriteCancel": "إلغاء",
   "play.beginCommand": "وجّه خلاياك",
   "play.endCommand": "أنهِ الدور",
+  "play.endTurnWin": "أنهِ الدور (فوز!)",
   "play.turn": "الدور",
   "play.pause": "القائمة",
   "play.pauseUpdate": "القائمة. إصدار جديد جاهز",
@@ -281,6 +282,8 @@
   "result.title": "البداية",
   "reveal.plan": "خطّط لدورك",
   "arrivals.via": "عبر {place}",
+  "route.entry.gut": "مدخل الأمعاء",
+  "route.entry.blood": "مدخل الدم",
   "arrivals.counter.bacteria": "أجسام {family} المضادة تغلّفها، فتستطيع خلاياك ابتلاعها",
   "arrivals.counter.worm": "أجسام {family} المضادة تغلّفها، فتستطيع خلاياك ضربها",
   "arrivals.counter.parasite": "أجسام {family} المضادة تغلّفه، فتستطيع خلاياك ضربه",
@@ -943,8 +946,5 @@
   "scenario.nipahKerala2018.event5": "21 مايو. ماتت ممرضة كانت تعتني بالمرضى بسبب الحمّى.",
   "scenario.nipahKerala2018.event6": "23 مايو. تحذّر كيرالا المسافرين من المقاطعات الشمالية، ويخرج العاملون الصحيون للبحث عن كل من خالط المرضى.",
   "scenario.nipahKerala2018.event7": "يُراقَب أكثر من 2,600 شخص خالطوا المرضى، كل واحد لمدة 21 يومًا.",
-  "scenario.nipahKerala2018.event8": "يمرّ الأول من يونيو دون أي حالة جديدة.",
-  "play.endTurnWin": "إنهاء الدور (فوز!)",
-  "route.entry.gut": "مدخل الأمعاء",
-  "route.entry.blood": "مدخل الدم"
+  "scenario.nipahKerala2018.event8": "يمرّ الأول من يونيو دون أي حالة جديدة."
 }

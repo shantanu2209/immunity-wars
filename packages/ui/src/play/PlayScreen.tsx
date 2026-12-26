@@ -49,6 +49,7 @@ import {
   type Offered,
 } from './offered';
 import { shouldDraw } from './autoDraw';
+import { apShownFor, willEndTurnWin } from './turnCues';
 import { EffectsStrip } from '../panels/EffectsStrip';
 import { apTermLines, effectBanner, effectChips, logLinesOf, turnLine, turnShort } from './effects';
 import { PieceStrip, type PieceChip } from '../panels/PieceStrip';
@@ -1132,18 +1133,21 @@ export function PlayScreen({
     arrivalsNow === null &&
     planning !== null &&
     guide === null;
-  const apShown =
-    (plan !== null || arrivalsNow !== null) && planning !== null
-      ? planning.apNext
-      : Number(game['ap'] ?? 0);
+  const apShown = apShownFor({
+    planOpen: plan !== null,
+    arrivalsOpen: arrivalsNow !== null,
+    apNext: planning !== null ? planning.apNext : null,
+    apCurrent: Number(game['ap'] ?? 0),
+  });
   const maxTurnNow = Number(game['maxTurn'] ?? 0);
   const invadersNow = (game['invaders'] as unknown[] | undefined) ?? [];
-  const endTurnWins =
-    phase === 'command' &&
-    maxTurnNow > 0 &&
-    turnNow > maxTurnNow &&
-    game['everInfected'] === true &&
-    invadersNow.length === 0;
+  const endTurnWins = willEndTurnWin({
+    phase,
+    turn: turnNow,
+    maxTurn: maxTurnNow,
+    everInfected: game['everInfected'] === true,
+    invaderCount: invadersNow.length,
+  });
   // WHO THIS PLAYER IS WAITING FOR, when the next step is the captain's and this is not the
   // captain's device; null otherwise, and always alone.
   //

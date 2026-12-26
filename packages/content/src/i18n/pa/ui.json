@@ -253,6 +253,7 @@
   "difficulty.overwriteCancel": "ਰੱਦ ਕਰੋ",
   "play.beginCommand": "ਆਪਣੇ ਸੈੱਲਾਂ ਨੂੰ ਹੁਕਮ ਦਿਓ",
   "play.endCommand": "ਵਾਰੀ ਖ਼ਤਮ ਕਰੋ",
+  "play.endTurnWin": "ਵਾਰੀ ਖ਼ਤਮ ਕਰੋ (ਜਿੱਤ!)",
   "play.turn": "ਵਾਰੀ",
   "play.pause": "ਮੀਨੂ",
   "play.pauseUpdate": "ਮੀਨੂ। ਨਵਾਂ ਸੰਸਕਰਣ ਤਿਆਰ ਹੈ",
@@ -281,6 +282,8 @@
   "result.title": "ਮੁੱਖ ਸਕਰੀਨ",
   "reveal.plan": "ਆਪਣੀ ਵਾਰੀ ਦੀ ਯੋਜਨਾ ਬਣਾਓ",
   "arrivals.via": "{place} ਰਾਹੀਂ",
+  "route.entry.gut": "ਅੰਤੜੀ ਦਾ ਰਸਤਾ",
+  "route.entry.blood": "ਖ਼ੂਨ ਦਾ ਰਸਤਾ",
   "arrivals.counter.bacteria": "{family} ਐਂਟੀਬਾਡੀਆਂ ਇਸ ਨੂੰ ਲਪੇਟਦੀਆਂ ਹਨ, ਤਾਂ ਜੋ ਤੁਹਾਡੇ ਸੈੱਲ ਇਸ ਨੂੰ ਨਿਗਲ ਸਕਣ",
   "arrivals.counter.worm": "{family} ਐਂਟੀਬਾਡੀਆਂ ਇਸ ਨੂੰ ਲਪੇਟਦੀਆਂ ਹਨ, ਤਾਂ ਜੋ ਤੁਹਾਡੇ ਸੈੱਲ ਇਸ ਤੇ ਵਾਰ ਕਰ ਸਕਣ",
   "arrivals.counter.parasite": "{family} ਐਂਟੀਬਾਡੀਆਂ ਇਸ ਨੂੰ ਲਪੇਟਦੀਆਂ ਹਨ, ਤਾਂ ਜੋ ਤੁਹਾਡੇ ਸੈੱਲ ਇਸ ਤੇ ਵਾਰ ਕਰ ਸਕਣ",
@@ -943,8 +946,5 @@
   "scenario.nipahKerala2018.event5": "21 ਮਈ। ਬੀਮਾਰਾਂ ਦੀ ਦੇਖਭਾਲ ਕਰਨ ਵਾਲੀ ਇੱਕ ਨਰਸ ਦੀ ਇਸ ਬੁਖ਼ਾਰ ਨਾਲ ਮੌਤ ਹੋ ਗਈ ਹੈ।",
   "scenario.nipahKerala2018.event6": "23 ਮਈ। ਕੇਰਲ ਯਾਤਰੀਆਂ ਨੂੰ ਉੱਤਰੀ ਜ਼ਿਲ੍ਹਿਆਂ ਤੋਂ ਦੂਰ ਰਹਿਣ ਦੀ ਚੇਤਾਵਨੀ ਦਿੰਦਾ ਹੈ, ਅਤੇ ਸਿਹਤ ਕਰਮਚਾਰੀ ਬੀਮਾਰਾਂ ਨੂੰ ਮਿਲੇ ਹਰ ਵਿਅਕਤੀ ਨੂੰ ਲੱਭਣ ਨਿਕਲਦੇ ਹਨ।",
   "scenario.nipahKerala2018.event7": "ਬੀਮਾਰਾਂ ਨੂੰ ਮਿਲੇ 2,600 ਤੋਂ ਵੱਧ ਲੋਕਾਂ ਉੱਤੇ ਨਜ਼ਰ ਰੱਖੀ ਜਾ ਰਹੀ ਹੈ, ਹਰ ਇੱਕ ਉੱਤੇ 21 ਦਿਨ।",
-  "scenario.nipahKerala2018.event8": "1 ਜੂਨ ਕਿਸੇ ਨਵੇਂ ਮਾਮਲੇ ਤੋਂ ਬਿਨਾਂ ਲੰਘ ਜਾਂਦੀ ਹੈ।",
-  "play.endTurnWin": "ਵਾਰੀ ਖ਼ਤਮ (ਜਿੱਤ!)",
-  "route.entry.gut": "ਅੰਤੜੀ ਦਾ ਰਸਤਾ",
-  "route.entry.blood": "ਖ਼ੂਨ ਦਾ ਰਸਤਾ"
+  "scenario.nipahKerala2018.event8": "1 ਜੂਨ ਕਿਸੇ ਨਵੇਂ ਮਾਮਲੇ ਤੋਂ ਬਿਨਾਂ ਲੰਘ ਜਾਂਦੀ ਹੈ।"
 }

@@ -253,6 +253,7 @@
   "difficulty.overwriteCancel": "Annuler",
   "play.beginCommand": "Commande tes cellules",
   "play.endCommand": "Fin du tour",
+  "play.endTurnWin": "Fin du tour (Victoire !)",
   "play.turn": "Tour",
   "play.pause": "Menu",
   "play.pauseUpdate": "Menu. Une nouvelle version est prête",
@@ -281,6 +282,8 @@
   "result.title": "Accueil",
   "reveal.plan": "Prépare ton tour",
   "arrivals.via": "par : {place}",
+  "route.entry.gut": "Entrée intestinale",
+  "route.entry.blood": "Entrée sanguine",
   "arrivals.counter.bacteria": "Les anticorps {family} l'enrobent, pour que tes cellules puissent l'avaler",
   "arrivals.counter.worm": "Les anticorps {family} l'enrobent, pour que tes cellules puissent le frapper",
   "arrivals.counter.parasite": "Les anticorps {family} l'enrobent, pour que tes cellules puissent le frapper",
@@ -943,8 +946,5 @@
   "scenario.nipahKerala2018.event5": "21 mai. Une infirmière qui soignait les malades est morte de la fièvre.",
   "scenario.nipahKerala2018.event6": "23 mai. Le Kerala demande aux voyageurs d'éviter les districts du nord, et les agents de santé partent chercher chaque personne qui a côtoyé les malades.",
   "scenario.nipahKerala2018.event7": "Plus de 2 600 personnes ayant côtoyé les malades sont suivies, chacune pendant 21 jours.",
-  "scenario.nipahKerala2018.event8": "Le 1er juin passe sans aucun nouveau cas.",
-  "play.endTurnWin": "Fin du tour (Victoire !)",
-  "route.entry.gut": "Entrée intestinale",
-  "route.entry.blood": "Entrée sanguine"
+  "scenario.nipahKerala2018.event8": "Le 1er juin passe sans aucun nouveau cas."
 }

@@ -253,6 +253,7 @@
   "difficulty.overwriteCancel": "キャンセル",
   "play.beginCommand": "細胞に指令",
   "play.endCommand": "ターン終了",
+  "play.endTurnWin": "ターン終了（勝利！）",
   "play.turn": "ターン",
   "play.pause": "メニュー",
   "play.pauseUpdate": "メニュー。新しいバージョンの準備ができた",
@@ -281,6 +282,8 @@
   "result.title": "タイトル",
   "reveal.plan": "ターンの作戦を立てる",
   "arrivals.via": "{place}から",
+  "route.entry.gut": "腸の入口",
+  "route.entry.blood": "血液の入口",
   "arrivals.counter.bacteria": "{family}抗体で包めば、細胞が飲みこめる",
   "arrivals.counter.worm": "{family}抗体で包めば、細胞が攻撃できる",
   "arrivals.counter.parasite": "{family}抗体で包めば、細胞が攻撃できる",
@@ -943,8 +946,5 @@
   "scenario.nipahKerala2018.event5": "5月21日。患者を看ていた看護師が、この熱で亡くなりました。",
   "scenario.nipahKerala2018.event6": "5月23日。ケーララ州は旅行者に北部の地区を避けるよう呼びかけ、保健の担当者たちは患者と会った人を一人残らず探しに出ます。",
   "scenario.nipahKerala2018.event7": "患者と会った2,600人を超える人々が、それぞれ21日間見守られています。",
-  "scenario.nipahKerala2018.event8": "6月1日は、新しい患者が出ないまま過ぎていきます。",
-  "play.endTurnWin": "ターン終了（勝利！）",
-  "route.entry.gut": "腸の入口",
-  "route.entry.blood": "血液の入口"
+  "scenario.nipahKerala2018.event8": "6月1日は、新しい患者が出ないまま過ぎていきます。"
 }

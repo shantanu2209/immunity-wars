@@ -253,6 +253,7 @@
   "difficulty.overwriteCancel": "Ghairi",
   "play.beginCommand": "Amuru seli zako",
   "play.endCommand": "Maliza zamu",
+  "play.endTurnWin": "Maliza zamu (Ushindi!)",
   "play.turn": "Zamu",
   "play.pause": "Menyu",
   "play.pauseUpdate": "Menyu. Toleo jipya liko tayari",
@@ -281,6 +282,8 @@
   "result.title": "Mwanzo",
   "reveal.plan": "Panga zamu yako",
   "arrivals.via": "kupitia {place}",
+  "route.entry.gut": "Njia ya utumbo",
+  "route.entry.blood": "Njia ya damu",
   "arrivals.counter.bacteria": "Kingamwili za {family} huifunika, ili seli zako ziweze kuimeza",
   "arrivals.counter.worm": "Kingamwili za {family} huifunika, ili seli zako ziweze kuipiga",
   "arrivals.counter.parasite": "Kingamwili za {family} huifunika, ili seli zako ziweze kuipiga",
@@ -943,8 +946,5 @@
   "scenario.nipahKerala2018.event5": "Mei 21. Muuguzi aliyewahudumia wagonjwa amefariki kwa homa hii.",
   "scenario.nipahKerala2018.event6": "Mei 23. Kerala inawaonya wasafiri kuepuka wilaya za kaskazini, na wahudumu wa afya wanatoka kutafuta kila mtu aliyekutana na wagonjwa.",
   "scenario.nipahKerala2018.event7": "Zaidi ya watu 2,600 waliokutana na wagonjwa wanafuatiliwa, kila mmoja kwa siku 21.",
-  "scenario.nipahKerala2018.event8": "Juni 1 inapita bila mgonjwa mpya.",
-  "play.endTurnWin": "Maliza zamu (Ushindi!)",
-  "route.entry.gut": "Njia ya utumbo",
-  "route.entry.blood": "Njia ya damu"
+  "scenario.nipahKerala2018.event8": "Juni 1 inapita bila mgonjwa mpya."
 }

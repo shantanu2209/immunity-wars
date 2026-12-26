@@ -32,10 +32,10 @@ import { t } from '../i18n';
 import { play } from '../kit/motion';
 import {
   diseaseDisplayName,
-  entryDisplayName,
   familyDisplayName,
   localiseEnglishNames,
   organDisplayName,
+  routeDisplayName,
 } from '../names';
 import { kitCardStyle } from '../kit/Surface';
 import { COLOUR, RADIUS, TOUCH, TYPE } from '../kit/tokens';
@@ -351,6 +351,6 @@ export function cameBy(arrival: RevealArrival): string {
   if (arrival.flora) return t('arrivals.fromFlora', { place: organDisplayName(arrival.flora) });
   if (arrival.carrier)
     return t('arrivals.carriedBy', { carrier: diseaseDisplayName(arrival.carrier) });
-  if (arrival.lane !== null) return t('arrivals.via', { place: entryDisplayName(arrival.lane) });
+  if (arrival.lane !== null) return t('arrivals.via', { place: routeDisplayName(arrival.lane) });
   return '';
 }

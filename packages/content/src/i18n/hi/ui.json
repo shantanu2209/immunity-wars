@@ -253,6 +253,7 @@
   "difficulty.overwriteCancel": "रद्द करें",
   "play.beginCommand": "कोशिकाओं को आदेश दें",
   "play.endCommand": "बारी ख़त्म",
+  "play.endTurnWin": "बारी ख़त्म (जीत!)",
   "play.turn": "बारी",
   "play.pause": "मेनू",
   "play.pauseUpdate": "मेनू। नया संस्करण तैयार है",
@@ -281,6 +282,8 @@
   "result.title": "मुख्य पृष्ठ",
   "reveal.plan": "अपनी बारी की योजना बनाएँ",
   "arrivals.via": "{place} के रास्ते",
+  "route.entry.gut": "आँत का रास्ता",
+  "route.entry.blood": "रक्त का रास्ता",
   "arrivals.counter.bacteria": "{family} एंटीबॉडी इसे लपेट देती हैं, ताकि आपकी कोशिकाएँ इसे निगल सकें",
   "arrivals.counter.worm": "{family} एंटीबॉडी इसे लपेट देती हैं, ताकि आपकी कोशिकाएँ इस पर वार कर सकें",
   "arrivals.counter.parasite": "{family} एंटीबॉडी इसे लपेट देती हैं, ताकि आपकी कोशिकाएँ इस पर वार कर सकें",
@@ -943,8 +946,5 @@
   "scenario.nipahKerala2018.event5": "21 मई। बीमारों की देखभाल करने वाली एक नर्स की इस बुखार से मौत हो गई है।",
   "scenario.nipahKerala2018.event6": "23 मई। केरल यात्रियों को उत्तरी ज़िलों से दूर रहने की चेतावनी देता है, और स्वास्थ्यकर्मी बीमारों से मिले हर व्यक्ति को ढूँढने निकलते हैं।",
   "scenario.nipahKerala2018.event7": "बीमारों से मिले 2,600 से ज़्यादा लोगों पर नज़र रखी जा रही है, हर एक पर 21 दिन।",
-  "scenario.nipahKerala2018.event8": "1 जून बीत जाता है, कोई नया मामला नहीं।",
-  "play.endTurnWin": "बारी ख़त्म (जीत!)",
-  "route.entry.gut": "आँत का रास्ता",
-  "route.entry.blood": "रक्त का रास्ता"
+  "scenario.nipahKerala2018.event8": "1 जून बीत जाता है, कोई नया मामला नहीं।"
 }
