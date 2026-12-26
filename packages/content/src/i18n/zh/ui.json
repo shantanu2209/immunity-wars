@@ -943,5 +943,12 @@
   "scenario.nipahKerala2018.event5": "5月21日。一位照顾病人的护士死于这种发热。",
   "scenario.nipahKerala2018.event6": "5月23日。喀拉拉邦提醒旅客避开北部各县，卫生工作者出发去寻找每一个接触过病人的人。",
   "scenario.nipahKerala2018.event7": "2,600多名接触过病人的人正在被跟踪观察，每人21天。",
-  "scenario.nipahKerala2018.event8": "6月1日过去了，没有新病例。"
+  "scenario.nipahKerala2018.event8": "6月1日过去了，没有新病例。",
+  "library.scope.all": "全部（{n}）",
+  "library.scope.core": "当前游戏中（{n}）",
+  "library.scope.more": "更多疾病（{n}）",
+  "library.notDealt": "不在当前游戏中",
+  "library.showing": "显示 {shown} / {total}",
+  "library.clearFilters": "清除",
+  "library.moreNote": "该疾病可在图鉴中免费阅读，但不会出现在当前标准游戏中。"
 }

@@ -943,5 +943,12 @@
   "scenario.nipahKerala2018.event5": "21 mai. Une infirmière qui soignait les malades est morte de la fièvre.",
   "scenario.nipahKerala2018.event6": "23 mai. Le Kerala demande aux voyageurs d'éviter les districts du nord, et les agents de santé partent chercher chaque personne qui a côtoyé les malades.",
   "scenario.nipahKerala2018.event7": "Plus de 2 600 personnes ayant côtoyé les malades sont suivies, chacune pendant 21 jours.",
-  "scenario.nipahKerala2018.event8": "Le 1er juin passe sans aucun nouveau cas."
+  "scenario.nipahKerala2018.event8": "Le 1er juin passe sans aucun nouveau cas.",
+  "library.scope.all": "Toutes ({n})",
+  "library.scope.core": "Dans la partie actuelle ({n})",
+  "library.scope.more": "Autres maladies ({n})",
+  "library.notDealt": "Absente du jeu actuel",
+  "library.showing": "Affichage de {shown} sur {total}",
+  "library.clearFilters": "Effacer",
+  "library.moreNote": "Cette maladie est disponible en lecture dans la bibliothèque, mais pas dans la partie standard actuelle."
 }

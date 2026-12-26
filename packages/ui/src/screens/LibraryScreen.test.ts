@@ -62,3 +62,15 @@ describe('the disease library in Hindi', () => {
     }
   });
 });
+
+describe('diseases beyond today’s standard game', () => {
+  it('marks DECK_MORE diseases as not in today’s game and shows scope and class filters', () => {
+    const html = index();
+    expect(html).toContain('data-library-scope=""');
+    expect(html).toContain('data-library-classes=""');
+    expect(html).toContain('data-library-extra="1"');
+    expect(html).toContain(t('library.notDealt'));
+    expect(html).toContain('data-library-row="MERS"');
+    expect(html).not.toContain('data-library-row="Influenza" data-library-extra="1"');
+  });
+});

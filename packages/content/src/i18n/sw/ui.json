@@ -943,5 +943,12 @@
   "scenario.nipahKerala2018.event5": "Mei 21. Muuguzi aliyewahudumia wagonjwa amefariki kwa homa hii.",
   "scenario.nipahKerala2018.event6": "Mei 23. Kerala inawaonya wasafiri kuepuka wilaya za kaskazini, na wahudumu wa afya wanatoka kutafuta kila mtu aliyekutana na wagonjwa.",
   "scenario.nipahKerala2018.event7": "Zaidi ya watu 2,600 waliokutana na wagonjwa wanafuatiliwa, kila mmoja kwa siku 21.",
-  "scenario.nipahKerala2018.event8": "Juni 1 inapita bila mgonjwa mpya."
+  "scenario.nipahKerala2018.event8": "Juni 1 inapita bila mgonjwa mpya.",
+  "library.scope.all": "Zote ({n})",
+  "library.scope.core": "Katika mchezo wa sasa ({n})",
+  "library.scope.more": "Magonjwa zaidi ({n})",
+  "library.notDealt": "Haipo katika mchezo wa sasa",
+  "library.showing": "Inaonyesha {shown} kati ya {total}",
+  "library.clearFilters": "Futa",
+  "library.moreNote": "Ugonjwa huu unapatikana kusoma kwenye maktaba, lakini haumo kwenye mchezo wa sasa."
 }

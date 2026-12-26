@@ -39,6 +39,7 @@ import {
   INV_HP,
   NOVEL_ANTIGENS,
   TOXIN_MAKERS,
+  TROPISM,
   WHY,
 } from '@immunity-wars/content';
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactElement } from 'react';
@@ -47,7 +48,14 @@ import { classOf, pieceFor } from '../board/clay';
 import { t } from '../i18n';
 import { KitButton } from '../kit/Button';
 import { COLOUR, RADIUS, SHADOW, TOUCH, TYPE } from '../kit/tokens';
-import { beatText, diseaseDisplayName, libraryText, typeDisplayName } from '../names';
+import {
+  beatText,
+  diseaseDisplayName,
+  familyDisplayName,
+  libraryText,
+  organDisplayName,
+  typeDisplayName,
+} from '../names';
 import { PathogenCard } from '../panels/PathogenCard';
 
 import { BODY as P, CARD, FIELD, ITEM, LEAD, PAGE, ROW as ROW_BTN, SECTION, TITLE } from './chrome';
@@ -107,6 +115,32 @@ interface Entry {
   type: string;
   /** For a derived record: the parent it arises from. Null for a deck card. */
   from: string | null;
+  /** True for diseases dealt in today's standard game (or derived from one). */
+  inCore: boolean;
+}
+
+const CORE_DISEASES: ReadonlySet<string> = new Set(DECK_MASTER.map((c) => c.dz));
+
+type ScopeFilter = 'all' | 'core' | 'more';
+
+function matchesQuery(e: Entry, q: string): boolean {
+  if (q === '') return true;
+  if (e.disease.toLowerCase().includes(q)) return true;
+  if (diseaseDisplayName(e.disease).toLowerCase().includes(q)) return true;
+  if (typeDisplayName(e.type).toLowerCase().includes(q)) return true;
+  const cls = (FAMILY as Record<string, string | undefined>)[e.disease];
+  if (cls !== undefined) {
+    if (cls.toLowerCase().includes(q)) return true;
+    if (familyDisplayName(cls).toLowerCase().includes(q)) return true;
+  }
+  const tropism = (TROPISM as Record<string, readonly string[] | 'any' | undefined>)[e.disease];
+  if (Array.isArray(tropism)) {
+    for (const org of tropism) {
+      if (org.toLowerCase().includes(q) || organDisplayName(org).toLowerCase().includes(q))
+        return true;
+    }
+  }
+  return false;
 }
 
 /** The index: every deck card that is not the masked novel pathogen, by type in the pack's
@@ -125,9 +159,10 @@ function buildIndex(): { type: string; entries: Entry[] }[] {
   };
   const sorted = [...cards].sort((a, b) => a.dz.localeCompare(b.dz));
   for (const c of sorted) {
-    push({ disease: c.dz, type: c.type, from: null });
+    const inCore = CORE_DISEASES.has(c.dz);
+    push({ disease: c.dz, type: c.type, from: null, inCore });
     for (const [dz, d] of derived) {
-      if (d.from === c.dz) push({ disease: dz, type: c.type, from: c.dz });
+      if (d.from === c.dz) push({ disease: dz, type: c.type, from: c.dz, inCore });
     }
   }
   return [...byType.entries()].map(([type, entries]) => ({ type, entries }));
@@ -230,7 +265,10 @@ export function LibraryScreen({
   onHelp: (section: HelpSectionKey) => void;
 }): ReactElement {
   const [query, setQuery] = useState('');
+  const [scope, setScope] = useState<ScopeFilter>('all');
+  const [classFilter, setClassFilter] = useState<string | null>(null);
   const groups = useMemo(buildIndex, []);
+  const classKeys = useMemo(() => Object.keys(FAMILIES), []);
   const sectionRefs = useRef<Record<string, HTMLElement | null>>({});
   const whyRefs = useRef<Record<string, HTMLElement | null>>({});
   // Opened from a Help link: bring the named entry into view once it exists.
@@ -289,16 +327,37 @@ export function LibraryScreen({
   const filtered = groups
     .map((g) => ({
       type: g.type,
-      entries: q
-        ? g.entries.filter(
-            (e) =>
-              e.disease.toLowerCase().includes(q) ||
-              diseaseDisplayName(e.disease).toLowerCase().includes(q),
-          )
-        : g.entries,
+      entries: g.entries.filter((e) => {
+        if (scope === 'core' && !e.inCore) return false;
+        if (scope === 'more' && e.inCore) return false;
+        if (classFilter !== null) {
+          const cls = (FAMILY as Record<string, string | undefined>)[e.disease];
+          if (cls !== classFilter) return false;
+        }
+        return matchesQuery(e, q);
+      }),
     }))
     .filter((g) => g.entries.length > 0);
   const total = groups.reduce((n, g) => n + g.entries.length, 0);
+  const coreTotal = groups.reduce((n, g) => n + g.entries.filter((e) => e.inCore).length, 0);
+  const moreTotal = total - coreTotal;
+  const shown = filtered.reduce((n, g) => n + g.entries.length, 0);
+  const activeFilter = q !== '' || scope !== 'all' || classFilter !== null;
+  const cardInCore = (disease: string): boolean => {
+    if (CORE_DISEASES.has(disease)) return true;
+    const d = (DERIVED as Record<string, { from?: string } | undefined>)[disease];
+    return d?.from !== undefined && CORE_DISEASES.has(d.from);
+  };
+  const chipStyle = (selected: boolean): CSSProperties => ({
+    ...CHIP,
+    ...(selected
+      ? {
+          background: COLOUR.mintSoft,
+          color: COLOUR.mintInk,
+          boxShadow: `inset 0 0 0 2px ${COLOUR.mintEdge}`,
+        }
+      : {}),
+  });
 
   return (
     <div style={PAGE} data-screen="library">
@@ -320,6 +379,92 @@ export function LibraryScreen({
         aria-label={t('library.filter')}
         data-library-filter=""
       />
+      <div
+        role="group"
+        aria-label={t('library.title')}
+        style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 10 }}
+        data-library-scope=""
+      >
+        {(
+          [
+            ['all', 'library.scope.all', total],
+            ['core', 'library.scope.core', coreTotal],
+            ['more', 'library.scope.more', moreTotal],
+          ] as const
+        ).map(([id, key, n]) => (
+          <button
+            key={id}
+            style={chipStyle(scope === id)}
+            aria-pressed={scope === id}
+            onClick={() => setScope(id)}
+            data-library-scope-btn={id}
+          >
+            {t(key, { n })}
+          </button>
+        ))}
+      </div>
+      <div
+        style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 8 }}
+        data-library-classes=""
+      >
+        {classKeys.map((cls) => {
+          const fam = (FAMILIES as Record<string, { col?: string } | undefined>)[cls];
+          const on = classFilter === cls;
+          return (
+            <button
+              key={cls}
+              style={{
+                ...chipStyle(on),
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 6,
+                padding: '0.25em 0.75em',
+              }}
+              aria-pressed={on}
+              onClick={() => setClassFilter(on ? null : cls)}
+              data-library-class-filter={cls}
+            >
+              <span
+                aria-hidden="true"
+                style={{
+                  width: 10,
+                  height: 10,
+                  borderRadius: '50%',
+                  background: fam?.col ?? COLOUR.inkSoft,
+                  boxShadow: `0 0 0 1.5px ${COLOUR.ink}`,
+                }}
+              />
+              {cls}
+            </button>
+          );
+        })}
+      </div>
+      {activeFilter ? (
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: 8,
+            marginTop: 10,
+          }}
+        >
+          <span style={{ ...LEAD, margin: 0, color: COLOUR.onDark }} data-library-shown="">
+            {t('library.showing', { shown, total })}
+          </span>
+          <button
+            style={CHIP}
+            onClick={() => {
+              setQuery('');
+              setScope('all');
+              setClassFilter(null);
+            }}
+            data-library-clear=""
+          >
+            {t('library.clearFilters')}
+          </button>
+        </div>
+      ) : null}
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 10 }}>
         {groups.map((g) => (
           <button
@@ -356,6 +501,7 @@ export function LibraryScreen({
               }}
               onPress={() => onView({ kind: 'card', disease: e.disease })}
               data-library-row={e.disease}
+              data-library-extra={e.inCore ? undefined : '1'}
             >
               {/* ONE SHAPE FOR EVERY ROW (item 5, 19 September 2026): the name, then the class
                   pushed to the end. The organs, the parent it arises from and "nothing produces
@@ -364,6 +510,18 @@ export function LibraryScreen({
               <RowArt disease={e.disease} type={e.type} />
               <span style={{ flex: '1 1 4rem', minWidth: 0, overflowWrap: 'anywhere' }}>
                 {diseaseDisplayName(e.disease)}
+                {!e.inCore ? (
+                  <span
+                    style={{
+                      display: 'block',
+                      fontSize: '0.75rem',
+                      fontWeight: 700,
+                      color: COLOUR.inkSoft,
+                    }}
+                  >
+                    {t('library.notDealt')}
+                  </span>
+                ) : null}
               </span>
               {classBadge(e.disease)}
             </KitButton>
@@ -386,6 +544,7 @@ export function LibraryScreen({
             remembered: false,
             now: null,
           }}
+          extraNote={cardInCore(view.disease) ? undefined : t('library.moreNote')}
           whyBoxes={whyForDisease(view.disease, libraryType(view.disease))}
           onWhy={(entry) => onView({ kind: 'why', entry })}
         />

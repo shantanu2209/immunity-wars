@@ -943,5 +943,12 @@
   "scenario.nipahKerala2018.event5": "21 મે. બીમારોની સંભાળ લેનાર એક નર્સનું આ તાવથી મૃત્યુ થયું છે.",
   "scenario.nipahKerala2018.event6": "23 મે. કેરળ મુસાફરોને ઉત્તરના જિલ્લાઓથી દૂર રહેવાની ચેતવણી આપે છે, અને આરોગ્યકર્મીઓ બીમારોને મળેલા દરેકને શોધવા નીકળે છે.",
   "scenario.nipahKerala2018.event7": "બીમારોને મળેલા 2,600થી વધુ લોકો પર નજર રખાઈ રહી છે, દરેક પર 21 દિવસ.",
-  "scenario.nipahKerala2018.event8": "1 જૂન કોઈ નવા કેસ વગર પસાર થાય છે."
+  "scenario.nipahKerala2018.event8": "1 જૂન કોઈ નવા કેસ વગર પસાર થાય છે.",
+  "library.scope.all": "બધા ({n})",
+  "library.scope.core": "આજની રમતમાં ({n})",
+  "library.scope.more": "વધુ રોગો ({n})",
+  "library.notDealt": "આજની રમતમાં નથી",
+  "library.showing": "{total} માંથી {shown} દેખાય છે",
+  "library.clearFilters": "સાફ કરો",
+  "library.moreNote": "આ રોગ લાઇબ્રેરીમાં વાંચવા માટે છે, પણ આજની રમતમાં આવતો નથી."
 }
