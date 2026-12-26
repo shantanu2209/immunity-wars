@@ -3176,6 +3176,15 @@ const CONTROLS: readonly Control[] = [
     expect: 'THE LIBRARY SAYS HOW A KIND IS BEATEN IN ENGLISH',
   },
   {
+    id: 'library-marks-extra-diseases',
+    why: 'PR #291: only diseases outside today’s standard game may be marked as not in today’s game.',
+    file: 'packages/ui/src/screens/LibraryScreen.tsx',
+    mutate: (t) =>
+      t.replace("data-library-extra={e.inCore ? undefined : '1'}", 'data-library-extra="1"'),
+    gate: 'pnpm --filter @immunity-wars/ui exec vitest run src/screens/LibraryScreen.test.ts',
+    expect: 'CORE DISEASE MARKED AS EXTRA',
+  },
+  {
     id: 'about-shows-the-version',
     why: 'Ruled 3 October 2026: About shows the version a build was released as, so a phone can be read against the server. With About ignoring the version it is given, its test must FAIL saying so.',
     file: 'packages/ui/src/screens/AboutScreen.tsx',

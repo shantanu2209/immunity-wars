@@ -1280,19 +1280,6 @@ function App({
           {TUTOR_BUILD && activeReport !== null ? (
             <UatReportBanner report={activeReport} onDismiss={() => setActiveReport(null)} />
           ) : null}
-          {TUTOR_BUILD && reportError !== null ? (
-            <div
-              role="alert"
-              style={{
-                padding: '6px 12px',
-                fontSize: '0.8125rem',
-                color: COLOUR.onDark,
-                background: COLOUR.coralInk,
-              }}
-            >
-              {reportError}
-            </div>
-          ) : null}
           <PlayScreen
             key={gameId}
             session={session}
@@ -1383,6 +1370,46 @@ function App({
       {/* THE AI TUTOR, in the UAT build alone (docs/LOOK_PLAN.md §49): elsewhere no provider is
           given a transport, and nothing of it is drawn. */}
       <TutorProvider transport={TUTOR}>
+        {TUTOR_BUILD && reportError !== null ? (
+          <div
+            role="alert"
+            data-uat-report-error=""
+            style={{
+              position: 'fixed',
+              top: 8,
+              left: 8,
+              right: 8,
+              zIndex: 70,
+              padding: '8px 12px',
+              borderRadius: 10,
+              fontSize: '0.875rem',
+              fontWeight: 700,
+              color: COLOUR.onDark,
+              background: COLOUR.coralInk,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: 8,
+            }}
+          >
+            <span>{reportError}</span>
+            <button
+              type="button"
+              onClick={() => setReportError(null)}
+              style={{
+                border: `1px solid ${COLOUR.onDark}`,
+                borderRadius: 6,
+                background: 'transparent',
+                color: COLOUR.onDark,
+                padding: '4px 10px',
+                fontWeight: 800,
+                cursor: 'pointer',
+              }}
+            >
+              {t('uatReport.dismiss')}
+            </button>
+          </div>
+        ) : null}
         {renderScreen()}
         {TUTOR_BUILD ? (
           <input
