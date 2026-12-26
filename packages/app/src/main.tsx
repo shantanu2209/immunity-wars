@@ -90,6 +90,7 @@ import {
   applyLanguage,
   applySound,
   applyTextSize,
+  applyVibration,
   browserStore,
   readSettings,
   writeSettings,
@@ -188,6 +189,7 @@ const initialPlayed = readPlayed(prefStore).played;
 const initialChaptersDone = readChaptersDone(prefStore);
 applyTextSize(initialSettings.textSize);
 applySound(initialSettings.sound, kitAudio);
+applyVibration(initialSettings.vibration, kitAudio);
 
 /**
  * THE COUNTS OF PLAY (docs/LOOK_PLAN.md §43; `usage.ts` says what is tallied and when anything is
@@ -328,6 +330,7 @@ function App({
     setSettings(s);
     applyTextSize(s.textSize);
     applySound(s.sound, kitAudio);
+    applyVibration(s.vibration, kitAudio);
     applyLanguage(s.language);
     setLocale(s.language);
     writeSettings(prefStore, s);
@@ -883,6 +886,8 @@ function App({
       languages={LOCALES}
       sound={settings.sound}
       sounds={SOUND_SETTINGS}
+      vibration={settings.vibration}
+      vibrations={SOUND_SETTINGS}
       // Never asked reads as off: nothing is sent until the player says yes.
       usage={usageChoice === 'yes' ? 'on' : 'off'}
       usages={USAGE_SWITCH}
@@ -897,7 +902,9 @@ function App({
             ? { ...settings, textSize: v as TextSize }
             : row === 'sound'
               ? { ...settings, sound: v as SoundSetting }
-              : { ...settings, language: v as Locale },
+              : row === 'vibration'
+                ? { ...settings, vibration: v as SoundSetting }
+                : { ...settings, language: v as Locale },
         );
       }}
       deleteSaveBlock={overPlay ? 'inPlay' : save ? null : 'none'}

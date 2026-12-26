@@ -11,6 +11,7 @@ import { describe, expect, it } from 'vitest';
 import {
   applyLanguage,
   applySound,
+  applyVibration,
   LOCALES,
   DEFAULT_SETTINGS,
   SETTINGS_KEY,
@@ -70,7 +71,7 @@ function memoryStore(
 describe('readSettings / writeSettings', () => {
   it('PASSES: a valid stored value round-trips exactly', () => {
     const store = memoryStore();
-    const s: Settings = { v: 1, textSize: '150', language: 'en', sound: 'off' };
+    const s: Settings = { v: 1, textSize: '150', language: 'en', sound: 'off', vibration: 'off' };
     expect(writeSettings(store, s)).toBe(true);
     expect(readSettings(store)).toEqual(s);
     expect(readSettings(store)).not.toBe(DEFAULT_SETTINGS);
@@ -127,6 +128,7 @@ describe('readSettings / writeSettings', () => {
       'AN OLD RECORD WAS READ AS THE DEFAULTS: a player’s text size was reset by adding a setting',
     ).toBe('200');
     expect(read.sound).toBe('on');
+    expect(read.vibration).toBe('on');
   });
 
   it('FIRES: a sound setting that is neither on nor off falls back to the defaults', () => {
@@ -145,12 +147,24 @@ describe('readSettings / writeSettings', () => {
 });
 
 describe('applySound', () => {
-  it('off is the audio’s one mute; on lifts it', () => {
-    const audio = { muted: false };
+  it('off mutes sound; on lifts it', () => {
+    const audio = { muted: false, buzzMuted: false };
     applySound('off', audio);
     expect(audio.muted).toBe(true);
+    expect(audio.buzzMuted).toBe(false);
     applySound('on', audio);
     expect(audio.muted).toBe(false);
+  });
+});
+
+describe('applyVibration', () => {
+  it('off mutes vibration independently; on lifts it', () => {
+    const audio = { muted: false, buzzMuted: false };
+    applyVibration('off', audio);
+    expect(audio.buzzMuted).toBe(true);
+    expect(audio.muted).toBe(false);
+    applyVibration('on', audio);
+    expect(audio.buzzMuted).toBe(false);
   });
 });
 

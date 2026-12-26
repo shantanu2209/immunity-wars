@@ -375,7 +375,7 @@
   "settings.groupReading": "پڑھنا",
   "settings.groupProgress": "پیش رفت",
   "settings.groupSound": "آواز",
-  "settings.sound": "آواز اور تھرتھراہٹ",
+  "settings.sound": "آواز",
   "settings.sound.on": "آن",
   "settings.sound.off": "آف",
   "settings.groupPrivacy": "رازداری",
@@ -943,5 +943,8 @@
   "scenario.nipahKerala2018.event5": "21 مئی۔ بیماروں کی دیکھ بھال کرنے والی ایک نرس اس بخار سے فوت ہو گئی ہے۔",
   "scenario.nipahKerala2018.event6": "23 مئی۔ کیرالہ مسافروں کو شمالی اضلاع سے دور رہنے کی تنبیہ کرتا ہے، اور صحت کے کارکن بیماروں سے ملنے والے ہر شخص کو ڈھونڈنے نکلتے ہیں۔",
   "scenario.nipahKerala2018.event7": "بیماروں سے ملنے والے 2,600 سے زیادہ لوگوں پر نظر رکھی جا رہی ہے، ہر ایک پر 21 دن۔",
-  "scenario.nipahKerala2018.event8": "1 جون کسی نئے کیس کے بغیر گزر جاتا ہے۔"
+  "scenario.nipahKerala2018.event8": "1 جون کسی نئے کیس کے بغیر گزر جاتا ہے۔",
+  "settings.vibration": "ارتعاش",
+  "settings.vibration.on": "آن",
+  "settings.vibration.off": "آف"
 }

@@ -375,7 +375,7 @@
   "settings.groupReading": "القراءة",
   "settings.groupProgress": "التقدّم",
   "settings.groupSound": "الصوت",
-  "settings.sound": "الصوت والاهتزاز",
+  "settings.sound": "الصوت",
   "settings.sound.on": "تشغيل",
   "settings.sound.off": "إيقاف",
   "settings.groupPrivacy": "الخصوصية",
@@ -943,5 +943,8 @@
   "scenario.nipahKerala2018.event5": "21 مايو. ماتت ممرضة كانت تعتني بالمرضى بسبب الحمّى.",
   "scenario.nipahKerala2018.event6": "23 مايو. تحذّر كيرالا المسافرين من المقاطعات الشمالية، ويخرج العاملون الصحيون للبحث عن كل من خالط المرضى.",
   "scenario.nipahKerala2018.event7": "يُراقَب أكثر من 2,600 شخص خالطوا المرضى، كل واحد لمدة 21 يومًا.",
-  "scenario.nipahKerala2018.event8": "يمرّ الأول من يونيو دون أي حالة جديدة."
+  "scenario.nipahKerala2018.event8": "يمرّ الأول من يونيو دون أي حالة جديدة.",
+  "settings.vibration": "الاهتزاز",
+  "settings.vibration.on": "تشغيل",
+  "settings.vibration.off": "إيقاف"
 }

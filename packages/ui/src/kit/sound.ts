@@ -101,8 +101,10 @@ export const soundLength = (s: KitSound): number =>
 type AudioCtor = new () => AudioContext;
 
 export class KitAudio {
-  /** Sound and touch together: one mute for both. */
+  /** Sound mute: silences audio playback. */
   muted = false;
+  /** Vibration mute: silences haptic buzz independently from sound. */
+  buzzMuted = false;
   /** 0 to 1. Clay is quiet. */
   volume = 0.5;
   private ctx: AudioContext | null = null;
@@ -147,7 +149,7 @@ export class KitAudio {
   /** Returns whether the phone was asked to vibrate. */
   buzz(sound: KitSound): boolean {
     const pattern = BUZZ[sound];
-    if (this.muted || !pattern) return false;
+    if (this.buzzMuted || !pattern) return false;
     if (typeof navigator === 'undefined' || typeof navigator.vibrate !== 'function') return false;
     return navigator.vibrate([...pattern]);
   }

@@ -375,7 +375,7 @@
   "settings.groupReading": "ਪੜ੍ਹਨਾ",
   "settings.groupProgress": "ਤਰੱਕੀ",
   "settings.groupSound": "ਆਵਾਜ਼",
-  "settings.sound": "ਆਵਾਜ਼ ਅਤੇ ਕੰਬਣੀ",
+  "settings.sound": "ਆਵਾਜ਼",
   "settings.sound.on": "ਚਾਲੂ",
   "settings.sound.off": "ਬੰਦ",
   "settings.groupPrivacy": "ਨਿੱਜਤਾ",
@@ -943,5 +943,8 @@
   "scenario.nipahKerala2018.event5": "21 ਮਈ। ਬੀਮਾਰਾਂ ਦੀ ਦੇਖਭਾਲ ਕਰਨ ਵਾਲੀ ਇੱਕ ਨਰਸ ਦੀ ਇਸ ਬੁਖ਼ਾਰ ਨਾਲ ਮੌਤ ਹੋ ਗਈ ਹੈ।",
   "scenario.nipahKerala2018.event6": "23 ਮਈ। ਕੇਰਲ ਯਾਤਰੀਆਂ ਨੂੰ ਉੱਤਰੀ ਜ਼ਿਲ੍ਹਿਆਂ ਤੋਂ ਦੂਰ ਰਹਿਣ ਦੀ ਚੇਤਾਵਨੀ ਦਿੰਦਾ ਹੈ, ਅਤੇ ਸਿਹਤ ਕਰਮਚਾਰੀ ਬੀਮਾਰਾਂ ਨੂੰ ਮਿਲੇ ਹਰ ਵਿਅਕਤੀ ਨੂੰ ਲੱਭਣ ਨਿਕਲਦੇ ਹਨ।",
   "scenario.nipahKerala2018.event7": "ਬੀਮਾਰਾਂ ਨੂੰ ਮਿਲੇ 2,600 ਤੋਂ ਵੱਧ ਲੋਕਾਂ ਉੱਤੇ ਨਜ਼ਰ ਰੱਖੀ ਜਾ ਰਹੀ ਹੈ, ਹਰ ਇੱਕ ਉੱਤੇ 21 ਦਿਨ।",
-  "scenario.nipahKerala2018.event8": "1 ਜੂਨ ਕਿਸੇ ਨਵੇਂ ਮਾਮਲੇ ਤੋਂ ਬਿਨਾਂ ਲੰਘ ਜਾਂਦੀ ਹੈ।"
+  "scenario.nipahKerala2018.event8": "1 ਜੂਨ ਕਿਸੇ ਨਵੇਂ ਮਾਮਲੇ ਤੋਂ ਬਿਨਾਂ ਲੰਘ ਜਾਂਦੀ ਹੈ।",
+  "settings.vibration": "ਕੰਪਨ",
+  "settings.vibration.on": "ਚਾਲੂ",
+  "settings.vibration.off": "ਬੰਦ"
 }

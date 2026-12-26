@@ -69,11 +69,18 @@ const SettingsSchema = z.object({
   // `hints.ts` kept the hints out of this object for exactly that reason. With the default an old
   // record reads as it was, with sound on. Control: pnpm ci:selftest settings-old-record-is-kept.
   sound: z.enum(SOUND_SETTINGS).default('on'),
+  vibration: z.enum(SOUND_SETTINGS).default('on'),
 });
 
 export type Settings = z.infer<typeof SettingsSchema>;
 
-export const DEFAULT_SETTINGS: Settings = { v: 1, textSize: '100', language: 'en', sound: 'on' };
+export const DEFAULT_SETTINGS: Settings = {
+  v: 1,
+  textSize: '100',
+  language: 'en',
+  sound: 'on',
+  vibration: 'on',
+};
 
 export const SETTINGS_KEY = 'immunity-wars.settings';
 
@@ -125,11 +132,17 @@ export function writeSettings(store: KeyValueStore | null | undefined, s: Settin
 /** What can be muted: the kit's audio, or a stand-in for it in a test. */
 export interface Mutable {
   muted: boolean;
+  buzzMuted?: boolean;
 }
 
-/** Applies the sound setting to the audio: off is the kit's one mute, for sounds and buzz alike. */
+/** Applies the sound setting to the audio: off mutes sound playback only. */
 export function applySound(sound: SoundSetting, audio: Mutable): void {
   audio.muted = sound === 'off';
+}
+
+/** Applies the vibration setting to the audio: off mutes haptic buzz only. */
+export function applyVibration(vibration: SoundSetting, audio: Mutable): void {
+  audio.buzzMuted = vibration === 'off';
 }
 
 export interface RootLike {
