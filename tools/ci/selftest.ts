@@ -1239,6 +1239,18 @@ const CONTROLS: readonly Control[] = [
     expect: 'THE WORKER STORES THE CLAY KIT',
   },
   {
+    id: 'uat-pages-not-in-the-public-build',
+    why: 'Section 91: the oval board’s page is UAT’s alone, with the report tool on it. With the page built into the web app again, the build test must FAIL saying a UAT page is in the public build.',
+    file: 'packages/app/vite.config.ts',
+    mutate: (t) =>
+      t.replace(
+        "measurePage: resolve(HERE, 'measure.html'),\n                  // Not",
+        "measurePage: resolve(HERE, 'measure.html'),\n                  boardsPage: resolve(HERE, 'boards.html'),\n                  // Not",
+      ),
+    gate: 'pnpm --filter @immunity-wars/app exec vitest run src/entries-build.test.ts',
+    expect: 'A UAT PAGE IS IN THE PUBLIC BUILD',
+  },
+  {
     id: 'worker-leaves-developer-pages',
     why: 'Stage L4, measured before the S25 was sent to the measuring page: a phone that had opened the app got the app’s title for /kit.html and /measure.html, because its worker answers every page it does not store with index.html. With the exception removed from the app build, the build test must FAIL saying the worker answers a developer’s page with the app.',
     file: 'packages/app/vite.config.ts',

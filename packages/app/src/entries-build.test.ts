@@ -76,6 +76,9 @@ describe('both entries build', { timeout: 180_000 }, () => {
   it('the kit page and the Clay art are built and served', () => {
     expect(existsSync(join(out, 'kit.html'))).toBe(true);
     expect(existsSync(join(out, 'measure.html'))).toBe(true);
+    // The oval board before it goes into the play screen, and the cells' page, are UAT's alone.
+    for (const page of ['boards.html', 'cells.html'])
+      expect(existsSync(join(out, page)), `A UAT PAGE IS IN THE PUBLIC BUILD: ${page}`).toBe(false);
     expect(existsSync(join(out, 'art', 'clay', 'manifest.json'))).toBe(true);
     expect(existsSync(join(out, 'art', 'clay', 'board', 'macrophage@3x.webp'))).toBe(true);
   });
@@ -138,14 +141,6 @@ describe('both entries build', { timeout: 180_000 }, () => {
     expect(
       own.filter((f) => f.startsWith('measurePage-')).length,
       'THE MEASURING PAGE’S OWN SCRIPT WAS NOT FOUND IN THE BUILD',
-    ).toBeGreaterThan(0);
-    expect(
-      own.filter((f) => f.startsWith('boardsPage-')).length,
-      'THE BOARD LAB’S OWN SCRIPT WAS NOT FOUND IN THE BUILD',
-    ).toBeGreaterThan(0);
-    expect(
-      own.filter((f) => f.startsWith('cellsPage-')).length,
-      'THE CELL SKETCHES PAGE’S OWN SCRIPT WAS NOT FOUND IN THE BUILD',
     ).toBeGreaterThan(0);
   });
 
