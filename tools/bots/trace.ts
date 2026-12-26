@@ -1,0 +1,8 @@
+import { newGame, applyAction } from '../../packages/engine/src/index.ts'; import { playDeal, parse } from './play.ts'; import { reseed, rnd } from './bot.ts';
+const [diff, from, n, lv] = process.argv.slice(2) as string[]; const hits: any = {}, live: any = {}; let games = 0;
+for (let d = Number(from); d < Number(from) + Number(n); d++) { const r = playDeal(diff!, d, parse(lv ?? '')); games++; Math.random = rnd; reseed(d * 7919); const g: any = newGame({ difficulty: diff as never }); let prev: any = {}; let k = 0; const line: string[] = [];
+  for (const a of r.acts as any[]) { k++; const key = a.action === 'draw' ? 1 : a.action === 'beginCommand' ? 2 : a.action === 'endCommand' ? 3 : 9 + k; reseed(d * 1_000_003 + g.turn * 101 + key); const inv = g.invaders.filter((i: any) => i.zone === 'branch').map((i: any) => i.disease + ':' + i.type + (i.tagged ? '*' : '') + '@' + i.organ + i.step); const hp = Object.fromEntries(g.organList.map((o: string) => [o, g.organs[o].hp])); applyAction(g, a);
+    if (a.action === 'draw') { line.push(`T${g.turn} n=${g.invaders.length} ap=${g.ap} pres=${g.presentations}`); }
+    if (a.action === 'endCommand') for (const o of g.organList) if (g.organs[o].hp < hp[o]) { const who = inv.filter((x: string) => x.includes('@' + o)); line.push(`   ${o} ${hp[o]}->${g.organs[o].hp} by ${who.join(' ')}`); for (const w of who) { const t = w.split(':')[1]!.split('@')[0]!; hits[o + ' ' + t] = (hits[o + ' ' + t] ?? 0) + 1; } } }
+  if (d === Number(from)) console.log(r.won, r.turn, r.why, '\n' + line.join('\n')); }
+console.log(games, Object.entries(hits).sort((a: any, b: any) => b[1] - a[1]).slice(0, 14));

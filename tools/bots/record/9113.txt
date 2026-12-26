@@ -1,0 +1,92 @@
+{"deal":9113,"t":1,"wins":4,"of":24,"came":"Lyme disease, Anthrax, Typhoid","body":3,"hurt":""}
+{"deal":9113,"t":2,"wins":2,"of":24,"came":"Toxoplasmosis","body":6,"hurt":""}
+{"deal":9113,"t":3,"wins":1,"of":24,"came":"Dysentery","body":12,"hurt":""}
+{"deal":9113,"t":4,"wins":0,"of":24,"came":"Anthrax","body":6,"hurt":""}
+{"deal":9113,"t":5,"wins":0,"of":24,"came":"Chagas disease, Cholera","body":9,"hurt":""}
+{"deal":9113,"t":6,"wins":0,"of":24,"came":"Endocarditis, Endocarditis, West Nile fever","body":12,"hurt":""}
+{"deal":9113,"t":7,"wins":0,"of":24,"came":"Glandular fever, Legionnaires' disease, Anthrax","body":16,"hurt":""}
+{"deal":9113,"t":8,"wins":0,"of":24,"came":"Scrub typhus","body":21,"hurt":""}
+{"deal":9113,"t":9,"wins":0,"of":24,"came":"Rubella, Sleeping sickness","body":37,"hurt":""}
+{"deal":9113,"end":"heart","turn":9,"same":true}
+{"deal":9102,"t":1,"wins":6,"of":24,"came":"Giardia, Cold sore","body":2,"hurt":""}
+{"deal":9102,"t":2,"wins":6,"of":24,"came":"Trachoma","body":3,"hurt":""}
+{"deal":9102,"t":3,"wins":6,"of":24,"came":"Tapeworm","body":4,"hurt":""}
+{"deal":9102,"t":4,"wins":0,"of":24,"came":"Amoebiasis, Amoebiasis, Cellulitis","body":8,"hurt":""}
+{"deal":9102,"t":5,"wins":1,"of":24,"came":"Ebola, Tetanus","body":12,"hurt":""}
+{"deal":9102,"t":6,"wins":0,"of":24,"came":"Lyme disease, Nipah, Hepatitis E","body":14,"hurt":"brain1"}
+{"deal":9102,"t":7,"wins":0,"of":24,"came":"Cellulitis","body":12,"hurt":"brain1"}
+{"deal":9102,"t":8,"wins":0,"of":24,"came":"COVID-19, Cannula infection, Scrub typhus","body":16,"hurt":"brain1"}
+{"deal":9102,"t":9,"wins":0,"of":24,"came":"Brucellosis, Brucellosis","body":20,"hurt":"brain1"}
+{"deal":9102,"end":"brain","turn":9,"same":true}
+{"deal":9126,"t":1,"wins":12,"of":24,"came":"COVID-19","body":0,"hurt":""}
+{"deal":9126,"t":2,"wins":14,"of":24,"came":"COVID-19, Amoebiasis","body":2,"hurt":""}
+{"deal":9126,"t":3,"wins":13,"of":24,"came":"Candida","body":3,"hurt":""}
+{"deal":9126,"t":4,"wins":11,"of":24,"came":"Filariasis, COVID-19","body":3,"hurt":""}
+{"deal":9126,"t":5,"wins":17,"of":24,"came":"Genital herpes","body":6,"hurt":""}
+{"deal":9126,"t":6,"wins":12,"of":24,"came":"Hepatitis B, Whipworm","body":8,"hurt":""}
+{"deal":9126,"t":7,"wins":12,"of":24,"came":"West Nile fever, Hepatitis C, Kala-azar","body":8,"hurt":""}
+{"deal":9126,"t":8,"wins":16,"of":24,"came":"Legionnaires' disease","body":6,"hurt":""}
+{"deal":9126,"t":9,"wins":12,"of":24,"came":"Amoebiasis","body":7,"hurt":"marrow2"}
+{"deal":9126,"t":10,"wins":9,"of":24,"came":"Glandular fever, Pneumocystis pneumonia, Anthrax","body":11,"hurt":"marrow2"}
+{"deal":9126,"t":11,"wins":0,"of":24,"came":"Pathogen X, Snake venom, Chlamydia","body":13,"hurt":"marrow2"}
+{"deal":9126,"t":12,"wins":3,"of":24,"came":"Cytomegalovirus","body":17,"hurt":"marrow2"}
+{"deal":9126,"t":13,"wins":4,"of":24,"came":"Kala-azar","body":16,"hurt":"marrow2"}
+{"deal":9126,"t":14,"wins":4,"of":24,"came":"Mucormycosis","body":13,"hurt":"marrow2"}
+{"deal":9126,"t":15,"wins":3,"of":24,"came":"Candida","body":12,"hurt":"lungs2 marrow2"}
+{"deal":9126,"t":16,"wins":0,"of":24,"came":"Chagas disease, Histoplasmosis","body":10,"hurt":"lungs2 marrow2 kidneys2"}
+{"deal":9126,"t":17,"wins":0,"of":24,"came":"Hepatitis C","body":9,"hurt":"lungs1 marrow2 kidneys2"}
+{"deal":9126,"t":18,"wins":0,"of":24,"came":"Sleeping sickness","body":10,"hurt":"lungs1 marrow2 kidneys2"}
+{"deal":9126,"t":19,"wins":0,"of":24,"came":"Smallpox","body":11,"hurt":"lungs1 marrow2 kidneys2"}
+{"deal":9126,"end":"kidneys","turn":19,"same":true}
+{"deal":9137,"t":1,"wins":9,"of":24,"came":"Glandular fever","body":1,"hurt":""}
+{"deal":9137,"t":2,"wins":16,"of":24,"came":"Conjunctivitis","body":1,"hurt":""}
+{"deal":9137,"t":3,"wins":18,"of":24,"came":"Mumps","body":1,"hurt":""}
+{"deal":9137,"t":4,"wins":13,"of":24,"came":"Red scorpion sting","body":1,"hurt":""}
+{"deal":9137,"t":5,"wins":5,"of":24,"came":"Genital herpes, Shiga toxin (E. coli O157), Scabies","body":3,"hurt":""}
+{"deal":9137,"t":6,"wins":12,"of":24,"came":"Influenza, Cold sore","body":3,"hurt":""}
+{"deal":9137,"t":7,"wins":12,"of":24,"came":"Hepatitis A, Influenza","body":6,"hurt":""}
+{"deal":9137,"t":8,"wins":12,"of":24,"came":"Pathogen X, Hepatitis E, Typhoid","body":7,"hurt":""}
+{"deal":9137,"t":9,"wins":4,"of":24,"came":"Glandular fever, Legionnaires' disease, Food poisoning","body":11,"hurt":""}
+{"deal":9137,"t":10,"wins":4,"of":24,"came":"Polio, Cannula infection","body":12,"hurt":""}
+{"deal":9137,"t":11,"wins":7,"of":24,"came":"Trachoma","body":12,"hurt":""}
+{"deal":9137,"t":12,"wins":4,"of":24,"came":"Polio, Polio, Cold sore","body":13,"hurt":""}
+{"deal":9137,"t":13,"wins":7,"of":24,"came":"Candida","body":9,"hurt":""}
+{"deal":9137,"t":14,"wins":7,"of":24,"came":"Hepatitis A","body":8,"hurt":"lungs2"}
+{"deal":9137,"t":15,"wins":9,"of":24,"came":"Whipworm","body":9,"hurt":"lungs2"}
+{"deal":9137,"t":16,"wins":12,"of":24,"came":"Rabies, Polio, Whipworm","body":11,"hurt":"lungs2"}
+{"deal":9137,"t":17,"wins":12,"of":24,"came":"Legionnaires' disease, Stomach ulcer (H. pylori)","body":12,"hurt":"lungs2 liver2"}
+{"deal":9137,"t":18,"wins":5,"of":24,"came":"Ringworm, Chlamydia, Mumps","body":13,"hurt":"lungs2 liver2 spleen1"}
+{"deal":9137,"t":19,"wins":12,"of":24,"came":"HIV","body":12,"hurt":"lungs2 liver2 spleen1"}
+{"deal":9137,"t":20,"wins":15,"of":24,"came":"Mumps","body":10,"hurt":"lungs2 liver2 spleen1"}
+{"deal":9137,"t":21,"wins":13,"of":24,"came":"Yellow fever, Pneumocystis pneumonia","body":10,"hurt":"lungs2 liver2 spleen1"}
+{"deal":9137,"t":22,"wins":0,"of":24,"came":"Leprosy, Catheter sepsis, Gonorrhoea","body":9,"hurt":"lungs2 liver1 spleen1"}
+{"deal":9137,"t":23,"wins":0,"of":24,"came":"Candida","body":11,"hurt":"lungs2 liver1 spleen1"}
+{"deal":9137,"t":24,"wins":0,"of":24,"came":"Stomach ulcer (H. pylori)","body":12,"hurt":"lungs2 liver1 spleen1"}
+{"deal":9137,"t":25,"wins":0,"of":24,"came":"Hepatitis E, Impetigo","body":14,"hurt":"lungs2 liver1 spleen1"}
+{"deal":9137,"end":"liver","turn":25,"same":true}
+{"deal":9128,"t":1,"wins":16,"of":24,"came":"Rubella","body":0,"hurt":""}
+{"deal":9128,"t":2,"wins":14,"of":24,"came":"Rubella","body":0,"hurt":""}
+{"deal":9128,"t":3,"wins":17,"of":24,"came":"Leprosy","body":1,"hurt":""}
+{"deal":9128,"t":4,"wins":18,"of":24,"came":"Pathogen X, Leprosy","body":3,"hurt":""}
+{"deal":9128,"t":5,"wins":7,"of":24,"came":"Rubella, Giardia, Kala-azar","body":6,"hurt":""}
+{"deal":9128,"t":6,"wins":11,"of":24,"came":"Hepatitis B","body":6,"hurt":""}
+{"deal":9128,"t":7,"wins":12,"of":24,"came":"Influenza","body":6,"hurt":""}
+{"deal":9128,"t":8,"wins":7,"of":24,"came":"Giardia, Gonorrhoea","body":5,"hurt":""}
+{"deal":9128,"t":9,"wins":12,"of":24,"came":"Strep throat","body":5,"hurt":""}
+{"deal":9128,"t":10,"wins":10,"of":24,"came":"Aspergillosis","body":5,"hurt":""}
+{"deal":9128,"t":11,"wins":7,"of":24,"came":"Diphtheria, Aspergillosis, Brucellosis","body":8,"hurt":""}
+{"deal":9128,"t":12,"wins":8,"of":24,"came":"Plague, Genital herpes","body":10,"hurt":""}
+{"deal":9128,"t":13,"wins":11,"of":24,"came":"Hepatitis C","body":9,"hurt":"lungs2"}
+{"deal":9128,"t":14,"wins":7,"of":24,"came":"Tapeworm","body":8,"hurt":"lungs2"}
+{"deal":9128,"t":15,"wins":3,"of":24,"came":"Typhoid, Ebola","body":11,"hurt":"lungs2"}
+{"deal":9128,"t":16,"wins":6,"of":24,"came":"Histoplasmosis","body":11,"hurt":"lungs2"}
+{"deal":9128,"t":17,"wins":10,"of":24,"came":"Toxoplasmosis","body":8,"hurt":"lungs2 kidneys2"}
+{"deal":9128,"t":18,"wins":7,"of":24,"came":"Genital herpes, Genital herpes","body":7,"hurt":"lungs1 kidneys2"}
+{"deal":9128,"t":19,"wins":17,"of":24,"came":"Stomach ulcer (H. pylori)","body":7,"hurt":"lungs1 kidneys2"}
+{"deal":9128,"t":20,"wins":0,"of":24,"came":"Schistosomiasis, Diphtheria","body":10,"hurt":"lungs1 kidneys2"}
+{"deal":9128,"t":21,"wins":0,"of":24,"came":"Japanese encephalitis, Brucellosis","body":10,"hurt":"lungs1 kidneys2"}
+{"deal":9128,"t":22,"wins":0,"of":24,"came":"Snake venom","body":10,"hurt":"lungs1 kidneys2"}
+{"deal":9128,"t":23,"wins":0,"of":24,"came":"Cold sore","body":10,"hurt":"lungs1 spleen2 kidneys2"}
+{"deal":9128,"t":24,"wins":0,"of":24,"came":"MRSA","body":11,"hurt":"lungs1 spleen2 kidneys2"}
+{"deal":9128,"t":25,"wins":0,"of":24,"came":"Pneumonia, HIV","body":12,"hurt":"lungs1 spleen2 kidneys2"}
+{"deal":9128,"end":"brain","turn":25,"same":true}
