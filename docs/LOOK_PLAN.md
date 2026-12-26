@@ -6110,8 +6110,16 @@ better than the reference one is easy to make, and that Hard needs one that plan
 same upright and sideways, because the short side of the phone is what limits both. So landscape is
 chosen for one layout on every device and for reading left to right, not for size on a phone.
 
-**What it costs on a phone, not yet tested:** a browser cannot be made to turn, and its bars take
-height; the keyboard hides most of the screen; every screen needs a wide version. The brief has each.
+**What it costs on a phone, measured on his S25 the same day:** the app has 697 by 330 px sideways with
+the phone's bars showing, and Chrome 697 by 274. Chrome gives the whole 780 by 360 after one tap,
+which opens full screen and turns the page; an iPhone is not tested. The keyboard leaves about 70 px in Chrome, and
+every screen needs a wide version. The brief has each.
+
+**Stage L7's measurement was taken with it, inside the Android app** ([`TODO.md`](TODO.md) row 11): a
+test copy beside his own, the measuring page run three times. 120 frames a second in each; 11, 9 and 6
+frames late of about 3,970; the worst 75 ms, once, about a second in; no task over 50 ms. 34 real touches
+were each answered in the page within 6 to 43 ms. **On it Capacitor is fast enough for today's
+screens,** which is what locked decision #1 waited for. What the overhaul adds is measured again.
 
 **Lanes in play,** from about 140 short games of the whole body by rough bots that mostly lose, so
 long games are under-counted: 1 or 2 organs with germs on most turns, 4 or fewer on nine in ten, 8 at

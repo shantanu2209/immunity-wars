@@ -82,10 +82,13 @@ with germs going from left to right. The old portrait-only rule is lifted for th
   turns in ten, and any number may be.
 - **Every other screen is landscape too,** so that nobody turns the phone back and forth: the title,
   the lesson, the cards, the library, settings, the lobby and the result, at every text size.
-- **A phone browser cannot be made to turn.** One held upright shows a screen asking the player to
-  turn the phone, saying what to do when its rotation is locked. The game is kept as it was.
-- **Browser bars take height.** The board still works in what they leave, about 300 px or less.
-- **Typing works with the keyboard open:** a name and a room code can be seen as they are typed, and
+- **Chrome on Android turns itself after one tap,** which opens full screen and locks it sideways:
+  seen on the S25, 780 by 360. **An iPhone's browser is not tested,** and may not allow it. A phone
+  held upright shows a screen with that one button, and says to turn the phone, and what to do when
+  its rotation is locked, where the button does nothing. The game is kept as it was.
+- **Bars take height.** Measured on the S25, in px: the app 697 by 330 with the phone's bars showing;
+  Chrome 697 by 274 with its own. The board still works in 274. The app should hide the bars.
+- **Typing works with the keyboard open,** which left about 70 px in Chrome on the S25: a name and a room code can be seen as they are typed, and
   the button that goes on can be reached.
 - Nothing stands under a camera hole or the edge a system gesture starts from.
 

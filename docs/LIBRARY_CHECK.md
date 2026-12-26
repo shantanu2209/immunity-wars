@@ -57,6 +57,41 @@ pages where they give a figure. Besides the two cards above nothing needed chang
 differ by a year or two, as for Alkhurma (a sample of 1994, found in 1995) and *C. pneumoniae* (1950
 on one page, 1965 as Claude knows it), the card's year stands. **This is not a review by a doctor.**
 
+## How each language was checked against the English
+
+Done on 26 December 2026, on the 19 translations of the diseases' cards: five sentences each, and
+the facts. **Claude did it, no native speaker has read them, and it was a search and not a full
+reading.** Claude also wrote the translations.
+
+1. **Every number** in every sentence was set beside the English. They agree in all 19 languages; the
+   differences found are only in how a number is written.
+2. **About 100 words** that are easy to get wrong (insects and other animals, organs, kinds of germ,
+   medicines, places, people, "not", "never", "rarely", "only", "before") were looked for in each language
+   wherever the English has them, and most of the sentences where the expected word was missing were read.
+
+So a mistake that is neither in a number nor in one of those words may remain. The words on the
+cells' cards and the rest of the app were not part of it.
+
+**217 sentences were corrected.** Each change in meaning:
+
+| It said | It says now | Where |
+|---|---|---|
+| Lice (Telugu) or fleas (Malayalam) | Ticks | The tick diseases: Lyme, Kyasanur, Crimean-Congo, Omsk, Alkhurma, SFTS, Borrelia miyamotoi, African tick-bite, Bourbon, Colorado, Heartland, Louping ill |
+| A tick, a flea, a bedbug or just an insect | A mite | Rickettsialpox: Punjabi, Telugu, Tamil, Kannada, Malayalam, Odia, Urdu. Scrub typhus and Scabies: Telugu, Malayalam, Urdu, Swahili |
+| Flies, lice, ticks or just insects | Fleas | Plague: Telugu, Odia. Cat-scratch disease: Bengali, Telugu, Odia. Rat fleas, Tungiasis, Bacillary angiomatosis: Odia |
+| The country South Africa | Southern Africa | African tick-bite fever, Donovanosis, Usutu: 18 languages, all but Hindi |
+| The west of the United States, or a wording that reads so | The west of the Americas | Tick-borne relapsing fever: all 19 |
+| Sometimes | Rarely | Campylobacter, Babesiosis, Oropouche, Borrelia miyamotoi, Bunyamwera, Usutu, Enterovirus D68: ten Indian languages and Urdu, each in some of them |
+| Bird flu "almost never" passes between people | Rarely | Chinese |
+| Children | Boys | Haemorrhagic cystitis: Punjabi, Odia, Malayalam, Arabic, Swahili, Spanish, French, Portuguese, Chinese, Japanese, Korean |
+| Bacteria, or germ | Virus | Vesicular stomatitis, Pseudocowpox, Tanapox, Vaccinia (and its medicine), Sindbis, O'nyong-nyong: Odia |
+| A germ that spreads fleas | A germ spread by fleas | Murine typhus: Gujarati, Punjabi, Urdu |
+| Blisters | A rash | Fifth disease, Epidemic typhus: Gujarati |
+| An open blister | An open sore | Cutaneous leishmaniasis: Hindi |
+| Cotton rat | Cane mouse | Venezuelan haemorrhagic fever: Punjabi, Malayalam, Spanish, French, Portuguese |
+| The wrong germ or animal's name | Madurella, a fungus; the bank vole; the white-toothed shrew | Mycetoma and Nephropathia epidemica: Chinese. Borna disease: Japanese |
+| A made-up name for the water chestnut | The name people use | Giant intestinal fluke: Telugu, Kannada |
+
 ## The five insect cards
 
 Head lice, body lice, rat fleas, pubic lice and tungiasis are insects. Their cards say to coat them
