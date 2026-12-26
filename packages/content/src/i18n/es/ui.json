@@ -877,6 +877,7 @@
   "arrivals.carriedBy": "Transmitido por {carrier}",
   "effects.wholeGame": "Toda la partida",
   "title.outbreaks": "Brotes reales",
+  "title.boardLab": "Board lab",
   "outbreaks.heading": "Brotes reales",
   "outbreaks.lead": "Cada uno ocurrió de verdad. Lo que entra en el cuerpo, y cuándo, sigue lo que pasó entonces.",
   "outbreaks.stars": "{n} estrellas por ganar",

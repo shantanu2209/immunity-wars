@@ -877,6 +877,7 @@
   "arrivals.carriedBy": "{carrier} கொண்டுவந்தது",
   "effects.wholeGame": "ஆட்டம் முழுவதும்",
   "title.outbreaks": "உண்மையான பரவல்கள்",
+  "title.boardLab": "Board lab",
   "outbreaks.heading": "உண்மையான பரவல்கள்",
   "outbreaks.lead": "ஒவ்வொன்றும் உண்மையில் நடந்தது. உடலுக்குள் என்ன வருகிறது, எப்போது, என்பது அப்போது நடந்தபடியே.",
   "outbreaks.stars": "வெல்ல {n} நட்சத்திரங்கள்",

@@ -1085,6 +1085,13 @@ function App({
             onAbout={() => nav.push({ name: 'about' })}
             onUpdate={update}
             onReport={TUTOR_BUILD ? openReportDialog : null}
+            onBoardLab={
+              TUTOR_BUILD
+                ? () => {
+                    window.location.href = '/boards.html';
+                  }
+                : null
+            }
           />
         </>
       );
@@ -1269,6 +1276,13 @@ function App({
             onAbout={() => nav.push({ name: 'about' })}
             onUpdate={update}
             onReport={TUTOR_BUILD ? openReportDialog : null}
+            onBoardLab={
+              TUTOR_BUILD
+                ? () => {
+                    window.location.href = '/boards.html';
+                  }
+                : null
+            }
           />
         </>
       );

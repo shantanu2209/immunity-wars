@@ -877,6 +877,7 @@
   "arrivals.carriedBy": "نقلته {carrier}",
   "effects.wholeGame": "طوال اللعبة",
   "title.outbreaks": "أوبئة حقيقية",
+  "title.boardLab": "Board lab",
   "outbreaks.heading": "أوبئة حقيقية",
   "outbreaks.lead": "كلّ واحد منها حدث فعلًا. ما يصل إلى الجسم، ومتى، يتبع ما حدث حينها.",
   "outbreaks.stars": "{n} نجوم للفوز بها",

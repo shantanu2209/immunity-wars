@@ -75,6 +75,7 @@ export function TitleScreen({
   onAbout,
   onUpdate = null,
   onReport = null,
+  onBoardLab = null,
 }: {
   /** Present when an autosave exists; Continue renders only then. */
   save: SaveSummary | null;
@@ -110,6 +111,8 @@ export function TitleScreen({
   onUpdate?: (() => void) | null;
   /** UAT-only issue report action; null in public, school, and Android store builds. */
   onReport?: (() => void) | null;
+  /** Step 2 board lab, on UAT only so Shantanu can test layouts on the S25; null everywhere else. */
+  onBoardLab?: (() => void) | null;
 }): ReactElement {
   const openTutor = useTutor();
   // A save that cannot be continued is said, and is not the thing the title is for.
@@ -278,6 +281,11 @@ export function TitleScreen({
           {onReport !== null ? (
             <button style={QUIET} onClick={onReport} data-title="report">
               {t('uatReport.menu')}
+            </button>
+          ) : null}
+          {onBoardLab !== null ? (
+            <button style={QUIET} onClick={onBoardLab} data-title="boards">
+              {t('title.boardLab')}
             </button>
           ) : null}
         </div>
