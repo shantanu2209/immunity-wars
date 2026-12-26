@@ -6033,3 +6033,38 @@ should also be an exclusive star if you do both"*:
   `scenario-saved-both-is-earned`, `outbreak-badges-are-kept`,
   `outbreak-panel-strikes-a-ruled-out-suspect`.
 
+
+## 89. Ruled 26 December 2026: the overhaul's direction, and who does what
+
+He had Antigravity, Google's coding tool, review the live game and plan an overhaul, and asked for
+that plan to be checked beside an independent review. Both were put to him with four questions. He
+answered:
+
+> *"1. Yes they can go in 2. Yes but after thorough testing to make sure it work correctly. I would also add back our debug functionality [...] 3. I would love to but it not feasible. There is no one other than Kartik and I to play it. I can try but nothing should hinge on it. 4. I would rather you did the reviews etc. let antigravity do the coding. It only goes in after you review and approve. The deployment is yours too."*
+
+| What was put | Ruled |
+|---|---|
+| Whether changes to looks and controls may go into the standard game once approved on UAT, new modes kept separate | **Yes.** It narrows the ruling of 17 December (§57) to new content and modes |
+| Undo, for moves only, saying why when it is not available | **Yes, after thorough testing.** §30 is overruled when it passes |
+| New people watched playing | **Not feasible, and nothing hinges on it** |
+| Who builds | **Antigravity writes the code; Claude reviews, approves and deploys** |
+
+He also asked for the old debug tool back; for testing by playing through the real controls, as a
+player would; for bots of several strengths, playing with every tool a player has; and for the ideas
+put off and turned down to be kept, which is [`LATER.md`](LATER.md). **The way each is done was put
+to him the same day and is not ruled when this was written.** The first brief is a draft:
+[`briefs/antigravity-step-1.md`](briefs/antigravity-step-1.md).
+
+**The order, all on UAT first:** (1) the play screen: the cell row, the germ tapped first, the
+forecast, Undo, small faults; (2) a first minute that is played; (3) the seven cells redrawn, their
+outlines picked by him before Blender; (4) movement, sound, touch and the win screen; (5) a portrait
+board tried; (6) the daily game, the collection, the outbreaks.
+
+**Measured for the answer.** A production build of `main` at `a83aed5` against the live app of
+15 December: the same title and difficulty screens, with none of the full body, the outbreaks or the
+tutor offered; 368 diseases in the library where the live app has 107; 15.74 MB stored on a phone
+where the live app stores 9.65.
+
+**A rough bot, tried and not kept,** that looks one action ahead with nearly every action a player
+has: Easy 17 won of 17, Normal 1 of 18, Hard 0 of 21. Too few games to be a rate. It says that a bot
+better than the reference one is easy to make, and that Hard needs one that plans.
