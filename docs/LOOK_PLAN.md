@@ -6058,7 +6058,8 @@ to him the same day, and what he ruled is below. The first brief is
 **The order, all on UAT first:** (1) the play screen: the cell row, the germ tapped first, the
 forecast, Undo, small faults; (2) a first minute that is played; (3) the seven cells redrawn, their
 outlines picked by him before Blender; (4) movement, sound, touch and the win screen; (5) a portrait
-board tried; (6) the daily game, the collection, the outbreaks.
+board tried (*superseded the same day: the main board is landscape, below*); (6) the daily game, the
+collection, the outbreaks.
 
 **Measured for the answer.** A production build of `main` at `a83aed5` against the live app of
 15 December: the same title and difficulty screens, with none of the full body, the outbreaks or the
@@ -6088,3 +6089,30 @@ better than the reference one is easy to make, and that Hard needs one that plan
   review of the game (like AG did) independently. [...] Then we can tweak the plan accordingly before
   getting AG to start implementing."* This section, the brief and `LATER.md` stay on their branch and
   out of `main` until then, so that the review is independent.
+
+### Ruled the same day: one body, landscape, and bots first
+
+> *"I think the new organs etc. should also go live as forever free, i think running with different versions of the body would be problematic."*
+
+> *"Tablets, desktop monitors, laptops and tvs will all naturally use the landscape mode. [...] And somehow germs going left to right feels more natural than top to bottom."*
+
+> *"Yes please. The two hands thing is fine I think most serious games are played that way. If the game is landscape then menus etc. will also be same orientation."*
+
+| What | Ruled |
+|---|---|
+| The body | **One, free, for everyone,** the sixteen organs. The weakened body, the newborn and the outbreaks stay separate. How it goes live is still to be ruled |
+| The board | **Landscape,** left to right, on every device, tried on his S25 before anything else is decided about an upright one. This lifts the portrait-only ruling of §10 when it is built |
+| The other screens | **Landscape too,** so that nobody keeps turning the phone |
+| Bots | **Made on the game as it stands today, and their results kept as the baseline.** Every change is then played by the same bots. The balance is looked at after that |
+
+**What was measured for it.** On a phone 360 px wide the whole body's board on UAT draws a cell in
+20 px, a germ in 28 and an organ in 29. A rough straight board draws them in 72, 54 and 54 to 74, the
+same upright and sideways, because the short side of the phone is what limits both. So landscape is
+chosen for one layout on every device and for reading left to right, not for size on a phone.
+
+**What it costs on a phone, not yet tested:** a browser cannot be made to turn, and its bars take
+height; the keyboard hides most of the screen; every screen needs a wide version. The brief has each.
+
+**Lanes in play,** from about 140 short games of the whole body by rough bots that mostly lose, so
+long games are under-counted: 1 or 2 organs with germs on most turns, 4 or fewer on nine in ten, 8 at
+most; 1 or 2 ways in, 5 at most. The rules allow all 22 at once.

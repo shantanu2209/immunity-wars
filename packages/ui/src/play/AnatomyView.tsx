@@ -118,8 +118,7 @@ export const BODY_OUTLINE = [
 ].join(' ');
 
 export function markerPos(m: PlaceMarker): Pt | null {
-  if (m.kind === 'organ')
-    return organPos[m.name] ?? fullPos[m.name] ?? allOverPos[m.name] ?? null;
+  if (m.kind === 'organ') return organPos[m.name] ?? fullPos[m.name] ?? allOverPos[m.name] ?? null;
   if (m.kind === 'entry') return entryPos[m.name] ?? null;
   return hubPos;
 }

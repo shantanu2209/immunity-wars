@@ -1632,8 +1632,8 @@ const CONTROLS: readonly Control[] = [
     file: 'packages/ui/src/play/AnatomyView.tsx',
     mutate: (t) =>
       t.replace(
-        ' ?? fullPos[m.place] ?? allOverPos[m.place] ?? null;',
-        ' ?? fullPos[m.place] ?? null;',
+        ' ?? fullPos[m.name] ?? allOverPos[m.name] ?? null;',
+        ' ?? fullPos[m.name] ?? null;',
       ),
     gate: 'pnpm --filter @immunity-wars/ui test',
     expect: 'organs the body figure has no place for',

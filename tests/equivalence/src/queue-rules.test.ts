@@ -1739,7 +1739,10 @@ describe('Q26 (docs/LOOK_PLAN.md section 59): the lymph nodes as places', () => 
         () => E.applyAction(g, { action: 'draw' }),
         `${name}: DRAWING FILARIASIS STOPPED THE GAME`,
       ).not.toThrow();
-      expect(invs(g).map((iv) => iv['disease']), name).toEqual(['Filariasis']);
+      expect(
+        invs(g).map((iv) => iv['disease']),
+        name,
+      ).toEqual(['Filariasis']);
       expect(invs(g)[0]?.inNode, name).toBe(true);
       expect(JSON.stringify(g['log']), name).not.toContain('burrowing');
     }

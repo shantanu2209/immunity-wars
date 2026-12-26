@@ -13,11 +13,11 @@ to solve and how we will know it is solved. Where it suggests a way, a better on
 
 | Step | What | |
 |---|---|---|
-| **1** | **The play screen: easier to read, fewer taps, and showing what comes next** | **This brief** |
+| **1** | **The play screen in landscape: easier to read, fewer taps, and showing what comes next** | **This brief** |
 | 2 | A first minute that is played, not read. The seven chapters stay under Learn | Next brief |
 | 3 | The seven cells redrawn so that each looks like what it does | Outlines first, for Shantanu to pick |
 | 4 | Movement, effects, sound, touch, and a win worth seeing | |
-| 5 | A portrait board, tried beside the round one | |
+| 5 | An upright board for phones, only if the trial in A shows they need one | |
 | 6 | A daily game, a collection of diseases beaten, real outbreaks | |
 
 Build only step 1 now, and build it knowing the rest is coming. If you see a better order, say so.
@@ -66,11 +66,31 @@ The rules that matter most, so that you need not hunt for them:
 
 ## Step 1: the problems to solve
 
-**A. Your cells are too small, and too far away.** In the bloodstream they are about 10 px across,
-and picking one can take a trip through the Cells view, while about a quarter of the screen under
-the board is empty.
-*Solved when* any of the seven can be picked in one tap from the board at rest, and told apart at a
-glance. *A suggestion:* a row of the seven, large, above the bottom buttons.
+**A. The board is too small, and it is about to hold more.** In the bloodstream your cells are about
+10 px across, and picking one can take a trip through the Cells view. The free game is also to have
+one body for everyone: 16 organs and 6 ways in, where today's board has 7 and 6.
+**Ruled 26 December 2026: the game is landscape,** on phones, tablets, computers and televisions,
+with germs going from left to right. The old portrait-only rule is lifted for this.
+*Solved when:*
+
+- Any of the seven cells can be picked in one tap from the board at rest, and told apart at a glance.
+- The whole body fits a phone held sideways, with its controls, at 780 by 360 and at 640 by 360.
+- **A lane keeps its place.** One with nothing on it is small and faint; one with a germ, a hurt
+  organ or a cell of yours is large and bright. Lanes are not hidden: in rough bots' games a new
+  organ came into play on a third to a half of turns, so a board that closed up would keep moving,
+  and a player must see where a cell can go. Usually 1 or 2 organs are busy, 4 or fewer on nine
+  turns in ten, and any number may be.
+- **Every other screen is landscape too,** so that nobody turns the phone back and forth: the title,
+  the lesson, the cards, the library, settings, the lobby and the result, at every text size.
+- **A phone browser cannot be made to turn.** One held upright shows a screen asking the player to
+  turn the phone, saying what to do when its rotation is locked. The game is kept as it was.
+- **Browser bars take height.** The board still works in what they leave, about 300 px or less.
+- **Typing works with the keyboard open:** a name and a room code can be seen as they are typed, and
+  the button that goes on can be reached.
+- Nothing stands under a camera hole or the edge a system gesture starts from.
+
+*It is tried first* as one playable board on the S25, in the app and in the browser. Shantanu plays
+it and decides then whether phones also need an upright board. The other screens follow that.
 
 **B. Simple things take too many taps.** Making an antibody and coating a bacterium takes 6.
 *Solved when* it takes 2 or 3, and a player can start from the germ as easily as from the cell. The
