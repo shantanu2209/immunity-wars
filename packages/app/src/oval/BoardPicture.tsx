@@ -155,6 +155,25 @@ function Health({ d, organ, warn }: { d: number; organ: OrganNow; warn: boolean 
   );
 }
 
+/** What the lesson's light finds a thing by: its own size, round, and never in a finger's way. */
+const Mark = ({
+  d,
+  ...hooks
+}: { d: number } & Readonly<Record<`data-${string}`, string>>): ReactElement => (
+  <div
+    {...hooks}
+    style={{
+      position: 'absolute',
+      left: -d / 2,
+      top: -d / 2,
+      width: d,
+      height: d,
+      borderRadius: '50%',
+      pointerEvents: 'none',
+    }}
+  />
+);
+
 export function BoardPicture(p: PictureProps): ReactElement {
   const L = p.layout;
   const busy = new Set<string>();
@@ -252,7 +271,8 @@ export function BoardPicture(p: PictureProps): ReactElement {
     const on = nearest(x, y);
     const took = on.kind === 'cell' && p.selected !== on.cell && p.canHold;
     press.current = { x, y, on, took };
-    e.currentTarget.setPointerCapture(e.pointerId);
+    // The lesson's light presses for the player, and its press is no pointer that can be held.
+    if (e.isTrusted) e.currentTarget.setPointerCapture(e.pointerId);
     if (took) p.onTap(on);
   };
   const move = (e: PointerEvent<HTMLDivElement>): void => {
@@ -460,6 +480,7 @@ export function BoardPicture(p: PictureProps): ReactElement {
                 −{hurt.get(key)}
               </span>
             ) : null}
+            {res ? <Mark d={d} data-resident={key} /> : null}
             {on || warn ? <Health d={d} organ={organ} warn={warn} /> : null}
             {on && res && spec && res.step === 0 ? (
               <div
@@ -490,6 +511,14 @@ export function BoardPicture(p: PictureProps): ReactElement {
         const r = p.glow.length > 8 ? 6.5 : 10;
         return (
           <div key={`glow${String(i)}`} style={{ ...at(q, 5), transition: 'none' }}>
+            <Mark
+              d={24}
+              data-at={
+                p.selected?.startsWith('res:')
+                  ? `resmove:${String(g.place.organ)}:${String(g.place.step)}`
+                  : `move:${g.place.zone === 'route' ? `route:${String(g.place.lane)}` : `branch:${String(g.place.organ)}`}:${String(g.place.step)}`
+              }
+            />
             <div
               className="iw-glow"
               data-glow={`${laneOf(g.place)}:${String(g.place.step ?? 0)}`}
@@ -542,6 +571,7 @@ export function BoardPicture(p: PictureProps): ReactElement {
                 : at(q, p.selected === k ? 9 : 8)
             }
           >
+            <Mark d={homeCells.includes(k) ? size.cell : size.out} data-cell={k} />
             <div key={q.map(Math.round).join()} className="iw-hop">
               <CellPiece
                 cell={k}
@@ -558,6 +588,7 @@ export function BoardPicture(p: PictureProps): ReactElement {
         const d = size.out * 0.84;
         return spec ? (
           <div key={`res${o}`} style={at(q, 7)}>
+            <Mark d={d} data-resident={o} />
             <div
               style={{
                 position: 'absolute',
@@ -595,6 +626,7 @@ export function BoardPicture(p: PictureProps): ReactElement {
             data-lit={reach ? '1' : undefined}
             style={at(q, 6)}
           >
+            <Mark d={d * 1.12} data-invader-ids={g.ids.join(' ')} />
             <div
               className={p.isNew.has(g.key) ? 'iw-new' : undefined}
               style={{
@@ -615,7 +647,11 @@ export function BoardPicture(p: PictureProps): ReactElement {
               }}
             />
             <div key={q.map(Math.round).join()} className="iw-hop">
-              <Picture piece={g.piece} d={long ? d * 1.6 : d * 1.16} style={{ filter: OUTLINE }} />
+              <Picture
+                piece={g.piece}
+                d={!long ? d * 1.16 : laneOf(g.place) === 'hub' ? d * 1.24 : d * 1.6}
+                style={{ filter: OUTLINE }}
+              />
             </div>
             {g.ids.length > 1 ? (
               <span

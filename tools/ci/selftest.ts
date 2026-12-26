@@ -1239,6 +1239,23 @@ const CONTROLS: readonly Control[] = [
     expect: 'THE WORKER STORES THE CLAY KIT',
   },
   {
+    id: 'sideways-card-keeps-off-the-light',
+    why: 'Section 91: on a screen held sideways the lesson’s card stands where it hides nothing that is lit. With the last corner taken and not the best, the guide’s test must FAIL saying the card hides the light.',
+    file: 'packages/ui/src/guide/box.ts',
+    mutate: (t) => t.replace('if (hidden < least) {', 'if (hidden <= Infinity) {'),
+    gate: 'pnpm --filter @immunity-wars/ui exec vitest run src/guide/box.test.ts',
+    expect: 'THE CARD HIDES THE LIGHT',
+  },
+  {
+    id: 'oval-two-diseases-are-two-pieces',
+    why: 'Section 91: two hidden viruses on one step were drawn as one piece named for the first of them. With the disease left out of what makes a group, the oval’s test must FAIL saying so.',
+    file: 'packages/app/src/oval/model.ts',
+    mutate: (t) =>
+      t.replace("iv.unseen === true ? '?' : iv.disease", "iv.unseen === true ? '?' : ''"),
+    gate: 'pnpm --filter @immunity-wars/app exec vitest run src/oval/boards.test.ts',
+    expect: 'TWO DISEASES WERE DRAWN AS ONE',
+  },
+  {
     id: 'oval-play-screen-only-on-uat',
     why: 'Section 91: the oval play screen is on UAT until he rules it public. With it built whatever the build is, the build test must FAIL saying it is in the public build.',
     file: 'packages/app/src/main.tsx',

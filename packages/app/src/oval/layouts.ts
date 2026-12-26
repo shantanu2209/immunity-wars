@@ -166,8 +166,8 @@ export function oval(w: number, h: number, organs: readonly string[] = HEAD_TO_F
     dish,
     // Beside your cells, two on each side.
     hub: [
-      [cx + p * 1.92, cy + p * 0.5],
-      [cx - p * 1.92, cy + p * 0.5],
+      [cx + p * 2.04, cy + p * 0.5],
+      [cx - p * 2.04, cy + p * 0.5],
       [cx + p * 2.34, cy - p * 0.16],
       [cx - p * 2.34, cy - p * 0.16],
     ],

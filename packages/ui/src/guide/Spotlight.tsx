@@ -44,6 +44,7 @@ import {
   RING,
   RING_GAP,
   SHOW_RING,
+  cornerFor,
   cutBy,
   edgeBelow,
   holeShape,
@@ -137,6 +138,15 @@ function press(el: HTMLElement): void {
     el.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
     return;
   }
+  // THE OVAL BOARD reads a finger going down and coming up, wherever on it that is.
+  const oval = el.closest<HTMLElement>('[data-board="oval"]');
+  if (oval) {
+    const r = el.getBoundingClientRect();
+    const at = { bubbles: true, clientX: r.left + r.width / 2, clientY: r.top + r.height / 2 };
+    oval.dispatchEvent(new PointerEvent('pointerdown', at));
+    oval.dispatchEvent(new PointerEvent('pointerup', at));
+    return;
+  }
   const board = el.closest<HTMLElement>('[data-clay-surface]');
   if (board && el.hasAttribute('data-at')) {
     const r = el.getBoundingClientRect();
@@ -163,6 +173,7 @@ export function Spotlight({
   last,
   chapterEnd = false,
   watch = false,
+  sideways = false,
   count,
   onNext,
   onLeave,
@@ -191,6 +202,11 @@ export function Spotlight({
    * stands alone, and a finger anywhere moves the spread on, as it always does.
    */
   watch?: boolean;
+  /**
+   * A SCREEN HELD SIDEWAYS (27 December 2026, the oval board): the card is a column's width and stands in
+   * whichever corner covers least of what is lit and what is talked about.
+   */
+  sideways?: boolean;
   /** "12 of 40", already worded. */
   count: string;
   onNext: () => void;
@@ -376,6 +392,23 @@ export function Spotlight({
       : above
         ? { bottom: H - box.top + GAP }
         : { top: box.top + box.height + GAP };
+  // SIDEWAYS: its own size is read, and the corner that hides least of the light is taken.
+  const cardRef = useRef<HTMLDivElement | null>(null);
+  const [narrowFor, setNarrowFor] = useState('');
+  const [corner, setCorner] = useState<CSSProperties>({ left: 8, bottom: 8 });
+  const holesKey = keyOf(holes);
+  useLayoutEffect(() => {
+    if (!sideways || !cardRef.current) return;
+    const c = cardRef.current.getBoundingClientRect();
+    const best = cornerFor(
+      c,
+      { w: W, h: H },
+      holes.map((x) => x.box),
+    );
+    setCorner({ left: best.left, top: best.top });
+    // Wide, it could lie over what is lit wherever it stands on the shortest screens: then it is narrow.
+    if (best.hides && narrowFor !== beatId) setNarrowFor(beatId);
+  }, [sideways, holesKey, said, also, W, H, narrowFor]);
   // A tell points and is not pressed: its ring is drawn, and nothing under it can be tapped.
   const pressable = !tell && !last;
 
@@ -481,6 +514,7 @@ export function Spotlight({
         </>
       ) : null}
       <div
+        ref={cardRef}
         data-guide-card=""
         role="note"
         style={{
@@ -490,6 +524,18 @@ export function Spotlight({
           right: 8,
           ...cardPlace,
           maxHeight: Math.max(96, room - 8),
+          ...(sideways
+            ? {
+                left: 'auto',
+                right: 'auto',
+                top: 'auto',
+                bottom: 'auto',
+                ...corner,
+                // A long one is wider, so that it is read whole on the shortest screen there is.
+                width: said.length + (also?.length ?? 0) > 150 && narrowFor !== beatId ? 420 : 300,
+                maxHeight: H - 16,
+              }
+            : {}),
           overflowY: 'auto',
           boxSizing: 'border-box',
           padding: '0.75em 0.875em',

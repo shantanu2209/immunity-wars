@@ -170,6 +170,15 @@ describe('what the panel says, against the engine', () => {
     if (!g) throw new Error('nothing in the body');
     const same = groupsOf([g, { ...g, id: 'b' }, { ...g, id: 'c', tagged: !g.tagged }]);
     expect(same.map((q) => q.ids.length)).toEqual([2, 1]);
+    // Hepatitis B and Hepatitis C look the same and stand together in the lesson: each has its own name.
+    const two = groupsOf([
+      { ...g, id: 'b', type: 'hidden', disease: 'Hepatitis B' },
+      { ...g, id: 'c', type: 'hidden', disease: 'Hepatitis C' },
+    ]);
+    expect(two.length, 'TWO DISEASES WERE DRAWN AS ONE').toBe(2);
+    expect(two[0]?.piece, 'the two no longer look alike, so this shows nothing').toBe(
+      two[1]?.piece,
+    );
     s.dispose();
   });
 });

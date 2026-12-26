@@ -18,6 +18,7 @@ import {
   seenPart,
   type Box,
   type Rect,
+  cornerFor,
 } from './box';
 
 const SCREEN = { width: 360, height: 780 };
@@ -157,5 +158,32 @@ describe('the dimming has a hole in the ring’s rounded shape for each thing li
     expect(h.rx, 'THE HOLE IS NOT THE RING’S SHAPE').toBe(15);
     expect(holeShape({ box: { left: 0, top: 0, width: 40, height: 40 }, radius: 6 }).rx).toBe(6);
     expect(holeShape({ box: { left: 0, top: 0, width: 40, height: 40 }, radius: -3 }).rx).toBe(0);
+  });
+});
+
+describe('where the card stands on a screen held sideways', () => {
+  const card = { width: 300, height: 120 };
+  const screen = { w: 780, h: 360 };
+  const over = (at: { left: number; top: number }, b: Box): boolean =>
+    at.left < b.left + b.width &&
+    at.left + card.width > b.left &&
+    at.top < b.top + b.height &&
+    at.top + card.height > b.top;
+
+  it('never covers what is lit, wherever on the screen that is', () => {
+    for (let x = 0; x <= 740; x += 20)
+      for (let y = 0; y <= 320; y += 20) {
+        const lit = { left: x, top: y, width: 40, height: 40 };
+        const at = cornerFor(card, screen, [lit]);
+        expect(over(at, lit), `THE CARD HIDES THE LIGHT at ${String(x)},${String(y)}`).toBe(false);
+        expect(at.left).toBeGreaterThanOrEqual(0);
+        expect(at.top + card.height).toBeLessThanOrEqual(screen.h);
+      }
+  });
+
+  it('keeps off what is talked about too, when there is room', () => {
+    const lit = { left: 600, top: 300, width: 150, height: 44 };
+    const shown = { left: 20, top: 250, width: 40, height: 40 };
+    expect(over(cornerFor(card, screen, [lit, shown]), shown)).toBe(false);
   });
 });

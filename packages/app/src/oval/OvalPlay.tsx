@@ -8,23 +8,30 @@
  * ITS WORDS ARE IN ENGLISH AND NOT IN THE CATALOGUE while they change from day to day: they go there, in every
  * language, before this leaves UAT.
  */
-import { FAMILIES } from '@immunity-wars/content';
+import { FAMILIES, type Lesson } from '@immunity-wars/content';
 import type { BurstFrame, SessionView, ViewState } from '@immunity-wars/session';
 import {
   CellCard,
+  GUIDE_START,
   Drawer,
   LogPanel,
   PathogenCard,
+  Spotlight,
+  afterAccepted,
+  afterTold,
   beatText,
   beatsToPlay,
   bodyOffers,
   cellDisplayName,
   cellRoleText,
+  chapterOf,
   diseaseDisplayName,
   dockRows,
   effectChips,
   engineText,
   familyDisplayName,
+  guideBeat,
+  holdsTheDraw,
   invaderNowLine,
   logLinesOf,
   offeredActions,
@@ -36,12 +43,16 @@ import {
   revealCrisis,
   routeDisplayName,
   spreadStory,
+  stepCount,
+  t as text,
   turnShort,
   typeDisplayName,
   useNavLayer,
+  useNavState,
   type BoardOffer,
   type ButtonOffer,
   type CellCardSubject,
+  type GuidePos,
   type PathogenCardSubject,
   type PlaySessionLike,
   type StoryLine,
@@ -60,6 +71,7 @@ import {
 
 import { BoardPicture, type Tap } from './BoardPicture';
 import { laneOf, oval } from './layouts';
+import { ovalStops, ovalWords } from './lesson';
 import { OVAL_CSS } from './styles';
 import {
   antibodyFor,
@@ -107,6 +119,7 @@ export function Clay({
   big = false,
   off = false,
   hook,
+  marks,
 }: {
   children: ReactNode;
   onPress: () => void;
@@ -114,6 +127,8 @@ export function Clay({
   big?: boolean;
   off?: boolean;
   hook?: string;
+  /** What the lesson's light finds it by. */
+  marks?: Readonly<Record<`data-${string}`, string>>;
 }): ReactElement {
   const look = {
     go: ['linear-gradient(#7BECD1, #5ADFC0)', '#2B9B82'],
@@ -124,6 +139,7 @@ export function Clay({
     <button
       type="button"
       data-press={hook}
+      {...marks}
       aria-disabled={off}
       onClick={onPress}
       className="iw-press"
@@ -226,6 +242,7 @@ export function OvalPlay({
   onGameEnd,
   onUpright = null,
   cardsOwnScreen = false,
+  guide = null,
 }: {
   session: PlaySessionLike;
   onMenu: () => void;
@@ -235,6 +252,13 @@ export function OvalPlay({
   onUpright?: (() => void) | null;
   /** New cards on a screen of their own, and not beside the board. */
   cardsOwnScreen?: boolean;
+  /** THE GUIDED GAME: the lesson this game is, as the play screen takes it (`play/PlayScreen.tsx`). */
+  guide?: {
+    lesson: Lesson;
+    onEnd: (how: 'finished' | 'declined' | 'left' | 'parted') => void;
+    start?: GuidePos;
+    onChapter?: (n: number) => void;
+  } | null;
 }): ReactElement {
   const [view, setView] = useState<SessionView>(() => session.getView());
   const [focus, setFocus] = useState<Focus>({ kind: 'none' });
@@ -256,6 +280,17 @@ export function OvalPlay({
   useNavLayer('cell-card', aboutCell !== null, () => setAboutCell(null));
   useNavLayer('drawer', messages, () => setMessages(false));
   const before = useRef<ViewState | null>(null);
+  const covered = useNavState().depth > 0;
+  // THE LESSON'S PLACE. A ref beside the state, because an action is answered after the render that sent it.
+  const [guidePos, setGuidePos] = useState<GuidePos>(guide?.start ?? GUIDE_START);
+  const guideNow = useRef({ guide, pos: guidePos });
+  guideNow.current = { guide, pos: guidePos };
+  const moveGuide = useCallback((pos: GuidePos): void => {
+    guideNow.current.pos = pos;
+    setGuidePos(pos);
+    const l = guideNow.current.guide;
+    if (l && pos.at === 'done') l.onChapter?.(chapterOf(l.lesson, pos));
+  }, []);
 
   useEffect(() => {
     const on = (): void => setSize({ w: window.innerWidth, h: window.innerHeight });
@@ -320,9 +355,11 @@ export function OvalPlay({
   }, [over, view, onGameEnd]);
 
   // The next turn's cards are dealt when the spread has been seen, as in the game itself. Each step once.
+  // Not under a chapter's card or the lesson's last word, nor while the menu or a card is over the game.
+  const held = (guide !== null && holdsTheDraw(guide.lesson, guidePos)) || covered;
   const dealt = useRef('');
   useEffect(() => {
-    if (beat || over || phase !== 'infection') return;
+    if (beat || over || held || phase !== 'infection') return;
     const step = `${String(view.game['turn'])}:${drawn === null ? 'draw' : 'begin'}`;
     if (dealt.current === step) return;
     dealt.current = step;
@@ -331,22 +368,29 @@ export function OvalPlay({
       setUnread(true);
       void session.sendAction({ action: 'draw' });
     } else void session.sendAction({ action: 'beginCommand' });
-  }, [session, view, beat, over, phase, drawn]);
+  }, [session, view, beat, over, held, phase, drawn]);
 
   const send = useCallback(
     async (action: Record<string, unknown>, sound: KitSound): Promise<void> => {
-      before.current = session.getView().game;
+      const was = session.getView();
+      before.current = was.game;
       setUnread(false);
       const out = await session.sendAction(action);
       if (out.ok) {
         setNote(null);
         kitAudio.answer(sound);
+        const { guide: l, pos } = guideNow.current;
+        if (l) {
+          const next = afterAccepted(l.lesson, pos, was, action);
+          if (next.kind === 'to') moveGuide(next.pos);
+          else if (next.kind === 'parted') l.onEnd('parted');
+        }
       } else {
         kitAudio.answer('refuse');
         setNote(engineText(out.error ?? ''));
       }
     },
-    [session],
+    [session, moveGuide],
   );
 
   const hold = useCallback(
@@ -486,6 +530,19 @@ export function OvalPlay({
       return `${routeDisplayName(String(iv.lane))}: ${String(left.n)} ${s} from the blood`;
     return `${String(left.n)} ${s} from the ${organDisplayName(String(iv.organ))}`;
   };
+  /** How it came, when that was through no door of the body's (as the play screen's new cards say it). */
+  const cameFrom = (iv: Germ): string => {
+    const how = iv as unknown as { mother?: string; flora?: string; carrier?: string };
+    if (iv.unseen) return '';
+    if (how.mother)
+      return text(
+        how.mother === 'placenta' ? 'arrivals.fromMotherPlacenta' : 'arrivals.fromMotherBirth',
+      );
+    if (how.flora) return text('arrivals.fromFlora', { place: organDisplayName(how.flora) });
+    if (how.carrier)
+      return text('arrivals.carriedBy', { carrier: diseaseDisplayName(how.carrier) });
+    return '';
+  };
   const ab = (g['ab'] as Record<string, number> | undefined) ?? {};
   const nameOf = (iv: Germ): string =>
     iv.unseen ? 'Unknown germ' : diseaseDisplayName(iv.disease);
@@ -612,6 +669,22 @@ export function OvalPlay({
         }
       >
         {res && focus.kind === 'organ' ? actions() : null}
+        {res && focus.kind === 'organ' && offered
+          ? offered.buttons
+              .filter((b) => b.action === 'resrecall')
+              .map((b) => (
+                <Clay
+                  key={b.id}
+                  kind="rest"
+                  hook="act:resrecall"
+                  marks={{ 'data-dock-move': b.action }}
+                  onPress={() => void send(b.params, 'move')}
+                >
+                  <span>{b.label}</span>
+                  <Ap n={1} />
+                </Clay>
+              ))
+          : null}
         {here.map((q) => (
           <Clay key={q.key} kind="rest" onPress={() => hold({ kind: 'germ', key: q.key })}>
             <span>
@@ -646,6 +719,7 @@ export function OvalPlay({
             key={row.action}
             kind="go"
             hook={`act:${row.action}`}
+            marks={{ 'data-dock-row': row.action }}
             onPress={() =>
               void send(one.params, row.action === 'net' ? 'engulf' : attackSound(row.action))
             }
@@ -666,6 +740,7 @@ export function OvalPlay({
             key={row.action}
             kind="go"
             hook={`aim:${row.action}`}
+            marks={{ 'data-dock-row': row.action }}
             onPress={() => {
               kitAudio.answer('tap');
               if (focus.kind === 'cell') setFocus({ ...focus, aim: row.action });
@@ -710,6 +785,7 @@ export function OvalPlay({
             key={q.key}
             kind="go"
             hook={`act:${action}`}
+            marks={{ 'data-dock-target': `${action}:${String(o.invaderId)}` }}
             onPress={() => void send(o.params, attackSound(action))}
           >
             <span>
@@ -758,9 +834,10 @@ export function OvalPlay({
               key={b.id}
               kind="rest"
               hook={`act:${b.action}`}
+              marks={{ 'data-dock-move': b.action }}
               onPress={() => void send(b.params, 'move')}
             >
-              <span>To the blood</span>
+              <span>{b.label}</span>
               <Ap n={1} />
             </Clay>
           ))}
@@ -789,6 +866,7 @@ export function OvalPlay({
                 type="button"
                 className="iw-press"
                 data-make={f}
+                data-family={f}
                 data-fits={fits ? '1' : '0'}
                 aria-disabled={off}
                 aria-label={`Make ${f} antibody: ${familyDisplayName(f)}. In store ${String(ab[f] ?? 0)}`}
@@ -834,6 +912,7 @@ export function OvalPlay({
                 key={row.action}
                 type="button"
                 className="iw-press"
+                data-dock-row={row.action}
                 data-press={`${one ? 'act' : row.available ? 'aim' : 'no'}:${row.action}`}
                 aria-disabled={!row.available}
                 onClick={() => {
@@ -942,13 +1021,13 @@ export function OvalPlay({
     const inForce = effectChips(view);
     return (
       <Card
-        title={danger.length > 0 ? 'If you end the turn now' : 'Your turn'}
+        title={danger.length > 0 ? 'About to be hurt' : 'Your turn'}
         sub={
           danger.length > 0
-            ? 'These reach an organ and damage it:'
+            ? undefined
             : Number(g['turn'] ?? 1) > 1
               ? 'No organ is about to be hurt.'
-              : 'Tap a cell to move it, the B-Cell to make antibodies, or a germ to see what can stop it. No organ is about to be hurt.'
+              : 'Tap a cell to move it, the B-Cell for antibodies, or a germ to see what stops it.'
         }
       >
         {danger.slice(0, 4).map((q) => (
@@ -960,7 +1039,7 @@ export function OvalPlay({
           >
             <span>
               {nameOf(q.first)}
-              <Small>to the {organDisplayName(String(q.first.organ))}</Small>
+              <Small>reaches the {organDisplayName(String(q.first.organ))}</Small>
             </span>
             <span style={{ color: '#9E3A22', fontSize: 13 }}>−1</span>
           </Clay>
@@ -978,7 +1057,18 @@ export function OvalPlay({
             {c.duration ? ` · ${c.duration}` : ''}
           </div>
         ))}
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6 }}>
+        {/* Always in sight, whatever is above them: what is in force can be longer than the panel. */}
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: '1fr 1fr',
+            gap: 6,
+            position: 'sticky',
+            bottom: -9,
+            background: '#F4E3C3',
+            paddingBottom: 4,
+          }}
+        >
           <Clay kind="rest" hook="medicine" onPress={() => hold({ kind: 'medicine' })}>
             <span style={{ fontSize: 13 }}>Medicines</span>
           </Clay>
@@ -995,7 +1085,7 @@ export function OvalPlay({
       title={arrivals.length > 0 ? 'New infections' : crisis ? crisis.name : 'A new turn'}
       sub={
         arrivals.length > 0 && crisis ? (
-          <b>
+          <b data-reveal-crisis="">
             {crisis.name}. {crisis.effects.join('. ')}
           </b>
         ) : (
@@ -1003,28 +1093,34 @@ export function OvalPlay({
         )
       }
     >
-      {arrivals.map((iv) => {
-        const { piece } = pieceFor(iv.type, germClass(iv), false);
-        return (
-          <div
-            key={iv.id}
-            data-new-card={iv.disease}
-            style={{ display: 'flex', gap: 9, alignItems: 'center' }}
-          >
-            <img
-              src={`/art/clay/board/${iv.unseen ? 'unknown' : piece}@3x.webp`}
-              alt=""
-              style={{ width: 46, height: 46, margin: -4, flexShrink: 0 }}
-            />
-            <span style={{ font: '900 15px/1.15 Nunito, sans-serif' }}>
-              {nameOf(iv)}
-              <Small>
-                {iv.unseen ? 'Your eyes are damaged' : typeDisplayName(iv.type)}. {where(iv)}
-              </Small>
-            </span>
-          </div>
-        );
-      })}
+      <div
+        data-arrivals-grid=""
+        style={{ borderRadius: 10, display: 'flex', flexDirection: 'column', gap: 6 }}
+      >
+        {arrivals.map((iv) => {
+          const { piece } = pieceFor(iv.type, germClass(iv), false);
+          return (
+            <div
+              key={iv.id}
+              data-new-card={iv.disease}
+              style={{ display: 'flex', gap: 9, alignItems: 'center' }}
+            >
+              <img
+                src={`/art/clay/board/${iv.unseen ? 'unknown' : piece}@3x.webp`}
+                alt=""
+                style={{ width: 46, height: 46, margin: -4, flexShrink: 0 }}
+              />
+              <span style={{ font: '900 15px/1.15 Nunito, sans-serif' }}>
+                {nameOf(iv)}
+                <Small>
+                  {iv.unseen ? 'Your eyes are damaged' : typeDisplayName(iv.type)}. {where(iv)}
+                  {cameFrom(iv) ? `. ${cameFrom(iv)}` : ''}
+                </Small>
+              </span>
+            </div>
+          );
+        })}
+      </div>
       {story.length > 0 ? (
         <Soft>Last turn: {story.map((l) => engineText(l.label)).join(', ')}.</Soft>
       ) : null}
@@ -1078,6 +1174,15 @@ export function OvalPlay({
       </Middle>
     );
 
+  // THE LESSON'S BEAT: what to say and what to light, by the same rules as on the board before.
+  const lesson = guide
+    ? guideBeat(
+        guide.lesson,
+        guidePos,
+        beat ? 'spread' : reading ? 'arrivals' : phase === 'command' ? 'command' : 'waiting',
+        view,
+      )
+    : null;
   const f = beat?.list[beat.i];
   const dice = Array.isArray(f?.dice) ? (f.dice as unknown[]).length : 0;
   const ap = Number(g['ap'] ?? 0);
@@ -1195,7 +1300,8 @@ export function OvalPlay({
           <div
             aria-label={`${String(ap)} Action Points left`}
             data-ap={ap}
-            style={{ flex: 1, display: 'flex', justifyContent: 'center', gap: 4 }}
+            data-bar-ap=""
+            style={{ flex: 1, display: 'flex', justifyContent: 'center', gap: 4, borderRadius: 9 }}
           >
             {Array.from({ length: apMax }, (_, i) => (
               <span
@@ -1244,11 +1350,13 @@ export function OvalPlay({
           </div>
         ) : null}
         {(command && focus.kind === 'cell') ||
-        (short && (reading || focus.kind === 'germ')) ? null : (
+        (short && (reading || focus.kind === 'germ')) ||
+        (reading && (arrivals.length > 1 || crisis !== null)) ? null : (
           <button
             type="button"
             className="iw-press"
             data-press="antibodies"
+            data-tab="antibodies"
             aria-label={`Antibodies. ${CLASSES.map((c) => `${c} ${String(ab[c] ?? 0)}`).join(', ')}`}
             onClick={() => {
               if (beat) return;
@@ -1317,14 +1425,23 @@ export function OvalPlay({
                 <Centre>Skip ahead</Centre>
               </Clay>
             ) : reading ? (
-              <Clay kind="main" big hook="command" onPress={() => hold({ kind: 'none' })}>
-                <Centre>Start turn</Centre>
+              <Clay
+                kind="main"
+                big
+                hook="command"
+                marks={{ 'data-dock-next': 'beginCommand' }}
+                onPress={() => hold({ kind: 'none' })}
+              >
+                <Centre>
+                  <span style={{ fontSize: 15 }}>{text('play.beginCommand')}</span>
+                </Centre>
               </Clay>
             ) : (
               <Clay
                 kind="main"
                 big
                 hook="end"
+                marks={{ 'data-dock-next': 'endTurn' }}
                 onPress={() => {
                   hold({ kind: 'none' });
                   setStory([]);
@@ -1351,6 +1468,47 @@ export function OvalPlay({
         <Drawer kind="log" onClose={() => setMessages(false)}>
           <LogPanel lines={logLinesOf(g)} titled={false} />
         </Drawer>
+      ) : null}
+      {guide !== null && lesson !== null ? (
+        <Spotlight
+          sideways
+          beatId={lesson.id}
+          text={ovalWords(lesson.sayKey)}
+          also={lesson.alsoKey !== null ? ovalWords(lesson.alsoKey) : null}
+          stops={ovalStops(lesson.id, lesson.stops, lesson.shows)}
+          thens={
+            lesson.id === 't6.memory' || lesson.id === 't5.antivenom'
+              ? [
+                  text('guide.then.tap', {
+                    action: text(
+                      lesson.id === 't6.memory' ? 'action.memoryKill' : 'action.antivenom',
+                    ),
+                  }),
+                ]
+              : lesson.then.map((x) =>
+                  x === null
+                    ? ''
+                    : text(x.key, {
+                        ...x.params,
+                        ...(x.params?.['action'] ? { action: text(x.params['action']) } : {}),
+                      }),
+                )
+          }
+          shows={lesson.shows}
+          tell={lesson.tell}
+          last={lesson.last}
+          chapterEnd={lesson.chapterEnd}
+          watch={beat !== null}
+          count={(() => {
+            const c = stepCount(guide.lesson, lesson.id);
+            return c ? text('guide.count', c) : '';
+          })()}
+          onNext={() => {
+            if (lesson.last) guide.onEnd('finished');
+            else moveGuide(afterTold(guide.lesson, guidePos));
+          }}
+          onLeave={() => guide.onEnd(lesson.last ? 'declined' : 'left')}
+        />
       ) : null}
       {about ? <PathogenCard subject={about} /> : null}
       {aboutCell ? <CellCard subject={aboutCell} /> : null}

@@ -1297,14 +1297,10 @@ function App({
     }
 
     // Settings or Help over the paused game: the game stays mounted underneath, hidden.
-    // THE OVAL BOARD (docs/LOOK_PLAN.md section 91), on UAT, for a game played alone. The lesson, an outbreak
-    // and a game played together are still on the board as it was.
+    // THE OVAL BOARD (docs/LOOK_PLAN.md section 91), on UAT, for a game played alone. An outbreak and a
+    // game played together are still on the board as it was.
     const ovalGame =
-      OvalPlay !== null &&
-      !oldBoard &&
-      roomRef.current === null &&
-      !guided &&
-      scenarioRef.current === null;
+      OvalPlay !== null && !oldBoard && roomRef.current === null && scenarioRef.current === null;
     const overPlay =
       screen.name === 'settings' || screen.name === 'help' || screen.name === 'library';
     return (
@@ -1325,6 +1321,11 @@ function App({
                 onMenu={() => setPaused(true)}
                 onGameEnd={onGameEnd}
                 onUpright={() => setOldBoard(true)}
+                guide={
+                  guided && !paused
+                    ? { lesson: LESSON, onEnd: endGuide, start: guideStart, onChapter }
+                    : null
+                }
               />
             </Suspense>
           ) : (

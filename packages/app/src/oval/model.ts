@@ -62,7 +62,8 @@ export const organsOf = (g: ViewState): Record<string, OrganNow> =>
 
 export const germClass = (iv: Germ): string => classOf(iv.disease, iv.novel === true);
 
-/** Germs that are alike in all a board can show, standing on one place, are one piece with a count. */
+/** Germs of one disease, alike in all a board can show, on one place are one piece with a count. Two diseases
+ * are two pieces, side by side, however alike they look: a piece has one name on its card. */
 export interface GermGroup {
   readonly key: string;
   readonly place: Placed;
@@ -75,7 +76,7 @@ export function groupsOf(germs: readonly Germ[]): GermGroup[] {
   const out = new Map<string, { place: Placed; piece: string; ids: string[]; first: Germ }>();
   for (const iv of germs) {
     const { piece } = pieceFor(iv.type, germClass(iv), iv.tagged === true);
-    const k = `${laneOf(iv)}:${String(iv.step ?? 0)}:${piece}:${iv.unseen === true ? '?' : ''}`;
+    const k = `${laneOf(iv)}:${String(iv.step ?? 0)}:${piece}:${iv.unseen === true ? '?' : iv.disease}`;
     const had = out.get(k);
     if (had) had.ids.push(iv.id);
     else out.set(k, { place: iv, piece, ids: [iv.id], first: iv });

@@ -90,6 +90,34 @@ export function cutBy(own: Rect, clip: Rect): boolean {
  */
 export const RING_GAP = 1;
 /** The ring's own thickness: it is drawn outside the box `ringBox` gives. */
+/**
+ * WHERE THE CARD STANDS ON A SCREEN HELD SIDEWAYS: the corner, or the middle of the top or the foot, that
+ * covers least of what is lit (the first of `lit`) and then of what is shown.
+ */
+export function cornerFor(
+  card: { readonly width: number; readonly height: number },
+  screen: { readonly w: number; readonly h: number },
+  lit: readonly Box[],
+): { left: number; top: number; hides: boolean } {
+  const xs = [8, (screen.w - card.width) / 2, screen.w - card.width - 8];
+  const ys = [screen.h - card.height - 8, 8];
+  let best = { left: 8, top: 8, hides: true };
+  let least = Infinity;
+  for (const top of ys)
+    for (const left of xs) {
+      const hidden = lit.reduce((sum, b, i) => {
+        const w = Math.min(left + card.width, b.left + b.width) - Math.max(left, b.left);
+        const h = Math.min(top + card.height, b.top + b.height) - Math.max(top, b.top);
+        return sum + (w > 0 && h > 0 ? w * h * (i === 0 ? 1000 : 1) : 0);
+      }, 0);
+      if (hidden < least) {
+        least = hidden;
+        best = { left, top, hides: hidden >= 1000 };
+      }
+    }
+  return best;
+}
+
 export const RING = 3;
 
 /**
