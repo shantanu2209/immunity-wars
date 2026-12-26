@@ -447,9 +447,11 @@ export function BoardPicture(p: PictureProps): ReactElement {
           </div>
         ) : null;
       })}
-      {groupAt.map(([g, q], i) => {
-        // The second stack on a step carries its count on its other side, clear of the first.
-        const under = groupAt.slice(0, i).some(([o]) => placeKey(o.place) === placeKey(g.place));
+      {groupAt.map(([g, q]) => {
+        // A count stands on the side away from the step, so two stacks on one step both show theirs.
+        const mid = whereIs(L, g.place) ?? q;
+        const off = Math.hypot(q[0] - mid[0], q[1] - mid[1]);
+        const side: Pt = off > 1 ? [(q[0] - mid[0]) / off, (q[1] - mid[1]) / off] : [0.7, -0.7];
         const long = /^(bacteria|worm|parasite|toxin)/.test(g.piece);
         const n = many.get(placeKey(g.place)) ?? 1;
         const d = n > 1 && laneOf(g.place) !== 'hub' ? size.germ * 0.84 : size.germ;
@@ -482,8 +484,8 @@ export function BoardPicture(p: PictureProps): ReactElement {
               <span
                 style={{
                   position: 'absolute',
-                  left: under ? -d * 0.95 : d * 0.2,
-                  top: under ? d * 0.05 : -d * 0.66,
+                  left: side[0] * d * 0.55 - 9,
+                  top: side[1] * d * 0.55 - 9,
                   minWidth: 18,
                   height: 18,
                   padding: '0 3px',
