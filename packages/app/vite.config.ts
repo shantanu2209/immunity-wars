@@ -57,10 +57,12 @@ const CLAY_NOT_YET = [
   'assets/kitPage-*',
   'measure.html',
   'assets/measurePage-*',
+  'boards.html',
+  'assets/boardsPage-*',
 ];
 
 /** The pages that are a developer's: served, never stored, and never answered by the worker. */
-const DEVELOPER_PAGES = [/^\/kit\.html/, /^\/measure\.html/];
+const DEVELOPER_PAGES = [/^\/kit\.html/, /^\/measure\.html/, /^\/boards\.html/];
 
 /**
  * THE STAND'S LINK IS THE SERVER'S TO ANSWER (3 December 2026). A printed QR code points at
@@ -132,6 +134,8 @@ export default defineConfig(({ mode }) => ({
                 // The measuring page (stage L4): the play screen with a frame meter, for the S25.
                 // Named as the kit page is, and for the same reason.
                 measurePage: resolve(HERE, 'measure.html'),
+                // Step 2 interactive landscape board prototype lab. Kept out of sw.js and store builds.
+                boardsPage: resolve(HERE, 'boards.html'),
               },
     },
   },

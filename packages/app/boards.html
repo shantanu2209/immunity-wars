@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0E2A30" />
+    <title>Immunity Wars — Step 2 Board Lab</title>
+    <link rel="icon" href="data:," />
+    <!--
+      STEP 2 BOARD PROTOTYPE LAB (developer page, never precached by the public service worker
+      and excluded from Android/store builds). Driven by the real LocalSession engine so all three
+      landscape layouts, drag-and-drop, and S25 size presets are judged on real game states.
+    -->
+    <style>
+      @font-face {
+        font-family: 'Nunito';
+        font-style: normal;
+        font-weight: 200 1000;
+        font-display: swap;
+        src: url('/fonts/nunito-latin-var.woff2') format('woff2');
+      }
+      html,
+      body {
+        margin: 0;
+        background: #0e2a30;
+        color: #f4e8d2;
+        font-family: Nunito, system-ui, sans-serif;
+        overscroll-behavior: none;
+        -webkit-tap-highlight-color: transparent;
+      }
+      * {
+        box-sizing: border-box;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/boards.tsx"></script>
+  </body>
+</html>
