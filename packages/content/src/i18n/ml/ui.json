@@ -943,5 +943,17 @@
   "scenario.nipahKerala2018.event5": "21 മേയ്. രോഗികളെ പരിചരിച്ച ഒരു നഴ്സ് ഈ പനി ബാധിച്ച് മരിച്ചു.",
   "scenario.nipahKerala2018.event6": "23 മേയ്. വടക്കൻ ജില്ലകൾ ഒഴിവാക്കാൻ കേരളം യാത്രക്കാർക്ക് മുന്നറിയിപ്പ് നൽകുന്നു, രോഗികളെ കണ്ട ഓരോരുത്തരെയും തിരയാൻ ആരോഗ്യപ്രവർത്തകർ ഇറങ്ങുന്നു.",
   "scenario.nipahKerala2018.event7": "രോഗികളെ കണ്ട 2,600-ലധികം പേരെ നിരീക്ഷിക്കുന്നു, ഓരോരുത്തരെയും 21 ദിവസം.",
-  "scenario.nipahKerala2018.event8": "ജൂൺ 1 പുതിയ രോഗിയില്ലാതെ കടന്നുപോകുന്നു."
+  "scenario.nipahKerala2018.event8": "ജൂൺ 1 പുതിയ രോഗിയില്ലാതെ കടന്നുപോകുന്നു.",
+  "uatReport.menu": "Report issue",
+  "uatReport.openMenu": "Open report file",
+  "uatReport.title": "Report an issue",
+  "uatReport.noteLabel": "What happened or what did you expect?",
+  "uatReport.notePlaceholder": "Describe the bug here",
+  "uatReport.download": "Download report",
+  "uatReport.cancel": "Cancel",
+  "uatReport.summary": "Build {build} · Turn {turn} · {phase} · {screen} · {n} actions",
+  "uatReport.badFile": "That file is not a valid report.",
+  "uatReport.bannerTitle": "Viewing report · Turn {turn} · {phase}",
+  "uatReport.bannerActions": "Actions ({n})",
+  "uatReport.dismiss": "Close"
 }

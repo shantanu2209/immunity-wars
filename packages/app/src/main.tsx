@@ -16,6 +16,7 @@ import { LESSON, MODES, ORGANS, SCENARIOS, type ScenarioDef } from '@immunity-wa
 import {
   LocalSession,
   IndexedDbStorage,
+  MemoryStorage,
   RelayError,
   RelayRoom,
   SaveTooNew,
@@ -78,7 +79,7 @@ import {
   type SaveSummary,
   setLocale,
 } from '@immunity-wars/ui';
-import { KitButton, kitAudio } from '@immunity-wars/ui/kit';
+import { COLOUR, KitButton, kitAudio } from '@immunity-wars/ui/kit';
 import { encodeUsage, type UsageKey } from '@immunity-wars/protocol';
 import { useEffect, useMemo, useRef, useState, type ReactElement } from 'react';
 import { createRoot } from 'react-dom/client';
@@ -119,6 +120,14 @@ import { ClassProjector } from './classProjector';
 import { CLASS_BUILD, CLASS_TEACHER, CLASS_URL, Classroom, type JoinOutcome } from './classroom';
 import { TUTOR_BUILD, fetchTutor } from './tutor';
 import { offeredModes, offeredScenarios, storyOf } from './uatModes';
+import {
+  ReportActionLog,
+  buildUatReport,
+  downloadUatReport,
+  parseUatReport,
+  type UatReport,
+} from './uatReport';
+import { UatReportBanner, UatReportModal } from './UatReportModal';
 
 const TUTOR = TUTOR_BUILD ? fetchTutor() : null;
 const OFFERED_MODES = offeredModes(TUTOR_BUILD);
@@ -451,11 +460,61 @@ function App({
     session.subscribe((e) => {
       if (e.kind === 'notice' && e.notice === 'save-failed') setSaveFailed(true);
     });
+    if (TUTOR_BUILD && reportLogRef.current !== null) {
+      reportLogRef.current.attach(session);
+    }
     return session;
+  };
+
+  /** UAT-only issue report state (`TUTOR_BUILD` only; never active in public or store builds). */
+  const reportLogRef = useRef<ReportActionLog | null>(TUTOR_BUILD ? new ReportActionLog() : null);
+  const reportFileRef = useRef<HTMLInputElement | null>(null);
+  const [reportOpen, setReportOpen] = useState(false);
+  const [reportError, setReportError] = useState<string | null>(null);
+  const [activeReport, setActiveReport] = useState<UatReport | null>(null);
+
+  const openReportDialog = (): void => {
+    if (!TUTOR_BUILD) return;
+    setReportError(null);
+    setPaused(false);
+    setReportOpen(true);
+  };
+
+  const triggerOpenReportFile = (): void => {
+    if (!TUTOR_BUILD) return;
+    setReportError(null);
+    reportFileRef.current?.click();
+  };
+
+  const handleReportFile = (file: File | undefined): void => {
+    if (!TUTOR_BUILD || !file) return;
+    void file.text().then((raw) => {
+      const parsed = parseUatReport(raw);
+      if (!parsed.ok) {
+        setReportError(t('uatReport.badFile'));
+        return;
+      }
+      const resumed = LocalSession.resume(parsed.report.state, {
+        storage: new MemoryStorage(),
+        saveId: 'report-view',
+      });
+      scenarioRef.current = null;
+      reportLogRef.current?.clear();
+      difficultyRef.current = parsed.report.difficulty;
+      setGameId((n) => n + 1);
+      sessionRef.current = watchForSaveFailure(resumed);
+      setActiveReport(parsed.report);
+      setReportError(null);
+      setGuided(false);
+      setPaused(false);
+      nav.reset({ name: 'play' });
+    });
   };
 
   const startNew = (difficulty: string): void => {
     scenarioRef.current = null;
+    setActiveReport(null);
+    reportLogRef.current?.clear();
     difficultyRef.current = difficulty;
     setGameId((n) => n + 1);
     // A mode beyond the standard game is played from the packs it names (queue Q20): on UAT
@@ -483,6 +542,8 @@ function App({
     if (def === undefined) return;
     const session = startScenario(def, { storage, saveId: SAVE_ID });
     scenarioRef.current = { def, hurt: watchHurt(session) };
+    setActiveReport(null);
+    reportLogRef.current?.clear();
     difficultyRef.current = def.difficulty;
     setGameId((n) => n + 1);
     sessionRef.current = watchForSaveFailure(session);
@@ -1211,6 +1272,22 @@ function App({
         {screen.name === 'help' ? helpScreen(screen.section) : null}
         {screen.name === 'library' ? libraryScreen(screen.view) : null}
         <div hidden={overPlay}>
+          {TUTOR_BUILD && activeReport !== null ? (
+            <UatReportBanner report={activeReport} onDismiss={() => setActiveReport(null)} />
+          ) : null}
+          {TUTOR_BUILD && reportError !== null ? (
+            <div
+              role="alert"
+              style={{
+                padding: '6px 12px',
+                fontSize: '0.8125rem',
+                color: COLOUR.onDark,
+                background: COLOUR.coralInk,
+              }}
+            >
+              {reportError}
+            </div>
+          ) : null}
           <PlayScreen
             key={gameId}
             session={session}
@@ -1259,6 +1336,10 @@ function App({
               onResume={() => setPaused(false)}
               onQuit={quitToTitle}
               onLeave={roomRef.current !== null ? leaveGame : null}
+              onReport={
+                TUTOR_BUILD && sessionRef.current instanceof LocalSession ? openReportDialog : null
+              }
+              onOpenReport={TUTOR_BUILD ? triggerOpenReportFile : null}
               // The menu stays open under what it opens, so closing that returns to the menu
               // (ruling 9). It used to close itself first, which is why Back landed on the game.
               onSettings={() => nav.push({ name: 'settings' })}
@@ -1296,7 +1377,45 @@ function App({
     >
       {/* THE AI TUTOR, in the UAT build alone (docs/LOOK_PLAN.md §49): elsewhere no provider is
           given a transport, and nothing of it is drawn. */}
-      <TutorProvider transport={TUTOR}>{renderScreen()}</TutorProvider>
+      <TutorProvider transport={TUTOR}>
+        {renderScreen()}
+        {TUTOR_BUILD ? (
+          <input
+            ref={reportFileRef}
+            type="file"
+            accept=".json,application/json"
+            hidden
+            onChange={(e) => {
+              handleReportFile(e.target.files?.[0]);
+              e.target.value = '';
+            }}
+          />
+        ) : null}
+        {TUTOR_BUILD && reportOpen && sessionRef.current instanceof LocalSession ? (
+          <UatReportModal
+            build={APP_VERSION ?? import.meta.env.MODE}
+            screen={screen.name}
+            turn={Number(sessionRef.current.getView().game['turn'] ?? 0)}
+            phase={String(sessionRef.current.getView().game['phase'] ?? 'unknown')}
+            actionCount={reportLogRef.current?.list().length ?? 0}
+            onDownload={(note) => {
+              const s = sessionRef.current;
+              if (!(s instanceof LocalSession)) return;
+              const report = buildUatReport({
+                session: s,
+                view: s.getView().game,
+                build: APP_VERSION ?? import.meta.env.MODE,
+                screen: screen.name,
+                note,
+                actions: reportLogRef.current?.list() ?? [],
+              });
+              downloadUatReport(report);
+              setReportOpen(false);
+            }}
+            onCancel={() => setReportOpen(false)}
+          />
+        ) : null}
+      </TutorProvider>
     </NavHost>
   );
 }

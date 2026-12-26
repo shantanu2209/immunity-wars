@@ -943,5 +943,17 @@
   "scenario.nipahKerala2018.event5": "21 मई। बीमारों की देखभाल करने वाली एक नर्स की इस बुखार से मौत हो गई है।",
   "scenario.nipahKerala2018.event6": "23 मई। केरल यात्रियों को उत्तरी ज़िलों से दूर रहने की चेतावनी देता है, और स्वास्थ्यकर्मी बीमारों से मिले हर व्यक्ति को ढूँढने निकलते हैं।",
   "scenario.nipahKerala2018.event7": "बीमारों से मिले 2,600 से ज़्यादा लोगों पर नज़र रखी जा रही है, हर एक पर 21 दिन।",
-  "scenario.nipahKerala2018.event8": "1 जून बीत जाता है, कोई नया मामला नहीं।"
+  "scenario.nipahKerala2018.event8": "1 जून बीत जाता है, कोई नया मामला नहीं।",
+  "uatReport.menu": "समस्या दर्ज करें",
+  "uatReport.openMenu": "रिपोर्ट फ़ाइल खोलें",
+  "uatReport.title": "समस्या की रिपोर्ट करें",
+  "uatReport.noteLabel": "क्या हुआ या आपको क्या उम्मीद थी?",
+  "uatReport.notePlaceholder": "यहाँ समस्या लिखें",
+  "uatReport.download": "रिपोर्ट डाउनलोड करें",
+  "uatReport.cancel": "रद्द करें",
+  "uatReport.summary": "बिल्ड {build} · मोड़ {turn} · {phase} · {screen} · {n} कदम",
+  "uatReport.badFile": "यह फ़ाइल मान्य रिपोर्ट नहीं है।",
+  "uatReport.bannerTitle": "रिपोर्ट देख रहे हैं · मोड़ {turn} · {phase}",
+  "uatReport.bannerActions": "कदम ({n})",
+  "uatReport.dismiss": "बंद करें"
 }

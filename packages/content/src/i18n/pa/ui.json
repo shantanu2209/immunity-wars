@@ -943,5 +943,17 @@
   "scenario.nipahKerala2018.event5": "21 ਮਈ। ਬੀਮਾਰਾਂ ਦੀ ਦੇਖਭਾਲ ਕਰਨ ਵਾਲੀ ਇੱਕ ਨਰਸ ਦੀ ਇਸ ਬੁਖ਼ਾਰ ਨਾਲ ਮੌਤ ਹੋ ਗਈ ਹੈ।",
   "scenario.nipahKerala2018.event6": "23 ਮਈ। ਕੇਰਲ ਯਾਤਰੀਆਂ ਨੂੰ ਉੱਤਰੀ ਜ਼ਿਲ੍ਹਿਆਂ ਤੋਂ ਦੂਰ ਰਹਿਣ ਦੀ ਚੇਤਾਵਨੀ ਦਿੰਦਾ ਹੈ, ਅਤੇ ਸਿਹਤ ਕਰਮਚਾਰੀ ਬੀਮਾਰਾਂ ਨੂੰ ਮਿਲੇ ਹਰ ਵਿਅਕਤੀ ਨੂੰ ਲੱਭਣ ਨਿਕਲਦੇ ਹਨ।",
   "scenario.nipahKerala2018.event7": "ਬੀਮਾਰਾਂ ਨੂੰ ਮਿਲੇ 2,600 ਤੋਂ ਵੱਧ ਲੋਕਾਂ ਉੱਤੇ ਨਜ਼ਰ ਰੱਖੀ ਜਾ ਰਹੀ ਹੈ, ਹਰ ਇੱਕ ਉੱਤੇ 21 ਦਿਨ।",
-  "scenario.nipahKerala2018.event8": "1 ਜੂਨ ਕਿਸੇ ਨਵੇਂ ਮਾਮਲੇ ਤੋਂ ਬਿਨਾਂ ਲੰਘ ਜਾਂਦੀ ਹੈ।"
+  "scenario.nipahKerala2018.event8": "1 ਜੂਨ ਕਿਸੇ ਨਵੇਂ ਮਾਮਲੇ ਤੋਂ ਬਿਨਾਂ ਲੰਘ ਜਾਂਦੀ ਹੈ।",
+  "uatReport.menu": "Report issue",
+  "uatReport.openMenu": "Open report file",
+  "uatReport.title": "Report an issue",
+  "uatReport.noteLabel": "What happened or what did you expect?",
+  "uatReport.notePlaceholder": "Describe the bug here",
+  "uatReport.download": "Download report",
+  "uatReport.cancel": "Cancel",
+  "uatReport.summary": "Build {build} · Turn {turn} · {phase} · {screen} · {n} actions",
+  "uatReport.badFile": "That file is not a valid report.",
+  "uatReport.bannerTitle": "Viewing report · Turn {turn} · {phase}",
+  "uatReport.bannerActions": "Actions ({n})",
+  "uatReport.dismiss": "Close"
 }

@@ -943,5 +943,17 @@
   "scenario.nipahKerala2018.event5": "5月21日。患者を看ていた看護師が、この熱で亡くなりました。",
   "scenario.nipahKerala2018.event6": "5月23日。ケーララ州は旅行者に北部の地区を避けるよう呼びかけ、保健の担当者たちは患者と会った人を一人残らず探しに出ます。",
   "scenario.nipahKerala2018.event7": "患者と会った2,600人を超える人々が、それぞれ21日間見守られています。",
-  "scenario.nipahKerala2018.event8": "6月1日は、新しい患者が出ないまま過ぎていきます。"
+  "scenario.nipahKerala2018.event8": "6月1日は、新しい患者が出ないまま過ぎていきます。",
+  "uatReport.menu": "Report issue",
+  "uatReport.openMenu": "Open report file",
+  "uatReport.title": "Report an issue",
+  "uatReport.noteLabel": "What happened or what did you expect?",
+  "uatReport.notePlaceholder": "Describe the bug here",
+  "uatReport.download": "Download report",
+  "uatReport.cancel": "Cancel",
+  "uatReport.summary": "Build {build} · Turn {turn} · {phase} · {screen} · {n} actions",
+  "uatReport.badFile": "That file is not a valid report.",
+  "uatReport.bannerTitle": "Viewing report · Turn {turn} · {phase}",
+  "uatReport.bannerActions": "Actions ({n})",
+  "uatReport.dismiss": "Close"
 }
