@@ -7,7 +7,13 @@ import { branchLen, famOf } from '../../packages/engine/src/primitives.ts';
 
 export type G = any;
 export interface Act { action: string; [k: string]: unknown }
-export interface Level { beam: number; keep: number; samples: number; deep: number; look: number; slip: number; idle?: number; w: Record<string, number> }
+export interface Level { beam: number; keep: number; samples: number; deep: number; look: number; slip: number; idle?: number; peek?: number; peekDice?: number; w: Record<string, number> }
+
+/** What a forecast would show: the real cards and rolls of the coming turns, by the deal's own seeds.
+ * Only a level with `peek` or `peekDice` reads it; an ordinary bot never does. */
+let deal = 0;
+export const setDeal = (n: number): void => { deal = n; };
+const realSeed = (turn: number, k: number): void => reseed(deal * 1_000_003 + turn * 101 + k);
 
 let seed = 1;
 export const reseed = (n: number): void => { seed = (n >>> 0) || 1; };
@@ -101,8 +107,20 @@ export function plans(g0: G, L: Level): Node[] {
 }
 export const shuffled = (a: any[]): any[] => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
 function quick(g: G, L: Level): void { for (let k = 0; k < 14; k++) { let best: G = null, bv = score(g, L.w) + 0.01; for (const a of options(g)) { if (a.action === 'recall' || a.action === 'vaccinate') continue; const x = copy(g); if (!applyAction(x, a as never).ok) continue; const v = score(x, L.w); if (v > bv) { bv = v; best = x; } } if (!best) return; g = Object.assign(g, best); if (g.won) return; } }
-function future(g: G, L: Level, sd: number, look: number): number { reseed(sd); const c = copy(g, true); c.deck = shuffled(c.deck); applyAction(c, { action: 'endCommand' } as never);
-  for (let t = 0; t < look && !c.won && !c.lost; t++) { applyAction(c, { action: 'draw' } as never); applyAction(c, { action: 'beginCommand' } as never); quick(c, L); if (!c.won) applyAction(c, { action: 'endCommand' } as never); }
+/** What nobody at the table knows is taken out of the copy: the deck's order, the turn Pathogen X comes,
+ * and any crisis later than the one the game has warned of. */
+function forget(c: G): void {
+  const range = Math.max(1, Math.floor(c.maxTurn * 0.5));
+  if (c.novelTurn > c.turn && !c.novelSeen) { const from = Math.max(2, c.turn + 1), to = 1 + range; c.novelTurn = from + Math.floor(rnd() * Math.max(1, to - from + 1)); }
+  c.events = Object.fromEntries(Object.entries(c.events ?? {}).filter(([t]) => Number(t) <= c.turn + 1)); }
+function future(g: G, L: Level, sd: number, look: number): number { const peek = L.peek ?? 0, pd = L.peekDice ?? 0; reseed(sd); const c = copy(g, true); const t0 = c.turn;
+  if (!peek) { c.deck = shuffled(c.deck); forget(c); } const mix = (k: number) => sd + 31 * c.turn + k;
+  const end = () => { const now = c.turn; if (now - t0 < pd) { const keep = seed; realSeed(now, 3); applyAction(c, { action: 'endCommand' } as never); if (seed !== keep) reseed(mix(3)); } else applyAction(c, { action: 'endCommand' } as never); };
+  const draw = (t: number) => { if (t < peek) { realSeed(c.turn, 1); applyAction(c, { action: 'draw' } as never); reseed(mix(1)); if (t + 1 >= peek) { c.deck = shuffled(c.deck); forget(c); } } else applyAction(c, { action: 'draw' } as never); };
+  end();
+  for (let t = 0; t < look && !c.won && !c.lost; t++) { draw(t); applyAction(c, { action: 'beginCommand' } as never); quick(c, L); if (!c.won) end(); }
+  // A forecast is seen before the turn ends: what it shows coming is on the board the plan is judged by.
+  if (peek > look && !c.won && !c.lost) draw(look);
   return score(c, L.w); }
 
 /** The actions to take now, up to the first that rolls a die. Empty: end the turn. */
