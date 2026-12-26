@@ -144,9 +144,7 @@ describe('the kit’s audio', () => {
     audio.buzzMuted = true;
     audio.answer('engulf');
     expect(made).toBe(SOUNDS.engulf.length);
-    expect(asked.length === 0 ? [] : ['KIT SOUND: a muted vibration asked for a buzz']).toEqual(
-      [],
-    );
+    expect(asked.length === 0 ? [] : ['KIT SOUND: a muted vibration asked for a buzz']).toEqual([]);
   });
 
   it('not muted, the same call does both: the check above is not passing on silence', () => {
