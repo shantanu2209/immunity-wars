@@ -1,3 +1,4 @@
+import { LocalSession, MemoryStorage } from '@immunity-wars/session';
 import { describe, expect, it } from 'vitest';
 
 import { t } from '../i18n';
@@ -17,48 +18,36 @@ describe('PR #289 turn cues and entry labels', () => {
     expect(apShownFor({ planOpen: false, arrivalsOpen: false, apNext: 5, apCurrent: 0 })).toBe(0);
   });
 
-  it('promises End turn (Win!) only when the engine will declare a win', () => {
+  it('promises End turn (Win!) from a real LocalSession ViewState only when the engine will win', async () => {
+    const base = LocalSession.createGame(
+      { difficulty: 'normal' },
+      { storage: new MemoryStorage(), saveId: 'win-cue' },
+    );
+    await base.sendAction({ action: 'draw' });
+    await base.sendAction({ action: 'beginCommand' });
+    const rawView = base.getView().game;
+    const maxTurn = Number(rawView['maxTurn']);
+    expect(maxTurn).toBeGreaterThan(0);
+    // Confirm the view never carries everInfected (the bug caught in second review).
+    expect('everInfected' in rawView).toBe(false);
+
+    // Clear board past maxTurn -> true (using real ViewState keys only)
     expect(
-      willEndTurnWin({
-        phase: 'command',
-        turn: 16,
-        maxTurn: 15,
-        everInfected: true,
-        invaderCount: 0,
-      }),
+      willEndTurnWin({ ...rawView, turn: maxTurn + 1, invaders: [] }),
       'WIN BUTTON MISSING WHEN ENGINE WILL WIN',
     ).toBe(true);
     // Not a turn before:
     expect(
-      willEndTurnWin({
-        phase: 'command',
-        turn: 15,
-        maxTurn: 15,
-        everInfected: true,
-        invaderCount: 0,
-      }),
+      willEndTurnWin({ ...rawView, turn: maxTurn, invaders: [] }),
       'WIN BUTTON SHOWN A TURN TOO EARLY',
     ).toBe(false);
     // Not with an invader left:
-    expect(
-      willEndTurnWin({
-        phase: 'command',
-        turn: 16,
-        maxTurn: 15,
-        everInfected: true,
-        invaderCount: 1,
-      }),
-    ).toBe(false);
+    expect(willEndTurnWin({ ...rawView, turn: maxTurn + 1, invaders: [{ id: 'x' }] })).toBe(false);
     // Not outside command:
     expect(
-      willEndTurnWin({
-        phase: 'infection',
-        turn: 16,
-        maxTurn: 15,
-        everInfected: true,
-        invaderCount: 0,
-      }),
+      willEndTurnWin({ ...rawView, phase: 'infection', turn: maxTurn + 1, invaders: [] }),
     ).toBe(false);
+    base.dispose();
   });
 
   it('names Gut and Blood entry coins apart from the organ and bloodstream', () => {

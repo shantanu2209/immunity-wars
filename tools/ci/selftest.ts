@@ -2443,7 +2443,7 @@ const CONTROLS: readonly Control[] = [
     id: 'win-cue-not-a-turn-early',
     why: 'PR #289: End turn (Win!) must only show when turn > maxTurn, matching spread.ts, never a turn before.',
     file: 'packages/ui/src/play/turnCues.ts',
-    mutate: (t) => t.replace('input.turn > input.maxTurn &&', 'input.turn >= input.maxTurn &&'),
+    mutate: (t) => t.replace('turn > maxTurn &&', 'turn >= maxTurn &&'),
     gate: 'pnpm --filter @immunity-wars/ui exec vitest run src/play/turnCues.test.ts',
     expect: 'WIN BUTTON SHOWN A TURN TOO EARLY',
   },
@@ -3206,6 +3206,15 @@ const CONTROLS: readonly Control[] = [
         : t,
     gate: 'pnpm --filter @immunity-wars/ui exec vitest run src/screens/LibraryScreen.test.ts',
     expect: 'THE LIBRARY SAYS HOW A KIND IS BEATEN IN ENGLISH',
+  },
+  {
+    id: 'library-marks-extra-diseases',
+    why: 'PR #291: only diseases outside today’s standard game may be marked as not in today’s game.',
+    file: 'packages/ui/src/screens/LibraryScreen.tsx',
+    mutate: (t) =>
+      t.replace("data-library-extra={e.inCore ? undefined : '1'}", 'data-library-extra="1"'),
+    gate: 'pnpm --filter @immunity-wars/ui exec vitest run src/screens/LibraryScreen.test.ts',
+    expect: 'CORE DISEASE MARKED AS EXTRA',
   },
   {
     id: 'about-shows-the-version',

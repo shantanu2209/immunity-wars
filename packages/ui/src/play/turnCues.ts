@@ -2,6 +2,7 @@
  * Pure turn-cue helpers used by `PlayScreen.tsx` (Step 1 fixes, PR #289).
  * Extracted so unit tests and `tools/ci/selftest.ts` controls verify them directly.
  */
+import type { ViewState } from '@immunity-wars/session';
 
 /** Action Points shown in the corner & sheet: show next turn's pool while on planning/arrivals cards. */
 export function apShownFor(input: {
@@ -16,19 +17,15 @@ export function apShownFor(input: {
   return input.apCurrent;
 }
 
-/** Matches `packages/engine/src/spread.ts` win condition so `End turn (Win!)` is never a false promise. */
-export function willEndTurnWin(input: {
-  phase: string;
-  turn: number;
-  maxTurn: number;
-  everInfected: boolean;
-  invaderCount: number;
-}): boolean {
-  return (
-    input.phase === 'command' &&
-    input.maxTurn > 0 &&
-    input.turn > input.maxTurn &&
-    input.everInfected &&
-    input.invaderCount === 0
-  );
+/**
+ * Matches the engine's win condition using ONLY fields present on `ViewState`.
+ * (Fixed in PR #289 second review: `viewState` does not carry `everInfected`; once `turn > maxTurn`,
+ * the onslaught window is closed and infections have already arrived.)
+ */
+export function willEndTurnWin(view: ViewState): boolean {
+  const phase = String(view['phase'] ?? '');
+  const turn = Number(view['turn'] ?? 0);
+  const maxTurn = Number(view['maxTurn'] ?? 0);
+  const invaders = (view['invaders'] as unknown[] | undefined) ?? [];
+  return phase === 'command' && maxTurn > 0 && turn > maxTurn && invaders.length === 0;
 }

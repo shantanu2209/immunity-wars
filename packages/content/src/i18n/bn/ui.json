@@ -512,6 +512,10 @@
   "library.title": "রোগের সংগ্রহশালা",
   "library.lead": "তাসের গোছার প্রতিটি রোগজীবাণু, কীভাবে হারাতে হয় সেই অনুযায়ী সাজানো। তাস দেখতে একটায় ট্যাপ করো।",
   "library.filter": "রোগজীবাণু খোঁজো",
+  "library.filtersToggle": "Filters",
+  "library.scope.label": "Filter by game",
+  "library.class.label": "Filter by antigen class",
+  "library.jumpLabel": "Jump to kind",
   "library.filterNone": "এই নামে কোনো রোগজীবাণু নেই",
   "library.count": "{n}টি রোগজীবাণু",
   "library.pathogenX": "একটা রোগজীবাণুর এখানে কোনো পাতা নেই: তাকে কেউ কখনও দেখেনি।",
@@ -946,5 +950,12 @@
   "scenario.nipahKerala2018.event5": "21 মে। অসুস্থদের সেবা করা এক নার্স এই জ্বরে মারা গেছেন।",
   "scenario.nipahKerala2018.event6": "23 মে। কেরালা ভ্রমণকারীদের উত্তরের জেলাগুলো এড়িয়ে চলতে সতর্ক করে, আর স্বাস্থ্যকর্মীরা অসুস্থদের সঙ্গে দেখা হওয়া সবাইকে খুঁজতে বেরোন।",
   "scenario.nipahKerala2018.event7": "অসুস্থদের সঙ্গে দেখা হওয়া 2,600-এর বেশি মানুষের ওপর নজর রাখা হচ্ছে, প্রত্যেকের ওপর 21 দিন।",
-  "scenario.nipahKerala2018.event8": "1 জুন পেরিয়ে যায়, নতুন কোনো রোগী নেই।"
+  "scenario.nipahKerala2018.event8": "1 জুন পেরিয়ে যায়, নতুন কোনো রোগী নেই।",
+  "library.scope.all": "সব ({n})",
+  "library.scope.core": "আজকের খেলায় ({n})",
+  "library.scope.more": "অতিরিক্ত রোগ ({n})",
+  "library.notDealt": "আজকের খেলায় নেই",
+  "library.showing": "{total} টির মধ্যে {shown} টি দেখানো হচ্ছে",
+  "library.clearFilters": "মুছুন",
+  "library.moreNote": "এই রোগটি লাইব্রেরিতে পড়ার জন্য রয়েছে, তবে আজকের সাধারণ খেলায় আসে না।"
 }

@@ -1139,15 +1139,7 @@ export function PlayScreen({
     apNext: planning !== null ? planning.apNext : null,
     apCurrent: Number(game['ap'] ?? 0),
   });
-  const maxTurnNow = Number(game['maxTurn'] ?? 0);
-  const invadersNow = (game['invaders'] as unknown[] | undefined) ?? [];
-  const endTurnWins = willEndTurnWin({
-    phase,
-    turn: turnNow,
-    maxTurn: maxTurnNow,
-    everInfected: game['everInfected'] === true,
-    invaderCount: invadersNow.length,
-  });
+  const endTurnWins = willEndTurnWin(game);
   // WHO THIS PLAYER IS WAITING FOR, when the next step is the captain's and this is not the
   // captain's device; null otherwise, and always alone.
   //
