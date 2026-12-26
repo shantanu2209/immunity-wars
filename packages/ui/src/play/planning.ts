@@ -105,8 +105,18 @@ export const DEPTH_LABEL: Record<Depth, string> = {
  */
 export const HUB_PLACE = 'hub';
 
+/**
+ * An organ's place. THE GUT IS BOTH AN ORGAN AND A WAY IN (found 26 December 2026, in the whole
+ * body): with one id for the two, what stood in either was counted at both, and a tap on one showed
+ * the other's. An organ that shares a way in's key says that it is the organ.
+ */
+const ORGAN_PLACE = 'organ:';
+export function organPlace(organ: string): string {
+  return (ROUTE_KEYS as readonly string[]).includes(organ) ? `${ORGAN_PLACE}${organ}` : organ;
+}
+
 function placeOf(loc: Located): string {
-  if (loc.zone === 'branch' && typeof loc.organ === 'string') return loc.organ;
+  if (loc.zone === 'branch' && typeof loc.organ === 'string') return organPlace(loc.organ);
   if (depthOf(loc) === 'entry' && typeof loc.lane === 'string') return loc.lane;
   return HUB_PLACE;
 }
@@ -116,7 +126,7 @@ export function placeName(place: string): string {
   if (place === HUB_PLACE) return t('planning.depthBlood');
   if ((ROUTE_KEYS as readonly string[]).includes(place))
     return t('planning.laneName', { lane: routeName(place) });
-  return organName(place);
+  return organName(place.startsWith(ORGAN_PLACE) ? place.slice(ORGAN_PLACE.length) : place);
 }
 
 /**
@@ -126,6 +136,8 @@ export function placeName(place: string): string {
  */
 export interface PlaceMarker {
   place: string;
+  /** The organ's or the way in's own key, which its picture, its name and its position go by. */
+  name: string;
   kind: 'organ' | 'entry' | 'hub';
   depth: Depth;
   count: number;
@@ -223,10 +235,11 @@ export function planningModel(view: SessionView): PlanningModel {
     ...organList.map((o): PlaceMarker => {
       const org = organs[o];
       return {
-        place: o,
+        place: organPlace(o),
+        name: o,
         kind: 'organ',
         depth: 'organ',
-        count: countAt(o),
+        count: countAt(organPlace(o)),
         hp: org
           ? { hp: num(org.hp), max: num(org.max), failed: org.failed === true || num(org.hp) <= 0 }
           : null,
@@ -234,12 +247,20 @@ export function planningModel(view: SessionView): PlanningModel {
     }),
     ...(ROUTE_KEYS as readonly string[]).map((r): PlaceMarker => ({
       place: r,
+      name: r,
       kind: 'entry',
       depth: 'entry',
       count: countAt(r),
       hp: null,
     })),
-    { place: HUB_PLACE, kind: 'hub', depth: 'blood', count: countAt(HUB_PLACE), hp: null },
+    {
+      place: HUB_PLACE,
+      name: HUB_PLACE,
+      kind: 'hub',
+      depth: 'blood',
+      count: countAt(HUB_PLACE),
+      hp: null,
+    },
   ];
   // COMMAND YOUR CELLS STARTS PLAY, in both modes (ruled 26 September 2026, after the P3.6
   // session). Played together, the captain's Plan your turn begins the allocation, so planning and
