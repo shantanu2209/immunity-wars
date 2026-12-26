@@ -59,10 +59,12 @@ const CLAY_NOT_YET = [
   'assets/measurePage-*',
   'boards.html',
   'assets/boardsPage-*',
+  'cells.html',
+  'assets/cellsPage-*',
 ];
 
 /** The pages that are a developer's: served, never stored, and never answered by the worker. */
-const DEVELOPER_PAGES = [/^\/kit\.html/, /^\/measure\.html/, /^\/boards\.html/];
+const DEVELOPER_PAGES = [/^\/kit\.html/, /^\/measure\.html/, /^\/boards\.html/, /^\/cells\.html/];
 
 /**
  * THE STAND'S LINK IS THE SERVER'S TO ANSWER (3 December 2026). A printed QR code points at
@@ -122,6 +124,7 @@ export default defineConfig(({ mode }) => ({
           ? {
               main: resolve(HERE, 'index.html'),
               boardsPage: resolve(HERE, 'boards.html'),
+              cellsPage: resolve(HERE, 'cells.html'),
             }
           : mode === SCHOOL_MODE
             ? { main: resolve(HERE, 'index.html') }
@@ -141,6 +144,8 @@ export default defineConfig(({ mode }) => ({
                   measurePage: resolve(HERE, 'measure.html'),
                   // Step 2 interactive landscape board prototype lab. Kept out of sw.js and store builds.
                   boardsPage: resolve(HERE, 'boards.html'),
+                  // Step 2 cell sketch review page. Kept out of sw.js and store builds.
+                  cellsPage: resolve(HERE, 'cells.html'),
                 },
     },
   },
