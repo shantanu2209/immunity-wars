@@ -7,6 +7,7 @@ import {
   buildUatReport,
   parseUatReport,
   reportFilename,
+  resumeReportState,
 } from './uatReport';
 
 describe('UAT report tool', () => {
@@ -24,16 +25,20 @@ describe('UAT report tool', () => {
     const report = buildUatReport({
       session,
       view,
-      build: 'uat-test',
+      build: 'uat-20261226',
       screen: 'play',
       note: 'Saw unexpected state after draw',
       actions: log.list(),
+      locale: 'hi',
+      viewport: '697x330',
       now: new Date('2026-12-26T12:00:00.000Z'),
     });
 
     expect(report.v).toBe(1);
+    expect(report.locale).toBe('hi');
+    expect(report.viewport).toBe('697x330');
     expect(report.turn).toBe(Number(view['turn']));
-    expect(report.state['undo']).toBeUndefined();
+    expect(report.state?.['undo']).toBeUndefined();
     expect(report.recentActions).toHaveLength(1);
     expect(report.recentActions[0]?.action).toBe('draw');
     expect(report.recentActions[0]?.params['pid']).toBeUndefined();
@@ -43,15 +48,36 @@ describe('UAT report tool', () => {
     expect(parsed.ok).toBe(true);
     if (!parsed.ok) return;
 
-    const resumed = LocalSession.resume(parsed.report.state, {
-      storage: new MemoryStorage(),
-      saveId: 'repro',
-    });
-    expect(resumed.getView().game['turn']).toBe(view['turn']);
-    expect(resumed.getView().game['phase']).toBe(view['phase']);
-    expect(resumed.getView().game['difficulty']).toBe(view['difficulty']);
-    resumed.dispose();
+    const resumed = resumeReportState(parsed.report.state);
+    expect(resumed.ok).toBe(true);
+    if (!resumed.ok) return;
+    expect(resumed.session.getView().game['turn']).toBe(view['turn']);
+    expect(resumed.session.getView().game['phase']).toBe(view['phase']);
+    expect(resumed.session.getView().game['difficulty']).toBe(view['difficulty']);
+    resumed.session.dispose();
     session.dispose();
+  });
+
+  it('refuses a damaged report state without crashing', () => {
+    expect(resumeReportState({})).toEqual({ ok: false, error: 'corrupt-state' });
+    expect(resumeReportState({ broken: true })).toEqual({ ok: false, error: 'corrupt-state' });
+    expect(resumeReportState(null)).toEqual({ ok: false, error: 'no-state' });
+  });
+
+  it('supports reporting a non-play screen such as the title with state: null', () => {
+    const report = buildUatReport({
+      session: null,
+      view: null,
+      build: 'uat-20261226',
+      screen: 'title',
+      note: 'Layout glitch on title',
+      actions: [],
+      locale: 'en',
+      viewport: '360x697',
+    });
+    expect(report.screen).toBe('title');
+    expect(report.state).toBeNull();
+    expect(parseUatReport(JSON.stringify(report)).ok).toBe(true);
   });
 
   it('keeps only the last 20 actions and strips pid from recorded params', () => {

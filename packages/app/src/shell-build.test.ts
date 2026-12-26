@@ -77,6 +77,14 @@ describe('the build for the Android shell', { timeout: 180_000 }, () => {
       expect(existsSync(join(out, page)), `THE SHELL’S BUILD CARRIES ${page}`).toBe(false);
     }
   });
+
+  it('excludes the UAT-only issue report tool from the Android shell build', () => {
+    const leaked = scripts().filter((f) => {
+      const code = readFileSync(join(out, 'assets', f), 'utf8');
+      return code.includes('data-uat-report-banner') || code.includes('iw-report-T');
+    });
+    expect(leaked, `UAT REPORT TOOL LEAKED INTO ANDROID BUILD: ${leaked.join(', ')}`).toEqual([]);
+  });
 });
 
 describe('the build for the store', { timeout: 180_000 }, () => {
@@ -98,5 +106,12 @@ describe('the build for the store', { timeout: 180_000 }, () => {
       expect(existsSync(join(out, page)), `THE STORE’S BUILD CARRIES ${page}`).toBe(false);
     }
     expect(existsSync(join(out, 'sw.js'))).toBe(false);
+    const leaked = readdirSync(join(out, 'assets'))
+      .filter((f) => f.endsWith('.js'))
+      .filter((f) => {
+        const code = readFileSync(join(out, 'assets', f), 'utf8');
+        return code.includes('data-uat-report-banner') || code.includes('iw-report-T');
+      });
+    expect(leaked, `UAT REPORT TOOL LEAKED INTO STORE BUILD: ${leaked.join(', ')}`).toEqual([]);
   });
 });

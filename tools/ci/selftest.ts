@@ -3196,6 +3196,18 @@ const CONTROLS: readonly Control[] = [
     expect: 'THE BUILD DOES NOT CARRY ITS VERSION',
   },
   {
+    id: 'uat-report-not-in-public-build',
+    why: 'PR #292: Shantanu ruled the UAT issue report tool never goes into production. Enabling TUTOR_BUILD unconditionally must make the public build test fail.',
+    file: 'packages/app/src/tutor.ts',
+    mutate: (t) =>
+      t.replace(
+        "export const TUTOR_BUILD = import.meta.env.MODE === 'uat';",
+        'export const TUTOR_BUILD = true;',
+      ),
+    gate: 'pnpm --filter @immunity-wars/app exec vitest run src/entries-build.test.ts',
+    expect: 'UAT REPORT TOOL LEAKED INTO PUBLIC BUILD',
+  },
+  {
     id: 'update-check-menu-says-it',
     why: 'Ruled 3 October 2026: in a game the menu says a newer version is ready. With the shell no longer telling the menu, the update check must refuse, saying the menu did not say it.',
     file: 'packages/app/src/main.tsx',

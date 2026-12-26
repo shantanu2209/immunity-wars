@@ -16,7 +16,6 @@ import { LESSON, MODES, ORGANS, SCENARIOS, type ScenarioDef } from '@immunity-wa
 import {
   LocalSession,
   IndexedDbStorage,
-  MemoryStorage,
   RelayError,
   RelayRoom,
   SaveTooNew,
@@ -125,6 +124,7 @@ import {
   buildUatReport,
   downloadUatReport,
   parseUatReport,
+  resumeReportState,
   type UatReport,
 } from './uatReport';
 import { UatReportBanner, UatReportModal } from './UatReportModal';
@@ -184,6 +184,8 @@ const update = (): void => {
 
 /** The version this build is released as, named by the deploy script; null for any other build. */
 const APP_VERSION = import.meta.env.VITE_APP_VERSION ?? null;
+/** Separate UAT build stamp so reports name the exact commit without triggering counts of play. */
+const UAT_BUILD = import.meta.env.VITE_UAT_BUILD ?? import.meta.env.MODE;
 
 const refusalOfEntry = (e: unknown): Refusal => ({
   code: e instanceof RelayError ? entryRefusal(e.code, e.closeCode) : 'unreachable',
@@ -494,15 +496,16 @@ function App({
         setReportError(t('uatReport.badFile'));
         return;
       }
-      const resumed = LocalSession.resume(parsed.report.state, {
-        storage: new MemoryStorage(),
-        saveId: 'report-view',
-      });
+      const resumed = resumeReportState(parsed.report.state);
+      if (!resumed.ok) {
+        setReportError(t('uatReport.badFile'));
+        return;
+      }
       scenarioRef.current = null;
       reportLogRef.current?.clear();
       difficultyRef.current = parsed.report.difficulty;
       setGameId((n) => n + 1);
-      sessionRef.current = watchForSaveFailure(resumed);
+      sessionRef.current = watchForSaveFailure(resumed.session);
       setActiveReport(parsed.report);
       setReportError(null);
       setGuided(false);
@@ -1074,6 +1077,7 @@ function App({
             onHelp={() => nav.push({ name: 'help', section: null })}
             onAbout={() => nav.push({ name: 'about' })}
             onUpdate={update}
+            onReport={TUTOR_BUILD ? openReportDialog : null}
           />
         </>
       );
@@ -1257,6 +1261,7 @@ function App({
             onHelp={() => nav.push({ name: 'help', section: null })}
             onAbout={() => nav.push({ name: 'about' })}
             onUpdate={update}
+            onReport={TUTOR_BUILD ? openReportDialog : null}
           />
         </>
       );
@@ -1391,23 +1396,32 @@ function App({
             }}
           />
         ) : null}
-        {TUTOR_BUILD && reportOpen && sessionRef.current instanceof LocalSession ? (
+        {TUTOR_BUILD && reportOpen ? (
           <UatReportModal
-            build={APP_VERSION ?? import.meta.env.MODE}
+            build={UAT_BUILD}
             screen={screen.name}
-            turn={Number(sessionRef.current.getView().game['turn'] ?? 0)}
-            phase={String(sessionRef.current.getView().game['phase'] ?? 'unknown')}
+            turn={
+              sessionRef.current instanceof LocalSession
+                ? Number(sessionRef.current.getView().game['turn'] ?? 0)
+                : 0
+            }
+            phase={
+              sessionRef.current instanceof LocalSession
+                ? String(sessionRef.current.getView().game['phase'] ?? 'none')
+                : 'none'
+            }
             actionCount={reportLogRef.current?.list().length ?? 0}
             onDownload={(note) => {
-              const s = sessionRef.current;
-              if (!(s instanceof LocalSession)) return;
+              const s = sessionRef.current instanceof LocalSession ? sessionRef.current : null;
               const report = buildUatReport({
                 session: s,
-                view: s.getView().game,
-                build: APP_VERSION ?? import.meta.env.MODE,
+                view: s ? s.getView().game : null,
+                build: UAT_BUILD,
                 screen: screen.name,
                 note,
                 actions: reportLogRef.current?.list() ?? [],
+                locale: settings.language,
+                viewport: `${String(window.innerWidth)}x${String(window.innerHeight)}`,
               });
               downloadUatReport(report);
               setReportOpen(false);

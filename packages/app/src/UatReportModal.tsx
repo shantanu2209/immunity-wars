@@ -89,7 +89,15 @@ export function UatReportModal({
             n: String(actionCount),
           })}
         </p>
-        <label style={{ ...TYPE.body, color: COLOUR.ink, display: 'flex', flexDirection: 'column', gap: 6 }}>
+        <label
+          style={{
+            ...TYPE.body,
+            color: COLOUR.ink,
+            display: 'flex',
+            flexDirection: 'column',
+            gap: 6,
+          }}
+        >
           <span>{t('uatReport.noteLabel')}</span>
           <textarea
             value={note}
@@ -135,7 +143,9 @@ export function UatReportBanner({
         gap: 6,
       }}
     >
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+      <div
+        style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}
+      >
         <strong>
           {t('uatReport.bannerTitle', { turn: String(report.turn), phase: report.phase })}
         </strong>
@@ -170,7 +180,10 @@ export function UatReportBanner({
           }}
         >
           {report.recentActions
-            .map((a, i) => `${String(i + 1)}. ${a.action} ${JSON.stringify(a.params)} ${a.ok ? 'ok' : `err:${a.error ?? ''}`}`)
+            .map(
+              (a, i) =>
+                `${String(i + 1)}. ${a.action} ${JSON.stringify(a.params)} ${a.ok ? 'ok' : `err:${a.error ?? ''}`}`,
+            )
             .join('\n')}
         </pre>
       ) : null}

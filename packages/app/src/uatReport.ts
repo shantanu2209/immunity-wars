@@ -10,7 +10,12 @@
  * Gated on `TUTOR_BUILD` (`vite build --mode uat`) in `main.tsx`: never shown or wired in the
  * public web app or the Android store build.
  */
-import type { ActionOutcome, LocalSession, ViewState } from '@immunity-wars/session';
+import {
+  LocalSession,
+  MemoryStorage,
+  type ActionOutcome,
+  type ViewState,
+} from '@immunity-wars/session';
 import { z } from 'zod';
 
 export const MAX_REPORT_ACTIONS = 20;
@@ -33,9 +38,11 @@ export const UatReportSchema = z.object({
   turn: z.number().int().nonnegative(),
   phase: z.string(),
   difficulty: z.string(),
+  locale: z.string().optional(),
+  viewport: z.string().optional(),
   note: z.string().max(2000),
   recentActions: z.array(ReportActionSchema).max(MAX_REPORT_ACTIONS),
-  state: z.record(z.string(), z.unknown()),
+  state: z.record(z.string(), z.unknown()).nullable(),
 });
 
 export type UatReport = z.infer<typeof UatReportSchema>;
@@ -100,25 +107,28 @@ export class ReportActionLog {
 }
 
 export function buildUatReport(input: {
-  session: LocalSession;
-  view: ViewState;
+  session: LocalSession | null;
+  view: ViewState | null;
   build: string;
   screen: string;
   note: string;
   actions: readonly ReportAction[];
+  locale?: string;
+  viewport?: string;
   now?: Date;
 }): UatReport {
   const now = input.now ?? new Date();
-  const state = input.session.exportReportState();
-  const turnRaw = Number(input.view['turn'] ?? state['turn'] ?? 0);
+  const state = input.session ? input.session.exportReportState() : null;
+  const view = input.view ?? {};
+  const turnRaw = Number(view['turn'] ?? state?.['turn'] ?? 0);
   const turn = Number.isFinite(turnRaw) && turnRaw >= 0 ? Math.floor(turnRaw) : 0;
-  const phase = typeof input.view['phase'] === 'string' ? input.view['phase'] : 'unknown';
+  const phase = typeof view['phase'] === 'string' ? view['phase'] : 'none';
   const difficulty =
-    typeof input.view['difficulty'] === 'string'
-      ? input.view['difficulty']
-      : typeof state['difficulty'] === 'string'
+    typeof view['difficulty'] === 'string'
+      ? view['difficulty']
+      : typeof state?.['difficulty'] === 'string'
         ? state['difficulty']
-        : 'unknown';
+        : 'none';
 
   return UatReportSchema.parse({
     v: 1,
@@ -128,10 +138,37 @@ export function buildUatReport(input: {
     turn,
     phase,
     difficulty,
+    ...(input.locale ? { locale: input.locale } : {}),
+    ...(input.viewport ? { viewport: input.viewport } : {}),
     note: input.note.trim().slice(0, 2000),
     recentActions: input.actions.slice(-MAX_REPORT_ACTIONS),
     state,
   });
+}
+
+export type ResumeReportResult =
+  | { readonly ok: true; readonly session: LocalSession }
+  | { readonly ok: false; readonly error: 'no-state' | 'corrupt-state' };
+
+/**
+ * Safely resumes a report's saved state in an isolated `MemoryStorage` session so the tester's
+ * own IndexedDB autosave is never touched and a damaged file never crashes the app.
+ */
+export function resumeReportState(state: Record<string, unknown> | null): ResumeReportResult {
+  if (state === null) return { ok: false, error: 'no-state' };
+  let session: LocalSession | null = null;
+  try {
+    session = LocalSession.resume(state, {
+      storage: new MemoryStorage(),
+      saveId: 'report-view',
+    });
+    // Force a full view read to catch missing engine fields immediately.
+    session.getView();
+    return { ok: true, session };
+  } catch {
+    session?.dispose();
+    return { ok: false, error: 'corrupt-state' };
+  }
 }
 
 export type ParseReportResult =

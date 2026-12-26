@@ -343,4 +343,15 @@ describe('both entries build', { timeout: 180_000 }, () => {
     );
     expect(worker).toMatch(listens);
   });
+
+  // PR #292: the UAT issue report tool must never be bundled into the public web build.
+  // Control: pnpm ci:selftest uat-report-not-in-public-build.
+  it('excludes the UAT-only issue report tool from the public web build', () => {
+    const scripts = readdirSync(join(out, 'assets')).filter((f) => f.endsWith('.js'));
+    const leaked = scripts.filter((f) => {
+      const code = readFileSync(join(out, 'assets', f), 'utf8');
+      return code.includes('data-uat-report-banner') || code.includes('iw-report-T');
+    });
+    expect(leaked, `UAT REPORT TOOL LEAKED INTO PUBLIC BUILD: ${leaked.join(', ')}`).toEqual([]);
+  });
 });

@@ -19,7 +19,8 @@ echo "== the UAT build, ${VERSION}"
 # A relay named for the audit must not leak in; and no version, so it sends no counts of play.
 # With UAT_RELAY_URL set (a relay started with OTHER_BODIES=1, docs/LOOK_PLAN.md §84), the build
 # talks to it and offers rooms for the full body; without it, the public relay and today's rooms.
-unset VITE_RELAY_URL VITE_APP_VERSION VITE_COUNT_URL VITE_OTHER_BODY_ROOMS
+unset VITE_RELAY_URL VITE_APP_VERSION VITE_COUNT_URL VITE_OTHER_BODY_ROOMS VITE_UAT_BUILD
+export VITE_UAT_BUILD="$VERSION"
 RELAY_WANTED="wss://immunity-wars.flameofprometheus.com/relay"
 if [[ -n "${UAT_RELAY_URL:-}" ]]; then
   RELAY_WANTED="$UAT_RELAY_URL"
