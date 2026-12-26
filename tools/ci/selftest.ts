@@ -3632,6 +3632,23 @@ const CONTROLS: readonly Control[] = [
     expect: 'A FULL NODE LET A CELL ACROSS',
   },
   {
+    id: 'queue-q26-filariasis-can-be-drawn',
+    why: 'Queue Q26: a filarial worm that settles in a node has no organ to burrow into. With the port naming one again, the draw throws: the queue’s test must FAIL saying drawing Filariasis stopped the game.',
+    file: 'packages/engine/src/actions.ts',
+    mutate: (t) =>
+      t.replace("else if (c.type === 'worm' && iv.organ)", "else if (c.type === 'worm')"),
+    gate: 'pnpm --filter @immunity-wars/equivalence exec vitest run src/queue-rules.test.ts',
+    expect: 'DRAWING FILARIASIS STOPPED THE GAME',
+  },
+  {
+    id: 'body-gut-organ-is-not-the-gut-way-in',
+    why: 'In the whole body the gut is an organ and a way in. With one id for both, a germ in the gut is counted at the way in too: the session’s test must FAIL saying two places share one id.',
+    file: 'packages/ui/src/play/planning.ts',
+    mutate: (t) => t.replace("const ORGAN_PLACE = 'organ:';", "const ORGAN_PLACE = '';"),
+    gate: 'pnpm --filter @immunity-wars/session-tests exec vitest run src/hidden-and-body.test.ts',
+    expect: 'TWO PLACES SHARE ONE ID',
+  },
+  {
     id: 'queue-q27-an-own-germ-comes-through-no-door',
     why: 'Queue Q27 (docs/LOOK_PLAN.md section 60): in a game with the body’s own flora, a germ that lives on the body gets out of its home and comes through no door. With E. coli’s home taken off the content’s list, it walks the Gut route: the queue’s test must FAIL saying E. coli came through a door.',
     file: 'packages/content/src/rules/tropism.json',

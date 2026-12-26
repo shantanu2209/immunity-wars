@@ -119,8 +119,8 @@ export const BODY_OUTLINE = [
 
 export function markerPos(m: PlaceMarker): Pt | null {
   if (m.kind === 'organ')
-    return organPos[m.place] ?? fullPos[m.place] ?? allOverPos[m.place] ?? null;
-  if (m.kind === 'entry') return entryPos[m.place] ?? null;
+    return organPos[m.name] ?? fullPos[m.name] ?? allOverPos[m.name] ?? null;
+  if (m.kind === 'entry') return entryPos[m.name] ?? null;
   return hubPos;
 }
 
@@ -141,7 +141,7 @@ export function AnatomyView({
     const p = markerPos(m);
     return p ? [{ m, p }] : [];
   });
-  const allOver = placed.filter(({ m }) => m.kind === 'organ' && allOverPos[m.place] !== undefined);
+  const allOver = placed.filter(({ m }) => m.kind === 'organ' && allOverPos[m.name] !== undefined);
   const view =
     allOver.length > 0
       ? { x0: ANATOMY_FULL.VIEW.x0, w: ANATOMY_FULL.VIEW.w }
@@ -229,7 +229,7 @@ export function AnatomyView({
       {placed.map(({ m, p }) => {
         const dim = m.hp?.failed === true;
         const kind = m.kind === 'organ' ? 'organ' : 'entry';
-        const size = kind === 'organ' ? organCoin(m.place) : COIN[kind];
+        const size = kind === 'organ' ? organCoin(m.name) : COIN[kind];
         const picture = size / COIN_SHARE[kind];
         return (
           <g
@@ -241,7 +241,7 @@ export function AnatomyView({
             data-cy={p.y}
             aria-label={
               m.kind === 'organ'
-                ? organDisplayName(m.place)
+                ? organDisplayName(m.name)
                 : m.kind === 'hub'
                   ? t('planning.depthBlood')
                   : undefined
@@ -251,7 +251,7 @@ export function AnatomyView({
               <circle
                 cx={p.x}
                 cy={p.y}
-                r={(m.kind === 'organ' ? organCoin(m.place) : COIN.organ) / 2 + 5}
+                r={(m.kind === 'organ' ? organCoin(m.name) : COIN.organ) / 2 + 5}
                 fill="none"
                 stroke={COLOUR.glow}
                 strokeWidth={2.5}
@@ -269,7 +269,7 @@ export function AnatomyView({
               />
             ) : (
               <image
-                href={pieceArt(`${kind}-${m.place}`)}
+                href={pieceArt(`${kind}-${m.name}`)}
                 x={p.x - picture / 2}
                 y={p.y - picture / 2}
                 width={picture}
@@ -284,7 +284,7 @@ export function AnatomyView({
           with its coin, the heart's pips lay under the lungs' coin (seen on the first picture of
           this figure). */}
       {placed.map(({ m, p }) => {
-        const size = m.kind === 'organ' ? organCoin(m.place) : COIN.entry;
+        const size = m.kind === 'organ' ? organCoin(m.name) : COIN.entry;
         return (
           <g key={m.place} data-anatomy-over={m.place}>
             {m.hp ? (

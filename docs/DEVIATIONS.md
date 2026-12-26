@@ -1310,6 +1310,10 @@ With the nodes in play:
 - **A bacterium that divides in a node, or a virus that bursts out of a cell there,** stays in the
   node, so a node can hold more than two by growth; it is closed then.
 
+- **A filarial worm's arrival is said as any other's.** *Corrected 26 December 2026:* the draw's
+  line for a worm names the organ it burrows into, and one in a node has none, so drawing Filariasis
+  stopped the game in every mode of the whole body, on UAT only. Rough bots found it.
+
 **Why.** Shantanu, 17 December 2026 ([`LOOK_PLAN.md`](LOOK_PLAN.md) §59), *"Agree with all as long
 as they are the options closest to real science."* A lymph node is where germs carried in the lymph
 are caught and where the immune response starts: it swells when it is fighting (a swollen gland),
