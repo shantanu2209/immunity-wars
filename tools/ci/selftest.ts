@@ -1234,10 +1234,7 @@ const CONTROLS: readonly Control[] = [
     why: 'Stage L3: the Clay art and the kit page are served but must not be stored on a player phone until a screen uses them (L4). With the exclusion removed from the app build, the build test must FAIL naming what the worker stores.',
     file: 'packages/app/vite.config.ts',
     mutate: (t) =>
-      t.replace(
-        "const CLAY_NOT_YET = [\n  '**/art/clay/**',\n  'kit.html',\n  'assets/kitPage-*',\n  'measure.html',\n  'assets/measurePage-*',\n];",
-        'const CLAY_NOT_YET: string[] = [];',
-      ),
+      t.replace(/const CLAY_NOT_YET = \[[\s\S]*?\];/, 'const CLAY_NOT_YET: string[] = [];'),
     gate: 'pnpm --filter @immunity-wars/app test',
     expect: 'THE WORKER STORES THE CLAY KIT',
   },

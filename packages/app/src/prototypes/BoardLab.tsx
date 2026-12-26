@@ -34,6 +34,8 @@ import {
 } from 'react';
 
 import {
+  BUSY_PLACED,
+  BUSY_WRITTEN,
   CELL_LABELS,
   SEVEN_CELLS,
   SIZE_PRESETS,
@@ -42,7 +44,9 @@ import {
   computeLaneStatuses,
   entryArtPath,
   invaderArtPath,
+  laneIdOf,
   laneRowWeight,
+  laneStepsLeftToRight,
   locationKey,
   nextPhaseButton,
   organArtPath,
@@ -85,31 +89,18 @@ async function createSeededOpening(
   const mode = MODES.find((m) => m.id === (poolChoice === 'fullBody' ? 'fullBody' : 'standard'));
   const pool = mode && mode.id !== 'standard' ? poolFor(mode.packs) : undefined;
   const session = LocalSession.createGame(
-    { difficulty: 'normal', ...(pool ? { pool } : {}) },
+    {
+      difficulty: 'normal',
+      ...(pool ? { pool } : {}),
+      ...(opening === 'turn7' ? { placed: [...BUSY_PLACED], written: [...BUSY_WRITTEN] } : {}),
+    },
     {
       storage: new MemoryStorage(),
       saveId: `board-lab-${poolChoice}-${opening}`,
       rails: { dice: seededDice(20261226) },
     },
   );
-
-  // Opening 1: turn 1 drawn, ready to press Command (or already playable).
   await session.sendAction({ action: 'draw' });
-
-  if (opening === 'turn7') {
-    for (let guard = 0; guard < 30; guard += 1) {
-      const g = session.getView().game;
-      const turn = Number(g['turn'] ?? 1);
-      const phase = String(g['phase'] ?? 'infection');
-      const hasDrawn = g['drawn'] !== null;
-      if (turn >= 7 && phase === 'infection' && hasDrawn) break;
-      if (turn >= 7 && phase === 'command') break;
-      const btn = nextPhaseButton(phase, hasDrawn);
-      if (!btn) break;
-      const out = await session.sendAction({ action: btn.action });
-      if (!out.ok) break;
-    }
-  }
   return session;
 }
 
@@ -390,7 +381,7 @@ export function BoardLab(): ReactElement {
     const slotInv = invaders.filter((iv) => locationKey(iv) === slotKey);
     const isDrop = moveOffer !== undefined;
     const isHarm = slotInv.length > 0;
-    const iconPx = slim ? 14 : 28;
+    const iconPx = slim ? 16 : 38;
 
     return (
       <div
@@ -455,8 +446,8 @@ export function BoardLab(): ReactElement {
                   border: 0,
                   background: 'transparent',
                   padding: 0,
-                  width: slim ? 14 : Math.max(iconPx, 28),
-                  height: slim ? 14 : Math.max(iconPx, 28),
+                  width: slim ? 16 : iconPx,
+                  height: slim ? 16 : iconPx,
                   cursor: 'pointer',
                   outline: atk ? `2px solid ${COLOUR.glow}` : undefined,
                   borderRadius: '50%',
@@ -488,15 +479,15 @@ export function BoardLab(): ReactElement {
                   borderRadius: '50%',
                   background: 'transparent',
                   padding: 0,
-                  width: slim ? 14 : 30,
-                  height: slim ? 14 : 30,
+                  width: slim ? 16 : 40,
+                  height: slim ? 16 : 40,
                   cursor: 'grab',
                   opacity: c.alive ? 1 : 0.45,
                   touchAction: 'none',
                 }}
                 title={CELL_LABELS[c.key] ?? c.key}
               >
-                {renderCellPic(c.key, slim ? 12 : 28)}
+                {renderCellPic(c.key, slim ? 14 : 38)}
               </button>
             );
           })}
@@ -505,17 +496,25 @@ export function BoardLab(): ReactElement {
     );
   };
 
+  const legalLaneIds = useMemo(() => {
+    const set = new Set<string>();
+    if (!offered) return set;
+    for (const o of offered.board) {
+      if ((o.kind === 'move' || o.kind === 'hop') && o.located) {
+        set.add(laneIdOf(o.located));
+      } else if (o.kind === 'attack' && o.invaderId) {
+        const iv = invaders.find((x) => x.id === o.invaderId);
+        if (iv) set.add(laneIdOf(iv));
+      }
+    }
+    return set;
+  }, [offered, invaders]);
+
+  const gameWon = game['won'] === true;
+  const gameLost = Boolean(game['lost']);
+
   const renderZoomedLane = (lane: LaneDescriptor): ReactElement => {
-    const keys =
-      lane.kind === 'route'
-        ? Array.from({ length: lane.steps }, (_, i) => ({
-            key: `route:${lane.key}:${i}`,
-            label: i === 0 ? 'In' : i === lane.steps - 1 ? 'Hub' : `${i + 1}`,
-          }))
-        : Array.from({ length: lane.steps }, (_, i) => ({
-            key: `organ:${lane.key}:${i}`,
-            label: i === 0 ? 'Hub' : i === lane.steps - 1 ? 'Organ' : `${i + 1}`,
-          }));
+    const keys = laneStepsLeftToRight(lane);
     const org = lane.kind === 'organ' ? organsMap[lane.key] : undefined;
     const def =
       lane.kind === 'organ' ? (ORGANS as Record<string, { effect?: string }>)[lane.key] : undefined;
@@ -627,6 +626,7 @@ export function BoardLab(): ReactElement {
             {routes.map((l) => {
               const st = laneStatuses[l.id];
               const active = l.id === selectedLaneId;
+              const legal = legalLaneIds.has(l.id);
               return (
                 <button
                   key={l.id}
@@ -640,8 +640,11 @@ export function BoardLab(): ReactElement {
                     borderRadius: 8,
                     padding: 2,
                     border: active
-                      ? `2px solid ${COLOUR.glow}`
-                      : '1px solid rgba(255,255,255,0.14)',
+                      ? `2.5px solid ${COLOUR.glow}`
+                      : legal
+                        ? `2px solid ${COLOUR.mint}`
+                        : '1px solid rgba(255,255,255,0.14)',
+                    boxShadow: legal ? `0 0 8px ${COLOUR.mint}` : undefined,
                     background: st?.urgent ? 'rgba(232,103,74,0.34)' : COLOUR.well,
                     cursor: 'pointer',
                     position: 'relative',
@@ -649,7 +652,7 @@ export function BoardLab(): ReactElement {
                     placeItems: 'center',
                   }}
                 >
-                  <img alt="" src={entryArtPath(l.key)} style={{ width: 28, height: 28 }} />
+                  <img alt="" src={entryArtPath(l.key)} style={{ width: 34, height: 34 }} />
                   {st && st.invaderCount > 0 ? (
                     <span
                       style={{
@@ -676,14 +679,16 @@ export function BoardLab(): ReactElement {
             style={{
               display: 'grid',
               gridTemplateColumns: organs.length > 8 ? 'repeat(4, 1fr)' : 'repeat(2, 1fr)',
-              gap: 2,
+              gridAutoRows: '1fr',
+              gap: 3,
               flex: 1.5,
-              alignContent: 'center',
+              alignContent: 'stretch',
             }}
           >
             {organs.map((l) => {
               const st = laneStatuses[l.id];
               const active = l.id === selectedLaneId;
+              const legal = legalLaneIds.has(l.id);
               return (
                 <button
                   key={l.id}
@@ -693,12 +698,15 @@ export function BoardLab(): ReactElement {
                   aria-label={l.label}
                   style={{
                     minWidth: 32,
-                    minHeight: 32,
+                    minHeight: 44,
                     borderRadius: 7,
                     padding: 1,
                     border: active
-                      ? `2px solid ${COLOUR.glow}`
-                      : '1px solid rgba(255,255,255,0.12)',
+                      ? `2.5px solid ${COLOUR.glow}`
+                      : legal
+                        ? `2px solid ${COLOUR.mint}`
+                        : '1px solid rgba(255,255,255,0.12)',
+                    boxShadow: legal ? `0 0 8px ${COLOUR.mint}` : undefined,
                     background: st?.critical
                       ? 'rgba(232,103,74,0.58)'
                       : st?.damaged
@@ -713,7 +721,7 @@ export function BoardLab(): ReactElement {
                   <img
                     alt=""
                     src={organArtPath(l.key)}
-                    style={{ width: '82%', height: '82%', maxWidth: 28, maxHeight: 28 }}
+                    style={{ width: '88%', height: '88%', maxWidth: 38, maxHeight: 38 }}
                   />
                   {st && st.invaderCount > 0 ? (
                     <span
@@ -763,6 +771,24 @@ export function BoardLab(): ReactElement {
           }}
         >
           {/* Rings */}
+          {organs.length > 10 ? (
+            <div
+              style={{
+                position: 'absolute',
+                left: 4,
+                bottom: 2,
+                fontSize: 9,
+                fontWeight: 800,
+                color: COLOUR.gold,
+                background: 'rgba(14,42,48,0.82)',
+                padding: '1px 5px',
+                borderRadius: 6,
+                zIndex: 4,
+              }}
+            >
+              Note: 16 organs on ring &lt;44px
+            </div>
+          ) : null}
           <svg
             viewBox="0 0 100 100"
             style={{
@@ -819,6 +845,7 @@ export function BoardLab(): ReactElement {
             const top = 50 + Math.sin(ang) * 41;
             const st = laneStatuses[r.id];
             const active = r.id === selectedLaneId;
+            const legal = legalLaneIds.has(r.id);
             return (
               <button
                 key={r.id}
@@ -831,13 +858,16 @@ export function BoardLab(): ReactElement {
                   left: `${left}%`,
                   top: `${top}%`,
                   transform: 'translate(-50%, -50%)',
-                  width: 34,
-                  height: 34,
+                  width: 38,
+                  height: 38,
                   borderRadius: '50%',
                   padding: 2,
                   border: active
-                    ? `2px solid ${COLOUR.glow}`
-                    : `1.5px solid ${st?.urgent ? COLOUR.coral : COLOUR.lymph}`,
+                    ? `2.5px solid ${COLOUR.glow}`
+                    : legal
+                      ? `2px solid ${COLOUR.mint}`
+                      : `1.5px solid ${st?.urgent ? COLOUR.coral : COLOUR.lymph}`,
+                  boxShadow: legal ? `0 0 8px ${COLOUR.mint}` : undefined,
                   background: st?.urgent ? 'rgba(232,103,74,0.34)' : COLOUR.well,
                   cursor: 'pointer',
                   display: 'grid',
@@ -856,7 +886,8 @@ export function BoardLab(): ReactElement {
             const top = 50 + Math.sin(ang) * rPct;
             const st = laneStatuses[o.id];
             const active = o.id === selectedLaneId;
-            const sz = organs.length > 10 ? 24 : 30;
+            const legal = legalLaneIds.has(o.id);
+            const sz = organs.length > 10 ? 28 : 36;
             return (
               <button
                 key={o.id}
@@ -874,8 +905,11 @@ export function BoardLab(): ReactElement {
                   borderRadius: '50%',
                   padding: 1,
                   border: active
-                    ? `2px solid ${COLOUR.glow}`
-                    : `1px solid ${st?.damaged ? COLOUR.coral : COLOUR.creamEdge}`,
+                    ? `2.5px solid ${COLOUR.glow}`
+                    : legal
+                      ? `2px solid ${COLOUR.mint}`
+                      : `1px solid ${st?.damaged ? COLOUR.coral : COLOUR.creamEdge}`,
+                  boxShadow: legal ? `0 0 8px ${COLOUR.mint}` : undefined,
                   background:
                     st?.critical || st?.damaged ? 'rgba(232,103,74,0.48)' : COLOUR.tableLit,
                   cursor: 'pointer',
@@ -912,10 +946,7 @@ export function BoardLab(): ReactElement {
         const st = laneStatuses[lane.id];
         const weight = laneRowWeight(lane.id, st, selectedLaneId);
         const expanded = weight >= 1.65;
-        const keys =
-          lane.kind === 'route'
-            ? Array.from({ length: lane.steps }, (_, i) => `route:${lane.key}:${i}`)
-            : Array.from({ length: lane.steps }, (_, i) => `organ:${lane.key}:${i}`);
+        const steps = laneStepsLeftToRight(lane);
         return (
           <div
             key={lane.id}
@@ -970,7 +1001,7 @@ export function BoardLab(): ReactElement {
               ) : null}
             </div>
             <div style={{ display: 'flex', gap: 2, flex: 1, minHeight: 0 }}>
-              {keys.map((k, idx) => renderSlot(k, `${idx + 1}`, !expanded))}
+              {steps.map((s) => renderSlot(s.key, s.label, !expanded))}
             </div>
           </div>
         );
@@ -1068,7 +1099,21 @@ export function BoardLab(): ReactElement {
           >
             {statusNote}
           </span>
-          {phaseBtn ? (
+          {gameWon || gameLost ? (
+            <span
+              data-lab-game-ended={gameWon ? 'won' : 'lost'}
+              style={{
+                padding: '4px 10px',
+                borderRadius: 8,
+                fontWeight: 900,
+                fontSize: 12,
+                background: gameWon ? COLOUR.mint : COLOUR.coral,
+                color: gameWon ? COLOUR.mintInk : COLOUR.onDark,
+              }}
+            >
+              {gameWon ? 'WON' : 'LOST'}
+            </span>
+          ) : phaseBtn ? (
             <button
               type="button"
               data-lab-phase-btn={phaseBtn.action}
@@ -1291,7 +1336,7 @@ export function BoardLab(): ReactElement {
                   overflow: 'hidden',
                 }}
               >
-                {renderCellPic(ck, 28)}
+                {renderCellPic(ck, 36)}
               </button>
             );
           })}

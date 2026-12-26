@@ -1,14 +1,18 @@
-import { LocalSession, MemoryStorage, seededDice } from '@immunity-wars/session';
+import { MODES } from '@immunity-wars/content';
+import { LocalSession, MemoryStorage, poolFor, seededDice } from '@immunity-wars/session';
 import { offeredActions } from '@immunity-wars/ui';
 import { describe, expect, it } from 'vitest';
 
 import {
+  BUSY_PLACED,
+  BUSY_WRITTEN,
   SIZE_PRESETS,
   buildLanes,
   computeLaneStatuses,
   entryDisplayLabel,
   invaderArtPath,
   laneRowWeight,
+  laneStepsLeftToRight,
   locationKey,
   nextPhaseButton,
 } from './boardLayout';
@@ -96,27 +100,57 @@ describe('boardLayout helpers', () => {
     session.dispose();
   });
 
-  it('reaches a crowded ~turn 7 opening deterministically across replays', async () => {
-    const run = async (): Promise<number> => {
+  it('orders route steps 5→1→hub and branch steps branch→1→organ(0) left-to-right', () => {
+    const route = buildLanes(['heart']).find((l) => l.id === 'route:nose')!;
+    const rSteps = laneStepsLeftToRight(route);
+    expect(rSteps.map((s) => s.step)).toEqual([5, 4, 3, 2, 1]);
+    expect(rSteps[0]?.key).toBe('route:nose:5');
+    expect(rSteps[4]?.key).toBe('route:nose:1');
+
+    const branch = buildLanes(['lungs']).find((l) => l.id === 'organ:lungs')!;
+    const bSteps = laneStepsLeftToRight(branch);
+    expect(bSteps.map((s) => s.step)).toEqual([3, 2, 1, 0]);
+    expect(bSteps[0]?.key).toBe('organ:lungs:3');
+    expect(bSteps[3]?.key).toBe('organ:lungs:0');
+
+    // Every germ step maps to its exact box left-to-right
+    for (const s of rSteps) {
+      expect(locationKey({ zone: 'route', lane: 'nose', step: s.step })).toBe(s.key);
+    }
+    for (const s of bSteps) {
+      expect(locationKey({ zone: 'branch', organ: 'lungs', step: s.step })).toBe(s.key);
+    }
+  });
+
+  it('starts the busy opening alive with whole organs on BOTH 7-organ and 16-organ pools', async () => {
+    for (const modeId of ['standard', 'fullBody'] as const) {
+      const mode = MODES.find((m) => m.id === modeId);
+      const pool = mode && mode.id !== 'standard' ? poolFor(mode.packs) : undefined;
       const s = LocalSession.createGame(
-        { difficulty: 'normal' },
-        { storage: new MemoryStorage(), saveId: 't7', rails: { dice: seededDice(20261226) } },
+        {
+          difficulty: 'normal',
+          ...(pool ? { pool } : {}),
+          placed: [...BUSY_PLACED],
+          written: [...BUSY_WRITTEN],
+        },
+        {
+          storage: new MemoryStorage(),
+          saveId: `busy-${modeId}`,
+          rails: { dice: seededDice(20261226) },
+        },
       );
-      for (let guard = 0; guard < 24 && Number(s.getView().game['turn']) < 7; guard += 1) {
-        const g = s.getView().game;
-        const btn = nextPhaseButton(String(g['phase']), g['drawn'] !== null);
-        if (!btn) break;
-        await s.sendAction({ action: btn.action });
-      }
+      await s.sendAction({ action: 'draw' });
       const g = s.getView().game;
-      const count = Array.isArray(g['invaders']) ? g['invaders'].length : 0;
+      expect(g['won'], `${modeId} should not be won`).not.toBe(true);
+      expect(g['lost'], `${modeId} should not be lost`).toBeFalsy();
+      const invs = (g['invaders'] as unknown[] | undefined) ?? [];
+      expect(invs.length, `${modeId} should be crowded`).toBeGreaterThanOrEqual(6);
+      const organs = (g['organs'] as Record<string, { hp: number; max: number }> | undefined) ?? {};
+      for (const [k, o] of Object.entries(organs)) {
+        expect(o.hp, `${modeId} organ ${k} should start whole`).toBe(o.max);
+      }
       s.dispose();
-      return count;
-    };
-    const a = await run();
-    const b = await run();
-    expect(a).toBe(b);
-    expect(a).toBeGreaterThanOrEqual(2);
+    }
   });
 
   it('maps diseases to real clay board artwork paths', () => {
@@ -135,13 +169,15 @@ describe('boardLayout helpers', () => {
     const lanes = buildLanes(['heart', 'brain']);
     const statuses = computeLaneStatuses(
       lanes,
-      [{ zone: 'branch', organ: 'brain', step: 2 }],
-      [{ zone: 'route', lane: 'nose', step: 1 }],
+      [{ zone: 'branch', organ: 'brain', step: 0 }],
+      [{ zone: 'route', lane: 'nose', step: 4 }],
       { heart: { hp: 3, max: 3 }, brain: { hp: 1, max: 2 } },
       'route:gut',
     );
     expect(statuses['organ:brain']?.critical).toBe(true);
     expect(statuses['organ:brain']?.urgent).toBe(true);
+    // Step 4 on a route is far from the bloodstream, NOT urgent!
+    expect(statuses['route:nose']?.urgent).toBe(false);
     expect(statuses['route:nose']?.busy).toBe(true);
     expect(statuses['organ:heart']?.busy).toBe(false);
 

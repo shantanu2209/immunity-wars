@@ -199,6 +199,52 @@ export interface LaneStatus {
   readonly busy: boolean;
 }
 
+export function laneStepsLeftToRight(lane: LaneDescriptor): {
+  readonly step: number;
+  readonly key: string;
+  readonly label: string;
+}[] {
+  if (lane.kind === 'route') {
+    // Engine walks route steps DOWN: len (entrance, e.g. 5) -> ... -> 1 -> bloodstream hub.
+    return Array.from({ length: lane.steps }, (_, i) => {
+      const step = lane.steps - i;
+      return {
+        step,
+        key: `route:${lane.key}:${step}`,
+        label: step === lane.steps ? `In (${step})` : step === 1 ? '1 → Hub' : String(step),
+      };
+    });
+  }
+  // Engine walks branch steps DOWN: branch (hub side, e.g. 3) -> ... -> 1 -> 0 (organ itself).
+  return Array.from({ length: lane.steps + 1 }, (_, i) => {
+    const step = lane.steps - i;
+    return {
+      step,
+      key: `organ:${lane.key}:${step}`,
+      label: step === lane.steps ? `Hub (${step})` : step === 0 ? 'Organ (0)' : String(step),
+    };
+  });
+}
+
+/**
+ * Repeatable crowded ~turn-7 placement (all organs whole, several lanes busy, some germs near
+ * the bloodstream/organs) using the engine's real `placed` mechanism — safe on BOTH 7 and 16 organs!
+ */
+export const BUSY_PLACED = [
+  { dz: 'Influenza', step: 1 },
+  { dz: 'Cholera', step: 2 },
+  { dz: 'Tetanus', step: 3 },
+  { dz: 'Dengue', step: 2 },
+  { dz: 'Strep throat', step: 4 },
+  { dz: 'Tuberculosis', step: 5 },
+] as const;
+
+export const BUSY_WRITTEN: readonly (readonly string[])[] = [
+  ['Pneumonia'],
+  ['Malaria'],
+  ['Measles'],
+];
+
 export function computeLaneStatuses(
   lanes: readonly LaneDescriptor[],
   invaders: readonly LocatedLike[],
@@ -215,12 +261,13 @@ export function computeLaneStatuses(
     const max = typeof org?.max === 'number' ? org.max : 1;
     const damaged = lane.kind === 'organ' && hp < max;
     const critical = lane.kind === 'organ' && hp <= 1 && max > 0;
+    // Engine counts DOWN toward the target: low step numbers are closest to danger!
     const urgent =
       damaged ||
       critical ||
       invHere.some((iv) => {
-        const step = Number(iv.step ?? 0);
-        return lane.kind === 'organ' ? step >= lane.steps - 1 : step >= lane.steps - 2;
+        const step = Number(iv.step ?? lane.steps);
+        return lane.kind === 'organ' ? step <= 1 : step <= 2;
       });
     const busy = lane.id === selectedLaneId || invHere.length > 0 || cellHere.length > 0 || urgent;
     out[lane.id] = {
