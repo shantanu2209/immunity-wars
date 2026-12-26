@@ -1632,8 +1632,8 @@ const CONTROLS: readonly Control[] = [
     file: 'packages/ui/src/play/AnatomyView.tsx',
     mutate: (t) =>
       t.replace(
-        ' ?? fullPos[m.place] ?? allOverPos[m.place] ?? null;',
-        ' ?? fullPos[m.place] ?? null;',
+        ' ?? fullPos[m.name] ?? allOverPos[m.name] ?? null;',
+        ' ?? fullPos[m.name] ?? null;',
       ),
     gate: 'pnpm --filter @immunity-wars/ui test',
     expect: 'organs the body figure has no place for',
@@ -1749,6 +1749,19 @@ const CONTROLS: readonly Control[] = [
     mutate: (t) => t.replace(/\n {2}"title\.class": "[^"\n]*",/, ''),
     gate: 'pnpm --filter @immunity-wars/content exec vitest run src/i18n-locales.test.ts',
     expect: 'bn/ui IS MISSING: title.class',
+  },
+  {
+    id: 'lesson-names-the-button-that-is-there',
+    why: '26 December 2026: the lesson told a beginner to tap Plan your turn, a button gone since 25 November, in twenty languages, and the walk passed because it presses what is lit. With one old sentence put back in Tamil, the test must FAIL naming it.',
+    file: 'packages/content/src/i18n/ta/ui.json',
+    mutate: (t) => {
+      const j = JSON.parse(t) as Record<string, unknown>;
+      const s = (j['strings'] ?? j) as Record<string, string>;
+      const said = s['guide.t3.cards'] ?? '';
+      return t.replace(said, said.replace(s['play.beginCommand'] ?? '', s['reveal.plan'] ?? ''));
+    },
+    gate: 'pnpm --filter @immunity-wars/content exec vitest run src/i18n-buttons.test.ts',
+    expect: 'ta guide.t3.cards NAMES A BUTTON THAT IS NOT THERE',
   },
   {
     id: 'hi-placeholders-are-kept',
@@ -3630,6 +3643,23 @@ const CONTROLS: readonly Control[] = [
       t.replace('node.hp <= 0 || held.length >= LYMPH_NODES.holds ||', 'node.hp <= 0 ||'),
     gate: 'pnpm --filter @immunity-wars/equivalence exec vitest run src/queue-rules.test.ts',
     expect: 'A FULL NODE LET A CELL ACROSS',
+  },
+  {
+    id: 'queue-q26-filariasis-can-be-drawn',
+    why: 'Queue Q26: a filarial worm that settles in a node has no organ to burrow into. With the port naming one again, the draw throws: the queue’s test must FAIL saying drawing Filariasis stopped the game.',
+    file: 'packages/engine/src/actions.ts',
+    mutate: (t) =>
+      t.replace("else if (c.type === 'worm' && iv.organ)", "else if (c.type === 'worm')"),
+    gate: 'pnpm --filter @immunity-wars/equivalence exec vitest run src/queue-rules.test.ts',
+    expect: 'DRAWING FILARIASIS STOPPED THE GAME',
+  },
+  {
+    id: 'body-gut-organ-is-not-the-gut-way-in',
+    why: 'In the whole body the gut is an organ and a way in. With one id for both, a germ in the gut is counted at the way in too: the session’s test must FAIL saying two places share one id.',
+    file: 'packages/ui/src/play/planning.ts',
+    mutate: (t) => t.replace("const ORGAN_PLACE = 'organ:';", "const ORGAN_PLACE = '';"),
+    gate: 'pnpm --filter @immunity-wars/session-tests exec vitest run src/hidden-and-body.test.ts',
+    expect: 'TWO PLACES SHARE ONE ID',
   },
   {
     id: 'queue-q27-an-own-germ-comes-through-no-door',
