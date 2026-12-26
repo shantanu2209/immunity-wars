@@ -946,7 +946,9 @@ export function OvalPlay({
         sub={
           danger.length > 0
             ? 'These reach an organ and damage it:'
-            : 'Tap a cell to move it, the B-Cell to make antibodies, or a germ to see what can stop it. No organ is about to be hurt.'
+            : Number(g['turn'] ?? 1) > 1
+              ? 'No organ is about to be hurt.'
+              : 'Tap a cell to move it, the B-Cell to make antibodies, or a germ to see what can stop it. No organ is about to be hurt.'
         }
       >
         {danger.slice(0, 4).map((q) => (

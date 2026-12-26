@@ -1243,10 +1243,7 @@ const CONTROLS: readonly Control[] = [
     why: 'Section 91: the oval play screen is on UAT until he rules it public. With it built whatever the build is, the build test must FAIL saying it is in the public build.',
     file: 'packages/app/src/main.tsx',
     mutate: (t) =>
-      t.replace(
-        "const OvalPlay = import.meta.env.MODE === 'uat'",
-        "const OvalPlay = import.meta.env.MODE !== 'x'",
-      ),
+      t.replace(/(const OvalPlay =\s+import\.meta\.env\.MODE) === 'uat'/, "$1 !== 'x'"),
     gate: 'pnpm --filter @immunity-wars/app exec vitest run src/entries-build.test.ts',
     expect: 'THE OVAL PLAY SCREEN IS IN THE PUBLIC BUILD',
   },
