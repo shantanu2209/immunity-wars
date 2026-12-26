@@ -1,35 +1,46 @@
 # Kept for later
 
-Two lists, so that nothing is lost: ideas put off, and ideas turned down with the reason. From the
-review of 26 December 2026 of Antigravity's overhaul plan ([`LOOK_PLAN.md`](LOOK_PLAN.md) §89).
-Coming back to one is Shantanu's word.
+Everything put off or turned down in the overhaul's reviews, so that nothing is lost, each with what
+brings it back. Agreed by Shantanu on 26 December 2026 ([`LOOK_PLAN.md`](LOOK_PLAN.md) §90). What is
+planned, step by step, is in [`OVERHAUL.md`](OVERHAUL.md). Coming back to one is his word.
 
-## Put off
+## After the overhaul, or beside it
 
-| Idea | Why not now | What is ready for it |
+| Idea | What brings it back | What is ready for it |
 |---|---|---|
-| **Paid packs:** the core game free, outbreak campaigns and the full body paid for once; no ads, energy timers, loot boxes or children's accounts | Few players yet: getting people to stay comes first. What is paid and how is not ruled | Packs marked free or locked, and the unlock layer (§52). On UAT: the full body, the newborn and the weakened body (§83), Nipah (§86 to §88) |
-| Board looks (themes) sold as an extra | The one look comes first | Nothing |
-| A classroom edition | Its own piece of work | The school class on the test builds (§50) |
-| More outbreaks: cholera 1854, polio, smallpox | They wait for his check of Nipah | The scenario machinery (§86) |
-| A daily game, the same for everyone that day | Step 6 of the order; a mode of its own | Games on fixed dice (`startScenario`) |
-| A short game of about five turns | Step 6; a new mode, so its rules need a ruling | Scenarios may set a last turn |
-| A collection of diseases beaten, kept on the device | Step 6 | `packages/app/src/badges.ts` keeps badges the same way |
-| A picture of a win to share | After the win screen is redrawn | Nothing |
-| A QR code in the lobby, and a "help here" mark on the board | After the play screen's own changes | Nothing |
-| A body figure made in Blender, in place of the drawn outline | After the cells | The Clay pipeline |
-| A new app icon in the game's own clay | After the cells, with new store pictures | `pnpm art:icon` |
-| Bots filling empty seats in a room | After the bots exist | The room gives unheld seats to the captain (§85) |
+| **An upright layout for phones** | Everything else planned is done, and landscape is found wanting | The rough drawing measured on 26 December (§89) |
+| **More testers,** new players above all, and people who use a screen reader | Whenever someone can. A bonus: nothing waits for it | Codex's checks, at the foot of `OVERHAUL.md` |
+| **A slower phone, measured** | Whenever one can be borrowed. The same | `pnpm android:check --measure` |
+| **Paid packs,** with no ads, timers, loot boxes or children's accounts | More people playing, and a ruling on what and how | Packs marked free or locked, and the unlock layer (§52) |
+| **Board looks sold as an extra** | The one good look is finished | Nothing |
+| **A classroom edition** | Its own project | The school class on the test builds (§50) |
+
+## Planned in a later step
+
+Listed here too because they were put off from where they were first asked for. Reaching that
+step is what brings each back.
+
+| Idea | Step |
+|---|---|
+| A picture of a win to share; the body's figure in clay; a new app icon | After 4 |
+| A QR code to join a room; the "Help here" mark, with the group's other messages | 5 |
+| New store pictures and trailer | Just before the release in 6 |
+| An opening screen, the share button, the request for a rating, a smaller Android app | The next store update |
+| A daily game; a collection, with a stamp for the first win over each disease; more outbreaks (cholera 1854, polio, smallpox) | 7 |
+| A five-turn quick game, together with Codex's three short rescues | 7 |
+| Bots filling empty seats in a room | After the bots exist, and 5 |
+| Stars for a win | When a rule for earning them has been put to Shantanu |
 
 ## Turned down, and what would change that
 
 | Idea | Why | Look again if |
 |---|---|---|
-| Leave the largest board picture (`board@5x.webp`) out of what a phone stores | A phone of the S25's density draws exactly that picture, so with no network the board would be missing | The board is drawn from another picture |
-| Rewrite how the lesson's highlight follows the screen | No slowdown was measured, and what it would be replaced with does not see a moving piece | The lesson is measured dropping frames |
-| A deep cobalt NK Cell | 1.5 to 2.5 against the base's dark well, where the gate asks 3 | The well's colour changes |
-| A first battle where the Monocyte swallows an uncoated bacterium | The rules, and the biology they teach, coat it first. A free virus works as the rules stand | Never as drawn |
-| A graphics library (PixiJS) over the board | The board was ruled to be pictures on the page (§12) | A wanted effect cannot hold 60 frames a second without it, measured on the S25 |
-| Recorded sound files | Sounds are made in code, by ruling, at no cost | The improved sounds still fall short by ear; then with a licence recorded in [`ASSETS.md`](ASSETS.md) |
-| Unity, Godot or React Native | The gap is art, motion and clarity, not technology | The S25 measurement inside the app fails |
-| Making the round board bigger as it is | It already fills the phone's width | It is redrawn in another shape (step 5) |
+| Leave the largest board picture (`board@5x.webp`) out of what a phone stores | A phone of the S25's density draws exactly that picture, so with no network the board would be missing | The board is drawn from another picture, which step 2 may do |
+| Rewrite how the lesson's highlight follows the screen | No slowdown was measured, and what would replace it does not see a moving piece | The lesson is measured dropping frames |
+| A deep cobalt NK Cell | 1.5 to 2.5 against the base's dark well, where the gate asks 3 | The well's colour changes, or the cell loses its well |
+| A first battle where the Monocyte swallows a bacterium at once | The rules, and the biology they teach, coat it first | Never as drawn. Codex's ambush is used |
+| A canvas or a graphics library (PixiJS) for effects | The board was ruled to be pictures on the page (§12) | A wanted effect cannot hold 60 frames a second without it, measured on the S25 |
+| Recorded sound files | Sounds are made in code, by ruling, at no cost | The improved sounds still fall short by ear; then free ones, with the licence recorded in [`ASSETS.md`](ASSETS.md) |
+| Small fixes sent straight to the live game | They would miss his look on UAT | He says so for one |
+| Unity, Godot or React Native | The gap is art, motion and clarity, not technology | The game cannot hold its frame rate on the S25 |
+| One button that makes an antibody and uses it | Two clear steps teach the biology, and are three taps in all | Three is still too many when played |

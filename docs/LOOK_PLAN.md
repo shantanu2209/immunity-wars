@@ -6053,7 +6053,7 @@ He also asked for the old debug tool back; for testing by playing through the re
 player would; for bots of several strengths, playing with every tool a player has; and for the ideas
 put off and turned down to be kept, which is [`LATER.md`](LATER.md). The way each is done was put
 to him the same day, and what he ruled is below. The first brief is
-[`briefs/antigravity-step-1.md`](briefs/antigravity-step-1.md).
+a draft, removed the same day (§90).
 
 **The order, all on UAT first:** (1) the play screen: the cell row, the germ tapped first, the
 forecast, Undo, small faults; (2) a first minute that is played; (3) the seven cells redrawn, their
@@ -6124,3 +6124,49 @@ screens,** which is what locked decision #1 waited for. What the overhaul adds i
 **Lanes in play,** from about 140 short games of the whole body by rough bots that mostly lose, so
 long games are under-counted: 1 or 2 organs with germs on most turns, 4 or fewer on nine in ten, 8 at
 most; 1 or 2 ways in, 5 at most. The rules allow all 22 at once.
+
+## 90. Ruled 26 December 2026: the three reviews, and what is tried
+
+Codex's review came in the same day. Shantanu asked that nothing in it be turned down before he had
+seen it in detail, so every recommendation that Claude would have changed was put to him, sixteen in
+all, and he answered each:
+
+| # | What was put | Ruled |
+|---|---|---|
+| 1 | Which landscape boards to try | *"Let's try all rather than speculate"*: a small fixed map with the chosen lane large beside it, today's round board used the same way, and all 22 lanes at once |
+| 2 | Codex's sizes, or sizes fitted to the S25 | *"Try both see how it looks/fits"* |
+| 3 | Upright phones | **One layout, landscape.** *"we need to freeze one layout otherwise too [much] wasted effort"*. Upright is looked at only after everything else planned |
+| 4 | Germs with sharper outlines or a dark base | **Tried,** though §13 keeps hard edges for toxins and bases for your own cells. **The cells may be redrawn altogether,** *"like not even using circular cells"*: different shapes, and perhaps sizes |
+| 5 | Coral only for harm | **Yes,** with more colours added to the kit where needed |
+| 6 | Game symbols on the cells themselves | **Yes:** *"Makes it easier to differentiate between cells and even what they do to an extent"* |
+| 7 | New cards on a screen of their own, or on the board | **Both tried** |
+| 8 | Separate switches for sound and vibration | **Yes.** It replaces the one switch of §13 |
+| 9 | Testing with new players | **Welcome as a bonus;** nothing waits on it |
+| 10 | Measuring a slower phone | **The same** |
+| 11 | Signals between players, such as "I can coat" | **Yes,** once explained: *"Happy to go with it."* Whose cell is whose and each player's share in step 3, the rest in step 5 |
+| 12 | The full body's extra rules at once, or by difficulty | **Both tried** |
+| 13 | The 0 Action Points Codex saw | **Looked into** |
+| 14 | The app's board against the printed one | *"It should be optimised for digital consumption. It need not rely on the physical board at all."* |
+| 15 | The lesson's wrong button ([`FINDINGS.md`](FINDINGS.md) #137), fixed live at once | **No:** it goes live with the next sizeable release |
+| 16 | Steps 1 and 2 to Antigravity | **Yes,** after ruling on Antigravity's own ideas the same way |
+
+Everything else Codex recommended was listed to him as taken as written.
+
+**Antigravity's ideas** were then put to him the same way, thirty-two of them: seven to turn down or
+change, ten for later, fifteen for the plan. *"Agree with the plan. Make sure the stuff you say we will
+pick later is there somewhere."* [`OVERHAUL.md`](OVERHAUL.md) holds what each step has in it, and
+[`LATER.md`](LATER.md) everything put off or turned down, with what brings it back.
+
+**The order:** (1) small faults, the report tool, the library made ready; (2) the three boards and
+sketches of the cells, and he picks; (3) the play screen on it; (4) the first battle finished
+completely; (5) every other screen, language and playing together; (6) one body for everyone, on the
+web and Android together, after the bots have checked it; (7) short rescues, the daily game, the
+collection, outbreaks.
+
+**What changed in Claude's own proposals because of Codex's:** making and using an antibody stays two
+clear steps, three taps where it is six today, and not one combined button; and the first battle
+teaches the ambush, standing one step ahead of a coated bacterium.
+
+**No brief,** ruled last: *"Don't make a brief. Just give it access to the plan and let it execute
+steps 1 and 2 the way it sees fit."* The draft written for §89 is removed; its facts are in
+[`OVERHAUL.md`](OVERHAUL.md).
