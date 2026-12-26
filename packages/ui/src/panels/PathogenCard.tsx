@@ -75,10 +75,13 @@ const ROW: CSSProperties = {
 
 export function PathogenCard({
   subject,
+  extraNote,
   whyBoxes,
   onWhy,
 }: {
   subject: PathogenCardSubject;
+  /** Optional library note shown when this disease is not dealt in today's standard game. */
+  extraNote?: string | undefined;
   /**
    * The why boxes that explain this disease's own mechanic, from `whyForDisease`. Passed in
    * rather than computed here, because this component is also the card the INSPECT SHEET opens
@@ -190,6 +193,22 @@ export function PathogenCard({
         {subject.remembered ? (
           <div style={{ marginTop: 8, fontSize: '0.8125rem', color: TONE.good, fontWeight: 800 }}>
             {t('card.memory')}
+          </div>
+        ) : null}
+        {extraNote ? (
+          <div
+            data-card-extra=""
+            style={{
+              marginTop: 8,
+              padding: '6px 10px',
+              borderRadius: 10,
+              background: COLOUR.creamSunk,
+              color: COLOUR.inkSoft,
+              fontSize: '0.8125rem',
+              fontWeight: 700,
+            }}
+          >
+            {extraNote}
           </div>
         ) : null}
         {subject.now !== null ? (
