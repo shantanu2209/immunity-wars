@@ -6066,5 +6066,6 @@ tutor offered; 368 diseases in the library where the live app has 107; 15.74 MB 
 where the live app stores 9.65.
 
 **A rough bot, tried and not kept,** that looks one action ahead with nearly every action a player
-has: Easy 17 won of 17, Normal 1 of 18, Hard 0 of 21. Too few games to be a rate. It says that a bot
+has: Easy 17 won of 17, Normal 1 of 18, Hard 0 of 21, on its
+second version (its first, two ways: 8 of 10, 1 of 17, 0 of 21). Too few games to be a rate. It says that a bot
 better than the reference one is easy to make, and that Hard needs one that plans.
