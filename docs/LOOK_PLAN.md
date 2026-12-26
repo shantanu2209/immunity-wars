@@ -6051,8 +6051,8 @@ answered:
 
 He also asked for the old debug tool back; for testing by playing through the real controls, as a
 player would; for bots of several strengths, playing with every tool a player has; and for the ideas
-put off and turned down to be kept, which is [`LATER.md`](LATER.md). **The way each is done was put
-to him the same day and is not ruled when this was written.** The first brief is a draft:
+put off and turned down to be kept, which is [`LATER.md`](LATER.md). The way each is done was put
+to him the same day, and what he ruled is below. The first brief is
 [`briefs/antigravity-step-1.md`](briefs/antigravity-step-1.md).
 
 **The order, all on UAT first:** (1) the play screen: the cell row, the germ tapped first, the
@@ -6069,3 +6069,22 @@ where the live app stores 9.65.
 has: Easy 17 won of 17, Normal 1 of 18, Hard 0 of 21, on its
 second version (its first, two ways: 8 of 10, 1 of 17, 0 of 21). Too few games to be a rate. It says that a bot
 better than the reference one is easy to make, and that Hard needs one that plans.
+
+### Ruled the same day: the report tool, the diseases, GitHub, and the brief
+
+> *"1. Debug tool definitely UAT only that never goes into production (at least not switched on). [...] Basically we only really need to hold back the premium only content. Rest the stuff that will forever remain free can go live whenever convenient (after it is ready and tested of course). 2. Agree 3. Looks fairly ok. Just don't make it too restrictive [...] instead of saying don't do X say don't break rule X, if something requires a change to the rule, stop and report with reasoning."*
+
+- **The report tool is on UAT only.**
+- **Only premium content is held back.** The library's 261 new diseases may go public once ready:
+  202 are in free packs, and 59 come with locked packs and are free to read, as ruled on
+  18 December (§66, D4). What they still want was put to him: a second check of their facts, a mark
+  for those today's game does not deal, and a smaller download.
+- **GitHub: the rule was there already,** which he had been told it was not. `main` asked for a pull
+  request with `ci-green` passed, and let the owner's own login go round it. That exception is
+  removed, 26 December 2026, so it binds every change made with his login too.
+- **The brief is rewritten:** it gives problems and not solutions, and any rule may be questioned by
+  reporting it with reasons. He decides.
+- **On hold, the same day:** *"We should actually wait for a bit. I would like codex to do a similar
+  review of the game (like AG did) independently. [...] Then we can tweak the plan accordingly before
+  getting AG to start implementing."* This section, the brief and `LATER.md` stay on their branch and
+  out of `main` until then, so that the review is independent.
