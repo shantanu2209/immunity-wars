@@ -962,7 +962,7 @@ describe("the table's fixed messages (protocol v3)", () => {
     const germ = (room.game as { invaders: { id: string }[] }).invaders[0]?.id ?? '';
     expect(germ).not.toBe('');
     const point = (message: string, about?: string): readonly { message: unknown }[] =>
-      step(room, { kind: 'say', ref: 'b', message, about }).out;
+      step(room, { kind: 'say', ref: 'b', message, about }, 0).out;
     expect(point('help', germ)).toEqual([
       { to: 'all', message: { kind: 'said', from: 2, message: 'help', about: germ } },
     ]);
