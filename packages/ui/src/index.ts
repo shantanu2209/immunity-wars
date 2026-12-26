@@ -40,6 +40,7 @@ export {
   budgetsOf,
   drawersFor,
   perspectiveOf,
+  planned,
   poolLeft,
   removePoint,
   seenBy,
@@ -242,6 +243,11 @@ export {
   type GuideStage,
 } from './guide/model';
 
+export { Announcer } from './play/Announcer';
+export { createFrameStore } from './play/frameStore';
+export { SPOKEN_ONLY } from './kit/spoken';
+export { TableView } from './panels/TableView';
+export { TableMessages, sayText, type TableLine } from './panels/TableMessages';
 export { Spotlight } from './guide/Spotlight';
 
 // THE CLAY KIT (stage L3, docs/LOOK_PLAN.md §13) is NOT exported from here. It has its own entry,

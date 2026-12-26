@@ -9,21 +9,29 @@
  * language, before this leaves UAT.
  */
 import { FAMILIES, type Lesson } from '@immunity-wars/content';
+import type { Seat } from '@immunity-wars/protocol';
 import type { BurstFrame, SessionView, ViewState } from '@immunity-wars/session';
 import {
+  Announcer,
   CellCard,
   GUIDE_START,
   Drawer,
   LogPanel,
   PathogenCard,
+  SPOKEN_ONLY,
   Spotlight,
+  TableMessages,
+  TableView,
+  addPoint,
   afterAccepted,
   afterTold,
+  allocationActions,
   beatText,
   beatsToPlay,
   bodyOffers,
   cellDisplayName,
   cellRoleText,
+  createFrameStore,
   chapterOf,
   diseaseDisplayName,
   dockRows,
@@ -37,14 +45,25 @@ import {
   offeredActions,
   organDisplayName,
   organEffectText,
+  perspectiveOf,
   pieceFor,
+  planned,
+  planningModel,
+  poolLeft,
   produceFor,
+  refusalText,
+  removePoint,
   residentDisplayName,
   revealCrisis,
   routeDisplayName,
+  sayText,
+  seenBy,
   spreadStory,
   stepCount,
+  tableChanges,
+  tableSummary,
   t as text,
+  turnLine,
   turnShort,
   typeDisplayName,
   useNavLayer,
@@ -55,6 +74,8 @@ import {
   type GuidePos,
   type PathogenCardSubject,
   type PlaySessionLike,
+  type Table,
+  type TableLine,
   type StoryLine,
 } from '@immunity-wars/ui';
 import { kitAudio, type KitSound } from '@immunity-wars/ui/kit';
@@ -69,6 +90,7 @@ import {
   type ReactNode,
 } from 'react';
 
+import { Spoken, nodeText } from './Spoken';
 import { BoardPicture, type Tap } from './BoardPicture';
 import { laneOf, oval } from './layouts';
 import { ovalStops, ovalWords } from './lesson';
@@ -80,6 +102,7 @@ import {
   germClass,
   germsOf,
   groupsOf,
+  nodesOf,
   organsOf,
   reachedNext,
   residentsOf,
@@ -119,6 +142,7 @@ export function Clay({
   big = false,
   off = false,
   hook,
+  label,
   marks,
 }: {
   children: ReactNode;
@@ -127,6 +151,8 @@ export function Clay({
   big?: boolean;
   off?: boolean;
   hook?: string;
+  /** What a screen reader says for it, when its face is only a sign. */
+  label?: string;
   /** What the lesson's light finds it by. */
   marks?: Readonly<Record<`data-${string}`, string>>;
 }): ReactElement {
@@ -139,6 +165,7 @@ export function Clay({
     <button
       type="button"
       data-press={hook}
+      aria-label={label}
       {...marks}
       aria-disabled={off}
       onClick={onPress}
@@ -243,6 +270,11 @@ export function OvalPlay({
   onUpright = null,
   cardsOwnScreen = false,
   guide = null,
+  table = null,
+  onAssignSeat = null,
+  tableRefusal = null,
+  tableSaid = [],
+  onSay = null,
 }: {
   session: PlaySessionLike;
   onMenu: () => void;
@@ -259,8 +291,17 @@ export function OvalPlay({
     start?: GuidePos;
     onChapter?: (n: number) => void;
   } | null;
+  /** A GAME PLAYED TOGETHER, each as the play screen takes it: the room, and what is done and said at it. */
+  table?: Table | null;
+  onAssignSeat?: ((seat: Seat, to: number) => void) | null;
+  tableRefusal?: { code: string; detail?: string } | null;
+  tableSaid?: readonly { at: number; from: number; message: string }[];
+  onSay?: ((message: string) => void) | null;
 }): ReactElement {
-  const [view, setView] = useState<SessionView>(() => session.getView());
+  const [auth, setAuth] = useState<SessionView>(() => session.getView());
+  // WHOSE Action Points, whose pieces and whose steps, together; alone all of them are the player's.
+  const p = useMemo(() => perspectiveOf(table), [table]);
+  const view = useMemo(() => seenBy(auth, p), [auth, p]);
   const [focus, setFocus] = useState<Focus>({ kind: 'none' });
   const [note, setNote] = useState<string | null>(null);
   const [beat, setBeat] = useState<{ list: readonly BurstFrame[]; i: number } | null>(null);
@@ -269,17 +310,17 @@ export function OvalPlay({
   /** The turn's new cards, until the player does anything at all. */
   // A game opened again in the middle of a turn has nothing new to show.
   const [unread, setUnread] = useState(() => session.getView().game['phase'] !== 'command');
-  const [known, setKnown] = useState<ReadonlySet<string>>(
-    () => new Set(germsOf(session.getView().game).map((iv) => iv.id)),
-  );
+  /** What this turn's draw brought: the view carries no list of it, so it is what was not there before. */
+  const [fresh, setFresh] = useState<ReadonlySet<string>>(new Set());
   /** The full cards, and the messages: each a layer the back gesture and the one close put away. */
   const [about, setAbout] = useState<PathogenCardSubject | null>(null);
   const [aboutCell, setAboutCell] = useState<CellCardSubject | null>(null);
-  const [messages, setMessages] = useState(false);
+  const [messages, setMessages] = useState<'system' | 'table' | null>(null);
+  const [atTable, setAtTable] = useState(false);
   useNavLayer('pathogen-card', about !== null, () => setAbout(null));
   useNavLayer('cell-card', aboutCell !== null, () => setAboutCell(null));
-  useNavLayer('drawer', messages, () => setMessages(false));
-  const before = useRef<ViewState | null>(null);
+  useNavLayer('drawer', messages !== null, () => setMessages(null));
+  useNavLayer('table', atTable, () => setAtTable(false));
   const covered = useNavState().depth > 0;
   // THE LESSON'S PLACE. A ref beside the state, because an action is answered after the render that sent it.
   const [guidePos, setGuidePos] = useState<GuidePos>(guide?.start ?? GUIDE_START);
@@ -298,32 +339,85 @@ export function OvalPlay({
     return () => window.removeEventListener('resize', on);
   }, []);
 
+  // WHAT ARRIVES, IN ITS ORDER. Together, the others go on acting while a spread plays here, so a view that
+  // comes while beats are shown waits its turn (docs/FINDINGS.md #89). `shown` is the last one put up.
+  const shown = useRef(session.getView().game);
+  const latest = useRef(session.getView().game);
+  const waiting = useRef<SessionView[]>([]);
+  const playing = useRef(false);
+  const show = useCallback((v: SessionView): void => {
+    const was = shown.current;
+    const now = v.game;
+    shown.current = now;
+    // Together the cards are read before the points are handed out, and not again after.
+    if (now['multiplayer'] === true && now['phase'] !== 'infection') setUnread(false);
+    // A draw: nothing drawn before, something now.
+    if (!was['drawn'] && now['drawn']) {
+      const old = new Set(germsOf(was).map((iv) => iv.id));
+      setFresh(
+        new Set(
+          germsOf(now)
+            .map((iv) => iv.id)
+            .filter((id) => !old.has(id)),
+        ),
+      );
+      setUnread(true);
+    }
+    setAuth(v);
+  }, []);
+  /** The next beat, or the end of them, and then what has been waiting. */
+  const step = useCallback((all = false): void => {
+    setBeat((b) => {
+      if (b && !all && b.i + 1 < b.list.length) return { ...b, i: b.i + 1 };
+      playing.current = false;
+      return null;
+    });
+  }, []);
+  useEffect(() => {
+    if (beat) return;
+    const next = waiting.current.shift();
+    if (next) show(next);
+  }, [beat, auth, show]);
   useEffect(
     () =>
       session.subscribe((ev) => {
-        if (ev.kind === 'view') setView(ev.view);
+        if (ev.kind === 'view') {
+          latest.current = ev.view.game;
+          if (playing.current || waiting.current.length > 0) waiting.current.push(ev.view);
+          else show(ev.view);
+        }
         if (ev.kind === 'burst') {
-          const was = before.current ?? {};
+          const was = latest.current;
           const frames = ev.frames as readonly BurstFrame[];
           const play = beatsToPlay(was, frames);
           setStory(spreadStory(was, frames));
-          if (play.length > 0) setBeat({ list: play, i: 0 });
+          if (play.length === 0) return;
+          playing.current = true;
+          setBeat((b) => (b ? { ...b, list: [...b.list, ...play] } : { list: play, i: 0 }));
         }
       }),
-    [session],
+    [session, show],
   );
+
+  // Each beat is said as it is shown, for a screen reader (`Announcer`).
+  const [beatStore] = useState(createFrameStore);
+  useEffect(() => {
+    const now = beat?.list[beat.i];
+    beatStore.set(
+      beat && now
+        ? { view: now.view, label: now.label, n: beat.i + 1, of: beat.list.length, dice: now.dice }
+        : null,
+    );
+  }, [beat, beatStore]);
 
   // THE SPREAD, a beat at a time at the ruled pace; a tap skips ahead.
   useEffect(() => {
     if (!beat) return;
     const f = beat.list[beat.i];
     const dice = Array.isArray(f?.dice) && f.dice.length > 0;
-    const id = setTimeout(
-      () => setBeat(beat.i + 1 < beat.list.length ? { ...beat, i: beat.i + 1 } : null),
-      dice ? DICE_MS : FRAME_MS,
-    );
+    const id = setTimeout(() => step(), dice ? DICE_MS : FRAME_MS);
     return () => clearTimeout(id);
-  }, [beat]);
+  }, [beat, step]);
 
   const g: ViewState = beat?.list[beat.i]?.view ?? view.game;
   const phase = String(view.game['phase'] ?? '');
@@ -331,8 +425,8 @@ export function OvalPlay({
   const drawn = view.game['drawn'] ?? null;
   // The view carries no list of what a turn drew, so it is what was not in the body before the draw.
   const arrivals = useMemo(
-    () => germsOf(view.game).filter((iv) => !known.has(iv.id)),
-    [view, known],
+    () => germsOf(view.game).filter((iv) => fresh.has(iv.id)),
+    [view, fresh],
   );
   const crisis = revealCrisis(view.game, effectChips(view));
   // THE CELLS ARE THE PLAYER'S AS SOON AS THE CARDS ARE DEALT. The cards stand beside the board until the
@@ -341,7 +435,8 @@ export function OvalPlay({
   const reading =
     unread &&
     beat === null &&
-    phase === 'command' &&
+    // Together the cards are seen as they are dealt, and the captain's next step ends the wait.
+    (phase === 'command' || (p.together && phase === 'infection' && drawn !== null)) &&
     !over &&
     (arrivals.length > 0 || crisis !== null || story.length > 0);
 
@@ -359,21 +454,18 @@ export function OvalPlay({
   const held = (guide !== null && holdsTheDraw(guide.lesson, guidePos)) || covered;
   const dealt = useRef('');
   useEffect(() => {
-    if (beat || over || held || phase !== 'infection') return;
+    // The captain's steps are the captain's alone; together they are taken by hand, but for the draw.
+    if (beat || over || held || phase !== 'infection' || !p.captain) return;
+    if (drawn !== null && p.together) return;
     const step = `${String(view.game['turn'])}:${drawn === null ? 'draw' : 'begin'}`;
     if (dealt.current === step) return;
     dealt.current = step;
-    if (drawn === null) {
-      setKnown(new Set(germsOf(view.game).map((iv) => iv.id)));
-      setUnread(true);
-      void session.sendAction({ action: 'draw' });
-    } else void session.sendAction({ action: 'beginCommand' });
-  }, [session, view, beat, over, held, phase, drawn]);
+    void session.sendAction({ action: drawn === null ? 'draw' : 'beginCommand' });
+  }, [session, view, beat, over, held, phase, drawn, p]);
 
   const send = useCallback(
     async (action: Record<string, unknown>, sound: KitSound): Promise<void> => {
       const was = session.getView();
-      before.current = was.game;
       setUnread(false);
       const out = await session.sendAction(action);
       if (out.ok) {
@@ -405,9 +497,91 @@ export function OvalPlay({
     [session],
   );
 
+  // WHAT HAPPENS AT THE TABLE, said as it happens and kept to be read again: who went, who came back, who was
+  // handed what, a fixed message, and a refusal of something done there.
+  const nameOfId = useCallback(
+    (id: number): string =>
+      table?.room.members.find((m) => m.id === id)?.name ?? text('table.someone'),
+    [table],
+  );
+  const tableWas = useRef<Table | null>(null);
+  const [tableNews, setTableNews] = useState<{ at: number; text: string }[]>([]);
+  useEffect(() => {
+    if (table === null) return;
+    const lines = tableChanges(tableWas.current, table);
+    tableWas.current = table;
+    if (lines.length === 0) return;
+    setNote(lines.join(' '));
+    const at = Date.now();
+    setTableNews((was) => [...was, ...lines.map((x) => ({ at, text: x }))]);
+  }, [table]);
+  const heard = useRef(tableSaid.length);
+  useEffect(() => {
+    const last = tableSaid
+      .slice(heard.current)
+      .filter((m) => m.from !== table?.me)
+      .at(-1);
+    heard.current = tableSaid.length;
+    const words = last ? sayText(last.message) : null;
+    if (last && words !== null)
+      setNote(text('chat.saidBy', { name: nameOfId(last.from), text: words }));
+  }, [tableSaid, table, nameOfId]);
+  useEffect(() => {
+    if (tableRefusal !== null) setNote(refusalText(tableRefusal.code, tableRefusal.detail));
+  }, [tableRefusal]);
+  useEffect(() => {
+    if (note === null) return;
+    const id = setTimeout(() => setNote(null), 6000);
+    return () => clearTimeout(id);
+  }, [note]);
+  const tableLines: TableLine[] = [
+    ...tableNews.map((x) => ({ ...x, mine: false })),
+    ...tableSaid.flatMap((m) => {
+      const words = sayText(m.message);
+      return words === null
+        ? []
+        : [
+            {
+              at: m.at,
+              text: text('chat.saidBy', { name: nameOfId(m.from), text: words }),
+              mine: m.from === table?.me,
+            },
+          ];
+    }),
+  ];
+
+  // THE CAPTAIN HANDS OUT THE ACTION POINTS, on a draft that Confirm sends (`play/table.ts`).
+  const planning = beat === null ? planningModel(auth) : null;
+  const share = phase === 'allocation' ? (planning?.allocation ?? null) : null;
+  const budgets = Object.fromEntries((share?.budgets ?? []).map((b) => [b.pid, b.ap]));
+  const [draft, setDraft] = useState<Readonly<Record<string, number>>>({});
+  const [confirming, setConfirming] = useState(false);
+  useEffect(() => setDraft({}), [phase]);
+  const confirm = async (): Promise<void> => {
+    setConfirming(true);
+    const players = ((auth.game['players'] as unknown[] | undefined) ?? []).map(String);
+    for (const a of [
+      ...allocationActions(draft, budgets, players),
+      { action: 'confirmAllocation' },
+    ]) {
+      const out = await session.sendAction({ ...a });
+      if (!out.ok) {
+        kitAudio.answer('refuse');
+        setNote(engineText(out.error ?? ''));
+        break;
+      }
+    }
+    setConfirming(false);
+  };
+  /** Who this player waits for, when the next step is the captain's and this is not the captain. */
+  const waitFor = p.together && !p.captain ? (p.captainName ?? text('table.theCaptain')) : null;
+
   const command = phase === 'command' && beat === null && !over;
-  const offered = useMemo(() => (command ? offeredActions(view) : null), [view, command]);
-  const attacks = useMemo(() => (command ? attacksNow(view) : null), [view, command]);
+  const offered = useMemo(
+    () => (command ? offeredActions(view, p.seats) : null),
+    [view, command, p],
+  );
+  const attacks = useMemo(() => (command ? attacksNow(view, p.seats) : null), [view, command, p]);
   const groups = useMemo(() => groupsOf(germsOf(g)), [g]);
   const reached = useMemo(
     () => (command ? reachedNext(view) : new Map<string, number>()),
@@ -486,7 +660,7 @@ export function OvalPlay({
 
   const onTap = (t: Tap): void => {
     if (beat) {
-      setBeat(beat.i + 1 < beat.list.length ? { ...beat, i: beat.i + 1 } : null);
+      step();
       return;
     }
     if (t.kind === 'step') return moveTo(t.place);
@@ -555,7 +729,7 @@ export function OvalPlay({
     const rows = [
       ...new Map(offers.map((o) => [`${o.action}:${o.cell ?? o.organ ?? ''}`, o])).values(),
     ];
-    const make = antibodyFor(view, iv);
+    const make = antibodyFor(view, iv, p.seats);
     const cls = germClass(iv);
     const net =
       attacks?.net &&
@@ -711,7 +885,7 @@ export function OvalPlay({
   const actions = (): ReactElement[] => {
     if (!offered) return [];
     const all: readonly (BoardOffer | ButtonOffer)[] = [...offered.board, ...offered.buttons];
-    return dockRows(view).map((row) => {
+    return dockRows(view, p.seats).map((row) => {
       const one = row.offerId === null ? undefined : all.find((o) => o.id === row.offerId);
       if (one)
         return (
@@ -812,7 +986,7 @@ export function OvalPlay({
   const cellCard = (k: string): ReactElement | null => {
     if (!offered) return null;
     if (aim !== null && inReach.size > 0) return aimCard(aim);
-    if (k === 'bcell') return antibodyCard();
+    if (k === 'bcell' && p.seats.mine('bcell')) return antibodyCard();
     const c = cellsOf(view.game)[k];
     const ready = view.queries.readyTurn[k];
     return (
@@ -844,7 +1018,9 @@ export function OvalPlay({
         <Clay kind="rest" hook="about" onPress={() => setAboutCell({ cell: k, now: null })}>
           <span>About it</span>
         </Clay>
-        {dockRows(view).length === 0 ? <Soft>{offered.reason ?? cellRoleText(k)}</Soft> : null}
+        {dockRows(view, p.seats).length === 0 ? (
+          <Soft>{offered.reason ?? cellRoleText(k)}</Soft>
+        ) : null}
       </Card>
     );
   };
@@ -857,7 +1033,7 @@ export function OvalPlay({
       <Card title="Make antibodies" sub={short ? undefined : '1 AP each. Green fits a germ here.'}>
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 6 }}>
           {CLASSES.map((f) => {
-            const made = produceFor(view, f);
+            const made = produceFor(view, f, p.seats);
             const fits = groups.some((q) => germClass(q.first) === f && !q.first.unseen);
             const off = made.offer === null;
             return (
@@ -905,7 +1081,7 @@ export function OvalPlay({
           })}
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6 }}>
-          {dockRows(view).map((row) => {
+          {dockRows(view, p.seats).map((row) => {
             const one = offered.board.find((o) => o.id === row.offerId);
             return (
               <button
@@ -962,7 +1138,7 @@ export function OvalPlay({
   };
 
   const medicineCard = (): ReactElement | null => {
-    const all = bodyOffers(view).buttons;
+    const all = p.seats.body ? bodyOffers(view).buttons : [];
     return (
       <Card title="Medicines" sub={`Antivenom doses: ${String(view.game['antivenom'] ?? 0)}`}>
         {all
@@ -989,13 +1165,16 @@ export function OvalPlay({
     );
   };
 
+  const nodes = nodesOf(g, view.queries.nodes);
   const wayCard = (r: string): ReactElement => {
+    const node = nodes[r];
     const here = groups.filter((q) => laneOf(q.place) === `route:${r}`);
     return (
       <Card
         title={`${routeDisplayName(r)}: a way in`}
         sub={here.length === 0 ? 'Nothing is coming in here now.' : undefined}
       >
+        {node ? <Soft>{nodeText(node)}</Soft> : null}
         {here.map((q) => (
           <Clay key={q.key} kind="rest" onPress={() => hold({ kind: 'germ', key: q.key })}>
             <span>
@@ -1023,11 +1202,14 @@ export function OvalPlay({
       <Card
         title={danger.length > 0 ? 'About to be hurt' : 'Your turn'}
         sub={
-          danger.length > 0
+          // The captain of a table has three buttons under this, and no room for the line.
+          danger.length > 0 || (table !== null && p.seats.body)
             ? undefined
             : Number(g['turn'] ?? 1) > 1
               ? 'No organ is about to be hurt.'
-              : 'Tap a cell to move it, the B-Cell for antibodies, or a germ to see what stops it.'
+              : p.together
+                ? 'Letters say whose piece it is.'
+                : 'Tap a cell to move it, the B-Cell for antibodies, or a germ to see what stops it.'
         }
       >
         {danger.slice(0, 4).map((q) => (
@@ -1063,18 +1245,28 @@ export function OvalPlay({
             display: 'grid',
             gridTemplateColumns: '1fr 1fr',
             gap: 6,
-            position: 'sticky',
+            // Three of them, played together, would cover what they stand under.
+            position: table ? 'static' : 'sticky',
             bottom: -9,
             background: '#F4E3C3',
             paddingBottom: 4,
           }}
         >
-          <Clay kind="rest" hook="medicine" onPress={() => hold({ kind: 'medicine' })}>
-            <span style={{ fontSize: 13 }}>Medicines</span>
-          </Clay>
-          <Clay kind="rest" hook="messages" onPress={() => setMessages(true)}>
+          {table ? (
+            <Clay kind="rest" hook="table" onPress={() => setAtTable(true)}>
+              <span style={{ fontSize: 13 }}>Players</span>
+            </Clay>
+          ) : null}
+          <Clay kind="rest" hook="messages" onPress={() => setMessages(table ? 'table' : 'system')}>
             <span style={{ fontSize: 13 }}>Messages</span>
           </Clay>
+          {p.seats.body ? (
+            <div style={{ display: 'grid', ...(table ? { gridColumn: '1 / -1' } : { order: -1 }) }}>
+              <Clay kind="rest" hook="medicine" onPress={() => hold({ kind: 'medicine' })}>
+                <span style={{ fontSize: 13 }}>Medicines</span>
+              </Clay>
+            </div>
+          ) : null}
         </div>
       </Card>
     );
@@ -1174,6 +1366,73 @@ export function OvalPlay({
       </Middle>
     );
 
+  /** The captain hands the points out; the others watch what is confirmed. */
+  const shareCard = (slot: NonNullable<typeof share>): ReactElement => {
+    const captain = String(slot.captain);
+    const left = slot.captain === null ? 0 : poolLeft(draft, budgets, captain);
+    return (
+      <Card title={text('planning.allocation')}>
+        <div data-allocation-left={left} style={{ font: '700 13px/1.25 Nunito, sans-serif' }}>
+          {p.captain
+            ? text('allocation.left', { n: left })
+            : text('planning.pool', { n: slot.pool })}
+        </div>
+        {slot.budgets.map((b) => {
+          const cap = b.pid === slot.captain;
+          const n = cap ? left : planned(draft, budgets, b.pid);
+          const name = p.nameOf(b.pid);
+          const change = (by: 1 | -1): ReactElement => {
+            const off = confirming || (by > 0 ? left <= 0 : n <= b.ap);
+            return (
+              <Clay
+                kind="rest"
+                off={off}
+                hook={`share:${by > 0 ? 'add' : 'remove'}:${b.pid}`}
+                label={text(by > 0 ? 'allocation.addLabel' : 'allocation.removeLabel', { name })}
+                onPress={() =>
+                  off
+                    ? undefined
+                    : setDraft((d) =>
+                        by > 0
+                          ? addPoint(d, budgets, captain, b.pid)
+                          : removePoint(d, budgets, b.pid),
+                      )
+                }
+              >
+                <Centre>{by > 0 ? '+' : '−'}</Centre>
+              </Clay>
+            );
+          };
+          return (
+            <div
+              key={b.pid}
+              data-share={b.pid}
+              style={{
+                display: 'grid',
+                gridTemplateColumns: p.captain && !cap ? '1fr 46px 22px 46px' : '1fr auto',
+                alignItems: 'center',
+                gap: 4,
+                minHeight: 46,
+                font: '800 14px/1.2 Nunito, sans-serif',
+              }}
+            >
+              <span style={{ overflow: 'hidden', textOverflow: 'ellipsis' }}>{name}</span>
+              {p.captain && !cap ? (
+                <>
+                  {change(-1)}
+                  <span style={{ textAlign: 'center' }}>{n}</span>
+                  {change(1)}
+                </>
+              ) : (
+                <span>{n} AP</span>
+              )}
+            </div>
+          );
+        })}
+      </Card>
+    );
+  };
+
   // THE LESSON'S BEAT: what to say and what to light, by the same rules as on the board before.
   const lesson = guide
     ? guideBeat(
@@ -1185,10 +1444,13 @@ export function OvalPlay({
     : null;
   const f = beat?.list[beat.i];
   const dice = Array.isArray(f?.dice) ? (f.dice as unknown[]).length : 0;
-  const ap = Number(g['ap'] ?? 0);
-  const apMax = Math.max(ap, Number(view.game['apMax'] ?? 0));
+  const ap = Number((p.together ? view.game : g)['ap'] ?? 0);
+  // Together the pips are this player's own share, and there is no telling what it was.
+  const apMax = p.together ? ap : Math.max(ap, Number(view.game['apMax'] ?? 0));
   const panel = beat ? (
     <Card title={engineText(f?.label ?? '')} sub={dice > 0 ? 'Rolling dice' : undefined} />
+  ) : share !== null ? (
+    shareCard(share)
   ) : reading ? (
     newCards()
   ) : focus.kind === 'germ' ? (
@@ -1204,6 +1466,12 @@ export function OvalPlay({
   ) : (
     restCard()
   );
+  /** Whose each piece is, by the first letter of their name, together; nothing on this player's own. */
+  const owners: Record<string, string> = {};
+  if (table)
+    for (const m of table.room.members)
+      if (m.id !== table.me)
+        for (const seat of m.seats) owners[String(seat)] = Array.from(m.name)[0] ?? '?';
   const undo = command && view.undo.available;
 
   return (
@@ -1232,8 +1500,19 @@ export function OvalPlay({
             'inset 0 2px 1px #FFFFFF33, inset 0 -5px 10px #0007, inset 0 0 0 4px #17404599, 0 4px 10px #000A',
         }}
       />
+      <Announcer store={beatStore} game={view.game} playing={beat !== null} />
+      <Spoken
+        groups={groups}
+        cells={cellsOf(g)}
+        residents={residentsOf(g)}
+        organs={organsOf(g)}
+        nodes={nodes}
+        glow={glow}
+        onTap={onTap}
+      />
       <BoardPicture
         layout={layout}
+        nodes={nodes}
         groups={groups}
         cells={cellsOf(g)}
         residents={residentsOf(g)}
@@ -1251,6 +1530,7 @@ export function OvalPlay({
         }
         reached={reached}
         isNew={newOnes}
+        owners={owners}
         canHold={command}
         onTap={onTap}
       />
@@ -1303,6 +1583,9 @@ export function OvalPlay({
             data-bar-ap=""
             style={{ flex: 1, display: 'flex', justifyContent: 'center', gap: 4, borderRadius: 9 }}
           >
+            {p.together && ap === 0 && phase === 'command' ? (
+              <span style={{ font: '900 14px Nunito, sans-serif', color: '#A9C6C6' }}>0 AP</span>
+            ) : null}
             {Array.from({ length: apMax }, (_, i) => (
               <span
                 key={i}
@@ -1330,7 +1613,8 @@ export function OvalPlay({
               font: '900 14.5px Nunito, sans-serif',
             }}
           >
-            {turnShort(g)}
+            <span aria-hidden="true">{turnShort(g)}</span>
+            <span style={SPOKEN_ONLY}>{turnLine(g)}</span>
           </div>
         </div>
         {panel}
@@ -1349,7 +1633,9 @@ export function OvalPlay({
             {note}
           </div>
         ) : null}
-        {(command && focus.kind === 'cell') ||
+        {!p.seats.mine('bcell') ||
+        share !== null ||
+        (command && focus.kind === 'cell') ||
         (short && (reading || focus.kind === 'germ')) ||
         (reading && (arrivals.length > 1 || crisis !== null)) ? null : (
           <button
@@ -1421,8 +1707,53 @@ export function OvalPlay({
           ) : null}
           <div style={{ flex: 1 }}>
             {beat ? (
-              <Clay kind="rest" big hook="skip" onPress={() => setBeat(null)}>
+              <Clay kind="rest" big hook="skip" onPress={() => step(true)}>
                 <Centre>Skip ahead</Centre>
+              </Clay>
+            ) : waitFor !== null && (phase !== 'command' || !reading) ? (
+              <div
+                data-waiting=""
+                style={{
+                  minHeight: 46,
+                  display: 'grid',
+                  placeItems: 'center',
+                  textAlign: 'center',
+                  borderRadius: 14,
+                  background: '#1B3B40',
+                  color: '#C9DCDD',
+                  padding: '4px 8px',
+                  font: '800 13px/1.2 Nunito, sans-serif',
+                }}
+              >
+                {text(
+                  phase === 'command'
+                    ? 'table.waitEnd'
+                    : phase === 'allocation'
+                      ? 'table.waitAllocate'
+                      : drawn !== null
+                        ? 'table.waitBegin'
+                        : 'table.waitDraw',
+                  { name: waitFor },
+                )}
+              </div>
+            ) : p.together && phase !== 'command' ? (
+              // The captain's own steps before the turn: the cards are read, then the points handed out.
+              <Clay
+                kind="main"
+                big
+                off={confirming || drawn === null}
+                hook={share ? 'confirm' : 'plan'}
+                onPress={() => {
+                  if (confirming || drawn === null) return;
+                  if (share) void confirm();
+                  else void send({ action: 'beginCommand' }, 'tap');
+                }}
+              >
+                <Centre>
+                  <span style={{ fontSize: 15 }}>
+                    {text(share ? 'play.beginCommand' : 'reveal.plan')}
+                  </span>
+                </Centre>
               </Clay>
             ) : reading ? (
               <Clay
@@ -1464,9 +1795,39 @@ export function OvalPlay({
           </div>
         </Over>
       ) : null}
-      {messages ? (
-        <Drawer kind="log" onClose={() => setMessages(false)}>
-          <LogPanel lines={logLinesOf(g)} titled={false} />
+      {messages !== null ? (
+        <Drawer kind="log" onClose={() => setMessages(null)}>
+          {table !== null && onSay !== null ? (
+            <div
+              style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, marginBottom: 8 }}
+            >
+              {(['table', 'system'] as const).map((tab) => (
+                <Clay
+                  key={tab}
+                  kind={messages === tab ? 'go' : 'rest'}
+                  hook={`tab:${tab}`}
+                  onPress={() => setMessages(tab)}
+                >
+                  <Centre>{text(tab === 'table' ? 'chat.table' : 'chat.system')}</Centre>
+                </Clay>
+              ))}
+            </div>
+          ) : null}
+          {messages === 'table' && onSay !== null ? (
+            <TableMessages lines={tableLines} onSay={onSay} />
+          ) : (
+            <LogPanel lines={logLinesOf(g)} titled={false} />
+          )}
+        </Drawer>
+      ) : null}
+      {atTable && table !== null ? (
+        <Drawer kind="table" onClose={() => setAtTable(false)}>
+          <TableView
+            summary={tableSummary(table)}
+            captain={p.captain}
+            captainName={p.captainName}
+            onGive={(seat, to) => onAssignSeat?.(seat, to)}
+          />
         </Drawer>
       ) : null}
       {guide !== null && lesson !== null ? (
