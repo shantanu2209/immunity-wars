@@ -6,7 +6,7 @@ Every branch arm excluded from the coverage denominator, with the rule that excl
 This list exists because a percentage cannot be reviewed and a list can.
 
 **It is a liability, not a convenience.** Everything here is a place the gate has stopped
-looking. It stays short; growth is a warning. The gate fails if it exceeds 279 entries (9.4% of the 2978 raw arms — a ratio, so a
+looking. It stays short; growth is a warning. The gate fails if it exceeds 280 entries (9.4% of the 2980 raw arms — a ratio, so a
 provider changing the arm universe moves the number visibly), or if any entry stops matching,
 or if an excluded arm turns out to be covered after all — which would mean it was never dead.
 
@@ -36,9 +36,9 @@ weaker than a demonstration and is labelled so deliberately.
 - `691` `const heldForTag = g.ab[f] ?? 0;`
 - `1021` `if (written) c = cardNamed(written[k] ?? '');`
 - `1027` `if (!written && pick === 'ordinary') c = respectWormCap(g, c ?? undefined); // at most 1 worm a turn, 2 a game`
-- `1153` `at += a.chance[g.turn - 1] ?? 0;`
-- `1154` `if (r < at) return cardNamed(a.dz) ?? null;`
-- `1176` `const base = a.chance[g.turn - 1] ?? 0;`
+- `1155` `at += a.chance[g.turn - 1] ?? 0;`
+- `1156` `if (r < at) return cardNamed(a.dz) ?? null;`
+- `1178` `const base = a.chance[g.turn - 1] ?? 0;`
 
 ### ap.ts
 

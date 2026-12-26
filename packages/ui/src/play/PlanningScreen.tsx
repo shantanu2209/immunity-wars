@@ -460,7 +460,7 @@ export function PathogenList({
   }
   const organ =
     focus === null ? undefined : model.places.find((p) => p.place === focus && p.kind === 'organ');
-  const effect = focus === null ? null : organEffect(focus);
+  const effect = organ ? organEffect(organ.name) : null;
   return (
     <section data-block="pathogens" style={SAY.body}>
       {focus !== null ? (

@@ -6033,3 +6033,140 @@ should also be an exclusive star if you do both"*:
   `scenario-saved-both-is-earned`, `outbreak-badges-are-kept`,
   `outbreak-panel-strikes-a-ruled-out-suspect`.
 
+
+## 89. Ruled 26 December 2026: the overhaul's direction, and who does what
+
+He had Antigravity, Google's coding tool, review the live game and plan an overhaul, and asked for
+that plan to be checked beside an independent review. Both were put to him with four questions. He
+answered:
+
+> *"1. Yes they can go in 2. Yes but after thorough testing to make sure it work correctly. I would also add back our debug functionality [...] 3. I would love to but it not feasible. There is no one other than Kartik and I to play it. I can try but nothing should hinge on it. 4. I would rather you did the reviews etc. let antigravity do the coding. It only goes in after you review and approve. The deployment is yours too."*
+
+| What was put | Ruled |
+|---|---|
+| Whether changes to looks and controls may go into the standard game once approved on UAT, new modes kept separate | **Yes.** It narrows the ruling of 17 December (§57) to new content and modes |
+| Undo, for moves only, saying why when it is not available | **Yes, after thorough testing.** §30 is overruled when it passes |
+| New people watched playing | **Not feasible, and nothing hinges on it** |
+| Who builds | **Antigravity writes the code; Claude reviews, approves and deploys** |
+
+He also asked for the old debug tool back; for testing by playing through the real controls, as a
+player would; for bots of several strengths, playing with every tool a player has; and for the ideas
+put off and turned down to be kept, which is [`LATER.md`](LATER.md). The way each is done was put
+to him the same day, and what he ruled is below. The first brief is
+a draft, removed the same day (§90).
+
+**The order, all on UAT first:** (1) the play screen: the cell row, the germ tapped first, the
+forecast, Undo, small faults; (2) a first minute that is played; (3) the seven cells redrawn, their
+outlines picked by him before Blender; (4) movement, sound, touch and the win screen; (5) a portrait
+board tried (*superseded the same day: the main board is landscape, below*); (6) the daily game, the
+collection, the outbreaks.
+
+**Measured for the answer.** A production build of `main` at `a83aed5` against the live app of
+15 December: the same title and difficulty screens, with none of the full body, the outbreaks or the
+tutor offered; 368 diseases in the library where the live app has 107; 15.74 MB stored on a phone
+where the live app stores 9.65.
+
+**A rough bot, tried and not kept,** that looks one action ahead with nearly every action a player
+has: Easy 17 won of 17, Normal 1 of 18, Hard 0 of 21, on its
+second version (its first, two ways: 8 of 10, 1 of 17, 0 of 21). Too few games to be a rate. It says that a bot
+better than the reference one is easy to make, and that Hard needs one that plans.
+
+### Ruled the same day: the report tool, the diseases, GitHub, and the brief
+
+> *"1. Debug tool definitely UAT only that never goes into production (at least not switched on). [...] Basically we only really need to hold back the premium only content. Rest the stuff that will forever remain free can go live whenever convenient (after it is ready and tested of course). 2. Agree 3. Looks fairly ok. Just don't make it too restrictive [...] instead of saying don't do X say don't break rule X, if something requires a change to the rule, stop and report with reasoning."*
+
+- **The report tool is on UAT only.**
+- **Only premium content is held back.** The library's 261 new diseases may go public once ready:
+  202 are in free packs, and 59 come with locked packs and are free to read, as ruled on
+  18 December (§66, D4). What they still want was put to him: a second check of their facts, a mark
+  for those today's game does not deal, and a smaller download.
+- **GitHub: the rule was there already,** which he had been told it was not. `main` asked for a pull
+  request with `ci-green` passed, and let the owner's own login go round it. That exception is
+  removed, 26 December 2026, so it binds every change made with his login too.
+- **The brief is rewritten:** it gives problems and not solutions, and any rule may be questioned by
+  reporting it with reasons. He decides.
+- **On hold, the same day:** *"We should actually wait for a bit. I would like codex to do a similar
+  review of the game (like AG did) independently. [...] Then we can tweak the plan accordingly before
+  getting AG to start implementing."* This section, the brief and `LATER.md` stay on their branch and
+  out of `main` until then, so that the review is independent.
+
+### Ruled the same day: one body, landscape, and bots first
+
+> *"I think the new organs etc. should also go live as forever free, i think running with different versions of the body would be problematic."*
+
+> *"Tablets, desktop monitors, laptops and tvs will all naturally use the landscape mode. [...] And somehow germs going left to right feels more natural than top to bottom."*
+
+> *"Yes please. The two hands thing is fine I think most serious games are played that way. If the game is landscape then menus etc. will also be same orientation."*
+
+| What | Ruled |
+|---|---|
+| The body | **One, free, for everyone,** the sixteen organs. The weakened body, the newborn and the outbreaks stay separate. How it goes live is still to be ruled |
+| The board | **Landscape,** left to right, on every device, tried on his S25 before anything else is decided about an upright one. This lifts the portrait-only ruling of §10 when it is built |
+| The other screens | **Landscape too,** so that nobody keeps turning the phone |
+| Bots | **Made on the game as it stands today, and their results kept as the baseline.** Every change is then played by the same bots. The balance is looked at after that |
+
+**What was measured for it.** On a phone 360 px wide the whole body's board on UAT draws a cell in
+20 px, a germ in 28 and an organ in 29. A rough straight board draws them in 72, 54 and 54 to 74, the
+same upright and sideways, because the short side of the phone is what limits both. So landscape is
+chosen for one layout on every device and for reading left to right, not for size on a phone.
+
+**What it costs on a phone, measured on his S25 the same day:** the app has 697 by 330 px sideways with
+the phone's bars showing, and Chrome 697 by 274. Chrome gives the whole 780 by 360 after one tap,
+which opens full screen and turns the page; an iPhone is not tested. The keyboard leaves about 70 px in Chrome, and
+every screen needs a wide version. The brief has each.
+
+**Stage L7's measurement was taken with it, inside the Android app** ([`TODO.md`](TODO.md) row 11): a
+test copy beside his own, the measuring page run three times. 120 frames a second in each; 11, 9 and 6
+frames late of about 3,970; the worst 75 ms, once, about a second in; no task over 50 ms. 34 real touches
+were each answered in the page within 6 to 43 ms. **On it Capacitor is fast enough for today's
+screens,** which is what locked decision #1 waited for. What the overhaul adds is measured again.
+
+**Lanes in play,** from about 140 short games of the whole body by rough bots that mostly lose, so
+long games are under-counted: 1 or 2 organs with germs on most turns, 4 or fewer on nine in ten, 8 at
+most; 1 or 2 ways in, 5 at most. The rules allow all 22 at once.
+
+## 90. Ruled 26 December 2026: the three reviews, and what is tried
+
+Codex's review came in the same day. Shantanu asked that nothing in it be turned down before he had
+seen it in detail, so every recommendation that Claude would have changed was put to him, sixteen in
+all, and he answered each:
+
+| # | What was put | Ruled |
+|---|---|---|
+| 1 | Which landscape boards to try | *"Let's try all rather than speculate"*: a small fixed map with the chosen lane large beside it, today's round board used the same way, and all 22 lanes at once |
+| 2 | Codex's sizes, or sizes fitted to the S25 | *"Try both see how it looks/fits"* |
+| 3 | Upright phones | **One layout, landscape.** *"we need to freeze one layout otherwise too [much] wasted effort"*. Upright is looked at only after everything else planned |
+| 4 | Germs with sharper outlines or a dark base | **Tried,** though §13 keeps hard edges for toxins and bases for your own cells. **The cells may be redrawn altogether,** *"like not even using circular cells"*: different shapes, and perhaps sizes |
+| 5 | Coral only for harm | **Yes,** with more colours added to the kit where needed |
+| 6 | Game symbols on the cells themselves | **Yes:** *"Makes it easier to differentiate between cells and even what they do to an extent"* |
+| 7 | New cards on a screen of their own, or on the board | **Both tried** |
+| 8 | Separate switches for sound and vibration | **Yes.** It replaces the one switch of §13 |
+| 9 | Testing with new players | **Welcome as a bonus;** nothing waits on it |
+| 10 | Measuring a slower phone | **The same** |
+| 11 | Signals between players, such as "I can coat" | **Yes,** once explained: *"Happy to go with it."* Whose cell is whose and each player's share in step 3, the rest in step 5 |
+| 12 | The full body's extra rules at once, or by difficulty | **Both tried** |
+| 13 | The 0 Action Points Codex saw | **Looked into** |
+| 14 | The app's board against the printed one | *"It should be optimised for digital consumption. It need not rely on the physical board at all."* |
+| 15 | The lesson's wrong button ([`FINDINGS.md`](FINDINGS.md) #137), fixed live at once | **No:** it goes live with the next sizeable release |
+| 16 | Steps 1 and 2 to Antigravity | **Yes,** after ruling on Antigravity's own ideas the same way |
+
+Everything else Codex recommended was listed to him as taken as written.
+
+**Antigravity's ideas** were then put to him the same way, thirty-two of them: seven to turn down or
+change, ten for later, fifteen for the plan. *"Agree with the plan. Make sure the stuff you say we will
+pick later is there somewhere."* [`OVERHAUL.md`](OVERHAUL.md) holds what each step has in it, and
+[`LATER.md`](LATER.md) everything put off or turned down, with what brings it back.
+
+**The order:** (1) small faults, the report tool, the library made ready; (2) the three boards and
+sketches of the cells, and he picks; (3) the play screen on it; (4) the first battle finished
+completely; (5) every other screen, language and playing together; (6) one body for everyone, on the
+web and Android together, after the bots have checked it; (7) short rescues, the daily game, the
+collection, outbreaks.
+
+**What changed in Claude's own proposals because of Codex's:** making and using an antibody stays two
+clear steps, three taps where it is six today, and not one combined button; and the first battle
+teaches the ambush, standing one step ahead of a coated bacterium.
+
+**No brief,** ruled last: *"Don't make a brief. Just give it access to the plan and let it execute
+steps 1 and 2 the way it sees fit."* The draft written for §89 is removed; its facts are in
+[`OVERHAUL.md`](OVERHAUL.md).

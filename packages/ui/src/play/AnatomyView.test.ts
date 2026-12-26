@@ -151,7 +151,9 @@ describe('the body in planning', () => {
 describe("the whole body's figure (§84)", () => {
   it("draws every organ the rules know, the board's seven and the nine a pack adds", () => {
     const missing = Object.keys(ORGANS).filter(
-      (o) => markerPos({ place: o, kind: 'organ', depth: 'organ', count: 0, hp: null }) === null,
+      (o) =>
+        markerPos({ name: o, place: o, kind: 'organ', depth: 'organ', count: 0, hp: null }) ===
+        null,
     );
     expect(missing, 'organs the body figure has no place for').toEqual([]);
     expect(Object.keys(ORGANS).length).toBe(16);

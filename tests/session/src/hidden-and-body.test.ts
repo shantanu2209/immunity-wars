@@ -14,7 +14,7 @@ import { DECK_MASTER, MODES } from '@immunity-wars/content';
 import * as engine from '@immunity-wars/engine';
 import { LocalSession, MemoryStorage, poolFor } from '@immunity-wars/session';
 import { hideUnseen } from '@immunity-wars/session-core';
-import { buildNodeModel, effectChips } from '@immunity-wars/ui';
+import { buildNodeModel, effectChips, placeName, planningModel } from '@immunity-wars/ui';
 
 type Raw = Record<string, unknown>;
 
@@ -141,5 +141,26 @@ describe("a weakened body's conditions", () => {
     const view = resume(engine.newGame({ difficulty: 'hard' }) as unknown as Raw).getView();
     expect(view.queries.conditions).toBeUndefined();
     expect(effectChips(view).some((c) => c.id.startsWith('condition:'))).toBe(false);
+  });
+});
+
+describe('the gut, which is an organ and a way in', () => {
+  it('is two places on the body: what stands in one is not counted at the other', () => {
+    const g = engine.newGame({
+      difficulty: 'normal',
+      pool: poolFor(mode('fullBody').packs),
+      written: [['Influenza']],
+    }) as unknown as Raw;
+    engine.applyAction(g as never, { action: 'draw' } as never);
+    const cholera = engine.makeInvader(g as never, card('Cholera') as never) as unknown as Raw;
+    Object.assign(cholera, { zone: 'branch', organ: 'gut', step: 1, lane: 'gut' });
+    (g['invaders'] as Raw[]).push(cholera);
+    const places = planningModel(resume(g).getView()).places;
+    expect(new Set(places.map((p) => p.place)).size, 'TWO PLACES SHARE ONE ID').toBe(places.length);
+    const at = (kind: string) => places.find((p) => p.kind === kind && p.name === 'gut');
+    expect(at('entry')?.count, 'A GERM IN THE GUT IS COUNTED AT THE WAY IN').toBe(0);
+    expect(at('organ')?.count).toBe(1);
+    expect(placeName(at('organ')?.place ?? '')).toBe('Gut');
+    expect(placeName(at('entry')?.place ?? '')).not.toBe('Gut');
   });
 });
