@@ -245,12 +245,12 @@ export function TitleScreen({
         ) : null}
         {onOutbreaks ? (
           <KitButton onPress={onOutbreaks} data-title="outbreaks" style={STACK}>
-            <ScreenIcon kind="learn" />
+            <ScreenIcon kind="outbreak" />
             {t('title.outbreaks')}
           </KitButton>
         ) : null}
         <KitButton onPress={onHelp} data-title="help" style={STACK}>
-          <ScreenIcon kind="learn" />
+          <ScreenIcon kind="rules" />
           {t('title.help')}
         </KitButton>
         <div

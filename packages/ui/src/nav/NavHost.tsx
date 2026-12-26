@@ -288,6 +288,17 @@ const FLOAT: CSSProperties = {
   zIndex: 50,
 };
 
+const FLOAT_SKIRT: CSSProperties = {
+  position: 'fixed',
+  left: 0,
+  right: 0,
+  bottom: 0,
+  height: 'calc(5.2rem + env(safe-area-inset-bottom, 0px))',
+  background: `linear-gradient(180deg, rgba(14, 42, 48, 0) 0%, rgba(14, 42, 48, 0.88) 42%, ${COLOUR.table} 100%)`,
+  pointerEvents: 'none',
+  zIndex: 49,
+};
+
 /** The one close (ruling 8): at the bottom of the screen, present throughout, never at the end of
  *  a scroll. Its word follows the stack (ruling 9). */
 export function FloatingClose({
@@ -298,8 +309,11 @@ export function FloatingClose({
   onClose: () => void;
 }): ReactElement {
   return (
-    <button style={FLOAT} onClick={onClose} data-nav-close={label} data-modal-keep="">
-      {t(label === 'back' ? 'nav.back' : 'nav.close')}
-    </button>
+    <>
+      <div aria-hidden="true" style={FLOAT_SKIRT} />
+      <button style={FLOAT} onClick={onClose} data-nav-close={label} data-modal-keep="">
+        {t(label === 'back' ? 'nav.back' : 'nav.close')}
+      </button>
+    </>
   );
 }

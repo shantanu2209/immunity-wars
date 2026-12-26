@@ -886,8 +886,8 @@ export function AdvanceButton({
       // THE SPREAD'S BUTTON IS QUIET (Gate 2's polish, piece 4; docs/LOOK_PLAN.md §33): the spread
       // moves on by itself, and a tap only hurries it. Coral, it invited a newcomer to tap, and each
       // tap skipped a beat they were meant to watch; a resting button sends the eye to the board.
-      kind={keyName === 'spread' ? 'rest' : 'main'}
-      data-dock-next={keyName}
+      kind={keyName === 'spread' ? 'rest' : keyName === 'endTurnWin' ? 'go' : 'main'}
+      data-dock-next={keyName === 'endTurnWin' ? 'endTurn' : keyName}
       data-waiting={waiting ? '1' : undefined}
       aria-hidden={hidden ? true : undefined}
       disabled={disabled}
@@ -898,7 +898,7 @@ export function AdvanceButton({
       sound={null}
       onPress={() => {
         if (!tapCounts(changedAt.current, performance.now())) return;
-        kitAudio.answer(keyName === 'endTurn' ? 'endTurn' : 'tap');
+        kitAudio.answer(keyName === 'endTurn' || keyName === 'endTurnWin' ? 'endTurn' : 'tap');
         onPress();
       }}
       style={{
