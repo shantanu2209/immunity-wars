@@ -242,6 +242,8 @@ export {
   type GuideStage,
 } from './guide/model';
 
+export { Spotlight } from './guide/Spotlight';
+
 // THE CLAY KIT (stage L3, docs/LOOK_PLAN.md §13) is NOT exported from here. It has its own entry,
 // `@immunity-wars/ui/kit`, so that only the kit page pulls it in: exported from this file it rode
 // along in the chunk every player downloads (measured in the first build: the shared chunk carried

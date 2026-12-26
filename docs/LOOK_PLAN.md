@@ -6248,7 +6248,20 @@ and then: *"I could move them but that is about it. All the real actions were co
   again when the game is left), or to play on the old board.
 - **From the panel:** what is in force, the medicines, the messages, and the full card of any germ or cell.
 - **The menu has two columns on a phone held sideways,** in every build.
-- **Not on it yet:** the lesson, the outbreaks and a game played together, which open on the board as it was;
+- **Not on it yet:** the outbreaks and a game played together, which open on the board as it was;
   the health of the lymph nodes; what a screen reader is told; and its words, which are in English until
   they settle and then go to the catalogue in every language, before it leaves UAT.
 - **The public and Android builds do not contain it:** control `oval-play-screen-only-on-uat`.
+
+### Built the same night: the lesson on the oval, on UAT
+
+- **The same lesson:** its seven turns, chapters, steps and rules of what is lit (`guide/model.ts`) are
+  shared with the board before; the oval carries the same hooks. All 69 cards played through in a headless
+  browser, pressing only what was lit, and the game handed over at turn 8 of 15.
+- **The card stands in the corner** that hides least of what is lit and talked about, on a screen held
+  sideways (`cornerFor`, `packages/ui/src/guide/box.ts`).
+- **Seven sentences differ,** because the oval puts things elsewhere: `packages/app/src/oval/lesson.ts`.
+- **Found by it, and fixed:** two diseases that look alike on one step were drawn as one piece with one name
+  (Hepatitis B and C); and a resident macrophage had no Recall on the oval, as once before
+  ([`FINDINGS.md`](FINDINGS.md) #113).
+- **A new card says how a germ came** when that was from the mother, the body's own flora or a carrier.
