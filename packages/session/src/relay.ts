@@ -100,7 +100,13 @@ export type RoomEvent =
   /** The room refused something that was not an action: a seat, a start, an assignment. */
   | { readonly kind: 'refused'; readonly code: ErrorCode; readonly detail?: string }
   /** A member said one of the table's fixed messages (protocol v3): who, by public id, and which. */
-  | { readonly kind: 'said'; readonly from: number; readonly message: string }
+  | {
+      readonly kind: 'said';
+      readonly from: number;
+      readonly message: string;
+      /** The germ, when it is a signal. */
+      readonly about?: string | undefined;
+    }
   /**
    * The connection ended. `code` is the WebSocket close code: 4001 `version`, 4004 `replaced`
    * (this member joined again elsewhere), 4005 `left`, or the transport's own.
@@ -253,8 +259,8 @@ export class RelayRoom {
    * One of the table's fixed messages, by id (`SAY_MESSAGES` in the protocol). Never words: the
    * relay forwards only ids on its list, and every client words them from its own catalogue.
    */
-  say(message: string): void {
-    this.send({ kind: 'say', message });
+  say(message: string, about?: string): void {
+    this.send({ kind: 'say', message, ...(about === undefined ? {} : { about }) });
   }
 
   /**
@@ -375,7 +381,7 @@ export class RelayRoom {
         this.relaySession?.receiveBurst(msg.frames as readonly BurstFrame[]);
         break;
       case 'said':
-        this.emit({ kind: 'said', from: msg.from, message: msg.message });
+        this.emit({ kind: 'said', from: msg.from, message: msg.message, about: msg.about });
         break;
       case 'result':
         this.relaySession?.receiveResult(msg);

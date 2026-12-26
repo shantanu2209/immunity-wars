@@ -153,7 +153,13 @@ export type Inbound =
   /** Another game in the same room, once a game has ended: the captain's (protocol v5). */
   | { readonly kind: 'rematch'; readonly ref: string }
   /** One of the table's fixed messages, by id (protocol v3). */
-  | { readonly kind: 'say'; readonly ref: string; readonly message: string }
+  | {
+      readonly kind: 'say';
+      readonly ref: string;
+      readonly message: string;
+      /** The germ a signal is about. */
+      readonly about?: string | undefined;
+    }
   | {
       readonly kind: 'action';
       readonly ref: string;
@@ -167,7 +173,12 @@ export type Message =
   /** Who you are in this room: your public id, sent to one connection after it joins. */
   | { readonly kind: 'joined'; readonly id: number }
   /** A member said one of the table's fixed messages: who, by public id, and which. */
-  | { readonly kind: 'said'; readonly from: number; readonly message: string }
+  | {
+      readonly kind: 'said';
+      readonly from: number;
+      readonly message: string;
+      readonly about?: string;
+    }
   | { readonly kind: 'room'; readonly room: RoomProjection }
   | {
       readonly kind: 'view';

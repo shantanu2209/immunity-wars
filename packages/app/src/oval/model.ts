@@ -154,6 +154,12 @@ export function attacksNow(view: SessionView, seats: SeatRule = EVERY_SEAT): Att
   return { byGerm, net };
 }
 
+/** Whether an antibody could coat it, as far as a player can see. */
+export const coatable = (iv: Germ): boolean =>
+  iv.unseen !== true &&
+  iv.tagged !== true &&
+  (antibodiesDo(iv.type, iv.variant === true)?.startsWith('coat') ?? false);
+
 /** The antibody that would help against a germ, when none is in store and one can be made now. */
 export function antibodyFor(
   view: SessionView,

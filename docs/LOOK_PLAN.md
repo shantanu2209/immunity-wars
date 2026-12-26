@@ -6288,3 +6288,17 @@ and then: *"I could move them but that is about it. All the real actions were co
   may go, and every germ, cell, organ and node, each a button that does what a tap does. What an action did
   and each beat of the spread are said, as before. Walked by Chrome's accessibility tree alone: a cell taken
   in hand, moved, and the turn ended. **Nobody who uses a screen reader has tried it.**
+
+### Built 27 December 2026: signals at a table, and a suggested share, on UAT
+
+- **A signal is about a germ:** from its card a player says *I can coat it* (the B-Cell's player, of a germ that
+  can be coated), *I'll take it* or *Help here*. It stands over the germ with the player's letter for that turn,
+  is said to the others as it is given, and is in the table's record. Nothing is typed: an id from a fixed
+  list and the germ's own id travel, and the room refuses a germ that is not in the body
+  (`SIGNALS`, `packages/protocol/src/vocabulary.ts`). The protocol's version does not move: the field is
+  optional, and an app from before shows nothing.
+- **The captain's card opens on a suggested share** of the Action Points (`packages/app/src/oval/suggest.ts`): it counts the
+  germs each player's pieces could do something about now, and is the captain's to change.
+- **A player who closes the app and comes back** finds the same turn and the same points: tried with two players on the PC.
+- **He and Kartik play together once, on the finished game before the next release** (his ruling, 27 December), so this is tested by
+  separate players on the PC until then.

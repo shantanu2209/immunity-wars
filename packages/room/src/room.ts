@@ -36,6 +36,7 @@ import {
   MAX_MEMBERS,
   MAX_MEMBERS_FULL,
   SAY_MESSAGES,
+  SIGNALS,
   SEATS,
   STANDARD_SEATS,
   SEAT_OF_ACTION,
@@ -495,11 +496,26 @@ export function step(room: RoomState, msg: Inbound, now: number): Step {
       // screen's record of the table is the same.
       const me = find(room, msg.ref);
       if (!me) return reject(room, msg.ref, 'notInRoom');
-      if (!(SAY_MESSAGES as readonly string[]).includes(msg.message))
+      // A SIGNAL IS ABOUT A GERM IN THE BODY NOW, and a plain message is about nothing.
+      const { message, about } = msg;
+      if (about === undefined) {
+        if (!(SAY_MESSAGES as readonly string[]).includes(message))
+          return reject(room, msg.ref, 'noSuchMessage');
+        return {
+          room,
+          out: [{ to: 'all', message: { kind: 'said', from: me.joinOrder, message } }],
+        };
+      }
+      const invaders =
+        room.phase === 'playing' && room.game !== null ? (room.game as GameState).invaders : [];
+      if (
+        !(SIGNALS as readonly string[]).includes(message) ||
+        !invaders.some((iv) => iv.id === about)
+      )
         return reject(room, msg.ref, 'noSuchMessage');
       return {
         room,
-        out: [{ to: 'all', message: { kind: 'said', from: me.joinOrder, message: msg.message } }],
+        out: [{ to: 'all', message: { kind: 'said', from: me.joinOrder, message, about } }],
       };
     }
 

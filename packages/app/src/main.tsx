@@ -400,7 +400,9 @@ function App({
    * screen so a reconnect, which gives the game a new screen, does not lose them. In memory only,
    * and gone with the room.
    */
-  const [tableSaid, setTableSaid] = useState<{ at: number; from: number; message: string }[]>([]);
+  const [tableSaid, setTableSaid] = useState<
+    { at: number; from: number; message: string; about?: string | undefined }[]
+  >([]);
   const reconnectingRef = useRef(false);
   const [reconnecting, setReconnecting] = useState(false);
   /** THE ROOM THIS DEVICE WAS IN (piece C, ruling (a)): offered on the Title after the app closed. */
@@ -735,7 +737,10 @@ function App({
           nav.reset({ name: 'lobby' });
         }
       } else if (e.kind === 'said')
-        setTableSaid((l) => [...l, { at: Date.now(), from: e.from, message: e.message }]);
+        setTableSaid((l) => [
+          ...l,
+          { at: Date.now(), from: e.from, message: e.message, about: e.about },
+        ]);
       else if (e.kind === 'refused')
         setLobbyRefusal(
           e.detail === undefined ? { code: e.code } : { code: e.code, detail: e.detail },
@@ -1324,7 +1329,9 @@ function App({
                 onAssignSeat={(seat, to) => inRoom((r) => r.assignSeat(seat, to))}
                 tableRefusal={connectionLost ? null : lobbyRefusal}
                 tableSaid={tableSaid}
-                onSay={roomRef.current !== null ? (m) => roomRef.current?.say(m) : null}
+                onSay={
+                  roomRef.current !== null ? (m, about) => roomRef.current?.say(m, about) : null
+                }
                 guide={
                   guided && !paused
                     ? { lesson: LESSON, onEnd: endGuide, start: guideStart, onChapter }
