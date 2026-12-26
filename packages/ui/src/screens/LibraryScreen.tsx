@@ -40,6 +40,7 @@ import {
   NOVEL_ANTIGENS,
   TOXIN_MAKERS,
   TROPISM,
+  TROPISM_REAL,
   WHY,
 } from '@immunity-wars/content';
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactElement } from 'react';
@@ -133,13 +134,19 @@ function matchesQuery(e: Entry, q: string): boolean {
     if (cls.toLowerCase().includes(q)) return true;
     if (familyDisplayName(cls).toLowerCase().includes(q)) return true;
   }
-  const tropism = (TROPISM as Record<string, readonly string[] | 'any' | undefined>)[e.disease];
-  if (Array.isArray(tropism)) {
+  const matchOrgans = (table: Record<string, readonly string[] | 'any' | undefined>): boolean => {
+    const tropism = table[e.disease];
+    if (!Array.isArray(tropism)) return false;
     for (const org of tropism) {
-      if (org.toLowerCase().includes(q) || organDisplayName(org).toLowerCase().includes(q))
+      if (org.toLowerCase().includes(q) || organDisplayName(org).toLowerCase().includes(q)) {
         return true;
+      }
     }
-  }
+    return false;
+  };
+  if (matchOrgans(TROPISM as Record<string, readonly string[] | 'any' | undefined>)) return true;
+  if (matchOrgans(TROPISM_REAL as Record<string, readonly string[] | 'any' | undefined>))
+    return true;
   return false;
 }
 
@@ -370,88 +377,108 @@ export function LibraryScreen({
       <div style={CARD} data-library-medical="">
         <p style={{ ...P, margin: 0 }}>{t('medical.body')}</p>
       </div>
-      <input
-        type="search"
-        style={INPUT}
-        value={query}
-        onChange={(e) => setQuery(e.target.value)}
-        placeholder={t('library.filter')}
-        aria-label={t('library.filter')}
-        data-library-filter=""
-      />
-      <div
-        role="group"
-        aria-label={t('library.title')}
-        style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 10 }}
-        data-library-scope=""
-      >
-        {(
-          [
-            ['all', 'library.scope.all', total],
-            ['core', 'library.scope.core', coreTotal],
-            ['more', 'library.scope.more', moreTotal],
-          ] as const
-        ).map(([id, key, n]) => (
-          <button
-            key={id}
-            style={chipStyle(scope === id)}
-            aria-pressed={scope === id}
-            onClick={() => setScope(id)}
-            data-library-scope-btn={id}
-          >
-            {t(key, { n })}
-          </button>
-        ))}
+      <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 10 }}>
+        <input
+          type="search"
+          style={{ ...INPUT, marginTop: 0, flex: '1 1 auto' }}
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder={t('library.filter')}
+          aria-label={t('library.filter')}
+          data-library-filter=""
+        />
+        <span
+          style={{ ...LEAD, margin: 0, color: COLOUR.onDark, whiteSpace: 'nowrap' }}
+          data-library-shown=""
+        >
+          {t('library.showing', { shown, total })}
+        </span>
       </div>
-      <div
-        style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 8 }}
-        data-library-classes=""
-      >
-        {classKeys.map((cls) => {
-          const fam = (FAMILIES as Record<string, { col?: string } | undefined>)[cls];
-          const on = classFilter === cls;
-          return (
+      {/* Collapsed by default so diseases stay visible on the first phone screen (360×697 & 697×330). */}
+      <details style={{ marginTop: 8 }} data-library-filters="">
+        <summary
+          style={{
+            ...CHIP,
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: 6,
+            listStyle: 'none',
+          }}
+        >
+          {t('library.filtersToggle')}
+        </summary>
+        <div
+          role="group"
+          aria-label={t('library.scope.label')}
+          style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 8 }}
+          data-library-scope=""
+        >
+          {(
+            [
+              ['all', 'library.scope.all', total],
+              ['core', 'library.scope.core', coreTotal],
+              ['more', 'library.scope.more', moreTotal],
+            ] as const
+          ).map(([id, key, n]) => (
             <button
-              key={cls}
-              style={{
-                ...chipStyle(on),
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: 6,
-                padding: '0.25em 0.75em',
-              }}
-              aria-pressed={on}
-              onClick={() => setClassFilter(on ? null : cls)}
-              data-library-class-filter={cls}
+              key={id}
+              style={chipStyle(scope === id)}
+              aria-pressed={scope === id}
+              onClick={() => setScope(id)}
+              data-library-scope-btn={id}
             >
-              <span
-                aria-hidden="true"
-                style={{
-                  width: 10,
-                  height: 10,
-                  borderRadius: '50%',
-                  background: fam?.col ?? COLOUR.inkSoft,
-                  boxShadow: `0 0 0 1.5px ${COLOUR.ink}`,
-                }}
-              />
-              {cls}
+              {t(key, { n })}
             </button>
-          );
-        })}
-      </div>
+          ))}
+        </div>
+        <div
+          role="group"
+          aria-label={t('library.class.label')}
+          style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 8 }}
+          data-library-classes=""
+        >
+          {classKeys.map((cls) => {
+            const fam = (FAMILIES as Record<string, { col?: string } | undefined>)[cls];
+            const on = classFilter === cls;
+            return (
+              <button
+                key={cls}
+                style={{
+                  ...chipStyle(on),
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: 6,
+                  padding: '0.25em 0.75em',
+                }}
+                aria-pressed={on}
+                onClick={() => setClassFilter(on ? null : cls)}
+                data-library-class-filter={cls}
+              >
+                <span
+                  aria-hidden="true"
+                  style={{
+                    width: 10,
+                    height: 10,
+                    borderRadius: '50%',
+                    background: fam?.col ?? COLOUR.inkSoft,
+                    boxShadow: `0 0 0 1.5px ${COLOUR.ink}`,
+                  }}
+                />
+                {cls}
+              </button>
+            );
+          })}
+        </div>
+      </details>
       {activeFilter ? (
         <div
           style={{
             display: 'flex',
             alignItems: 'center',
-            justifyContent: 'space-between',
-            gap: 8,
-            marginTop: 10,
+            justifyContent: 'flex-end',
+            marginTop: 6,
           }}
         >
-          <span style={{ ...LEAD, margin: 0, color: COLOUR.onDark }} data-library-shown="">
-            {t('library.showing', { shown, total })}
-          </span>
           <button
             style={CHIP}
             onClick={() => {
@@ -465,18 +492,34 @@ export function LibraryScreen({
           </button>
         </div>
       ) : null}
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 10 }}>
-        {groups.map((g) => (
-          <button
-            key={g.type}
-            style={CHIP}
-            onClick={() => sectionRefs.current[g.type]?.scrollIntoView({ block: 'start' })}
-            data-library-chip={g.type}
-          >
-            {typeDisplayName(g.type)}
-          </button>
-        ))}
-      </div>
+      {filtered.length > 0 ? (
+        <nav
+          aria-label={t('library.jumpLabel')}
+          style={{ display: 'flex', flexWrap: 'wrap', gap: '4px 12px', marginTop: 8 }}
+        >
+          {filtered.map((g) => (
+            <button
+              key={g.type}
+              style={{
+                border: 0,
+                background: 'transparent',
+                color: COLOUR.onDarkSoft,
+                fontFamily: TYPE.family,
+                fontSize: '0.875rem',
+                fontWeight: 700,
+                textDecoration: 'underline',
+                minHeight: TOUCH.min,
+                padding: '0 2px',
+                cursor: 'pointer',
+              }}
+              onClick={() => sectionRefs.current[g.type]?.scrollIntoView({ block: 'start' })}
+              data-library-chip={g.type}
+            >
+              {typeDisplayName(g.type)}
+            </button>
+          ))}
+        </nav>
+      ) : null}
       {filtered.length === 0 ? (
         <p style={{ ...LEAD, marginTop: 14, color: COLOUR.onDark }}>{t('library.filterNone')}</p>
       ) : null}

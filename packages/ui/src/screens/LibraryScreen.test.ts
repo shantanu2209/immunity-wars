@@ -72,5 +72,10 @@ describe('diseases beyond today’s standard game', () => {
     expect(html).toContain(t('library.notDealt'));
     expect(html).toContain('data-library-row="MERS"');
     expect(html).not.toContain('data-library-row="Influenza" data-library-extra="1"');
+    expect(html, 'CORE DISEASE MARKED AS EXTRA').not.toMatch(
+      /data-library-row="Influenza"[^>]*data-library-extra="1"/,
+    );
+    expect(html).toContain(`aria-label="${t('library.scope.label')}"`);
+    expect(html).toContain(`aria-label="${t('library.class.label')}"`);
   });
 });
