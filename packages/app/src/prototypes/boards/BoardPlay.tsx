@@ -657,7 +657,17 @@ export function BoardPlay(): ReactElement {
         >
           <span>
             {row.label}
-            <Small>{row.reason}</Small>
+            <span
+              style={{
+                display: '-webkit-box',
+                WebkitBoxOrient: 'vertical',
+                WebkitLineClamp: 2,
+                overflow: 'hidden',
+                font: '700 12px/1.2 Nunito, sans-serif',
+              }}
+            >
+              {row.reason}
+            </span>
           </span>
         </Clay>
       );
