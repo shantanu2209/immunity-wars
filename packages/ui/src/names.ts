@@ -91,6 +91,16 @@ export const routeDisplayName = (lane: string): string =>
     String((ROUTES as Record<string, { name?: string }>)[lane]?.name ?? lane),
   );
 
+/**
+ * Entry-door label where a bare route name could be confused with an organ or the central
+ * bloodstream ("Gut" the way in vs. "Gut" the organ; "Blood" the needle route vs. bloodstream).
+ */
+export const entryDisplayName = (lane: string): string => {
+  if (lane === 'gut') return t('route.entry.gut');
+  if (lane === 'blood') return t('route.entry.blood');
+  return routeDisplayName(lane);
+};
+
 export const regionDisplayName = (region: string): string =>
   localName(
     `region.${region}`,

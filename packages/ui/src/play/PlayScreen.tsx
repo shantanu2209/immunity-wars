@@ -1132,7 +1132,18 @@ export function PlayScreen({
     arrivalsNow === null &&
     planning !== null &&
     guide === null;
-  const apShown = plan !== null ? plan.apNext : Number(game['ap'] ?? 0);
+  const apShown =
+    (plan !== null || arrivalsNow !== null) && planning !== null
+      ? planning.apNext
+      : Number(game['ap'] ?? 0);
+  const maxTurnNow = Number(game['maxTurn'] ?? 0);
+  const invadersNow = (game['invaders'] as unknown[] | undefined) ?? [];
+  const endTurnWins =
+    phase === 'command' &&
+    maxTurnNow > 0 &&
+    turnNow > maxTurnNow &&
+    game['everInfected'] === true &&
+    invadersNow.length === 0;
   // WHO THIS PLAYER IS WAITING FOR, when the next step is the captain's and this is not the
   // captain's device; null otherwise, and always alone.
   //
@@ -1697,7 +1708,9 @@ export function PlayScreen({
                   ? plan.mode === 'allocate'
                     ? 'confirmAllocation'
                     : 'beginCommand'
-                  : 'endTurn'
+                  : endTurnWins
+                    ? 'endTurnWin'
+                    : 'endTurn'
           }
           label={
             waitingFor !== null
@@ -1714,7 +1727,9 @@ export function PlayScreen({
                       plan.mode === 'plan' && p.together
                       ? t('reveal.plan')
                       : plan.button.label
-                    : t('play.endCommand')
+                    : endTurnWins
+                      ? t('play.endTurnWin')
+                      : t('play.endCommand')
           }
           disabled={
             playing ||

@@ -505,7 +505,7 @@
   "help.s10.title": "Difficulty",
   "help.s10.p1": "One board serves all three. This is everything that changes between them.",
   "title.library": "Disease library",
-  "title.blurb": "A cooperative game about the immune system. Play on your own, or together with up to fifteen players",
+  "title.blurb": "A cooperative game about the immune system. Play solo or together with up to 15 players.",
   "library.title": "Disease library",
   "library.lead": "Every pathogen in the deck, grouped by how you beat it. Tap one for its card.",
   "library.filter": "Find a pathogen",
@@ -943,5 +943,8 @@
   "scenario.nipahKerala2018.event5": "21 May. A nurse who cared for the sick has died of the fever.",
   "scenario.nipahKerala2018.event6": "23 May. Kerala warns travellers away from the northern districts, and health workers set out to find everyone who met the sick.",
   "scenario.nipahKerala2018.event7": "More than 2,600 people who met the sick are being followed, each for 21 days.",
-  "scenario.nipahKerala2018.event8": "1 June passes with no new case."
+  "scenario.nipahKerala2018.event8": "1 June passes with no new case.",
+  "play.endTurnWin": "End turn (Win!)",
+  "route.entry.gut": "Gut entry",
+  "route.entry.blood": "Blood entry"
 }

@@ -22,6 +22,18 @@
       html,
       body {
         background: #0e2a30;
+        overscroll-behavior: none;
+        -webkit-tap-highlight-color: transparent;
+        scrollbar-width: none;
+      }
+      html::-webkit-scrollbar,
+      body::-webkit-scrollbar,
+      [data-play-frame] *::-webkit-scrollbar,
+      [data-title-screen]::-webkit-scrollbar {
+        display: none;
+      }
+      [data-play-frame] * {
+        scrollbar-width: none;
       }
     </style>
     <title>The Immunity Wars</title>

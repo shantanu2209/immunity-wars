@@ -127,7 +127,7 @@ function buildIndex(): { type: string; entries: Entry[] }[] {
   for (const c of sorted) {
     push({ disease: c.dz, type: c.type, from: null });
     for (const [dz, d] of derived) {
-      if (d.from === c.dz) push({ disease: dz, type: c.type, from: c.dz });
+      if (d.from === c.dz) push({ disease: dz, type: d.type, from: c.dz });
     }
   }
   return [...byType.entries()].map(([type, entries]) => ({ type, entries }));

@@ -943,5 +943,8 @@
   "scenario.nipahKerala2018.event5": "21 de maio. Uma enfermeira que cuidava dos doentes morreu da febre.",
   "scenario.nipahKerala2018.event6": "23 de maio. Kerala alerta os viajantes para evitar os distritos do norte, e os agentes de saúde saem para encontrar cada pessoa que esteve com os doentes.",
   "scenario.nipahKerala2018.event7": "Mais de 2.600 pessoas que estiveram com os doentes estão sendo acompanhadas, cada uma por 21 dias.",
-  "scenario.nipahKerala2018.event8": "O dia 1º de junho passa sem nenhum caso novo."
+  "scenario.nipahKerala2018.event8": "O dia 1º de junho passa sem nenhum caso novo.",
+  "play.endTurnWin": "Fim do turno (Vitória!)",
+  "route.entry.gut": "Entrada intestinal",
+  "route.entry.blood": "Entrada sanguínea"
 }

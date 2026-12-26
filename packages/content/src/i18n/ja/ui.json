@@ -943,5 +943,8 @@
   "scenario.nipahKerala2018.event5": "5月21日。患者を看ていた看護師が、この熱で亡くなりました。",
   "scenario.nipahKerala2018.event6": "5月23日。ケーララ州は旅行者に北部の地区を避けるよう呼びかけ、保健の担当者たちは患者と会った人を一人残らず探しに出ます。",
   "scenario.nipahKerala2018.event7": "患者と会った2,600人を超える人々が、それぞれ21日間見守られています。",
-  "scenario.nipahKerala2018.event8": "6月1日は、新しい患者が出ないまま過ぎていきます。"
+  "scenario.nipahKerala2018.event8": "6月1日は、新しい患者が出ないまま過ぎていきます。",
+  "play.endTurnWin": "ターン終了（勝利！）",
+  "route.entry.gut": "腸の入口",
+  "route.entry.blood": "血液の入口"
 }
