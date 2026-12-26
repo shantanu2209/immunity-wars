@@ -1,431 +1,280 @@
 /**
- * Original inline SVG sketches for all 7 immune cells × 4 visual directions.
- * Every cell has a distinct non-circular outer silhouette so the 28×28 px solid black
- * silhouette test separates all 7 pieces without relying on colour alone.
+ * Unified inline SVG sketches for Shantanu's chosen hybrid set (26 December 2026):
+ * - Monocyte, B-Cell, Eosinophil: A
+ * - Neutrophil: A, with a protruding NET outline
+ * - Killer T-Cell, NK Cell: C
+ * - Helper T-Cell: C (with A's version shown beside it for decision)
+ *
+ * Brought to ONE visual hand:
+ * - Single stroke weight (`4` in 100×100 viewBox)
+ * - Single shading style (warm top-left highlight at 0.52 opacity + bottom-right core shadow at 0.58)
+ * - Same rounded joins/caps throughout
  */
 import type { ReactElement } from 'react';
 
-import type { CellSpec, SketchDirection } from './cellMetrics';
+import { colorsFor, type CellSpec, type PaletteMode } from './cellMetrics';
+
+const STROKE_W = 4;
 
 export function CellGlyph({
   spec,
-  direction,
+  variant = 'picked',
+  palette = 'proposed',
   size,
   silhouette = false,
 }: {
   spec: CellSpec;
-  direction: SketchDirection;
+  /** `altA` renders the alternate Helper T-Cell from set A beside the chosen C version. */
+  variant?: 'picked' | 'altA';
+  palette?: PaletteMode;
   size: number;
   silhouette?: boolean;
 }): ReactElement {
-  const fill = silhouette ? '#000000' : spec.fill;
-  const dark = silhouette ? '#000000' : spec.dark;
-  const accent = silhouette ? '#000000' : spec.accent;
+  const c = colorsFor(spec, palette);
+  const fill = silhouette ? '#000000' : c.fill;
+  const dark = silhouette ? '#000000' : c.dark;
+  const accent = silhouette ? '#000000' : c.accent;
   const stroke = silhouette ? 'none' : dark;
 
   const renderShape = (): ReactElement => {
-    if (direction === 'organic') {
-      switch (spec.key) {
-        case 'macrophage':
-          return (
-            <g>
+    switch (spec.key) {
+      case 'macrophage': // A — Monocyte
+        return (
+          <g>
+            <path
+              d="M14 52 C12 24 30 12 52 16 C70 10 88 22 86 38 C76 34 62 38 58 50 C62 62 76 66 86 62 C88 80 68 90 48 84 C26 88 12 74 14 52 Z"
+              fill={fill}
+              stroke={stroke}
+              strokeWidth={STROKE_W}
+              strokeLinejoin="round"
+            />
+            {!silhouette ? (
+              <>
+                <ellipse cx={36} cy={29} rx={15} ry={6.5} fill={accent} opacity={0.52} />
+                <circle cx={42} cy={54} r={10.5} fill={dark} opacity={0.58} />
+              </>
+            ) : null}
+          </g>
+        );
+
+      case 'neutrophil': // A — Neutrophil WITH an outline that clearly shows the NET
+        return (
+          <g>
+            {/* Outer looped NET filaments extending past the cell body so the 28px silhouette reads as a net! */}
+            <path
+              d="M20 22 Q8 8 28 14 Q50 2 72 14 Q92 8 80 26 Q96 48 82 70 Q92 90 70 82 Q50 96 30 82 Q8 90 18 70 Q4 48 20 22 Z"
+              fill="none"
+              stroke={silhouette ? '#000000' : accent}
+              strokeWidth={silhouette ? 5.5 : 4}
+              strokeLinejoin="round"
+            />
+            <path
+              d="M20 22 L42 40 M80 26 L58 40 M82 70 L58 60 M18 70 L42 60"
+              fill="none"
+              stroke={silhouette ? '#000000' : accent}
+              strokeWidth={3.5}
+              strokeLinecap="round"
+            />
+            <circle cx={50} cy={50} r={24} fill={fill} stroke={stroke} strokeWidth={STROKE_W} />
+            {!silhouette ? (
+              <>
+                <ellipse cx={42} cy={38} rx={10} ry={4.5} fill={accent} opacity={0.52} />
+                <circle cx={40} cy={47} r={6} fill={dark} opacity={0.58} />
+                <circle cx={59} cy={46} r={5.5} fill={dark} opacity={0.58} />
+                <circle cx={50} cy={61} r={6} fill={dark} opacity={0.58} />
+              </>
+            ) : null}
+          </g>
+        );
+
+      case 'bcell': // A — B-Cell
+        return (
+          <g>
+            <path
+              d="M50 30 V16 M50 18 L38 7 M50 18 L62 7 M70 42 L82 34 M80 35 L80 22 M80 35 L92 40 M30 42 L18 34 M20 35 L20 22 M20 35 L8 40 M36 72 L26 84 M27 82 L15 84 M27 82 L30 94 M64 72 L74 84 M73 82 L85 84 M73 82 L70 94"
+              fill="none"
+              stroke={silhouette ? '#000000' : stroke}
+              strokeWidth={silhouette ? 9 : 11}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            {!silhouette ? (
               <path
-                d="M14 52 C12 24 30 12 52 16 C70 10 88 22 86 38 C76 34 62 38 58 50 C62 62 76 66 86 62 C88 80 68 90 48 84 C26 88 12 74 14 52 Z"
-                fill={fill}
-                stroke={stroke}
-                strokeWidth={3.5}
+                d="M50 30 V16 M50 18 L38 7 M50 18 L62 7 M70 42 L82 34 M80 35 L80 22 M80 35 L92 40 M30 42 L18 34 M20 35 L20 22 M20 35 L8 40 M36 72 L26 84 M27 82 L15 84 M27 82 L30 94 M64 72 L74 84 M73 82 L85 84 M73 82 L70 94"
+                fill="none"
+                stroke={fill}
+                strokeWidth={5.5}
+                strokeLinecap="round"
+                strokeLinejoin="round"
               />
-              {!silhouette ? <circle cx={40} cy={49} r={10} fill={dark} opacity={0.75} /> : null}
-              {!silhouette ? <ellipse cx={36} cy={30} rx={12} ry={5} fill={accent} opacity={0.5} /> : null}
-            </g>
-          );
-        case 'neutrophil':
+            ) : null}
+            <circle cx={50} cy={52} r={24} fill={fill} stroke={stroke} strokeWidth={STROKE_W} />
+            {!silhouette ? (
+              <>
+                <ellipse cx={42} cy={40} rx={10} ry={4.5} fill={accent} opacity={0.52} />
+                <circle cx={52} cy={56} r={10} fill={dark} opacity={0.58} />
+              </>
+            ) : null}
+          </g>
+        );
+
+      case 'tcell': // C — Killer T-Cell (unified hand)
+        return (
+          <g>
+            <path
+              d="M50 8 C66 28 86 58 84 82 L50 68 L16 82 C14 58 34 28 50 8 Z"
+              fill={fill}
+              stroke={stroke}
+              strokeWidth={STROKE_W}
+              strokeLinejoin="round"
+            />
+            {!silhouette ? (
+              <>
+                <path d="M50 22 L61 52 L50 47 L39 52 Z" fill={accent} opacity={0.52} />
+                <path d="M50 56 L68 68 L50 64 L32 68 Z" fill={dark} opacity={0.58} />
+              </>
+            ) : null}
+          </g>
+        );
+
+      case 'helper':
+        if (variant === 'altA') {
+          // Helper T-Cell A shown beside C so Shantanu can decide
           return (
             <g>
               <path
-                d="M50 10 C68 10 88 24 90 48 C84 56 90 66 80 78 C66 90 36 92 20 78 C8 64 12 46 18 34 C12 20 32 10 50 10 Z"
-                fill={fill}
-                stroke={stroke}
-                strokeWidth={3.5}
+                d="M14 26 C28 6 72 6 86 26"
+                fill="none"
+                stroke={silhouette ? '#000000' : stroke}
+                strokeWidth={silhouette ? 8 : 10}
+                strokeLinecap="round"
               />
               {!silhouette ? (
                 <path
-                  d="M20 52 C32 42 44 62 56 48 C66 36 74 58 84 48"
+                  d="M14 26 C28 6 72 6 86 26"
                   fill="none"
-                  stroke={accent}
-                  strokeWidth={4}
+                  stroke={fill}
+                  strokeWidth={4.5}
                   strokeLinecap="round"
                 />
               ) : null}
-              <circle cx={34} cy={34} r={8} fill={dark} />
-              <circle cx={62} cy={36} r={7.5} fill={dark} />
-              <circle cx={49} cy={66} r={8} fill={dark} />
-            </g>
-          );
-        case 'bcell':
-          return (
-            <g>
-              <circle cx={50} cy={52} r={26} fill={fill} stroke={stroke} strokeWidth={3.5} />
               <path
-                d="M50 28 V14 M50 16 L38 6 M50 16 L62 6 M72 40 L84 32 M82 33 L82 20 M82 33 L94 38 M28 40 L16 32 M18 33 L18 20 M18 33 L6 38 M34 72 L24 84 M25 82 L13 84 M25 82 L28 94 M66 72 L76 84 M75 82 L87 84 M75 82 L72 94"
+                d="M24 40 C34 24 66 24 76 40"
                 fill="none"
-                stroke={fill}
-                strokeWidth={7}
+                stroke={silhouette ? '#000000' : stroke}
+                strokeWidth={silhouette ? 8 : 10}
                 strokeLinecap="round"
-                strokeLinejoin="round"
               />
-              {!silhouette ? <circle cx={50} cy={52} r={12} fill={dark} opacity={0.7} /> : null}
-            </g>
-          );
-        case 'tcell':
-          return (
-            <g>
+              {!silhouette ? (
+                <path
+                  d="M24 40 C34 24 66 24 76 40"
+                  fill="none"
+                  stroke={fill}
+                  strokeWidth={4.5}
+                  strokeLinecap="round"
+                />
+              ) : null}
               <path
-                d="M50 8 L82 54 L66 64 L70 88 L50 76 L30 88 L34 64 L18 54 Z"
+                d="M28 54 C28 38 72 38 72 54 C72 78 60 88 50 88 C40 88 28 78 28 54 Z"
                 fill={fill}
                 stroke={stroke}
-                strokeWidth={3.5}
+                strokeWidth={STROKE_W}
                 strokeLinejoin="round"
               />
               {!silhouette ? (
-                <path d="M50 22 L63 48 L50 58 L37 48 Z" fill={accent} opacity={0.75} />
+                <>
+                  <ellipse cx={42} cy={52} rx={9} ry={4} fill={accent} opacity={0.52} />
+                  <circle cx={52} cy={68} r={9} fill={dark} opacity={0.58} />
+                </>
               ) : null}
             </g>
           );
-        case 'helper':
-          return (
-            <g>
+        }
+        // Helper T-Cell C (unified hand)
+        return (
+          <g>
+            <path
+              d="M12 22 C32 4 68 4 88 22"
+              fill="none"
+              stroke={silhouette ? '#000000' : stroke}
+              strokeWidth={silhouette ? 10 : 12}
+              strokeLinecap="round"
+            />
+            {!silhouette ? (
               <path
-                d="M28 54 C28 36 72 36 72 54 C72 78 60 88 50 88 C40 88 28 78 28 54 Z"
-                fill={fill}
-                stroke={stroke}
-                strokeWidth={3.5}
-              />
-              <path
-                d="M24 38 C32 22 68 22 76 38"
-                fill="none"
-                stroke={fill}
-                strokeWidth={7}
-                strokeLinecap="round"
-              />
-              <path
-                d="M14 26 C28 6 72 6 86 26"
+                d="M12 22 C32 4 68 4 88 22"
                 fill="none"
                 stroke={fill}
                 strokeWidth={6}
                 strokeLinecap="round"
               />
-              {!silhouette ? <circle cx={50} cy={62} r={9} fill={dark} opacity={0.65} /> : null}
-            </g>
-          );
-        case 'nk':
-          return (
-            <g>
+            ) : null}
+            <path
+              d="M22 40 C36 24 64 24 78 40"
+              fill="none"
+              stroke={silhouette ? '#000000' : stroke}
+              strokeWidth={silhouette ? 11 : 13}
+              strokeLinecap="round"
+            />
+            {!silhouette ? (
               <path
-                d="M78 16 C40 8 10 34 16 68 C22 92 60 98 84 78 C58 76 42 58 48 38 C52 24 64 18 78 16 Z"
-                fill={fill}
-                stroke={stroke}
-                strokeWidth={3.5}
-                strokeLinejoin="round"
+                d="M22 40 C36 24 64 24 78 40"
+                fill="none"
+                stroke={fill}
+                strokeWidth={6.5}
+                strokeLinecap="round"
               />
-              {!silhouette ? (
-                <>
-                  <circle cx={68} cy={46} r={5.5} fill={accent} />
-                  <circle cx={78} cy={60} r={4.5} fill={accent} />
-                </>
-              ) : null}
-            </g>
-          );
-        case 'eosinophil':
-          return (
-            <g>
-              <path
-                d="M14 38 C14 16 40 12 50 28 C60 12 86 16 86 38 C90 66 72 88 50 88 C28 88 10 66 14 38 Z"
-                fill={fill}
-                stroke={stroke}
-                strokeWidth={3.5}
-              />
-              {!silhouette ? (
-                <>
-                  <circle cx={34} cy={42} r={6} fill={accent} />
-                  <circle cx={66} cy={42} r={6} fill={accent} />
-                  <circle cx={50} cy={60} r={7} fill={dark} />
-                  <circle cx={32} cy={64} r={4.5} fill={dark} />
-                  <circle cx={68} cy={64} r={4.5} fill={dark} />
-                </>
-              ) : null}
-            </g>
-          );
-      }
-    }
+            ) : null}
+            <circle cx={50} cy={65} r={22} fill={fill} stroke={stroke} strokeWidth={STROKE_W} />
+            {!silhouette ? (
+              <>
+                <ellipse cx={43} cy={56} rx={9} ry={4.5} fill={accent} opacity={0.52} />
+                <circle cx={53} cy={70} r={8.5} fill={dark} opacity={0.58} />
+              </>
+            ) : null}
+          </g>
+        );
 
-    if (direction === 'emblem') {
-      const s = spec.relativeScale;
-      return (
-        <g transform={`translate(50 50) scale(${s}) translate(-50 -50)`}>
-          {spec.key === 'macrophage' ? (
+      case 'nk': // C — NK Cell (unified hand)
+        return (
+          <g>
             <path
-              d="M12 18 H88 L88 38 L60 50 L88 62 V82 H12 Z"
+              d="M78 10 C32 6 8 34 14 68 C20 94 60 98 84 74 C52 74 36 52 46 30 C52 18 64 12 78 10 Z"
               fill={fill}
               stroke={stroke}
-              strokeWidth={4}
+              strokeWidth={STROKE_W}
               strokeLinejoin="round"
             />
-          ) : spec.key === 'neutrophil' ? (
-            <path
-              d="M24 12 H76 L88 50 L76 88 H24 L12 50 Z"
-              fill={fill}
-              stroke={stroke}
-              strokeWidth={4}
-              strokeLinejoin="round"
-            />
-          ) : spec.key === 'bcell' ? (
-            <path
-              d="M12 12 H36 L50 38 L64 12 H88 L64 56 V88 H36 V56 Z"
-              fill={fill}
-              stroke={stroke}
-              strokeWidth={4}
-              strokeLinejoin="round"
-            />
-          ) : spec.key === 'tcell' ? (
-            <path
-              d="M50 8 L90 50 L50 92 L10 50 Z"
-              fill={fill}
-              stroke={stroke}
-              strokeWidth={4}
-              strokeLinejoin="round"
-            />
-          ) : spec.key === 'helper' ? (
-            <path
-              d="M50 10 L90 36 V64 L50 90 L10 64 V36 Z"
-              fill={fill}
-              stroke={stroke}
-              strokeWidth={4}
-              strokeLinejoin="round"
-            />
-          ) : spec.key === 'nk' ? (
-            <path
-              d="M84 14 A42 42 0 1 0 84 86 L62 66 A18 18 0 1 1 62 34 Z"
-              fill={fill}
-              stroke={stroke}
-              strokeWidth={4}
-              strokeLinejoin="round"
-            />
-          ) : (
-            <path
-              d="M12 24 C24 8 44 12 50 30 C56 12 76 8 88 24 L88 76 C76 92 56 88 50 70 C44 88 24 92 12 76 Z"
-              fill={fill}
-              stroke={stroke}
-              strokeWidth={4}
-              strokeLinejoin="round"
-            />
-          )}
-          {!silhouette ? (
-            <text
-              x={50}
-              y={57}
-              textAnchor="middle"
-              fill={dark}
-              fontSize={22}
-              fontWeight={900}
-              fontFamily="Nunito, system-ui, sans-serif"
-            >
-              {spec.key === 'macrophage'
-                ? 'M'
-                : spec.key === 'neutrophil'
-                  ? '#'
-                  : spec.key === 'bcell'
-                    ? 'Y'
-                    : spec.key === 'tcell'
-                      ? '↑'
-                      : spec.key === 'helper'
-                        ? '≈'
-                        : spec.key === 'nk'
-                          ? '☾'
-                          : '⋮⋮'}
-            </text>
-          ) : null}
-        </g>
-      );
-    }
+            {!silhouette ? (
+              <>
+                <ellipse cx={30} cy={40} rx={7} ry={14} fill={accent} opacity={0.52} />
+                <circle cx={40} cy={74} r={7.5} fill={dark} opacity={0.58} />
+              </>
+            ) : null}
+          </g>
+        );
 
-    if (direction === 'clay') {
-      switch (spec.key) {
-        case 'macrophage':
-          return (
-            <g>
-              <path
-                d="M16 50 C14 18 42 8 68 18 L86 30 L64 50 L86 70 L68 82 C42 92 14 82 16 50 Z"
-                fill={fill}
-                stroke={stroke}
-                strokeWidth={5}
-                strokeLinejoin="round"
-              />
-              {!silhouette ? <ellipse cx={42} cy={32} rx={18} ry={8} fill={accent} opacity={0.55} /> : null}
-              {!silhouette ? <circle cx={40} cy={54} r={10} fill={dark} opacity={0.55} /> : null}
-            </g>
-          );
-        case 'neutrophil':
-          return (
-            <g>
-              <rect
-                x={14}
-                y={18}
-                width={72}
-                height={64}
-                rx={24}
-                fill={fill}
-                stroke={stroke}
-                strokeWidth={5}
-              />
-              {!silhouette ? (
-                <path
-                  d="M28 32 L72 68 M72 32 L28 68 M50 24 V76"
-                  stroke={accent}
-                  strokeWidth={6}
-                  strokeLinecap="round"
-                  opacity={0.75}
-                />
-              ) : null}
-            </g>
-          );
-        case 'bcell':
-          return (
-            <g>
-              <path
-                d="M18 14 H38 L50 34 L62 14 H82 L68 50 L84 82 H16 L32 50 Z"
-                fill={fill}
-                stroke={stroke}
-                strokeWidth={5}
-                strokeLinejoin="round"
-              />
-              {!silhouette ? <ellipse cx={50} cy={62} rx={16} ry={8} fill={accent} opacity={0.5} /> : null}
-            </g>
-          );
-        case 'tcell':
-          return (
-            <g>
-              <path
-                d="M50 8 C66 28 86 58 84 82 L50 68 L16 82 C14 58 34 28 50 8 Z"
-                fill={fill}
-                stroke={stroke}
-                strokeWidth={5}
-                strokeLinejoin="round"
-              />
-              {!silhouette ? <path d="M50 22 L62 56 L50 50 L38 56 Z" fill={accent} opacity={0.65} /> : null}
-            </g>
-          );
-        case 'helper':
-          return (
-            <g>
-              <circle cx={50} cy={64} r={22} fill={fill} stroke={stroke} strokeWidth={5} />
-              <path d="M22 40 C36 24 64 24 78 40" fill="none" stroke={fill} strokeWidth={11} strokeLinecap="round" />
-              <path d="M12 22 C32 4 68 4 88 22" fill="none" stroke={fill} strokeWidth={9} strokeLinecap="round" />
-              {!silhouette ? <circle cx={50} cy={60} r={8} fill={accent} opacity={0.65} /> : null}
-            </g>
-          );
-        case 'nk':
-          return (
-            <g>
-              <path
-                d="M78 10 C32 6 8 34 14 68 C20 94 60 98 84 74 C52 74 36 52 46 30 C52 18 64 12 78 10 Z"
-                fill={fill}
-                stroke={stroke}
-                strokeWidth={5}
-                strokeLinejoin="round"
-              />
-              {!silhouette ? <ellipse cx={30} cy={46} rx={7} ry={16} fill={accent} opacity={0.45} /> : null}
-            </g>
-          );
-        case 'eosinophil':
-          return (
-            <g>
-              <ellipse cx={32} cy={50} rx={22} ry={34} fill={fill} stroke={stroke} strokeWidth={5} />
-              <ellipse cx={68} cy={50} rx={22} ry={34} fill={fill} stroke={stroke} strokeWidth={5} />
-              {!silhouette ? (
-                <>
-                  <circle cx={30} cy={40} r={6} fill={accent} />
-                  <circle cx={34} cy={62} r={5} fill={dark} />
-                  <circle cx={70} cy={40} r={6} fill={accent} />
-                  <circle cx={66} cy={62} r={5} fill={dark} />
-                </>
-              ) : null}
-            </g>
-          );
-      }
-    }
-
-    // D: Faceted Tactical Meeples
-    switch (spec.key) {
-      case 'macrophage':
+      case 'eosinophil': // A — Eosinophil
         return (
-          <path
-            d="M12 22 L42 10 L86 24 L68 50 L86 76 L42 90 L12 78 Z"
-            fill={fill}
-            stroke={stroke}
-            strokeWidth={4}
-            strokeLinejoin="miter"
-          />
-        );
-      case 'neutrophil':
-        return (
-          <path
-            d="M32 10 H68 L90 32 V68 L68 90 H32 L10 68 V32 Z"
-            fill={fill}
-            stroke={stroke}
-            strokeWidth={4}
-            strokeLinejoin="miter"
-          />
-        );
-      case 'bcell':
-        return (
-          <path
-            d="M8 16 H32 L50 40 L68 16 H92 L64 56 V88 H36 V56 Z"
-            fill={fill}
-            stroke={stroke}
-            strokeWidth={4}
-            strokeLinejoin="miter"
-          />
-        );
-      case 'tcell':
-        return (
-          <path
-            d="M50 6 L90 78 L50 60 L10 78 Z"
-            fill={fill}
-            stroke={stroke}
-            strokeWidth={4}
-            strokeLinejoin="miter"
-          />
-        );
-      case 'helper':
-        return (
-          <path
-            d="M10 34 L50 10 L90 34 L76 48 L50 32 L24 48 Z M34 52 H66 L76 88 H24 Z"
-            fill={fill}
-            stroke={stroke}
-            strokeWidth={4}
-            strokeLinejoin="miter"
-          />
-        );
-      case 'nk':
-        return (
-          <path
-            d="M82 10 L32 22 L12 50 L32 78 L82 90 L52 62 L52 38 Z"
-            fill={fill}
-            stroke={stroke}
-            strokeWidth={4}
-            strokeLinejoin="miter"
-          />
-        );
-      case 'eosinophil':
-        return (
-          <path
-            d="M12 20 L46 10 L50 36 L54 10 L88 20 L80 84 L50 74 L20 84 Z"
-            fill={fill}
-            stroke={stroke}
-            strokeWidth={4}
-            strokeLinejoin="miter"
-          />
+          <g>
+            <path
+              d="M14 38 C14 16 40 12 50 28 C60 12 86 16 86 38 C90 66 72 88 50 88 C28 88 10 66 14 38 Z"
+              fill={fill}
+              stroke={stroke}
+              strokeWidth={STROKE_W}
+              strokeLinejoin="round"
+            />
+            {!silhouette ? (
+              <>
+                <ellipse cx={34} cy={30} rx={11} ry={5} fill={accent} opacity={0.52} />
+                <circle cx={34} cy={44} r={6} fill={accent} opacity={0.85} />
+                <circle cx={66} cy={44} r={6} fill={accent} opacity={0.85} />
+                <circle cx={50} cy={62} r={7} fill={dark} opacity={0.58} />
+                <circle cx={32} cy={65} r={5} fill={dark} opacity={0.58} />
+                <circle cx={68} cy={65} r={5} fill={dark} opacity={0.58} />
+              </>
+            ) : null}
+          </g>
         );
     }
   };
@@ -436,10 +285,69 @@ export function CellGlyph({
       width={size}
       height={size}
       role="img"
-      aria-label={`${spec.name} (${direction})`}
+      aria-label={`${spec.name} ${variant === 'altA' ? '(Set A option)' : ''}`}
       style={{ display: 'block', flexShrink: 0 }}
     >
       {renderShape()}
     </svg>
+  );
+}
+
+/**
+ * Resident macrophage badge: smaller anchored tissue-ring silhouette clearly distinct
+ * from the roaming Monocyte, paired with the organ's real clay coin pictogram so all 16
+ * resident macrophages are individually recognizable.
+ */
+export function ResidentGlyph({
+  organ,
+  name,
+  fill,
+  dark,
+  size = 44,
+}: {
+  organ: string;
+  name: string;
+  fill: string;
+  dark: string;
+  size?: number;
+}): ReactElement {
+  return (
+    <div
+      style={{
+        position: 'relative',
+        width: size,
+        height: size,
+        borderRadius: 10,
+        background: '#193033',
+        border: `2.5px dashed ${fill}`,
+        display: 'grid',
+        placeItems: 'center',
+        flexShrink: 0,
+      }}
+      title={name}
+    >
+      <img
+        alt={name}
+        src={`/art/clay/board/organ-${organ}@3x.webp`}
+        style={{
+          width: Math.round(size * 0.68),
+          height: Math.round(size * 0.68),
+          display: 'block',
+        }}
+      />
+      <span
+        style={{
+          position: 'absolute',
+          right: -4,
+          bottom: -4,
+          width: 14,
+          height: 14,
+          borderRadius: '50%',
+          background: fill,
+          border: `2px solid ${dark}`,
+        }}
+        title="Anchored tissue macrophage"
+      />
+    </div>
   );
 }
