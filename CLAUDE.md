@@ -221,6 +221,12 @@ brain, inside cells, on top of ordinary infections; the player may name the germ
 samples to the lab, protect the hospital and trace contacts, each for Action Points the patient
 needs too; the patient and the town are rated apart, three stars each, with a seventh for both.
 
+**The overhaul, ruled 26 December 2026** (plan §89 and §90): from three reviews of the game, his own
+asked of Antigravity, Codex and Claude, the play screen is made again in landscape, and every step of
+it is in [`docs/OVERHAUL.md`](docs/OVERHAUL.md), with what waits or was turned down in
+[`docs/LATER.md`](docs/LATER.md). **Antigravity writes the code of it; Claude reviews, merges and
+deploys;** UAT first, where he decides. New bots play today's game for a baseline before it changes.
+
 **What Phase 2 owed when it paused** (20 September 2026, `docs/PHASE2_PAUSE.md`) is carried by the
 plan: the handset performance pass is measured on the S25, and still settles locked decision #1
 (Capacitor vs React Native) **before Phase 4's release, which must not happen without it** (the
@@ -239,8 +245,10 @@ No API keys or secrets, ever.
 - **Scientific accuracy is non-negotiable.** Every mechanic must be defensible to a scientist.
   If a change would make the biology wrong, stop and say so — do not ship it and flag it later.
 - **Rules live in `packages/engine/` and nowhere else.** No game logic in UI, server, or content.
-- **Physical/digital parity.** The printed board and the app must agree. Board geometry has one
-  source: `packages/content/src/board/geometry.json`. Never hardcode coordinates elsewhere.
+- **The app's board is made for the screen and need not match the printed one** (ruled 26 December
+  2026, `docs/LOOK_PLAN.md` §90; before that the two had to agree). The engine decides which places
+  connect and how many steps apart they are. Board geometry has one source:
+  `packages/content/src/board/geometry.json`. Never hardcode coordinates elsewhere.
 - **No personal data.** No accounts, no emails, no persistent user identifiers, no analytics IDs.
   Users are under 18; India's DPDP Act treats them as children. Staying out of scope is a
   design constraint, not a preference. *Added by ruling, 4 December 2026* (`docs/LOOK_PLAN.md`

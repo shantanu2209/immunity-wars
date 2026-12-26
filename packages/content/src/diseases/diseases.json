@@ -69,7 +69,7 @@
     "Yaws": "In 2016 India became the first country the WHO declared free of yaws.",
     "Lassa fever": "About a third of the people who survive it lose some of their hearing.",
     "Marburg virus disease": "It is a cousin of Ebola.",
-    "Crimean-Congo haemorrhagic fever": "In India it was first found in Gujarat in 2011.",
+    "Crimean-Congo haemorrhagic fever": "In India it was first confirmed in Gujarat in 2011.",
     "Chancroid": "Open sores make it much easier to catch HIV.",
     "HTLV-1 infection": "It hides inside the very T-cells that should fight it, as HIV does.",
     "Urogenital schistosomiasis": "Scars it leaves in women's genitals may make it easier to catch HIV.",
@@ -84,8 +84,8 @@
     "Middle ear infection": "A child's Eustachian tube, which joins the throat to the middle ear, is short and flat, so germs from a cold get up it easily.",
     "Mastoiditis": "From the bone behind the ear an infection can reach the brain, which is why mastoiditis is an emergency.",
     "Head lice": "Head lice carry no disease: they are a nuisance, not a danger.",
-    "Body lice": "Typhus and trench fever spread by body lice killed many of Napoleon's soldiers in the retreat from Moscow in 1812.",
-    "Rat fleas": "Rat fleas spread the Black Death, which killed about a third of the people of Europe in the 1340s.",
+    "Body lice": "Traces of diseases that body lice carry have been found in the remains of Napoleon's soldiers who died in the retreat from Moscow in 1812.",
+    "Rat fleas": "Rat fleas carry plague, which killed about a third or more of the people of Europe in the Black Death. Scientists still debate how much of it was spread by rats' fleas, and how much by people's own fleas and lice.",
     "Brazilian purpuric fever": "About seven in ten of the children who caught it died.",
     "Cowpox": "The word vaccine comes from vacca, Latin for cow, because the first vaccine was cowpox.",
     "B. cereus food poisoning": "It is sometimes called fried rice syndrome.",
@@ -1060,7 +1060,7 @@
       "r": "Fluids; a medicine called nitazoxanide helps some people."
     },
     "Cyclosporiasis": {
-      "d": "Described in people in the 1990s; outbreaks in 1996 were traced to imported raspberries.",
+      "d": "First seen in people in Papua New Guinea in the 1970s, and named in the 1990s; outbreaks in 1996 were traced to imported raspberries.",
       "c": "Lives inside the cells of the gut; long watery diarrhoea and tiredness.",
       "w": "Tropical countries, and on fresh produce sent around the world.",
       "p": "Wash fresh fruit and vegetables; drink safe water.",
@@ -1292,7 +1292,7 @@
     },
     "Oropouche fever": {
       "d": "Found in Trinidad in 1955 and named after the Oropouche River.",
-      "c": "Fever, headache and aches; it often comes back a week or two later, and rarely swells the coverings of the brain.",
+      "c": "Fever, headache and aches; it often comes back a week or two later, and rarely swells the coverings of the brain. It has been linked to harm to unborn babies.",
       "w": "The Amazon, Central America and the Caribbean; from tiny biting midges.",
       "p": "Repellent and fine nets; midges pass through ordinary mosquito nets.",
       "r": "Rest; no drug kills the virus."
@@ -1321,7 +1321,7 @@
     "Hantavirus pulmonary syndrome": {
       "d": "Found in 1993 in the Four Corners region of the United States, after young, healthy people died suddenly.",
       "c": "Fever and aches, then the lungs fill with fluid and the heart weakens. More than a third of people who get it die.",
-      "w": "The Americas; from breathing in dust from the droppings of wild mice and rats.",
+      "w": "The Americas; from breathing in dust from the droppings of wild mice and rats. One kind, Andes virus, can also pass between people in close contact.",
       "p": "Keep rodents out of homes; wet droppings with disinfectant before cleaning, and never sweep them dry.",
       "r": "Intensive care; no drug kills the virus."
     },
@@ -1442,7 +1442,7 @@
       "c": "Fever and swollen lymph nodes, then a rash that turns into firm blisters and scabs.",
       "w": "Central and West Africa, and since 2022 many other countries; caught by close skin contact and from infected animals.",
       "p": "A vaccine first made against smallpox, given to people at high risk.",
-      "r": "Most people get better in two to four weeks; antivirals are used for severe cases."
+      "r": "Most people get better in two to four weeks, with care for the pain and the sores. The antiviral tecovirimat did not speed healing in two large trials."
     },
     "Sporotrichosis": {
       "d": "Described by Benjamin Schenck in Baltimore in 1898.",
@@ -1452,7 +1452,7 @@
       "r": "The antifungal itraconazole, for months."
     },
     "Chromoblastomycosis": {
-      "d": "First described in Brazil by Alexandre Pedroso in 1911.",
+      "d": "Seen in Brazil by Alexandre Pedroso in 1911, and first published by Max Rudolph in 1914.",
       "c": "Slow, warty, crusted growths on the feet or legs that spread over years.",
       "w": "Tropical countries, India included; fungi in soil and wood enter through small cuts, mostly in barefoot farm workers.",
       "p": "Wear shoes and protect the skin when working outdoors.",
@@ -1586,7 +1586,7 @@
     },
     "Marburg virus disease": {
       "d": "Found in 1967 in Marburg, Germany, when laboratory workers fell ill from monkeys brought from Uganda.",
-      "c": "Sudden fever, then vomiting, diarrhoea and bleeding; half or more of those who get it die.",
+      "c": "Sudden fever, then vomiting, diarrhoea and bleeding; about half of those who get it die, and in different outbreaks from a quarter to nearly nine in ten.",
       "w": "Africa; from Egyptian fruit bats in caves and mines, and from sick people's body fluids.",
       "p": "Stay out of bat caves, and isolate patients with careful infection control.",
       "r": "Hospital care; no approved medicine kills the virus."
@@ -1648,7 +1648,7 @@
       "r": "Plasma from people who have recovered, given early."
     },
     "Bolivian haemorrhagic fever": {
-      "d": "Broke out in Bolivia in 1962; its virus is called Machupo.",
+      "d": "First recognised in Bolivia in 1959; its virus, called Machupo, was found in 1963.",
       "c": "Fever, then bleeding, shaking and shock.",
       "w": "Bolivia; from the droppings of a wild mouse, the large vesper mouse.",
       "p": "Trapping the mice in towns ended the first big outbreaks.",
@@ -1687,21 +1687,21 @@
       "c": "Fever, vomiting, and too few platelets, the cells that stop bleeding.",
       "w": "China, Korea and Japan; from tick bites, and sometimes from the blood of patients.",
       "p": "Avoid tick bites.",
-      "r": "Hospital care."
+      "r": "Hospital care; in 2024 Japan approved the first medicine for it, favipiravir."
     },
     "Sudan virus disease": {
       "d": "First seen in South Sudan in 1976, the same year as Ebola in Zaire; it is a separate virus of the same family.",
       "c": "Fever, then vomiting, diarrhoea and bleeding; about half of those who get it die.",
-      "w": "East Africa, with an outbreak in Uganda in 2022; from sick people's body fluids.",
+      "w": "East Africa, with outbreaks in Uganda in 2022 and 2025; from sick people's body fluids.",
       "p": "Isolating patients and tracing their contacts; the Ebola vaccine does not protect against it.",
       "r": "Hospital care; there is no approved medicine."
     },
     "Bundibugyo virus disease": {
       "d": "Found in 2007 in Bundibugyo, in Uganda.",
-      "c": "Like Ebola, but fewer die: about a third.",
-      "w": "Uganda and the Democratic Republic of the Congo; from sick people's body fluids.",
+      "c": "Like Ebola. In the 2026 outbreak about half of the people confirmed to have it died.",
+      "w": "Central and East Africa; its 2026 outbreak in the Democratic Republic of the Congo, the largest ever, reached other countries. From sick people's body fluids.",
       "p": "Isolating patients and tracing their contacts.",
-      "r": "Hospital care."
+      "r": "Hospital care; vaccines and medicines for it are still being tested."
     },
     "Taï Forest virus disease": {
       "d": "Only one person is known to have had it: a scientist in Côte d'Ivoire in 1994, who had examined a dead chimpanzee.",
@@ -1741,9 +1741,9 @@
     "Bacterial vaginosis": {
       "d": "Described by Herman Gardner and Charles Dukes in 1955.",
       "c": "A thin discharge with a fishy smell. The helpful bacteria of the vagina are crowded out by others.",
-      "w": "Everywhere; very common. It is linked to sex but is not caught in the usual way.",
+      "w": "Everywhere; very common. It is linked to sex.",
       "p": "Avoid douching, which washes away the helpful bacteria.",
-      "r": "The antibiotic metronidazole, though it often comes back."
+      "r": "The antibiotic metronidazole. It often comes back; treating a male partner too can help to stop that."
     },
     "Genital thrush": {
       "d": "Caused by the yeast Candida, which lives harmlessly on most people until it grows too much.",
@@ -1764,7 +1764,7 @@
       "c": "Itching in the groin, and lice or their eggs seen on the hairs.",
       "w": "Everywhere; spread by close body contact, sometimes by shared bedding or towels.",
       "p": "Avoid close contact until both partners are treated; wash bedding hot.",
-      "r": "A lotion that kills lice, used again a week later."
+      "r": "A lotion that kills lice, used again a week later. Coating and striking it is a simplification of this game: in life the body reacts to its bites, but does not kill it that way."
     },
     "HTLV-1 infection": {
       "d": "The first human retrovirus to be found, in 1980 by Robert Gallo's team; Japanese scientists linked it to a leukaemia.",
@@ -1816,7 +1816,7 @@
       "r": "It usually clears by itself in a week or two; the antiviral cidofovir in transplant patients."
     },
     "Pseudomonas pneumonia": {
-      "d": "Pseudomonas aeruginosa was named in 1882 for the blue-green colour it gives pus.",
+      "d": "Pseudomonas aeruginosa was named in 1872, from the Latin for the green rust of copper; it turns pus blue-green.",
       "c": "A severe pneumonia, most often in people on a breathing machine in intensive care.",
       "w": "Hospitals everywhere; it lives in sinks, taps and damp equipment.",
       "p": "Clean equipment and hands, and taking people off breathing machines as soon as possible.",
@@ -1909,8 +1909,8 @@
     "Bacillary angiomatosis": {
       "d": "Caused by Bartonella, the same bacteria as cat-scratch disease; recognised in the 1980s in people with AIDS.",
       "c": "Red or purple lumps on the skin, made of tangles of new blood vessels, and sometimes in the liver.",
-      "w": "Wherever there are cats and their fleas; it harms mostly people with advanced HIV.",
-      "p": "Treating HIV, and flea control for cats.",
+      "w": "Wherever there are cats and their fleas, or body lice; it harms mostly people with advanced HIV.",
+      "p": "Treating HIV, and keeping cats free of fleas and people free of lice.",
       "r": "Weeks of antibiotics such as doxycycline."
     },
     "Mycobacterium abscessus infection": {
@@ -2075,7 +2075,7 @@
       "r": "No medicine kills it; care in hospital."
     },
     "Sapovirus diarrhoea": {
-      "d": "First seen in Sapporo, in Japan, in 1977, in an outbreak in a children's home.",
+      "d": "Named after Sapporo, in Japan, where it caused an outbreak in a children's home in 1977; it had first been seen in the United Kingdom in 1976.",
       "c": "Vomiting and watery diarrhoea for a few days.",
       "w": "Everywhere; from hands and food soiled with faeces.",
       "p": "Washing hands.",
@@ -2231,7 +2231,7 @@
     "Gum disease": {
       "d": "Porphyromonas gingivalis, one of the bacteria behind it, was given its name in 1988; it cuts up complement, one of the body's alarms.",
       "c": "Red, swollen gums that bleed; over years the bone that holds the teeth wears away and the teeth loosen.",
-      "w": "Everywhere; about one adult in five has it badly.",
+      "w": "Everywhere; more than a billion people have it badly.",
       "p": "Brushing and cleaning between the teeth, and not smoking.",
       "r": "A dentist cleans the teeth below the gum line; sometimes antibiotics."
     },
@@ -2296,28 +2296,28 @@
       "c": "An itchy scalp, with lice and their eggs, called nits, stuck to the hair.",
       "w": "Everywhere, mostly in schoolchildren; from head to head contact.",
       "p": "Not sharing combs and hats, and checking children's hair.",
-      "r": "Combing out with a fine comb, and lotions that kill lice."
+      "r": "Combing out with a fine comb, and lotions that kill lice. Coating and striking it is a simplification of this game: in life the body reacts to its bites, but does not kill it that way."
     },
     "Body lice": {
       "d": "In 1909 Charles Nicolle showed that body lice spread epidemic typhus, and he was given the Nobel Prize for it in 1928.",
       "c": "Itching and scratched skin; the lice live in the seams of clothes and come out to feed.",
       "w": "Wherever people cannot wash or change their clothes: in war, in refugee camps, and among people without a home.",
       "p": "Washing the body, clothes and bedding often, in hot water.",
-      "r": "Washing everything in hot water; off the body, the lice die within days."
+      "r": "Washing everything in hot water; off the body, the lice die within days. Coating and striking it is a simplification of this game: in life the body reacts to its bites, but does not kill it that way."
     },
     "Rat fleas": {
       "d": "In 1898 Paul-Louis Simond showed that rat fleas carry plague from rats to people.",
       "c": "Small, itchy red bites, often round the ankles.",
       "w": "Wherever rats live close to people; the fleas jump to people when their rats die.",
       "p": "Keeping rats away from homes and food stores.",
-      "r": "Treating the bites, and getting rid of the rats and their fleas together."
+      "r": "Treating the bites, and getting rid of the rats and their fleas together. Coating and striking it is a simplification of this game: in life the body reacts to its bites, but does not kill it that way."
     },
     "Tungiasis": {
       "d": "It is caused by the sand flea Tunga penetrans, the smallest flea known, which burrows into the skin.",
       "c": "Itchy, painful white lumps with a black dot in the middle, mostly on the toes and feet.",
       "w": "Sandy ground in poor communities of South America, Africa and the Caribbean; from walking barefoot.",
       "p": "Wearing shoes, and floors of cement in homes.",
-      "r": "Taking the flea out carefully, and keeping the wound clean."
+      "r": "Taking the flea out carefully, and keeping the wound clean. Coating and striking it is a simplification of this game: in life the body reacts to its bites, but does not kill it that way."
     },
     "Vesicular stomatitis": {
       "d": "Its virus is a cousin of the rabies virus and mostly infects cattle, horses and pigs; people catch it from sick animals or in the laboratory.",
@@ -2432,7 +2432,7 @@
       "r": "Antifungal medicines such as itraconazole, or potassium iodide."
     },
     "Lobomycosis": {
-      "d": "Its fungus, Lacazia loboi, has never been grown in a laboratory; it also infects dolphins.",
+      "d": "Its fungus, now called Paracoccidioides lobogeorgii, has never been grown in a laboratory; a close cousin infects dolphins.",
       "c": "Smooth, hard lumps like scars on the ears, arms or legs, growing over years.",
       "w": "The Amazon basin.",
       "p": "Protecting cuts in the forest.",

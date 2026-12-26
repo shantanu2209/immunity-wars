@@ -1093,7 +1093,9 @@ function actionDraw(g: GameState, a: Action): ActionResult {
         `Infection: <b>${c.dz}</b> got out of place. It lives harmlessly on your own body.`,
         'big',
       );
-    else if (c.type === 'worm')
+    // A worm that heads for a lymph node (Filariasis, queue Q26) has no organ to burrow into: its
+    // arrival is said as any other's.
+    else if (c.type === 'worm' && iv.organ)
       pushLog(
         g,
         `<b>${c.dz}</b> entered via the ${ROUTES[c.lane].name} and is burrowing into the ${ORGANS[iv.organ as OrganKey].name}. Coat it, then the Eosinophil strikes.`,

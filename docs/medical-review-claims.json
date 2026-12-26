@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-22",
+  "generated": "2026-12-26",
   "pack": {
     "packId": "immunity-wars-core",
     "packVersion": "1.6.0",
@@ -5332,7 +5332,7 @@
           "id": "DISEASE/Cyclosporiasis/Discovered",
           "subject": "Cyclosporiasis",
           "label": "Discovered",
-          "text": "Described in people in the 1990s; outbreaks in 1996 were traced to imported raspberries."
+          "text": "First seen in people in Papua New Guinea in the 1970s, and named in the 1990s; outbreaks in 1996 were traced to imported raspberries."
         },
         {
           "id": "DISEASE/Cyclosporiasis/Causes",
@@ -6544,7 +6544,7 @@
           "id": "DISEASE/Oropouche fever/Causes",
           "subject": "Oropouche fever",
           "label": "Causes",
-          "text": "Fever, headache and aches; it often comes back a week or two later, and rarely swells the coverings of the brain."
+          "text": "Fever, headache and aches; it often comes back a week or two later, and rarely swells the coverings of the brain. It has been linked to harm to unborn babies."
         },
         {
           "id": "DISEASE/Oropouche fever/Found",
@@ -6706,7 +6706,7 @@
           "id": "DISEASE/Hantavirus pulmonary syndrome/Found",
           "subject": "Hantavirus pulmonary syndrome",
           "label": "Found",
-          "text": "The Americas; from breathing in dust from the droppings of wild mice and rats."
+          "text": "The Americas; from breathing in dust from the droppings of wild mice and rats. One kind, Andes virus, can also pass between people in close contact."
         },
         {
           "id": "DISEASE/Hantavirus pulmonary syndrome/Prevent",
@@ -7342,7 +7342,7 @@
           "id": "DISEASE/Mpox/Treat",
           "subject": "Mpox",
           "label": "Treat",
-          "text": "Most people get better in two to four weeks; antivirals are used for severe cases."
+          "text": "Most people get better in two to four weeks, with care for the pain and the sores. The antiviral tecovirimat did not speed healing in two large trials."
         },
         {
           "id": "DISEASE/Mpox/Fact",
@@ -7396,7 +7396,7 @@
           "id": "DISEASE/Chromoblastomycosis/Discovered",
           "subject": "Chromoblastomycosis",
           "label": "Discovered",
-          "text": "First described in Brazil by Alexandre Pedroso in 1911."
+          "text": "Seen in Brazil by Alexandre Pedroso in 1911, and first published by Max Rudolph in 1914."
         },
         {
           "id": "DISEASE/Chromoblastomycosis/Causes",
@@ -8098,7 +8098,7 @@
           "id": "DISEASE/Marburg virus disease/Causes",
           "subject": "Marburg virus disease",
           "label": "Causes",
-          "text": "Sudden fever, then vomiting, diarrhoea and bleeding; half or more of those who get it die."
+          "text": "Sudden fever, then vomiting, diarrhoea and bleeding; about half of those who get it die, and in different outbreaks from a quarter to nearly nine in ten."
         },
         {
           "id": "DISEASE/Marburg virus disease/Found",
@@ -8164,7 +8164,7 @@
           "id": "DISEASE/Crimean-Congo haemorrhagic fever/Fact",
           "subject": "Crimean-Congo haemorrhagic fever",
           "label": "Card fact",
-          "text": "In India it was first found in Gujarat in 2011."
+          "text": "In India it was first confirmed in Gujarat in 2011."
         },
         {
           "id": "DISEASE/Crimean-Congo haemorrhagic fever/CanInfect",
@@ -8428,7 +8428,7 @@
           "id": "DISEASE/Bolivian haemorrhagic fever/Discovered",
           "subject": "Bolivian haemorrhagic fever",
           "label": "Discovered",
-          "text": "Broke out in Bolivia in 1962; its virus is called Machupo."
+          "text": "First recognised in Bolivia in 1959; its virus, called Machupo, was found in 1963."
         },
         {
           "id": "DISEASE/Bolivian haemorrhagic fever/Causes",
@@ -8632,7 +8632,7 @@
           "id": "DISEASE/Severe fever with thrombocytopenia syndrome/Treat",
           "subject": "Severe fever with thrombocytopenia syndrome",
           "label": "Treat",
-          "text": "Hospital care."
+          "text": "Hospital care; in 2024 Japan approved the first medicine for it, favipiravir."
         },
         {
           "id": "DISEASE/Severe fever with thrombocytopenia syndrome/CanInfect",
@@ -8656,7 +8656,7 @@
           "id": "DISEASE/Sudan virus disease/Found",
           "subject": "Sudan virus disease",
           "label": "Found",
-          "text": "East Africa, with an outbreak in Uganda in 2022; from sick people's body fluids."
+          "text": "East Africa, with outbreaks in Uganda in 2022 and 2025; from sick people's body fluids."
         },
         {
           "id": "DISEASE/Sudan virus disease/Prevent",
@@ -8686,13 +8686,13 @@
           "id": "DISEASE/Bundibugyo virus disease/Causes",
           "subject": "Bundibugyo virus disease",
           "label": "Causes",
-          "text": "Like Ebola, but fewer die: about a third."
+          "text": "Like Ebola. In the 2026 outbreak about half of the people confirmed to have it died."
         },
         {
           "id": "DISEASE/Bundibugyo virus disease/Found",
           "subject": "Bundibugyo virus disease",
           "label": "Found",
-          "text": "Uganda and the Democratic Republic of the Congo; from sick people's body fluids."
+          "text": "Central and East Africa; its 2026 outbreak in the Democratic Republic of the Congo, the largest ever, reached other countries. From sick people's body fluids."
         },
         {
           "id": "DISEASE/Bundibugyo virus disease/Prevent",
@@ -8704,7 +8704,7 @@
           "id": "DISEASE/Bundibugyo virus disease/Treat",
           "subject": "Bundibugyo virus disease",
           "label": "Treat",
-          "text": "Hospital care."
+          "text": "Hospital care; vaccines and medicines for it are still being tested."
         },
         {
           "id": "DISEASE/Bundibugyo virus disease/CanInfect",
@@ -8914,7 +8914,7 @@
           "id": "DISEASE/Bacterial vaginosis/Found",
           "subject": "Bacterial vaginosis",
           "label": "Found",
-          "text": "Everywhere; very common. It is linked to sex but is not caught in the usual way."
+          "text": "Everywhere; very common. It is linked to sex."
         },
         {
           "id": "DISEASE/Bacterial vaginosis/Prevent",
@@ -8926,7 +8926,7 @@
           "id": "DISEASE/Bacterial vaginosis/Treat",
           "subject": "Bacterial vaginosis",
           "label": "Treat",
-          "text": "The antibiotic metronidazole, though it often comes back."
+          "text": "The antibiotic metronidazole. It often comes back; treating a male partner too can help to stop that."
         },
         {
           "id": "DISEASE/Bacterial vaginosis/CanInfect",
@@ -9034,7 +9034,7 @@
           "id": "DISEASE/Pubic lice/Treat",
           "subject": "Pubic lice",
           "label": "Treat",
-          "text": "A lotion that kills lice, used again a week later."
+          "text": "A lotion that kills lice, used again a week later. Coating and striking it is a simplification of this game: in life the body reacts to its bites, but does not kill it that way."
         },
         {
           "id": "DISEASE/Pubic lice/CanInfect",
@@ -9316,7 +9316,7 @@
           "id": "DISEASE/Pseudomonas pneumonia/Discovered",
           "subject": "Pseudomonas pneumonia",
           "label": "Discovered",
-          "text": "Pseudomonas aeruginosa was named in 1882 for the blue-green colour it gives pus."
+          "text": "Pseudomonas aeruginosa was named in 1872, from the Latin for the green rust of copper; it turns pus blue-green."
         },
         {
           "id": "DISEASE/Pseudomonas pneumonia/Causes",
@@ -9814,13 +9814,13 @@
           "id": "DISEASE/Bacillary angiomatosis/Found",
           "subject": "Bacillary angiomatosis",
           "label": "Found",
-          "text": "Wherever there are cats and their fleas; it harms mostly people with advanced HIV."
+          "text": "Wherever there are cats and their fleas, or body lice; it harms mostly people with advanced HIV."
         },
         {
           "id": "DISEASE/Bacillary angiomatosis/Prevent",
           "subject": "Bacillary angiomatosis",
           "label": "Prevent",
-          "text": "Treating HIV, and flea control for cats."
+          "text": "Treating HIV, and keeping cats free of fleas and people free of lice."
         },
         {
           "id": "DISEASE/Bacillary angiomatosis/Treat",
@@ -10678,7 +10678,7 @@
           "id": "DISEASE/Sapovirus diarrhoea/Discovered",
           "subject": "Sapovirus diarrhoea",
           "label": "Discovered",
-          "text": "First seen in Sapporo, in Japan, in 1977, in an outbreak in a children's home."
+          "text": "Named after Sapporo, in Japan, where it caused an outbreak in a children's home in 1977; it had first been seen in the United Kingdom in 1976."
         },
         {
           "id": "DISEASE/Sapovirus diarrhoea/Causes",
@@ -11488,7 +11488,7 @@
           "id": "DISEASE/Gum disease/Found",
           "subject": "Gum disease",
           "label": "Found",
-          "text": "Everywhere; about one adult in five has it badly."
+          "text": "Everywhere; more than a billion people have it badly."
         },
         {
           "id": "DISEASE/Gum disease/Prevent",
@@ -11842,7 +11842,7 @@
           "id": "DISEASE/Head lice/Treat",
           "subject": "Head lice",
           "label": "Treat",
-          "text": "Combing out with a fine comb, and lotions that kill lice."
+          "text": "Combing out with a fine comb, and lotions that kill lice. Coating and striking it is a simplification of this game: in life the body reacts to its bites, but does not kill it that way."
         },
         {
           "id": "DISEASE/Head lice/Fact",
@@ -11884,13 +11884,13 @@
           "id": "DISEASE/Body lice/Treat",
           "subject": "Body lice",
           "label": "Treat",
-          "text": "Washing everything in hot water; off the body, the lice die within days."
+          "text": "Washing everything in hot water; off the body, the lice die within days. Coating and striking it is a simplification of this game: in life the body reacts to its bites, but does not kill it that way."
         },
         {
           "id": "DISEASE/Body lice/Fact",
           "subject": "Body lice",
           "label": "Card fact",
-          "text": "Typhus and trench fever spread by body lice killed many of Napoleon's soldiers in the retreat from Moscow in 1812."
+          "text": "Traces of diseases that body lice carry have been found in the remains of Napoleon's soldiers who died in the retreat from Moscow in 1812."
         },
         {
           "id": "DISEASE/Body lice/CanInfect",
@@ -11926,13 +11926,13 @@
           "id": "DISEASE/Rat fleas/Treat",
           "subject": "Rat fleas",
           "label": "Treat",
-          "text": "Treating the bites, and getting rid of the rats and their fleas together."
+          "text": "Treating the bites, and getting rid of the rats and their fleas together. Coating and striking it is a simplification of this game: in life the body reacts to its bites, but does not kill it that way."
         },
         {
           "id": "DISEASE/Rat fleas/Fact",
           "subject": "Rat fleas",
           "label": "Card fact",
-          "text": "Rat fleas spread the Black Death, which killed about a third of the people of Europe in the 1340s."
+          "text": "Rat fleas carry plague, which killed about a third or more of the people of Europe in the Black Death. Scientists still debate how much of it was spread by rats' fleas, and how much by people's own fleas and lice."
         },
         {
           "id": "DISEASE/Rat fleas/CanInfect",
@@ -11968,7 +11968,7 @@
           "id": "DISEASE/Tungiasis/Treat",
           "subject": "Tungiasis",
           "label": "Treat",
-          "text": "Taking the flea out carefully, and keeping the wound clean."
+          "text": "Taking the flea out carefully, and keeping the wound clean. Coating and striking it is a simplification of this game: in life the body reacts to its bites, but does not kill it that way."
         },
         {
           "id": "DISEASE/Tungiasis/CanInfect",
@@ -12562,7 +12562,7 @@
           "id": "DISEASE/Lobomycosis/Discovered",
           "subject": "Lobomycosis",
           "label": "Discovered",
-          "text": "Its fungus, Lacazia loboi, has never been grown in a laboratory; it also infects dolphins."
+          "text": "Its fungus, now called Paracoccidioides lobogeorgii, has never been grown in a laboratory; a close cousin infects dolphins."
         },
         {
           "id": "DISEASE/Lobomycosis/Causes",

@@ -859,6 +859,15 @@ export const RULED: readonly RuledChange[] = [
     replace:
       '        const entryMsg = iv.flora\n          ? `Infection: <b>${c.dz}</b> got out of place. It lives harmlessly on your own body.`\n          : c.type==="worm"\n',
   },
+  // Found 26 December 2026 in the whole body: the line above names the organ a worm burrows into, and
+  // a filarial worm that settles in a lymph node (Q26) has none, so the draw threw. Its arrival is
+  // said as any other's. Here and not with Q26's, because it edits the line Q27 has just written.
+  {
+    queue: 'Q26',
+    name: 'a worm that settles in a node has no organ to be said to burrow into',
+    find: '          : c.type==="worm"\n',
+    replace: '          : c.type==="worm" && iv.organ\n',
+  },
   {
     queue: 'Q27',
     name: 'an own germ that reaches the tract uncoated is not spent there',
