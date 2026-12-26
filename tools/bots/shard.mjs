@@ -20,7 +20,7 @@ for (const j of jobs) {
 const rows = {}; let at = 0;
 await Promise.all(Array.from({ length: P }, async () => {
   while (at < queue.length) { const q = queue[at++];
-    await new Promise((ok) => { const c = spawn(process.execPath, ['--max-semi-space-size=64', path.join(q.bin, 'run.mjs'), q.j.diff, String(q.from), String(q.n), '100000', q.level], { env: { ...process.env, STEP: String(all), FULL: '1', SALTS: q.j.salts ?? '0' } });
+    await new Promise((ok) => { const c = spawn(process.execPath, ['--max-semi-space-size=64', path.join(q.bin, 'run.mjs'), q.j.diff, String(q.from), String(q.n), '100000', q.level], { env: { ...process.env, STEP: String(all), FULL: '1', SALTS: q.j.salts ?? '0', ...(q.j.net ? { NET: path.join(here, 'record', q.j.net) } : {}), ...(q.j.feat ? { FEAT: path.join(out, `${q.j.name}-${q.from}.f32`) } : {}) } });
       let o = ''; c.stdout.on('data', (x) => (o += x)); c.stderr.on('data', (x) => process.stderr.write(x));
       c.on('close', (code) => { if (code) { console.error('FAILED', q.j.name, q.from); process.exitCode = 1; } rows[q.j.name] = (rows[q.j.name] ?? '') + o; ok(); }); }); }
 }));

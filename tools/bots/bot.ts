@@ -3,6 +3,7 @@
 import { applyAction } from '../../packages/engine/src/index.ts';
 import * as Q from '../../packages/engine/src/queries.ts';
 import { apNow } from '../../packages/engine/src/ap.ts';
+import { features, hasNet, value as worth } from './value.ts';
 import { branchLen, famOf } from '../../packages/engine/src/primitives.ts';
 
 export type G = any;
@@ -113,6 +114,9 @@ function forget(c: G): void {
   const range = Math.max(1, Math.floor(c.maxTurn * 0.5));
   if (c.novelTurn > c.turn && !c.novelSeen) { const from = Math.max(2, c.turn + 1), to = 1 + range; c.novelTurn = from + Math.floor(rnd() * Math.max(1, to - from + 1)); }
   c.events = Object.fromEntries(Object.entries(c.events ?? {}).filter(([t]) => Number(t) <= c.turn + 1)); }
+/** What the end of a turn is worth: a won game 1, a lost one 0 and a little for lasting, else the net's
+ * chance; without a net, the hand-made score. */
+export function judge(g: G, W: Record<string, number>): number { if (!hasNet()) return score(g, W); if (g.won) return 1; if (g.lost) return -0.05 + 0.001 * g.turn; const v = worth(features(g, score(g, W))); return 1 / (1 + Math.exp(-v)) + 1e-5 * v; }
 function future(g: G, L: Level, sd: number, look: number): number { const peek = L.peek ?? 0, pd = L.peekDice ?? 0; reseed(sd); const c = copy(g, true); const t0 = c.turn;
   if (!peek) { c.deck = shuffled(c.deck); forget(c); } const mix = (k: number) => sd + 31 * c.turn + k;
   const end = () => { const now = c.turn; if (now - t0 < pd) { const keep = seed; realSeed(now, 3); applyAction(c, { action: 'endCommand' } as never); if (seed !== keep) reseed(mix(3)); } else applyAction(c, { action: 'endCommand' } as never); };
@@ -121,7 +125,7 @@ function future(g: G, L: Level, sd: number, look: number): number { const peek =
   for (let t = 0; t < look && !c.won && !c.lost; t++) { draw(t); applyAction(c, { action: 'beginCommand' } as never); quick(c, L); if (!c.won) end(); }
   // A forecast is seen before the turn ends: what it shows coming is on the board the plan is judged by.
   if (peek > look && !c.won && !c.lost) draw(look);
-  return score(c, L.w); }
+  return judge(c, L.w); }
 
 /** The actions to take now, up to the first that rolls a die. Empty: end the turn. */
 export function decide(g: G, L: Level, sd: number): Act[] {
