@@ -1,16 +1,25 @@
 /**
  * STEP 2 INTERACTIVE LANDSCAPE BOARD LAB (`/boards.html`).
  *
- * All three landscape board layouts run against the REAL `LocalSession` engine and REAL
- * `offeredActions(view)` queries (zero fake rules). Designed so Shantanu and Kartik can compare
- * readability, drag-and-drop feel, card placement, and germ contrast directly at S25 landscape
- * sizes (`780x360`, `697x330`, and the `697x274` Chrome-bars floor).
- *
- * Colour rule tested here: coral is STRICTLY reserved for harm (damage, critical organs, attack
- * threats); non-harm actions (`End turn`, `Draw`, `New game`) use mint, gold, or cream.
+ * Playable against the REAL `LocalSession` engine and `offeredActions(view)`.
+ * Updated after Claude's review of PR #293:
+ * - Real engine phases (`infection` + `drawn` -> `beginCommand`; `command` -> `endCommand`).
+ * - Included in the UAT build so Shantanu can play all 3 boards on the S25.
+ * - Uses the game's real `/art/clay/board/*@3x.webp` pictures (cells, germs, organs, entries).
+ * - Two identical deterministic seeded openings across all 3 boards (Turn 1 and Busy ~Turn 7).
+ * - Full-screen board: all switches live behind ONE `Controls` button.
+ * - All 22 lanes fit simultaneously inside the viewport (faint & slim when quiet, expanded when busy).
+ * - One-tap 7-cell dock with 44px targets on all 3 layouts, plus Pointer Events drag-and-drop.
+ * - Round layout uses spaced clay pictures on clean concentric rings with no clipped text.
  */
 import { DZINFO, MODES, ORGANS } from '@immunity-wars/content';
-import { LocalSession, MemoryStorage, poolFor, type SessionView } from '@immunity-wars/session';
+import {
+  LocalSession,
+  MemoryStorage,
+  poolFor,
+  seededDice,
+  type SessionView,
+} from '@immunity-wars/session';
 import { offeredActions, type BoardOffer } from '@immunity-wars/ui';
 import { COLOUR, RADIUS, TYPE } from '@immunity-wars/ui/kit';
 import {
@@ -25,62 +34,39 @@ import {
 } from 'react';
 
 import {
+  CELL_LABELS,
+  SEVEN_CELLS,
   SIZE_PRESETS,
   buildLanes,
+  cellArtPath,
   computeLaneStatuses,
+  entryArtPath,
+  invaderArtPath,
   laneRowWeight,
   locationKey,
+  nextPhaseButton,
+  organArtPath,
   type BoardMode,
   type GermStyle,
   type LaneDescriptor,
   type NewCardMode,
+  type OpeningId,
   type PoolChoice,
   type SizePresetId,
 } from './boardLayout';
-
-const CELL_SHORT: Record<string, string> = {
-  macrophage: 'Mac',
-  neutrophil: 'Neu',
-  bcell: 'B',
-  tcell: 'Tc',
-  helper: 'Th',
-  nk: 'NK',
-  eosinophil: 'Eos',
-};
-
-const CELL_COLOR: Record<string, string> = {
-  macrophage: '#E8B84B',
-  neutrophil: '#5FB8E8',
-  bcell: '#66D9B8',
-  tcell: '#F29A63',
-  helper: '#E597D6',
-  nk: '#A98BFF',
-  eosinophil: '#C9DF6B',
-};
-
-const GERM_COLOR: Record<string, string> = {
-  virus: '#F06A5A',
-  hidden: '#D985E8',
-  bacteria: '#F2A354',
-  fungus: '#D8B979',
-  parasite: '#E66AA0',
-  worm: '#D17863',
-  malaria: '#E85D75',
-  toxin: '#B8E05A',
-  venom: '#FF7043',
-};
 
 interface InvaderItem {
   id: string;
   disease: string;
   type: string;
+  novel: boolean;
+  tagged: boolean;
   hp: number;
   maxhp: number;
   zone: string;
   lane?: string;
   organ?: string;
   step?: number;
-  tagged?: boolean;
 }
 
 interface CellItem {
@@ -92,56 +78,57 @@ interface CellItem {
   alive: boolean;
 }
 
-function makeSession(poolChoice: PoolChoice): LocalSession {
+async function createSeededOpening(
+  poolChoice: PoolChoice,
+  opening: OpeningId,
+): Promise<LocalSession> {
   const mode = MODES.find((m) => m.id === (poolChoice === 'fullBody' ? 'fullBody' : 'standard'));
   const pool = mode && mode.id !== 'standard' ? poolFor(mode.packs) : undefined;
-  return LocalSession.createGame(
+  const session = LocalSession.createGame(
     { difficulty: 'normal', ...(pool ? { pool } : {}) },
-    { storage: new MemoryStorage(), saveId: 'board-lab' },
+    {
+      storage: new MemoryStorage(),
+      saveId: `board-lab-${poolChoice}-${opening}`,
+      rails: { dice: seededDice(20261226) },
+    },
   );
+
+  // Opening 1: turn 1 drawn, ready to press Command (or already playable).
+  await session.sendAction({ action: 'draw' });
+
+  if (opening === 'turn7') {
+    for (let guard = 0; guard < 30; guard += 1) {
+      const g = session.getView().game;
+      const turn = Number(g['turn'] ?? 1);
+      const phase = String(g['phase'] ?? 'infection');
+      const hasDrawn = g['drawn'] !== null;
+      if (turn >= 7 && phase === 'infection' && hasDrawn) break;
+      if (turn >= 7 && phase === 'command') break;
+      const btn = nextPhaseButton(phase, hasDrawn);
+      if (!btn) break;
+      const out = await session.sendAction({ action: btn.action });
+      if (!out.ok) break;
+    }
+  }
+  return session;
 }
 
-function germBadgeStyle(type: string, germStyle: GermStyle, size: number): CSSProperties {
-  const fill = GERM_COLOR[type] ?? COLOUR.coral;
-  const base: CSSProperties = {
-    display: 'inline-flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    minWidth: size,
-    height: size,
-    padding: '0 4px',
-    borderRadius: 6,
-    fontSize: Math.max(9, Math.round(size * 0.42)),
-    fontWeight: 900,
-    lineHeight: 1,
-    cursor: 'pointer',
-    userSelect: 'none',
-    flexShrink: 0,
-  };
+function germFrameStyle(germStyle: GermStyle): CSSProperties {
   if (germStyle === 'outlined') {
     return {
-      ...base,
-      background: fill,
-      color: '#17111C',
-      border: '2px solid #FFF7E8',
-      boxShadow: '0 0 0 1px rgba(0,0,0,0.65)',
+      borderRadius: '50%',
+      background: 'rgba(255,247,232,0.16)',
+      boxShadow: '0 0 0 2px #FFF7E8, 0 2px 6px rgba(0,0,0,0.65)',
     };
   }
   if (germStyle === 'dark-base') {
     return {
-      ...base,
-      background: '#16111B',
-      color: fill,
-      border: `2px solid ${fill}`,
-      boxShadow: '0 2px 6px rgba(0,0,0,0.5)',
+      borderRadius: '50%',
+      background: 'rgba(10,10,14,0.88)',
+      boxShadow: `0 0 0 1.5px ${COLOUR.coral}, 0 2px 6px rgba(0,0,0,0.7)`,
     };
   }
-  return {
-    ...base,
-    background: fill,
-    color: '#1A1320',
-    border: '1px solid rgba(255,255,255,0.22)',
-  };
+  return {};
 }
 
 function ChipBtn({
@@ -158,13 +145,14 @@ function ChipBtn({
       type="button"
       onClick={onClick}
       style={{
-        border: `1px solid ${active ? COLOUR.mint : COLOUR.creamSunkEdge}`,
+        minHeight: 40,
+        border: `1.5px solid ${active ? COLOUR.mint : COLOUR.creamSunkEdge}`,
         background: active ? COLOUR.mint : COLOUR.well,
         color: active ? COLOUR.mintInk : COLOUR.onDark,
         borderRadius: RADIUS.pill,
-        padding: '3px 9px',
+        padding: '4px 11px',
         fontFamily: TYPE.family,
-        fontSize: 11,
+        fontSize: 12,
         fontWeight: 800,
         cursor: 'pointer',
         whiteSpace: 'nowrap',
@@ -178,43 +166,52 @@ function ChipBtn({
 export function BoardLab(): ReactElement {
   const [boardMode, setBoardMode] = useState<BoardMode>('fixed-map');
   const [poolChoice, setPoolChoice] = useState<PoolChoice>('fullBody');
-  const [presetId, setPresetId] = useState<SizePresetId>('s25-330');
+  const [opening, setOpening] = useState<OpeningId>('turn7');
+  const [presetId, setPresetId] = useState<SizePresetId>('fill');
   const [cardMode, setCardMode] = useState<NewCardMode>('on-board');
   const [germStyle, setGermStyle] = useState<GermStyle>('outlined');
   const [selectedLaneId, setSelectedLaneId] = useState<string>('route:nose');
-  const [statusNote, setStatusNote] = useState<string>('Real engine ready. Tap or drag any cell.');
+  const [controlsOpen, setControlsOpen] = useState<boolean>(false);
+  const [statusNote, setStatusNote] = useState<string>(
+    'Tap a cell below, then tap or drag onto a glowing slot.',
+  );
   const [cardDismissedForKey, setCardDismissedForKey] = useState<string | null>(null);
-  const [dragState, setDragState] = useState<{
-    cellKey: string;
-    x: number;
-    y: number;
-  } | null>(null);
+  const [dragState, setDragState] = useState<{ cellKey: string; x: number; y: number } | null>(
+    null,
+  );
 
   const sessionRef = useRef<LocalSession | null>(null);
   const [view, setView] = useState<SessionView | null>(null);
 
-  const bootSession = useCallback((choice: PoolChoice) => {
-    sessionRef.current?.dispose();
-    const s = makeSession(choice);
-    sessionRef.current = s;
-    s.subscribe((ev) => {
-      if (ev.kind === 'view') setView(ev.view);
-    });
-    setView(s.getView());
-    setCardDismissedForKey(null);
-    setStatusNote(`Started real ${choice === 'fullBody' ? '16-organ full body' : '7-organ standard'} game.`);
-    // Run initial draw so the board immediately shows real incoming germs to test!
-    void s.sendAction({ action: 'draw' }).then((out) => {
-      if (!out.ok) setStatusNote(out.error ?? 'Could not draw');
+  const bootSession = useCallback((choice: PoolChoice, op: OpeningId) => {
+    void createSeededOpening(choice, op).then((s) => {
+      sessionRef.current?.dispose();
+      sessionRef.current = s;
+      s.subscribe((ev) => {
+        if (ev.kind === 'view') setView(ev.view);
+      });
+      const v = s.getView();
+      setView(v);
+      setCardDismissedForKey(null);
+      const invs = Array.isArray(v.game['invaders']) ? (v.game['invaders'] as InvaderItem[]) : [];
+      const firstInv = invs[0];
+      if (firstInv) {
+        if (firstInv.zone === 'route' && firstInv.lane) setSelectedLaneId(`route:${firstInv.lane}`);
+        else if (firstInv.zone === 'branch' && firstInv.organ)
+          setSelectedLaneId(`organ:${firstInv.organ}`);
+      }
+      setStatusNote(
+        `${op === 'turn7' ? 'Busy Turn ~7' : 'Turn 1'} · ${choice === 'fullBody' ? '16 organs' : '7 organs'} · ${invs.length} germs`,
+      );
     });
   }, []);
 
   useEffect(() => {
-    bootSession(poolChoice);
+    bootSession(poolChoice, opening);
     return () => {
       sessionRef.current?.dispose();
     };
-  }, [bootSession, poolChoice]);
+  }, [bootSession, poolChoice, opening]);
 
   const send = useCallback(async (action: Record<string, unknown>, label: string) => {
     const s = sessionRef.current;
@@ -227,6 +224,7 @@ export function BoardLab(): ReactElement {
     const s = sessionRef.current;
     if (!s) return;
     s.setSelection({ cell: cellKey, family: null, resident: null });
+    setStatusNote(`${CELL_LABELS[cellKey] ?? cellKey} selected`);
   }, []);
 
   const preset = useMemo(
@@ -236,8 +234,7 @@ export function BoardLab(): ReactElement {
 
   const game = view?.game ?? {};
   const organsMap = useMemo(
-    () =>
-      (game['organs'] as Record<string, { hp?: number; max?: number }> | undefined) ?? {},
+    () => (game['organs'] as Record<string, { hp?: number; max?: number }> | undefined) ?? {},
     [game],
   );
   const organKeys = useMemo(() => Object.keys(organsMap), [organsMap]);
@@ -251,13 +248,14 @@ export function BoardLab(): ReactElement {
         id: String(iv['id'] ?? ''),
         disease: String(iv['disease'] ?? '?'),
         type: String(iv['type'] ?? 'virus'),
+        novel: iv['novel'] === true,
+        tagged: iv['tagged'] === true,
         hp: Number(iv['hp'] ?? 1),
         maxhp: Number(iv['maxhp'] ?? 1),
         zone: String(iv['zone'] ?? 'hub'),
         lane: typeof iv['lane'] === 'string' ? iv['lane'] : undefined,
         organ: typeof iv['organ'] === 'string' ? iv['organ'] : undefined,
         step: typeof iv['step'] === 'number' ? iv['step'] : 0,
-        tagged: iv['tagged'] === true,
       };
     });
   }, [game]);
@@ -280,7 +278,6 @@ export function BoardLab(): ReactElement {
   );
 
   const selectedCellKey = view?.selection.cell ?? null;
-
   const offered = useMemo(() => (view ? offeredActions(view) : null), [view]);
 
   const moveOffersBySlot = useMemo(() => {
@@ -305,22 +302,20 @@ export function BoardLab(): ReactElement {
     return map;
   }, [offered]);
 
-  const phase = String(game['phase'] ?? 'draw');
+  const phase = String(game['phase'] ?? 'infection');
   const turn = Number(game['turn'] ?? 1);
   const ap = Number(game['ap'] ?? 0);
-  const drawn = (game['drawn'] as { dz?: string; name?: string; type?: string; lane?: string } | null) ?? null;
+  const drawn =
+    (game['drawn'] as { dz?: string; name?: string; type?: string; lane?: string } | null) ?? null;
+  const phaseBtn = nextPhaseButton(phase, drawn !== null);
   const drawnKey = drawn ? `${turn}:${phase}:${drawn.dz ?? drawn.name ?? ''}` : null;
-  const showDrawnCard =
-    drawn !== null && drawnKey !== null && cardDismissedForKey !== drawnKey;
+  const showDrawnCard = drawn !== null && drawnKey !== null && cardDismissedForKey !== drawnKey;
   const drawnInfo = drawn?.dz
     ? (DZINFO as Record<string, { b?: string; t?: string }>)[drawn.dz]
     : undefined;
 
-  const selectedLane: LaneDescriptor =
-    lanes.find((l) => l.id === selectedLaneId) ?? lanes[0]!;
+  const selectedLane: LaneDescriptor = lanes.find((l) => l.id === selectedLaneId) ?? lanes[0]!;
 
-  // Drag-and-drop Pointer Events (works identically on desktop mouse & Android touch!)
-  // Reading from refs guarantees freshly-computed legal targets immediately after pointerdown selects the cell.
   const moveRef = useRef(moveOffersBySlot);
   moveRef.current = moveOffersBySlot;
   const atkRef = useRef(attackOffersByInvader);
@@ -355,9 +350,7 @@ export function BoardLab(): ReactElement {
         const dk = slotEl?.dataset['dropKey'];
         if (dk) {
           const mv = moveRef.current.get(dk);
-          if (mv) {
-            void send(mv.params, mv.label);
-          }
+          if (mv) void send(mv.params, mv.label);
         }
       }
     };
@@ -366,15 +359,38 @@ export function BoardLab(): ReactElement {
     window.addEventListener('pointerup', onUp);
   };
 
-  const chipSize = Math.max(22, Math.round(preset.cellSize * 0.56));
-  const germSize = Math.max(16, Math.round(preset.cellSize * 0.36));
+  const renderCellPic = (cellKey: string, px: number): ReactElement => (
+    <span
+      style={{
+        position: 'relative',
+        display: 'inline-block',
+        width: px,
+        height: px,
+        flexShrink: 0,
+      }}
+    >
+      <img
+        alt=""
+        draggable={false}
+        src="/art/clay/board/base@3x.webp"
+        style={{ position: 'absolute', inset: 0, width: px, height: px, pointerEvents: 'none' }}
+      />
+      <img
+        alt={CELL_LABELS[cellKey] ?? cellKey}
+        draggable={false}
+        src={cellArtPath(cellKey)}
+        style={{ position: 'absolute', inset: 0, width: px, height: px, pointerEvents: 'none' }}
+      />
+    </span>
+  );
 
-  const renderSlot = (slotKey: string, label: string, compact = false): ReactElement => {
+  const renderSlot = (slotKey: string, label: string, slim = false): ReactElement => {
     const moveOffer = moveOffersBySlot.get(slotKey);
     const slotCells = cells.filter((c) => locationKey(c) === slotKey);
     const slotInv = invaders.filter((iv) => locationKey(iv) === slotKey);
     const isDrop = moveOffer !== undefined;
     const isHarm = slotInv.length > 0;
+    const iconPx = slim ? 14 : 28;
 
     return (
       <div
@@ -385,11 +401,11 @@ export function BoardLab(): ReactElement {
         }}
         style={{
           flex: 1,
-          minWidth: compact ? 22 : 42,
-          minHeight: compact ? 22 : 42,
-          borderRadius: 8,
+          minWidth: slim ? 18 : 44,
+          minHeight: slim ? 10 : 44,
+          borderRadius: slim ? 4 : 9,
           background: isDrop
-            ? 'rgba(255, 224, 138, 0.18)'
+            ? 'rgba(255, 224, 138, 0.22)'
             : isHarm
               ? 'rgba(232, 103, 74, 0.16)'
               : COLOUR.well,
@@ -397,24 +413,32 @@ export function BoardLab(): ReactElement {
             ? `2px solid ${COLOUR.glow}`
             : isHarm
               ? `1.5px solid ${COLOUR.coral}`
-              : '1px solid rgba(159, 192, 194, 0.22)',
+              : '1px solid rgba(159, 192, 194, 0.18)',
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'center',
           justifyContent: 'center',
-          gap: 2,
-          padding: compact ? 1 : 3,
-          position: 'relative',
+          gap: 1,
+          padding: slim ? 0 : 2,
+          overflow: 'hidden',
           cursor: moveOffer ? 'pointer' : 'default',
         }}
         title={label}
       >
-        {!compact ? (
+        {!slim ? (
           <span style={{ fontSize: 9, color: COLOUR.onDarkSoft, fontWeight: 800, lineHeight: 1 }}>
             {label}
           </span>
         ) : null}
-        <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 2 }}>
+        <div
+          style={{
+            display: 'flex',
+            flexWrap: 'wrap',
+            justifyContent: 'center',
+            alignItems: 'center',
+            gap: 1,
+          }}
+        >
           {slotInv.map((iv) => {
             const atk = attackOffersByInvader.get(iv.id);
             return (
@@ -425,15 +449,27 @@ export function BoardLab(): ReactElement {
                 onClick={(ev) => {
                   ev.stopPropagation();
                   if (atk) void send(atk.params, atk.label);
-                  else setStatusNote(`${iv.disease} (${iv.type}, HP ${iv.hp}/${iv.maxhp})`);
+                  else setStatusNote(`${iv.disease} (${iv.type}) HP ${iv.hp}/${iv.maxhp}`);
                 }}
                 style={{
-                  ...germBadgeStyle(iv.type, germStyle, compact ? 14 : germSize),
+                  border: 0,
+                  background: 'transparent',
+                  padding: 0,
+                  width: slim ? 14 : Math.max(iconPx, 28),
+                  height: slim ? 14 : Math.max(iconPx, 28),
+                  cursor: 'pointer',
                   outline: atk ? `2px solid ${COLOUR.glow}` : undefined,
+                  borderRadius: '50%',
+                  ...germFrameStyle(germStyle),
                 }}
                 title={`${iv.disease} (${iv.type}) HP ${iv.hp}/${iv.maxhp}`}
               >
-                {compact ? iv.type.slice(0, 1).toUpperCase() : iv.disease.slice(0, 4)}
+                <img
+                  alt={iv.disease}
+                  draggable={false}
+                  src={invaderArtPath(iv.type, iv.disease, iv.novel, iv.tagged)}
+                  style={{ width: '100%', height: '100%', display: 'block', pointerEvents: 'none' }}
+                />
               </button>
             );
           })}
@@ -448,24 +484,19 @@ export function BoardLab(): ReactElement {
                   startCellDrag(c.key, ev);
                 }}
                 style={{
-                  width: compact ? 18 : chipSize,
-                  height: compact ? 18 : chipSize,
+                  border: sel ? `2px solid ${COLOUR.glow}` : 'none',
                   borderRadius: '50%',
-                  background: CELL_COLOR[c.key] ?? COLOUR.cream,
-                  color: COLOUR.ink,
-                  border: sel ? `2.5px solid ${COLOUR.glow}` : `2px solid ${COLOUR.cream}`,
-                  fontFamily: TYPE.family,
-                  fontSize: compact ? 8 : Math.max(9, Math.round(chipSize * 0.34)),
-                  fontWeight: 900,
+                  background: 'transparent',
+                  padding: 0,
+                  width: slim ? 14 : 30,
+                  height: slim ? 14 : 30,
                   cursor: 'grab',
                   opacity: c.alive ? 1 : 0.45,
-                  padding: 0,
-                  flexShrink: 0,
                   touchAction: 'none',
                 }}
-                title={`${c.key} — tap or drag to move`}
+                title={CELL_LABELS[c.key] ?? c.key}
               >
-                {CELL_SHORT[c.key] ?? c.key.slice(0, 2)}
+                {renderCellPic(c.key, slim ? 12 : 28)}
               </button>
             );
           })}
@@ -486,7 +517,8 @@ export function BoardLab(): ReactElement {
             label: i === 0 ? 'Hub' : i === lane.steps - 1 ? 'Organ' : `${i + 1}`,
           }));
     const org = lane.kind === 'organ' ? organsMap[lane.key] : undefined;
-    const def = lane.kind === 'organ' ? (ORGANS as Record<string, { effect?: string }>)[lane.key] : undefined;
+    const def =
+      lane.kind === 'organ' ? (ORGANS as Record<string, { effect?: string }>)[lane.key] : undefined;
 
     return (
       <div
@@ -494,18 +526,36 @@ export function BoardLab(): ReactElement {
           flex: 1,
           minWidth: 0,
           background: COLOUR.board,
-          borderRadius: 12,
-          border: '1px solid rgba(159, 192, 194, 0.28)',
-          padding: 8,
+          borderRadius: 10,
+          border: '1px solid rgba(159, 192, 194, 0.25)',
+          padding: 6,
           display: 'flex',
           flexDirection: 'column',
-          gap: 6,
+          gap: 4,
+          minHeight: 0,
         }}
       >
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 6 }}>
-          <strong style={{ fontSize: 13, color: COLOUR.onDark }}>
-            {lane.label} {lane.kind === 'route' ? '(entry → hub)' : '(hub → organ)'}
-          </strong>
+        <div
+          style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 6 }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', gap: 6, minWidth: 0 }}>
+            <img
+              alt=""
+              src={lane.kind === 'route' ? entryArtPath(lane.key) : organArtPath(lane.key)}
+              style={{ width: 24, height: 24, flexShrink: 0 }}
+            />
+            <strong
+              style={{
+                fontSize: 12.5,
+                color: COLOUR.onDark,
+                whiteSpace: 'nowrap',
+                overflow: 'hidden',
+                textOverflow: 'ellipsis',
+              }}
+            >
+              {lane.label}
+            </strong>
+          </div>
           {org ? (
             <span
               style={{
@@ -513,28 +563,36 @@ export function BoardLab(): ReactElement {
                 fontWeight: 900,
                 padding: '2px 7px',
                 borderRadius: RADIUS.pill,
-                background:
-                  (org.hp ?? 0) < (org.max ?? 1) ? COLOUR.coral : COLOUR.mintSoft,
+                background: (org.hp ?? 0) < (org.max ?? 1) ? COLOUR.coral : COLOUR.mintSoft,
                 color: (org.hp ?? 0) < (org.max ?? 1) ? COLOUR.onDark : COLOUR.mintInk,
+                flexShrink: 0,
               }}
             >
               HP {org.hp}/{org.max}
             </span>
-          ) : (
-            <span style={{ fontSize: 10, color: COLOUR.onDarkSoft, fontWeight: 700 }}>
-              Flows left → right
-            </span>
-          )}
+          ) : null}
         </div>
-        <div style={{ display: 'flex', gap: 4, flex: 1, alignItems: 'stretch' }}>
+        <div style={{ display: 'flex', gap: 3, flex: 1, minHeight: 44, alignItems: 'stretch' }}>
           {keys.map((k) => renderSlot(k.key, k.label))}
         </div>
-        <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
-          <span style={{ fontSize: 10, fontWeight: 800, color: COLOUR.onDarkSoft }}>Hub:</span>
-          <div style={{ flex: 1 }}>{renderSlot('hub', 'Bloodstream Hub', false)}</div>
+        <div style={{ display: 'flex', gap: 4, alignItems: 'center', minHeight: 44 }}>
+          <span style={{ fontSize: 10, fontWeight: 800, color: COLOUR.onDarkSoft, flexShrink: 0 }}>
+            Hub
+          </span>
+          <div style={{ flex: 1, display: 'flex' }}>{renderSlot('hub', 'Bloodstream', false)}</div>
         </div>
         {def?.effect ? (
-          <div style={{ fontSize: 10, color: COLOUR.onDarkSoft }}>{def.effect}</div>
+          <div
+            style={{
+              fontSize: 9.5,
+              color: COLOUR.onDarkSoft,
+              whiteSpace: 'nowrap',
+              overflow: 'hidden',
+              textOverflow: 'ellipsis',
+            }}
+          >
+            {def.effect}
+          </div>
         ) : null}
       </div>
     );
@@ -544,22 +602,28 @@ export function BoardLab(): ReactElement {
     const routes = lanes.filter((l) => l.kind === 'route');
     const organs = lanes.filter((l) => l.kind === 'organ');
     return (
-      <div style={{ display: 'flex', gap: 8, flex: 1, minHeight: 0 }}>
+      <div style={{ display: 'flex', gap: 6, flex: 1, minHeight: 0 }}>
         <div
           style={{
             width: '44%',
             background: COLOUR.board,
-            borderRadius: 12,
+            borderRadius: 10,
             border: '1px solid rgba(159, 192, 194, 0.25)',
-            padding: 6,
-            display: 'grid',
-            gridTemplateColumns: '1fr 0.72fr 1.15fr',
-            gap: 5,
+            padding: 4,
+            display: 'flex',
+            gap: 4,
             minHeight: 0,
-            overflow: 'hidden',
           }}
         >
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 3, overflow: 'auto' }}>
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: '1fr 1fr',
+              gap: 3,
+              flex: 1,
+              alignContent: 'center',
+            }}
+          >
             {routes.map((l) => {
               const st = laneStatuses[l.id];
               const active = l.id === selectedLaneId;
@@ -568,35 +632,55 @@ export function BoardLab(): ReactElement {
                   key={l.id}
                   type="button"
                   onClick={() => setSelectedLaneId(l.id)}
+                  title={l.label}
+                  aria-label={l.label}
                   style={{
-                    textAlign: 'left',
-                    borderRadius: 6,
-                    padding: '3px 5px',
-                    border: active ? `2px solid ${COLOUR.glow}` : '1px solid rgba(255,255,255,0.12)',
-                    background: st?.urgent ? 'rgba(232,103,74,0.28)' : COLOUR.well,
-                    color: COLOUR.onDark,
-                    fontSize: 10,
-                    fontWeight: 800,
+                    minWidth: 44,
+                    minHeight: 44,
+                    borderRadius: 8,
+                    padding: 2,
+                    border: active
+                      ? `2px solid ${COLOUR.glow}`
+                      : '1px solid rgba(255,255,255,0.14)',
+                    background: st?.urgent ? 'rgba(232,103,74,0.34)' : COLOUR.well,
                     cursor: 'pointer',
-                    display: 'flex',
-                    justifyContent: 'space-between',
-                    gap: 3,
+                    position: 'relative',
+                    display: 'grid',
+                    placeItems: 'center',
                   }}
                 >
-                  <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                    {l.label}
-                  </span>
+                  <img alt="" src={entryArtPath(l.key)} style={{ width: 28, height: 28 }} />
                   {st && st.invaderCount > 0 ? (
-                    <span style={{ color: COLOUR.coralLit }}>{st.invaderCount}!</span>
+                    <span
+                      style={{
+                        position: 'absolute',
+                        top: 1,
+                        right: 2,
+                        fontSize: 9,
+                        fontWeight: 900,
+                        color: COLOUR.onDark,
+                        background: COLOUR.coral,
+                        borderRadius: 999,
+                        padding: '0 3px',
+                      }}
+                    >
+                      {st.invaderCount}
+                    </span>
                   ) : null}
                 </button>
               );
             })}
           </div>
-          <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
-            {renderSlot('hub', 'Hub', true)}
-          </div>
-          <div style={{ display: 'grid', gridTemplateColumns: organs.length > 8 ? '1fr 1fr' : '1fr', gap: 3, overflow: 'auto' }}>
+          <div style={{ width: '1px', background: 'rgba(159,192,194,0.22)' }} />
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: organs.length > 8 ? 'repeat(4, 1fr)' : 'repeat(2, 1fr)',
+              gap: 2,
+              flex: 1.5,
+              alignContent: 'center',
+            }}
+          >
             {organs.map((l) => {
               const st = laneStatuses[l.id];
               const active = l.id === selectedLaneId;
@@ -605,27 +689,49 @@ export function BoardLab(): ReactElement {
                   key={l.id}
                   type="button"
                   onClick={() => setSelectedLaneId(l.id)}
-                  style={{
-                    textAlign: 'left',
-                    borderRadius: 6,
-                    padding: '2px 4px',
-                    border: active ? `2px solid ${COLOUR.glow}` : '1px solid rgba(255,255,255,0.12)',
-                    background: st?.critical
-                      ? 'rgba(232,103,74,0.55)'
-                      : st?.damaged
-                        ? 'rgba(232,103,74,0.28)'
-                        : COLOUR.well,
-                    color: COLOUR.onDark,
-                    fontSize: 9.5,
-                    fontWeight: 800,
-                    cursor: 'pointer',
-                    overflow: 'hidden',
-                    textOverflow: 'ellipsis',
-                    whiteSpace: 'nowrap',
-                  }}
                   title={l.label}
+                  aria-label={l.label}
+                  style={{
+                    minWidth: 32,
+                    minHeight: 32,
+                    borderRadius: 7,
+                    padding: 1,
+                    border: active
+                      ? `2px solid ${COLOUR.glow}`
+                      : '1px solid rgba(255,255,255,0.12)',
+                    background: st?.critical
+                      ? 'rgba(232,103,74,0.58)'
+                      : st?.damaged
+                        ? 'rgba(232,103,74,0.3)'
+                        : COLOUR.well,
+                    cursor: 'pointer',
+                    position: 'relative',
+                    display: 'grid',
+                    placeItems: 'center',
+                  }}
                 >
-                  {l.label.split(' ')[0]} {st && st.invaderCount > 0 ? `(${st.invaderCount})` : ''}
+                  <img
+                    alt=""
+                    src={organArtPath(l.key)}
+                    style={{ width: '82%', height: '82%', maxWidth: 28, maxHeight: 28 }}
+                  />
+                  {st && st.invaderCount > 0 ? (
+                    <span
+                      style={{
+                        position: 'absolute',
+                        top: 0,
+                        right: 0,
+                        fontSize: 8.5,
+                        fontWeight: 900,
+                        background: COLOUR.coral,
+                        color: COLOUR.onDark,
+                        borderRadius: 999,
+                        padding: '0 3px',
+                      }}
+                    >
+                      {st.invaderCount}
+                    </span>
+                  ) : null}
                 </button>
               );
             })}
@@ -636,83 +742,158 @@ export function BoardLab(): ReactElement {
     );
   };
 
+  /**
+   * Round layout: real clay entry & organ pictures spaced on clean concentric rings
+   * so thumbs never cover three items and no organ name is clipped.
+   */
   const renderRoundMap = (): ReactElement => {
     const routes = lanes.filter((l) => l.kind === 'route');
     const organs = lanes.filter((l) => l.kind === 'organ');
     return (
-      <div style={{ display: 'flex', gap: 8, flex: 1, minHeight: 0 }}>
+      <div style={{ display: 'flex', gap: 6, flex: 1, minHeight: 0 }}>
         <div
           style={{
-            width: '40%',
+            width: '46%',
             background: COLOUR.board,
-            borderRadius: 12,
+            borderRadius: 10,
             border: '1px solid rgba(159, 192, 194, 0.25)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            padding: 4,
+            position: 'relative',
+            overflow: 'hidden',
             minHeight: 0,
           }}
         >
-          <svg viewBox="0 0 240 240" style={{ width: '100%', height: '100%', maxHeight: 260 }}>
-            <circle cx={120} cy={120} r={108} fill="none" stroke="rgba(143,211,232,0.24)" strokeWidth={1.5} />
-            <circle cx={120} cy={120} r={66} fill="none" stroke="rgba(244,232,210,0.2)" strokeWidth={1.5} />
-            <circle cx={120} cy={120} r={26} fill={COLOUR.well} stroke={COLOUR.creamEdge} strokeWidth={2} />
-            <text x={120} y={124} textAnchor="middle" fill={COLOUR.onDark} fontSize={9} fontWeight={900}>
-              HUB ({invaders.filter((i) => i.zone === 'hub').length})
-            </text>
-            {routes.map((r, i) => {
-              const ang = ((i / routes.length) * Math.PI * 2) - Math.PI / 2;
-              const x = 120 + Math.cos(ang) * 96;
-              const y = 120 + Math.sin(ang) * 96;
-              const st = laneStatuses[r.id];
-              const active = r.id === selectedLaneId;
-              return (
-                <g key={r.id} onClick={() => setSelectedLaneId(r.id)} style={{ cursor: 'pointer' }}>
-                  <line x1={x} y1={y} x2={120} y2={120} stroke={active ? COLOUR.glow : 'rgba(143,211,232,0.28)'} strokeWidth={active ? 2.5 : 1} />
-                  <circle
-                    cx={x}
-                    cy={y}
-                    r={18}
-                    fill={st?.urgent ? COLOUR.coral : COLOUR.well}
-                    stroke={active ? COLOUR.glow : COLOUR.lymph}
-                    strokeWidth={active ? 2.5 : 1.5}
-                  />
-                  <text x={x} y={y + 3} textAnchor="middle" fill={COLOUR.onDark} fontSize={7.5} fontWeight={800}>
-                    {r.label.slice(0, 5)}
-                  </text>
-                </g>
-              );
-            })}
-            {organs.map((o, i) => {
-              const ang = ((i / organs.length) * Math.PI * 2) - Math.PI / 2;
-              const x = 120 + Math.cos(ang) * 60;
-              const y = 120 + Math.sin(ang) * 60;
-              const st = laneStatuses[o.id];
-              const active = o.id === selectedLaneId;
-              return (
-                <g key={o.id} onClick={() => setSelectedLaneId(o.id)} style={{ cursor: 'pointer' }}>
-                  <circle
-                    cx={x}
-                    cy={y}
-                    r={organs.length > 10 ? 11 : 14}
-                    fill={st?.critical || st?.damaged ? COLOUR.coral : COLOUR.tableLit}
-                    stroke={active ? COLOUR.glow : COLOUR.creamEdge}
-                    strokeWidth={active ? 2.5 : 1}
-                  />
-                  <text x={x} y={y + 2.5} textAnchor="middle" fill={COLOUR.onDark} fontSize={6.5} fontWeight={800}>
-                    {o.label.slice(0, 4)}
-                  </text>
-                </g>
-              );
-            })}
+          {/* Rings */}
+          <svg
+            viewBox="0 0 100 100"
+            style={{
+              position: 'absolute',
+              inset: 0,
+              width: '100%',
+              height: '100%',
+              pointerEvents: 'none',
+            }}
+          >
+            <circle
+              cx={50}
+              cy={50}
+              r={43}
+              fill="none"
+              stroke="rgba(143,211,232,0.22)"
+              strokeWidth={0.6}
+            />
+            <circle
+              cx={50}
+              cy={50}
+              r={27}
+              fill="none"
+              stroke="rgba(244,232,210,0.18)"
+              strokeWidth={0.6}
+            />
           </svg>
+          {/* Hub */}
+          <div
+            style={{
+              position: 'absolute',
+              left: '50%',
+              top: '50%',
+              transform: 'translate(-50%, -50%)',
+              width: 34,
+              height: 34,
+              borderRadius: '50%',
+              background: COLOUR.well,
+              border: `1.5px solid ${COLOUR.creamEdge}`,
+              display: 'grid',
+              placeItems: 'center',
+              fontSize: 10,
+              fontWeight: 900,
+              color: COLOUR.onDark,
+            }}
+            title="Bloodstream Hub"
+          >
+            {invaders.filter((i) => i.zone === 'hub').length}
+          </div>
+          {/* Outer entry coin ring */}
+          {routes.map((r, i) => {
+            const ang = (i / routes.length) * Math.PI * 2 - Math.PI / 2;
+            const left = 50 + Math.cos(ang) * 42;
+            const top = 50 + Math.sin(ang) * 41;
+            const st = laneStatuses[r.id];
+            const active = r.id === selectedLaneId;
+            return (
+              <button
+                key={r.id}
+                type="button"
+                aria-label={r.label}
+                title={r.label}
+                onClick={() => setSelectedLaneId(r.id)}
+                style={{
+                  position: 'absolute',
+                  left: `${left}%`,
+                  top: `${top}%`,
+                  transform: 'translate(-50%, -50%)',
+                  width: 34,
+                  height: 34,
+                  borderRadius: '50%',
+                  padding: 2,
+                  border: active
+                    ? `2px solid ${COLOUR.glow}`
+                    : `1.5px solid ${st?.urgent ? COLOUR.coral : COLOUR.lymph}`,
+                  background: st?.urgent ? 'rgba(232,103,74,0.34)' : COLOUR.well,
+                  cursor: 'pointer',
+                  display: 'grid',
+                  placeItems: 'center',
+                }}
+              >
+                <img alt="" src={entryArtPath(r.key)} style={{ width: '90%', height: '90%' }} />
+              </button>
+            );
+          })}
+          {/* Inner organ coin ring — real pictures, zero clipped text */}
+          {organs.map((o, i) => {
+            const ang = (i / organs.length) * Math.PI * 2 - Math.PI / 2;
+            const rPct = organs.length > 10 ? 27 : 25;
+            const left = 50 + Math.cos(ang) * rPct;
+            const top = 50 + Math.sin(ang) * rPct;
+            const st = laneStatuses[o.id];
+            const active = o.id === selectedLaneId;
+            const sz = organs.length > 10 ? 24 : 30;
+            return (
+              <button
+                key={o.id}
+                type="button"
+                aria-label={o.label}
+                title={o.label}
+                onClick={() => setSelectedLaneId(o.id)}
+                style={{
+                  position: 'absolute',
+                  left: `${left}%`,
+                  top: `${top}%`,
+                  transform: 'translate(-50%, -50%)',
+                  width: sz,
+                  height: sz,
+                  borderRadius: '50%',
+                  padding: 1,
+                  border: active
+                    ? `2px solid ${COLOUR.glow}`
+                    : `1px solid ${st?.damaged ? COLOUR.coral : COLOUR.creamEdge}`,
+                  background:
+                    st?.critical || st?.damaged ? 'rgba(232,103,74,0.48)' : COLOUR.tableLit,
+                  cursor: 'pointer',
+                  display: 'grid',
+                  placeItems: 'center',
+                }}
+              >
+                <img alt="" src={organArtPath(o.key)} style={{ width: '88%', height: '88%' }} />
+              </button>
+            );
+          })}
         </div>
         {renderZoomedLane(selectedLane)}
       </div>
     );
   };
 
+  /** All 22 lanes fit simultaneously inside the viewport (NO scroll). Quiet lanes fold slim & faint. */
   const renderExpanding22 = (): ReactElement => (
     <div
       style={{
@@ -720,17 +901,17 @@ export function BoardLab(): ReactElement {
         minHeight: 0,
         display: 'flex',
         flexDirection: 'column',
-        gap: 2,
-        overflow: 'auto',
+        gap: 1,
+        overflow: 'hidden',
         background: COLOUR.board,
-        borderRadius: 12,
-        padding: 4,
+        borderRadius: 10,
+        padding: 3,
       }}
     >
       {lanes.map((lane) => {
         const st = laneStatuses[lane.id];
         const weight = laneRowWeight(lane.id, st, selectedLaneId);
-        const expanded = weight >= 1.7;
+        const expanded = weight >= 1.65;
         const keys =
           lane.kind === 'route'
             ? Array.from({ length: lane.steps }, (_, i) => `route:${lane.key}:${i}`)
@@ -740,38 +921,55 @@ export function BoardLab(): ReactElement {
             key={lane.id}
             onClick={() => setSelectedLaneId(lane.id)}
             style={{
-              flex: `${weight} 0 ${expanded ? 34 : 16}px`,
+              flex: `${weight} 1 0`,
+              minHeight: 0,
               display: 'flex',
               alignItems: 'stretch',
               gap: 3,
-              borderRadius: 6,
-              padding: '1px 3px',
+              borderRadius: 4,
+              padding: '0 3px',
+              opacity: expanded ? 1 : 0.48,
               background:
                 lane.id === selectedLaneId
-                  ? 'rgba(255,224,138,0.12)'
+                  ? 'rgba(255,224,138,0.14)'
                   : st?.urgent
-                    ? 'rgba(232,103,74,0.18)'
+                    ? 'rgba(232,103,74,0.2)'
                     : 'rgba(14,42,48,0.35)',
               cursor: 'pointer',
+              overflow: 'hidden',
             }}
           >
             <div
               style={{
-                width: 82,
+                width: 66,
                 display: 'flex',
                 alignItems: 'center',
-                fontSize: expanded ? 10.5 : 8.5,
-                fontWeight: 800,
-                color: st?.damaged ? COLOUR.coralLit : COLOUR.onDark,
-                overflow: 'hidden',
-                whiteSpace: 'nowrap',
-                textOverflow: 'ellipsis',
+                gap: 3,
                 flexShrink: 0,
+                overflow: 'hidden',
               }}
             >
-              {lane.label}
+              <img
+                alt=""
+                src={lane.kind === 'route' ? entryArtPath(lane.key) : organArtPath(lane.key)}
+                style={{ width: expanded ? 18 : 10, height: expanded ? 18 : 10, flexShrink: 0 }}
+              />
+              {expanded ? (
+                <span
+                  style={{
+                    fontSize: 9.5,
+                    fontWeight: 800,
+                    color: st?.damaged ? COLOUR.coralLit : COLOUR.onDark,
+                    whiteSpace: 'nowrap',
+                    overflow: 'hidden',
+                    textOverflow: 'ellipsis',
+                  }}
+                >
+                  {lane.label}
+                </span>
+              ) : null}
             </div>
-            <div style={{ display: 'flex', gap: 2, flex: 1 }}>
+            <div style={{ display: 'flex', gap: 2, flex: 1, minHeight: 0 }}>
               {keys.map((k, idx) => renderSlot(k, `${idx + 1}`, !expanded))}
             </div>
           </div>
@@ -785,76 +983,28 @@ export function BoardLab(): ReactElement {
       ? {
           width: preset.width,
           height: preset.height,
-          border: `3px solid ${COLOUR.gold}`,
-          borderRadius: 16,
+          border: `2px solid ${COLOUR.gold}`,
+          borderRadius: 12,
           overflow: 'hidden',
-          boxShadow: '0 20px 50px rgba(0,0,0,0.55)',
-          margin: '0 auto',
+          boxShadow: '0 16px 40px rgba(0,0,0,0.55)',
+          margin: 'auto',
         }
       : {
-          width: '100%',
-          height: 'calc(100vh - 110px)',
-          minHeight: 420,
+          width: '100vw',
+          height: '100dvh',
         };
 
   return (
-    <div style={{ padding: 10, display: 'flex', flexDirection: 'column', gap: 8 }}>
-      {/* Live switcher controls */}
-      <div
-        style={{
-          display: 'flex',
-          flexWrap: 'wrap',
-          gap: 6,
-          alignItems: 'center',
-          background: COLOUR.well,
-          padding: '6px 10px',
-          borderRadius: 12,
-          border: '1px solid rgba(159, 192, 194, 0.25)',
-        }}
-      >
-        <strong style={{ fontSize: 12, marginRight: 4 }}>Board:</strong>
-        <ChipBtn active={boardMode === 'fixed-map'} onClick={() => setBoardMode('fixed-map')}>
-          Fixed map + lane
-        </ChipBtn>
-        <ChipBtn active={boardMode === 'round-map'} onClick={() => setBoardMode('round-map')}>
-          Round + lane
-        </ChipBtn>
-        <ChipBtn active={boardMode === 'expanding-22'} onClick={() => setBoardMode('expanding-22')}>
-          All 22 expanding
-        </ChipBtn>
-        <span style={{ opacity: 0.4 }}>|</span>
-        <ChipBtn active={poolChoice === 'standard'} onClick={() => setPoolChoice('standard')}>
-          7 organs
-        </ChipBtn>
-        <ChipBtn active={poolChoice === 'fullBody'} onClick={() => setPoolChoice('fullBody')}>
-          16 organs
-        </ChipBtn>
-        <span style={{ opacity: 0.4 }}>|</span>
-        {SIZE_PRESETS.map((p) => (
-          <ChipBtn key={p.id} active={presetId === p.id} onClick={() => setPresetId(p.id)}>
-            {p.label}
-          </ChipBtn>
-        ))}
-        <span style={{ opacity: 0.4 }}>|</span>
-        <ChipBtn active={cardMode === 'on-board'} onClick={() => setCardMode('on-board')}>
-          Cards: on board
-        </ChipBtn>
-        <ChipBtn active={cardMode === 'own-screen'} onClick={() => setCardMode('own-screen')}>
-          Cards: own screen
-        </ChipBtn>
-        <span style={{ opacity: 0.4 }}>|</span>
-        <ChipBtn active={germStyle === 'now'} onClick={() => setGermStyle('now')}>
-          Germ: now
-        </ChipBtn>
-        <ChipBtn active={germStyle === 'outlined'} onClick={() => setGermStyle('outlined')}>
-          Germ: outlined
-        </ChipBtn>
-        <ChipBtn active={germStyle === 'dark-base'} onClick={() => setGermStyle('dark-base')}>
-          Germ: dark base
-        </ChipBtn>
-      </div>
-
-      {/* Preview Frame */}
+    <div
+      style={{
+        width: '100vw',
+        height: '100dvh',
+        display: 'flex',
+        flexDirection: 'column',
+        background: COLOUR.table,
+        overflow: 'hidden',
+      }}
+    >
       <div
         style={{
           ...frameStyle,
@@ -862,32 +1012,51 @@ export function BoardLab(): ReactElement {
           display: 'flex',
           flexDirection: 'column',
           position: 'relative',
-          padding: 6,
-          gap: 6,
+          padding: 4,
+          gap: 4,
         }}
       >
-        {/* Top bar (non-harm controls in mint/gold/cream — coral reserved for harm!) */}
+        {/* Slim 44px top bar — all switches live behind ONE Controls button */}
         <div
           style={{
-            height: preset.barHeight,
-            minHeight: preset.barHeight,
+            height: 44,
+            minHeight: 44,
             display: 'flex',
             alignItems: 'center',
-            justifyContent: 'space-between',
             gap: 6,
             background: COLOUR.well,
             borderRadius: 10,
-            padding: '0 8px',
+            padding: '0 6px',
+            flexShrink: 0,
           }}
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 12, fontWeight: 900 }}>
-            <span style={{ color: COLOUR.gold }}>T{turn}</span>
-            <span style={{ color: COLOUR.mint }}>AP {ap}</span>
-            <span style={{ color: COLOUR.onDarkSoft, fontSize: 10.5, textTransform: 'uppercase' }}>
-              {phase}
-            </span>
-          </div>
-          <div
+          <button
+            type="button"
+            onClick={() => setControlsOpen((v) => !v)}
+            style={{
+              minWidth: 44,
+              minHeight: 38,
+              borderRadius: 8,
+              border: `1.5px solid ${controlsOpen ? COLOUR.mint : COLOUR.creamSunkEdge}`,
+              background: controlsOpen ? COLOUR.mint : COLOUR.tableLit,
+              color: controlsOpen ? COLOUR.mintInk : COLOUR.onDark,
+              fontFamily: TYPE.family,
+              fontWeight: 900,
+              fontSize: 11.5,
+              padding: '0 9px',
+              cursor: 'pointer',
+              flexShrink: 0,
+            }}
+          >
+            Controls
+          </button>
+          <span style={{ fontSize: 12, fontWeight: 900, color: COLOUR.gold, whiteSpace: 'nowrap' }}>
+            T{turn}
+          </span>
+          <span style={{ fontSize: 12, fontWeight: 900, color: COLOUR.mint, whiteSpace: 'nowrap' }}>
+            AP {ap}
+          </span>
+          <span
             style={{
               flex: 1,
               fontSize: 10.5,
@@ -895,85 +1064,146 @@ export function BoardLab(): ReactElement {
               overflow: 'hidden',
               textOverflow: 'ellipsis',
               whiteSpace: 'nowrap',
-              textAlign: 'center',
             }}
           >
             {statusNote}
-          </div>
-          <div style={{ display: 'flex', gap: 5 }}>
-            {phase === 'draw' ? (
-              <button
-                type="button"
-                onClick={() => void send({ action: 'draw' }, 'Draw')}
-                style={{
-                  background: COLOUR.gold,
-                  color: COLOUR.ink,
-                  border: 'none',
-                  borderRadius: 8,
-                  padding: '4px 10px',
-                  fontWeight: 900,
-                  fontSize: 11,
-                  cursor: 'pointer',
-                }}
-              >
-                Draw
-              </button>
-            ) : phase === 'reveal' || phase === 'arrivals' ? (
-              <button
-                type="button"
-                onClick={() => void send({ action: 'beginCommand' }, 'Command')}
-                style={{
-                  background: COLOUR.mint,
-                  color: COLOUR.mintInk,
-                  border: 'none',
-                  borderRadius: 8,
-                  padding: '4px 10px',
-                  fontWeight: 900,
-                  fontSize: 11,
-                  cursor: 'pointer',
-                }}
-              >
-                Command
-              </button>
-            ) : (
-              <button
-                type="button"
-                onClick={() => void send({ action: 'endTurn' }, 'End turn')}
-                style={{
-                  background: COLOUR.mint,
-                  color: COLOUR.mintInk,
-                  border: 'none',
-                  borderRadius: 8,
-                  padding: '4px 10px',
-                  fontWeight: 900,
-                  fontSize: 11,
-                  cursor: 'pointer',
-                }}
-              >
-                End turn
-              </button>
-            )}
+          </span>
+          {phaseBtn ? (
             <button
               type="button"
-              onClick={() => bootSession(poolChoice)}
+              data-lab-phase-btn={phaseBtn.action}
+              onClick={() => void send({ action: phaseBtn.action }, phaseBtn.label)}
               style={{
-                background: COLOUR.cream,
-                color: COLOUR.ink,
+                minHeight: 38,
+                minWidth: 68,
                 border: 'none',
                 borderRadius: 8,
-                padding: '4px 8px',
-                fontWeight: 800,
-                fontSize: 11,
+                background: phaseBtn.kind === 'gold' ? COLOUR.gold : COLOUR.mint,
+                color: phaseBtn.kind === 'gold' ? COLOUR.ink : COLOUR.mintInk,
+                fontFamily: TYPE.family,
+                fontWeight: 900,
+                fontSize: 12,
+                padding: '0 12px',
                 cursor: 'pointer',
+                flexShrink: 0,
+              }}
+            >
+              {phaseBtn.label}
+            </button>
+          ) : null}
+        </div>
+
+        {/* Collapsible controls drawer (keeps board full-screen during play!) */}
+        {controlsOpen ? (
+          <div
+            style={{
+              position: 'absolute',
+              top: 52,
+              left: 8,
+              right: 8,
+              zIndex: 30,
+              background: COLOUR.table,
+              border: `2px solid ${COLOUR.mint}`,
+              borderRadius: 12,
+              padding: 10,
+              display: 'flex',
+              flexWrap: 'wrap',
+              gap: 6,
+              alignItems: 'center',
+              boxShadow: '0 16px 40px rgba(0,0,0,0.65)',
+            }}
+          >
+            <ChipBtn
+              active={boardMode === 'fixed-map'}
+              onClick={() => {
+                setBoardMode('fixed-map');
+                setControlsOpen(false);
+              }}
+            >
+              Fixed map
+            </ChipBtn>
+            <ChipBtn
+              active={boardMode === 'round-map'}
+              onClick={() => {
+                setBoardMode('round-map');
+                setControlsOpen(false);
+              }}
+            >
+              Round
+            </ChipBtn>
+            <ChipBtn
+              active={boardMode === 'expanding-22'}
+              onClick={() => {
+                setBoardMode('expanding-22');
+                setControlsOpen(false);
+              }}
+            >
+              All 22
+            </ChipBtn>
+            <span style={{ opacity: 0.4 }}>|</span>
+            <ChipBtn
+              active={opening === 'turn1'}
+              onClick={() => {
+                setOpening('turn1');
+                setControlsOpen(false);
+              }}
+            >
+              Opening: T1
+            </ChipBtn>
+            <ChipBtn
+              active={opening === 'turn7'}
+              onClick={() => {
+                setOpening('turn7');
+                setControlsOpen(false);
+              }}
+            >
+              Opening: Busy T7
+            </ChipBtn>
+            <span style={{ opacity: 0.4 }}>|</span>
+            <ChipBtn active={poolChoice === 'standard'} onClick={() => setPoolChoice('standard')}>
+              7 organs
+            </ChipBtn>
+            <ChipBtn active={poolChoice === 'fullBody'} onClick={() => setPoolChoice('fullBody')}>
+              16 organs
+            </ChipBtn>
+            <span style={{ opacity: 0.4 }}>|</span>
+            {SIZE_PRESETS.map((p) => (
+              <ChipBtn key={p.id} active={presetId === p.id} onClick={() => setPresetId(p.id)}>
+                {p.label}
+              </ChipBtn>
+            ))}
+            <span style={{ opacity: 0.4 }}>|</span>
+            <ChipBtn active={cardMode === 'on-board'} onClick={() => setCardMode('on-board')}>
+              Card: on board
+            </ChipBtn>
+            <ChipBtn active={cardMode === 'own-screen'} onClick={() => setCardMode('own-screen')}>
+              Card: own screen
+            </ChipBtn>
+            <span style={{ opacity: 0.4 }}>|</span>
+            <ChipBtn active={germStyle === 'now'} onClick={() => setGermStyle('now')}>
+              Germ: now
+            </ChipBtn>
+            <ChipBtn active={germStyle === 'outlined'} onClick={() => setGermStyle('outlined')}>
+              Germ: outline
+            </ChipBtn>
+            <ChipBtn active={germStyle === 'dark-base'} onClick={() => setGermStyle('dark-base')}>
+              Germ: dark base
+            </ChipBtn>
+            <span style={{ opacity: 0.4 }}>|</span>
+            <ChipBtn
+              active={false}
+              onClick={() => {
+                bootSession(poolChoice, opening);
+                setControlsOpen(false);
               }}
             >
               Reset
-            </button>
+            </ChipBtn>
           </div>
-        </div>
+        ) : null}
 
-        {/* Main board + optional on-board new card */}
-        <div style={{ display: 'flex', gap: 6, flex: 1, minHeight: 0 }}>
+        {/* Main board area */}
+        <div style={{ display: 'flex', gap: 4, flex: 1, minHeight: 0 }}>
           <div style={{ flex: 1, display: 'flex', minWidth: 0, minHeight: 0 }}>
             {boardMode === 'fixed-map'
               ? renderFixedMap()
@@ -985,32 +1215,33 @@ export function BoardLab(): ReactElement {
           {cardMode === 'on-board' && showDrawnCard && drawn ? (
             <div
               style={{
-                width: 158,
+                width: 146,
                 background: COLOUR.cream,
                 color: COLOUR.ink,
                 borderRadius: 10,
-                padding: 8,
+                padding: 7,
                 display: 'flex',
                 flexDirection: 'column',
                 gap: 4,
-                fontSize: 11,
+                fontSize: 10.5,
                 overflow: 'auto',
+                flexShrink: 0,
               }}
             >
               <strong style={{ color: COLOUR.coralInk }}>NEW: {drawn.dz ?? drawn.name}</strong>
-              {drawn.type ? <span>Type: {drawn.type}</span> : null}
+              {drawn.type ? <span>{drawn.type}</span> : null}
               {drawn.lane ? <span>Entry: {drawn.lane}</span> : null}
-              {drawnInfo?.b ? <span style={{ fontSize: 10 }}>{drawnInfo.b}</span> : null}
+              {drawnInfo?.b ? <span style={{ fontSize: 9.5 }}>{drawnInfo.b}</span> : null}
               <button
                 type="button"
                 onClick={() => setCardDismissedForKey(drawnKey)}
                 style={{
                   marginTop: 'auto',
+                  minHeight: 36,
                   background: COLOUR.mint,
                   color: COLOUR.mintInk,
                   border: 'none',
-                  borderRadius: 6,
-                  padding: '4px 8px',
+                  borderRadius: 8,
                   fontWeight: 900,
                   cursor: 'pointer',
                 }}
@@ -1019,6 +1250,51 @@ export function BoardLab(): ReactElement {
               </button>
             </div>
           ) : null}
+        </div>
+
+        {/* One-tap 7-cell dock (44px min height, reachable in 1 tap on ALL 3 layouts!) */}
+        <div
+          style={{
+            height: 46,
+            minHeight: 46,
+            display: 'grid',
+            gridTemplateColumns: 'repeat(7, 1fr)',
+            gap: 4,
+            flexShrink: 0,
+          }}
+        >
+          {SEVEN_CELLS.map((ck) => {
+            const c = cells.find((item) => item.key === ck);
+            const sel = selectedCellKey === ck;
+            return (
+              <button
+                key={ck}
+                type="button"
+                aria-label={CELL_LABELS[ck] ?? ck}
+                title={CELL_LABELS[ck] ?? ck}
+                onPointerDown={(ev) => startCellDrag(ck, ev)}
+                style={{
+                  minHeight: 44,
+                  minWidth: 44,
+                  borderRadius: 9,
+                  border: sel ? `2px solid ${COLOUR.glow}` : '1px solid rgba(159,192,194,0.28)',
+                  background: sel ? 'rgba(255,224,138,0.18)' : COLOUR.well,
+                  color: COLOUR.onDark,
+                  padding: '2px 4px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: 4,
+                  cursor: 'grab',
+                  opacity: c?.alive === false ? 0.45 : 1,
+                  touchAction: 'none',
+                  overflow: 'hidden',
+                }}
+              >
+                {renderCellPic(ck, 28)}
+              </button>
+            );
+          })}
         </div>
 
         {/* Own-screen modal card option */}
@@ -1032,7 +1308,7 @@ export function BoardLab(): ReactElement {
               alignItems: 'center',
               justifyContent: 'center',
               padding: 12,
-              zIndex: 20,
+              zIndex: 25,
             }}
           >
             <div
@@ -1059,6 +1335,7 @@ export function BoardLab(): ReactElement {
                 onClick={() => setCardDismissedForKey(drawnKey)}
                 style={{
                   alignSelf: 'flex-end',
+                  minHeight: 44,
                   background: COLOUR.mint,
                   color: COLOUR.mintInk,
                   border: 'none',
@@ -1080,25 +1357,14 @@ export function BoardLab(): ReactElement {
         <div
           style={{
             position: 'fixed',
-            left: dragState.x - 20,
-            top: dragState.y - 20,
-            width: 40,
-            height: 40,
-            borderRadius: '50%',
-            background: CELL_COLOR[dragState.cellKey] ?? COLOUR.cream,
-            color: COLOUR.ink,
-            border: `3px solid ${COLOUR.glow}`,
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            fontWeight: 900,
-            fontSize: 12,
+            left: dragState.x - 22,
+            top: dragState.y - 22,
             pointerEvents: 'none',
             zIndex: 100,
-            boxShadow: '0 8px 20px rgba(0,0,0,0.45)',
+            filter: 'drop-shadow(0 6px 12px rgba(0,0,0,0.6))',
           }}
         >
-          {CELL_SHORT[dragState.cellKey] ?? dragState.cellKey.slice(0, 2)}
+          {renderCellPic(dragState.cellKey, 44)}
         </div>
       ) : null}
     </div>

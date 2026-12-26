@@ -1013,6 +1013,13 @@ function App({
             onHelp={() => nav.push({ name: 'help', section: null })}
             onAbout={() => nav.push({ name: 'about' })}
             onUpdate={update}
+            onBoardLab={
+              TUTOR_BUILD
+                ? () => {
+                    window.location.href = '/boards.html';
+                  }
+                : null
+            }
           />
         </>
       );
@@ -1196,6 +1203,13 @@ function App({
             onHelp={() => nav.push({ name: 'help', section: null })}
             onAbout={() => nav.push({ name: 'about' })}
             onUpdate={update}
+            onBoardLab={
+              TUTOR_BUILD
+                ? () => {
+                    window.location.href = '/boards.html';
+                  }
+                : null
+            }
           />
         </>
       );

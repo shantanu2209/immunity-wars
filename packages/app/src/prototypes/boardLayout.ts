@@ -1,14 +1,16 @@
 /**
- * Pure layout math and presets for the Step 2 landscape board lab (`/boards.html`).
+ * Pure layout math, phase-button logic, clay image mapping, and seeded opening builders
+ * for the Step 2 landscape board lab (`/boards.html`).
  * Kept framework-free so it can be tested directly with Vitest.
  */
-import { ORGANS, ROUTES, ROUTE_KEYS } from '@immunity-wars/content';
+import { FAMILY, NOVEL_ANTIGENS, ORGANS, ROUTES, ROUTE_KEYS } from '@immunity-wars/content';
 
 export type BoardMode = 'fixed-map' | 'round-map' | 'expanding-22';
-export type SizePresetId = 'codex' | 's25-360' | 's25-330' | 's25-274';
+export type SizePresetId = 'fill' | 's25-360' | 's25-330' | 's25-274';
 export type NewCardMode = 'own-screen' | 'on-board';
 export type GermStyle = 'now' | 'outlined' | 'dark-base';
 export type PoolChoice = 'standard' | 'fullBody';
+export type OpeningId = 'turn1' | 'turn7';
 
 export interface SizePreset {
   readonly id: SizePresetId;
@@ -20,11 +22,111 @@ export interface SizePreset {
 }
 
 export const SIZE_PRESETS: readonly SizePreset[] = [
-  { id: 'codex', label: 'Codex (48 / 68)', width: null, height: null, barHeight: 48, cellSize: 68 },
-  { id: 's25-360', label: 'S25 Full 780×360', width: 780, height: 360, barHeight: 40, cellSize: 50 },
-  { id: 's25-330', label: 'S25 App 697×330', width: 697, height: 330, barHeight: 38, cellSize: 44 },
-  { id: 's25-274', label: 'S25 Chrome 697×274', width: 697, height: 274, barHeight: 34, cellSize: 38 },
+  { id: 'fill', label: 'Fill screen', width: null, height: null, barHeight: 44, cellSize: 54 },
+  {
+    id: 's25-360',
+    label: 'S25 Full 780×360',
+    width: 780,
+    height: 360,
+    barHeight: 44,
+    cellSize: 48,
+  },
+  { id: 's25-330', label: 'S25 App 697×330', width: 697, height: 330, barHeight: 44, cellSize: 44 },
+  {
+    id: 's25-274',
+    label: 'S25 Chrome 697×274',
+    width: 697,
+    height: 274,
+    barHeight: 44,
+    cellSize: 44,
+  },
 ];
+
+export const SEVEN_CELLS = [
+  'macrophage',
+  'neutrophil',
+  'bcell',
+  'tcell',
+  'helper',
+  'nk',
+  'eosinophil',
+] as const;
+
+export const CELL_LABELS: Record<string, string> = {
+  macrophage: 'Monocyte',
+  neutrophil: 'Neutrophil',
+  bcell: 'B-Cell',
+  tcell: 'Killer T-Cell',
+  helper: 'Helper T-Cell',
+  nk: 'NK Cell',
+  eosinophil: 'Eosinophil',
+};
+
+/** Exact engine phase machine buttons (`packages/engine/src/actions.ts`). */
+export interface PhaseButtonSpec {
+  readonly action: 'draw' | 'beginCommand' | 'endCommand';
+  readonly label: string;
+  readonly kind: 'gold' | 'mint';
+}
+
+export function nextPhaseButton(phase: string, hasDrawn: boolean): PhaseButtonSpec | null {
+  if (phase === 'infection' && !hasDrawn) {
+    return { action: 'draw', label: 'Draw', kind: 'gold' };
+  }
+  if (phase === 'infection' && hasDrawn) {
+    return { action: 'beginCommand', label: 'Command', kind: 'mint' };
+  }
+  if (phase === 'command') {
+    return { action: 'endCommand', label: 'End turn', kind: 'mint' };
+  }
+  return null;
+}
+
+const KNOWN_INVADERS: ReadonlySet<string> = new Set([
+  'virus-ENV',
+  'virus-NAK',
+  'bacteria-EXB',
+  'bacteria-EXB-coated',
+  'bacteria-ICB',
+  'bacteria-ICB-coated',
+  'fungus-EUK',
+  'parasite-EUK',
+  'parasite-EUK-coated',
+  'worm-EUK',
+  'worm-EUK-coated',
+  'malaria-EUK',
+  'hidden-ENV',
+  'hidden-NAK',
+  'hidden-EUK',
+  'toxin-TOX',
+  'venom-TOX',
+  'unknown',
+]);
+
+/** Mirrors `packages/ui/src/board/clay.ts` so the lab renders the game's own clay artwork. */
+export function invaderArtPath(
+  type: string,
+  disease: string,
+  novel: boolean,
+  coated: boolean,
+): string {
+  const cls =
+    novel || NOVEL_ANTIGENS.has(disease)
+      ? 'X'
+      : ((FAMILY as Record<string, string | undefined>)[disease] ?? 'X');
+  if (cls === 'X') return '/art/clay/board/unknown@3x.webp';
+  const base = `${type}-${cls}`;
+  if (coated && KNOWN_INVADERS.has(`${base}-coated`)) {
+    return `/art/clay/board/${base}-coated@3x.webp`;
+  }
+  if (KNOWN_INVADERS.has(base)) return `/art/clay/board/${base}@3x.webp`;
+  return '/art/clay/board/unknown@3x.webp';
+}
+
+export const cellArtPath = (cellKey: string): string => `/art/clay/board/${cellKey}@3x.webp`;
+export const organArtPath = (organKey: string): string =>
+  `/art/clay/board/organ-${organKey}@3x.webp`;
+export const entryArtPath = (laneKey: string): string => `/art/clay/board/entry-${laneKey}@3x.webp`;
 
 export interface LaneDescriptor {
   readonly id: string;
@@ -120,8 +222,7 @@ export function computeLaneStatuses(
         const step = Number(iv.step ?? 0);
         return lane.kind === 'organ' ? step >= lane.steps - 1 : step >= lane.steps - 2;
       });
-    const busy =
-      lane.id === selectedLaneId || invHere.length > 0 || cellHere.length > 0 || urgent;
+    const busy = lane.id === selectedLaneId || invHere.length > 0 || cellHere.length > 0 || urgent;
     out[lane.id] = {
       invaderCount: invHere.length,
       cellCount: cellHere.length,
@@ -135,16 +236,17 @@ export function computeLaneStatuses(
 }
 
 /**
- * Relative row height weight for the "All 22 lanes, expanding when busy" prototype:
- * selected lanes expand most, busy/urgent lanes expand medium, quiet lanes fold slim.
+ * Relative row height weight for "All 22 lanes, expanding when busy":
+ * designed so ALL 22 lanes fit inside the phone viewport without scrolling.
+ * Quiet lanes shrink faint and slim; selected/urgent/occupied lanes expand cleanly.
  */
 export function laneRowWeight(
   laneId: string,
   status: LaneStatus | undefined,
   selectedLaneId: string,
 ): number {
-  if (laneId === selectedLaneId) return 3.2;
-  if (status?.urgent) return 2.1;
-  if (status?.busy) return 1.7;
-  return 0.72;
+  if (laneId === selectedLaneId) return 3.4;
+  if (status?.urgent) return 2.2;
+  if (status?.busy) return 1.65;
+  return 0.42;
 }

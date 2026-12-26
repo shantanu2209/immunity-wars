@@ -867,6 +867,7 @@
   "arrivals.carriedBy": "由{carrier}传播",
   "effects.wholeGame": "整局游戏",
   "title.outbreaks": "真实的疫情",
+  "title.boardLab": "Board lab",
   "outbreaks.heading": "真实的疫情",
   "outbreaks.lead": "每一次都真实发生过。什么进入身体、何时进入，都按当时发生的情况。",
   "outbreaks.stars": "可赢得{n}颗星",

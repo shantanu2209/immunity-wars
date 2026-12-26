@@ -867,6 +867,7 @@
   "arrivals.carriedBy": "{carrier} বহন করে এনেছে",
   "effects.wholeGame": "পুরো খেলা",
   "title.outbreaks": "সত্যিকারের প্রাদুর্ভাব",
+  "title.boardLab": "Board lab",
   "outbreaks.heading": "সত্যিকারের প্রাদুর্ভাব",
   "outbreaks.lead": "প্রতিটিই সত্যি ঘটেছিল। শরীরে কী আসে, আর কখন, তা তখন যা ঘটেছিল সেই অনুযায়ী।",
   "outbreaks.stars": "জেতার জন্য {n}টি তারা",

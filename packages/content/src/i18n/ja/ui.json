@@ -867,6 +867,7 @@
   "arrivals.carriedBy": "{carrier}が運んできた",
   "effects.wholeGame": "ゲーム中ずっと",
   "title.outbreaks": "本当にあった流行",
+  "title.boardLab": "Board lab",
   "outbreaks.heading": "本当にあった流行",
   "outbreaks.lead": "どれも実際に起きたこと。体に何が、いつ入ってくるかは、そのとき起きたとおり。",
   "outbreaks.stars": "獲得できる星は{n}個",

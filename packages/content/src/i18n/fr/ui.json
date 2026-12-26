@@ -867,6 +867,7 @@
   "arrivals.carriedBy": "Transmis par {carrier}",
   "effects.wholeGame": "Toute la partie",
   "title.outbreaks": "Épidémies réelles",
+  "title.boardLab": "Board lab",
   "outbreaks.heading": "Épidémies réelles",
   "outbreaks.lead": "Chacune a vraiment eu lieu. Ce qui entre dans le corps, et quand, suit ce qui s'est passé alors.",
   "outbreaks.stars": "{n} étoiles à gagner",
