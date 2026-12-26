@@ -1,6 +1,7 @@
 # The 261 new diseases, checked a second time
 
-26 December 2026. **Nothing here has been changed in the game:** the corrections wait for Shantanu.
+26 December 2026. **The corrections below are made,** in all twenty languages, on Shantanu's word
+(*"1. Yes"*), and so is the line on the five insect cards (*"2. Ok"*). They are on UAT only.
 
 **What was done.** Claude read every sentence of the 261 cards, with each one's kind, way in and
 organs, and looked up those that seemed wrong, out of date or doubtful, and a few that seemed right.
@@ -35,11 +36,22 @@ not read. The 107 diseases in the live library are not part of this.
 | Crimean-Congo haemorrhagic fever | "In India it was first found in Gujarat in 2011" | First confirmed ([review](https://pmc.ncbi.nlm.nih.gov/articles/PMC3562913)); older samples later tested positive |
 | Oropouche fever | Nothing of pregnancy | It has been linked to harm to unborn babies ([PAHO](https://www.paho.org/en/topics/oropouche)) |
 
-## A question for the game, not a card
+## Found later the same day, reading every date and number
+
+| Card | It said | It says | Source |
+|---|---|---|---|
+| Body lice | Typhus and trench fever "killed many of Napoleon's soldiers" in 1812 | Traces of diseases body lice carry were found in the remains of soldiers who died in the retreat | A 2006 study of 35 soldiers found typhus and trench fever; one of 13 others in 2025 found relapsing fever and paratyphoid, and neither of the first two ([Institut Pasteur](https://www.pasteur.fr/en/press-area/press-documents/study-suggests-two-unsuspected-pathogens-struck-napoleon-s-army-during-retreat-russia-1812)) |
+| Sapovirus diarrhoea | "First seen in Sapporo, in Japan, in 1977" | Named after Sapporo, for its outbreak of 1977; first seen in the United Kingdom in 1976 | [Review](https://pmc.ncbi.nlm.nih.gov/articles/PMC4284302) |
+
+**In the translations,** three languages called a flea something else: a fly in Bengali and Telugu, a
+tick in Tamil. They are corrected wherever the English says flea. Found by chance, while writing the
+corrections, so it says the translations hold more; no native speaker has read them.
+
+## The five insect cards
 
 Head lice, body lice, rat fleas, pubic lice and tungiasis are insects. Their cards say to coat them
 with an antibody and strike them, and their class is described as "Fungi, worms and protozoa", which
 insects are not. The body does react to lice bites, and that gives some protection
 ([ECDC](https://www.ecdc.europa.eu/en/all-topics-z/disease-vectors/facts/factsheet-lice-phthiraptera)),
-but nobody is cured of lice that way. *Recommended:* the class says it also stands for
-insects and mites, and these five cards say that this part is a game's simplification.
+but nobody is cured of lice that way. The five cards now say that this part is
+a game's simplification. The class's own description is unchanged.
