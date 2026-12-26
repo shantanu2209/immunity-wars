@@ -10,6 +10,7 @@
 export const PACKAGE_NAME = '@immunity-wars/ui';
 
 export { ClayBoard } from './board/ClayBoard';
+export { classOf, pieceFor } from './board/clay';
 export {
   buildNodeModel,
   type InspectInfo,
@@ -174,7 +175,18 @@ export {
   type LibraryView,
 } from './screens/LibraryScreen';
 export { ResultScreen, type ResultStats } from './screens/ResultScreen';
-export { cellDisplayName, typeDisplayName, residentDisplayName, organDisplayName } from './names';
+export {
+  beatText,
+  cellDisplayName,
+  cellRoleText,
+  diseaseDisplayName,
+  familyDisplayName,
+  organDisplayName,
+  organEffectText,
+  residentDisplayName,
+  routeDisplayName,
+  typeDisplayName,
+} from './names';
 export {
   t,
   hasKey,

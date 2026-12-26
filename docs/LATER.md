@@ -9,6 +9,9 @@ planned, step by step, is in [`OVERHAUL.md`](OVERHAUL.md). Coming back to one is
 | Idea | What brings it back | What is ready for it |
 |---|---|---|
 | **An upright layout for phones** | Everything else planned is done, and landscape is found wanting | The rough drawing measured on 26 December (§89) |
+| **The wide board:** ways in, then the blood as a column, then the organs in two columns. Built and seen beside the oval on 26 December; he chose the oval: *"Even the first one is somehow taking away from the game"* | The oval is found wanting in play | Its geometry and pictures, in the project thread |
+| **The body map:** the organs on a figure of the body. The same day: *"The middle one does not work. Things are all over the place"* | The same. A second drawing, a patient lying down with the lungs in the chest, was begun and stopped by the choice; he has not seen it | The same |
+| **One lane drawn large beside a small map** (tried 26 December, turned down): *"all of them looked really bad and unusable"* | His word | Nothing |
 | **More testers,** new players above all, and people who use a screen reader | Whenever someone can. A bonus: nothing waits for it | Codex's checks, at the foot of `OVERHAUL.md` |
 | **A slower phone, measured** | Whenever one can be borrowed. The same | `pnpm android:check --measure` |
 | **Paid packs,** with no ads, timers, loot boxes or children's accounts | More people playing, and a ruling on what and how | Packs marked free or locked, and the unlock layer (§52) |

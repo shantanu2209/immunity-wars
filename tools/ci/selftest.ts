@@ -2143,6 +2143,22 @@ const CONTROLS: readonly Control[] = [
     expect: 'SAVED BOTH NOT EARNED',
   },
   {
+    id: 'oval-forecast-is-the-engines',
+    why: 'Section 91: the oval board says an organ will be hurt only when it will. With a worm forecast to hurt the organ it settles in, the board test must FAIL saying an organ forecast to be hurt was not.',
+    file: 'packages/app/src/prototypes/boards/model.ts',
+    mutate: (t) => t.replace("if (iv.type === 'worm') continue;", ''),
+    gate: 'pnpm --filter @immunity-wars/app exec vitest run src/prototypes/boards/boards.test.ts',
+    expect: 'AN ORGAN FORECAST TO BE HURT WAS NOT',
+  },
+  {
+    id: 'oval-steps-stand-apart',
+    why: 'Section 91: the oval board keeps its steps far enough apart to tap. With the rim a plain ellipse, the board test must FAIL saying two steps are too close.',
+    file: 'packages/app/src/prototypes/boards/layouts.ts',
+    mutate: (t) => t.replace('cy - 26 * k], 2.5)', 'cy - 26 * k], 1.4)'),
+    gate: 'pnpm --filter @immunity-wars/app exec vitest run src/prototypes/boards/boards.test.ts',
+    expect: 'STEPS TOO CLOSE',
+  },
+  {
     id: 'outbreak-badges-are-kept',
     why: 'Section 88: a badge a game earned is kept on the device and added to. With the store keeping only what was there before, the badges test must FAIL saying a badge earned was not kept.',
     file: 'packages/app/src/badges.ts',
