@@ -509,6 +509,10 @@
   "library.title": "நோய் நூலகம்",
   "library.lead": "அட்டைக் கட்டில் உள்ள ஒவ்வொரு நோய்க்கிருமியும், அதை எப்படி வெல்வது என்பதன்படி தொகுக்கப்பட்டுள்ளது. அதன் அட்டைக்கு ஒன்றைத் தட்டுங்கள்.",
   "library.filter": "ஒரு நோய்க்கிருமியைத் தேடுங்கள்",
+  "library.filtersToggle": "Filters",
+  "library.scope.label": "Filter by game",
+  "library.class.label": "Filter by antigen class",
+  "library.jumpLabel": "Jump to kind",
   "library.filterNone": "அந்தப் பெயரில் நோய்க்கிருமி இல்லை",
   "library.count": "{n} நோய்க்கிருமிகள்",
   "library.pathogenX": "ஒரு நோய்க்கிருமிக்கு இங்கே பதிவு இல்லை: அதை யாரும் இதுவரை பார்த்ததில்லை.",
@@ -944,5 +948,12 @@
   "scenario.nipahKerala2018.event5": "21 மே. நோயாளிகளைக் கவனித்த ஒரு செவிலியர் இந்தக் காய்ச்சலால் இறந்துவிட்டார்.",
   "scenario.nipahKerala2018.event6": "23 மே. வடக்கு மாவட்டங்களைத் தவிர்க்கும்படி கேரளா பயணிகளை எச்சரிக்கிறது, நோயாளிகளைச் சந்தித்த ஒவ்வொருவரையும் தேட சுகாதாரப் பணியாளர்கள் புறப்படுகின்றனர்.",
   "scenario.nipahKerala2018.event7": "நோயாளிகளைச் சந்தித்த 2,600க்கும் மேற்பட்டோர் கண்காணிக்கப்படுகின்றனர், ஒவ்வொருவரும் 21 நாட்கள்.",
-  "scenario.nipahKerala2018.event8": "ஜூன் 1 புதிய நோயாளி இல்லாமல் கடந்து செல்கிறது."
+  "scenario.nipahKerala2018.event8": "ஜூன் 1 புதிய நோயாளி இல்லாமல் கடந்து செல்கிறது.",
+  "library.scope.all": "அனைத்தும் ({n})",
+  "library.scope.core": "இன்றைய ஆட்டத்தில் ({n})",
+  "library.scope.more": "கூடுதல் நோய்கள் ({n})",
+  "library.notDealt": "இன்றைய ஆட்டத்தில் இல்லை",
+  "library.showing": "{total} இல் {shown} காட்டப்படுகின்றன",
+  "library.clearFilters": "அழி",
+  "library.moreNote": "இந்த நோய் நூலகத்தில் படிக்க உள்ளது, ஆனால் இன்றைய ஆட்டத்தில் வராது."
 }

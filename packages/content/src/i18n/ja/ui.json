@@ -509,6 +509,10 @@
   "library.title": "病気図鑑",
   "library.lead": "山札のすべての病原体を、たおし方ごとにまとめた。タップするとカードが見られる。",
   "library.filter": "病原体を探す",
+  "library.filtersToggle": "Filters",
+  "library.scope.label": "Filter by game",
+  "library.class.label": "Filter by antigen class",
+  "library.jumpLabel": "Jump to kind",
   "library.filterNone": "その名前の病原体はいない",
   "library.count": "病原体{n}種",
   "library.pathogenX": "ここにのっていない病原体が1つある：だれも見たことがないからだ。",
@@ -944,5 +948,12 @@
   "scenario.nipahKerala2018.event5": "5月21日。患者を看ていた看護師が、この熱で亡くなりました。",
   "scenario.nipahKerala2018.event6": "5月23日。ケーララ州は旅行者に北部の地区を避けるよう呼びかけ、保健の担当者たちは患者と会った人を一人残らず探しに出ます。",
   "scenario.nipahKerala2018.event7": "患者と会った2,600人を超える人々が、それぞれ21日間見守られています。",
-  "scenario.nipahKerala2018.event8": "6月1日は、新しい患者が出ないまま過ぎていきます。"
+  "scenario.nipahKerala2018.event8": "6月1日は、新しい患者が出ないまま過ぎていきます。",
+  "library.scope.all": "すべて（{n}）",
+  "library.scope.core": "現在のゲーム（{n}）",
+  "library.scope.more": "追加の病気（{n}）",
+  "library.notDealt": "現在のゲームには未収録",
+  "library.showing": "{total} 件中 {shown} 件を表示",
+  "library.clearFilters": "クリア",
+  "library.moreNote": "この病気は図鑑で読めますが、現在の標準ゲームには登場しません。"
 }

@@ -509,6 +509,10 @@
   "library.title": "مكتبة الأمراض",
   "library.lead": "كل مُمرِض في الرزمة، مجمّعًا حسب طريقة هزيمته. انقر واحدًا لترى بطاقته.",
   "library.filter": "ابحث عن مُمرِض",
+  "library.filtersToggle": "Filters",
+  "library.scope.label": "Filter by game",
+  "library.class.label": "Filter by antigen class",
+  "library.jumpLabel": "Jump to kind",
   "library.filterNone": "لا يوجد مُمرِض بهذا الاسم",
   "library.count": "{n} مُمرِضات",
   "library.pathogenX": "مُمرِض واحد ليس له مدخل هنا: لم يره أحد قط.",
@@ -944,5 +948,12 @@
   "scenario.nipahKerala2018.event5": "21 مايو. ماتت ممرضة كانت تعتني بالمرضى بسبب الحمّى.",
   "scenario.nipahKerala2018.event6": "23 مايو. تحذّر كيرالا المسافرين من المقاطعات الشمالية، ويخرج العاملون الصحيون للبحث عن كل من خالط المرضى.",
   "scenario.nipahKerala2018.event7": "يُراقَب أكثر من 2,600 شخص خالطوا المرضى، كل واحد لمدة 21 يومًا.",
-  "scenario.nipahKerala2018.event8": "يمرّ الأول من يونيو دون أي حالة جديدة."
+  "scenario.nipahKerala2018.event8": "يمرّ الأول من يونيو دون أي حالة جديدة.",
+  "library.scope.all": "الكل ({n})",
+  "library.scope.core": "في اللعبة الحالية ({n})",
+  "library.scope.more": "أمراض إضافية ({n})",
+  "library.notDealt": "ليست في اللعبة الحالية",
+  "library.showing": "عرض {shown} من {total}",
+  "library.clearFilters": "مسح",
+  "library.moreNote": "هذا المرض متاح للقراءة في المكتبة، ولا يظهر في اللعبة القياسية الحالية."
 }
