@@ -74,6 +74,8 @@ export function TitleScreen({
   onHelp,
   onAbout,
   onUpdate = null,
+  onReport = null,
+  onBoardLab = null,
 }: {
   /** Present when an autosave exists; Continue renders only then. */
   save: SaveSummary | null;
@@ -107,6 +109,10 @@ export function TitleScreen({
   onAbout: () => void;
   /** Update now, offered when a newer version saved the game; null where there is none to offer. */
   onUpdate?: (() => void) | null;
+  /** UAT-only issue report action; null in public, school, and Android store builds. */
+  onReport?: (() => void) | null;
+  /** Step 2 board lab, on UAT only so Shantanu can test layouts on the S25; null everywhere else. */
+  onBoardLab?: (() => void) | null;
 }): ReactElement {
   const openTutor = useTutor();
   // A save that cannot be continued is said, and is not the thing the title is for.
@@ -242,12 +248,12 @@ export function TitleScreen({
         ) : null}
         {onOutbreaks ? (
           <KitButton onPress={onOutbreaks} data-title="outbreaks" style={STACK}>
-            <ScreenIcon kind="learn" />
+            <ScreenIcon kind="outbreak" />
             {t('title.outbreaks')}
           </KitButton>
         ) : null}
         <KitButton onPress={onHelp} data-title="help" style={STACK}>
-          <ScreenIcon kind="learn" />
+          <ScreenIcon kind="rules" />
           {t('title.help')}
         </KitButton>
         <div
@@ -270,6 +276,16 @@ export function TitleScreen({
           {openTutor !== null ? (
             <button style={QUIET} onClick={() => openTutor(null)} data-title="tutor">
               {t('tutor.title')}
+            </button>
+          ) : null}
+          {onReport !== null ? (
+            <button style={QUIET} onClick={onReport} data-title="report">
+              {t('uatReport.menu')}
+            </button>
+          ) : null}
+          {onBoardLab !== null ? (
+            <button style={QUIET} onClick={onBoardLab} data-title="boards">
+              {t('title.boardLab')}
             </button>
           ) : null}
         </div>

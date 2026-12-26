@@ -1234,10 +1234,7 @@ const CONTROLS: readonly Control[] = [
     why: 'Stage L3: the Clay art and the kit page are served but must not be stored on a player phone until a screen uses them (L4). With the exclusion removed from the app build, the build test must FAIL naming what the worker stores.',
     file: 'packages/app/vite.config.ts',
     mutate: (t) =>
-      t.replace(
-        "const CLAY_NOT_YET = [\n  '**/art/clay/**',\n  'kit.html',\n  'assets/kitPage-*',\n  'measure.html',\n  'assets/measurePage-*',\n];",
-        'const CLAY_NOT_YET: string[] = [];',
-      ),
+      t.replace(/const CLAY_NOT_YET = \[[\s\S]*?\];/, 'const CLAY_NOT_YET: string[] = [];'),
     gate: 'pnpm --filter @immunity-wars/app test',
     expect: 'THE WORKER STORES THE CLAY KIT',
   },
@@ -1808,6 +1805,18 @@ const CONTROLS: readonly Control[] = [
       t.replace("sound: z.enum(SOUND_SETTINGS).default('on'),", 'sound: z.enum(SOUND_SETTINGS),'),
     gate: 'pnpm --filter @immunity-wars/app test',
     expect: 'AN OLD RECORD WAS READ AS THE DEFAULTS',
+  },
+  {
+    id: 'settings-vibration-inherits-sound',
+    why: 'PR #290: the old switch muted sound and vibration together. A record stored with sound off and no vibration field must keep vibration off.',
+    file: 'packages/app/src/settings.ts',
+    mutate: (t) =>
+      t.replace(
+        '.transform((s) => ({ ...s, vibration: s.vibration ?? s.sound }));',
+        ".transform((s) => ({ ...s, vibration: s.vibration ?? 'on' }));",
+      ),
+    gate: 'pnpm --filter @immunity-wars/app exec vitest run src/settings.test.ts',
+    expect: 'OLD MUTED RECORD TURNED VIBRATION BACK ON',
   },
   {
     id: 'page-ground-is-the-kits-table',
@@ -2419,9 +2428,41 @@ const CONTROLS: readonly Control[] = [
     id: 'spread-button-is-quiet',
     why: 'Gate 2’s polish, piece 4: the spread moves on by itself, and a tap on its coral button skipped a beat a newcomer was meant to watch. Coral is kept for a step the player must take. With the spread’s button coral again, the frame’s test must FAIL saying so.',
     file: 'packages/ui/src/play/Frame.tsx',
-    mutate: (t) => t.replace("kind={keyName === 'spread' ? 'rest' : 'main'}", 'kind="main"'),
+    mutate: (t) =>
+      t.replace(
+        "kind={keyName === 'spread' ? 'rest' : keyName === 'endTurnWin' ? 'go' : 'main'}",
+        'kind="main"',
+      ),
     gate: 'pnpm --filter @immunity-wars/ui exec vitest run src/play/Frame.test.ts',
     expect: 'BUTTON IS THE COLOUR OF A STEP TO TAKE',
+  },
+  {
+    id: 'cards-show-next-turn-ap',
+    why: 'PR #289: on the new cards after spending all AP, the corner must show next turn’s AP, not 0 left from the turn before.',
+    file: 'packages/ui/src/play/turnCues.ts',
+    mutate: (t) =>
+      t.replace(
+        'if ((input.planOpen || input.arrivalsOpen) && input.apNext !== null) {',
+        'if (false) {',
+      ),
+    gate: 'pnpm --filter @immunity-wars/ui exec vitest run src/play/turnCues.test.ts',
+    expect: 'AP ON CARDS READ ZERO INSTEAD OF NEXT TURN POOL',
+  },
+  {
+    id: 'win-cue-not-a-turn-early',
+    why: 'PR #289: End turn (Win!) must only show when turn > maxTurn, matching spread.ts, never a turn before.',
+    file: 'packages/ui/src/play/turnCues.ts',
+    mutate: (t) => t.replace('turn > maxTurn &&', 'turn >= maxTurn &&'),
+    gate: 'pnpm --filter @immunity-wars/ui exec vitest run src/play/turnCues.test.ts',
+    expect: 'WIN BUTTON SHOWN A TURN TOO EARLY',
+  },
+  {
+    id: 'entry-labels-distinct-from-organs',
+    why: 'PR #289: standalone Gut and Blood entry coins must stay distinct from the Gut organ and Bloodstream.',
+    file: 'packages/ui/src/names.ts',
+    mutate: (t) => t.replace("if (lane === 'gut') return t('route.entry.gut');", ''),
+    gate: 'pnpm --filter @immunity-wars/ui exec vitest run src/play/turnCues.test.ts',
+    expect: 'GUT ENTRY LABEL MATCHES PLAIN ORGAN NAME',
   },
   {
     id: 'inspect-sheet-gathers-what-is-alike',
@@ -3203,6 +3244,18 @@ const CONTROLS: readonly Control[] = [
       ),
     gate: 'pnpm --filter @immunity-wars/app exec vitest run src/entries-build.test.ts',
     expect: 'THE BUILD DOES NOT CARRY ITS VERSION',
+  },
+  {
+    id: 'uat-report-not-in-public-build',
+    why: 'PR #292: Shantanu ruled the UAT issue report tool never goes into production. Enabling TUTOR_BUILD unconditionally must make the public build test fail.',
+    file: 'packages/app/src/tutor.ts',
+    mutate: (t) =>
+      t.replace(
+        "export const TUTOR_BUILD = import.meta.env.MODE === 'uat';",
+        'export const TUTOR_BUILD = true;',
+      ),
+    gate: 'pnpm --filter @immunity-wars/app exec vitest run src/entries-build.test.ts',
+    expect: 'UAT REPORT TOOL LEAKED INTO PUBLIC BUILD',
   },
   {
     id: 'update-check-menu-says-it',

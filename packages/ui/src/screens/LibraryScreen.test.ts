@@ -63,6 +63,21 @@ describe('the disease library in Hindi', () => {
   });
 });
 
+describe('derived toxins in the disease library', () => {
+  it('renders each derived toxin with its own toxin piece, never the unknown placeholder', () => {
+    const html = index();
+    for (const name of ['Anthrax toxin', 'Cholera toxin', 'Diphtheria toxin']) {
+      const marker = `data-library-row="${name}"`;
+      const at = html.indexOf(marker);
+      expect(at, `${name} row is present`).toBeGreaterThan(-1);
+      const end = html.indexOf('</button>', at);
+      const slice = html.slice(at, end > at ? end : at + 2000);
+      expect(slice, `${name} must use toxin-TOX art`).toContain('toxin-TOX');
+      expect(slice, `${name} must not fall back to unknown`).not.toContain('unknown@');
+    }
+  });
+});
+
 describe('diseases beyond today’s standard game', () => {
   it('marks DECK_MORE diseases as not in today’s game and shows scope and class filters', () => {
     const html = index();

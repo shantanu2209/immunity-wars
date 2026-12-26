@@ -6,7 +6,16 @@
 import type { ReactElement } from 'react';
 
 export type ScreenIconKind =
-  'play' | 'together' | 'learn' | 'settings' | 'about' | 'library' | 'again' | 'home';
+  | 'play'
+  | 'together'
+  | 'learn'
+  | 'rules'
+  | 'outbreak'
+  | 'settings'
+  | 'about'
+  | 'library'
+  | 'again'
+  | 'home';
 
 const PATH: Record<ScreenIconKind, ReactElement> = {
   play: <path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="none" />,
@@ -24,10 +33,23 @@ const PATH: Record<ScreenIconKind, ReactElement> = {
       <path d="M6.5 12v4c1.5 1.4 3.3 2 5.5 2s4-.6 5.5-2v-4" />
     </>
   ),
+  rules: (
+    <>
+      <path d="M4 5.5h5.5A2.5 2.5 0 0 1 12 8v11a2 2 0 0 0-2-2H4z" />
+      <path d="M20 5.5h-5.5A2.5 2.5 0 0 0 12 8v11a2 2 0 0 1 2-2h6z" />
+    </>
+  ),
+  outbreak: (
+    <>
+      <circle cx="12" cy="12" r="8.2" />
+      <path d="M12 7.5v5" />
+      <circle cx="12" cy="16" r="0.8" fill="currentColor" />
+    </>
+  ),
   settings: (
     <>
-      <circle cx="12" cy="12" r="3.2" />
-      <path d="M12 3v2.6M12 18.4V21M3 12h2.6M18.4 12H21M5.6 5.6l1.9 1.9M16.5 16.5l1.9 1.9M18.4 5.6l-1.9 1.9M7.5 16.5l-1.9 1.9" />
+      <circle cx="12" cy="12" r="3" />
+      <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.42 1.1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
     </>
   ),
   about: (

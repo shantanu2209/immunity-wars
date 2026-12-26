@@ -53,9 +53,9 @@ import { kitAudio } from '../kit/sound';
 import { COLOUR, MOTION, TYPE } from '../kit/tokens';
 import {
   cellDisplayName,
+  entryDisplayName,
   organDisplayName,
   residentDisplayName,
-  routeDisplayName,
   typeDisplayName,
 } from '../names';
 import {
@@ -105,7 +105,7 @@ const FILL: CSSProperties = {
 const ofPiece = (units: number): string => `${(units / PIECE_SPAN) * 100}%`;
 
 const organName = organDisplayName;
-const routeName = routeDisplayName;
+const routeName = entryDisplayName;
 void ORGANS;
 void ROUTES;
 

@@ -27,6 +27,8 @@ const settings = (block: 'inPlay' | null = null, usage: 'off' | 'on' = 'off'): s
       languages: ['en'],
       sound: 'on',
       sounds: ['on', 'off'],
+      vibration: 'on',
+      vibrations: ['on', 'off'],
       usage,
       usages: ['off', 'on'],
       onChoose: () => undefined,
@@ -60,14 +62,22 @@ describe('the Settings screen’s guided game row', () => {
   });
 });
 
-describe('the Settings screen’s sound row', () => {
-  it('offers on and off, and shows which is in force', () => {
+describe('the Settings screen’s sound and vibration rows', () => {
+  it('offers separate sound and vibration switches, each showing which is in force', () => {
     const html = settings();
-    expect(html).toContain('data-settings-row="sound"');
-    const on = /<button[^>]*data-settings-option="on"[^>]*>/.exec(html)?.[0] ?? '';
-    const off = /<button[^>]*data-settings-option="off"[^>]*>/.exec(html)?.[0] ?? '';
-    expect(on).toContain('aria-pressed="true"');
-    expect(off).toContain('aria-pressed="false"');
+    const s = row(html, 'sound');
+    const v = row(html, 'vibration');
+    expect(s).toContain('data-settings-row="sound"');
+    expect(v).toContain('data-settings-row="vibration"');
+    expect(/<button[^>]*data-settings-option="on"[^>]*>/.exec(s)?.[0] ?? '').toContain(
+      'aria-pressed="true"',
+    );
+    expect(/<button[^>]*data-settings-option="off"[^>]*>/.exec(s)?.[0] ?? '').toContain(
+      'aria-pressed="false"',
+    );
+    expect(/<button[^>]*data-settings-option="on"[^>]*>/.exec(v)?.[0] ?? '').toContain(
+      'aria-pressed="true"',
+    );
   });
 });
 

@@ -306,6 +306,18 @@ export class LocalSession implements Session {
     });
   }
 
+  /**
+   * A detached snapshot strictly for UAT issue reports (matches legacy `captureSolo`).
+   * Returns a JSON deep clone with `undo` omitted so the live state never leaves this object
+   * and even on-rails games (scenarios/lessons) can be reproduced offline.
+   */
+  exportReportState(): Record<string, unknown> {
+    this.assertLive();
+    const copy = JSON.parse(JSON.stringify(this.g)) as Record<string, unknown>;
+    delete copy['undo'];
+    return copy;
+  }
+
   dispose(): void {
     this.disposed = true;
     this.listeners.clear();

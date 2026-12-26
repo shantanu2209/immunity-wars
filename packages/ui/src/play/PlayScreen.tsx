@@ -49,6 +49,7 @@ import {
   type Offered,
 } from './offered';
 import { shouldDraw } from './autoDraw';
+import { apShownFor, willEndTurnWin } from './turnCues';
 import { EffectsStrip } from '../panels/EffectsStrip';
 import { apTermLines, effectBanner, effectChips, logLinesOf, turnLine, turnShort } from './effects';
 import { PieceStrip, type PieceChip } from '../panels/PieceStrip';
@@ -1132,7 +1133,13 @@ export function PlayScreen({
     arrivalsNow === null &&
     planning !== null &&
     guide === null;
-  const apShown = plan !== null ? plan.apNext : Number(game['ap'] ?? 0);
+  const apShown = apShownFor({
+    planOpen: plan !== null,
+    arrivalsOpen: arrivalsNow !== null,
+    apNext: planning !== null ? planning.apNext : null,
+    apCurrent: Number(game['ap'] ?? 0),
+  });
+  const endTurnWins = willEndTurnWin(game);
   // WHO THIS PLAYER IS WAITING FOR, when the next step is the captain's and this is not the
   // captain's device; null otherwise, and always alone.
   //
@@ -1697,7 +1704,9 @@ export function PlayScreen({
                   ? plan.mode === 'allocate'
                     ? 'confirmAllocation'
                     : 'beginCommand'
-                  : 'endTurn'
+                  : endTurnWins
+                    ? 'endTurnWin'
+                    : 'endTurn'
           }
           label={
             waitingFor !== null
@@ -1714,7 +1723,9 @@ export function PlayScreen({
                       plan.mode === 'plan' && p.together
                       ? t('reveal.plan')
                       : plan.button.label
-                    : t('play.endCommand')
+                    : endTurnWins
+                      ? t('play.endTurnWin')
+                      : t('play.endCommand')
           }
           disabled={
             playing ||

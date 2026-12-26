@@ -128,7 +128,7 @@ describe('the kit’s audio', () => {
     expect(made).toBe(SOUNDS.win.length);
   });
 
-  it('muted, it makes no sound and asks for no buzz', () => {
+  it('sound and vibration mute independently', () => {
     vi.stubGlobal('window', { AudioContext: StandInEngine });
     const asked: number[][] = [];
     vi.stubGlobal('navigator', { vibrate: (p: number[]) => asked.push(p) > 0 });
@@ -136,7 +136,15 @@ describe('the kit’s audio', () => {
     audio.muted = true;
     audio.answer('engulf');
     expect(made === 0 ? [] : ['KIT SOUND: a muted kit made a sound']).toEqual([]);
-    expect(asked.length === 0 ? [] : ['KIT SOUND: a muted kit asked for a buzz']).toEqual([]);
+    expect(asked).toEqual([[...(BUZZ.engulf ?? [])]]);
+
+    made = 0;
+    asked.length = 0;
+    audio.muted = false;
+    audio.buzzMuted = true;
+    audio.answer('engulf');
+    expect(made).toBe(SOUNDS.engulf.length);
+    expect(asked.length === 0 ? [] : ['KIT SOUND: a muted vibration asked for a buzz']).toEqual([]);
   });
 
   it('not muted, the same call does both: the check above is not passing on silence', () => {

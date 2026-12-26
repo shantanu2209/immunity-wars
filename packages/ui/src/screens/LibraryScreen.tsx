@@ -169,7 +169,7 @@ function buildIndex(): { type: string; entries: Entry[] }[] {
     const inCore = CORE_DISEASES.has(c.dz);
     push({ disease: c.dz, type: c.type, from: null, inCore });
     for (const [dz, d] of derived) {
-      if (d.from === c.dz) push({ disease: dz, type: c.type, from: c.dz, inCore });
+      if (d.from === c.dz) push({ disease: dz, type: d.type, from: c.dz, inCore });
     }
   }
   return [...byType.entries()].map(([type, entries]) => ({ type, entries }));

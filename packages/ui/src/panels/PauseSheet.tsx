@@ -42,6 +42,8 @@ export function PauseSheet({
   onSettings,
   onHelp,
   onLeave = null,
+  onReport = null,
+  onOpenReport = null,
   update = null,
   onUpdate = () => undefined,
 }: {
@@ -60,6 +62,9 @@ export function PauseSheet({
    * confirmed with what it does.
    */
   onLeave?: (() => void) | null;
+  /** UAT-only issue report actions; null in public and Android store builds. */
+  onReport?: (() => void) | null;
+  onOpenReport?: (() => void) | null;
   /** A newer version has downloaded: said alone with Update now, together without it. Null when
    *  there is none, and during the guided game's lesson, which is not saved and would start again. */
   update?: 'alone' | 'together' | null;
@@ -123,6 +128,16 @@ export function PauseSheet({
             {openTutor !== null ? (
               <KitButton data-pause="tutor" style={BTN} onPress={() => openTutor(null)}>
                 {t('tutor.menu')}
+              </KitButton>
+            ) : null}
+            {onReport !== null ? (
+              <KitButton data-pause="report" style={BTN} onPress={onReport}>
+                {t('uatReport.menu')}
+              </KitButton>
+            ) : null}
+            {onOpenReport !== null ? (
+              <KitButton data-pause="open-report" style={BTN} onPress={onOpenReport}>
+                {t('uatReport.openMenu')}
               </KitButton>
             ) : null}
             <KitButton style={BTN} onPress={onSettings}>

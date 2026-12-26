@@ -122,8 +122,12 @@ describe('both entries build', { timeout: 180_000 }, () => {
         (u.includes('art/clay/') && !drawn.includes(u)) ||
         u === 'kit.html' ||
         u === 'measure.html' ||
+        u === 'boards.html' ||
+        u === 'cells.html' ||
         u.startsWith('assets/kitPage-') ||
-        u.startsWith('assets/measurePage-'),
+        u.startsWith('assets/measurePage-') ||
+        u.startsWith('assets/boardsPage-') ||
+        u.startsWith('assets/cellsPage-'),
     );
     expect(kit, `THE WORKER STORES THE CLAY KIT: ${kit.slice(0, 3).join(', ')}`).toEqual([]);
     const own = readdirSync(join(out, 'assets'));
@@ -135,6 +139,14 @@ describe('both entries build', { timeout: 180_000 }, () => {
       own.filter((f) => f.startsWith('measurePage-')).length,
       'THE MEASURING PAGE’S OWN SCRIPT WAS NOT FOUND IN THE BUILD',
     ).toBeGreaterThan(0);
+    expect(
+      own.filter((f) => f.startsWith('boardsPage-')).length,
+      'THE BOARD LAB’S OWN SCRIPT WAS NOT FOUND IN THE BUILD',
+    ).toBeGreaterThan(0);
+    expect(
+      own.filter((f) => f.startsWith('cellsPage-')).length,
+      'THE CELL SKETCHES PAGE’S OWN SCRIPT WAS NOT FOUND IN THE BUILD',
+    ).toBeGreaterThan(0);
   });
 
   // A PHONE THAT HAS OPENED THE APP MUST STILL BE ABLE TO OPEN THE DEVELOPER'S PAGES. The worker
@@ -145,7 +157,9 @@ describe('both entries build', { timeout: 180_000 }, () => {
   it('the worker leaves the kit page and the measuring page to the network', () => {
     const worker = readFileSync(join(out, 'sw.js'), 'utf8');
     const denied = /denylist:\s*\[([^\]]*)\]/.exec(worker)?.[1] ?? '';
-    const missing = ['kit\\.html', 'measure\\.html'].filter((page) => !denied.includes(page));
+    const missing = ['kit\\.html', 'measure\\.html', 'boards\\.html', 'cells\\.html'].filter(
+      (page) => !denied.includes(page),
+    );
     expect(
       missing,
       `THE WORKER ANSWERS A DEVELOPER’S PAGE WITH THE APP: ${missing.join(', ')} is not in its exceptions (${denied === '' ? 'it has none' : denied})`,
@@ -342,5 +356,16 @@ describe('both entries build', { timeout: 180_000 }, () => {
       String.raw`(${named}\s*===\s*\w+\.data\.type|\w+\.data\.type\s*===\s*${named})[\s\S]{0,40}?self\.skipWaiting\(\)`,
     );
     expect(worker).toMatch(listens);
+  });
+
+  // PR #292: the UAT issue report tool must never be bundled into the public web build.
+  // Control: pnpm ci:selftest uat-report-not-in-public-build.
+  it('excludes the UAT-only issue report tool from the public web build', () => {
+    const scripts = readdirSync(join(out, 'assets')).filter((f) => f.endsWith('.js'));
+    const leaked = scripts.filter((f) => {
+      const code = readFileSync(join(out, 'assets', f), 'utf8');
+      return code.includes('data-uat-report-banner') || code.includes('iw-report-T');
+    });
+    expect(leaked, `UAT REPORT TOOL LEAKED INTO PUBLIC BUILD: ${leaked.join(', ')}`).toEqual([]);
   });
 });
