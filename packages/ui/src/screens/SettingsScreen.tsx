@@ -71,7 +71,7 @@ const ROW: CSSProperties = {
 export type DeleteSaveBlock = 'none' | 'inPlay' | null;
 
 /** The choice rows the shell knows how to store; a new choice row is a new member here. */
-export type ChoiceRow = 'textSize' | 'language' | 'sound' | 'usage';
+export type ChoiceRow = 'textSize' | 'language' | 'sound' | 'vibration' | 'usage';
 
 /** A row of the settings table: a choice among options, or an action, with a confirm or without. */
 type Row =
@@ -111,6 +111,8 @@ export function SettingsScreen({
   languages,
   sound,
   sounds,
+  vibration,
+  vibrations,
   usage,
   usages,
   onChoose,
@@ -124,12 +126,12 @@ export function SettingsScreen({
   /** The active locale code, and every locale the catalogue offers (one today). */
   language: string;
   languages: readonly string[];
-  /**
-   * Sound and touch, on or off (stage L5; ruled at L3: on by default, with a mute here). One switch
-   * for the sounds and the buzz together.
-   */
+  /** Sound on or off. */
   sound: string;
   sounds: readonly string[];
+  /** Vibration (haptics) on or off, independent from sound. */
+  vibration: string;
+  vibrations: readonly string[];
   /**
    * THE COUNTS OF PLAY, sent or not (docs/LOOK_PLAN.md §43): the switch behind the one question the
    * game asks. Off until the player says yes. The row says nothing of what a yes does, and does not
@@ -189,6 +191,13 @@ export function SettingsScreen({
           labelKey: 'settings.sound',
           options: sounds,
           value: sound,
+        },
+        {
+          kind: 'choice',
+          key: 'vibration',
+          labelKey: 'settings.vibration',
+          options: vibrations,
+          value: vibration,
         },
       ],
     },

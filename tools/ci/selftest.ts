@@ -1810,6 +1810,18 @@ const CONTROLS: readonly Control[] = [
     expect: 'AN OLD RECORD WAS READ AS THE DEFAULTS',
   },
   {
+    id: 'settings-vibration-inherits-sound',
+    why: 'PR #290: the old switch muted sound and vibration together. A record stored with sound off and no vibration field must keep vibration off.',
+    file: 'packages/app/src/settings.ts',
+    mutate: (t) =>
+      t.replace(
+        '.transform((s) => ({ ...s, vibration: s.vibration ?? s.sound }));',
+        ".transform((s) => ({ ...s, vibration: s.vibration ?? 'on' }));",
+      ),
+    gate: 'pnpm --filter @immunity-wars/app exec vitest run src/settings.test.ts',
+    expect: 'OLD MUTED RECORD TURNED VIBRATION BACK ON',
+  },
+  {
     id: 'page-ground-is-the-kits-table',
     why: 'Stage L5: the app’s pages paint the table’s colour before any script runs, as text, and the kit names it in its tokens: copies of one value drift. With the app’s page painted white, the app’s test must FAIL naming the page.',
     file: 'packages/app/index.html',
