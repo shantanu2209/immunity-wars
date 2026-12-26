@@ -6248,8 +6248,8 @@ and then: *"I could move them but that is about it. All the real actions were co
   again when the game is left), or to play on the old board.
 - **From the panel:** what is in force, the medicines, the messages, and the full card of any germ or cell.
 - **The menu has two columns on a phone held sideways,** in every build.
-- **Not on it yet:** the outbreaks and a game played together, which open on the board as it was;
-  the health of the lymph nodes; what a screen reader is told; and its words, which are in English until
+- **Not on it yet:** the outbreaks, which open on the board as it was (a game played together came later the same night, below);
+  and its words, which are in English until
   they settle and then go to the catalogue in every language, before it leaves UAT.
 - **The public and Android builds do not contain it:** control `oval-play-screen-only-on-uat`.
 
@@ -6265,3 +6265,26 @@ and then: *"I could move them but that is about it. All the real actions were co
   (Hepatitis B and C); and a resident macrophage had no Recall on the oval, as once before
   ([`FINDINGS.md`](FINDINGS.md) #113).
 - **A new card says how a germ came** when that was from the mother, the body's own flora or a carrier.
+
+### Built the same night: a game played together on the oval, on UAT
+
+- **The rules of the table are the ones there were** (`packages/ui/src/play/table.ts`): each player sees
+  and spends their own Action Points; only the captain draws, hands out the points, uses the medicines and
+  ends the turn; only the B-Cell's player makes antibodies; everyone else's button says who they wait for.
+- **Whose a piece is:** the first letter of its player's name, on every piece that is not one's own. It is
+  a stand-in until each player has a mark of their own.
+- **A piece somebody else holds** can be tapped and read, and says who plays it.
+- **The players, the fixed messages and handing a piece on** are where they were, opened from the panel.
+- **What arrives while a spread plays waits its turn** ([`FINDINGS.md`](FINDINGS.md) #89).
+- **Tried** with two players against a relay on the PC: the full game to its end and the offer of another, and
+  several turns of the whole body, with the points handed out, a message, and the connection dropped.
+  **Not tried on phones.** Undo is still not in a room.
+
+### Built the same night: the lymph nodes, and the board for a screen reader
+
+- **Each lymph node stands on its way in's crossing,** in a body that has them as places; its health is drawn
+  once it is worn, holds a germ or is closed, with a dashed ring when nothing crosses. A tap says how it is.
+- **The board is a list beside itself,** not seen (`packages/app/src/oval/Spoken.tsx`): where the piece in hand
+  may go, and every germ, cell, organ and node, each a button that does what a tap does. What an action did
+  and each beat of the spread are said, as before. Walked by Chrome's accessibility tree alone: a cell taken
+  in hand, moved, and the turn ended. **Nobody who uses a screen reader has tried it.**

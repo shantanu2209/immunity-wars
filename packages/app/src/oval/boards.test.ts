@@ -11,10 +11,22 @@ import {
   seededDice,
   type SessionView,
 } from '@immunity-wars/session';
+import type { SeatRule } from '@immunity-wars/ui';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
 import { beforeAll, describe, expect, it } from 'vitest';
 
 import { CELLS, oval, whereIs, type Pt } from './layouts';
-import { attacksNow, germsOf, groupsOf, organsOf, reachedNext } from './model';
+import {
+  attacksNow,
+  cellsOf,
+  germsOf,
+  groupsOf,
+  organsOf,
+  reachedNext,
+  residentsOf,
+} from './model';
+import { Spoken } from './Spoken';
 import { BUSY_PLACED, BUSY_WRITTEN } from './opening';
 
 const SIZES: readonly (readonly [number, number])[] = [
@@ -110,8 +122,18 @@ const make = (seed: number): LocalSession => {
 };
 const over = (v: SessionView): boolean => Boolean(v.game['won']) || Boolean(v.game['lost']);
 
+/** The seats of a player at a table who holds no piece and is not the captain. */
+const NOBODY: SeatRule = { mine: () => false, theirs: () => 'Asha', body: false };
+
 describe('what the panel says, against the engine', () => {
-  const said = { forecasts: 0, wrong: [] as string[], attacks: 0, refused: [] as string[] };
+  const said = {
+    forecasts: 0,
+    wrong: [] as string[],
+    attacks: 0,
+    offered: 0,
+    notMine: 0,
+    refused: [] as string[],
+  };
   beforeAll(async () => {
     for (let seed = 1; seed <= 30; seed++) {
       const s = make(seed);
@@ -122,7 +144,10 @@ describe('what the panel says, against the engine', () => {
           // Every attack a germ's card offers must be one the engine takes.
           for (let n = 0; n < 12; n++) {
             const v = s.getView();
-            const o = [...attacksNow(v).byGerm.values()][0]?.[0];
+            const all = attacksNow(v).byGerm;
+            if (all.size > 0) said.offered++;
+            if (attacksNow(v, NOBODY).byGerm.size > 0) said.notMine++;
+            const o = [...all.values()][0]?.[0];
             if (!o || over(v)) break;
             said.attacks++;
             const r = await s.sendAction(o.params);
@@ -161,6 +186,33 @@ describe('what the panel says, against the engine', () => {
   it('every attack a germ is offered is one the engine takes', () => {
     expect(said.attacks).toBeGreaterThan(20);
     expect(said.refused).toEqual([]);
+  });
+
+  it('together, a germ’s card offers nothing with a piece this player does not hold', () => {
+    expect(said.offered, 'no attack was offered, so this shows nothing').toBeGreaterThan(0);
+    expect(said.notMine, 'A PIECE SOMEBODY ELSE HOLDS WAS OFFERED').toBe(0);
+  });
+
+  it('a screen reader is told of every germ, cell, organ and lymph node, and where a piece may go', async () => {
+    const s = make(1);
+    await s.sendAction({ action: 'draw' });
+    const g = s.getView().game;
+    const said = renderToStaticMarkup(
+      createElement(Spoken, {
+        groups: groupsOf(germsOf(g)),
+        cells: cellsOf(g),
+        residents: residentsOf(g),
+        organs: organsOf(g),
+        nodes: { nose: { hp: 1, max: 2, held: 1, ate: false, closed: true, step: 3 } },
+        glow: [{ place: { zone: 'route', lane: 'nose', step: 1 }, hop: false }],
+        onTap: () => undefined,
+      }),
+    );
+    for (const iv of germsOf(g))
+      expect(said, 'THE LIST LEAVES A GERM OUT').toContain(iv.disease.split("'")[0]);
+    for (const what of ['Monocyte', 'Heart: ', 'Lymph node, health 1 of 2', 'Closed', 'Move to'])
+      expect(said).toContain(what);
+    s.dispose();
   });
 
   it('germs alike on one place are one piece, and a coated one stands apart', async () => {

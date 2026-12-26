@@ -13,7 +13,7 @@ import { memo, useEffect, useRef, useState } from 'react';
 import { ResidentCellGlyph } from '../prototypes/cellArt';
 import { RESIDENTS } from '../prototypes/cellMetrics';
 import { CELLS, whereIs, laneOf, type Layout, type Placed, type Pt } from './layouts';
-import type { GermGroup, OrganNow, ResidentNow, Unit } from './model';
+import type { GermGroup, NodeNow, OrganNow, ResidentNow, Unit } from './model';
 import { SHARE } from './share';
 
 export type Tap =
@@ -30,6 +30,8 @@ export interface PictureProps {
   readonly cells: Readonly<Record<string, Unit>>;
   readonly residents: Readonly<Record<string, ResidentNow>>;
   readonly organs: Readonly<Record<string, OrganNow>>;
+  /** The lymph nodes, by the way in each stands on, in a body that has them as places. */
+  readonly nodes: Readonly<Record<string, NodeNow>>;
   /** Steps the piece in hand may go to. */
   readonly glow: readonly { readonly place: Placed; readonly hop: boolean }[];
   /** Germs the piece in hand can act on now. */
@@ -38,6 +40,8 @@ export interface PictureProps {
   /** Organs something will reach when the turn ends. */
   readonly reached: ReadonlyMap<string, number>;
   readonly isNew: ReadonlySet<string>;
+  /** Played together, the first letter of whose a piece is, by its seat; nothing for one's own. */
+  readonly owners?: Readonly<Record<string, string>>;
   /** Whether a cell can be taken in hand now. */
   readonly canHold: boolean;
   readonly onTap: (t: Tap) => void;
@@ -155,6 +159,28 @@ function Health({ d, organ, warn }: { d: number; organ: OrganNow; warn: boolean 
   );
 }
 
+/** Whose a piece is, in a game played together. */
+const Owner = ({ of, d }: { of: string | undefined; d: number }): ReactElement | null =>
+  of === undefined ? null : (
+    <span
+      data-owner={of}
+      style={{
+        position: 'absolute',
+        left: -d / 2 - 3,
+        top: -d / 2 - 3,
+        width: 16,
+        height: 16,
+        borderRadius: '50%',
+        background: '#FFF1D8',
+        color: '#2C2233',
+        font: '900 11px/16px Nunito, sans-serif',
+        textAlign: 'center',
+        boxShadow: '0 1px 3px #0009',
+      }}
+    >
+      {of}
+    </span>
+  );
 /** What the lesson's light finds a thing by: its own size, round, and never in a finger's way. */
 const Mark = ({
   d,
@@ -223,6 +249,10 @@ export function BoardPicture(p: PictureProps): ReactElement {
   const groupAt: [GermGroup, Pt][] = p.groups.map((g) => [g, next(g.place)]);
   const homeCells = CELLS.filter((k) => p.cells[k]?.zone === 'hub');
 
+  const nodeAt = Object.entries(p.nodes).flatMap(([lane, n]): [string, NodeNow, Pt][] => {
+    const q = whereIs(L, { zone: 'route', lane, step: n.step });
+    return q ? [[lane, n, q]] : [];
+  });
   const targets: [Pt, Tap, number][] = [
     ...p.glow.flatMap((g): [Pt, Tap, number][] => {
       const q = whereIs(L, g.place) ?? [L.dish.x + L.dish.w / 2, L.dish.y + L.dish.h / 2];
@@ -244,6 +274,7 @@ export function BoardPicture(p: PictureProps): ReactElement {
         0,
       ];
     }),
+    ...nodeAt.map(([lane, , q]): [Pt, Tap, number] => [q, { kind: 'way', route: lane }, 6]),
   ];
   const nearest = (x: number, y: number, only?: Tap['kind']): Tap => {
     let best: Tap = { kind: 'nothing' };
@@ -355,6 +386,8 @@ export function BoardPicture(p: PictureProps): ReactElement {
         setDrag(null);
       }}
       data-board="oval"
+      // A screen reader has the same board as a list beside it (`Spoken.tsx`).
+      aria-hidden="true"
       style={{
         position: 'relative',
         width: L.w,
@@ -504,6 +537,43 @@ export function BoardPicture(p: PictureProps): ReactElement {
           </div>
         );
       })}
+      {/* THE LYMPH NODES: a bean on the crossing of its way in, its health round it, and a dashed ring when
+          nothing crosses. */}
+      {nodeAt.map(([lane, n, q]) => (
+        <div
+          key={`node${lane}`}
+          data-lymph-node={lane}
+          data-hp={n.hp}
+          data-closed={n.closed ? 'true' : undefined}
+          style={at(q, 3)}
+        >
+          <div
+            style={{
+              position: 'absolute',
+              left: -7,
+              top: -5.5,
+              width: 14,
+              height: 11,
+              borderRadius: '7px 7px 6px 6px',
+              background:
+                n.hp <= 0 ? '#5B6A68' : 'radial-gradient(circle at 38% 28%, #E9F7D8, #9CC77E)',
+              boxShadow: '0 0 0 1.5px #10272B, 0 2px 3px #0008',
+            }}
+          />
+          {/* A node nothing has touched says nothing but that it is there. */}
+          {n.hp < n.max || n.held > 0 || n.closed ? <Health d={18} organ={n} warn={false} /> : null}
+          {n.closed ? (
+            <svg
+              width={1}
+              height={1}
+              style={{ position: 'absolute', left: 0, top: 0, overflow: 'visible' }}
+              aria-hidden="true"
+            >
+              <circle r={16} fill="none" stroke="#FF6B4A" strokeWidth={2} strokeDasharray="4 3" />
+            </svg>
+          ) : null}
+        </div>
+      ))}
       {p.glow.map((g, i) => {
         const q = whereIs(L, g.place) ?? [dish.x + dish.w / 2, dish.y + dish.h / 2];
         const c = g.hop ? '#8FD3E8' : '#FFD35E';
@@ -579,6 +649,7 @@ export function BoardPicture(p: PictureProps): ReactElement {
                 picked={p.selected === k}
                 spent={c.alive === false}
               />
+              <Owner of={p.owners?.[k]} d={homeCells.includes(k) ? size.cell : size.out} />
             </div>
           </div>
         );

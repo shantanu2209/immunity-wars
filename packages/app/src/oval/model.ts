@@ -3,9 +3,10 @@
  * may be done is `offeredActions`, the one place the screens ask, asked once for each piece so that
  * a germ can be tapped first and answer with everything that can be done about it.
  */
-import { FAST_DISEASE, INV_SPEED } from '@immunity-wars/content';
+import { FAST_DISEASE, INV_SPEED, LYMPH_STEP } from '@immunity-wars/content';
 import type { SessionView, ViewState } from '@immunity-wars/session';
 import {
+  EVERY_SEAT,
   antibodiesDo,
   bodyOffers,
   classOf,
@@ -14,6 +15,7 @@ import {
   produceFor,
   type BoardOffer,
   type ButtonOffer,
+  type SeatRule,
 } from '@immunity-wars/ui';
 
 import { CELLS, laneOf, type Placed } from './layouts';
@@ -97,7 +99,38 @@ export interface Attacks {
   readonly net: ButtonOffer | null;
 }
 
-export function attacksNow(view: SessionView): Attacks {
+/** A lymph node, in a body that has them as places (queue Q26): its health, what is settled in it, and whether
+ * it is closed, as the session says. */
+export interface NodeNow {
+  readonly hp: number;
+  readonly max: number;
+  readonly held: number;
+  readonly ate: boolean;
+  readonly closed: boolean;
+  readonly step: number;
+}
+export function nodesOf(
+  g: ViewState,
+  closed: SessionView['queries']['nodes'],
+): Record<string, NodeNow> {
+  const raw = (g['nodes'] ?? {}) as Record<string, { hp?: unknown; max?: unknown; ate?: unknown }>;
+  const germs = germsOf(g);
+  return Object.fromEntries(
+    Object.entries(raw).map(([lane, n]) => [
+      lane,
+      {
+        hp: Number(n.hp ?? 0),
+        max: Number(n.max ?? 0),
+        held: germs.filter((iv) => iv.inNode === true && iv.lane === lane).length,
+        ate: n.ate === true,
+        closed: closed?.[lane]?.closed === true,
+        step: LYMPH_STEP,
+      },
+    ]),
+  );
+}
+
+export function attacksNow(view: SessionView, seats: SeatRule = EVERY_SEAT): Attacks {
   const byGerm = new Map<string, BoardOffer[]>();
   let net: ButtonOffer | null = null;
   const add = (offers: readonly BoardOffer[]): void => {
@@ -109,14 +142,14 @@ export function attacksNow(view: SessionView): Attacks {
     }
   };
   if (view.game['phase'] === 'command') {
-    add(bodyOffers(view).board);
+    if (seats.body) add(bodyOffers(view).board);
     for (const k of CELLS) {
-      const o = offeredActions(holding(view, k, null));
+      const o = offeredActions(holding(view, k, null), seats);
       add(o.board);
       net = net ?? o.buttons.find((b) => b.action === 'net') ?? null;
     }
     for (const organ of Object.keys(residentsOf(view.game)))
-      add(offeredActions(holding(view, null, organ)).board);
+      add(offeredActions(holding(view, null, organ), seats).board);
   }
   return { byGerm, net };
 }
@@ -125,6 +158,7 @@ export function attacksNow(view: SessionView): Attacks {
 export function antibodyFor(
   view: SessionView,
   iv: Germ,
+  seats: SeatRule = EVERY_SEAT,
 ): { family: string; offer: ButtonOffer | null; reason: string | null } | null {
   if (iv.unseen === true || iv.tagged === true) return null;
   const does = antibodiesDo(iv.type, iv.variant === true);
@@ -133,7 +167,7 @@ export function antibodyFor(
   const family = germClass(iv);
   const store = (view.game['ab'] as Record<string, number> | undefined)?.[family] ?? 0;
   if (store > 0) return null;
-  return { family, ...produceFor(view, family) };
+  return { family, ...produceFor(view, family, seats) };
 }
 
 /**

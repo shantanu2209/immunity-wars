@@ -1256,6 +1256,26 @@ const CONTROLS: readonly Control[] = [
     expect: 'TWO DISEASES WERE DRAWN AS ONE',
   },
   {
+    id: 'oval-together-offers-only-ones-own',
+    why: 'Section 91: in a game played together a germ’s card offers attacks only with the pieces this player holds. With the seats left out of the question, the oval’s test must FAIL saying another’s piece was offered.',
+    file: 'packages/app/src/oval/model.ts',
+    mutate: (t) =>
+      t.replace(
+        'offeredActions(holding(view, k, null), seats)',
+        'offeredActions(holding(view, k, null))',
+      ),
+    gate: 'pnpm --filter @immunity-wars/app exec vitest run src/oval/boards.test.ts',
+    expect: 'A PIECE SOMEBODY ELSE HOLDS WAS OFFERED',
+  },
+  {
+    id: 'oval-list-says-every-germ',
+    why: 'Section 91: beside the oval, for a screen reader, the board is a list. With the germs left out of it, the oval’s test must FAIL saying so.',
+    file: 'packages/app/src/oval/Spoken.tsx',
+    mutate: (t) => t.replace('{groups.map((g) => {', '{groups.slice(0, 0).map((g) => {'),
+    gate: 'pnpm --filter @immunity-wars/app exec vitest run src/oval/boards.test.ts',
+    expect: 'THE LIST LEAVES A GERM OUT',
+  },
+  {
     id: 'oval-play-screen-only-on-uat',
     why: 'Section 91: the oval play screen is on UAT until he rules it public. With it built whatever the build is, the build test must FAIL saying it is in the public build.',
     file: 'packages/app/src/main.tsx',
