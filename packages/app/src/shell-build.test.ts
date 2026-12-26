@@ -73,7 +73,7 @@ describe('the build for the Android shell', { timeout: 180_000 }, () => {
 
   it('carries the measuring page, and no other page of a developer’s', () => {
     expect(existsSync(join(out, 'measure.html'))).toBe(true);
-    for (const page of ['dev.html', 'kit.html']) {
+    for (const page of ['dev.html', 'kit.html', 'cells.html']) {
       expect(existsSync(join(out, page)), `THE SHELL’S BUILD CARRIES ${page}`).toBe(false);
     }
   });
@@ -94,7 +94,7 @@ describe('the build for the store', { timeout: 180_000 }, () => {
 
   it('is the app, with no page of a developer’s at all', () => {
     expect(existsSync(join(out, 'index.html')), 'THE STORE’S BUILD HAS NO APP').toBe(true);
-    for (const page of ['measure.html', 'dev.html', 'kit.html']) {
+    for (const page of ['measure.html', 'dev.html', 'kit.html', 'cells.html']) {
       expect(existsSync(join(out, page)), `THE STORE’S BUILD CARRIES ${page}`).toBe(false);
     }
     expect(existsSync(join(out, 'sw.js'))).toBe(false);
