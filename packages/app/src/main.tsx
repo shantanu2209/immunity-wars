@@ -131,10 +131,12 @@ import {
 import { UatReportBanner, UatReportModal } from './UatReportModal';
 
 const TUTOR = TUTOR_BUILD ? fetchTutor() : null;
-/** The oval board's play screen, in the UAT build alone: null, and not built, everywhere else. */
-const OvalPlay = TUTOR_BUILD
-  ? lazy(() => import('./oval/OvalPlay').then((m) => ({ default: m.OvalPlay })))
-  : null;
+/** The oval board's play screen, in the UAT build alone: null, and not built, everywhere else.
+    The mode is read here and not from `tutor.ts`, so that the build can see there is nothing to make. */
+const OvalPlay =
+  import.meta.env.MODE === 'uat'
+    ? lazy(() => import('./oval/OvalPlay').then((m) => ({ default: m.OvalPlay })))
+    : null;
 const OFFERED_MODES = offeredModes(TUTOR_BUILD);
 const OFFERED_SCENARIOS = offeredScenarios(TUTOR_BUILD);
 /** THE SCHOOL PILOT (15 December 2026): on the test builds only; `classroom.ts` says what it sends. */

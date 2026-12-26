@@ -125,10 +125,16 @@ export function oval(w: number, h: number, organs: readonly string[] = HEAD_TO_F
     ...[...WAYS].reverse().map((r) => `route:${r}`),
     ...HEAD_TO_FOOT.filter((o) => organs.includes(o)).map((o) => `organ:${o}`),
   ];
+  const wayGap = Math.min(1 / order.length, 1 / 19);
+  const organGap = (1 - (WAYS.length - 1) * wayGap) / (order.length - WAYS.length + 1);
   const lanes: Record<string, Lane> = {};
   order.forEach((id, i) => {
-    // The ways in, with their five steps, are centred on the long left side.
-    const f = 0.5 + (i - (WAYS.length - 1) / 2) / order.length;
+    // The ways in, with their five steps, are centred on the long left side and kept to it, however few
+    // organs there are to share the rest.
+    const f =
+      i < WAYS.length
+        ? 0.5 + (i - (WAYS.length - 1) / 2) * wayGap
+        : 0.5 + ((WAYS.length - 1) / 2) * wayGap + (i - WAYS.length + 1) * organGap;
     const coin = out(f);
     const from = edge(f);
     const [kind, key = ''] = id.split(':');
