@@ -53,24 +53,28 @@ const RTL: ReadonlySet<string> = new Set(['ur', 'ar']);
 export type Locale = (typeof LOCALES)[number];
 
 /**
- * SOUND AND TOUCH (stage L5; ruled at L3, 1 October 2026: "sound is on by default, with a mute in
- * Settings"). One switch for the sounds and the buzz together, as the kit's audio has one mute.
+ * SOUND AND VIBRATION (stage L5; split into two independent switches in PR #290).
  */
 export const SOUND_SETTINGS = ['on', 'off'] as const;
 export type SoundSetting = (typeof SOUND_SETTINGS)[number];
 
-const SettingsSchema = z.object({
-  v: z.literal(1),
-  textSize: z.enum(TEXT_SIZES),
-  language: z.enum(LOCALES),
-  // IT HAS A DEFAULT, AND THAT IS LOAD-BEARING. A record stored before this field existed has no
-  // `sound`; without a default it would fail the schema, the whole record would read as the
-  // defaults, and a player's text size would be reset by an update that added a sound switch.
-  // `hints.ts` kept the hints out of this object for exactly that reason. With the default an old
-  // record reads as it was, with sound on. Control: pnpm ci:selftest settings-old-record-is-kept.
-  sound: z.enum(SOUND_SETTINGS).default('on'),
-  vibration: z.enum(SOUND_SETTINGS).default('on'),
-});
+const SettingsSchema = z
+  .object({
+    v: z.literal(1),
+    textSize: z.enum(TEXT_SIZES),
+    language: z.enum(LOCALES),
+    // IT HAS A DEFAULT, AND THAT IS LOAD-BEARING. A record stored before this field existed has no
+    // `sound`; without a default it would fail the schema, the whole record would read as the
+    // defaults, and a player's text size would be reset by an update that added a sound switch.
+    // `hints.ts` kept the hints out of this object for exactly that reason. With the default an old
+    // record reads as it was, with sound on. Control: pnpm ci:selftest settings-old-record-is-kept.
+    sound: z.enum(SOUND_SETTINGS).default('on'),
+    // Optional on read: an old record with no `vibration` inherits `sound`, so a player who had
+    // turned both off together keeps vibration off after the update.
+    // Control: pnpm ci:selftest settings-vibration-inherits-sound.
+    vibration: z.enum(SOUND_SETTINGS).optional(),
+  })
+  .transform((s) => ({ ...s, vibration: s.vibration ?? s.sound }));
 
 export type Settings = z.infer<typeof SettingsSchema>;
 

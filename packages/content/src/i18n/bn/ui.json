@@ -378,6 +378,9 @@
   "settings.sound": "শব্দ",
   "settings.sound.on": "চালু",
   "settings.sound.off": "বন্ধ",
+  "settings.vibration": "কম্পন",
+  "settings.vibration.on": "চালু",
+  "settings.vibration.off": "বন্ধ",
   "settings.groupPrivacy": "গোপনীয়তা",
   "settings.usage": "খেলার গণনা পাঠাও",
   "settings.usage.on": "চালু",
@@ -943,8 +946,5 @@
   "scenario.nipahKerala2018.event5": "21 মে। অসুস্থদের সেবা করা এক নার্স এই জ্বরে মারা গেছেন।",
   "scenario.nipahKerala2018.event6": "23 মে। কেরালা ভ্রমণকারীদের উত্তরের জেলাগুলো এড়িয়ে চলতে সতর্ক করে, আর স্বাস্থ্যকর্মীরা অসুস্থদের সঙ্গে দেখা হওয়া সবাইকে খুঁজতে বেরোন।",
   "scenario.nipahKerala2018.event7": "অসুস্থদের সঙ্গে দেখা হওয়া 2,600-এর বেশি মানুষের ওপর নজর রাখা হচ্ছে, প্রত্যেকের ওপর 21 দিন।",
-  "scenario.nipahKerala2018.event8": "1 জুন পেরিয়ে যায়, নতুন কোনো রোগী নেই।",
-  "settings.vibration": "কম্পন",
-  "settings.vibration.on": "চালু",
-  "settings.vibration.off": "বন্ধ"
+  "scenario.nipahKerala2018.event8": "1 জুন পেরিয়ে যায়, নতুন কোনো রোগী নেই।"
 }

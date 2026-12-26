@@ -378,6 +378,9 @@
   "settings.sound": "Sound",
   "settings.sound.on": "On",
   "settings.sound.off": "Off",
+  "settings.vibration": "Vibration",
+  "settings.vibration.on": "On",
+  "settings.vibration.off": "Off",
   "settings.groupPrivacy": "Privacy",
   "settings.usage": "Send counts of play",
   "settings.usage.on": "On",
@@ -943,8 +946,5 @@
   "scenario.nipahKerala2018.event5": "21 May. A nurse who cared for the sick has died of the fever.",
   "scenario.nipahKerala2018.event6": "23 May. Kerala warns travellers away from the northern districts, and health workers set out to find everyone who met the sick.",
   "scenario.nipahKerala2018.event7": "More than 2,600 people who met the sick are being followed, each for 21 days.",
-  "scenario.nipahKerala2018.event8": "1 June passes with no new case.",
-  "settings.vibration": "Vibration",
-  "settings.vibration.on": "On",
-  "settings.vibration.off": "Off"
+  "scenario.nipahKerala2018.event8": "1 June passes with no new case."
 }

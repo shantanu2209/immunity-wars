@@ -131,6 +131,23 @@ describe('readSettings / writeSettings', () => {
     expect(read.vibration).toBe('on');
   });
 
+  it('a record saved before vibration was split keeps vibration equal to sound', () => {
+    const offStore = memoryStore({
+      [SETTINGS_KEY]: JSON.stringify({ v: 1, textSize: '125', language: 'en', sound: 'off' }),
+    });
+    const offRead = readSettings(offStore);
+    expect(offRead.textSize).toBe('125');
+    expect(offRead.sound).toBe('off');
+    expect(offRead.vibration, 'OLD MUTED RECORD TURNED VIBRATION BACK ON').toBe('off');
+
+    const onStore = memoryStore({
+      [SETTINGS_KEY]: JSON.stringify({ v: 1, textSize: '150', language: 'en', sound: 'on' }),
+    });
+    const onRead = readSettings(onStore);
+    expect(onRead.sound).toBe('on');
+    expect(onRead.vibration).toBe('on');
+  });
+
   it('FIRES: a sound setting that is neither on nor off falls back to the defaults', () => {
     const store = memoryStore({
       [SETTINGS_KEY]: JSON.stringify({ v: 1, textSize: '150', language: 'en', sound: 'loud' }),

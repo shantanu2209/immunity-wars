@@ -111,8 +111,8 @@ export function SettingsScreen({
   languages,
   sound,
   sounds,
-  vibration = 'on',
-  vibrations = sounds,
+  vibration,
+  vibrations,
   usage,
   usages,
   onChoose,
@@ -130,8 +130,8 @@ export function SettingsScreen({
   sound: string;
   sounds: readonly string[];
   /** Vibration (haptics) on or off, independent from sound. */
-  vibration?: string;
-  vibrations?: readonly string[];
+  vibration: string;
+  vibrations: readonly string[];
   /**
    * THE COUNTS OF PLAY, sent or not (docs/LOOK_PLAN.md §43): the switch behind the one question the
    * game asks. Off until the player says yes. The row says nothing of what a yes does, and does not

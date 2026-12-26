@@ -378,6 +378,9 @@
   "settings.sound": "Sonido",
   "settings.sound.on": "Sí",
   "settings.sound.off": "No",
+  "settings.vibration": "Vibración",
+  "settings.vibration.on": "Sí",
+  "settings.vibration.off": "No",
   "settings.groupPrivacy": "Privacidad",
   "settings.usage": "Enviar conteos de juego",
   "settings.usage.on": "Sí",
@@ -943,8 +946,5 @@
   "scenario.nipahKerala2018.event5": "21 de mayo. Una enfermera que cuidaba a los enfermos ha muerto por la fiebre.",
   "scenario.nipahKerala2018.event6": "23 de mayo. Kerala pide a los viajeros que eviten los distritos del norte, y los trabajadores sanitarios salen a buscar a cada persona que estuvo con los enfermos.",
   "scenario.nipahKerala2018.event7": "Se vigila a más de 2.600 personas que estuvieron con los enfermos, a cada una durante 21 días.",
-  "scenario.nipahKerala2018.event8": "El 1 de junio pasa sin ningún caso nuevo.",
-  "settings.vibration": "Vibración",
-  "settings.vibration.on": "Sí",
-  "settings.vibration.off": "No"
+  "scenario.nipahKerala2018.event8": "El 1 de junio pasa sin ningún caso nuevo."
 }

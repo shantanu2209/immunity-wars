@@ -21,7 +21,7 @@
  *
  * TOUCH. `buzz` asks the phone to vibrate briefly, where a web page is allowed to (Android; an
  * iPhone's browser has no such thing, and the fuller version waits for the app's own shell at
- * Phase 4). It follows the same mute.
+ * Phase 4). It has its own mute (`buzzMuted`), separate from sound (`muted`).
  */
 export type KitSound =
   'tap' | 'move' | 'engulf' | 'coat' | 'arrive' | 'hurt' | 'refuse' | 'endTurn' | 'win' | 'loss';

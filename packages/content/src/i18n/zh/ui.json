@@ -378,6 +378,9 @@
   "settings.sound": "声音",
   "settings.sound.on": "开",
   "settings.sound.off": "关",
+  "settings.vibration": "震动",
+  "settings.vibration.on": "开",
+  "settings.vibration.off": "关",
   "settings.groupPrivacy": "隐私",
   "settings.usage": "发送游玩次数统计",
   "settings.usage.on": "开",
@@ -943,8 +946,5 @@
   "scenario.nipahKerala2018.event5": "5月21日。一位照顾病人的护士死于这种发热。",
   "scenario.nipahKerala2018.event6": "5月23日。喀拉拉邦提醒旅客避开北部各县，卫生工作者出发去寻找每一个接触过病人的人。",
   "scenario.nipahKerala2018.event7": "2,600多名接触过病人的人正在被跟踪观察，每人21天。",
-  "scenario.nipahKerala2018.event8": "6月1日过去了，没有新病例。",
-  "settings.vibration": "震动",
-  "settings.vibration.on": "开",
-  "settings.vibration.off": "关"
+  "scenario.nipahKerala2018.event8": "6月1日过去了，没有新病例。"
 }

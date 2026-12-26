@@ -378,6 +378,9 @@
   "settings.sound": "శబ్దం",
   "settings.sound.on": "ఆన్",
   "settings.sound.off": "ఆఫ్",
+  "settings.vibration": "కంపనం",
+  "settings.vibration.on": "ఆన్",
+  "settings.vibration.off": "ఆఫ్",
   "settings.groupPrivacy": "గోప్యత",
   "settings.usage": "ఆట లెక్కలు పంపు",
   "settings.usage.on": "ఆన్",
@@ -943,8 +946,5 @@
   "scenario.nipahKerala2018.event5": "21 మే. రోగులను చూసుకున్న ఒక నర్సు ఈ జ్వరంతో చనిపోయారు.",
   "scenario.nipahKerala2018.event6": "23 మే. ఉత్తర జిల్లాలకు దూరంగా ఉండమని కేరళ ప్రయాణికులను హెచ్చరిస్తుంది, ఆరోగ్య కార్యకర్తలు రోగులను కలిసిన ప్రతి ఒక్కరినీ వెతకడానికి బయలుదేరుతారు.",
   "scenario.nipahKerala2018.event7": "రోగులను కలిసిన 2,600 మందికి పైగా వ్యక్తులను గమనిస్తున్నారు, ఒక్కొక్కరిని 21 రోజులు.",
-  "scenario.nipahKerala2018.event8": "జూన్ 1 కొత్త కేసు లేకుండా గడిచిపోతుంది.",
-  "settings.vibration": "కంపనం",
-  "settings.vibration.on": "ఆన్",
-  "settings.vibration.off": "ఆఫ్"
+  "scenario.nipahKerala2018.event8": "జూన్ 1 కొత్త కేసు లేకుండా గడిచిపోతుంది."
 }

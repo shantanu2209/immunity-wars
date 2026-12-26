@@ -27,6 +27,8 @@ const settings = (block: 'inPlay' | null = null, usage: 'off' | 'on' = 'off'): s
       languages: ['en'],
       sound: 'on',
       sounds: ['on', 'off'],
+      vibration: 'on',
+      vibrations: ['on', 'off'],
       usage,
       usages: ['off', 'on'],
       onChoose: () => undefined,

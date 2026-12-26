@@ -378,6 +378,9 @@
   "settings.sound": "Sauti",
   "settings.sound.on": "Washa",
   "settings.sound.off": "Zima",
+  "settings.vibration": "Mtetemo",
+  "settings.vibration.on": "Washa",
+  "settings.vibration.off": "Zima",
   "settings.groupPrivacy": "Faragha",
   "settings.usage": "Tuma hesabu za uchezaji",
   "settings.usage.on": "Washa",
@@ -943,8 +946,5 @@
   "scenario.nipahKerala2018.event5": "Mei 21. Muuguzi aliyewahudumia wagonjwa amefariki kwa homa hii.",
   "scenario.nipahKerala2018.event6": "Mei 23. Kerala inawaonya wasafiri kuepuka wilaya za kaskazini, na wahudumu wa afya wanatoka kutafuta kila mtu aliyekutana na wagonjwa.",
   "scenario.nipahKerala2018.event7": "Zaidi ya watu 2,600 waliokutana na wagonjwa wanafuatiliwa, kila mmoja kwa siku 21.",
-  "scenario.nipahKerala2018.event8": "Juni 1 inapita bila mgonjwa mpya.",
-  "settings.vibration": "Mtetemo",
-  "settings.vibration.on": "Washa",
-  "settings.vibration.off": "Zima"
+  "scenario.nipahKerala2018.event8": "Juni 1 inapita bila mgonjwa mpya."
 }

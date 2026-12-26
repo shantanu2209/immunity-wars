@@ -378,6 +378,9 @@
   "settings.sound": "आवाज",
   "settings.sound.on": "चालू",
   "settings.sound.off": "बंद",
+  "settings.vibration": "कंपन",
+  "settings.vibration.on": "चालू",
+  "settings.vibration.off": "बंद",
   "settings.groupPrivacy": "गोपनीयता",
   "settings.usage": "खेळाची गणना पाठवा",
   "settings.usage.on": "चालू",
@@ -943,8 +946,5 @@
   "scenario.nipahKerala2018.event5": "21 मे. आजारी लोकांची सेवा करणाऱ्या एका परिचारिकेचा या तापाने मृत्यू झाला आहे.",
   "scenario.nipahKerala2018.event6": "23 मे. केरळ प्रवाशांना उत्तरेकडील जिल्ह्यांपासून दूर राहण्याचा इशारा देते, आणि आरोग्य कर्मचारी आजारी लोकांना भेटलेल्या प्रत्येकाचा शोध घ्यायला निघतात.",
   "scenario.nipahKerala2018.event7": "आजारी लोकांना भेटलेल्या 2,600 पेक्षा जास्त लोकांवर लक्ष ठेवले जात आहे, प्रत्येकावर 21 दिवस.",
-  "scenario.nipahKerala2018.event8": "1 जून नवा रुग्ण न येता उलटतो.",
-  "settings.vibration": "कंपन",
-  "settings.vibration.on": "चालू",
-  "settings.vibration.off": "बंद"
+  "scenario.nipahKerala2018.event8": "1 जून नवा रुग्ण न येता उलटतो."
 }
