@@ -50,6 +50,24 @@ describe('the oval board', () => {
     }
   });
 
+  it.each(SIZES)('a body with seven organs stands with no gaps, at %i by %i', (w, h) => {
+    const seven = ['brain', 'lungs', 'heart', 'liver', 'spleen', 'kidneys', 'marrow'];
+    const L = oval(w, h, seven);
+    expect(Object.keys(L.lanes).filter((k) => k.startsWith('organ:'))).toEqual(
+      seven.map((o) => `organ:${o}`),
+    );
+    const pts = Object.values(L.lanes).flatMap((l) => [l.coin, ...l.steps]);
+    for (const [x, y] of pts) {
+      expect(x).toBeGreaterThan(8);
+      expect(x).toBeLessThan(w - 8);
+      expect(y).toBeGreaterThan(8);
+      expect(y).toBeLessThan(h - 8);
+    }
+    let least = 1e9;
+    pts.forEach((p, i) => pts.slice(i + 1).forEach((q) => (least = Math.min(least, apart(p, q)))));
+    expect(least, 'PLACES TOO CLOSE ON THE SMALLER BODY').toBeGreaterThan(17);
+  });
+
   it('goes the way the engine does: step 1 is nearest the blood on a way in, nearest the organ on a branch', () => {
     const L = oval(566, 360);
     for (const lane of Object.values(L.lanes)) {

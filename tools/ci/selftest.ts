@@ -1239,6 +1239,15 @@ const CONTROLS: readonly Control[] = [
     expect: 'THE WORKER STORES THE CLAY KIT',
   },
   {
+    id: 'oval-play-screen-only-on-uat',
+    why: 'Section 91: the oval play screen is on UAT until he rules it public. With it built whatever the build is, the build test must FAIL saying it is in the public build.',
+    file: 'packages/app/src/main.tsx',
+    mutate: (t) =>
+      t.replace(/(const OvalPlay =\s+import\.meta\.env\.MODE) === 'uat'/, "$1 !== 'x'"),
+    gate: 'pnpm --filter @immunity-wars/app exec vitest run src/entries-build.test.ts',
+    expect: 'THE OVAL PLAY SCREEN IS IN THE PUBLIC BUILD',
+  },
+  {
     id: 'uat-pages-not-in-the-public-build',
     why: 'Section 91: the oval board’s page is UAT’s alone, with the report tool on it. With the page built into the web app again, the build test must FAIL saying a UAT page is in the public build.',
     file: 'packages/app/vite.config.ts',
@@ -2195,17 +2204,17 @@ const CONTROLS: readonly Control[] = [
   {
     id: 'oval-forecast-is-the-engines',
     why: 'Section 91: the oval board says an organ will be hurt only when it will. With a worm forecast to hurt the organ it settles in, the board test must FAIL saying an organ forecast to be hurt was not.',
-    file: 'packages/app/src/prototypes/boards/model.ts',
+    file: 'packages/app/src/oval/model.ts',
     mutate: (t) => t.replace("if (iv.type === 'worm') continue;", ''),
-    gate: 'pnpm --filter @immunity-wars/app exec vitest run src/prototypes/boards/boards.test.ts',
+    gate: 'pnpm --filter @immunity-wars/app exec vitest run src/oval/boards.test.ts',
     expect: 'AN ORGAN FORECAST TO BE HURT WAS NOT',
   },
   {
     id: 'oval-steps-stand-apart',
     why: 'Section 91: the oval board keeps its steps far enough apart to tap. With the rim a plain ellipse, the board test must FAIL saying two steps are too close.',
-    file: 'packages/app/src/prototypes/boards/layouts.ts',
+    file: 'packages/app/src/oval/layouts.ts',
     mutate: (t) => t.replace('cy - 26 * k], 2.5)', 'cy - 26 * k], 1.4)'),
-    gate: 'pnpm --filter @immunity-wars/app exec vitest run src/prototypes/boards/boards.test.ts',
+    gate: 'pnpm --filter @immunity-wars/app exec vitest run src/oval/boards.test.ts',
     expect: 'STEPS TOO CLOSE',
   },
   {

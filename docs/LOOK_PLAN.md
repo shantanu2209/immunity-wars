@@ -6186,7 +6186,7 @@ Three were drawn, and from the pictures he chose:
 | The wide board, the body map | Not taken; [`LATER.md`](LATER.md) has each, with his words |
 | The new cells (§90, item 4) | *"I like the new cells"*: on the oval board as drawn |
 
-**Built, on UAT only** (the title's *Board lab*; `packages/app/src/prototypes/boards/`): a whole game on
+**Built, on UAT only** (the title's *Board lab*; `packages/app/src/oval/`, moved there on 27 December): a whole game on
 it against the real engine.
 
 - **Its steps stand apart.** On the S25 held sideways, 23 px from step to step along the tightest lane
@@ -6237,3 +6237,18 @@ and then: *"I could move them but that is about it. All the real actions were co
   what was last done, and what Undo said. UAT only.
 - **The seven cells are clay:** `tools/art-pipeline/clay/oval_cells.py` raises each from the outline he
   liked, in the lamps and materials of the other pieces.
+
+### Built, 27 December 2026: the oval is the play screen of a real game, on UAT
+
+- **Every game played alone on UAT opens on it:** the full game, the whole body, the newborn and the
+  weakened body, with the app's own difficulty screen, saving, Continue, menu, report and result.
+  `packages/app/src/oval/OvalPlay.tsx`; the board lab is the same screen, opened by itself.
+- **It draws the organs the game has:** a body with seven stands with no gaps.
+- **Held upright, it asks for the phone to be turned,** and offers to turn it (full screen, which it leaves
+  again when the game is left), or to play on the old board.
+- **From the panel:** what is in force, the medicines, the messages, and the full card of any germ or cell.
+- **The menu has two columns on a phone held sideways,** in every build.
+- **Not on it yet:** the lesson, the outbreaks and a game played together, which open on the board as it was;
+  the health of the lymph nodes; what a screen reader is told; and its words, which are in English until
+  they settle and then go to the catalogue in every language, before it leaves UAT.
+- **The public and Android builds do not contain it:** control `oval-play-screen-only-on-uat`.

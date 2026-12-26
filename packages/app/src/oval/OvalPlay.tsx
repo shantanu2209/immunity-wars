@@ -2,20 +2,19 @@
  * THE OVAL BOARD, PLAYED: the board Shantanu chose on 26 December 2026, with a whole game on it. The real
  * engine through the real session, the whole body, and everything a player does in a turn.
  *
- * On UAT only, until it is built into the play screen. Its words are in English and not in the catalogue
- * for that reason: they move there with it.
+ * On UAT only. The shell opens it for a game played alone, with the session it made, and keeps the menu, the
+ * saving and the result, as it does for the play screen it stands in for; `Lab.tsx` opens it by itself.
+ *
+ * ITS WORDS ARE IN ENGLISH AND NOT IN THE CATALOGUE while they change from day to day: they go there, in every
+ * language, before this leaves UAT.
  */
-import { FAMILIES, MODES } from '@immunity-wars/content';
+import { FAMILIES } from '@immunity-wars/content';
+import type { BurstFrame, SessionView, ViewState } from '@immunity-wars/session';
 import {
-  LocalSession,
-  MemoryStorage,
-  poolFor,
-  seededDice,
-  type BurstFrame,
-  type SessionView,
-  type ViewState,
-} from '@immunity-wars/session';
-import {
+  CellCard,
+  Drawer,
+  LogPanel,
+  PathogenCard,
   beatText,
   beatsToPlay,
   bodyOffers,
@@ -26,6 +25,8 @@ import {
   effectChips,
   engineText,
   familyDisplayName,
+  invaderNowLine,
+  logLinesOf,
   offeredActions,
   organDisplayName,
   organEffectText,
@@ -37,8 +38,12 @@ import {
   spreadStory,
   turnShort,
   typeDisplayName,
+  useNavLayer,
   type BoardOffer,
   type ButtonOffer,
+  type CellCardSubject,
+  type PathogenCardSubject,
+  type PlaySessionLike,
   type StoryLine,
 } from '@immunity-wars/ui';
 import { kitAudio, type KitSound } from '@immunity-wars/ui/kit';
@@ -53,11 +58,9 @@ import {
   type ReactNode,
 } from 'react';
 
-import { BUSY_PLACED, BUSY_WRITTEN } from './opening';
-import { UatReportModal } from '../../UatReportModal';
-import { ReportActionLog, buildUatReport, downloadUatReport } from '../../uatReport';
 import { BoardPicture, type Tap } from './BoardPicture';
 import { laneOf, oval } from './layouts';
+import { OVAL_CSS } from './styles';
 import {
   antibodyFor,
   attacksNow,
@@ -72,8 +75,6 @@ import {
   type Germ,
 } from './model';
 
-type Difficulty = 'training' | 'normal' | 'hard';
-type Opening = 'new' | 'busy';
 type Focus =
   | { readonly kind: 'none' }
   /** `aim` is an action chosen first, whose target is still to be tapped. */
@@ -89,14 +90,6 @@ const LABEL = '900 14.5px/1.1 Nunito, sans-serif';
 const FRAME_MS = 900;
 const DICE_MS = 1400;
 
-/** A fresh deal each game; `?deal=7` in the address plays that one again, for looking into something. */
-const dealNo = (): number =>
-  Number(new URLSearchParams(location.search).get('deal') ?? 0) ||
-  1 + Math.floor(Math.random() * 1e9);
-
-/** The build a report names. */
-const UAT_BUILD = import.meta.env.VITE_UAT_BUILD ?? import.meta.env.MODE;
-
 /** Why there is nothing to take back, in the words of what was last done. */
 const whyNoUndo = (u: SessionView['undo'] | undefined): string =>
   u?.reason === 'committed'
@@ -105,28 +98,9 @@ const whyNoUndo = (u: SessionView['undo'] | undefined): string =>
       ? 'That move showed you what a hidden germ is, so it stays done.'
       : 'No move to take back yet.';
 
-async function newGame(difficulty: Difficulty, opening: Opening): Promise<LocalSession> {
-  const mode = MODES.find((m) => m.id === 'fullBody');
-  const pool = mode ? poolFor(mode.packs) : undefined;
-  return Promise.resolve(
-    LocalSession.createGame(
-      {
-        difficulty,
-        ...(pool ? { pool } : {}),
-        ...(opening === 'busy' ? { placed: [...BUSY_PLACED], written: [...BUSY_WRITTEN] } : {}),
-      },
-      {
-        storage: new MemoryStorage(),
-        saveId: 'oval-board',
-        rails: { dice: seededDice(dealNo()) },
-      },
-    ),
-  );
-}
-
 /* ---------------------------------------------- the panel's parts ---- */
 
-function Clay({
+export function Clay({
   children,
   onPress,
   kind,
@@ -246,25 +220,41 @@ const cost = (o: BoardOffer): string | number => o.cost ?? (FREE.has(o.action) ?
 
 /* ----------------------------------------------------- the game ---- */
 
-export function BoardPlay(): ReactElement {
-  const [difficulty, setDifficulty] = useState<Difficulty>('normal');
-  const [opening, setOpening] = useState<Opening>('new');
-  const [started, setStarted] = useState(false);
-  const [menu, setMenu] = useState(false);
-  const [cardsOwnScreen, setCardsOwnScreen] = useState(false);
-  const [view, setView] = useState<SessionView | null>(null);
+export function OvalPlay({
+  session,
+  onMenu,
+  onGameEnd,
+  onUpright = null,
+  cardsOwnScreen = false,
+}: {
+  session: PlaySessionLike;
+  onMenu: () => void;
+  /** Once, when the game is over and its last turn has been seen. */
+  onGameEnd: (view: ViewState) => void;
+  /** What an upright phone may do besides being turned: the play screen as it was. */
+  onUpright?: (() => void) | null;
+  /** New cards on a screen of their own, and not beside the board. */
+  cardsOwnScreen?: boolean;
+}): ReactElement {
+  const [view, setView] = useState<SessionView>(() => session.getView());
   const [focus, setFocus] = useState<Focus>({ kind: 'none' });
   const [note, setNote] = useState<string | null>(null);
   const [beat, setBeat] = useState<{ list: readonly BurstFrame[]; i: number } | null>(null);
   const [story, setStory] = useState<readonly StoryLine[]>([]);
   const [size, setSize] = useState({ w: window.innerWidth, h: window.innerHeight });
   /** The turn's new cards, until the player does anything at all. */
-  const [unread, setUnread] = useState(true);
-  const [known, setKnown] = useState<ReadonlySet<string>>(new Set());
-  const session = useRef<LocalSession | null>(null);
-  /** What was done, for a report of this very game (UAT only, as this page is). */
-  const log = useRef(new ReportActionLog());
-  const [reporting, setReporting] = useState(false);
+  // A game opened again in the middle of a turn has nothing new to show.
+  const [unread, setUnread] = useState(() => session.getView().game['phase'] !== 'command');
+  const [known, setKnown] = useState<ReadonlySet<string>>(
+    () => new Set(germsOf(session.getView().game).map((iv) => iv.id)),
+  );
+  /** The full cards, and the messages: each a layer the back gesture and the one close put away. */
+  const [about, setAbout] = useState<PathogenCardSubject | null>(null);
+  const [aboutCell, setAboutCell] = useState<CellCardSubject | null>(null);
+  const [messages, setMessages] = useState(false);
+  useNavLayer('pathogen-card', about !== null, () => setAbout(null));
+  useNavLayer('cell-card', aboutCell !== null, () => setAboutCell(null));
+  useNavLayer('drawer', messages, () => setMessages(false));
   const before = useRef<ViewState | null>(null);
 
   useEffect(() => {
@@ -273,33 +263,20 @@ export function BoardPlay(): ReactElement {
     return () => window.removeEventListener('resize', on);
   }, []);
 
-  const start = useCallback((d: Difficulty, o: Opening): void => {
-    void newGame(d, o).then((s) => {
-      session.current?.dispose();
-      log.current.clear();
-      session.current = log.current.attach(s);
-      setBeat(null);
-      setStory([]);
-      setNote(null);
-      setFocus({ kind: 'none' });
-      s.subscribe((ev) => {
+  useEffect(
+    () =>
+      session.subscribe((ev) => {
         if (ev.kind === 'view') setView(ev.view);
         if (ev.kind === 'burst') {
           const was = before.current ?? {};
-          const play = beatsToPlay(was, ev.frames);
-          setStory(spreadStory(was, ev.frames));
+          const frames = ev.frames as readonly BurstFrame[];
+          const play = beatsToPlay(was, frames);
+          setStory(spreadStory(was, frames));
           if (play.length > 0) setBeat({ list: play, i: 0 });
         }
-      });
-      setView(s.getView());
-      setKnown(new Set(germsOf(s.getView().game).map((iv) => iv.id)));
-      setUnread(true);
-      void s.sendAction({ action: 'draw' });
-    });
-  }, []);
-  useEffect(() => {
-    start(difficulty, opening);
-  }, [difficulty, opening, start]);
+      }),
+    [session],
+  );
 
   // THE SPREAD, a beat at a time at the ruled pace; a tap skips ahead.
   useEffect(() => {
@@ -313,17 +290,16 @@ export function BoardPlay(): ReactElement {
     return () => clearTimeout(id);
   }, [beat]);
 
-  const g: ViewState = beat?.list[beat.i]?.view ?? view?.game ?? {};
-  const phase = String(view?.game['phase'] ?? '');
-  const over =
-    view !== null && beat === null && (Boolean(view.game['won']) || Boolean(view.game['lost']));
-  const drawn = view?.game['drawn'] ?? null;
+  const g: ViewState = beat?.list[beat.i]?.view ?? view.game;
+  const phase = String(view.game['phase'] ?? '');
+  const over = beat === null && (Boolean(view.game['won']) || Boolean(view.game['lost']));
+  const drawn = view.game['drawn'] ?? null;
   // The view carries no list of what a turn drew, so it is what was not in the body before the draw.
   const arrivals = useMemo(
-    () => germsOf(view?.game ?? {}).filter((iv) => !known.has(iv.id)),
+    () => germsOf(view.game).filter((iv) => !known.has(iv.id)),
     [view, known],
   );
-  const crisis = view ? revealCrisis(view.game, effectChips(view)) : null;
+  const crisis = revealCrisis(view.game, effectChips(view));
   // THE CELLS ARE THE PLAYER'S AS SOON AS THE CARDS ARE DEALT. The cards stand beside the board until the
   // first thing done, and nothing waits for them to be put away: a stage where a cell or an antibody
   // could not be pressed, and said nothing, is what he met on 26 December.
@@ -334,24 +310,34 @@ export function BoardPlay(): ReactElement {
     !over &&
     (arrivals.length > 0 || crisis !== null || story.length > 0);
 
-  // The next turn's cards are dealt when the spread has been seen, as in the game itself.
+  // THE GAME'S LAST SOUND, and the shell's turn, once the last spread has been seen.
+  const ended = useRef(false);
   useEffect(() => {
-    const s = session.current;
-    if (!s || !view || beat || over) return;
-    if (phase === 'infection' && drawn === null) {
+    if (!over || ended.current) return;
+    ended.current = true;
+    kitAudio.answer(view.game['won'] ? 'win' : 'loss');
+    onGameEnd(view.game);
+  }, [over, view, onGameEnd]);
+
+  // The next turn's cards are dealt when the spread has been seen, as in the game itself. Each step once.
+  const dealt = useRef('');
+  useEffect(() => {
+    if (beat || over || phase !== 'infection') return;
+    const step = `${String(view.game['turn'])}:${drawn === null ? 'draw' : 'begin'}`;
+    if (dealt.current === step) return;
+    dealt.current = step;
+    if (drawn === null) {
       setKnown(new Set(germsOf(view.game).map((iv) => iv.id)));
       setUnread(true);
-      void s.sendAction({ action: 'draw' });
-    } else if (phase === 'infection') void s.sendAction({ action: 'beginCommand' });
-  }, [view, beat, over, phase, drawn]);
+      void session.sendAction({ action: 'draw' });
+    } else void session.sendAction({ action: 'beginCommand' });
+  }, [session, view, beat, over, phase, drawn]);
 
   const send = useCallback(
     async (action: Record<string, unknown>, sound: KitSound): Promise<void> => {
-      const s = session.current;
-      if (!s) return;
-      before.current = s.getView().game;
+      before.current = session.getView().game;
       setUnread(false);
-      const out = await s.sendAction(action);
+      const out = await session.sendAction(action);
       if (out.ok) {
         setNote(null);
         kitAudio.answer(sound);
@@ -360,26 +346,27 @@ export function BoardPlay(): ReactElement {
         setNote(engineText(out.error ?? ''));
       }
     },
-    [],
+    [session],
   );
 
-  const hold = useCallback((f: Focus): void => {
-    setFocus(f);
-    setNote(null);
-    setUnread(false);
-    const s = session.current;
-    if (!s) return;
-    const cell = f.kind === 'cell' ? f.cell : null;
-    const resident = f.kind === 'organ' ? f.organ : null;
-    s.setSelection({ cell, family: null, resident });
-  }, []);
+  const hold = useCallback(
+    (f: Focus): void => {
+      setFocus(f);
+      setNote(null);
+      setUnread(false);
+      const cell = f.kind === 'cell' ? f.cell : null;
+      const resident = f.kind === 'organ' ? f.organ : null;
+      session.setSelection({ cell, family: null, resident });
+    },
+    [session],
+  );
 
-  const command = view !== null && phase === 'command' && beat === null && !over;
-  const offered = useMemo(() => (view && command ? offeredActions(view) : null), [view, command]);
-  const attacks = useMemo(() => (view && command ? attacksNow(view) : null), [view, command]);
+  const command = phase === 'command' && beat === null && !over;
+  const offered = useMemo(() => (command ? offeredActions(view) : null), [view, command]);
+  const attacks = useMemo(() => (command ? attacksNow(view) : null), [view, command]);
   const groups = useMemo(() => groupsOf(germsOf(g)), [g]);
   const reached = useMemo(
-    () => (view && command ? reachedNext(view) : new Map<string, number>()),
+    () => (command ? reachedNext(view) : new Map<string, number>()),
     [view, command],
   );
   const inHand = focus.kind === 'cell' || focus.kind === 'organ';
@@ -429,7 +416,11 @@ export function BoardPlay(): ReactElement {
   const boardW = size.w - panelW - 8;
   // The S25's browser with its bars showing has 274 px: what the panel can do without there goes.
   const short = size.h < 310;
-  const layout = useMemo(() => oval(boardW, size.h), [boardW, size.h]);
+  const organNames = Object.keys(organsOf(view.game)).join(' ');
+  const layout = useMemo(
+    () => oval(boardW, size.h, organNames.split(' ')),
+    [boardW, size.h, organNames],
+  );
 
   const moveTo = (place: { zone?: unknown }): void => {
     const o = offered?.board.find(
@@ -501,7 +492,7 @@ export function BoardPlay(): ReactElement {
 
   const germCard = (key: string): ReactElement | null => {
     const grp = groups.find((q) => q.key === key) ?? groups.find((q) => q.ids.includes(key));
-    if (!grp || !view) return null;
+    if (!grp) return null;
     const iv = grp.first;
     const offers = grp.ids.flatMap((id) => attacks?.byGerm.get(id) ?? []);
     const rows = [
@@ -568,11 +559,34 @@ export function BoardPlay(): ReactElement {
             onPress={() => void (make.offer && send(make.offer.params, 'coat'))}
           >
             <span>
-              Make {make.family} antibody<Small>then coat or neutralise it</Small>
+              Make {make.family}
+              <Small>to use on it</Small>
             </span>
             <Ap n={1} />
           </Clay>
         ) : null}
+        {iv.unseen || iv.novel ? null : (
+          <Clay
+            kind="rest"
+            hook="about"
+            onPress={() =>
+              setAbout({
+                disease: iv.disease,
+                type: iv.type,
+                remembered:
+                  ((g['memory'] as Record<string, unknown> | undefined) ?? {})[iv.disease] === true,
+                now: invaderNowLine({
+                  ...iv,
+                  hiddenIn: iv.inMac ? 'macrophage' : null,
+                  organ: iv.organ ?? null,
+                  stage: iv.stage ?? null,
+                }),
+              })
+            }
+          >
+            <span>About it</span>
+          </Clay>
+        )}
         {command && rows.length === 0 && !make?.offer && !net ? (
           <Soft>{iv.unseen ? 'Send a cell next to it to see what it is.' : beatText(iv.type)}</Soft>
         ) : null}
@@ -581,7 +595,6 @@ export function BoardPlay(): ReactElement {
   };
 
   const organCard = (o: string): ReactElement | null => {
-    if (!view) return null;
     const now = organsOf(g)[o];
     const res = residentsOf(g)[o];
     if (!now) return null;
@@ -623,7 +636,7 @@ export function BoardPlay(): ReactElement {
    * light up, to be tapped; with none it stands flat, with the reason under it.
    */
   const actions = (): ReactElement[] => {
-    if (!view || !offered) return [];
+    if (!offered) return [];
     const all: readonly (BoardOffer | ButtonOffer)[] = [...offered.board, ...offered.buttons];
     return dockRows(view).map((row) => {
       const one = row.offerId === null ? undefined : all.find((o) => o.id === row.offerId);
@@ -721,7 +734,7 @@ export function BoardPlay(): ReactElement {
   };
 
   const cellCard = (k: string): ReactElement | null => {
-    if (!view || !offered) return null;
+    if (!offered) return null;
     if (aim !== null && inReach.size > 0) return aimCard(aim);
     if (k === 'bcell') return antibodyCard();
     const c = cellsOf(view.game)[k];
@@ -751,6 +764,9 @@ export function BoardPlay(): ReactElement {
               <Ap n={1} />
             </Clay>
           ))}
+        <Clay kind="rest" hook="about" onPress={() => setAboutCell({ cell: k, now: null })}>
+          <span>About it</span>
+        </Clay>
         {dockRows(view).length === 0 ? <Soft>{offered.reason ?? cellRoleText(k)}</Soft> : null}
       </Card>
     );
@@ -758,7 +774,7 @@ export function BoardPlay(): ReactElement {
 
   /** THE B-CELL'S CARD: every class made from here, and every antibody in store used from here. */
   const antibodyCard = (): ReactElement | null => {
-    if (!view || !offered) return null;
+    if (!offered) return null;
     const caps = view.queries.perFamily['capFam'] as Record<string, unknown> | undefined;
     return (
       <Card title="Make antibodies" sub={short ? undefined : '1 AP each. Green fits a germ here.'}>
@@ -867,7 +883,6 @@ export function BoardPlay(): ReactElement {
   };
 
   const medicineCard = (): ReactElement | null => {
-    if (!view) return null;
     const all = bodyOffers(view).buttons;
     return (
       <Card title="Medicines" sub={`Antivenom doses: ${String(view.game['antivenom'] ?? 0)}`}>
@@ -915,6 +930,7 @@ export function BoardPlay(): ReactElement {
     );
   };
 
+  /** What the panel says with nothing in hand: the danger, what is in force, and the two ways on. */
   const restCard = (): ReactElement => {
     const danger = groups.filter(
       (q) =>
@@ -923,8 +939,18 @@ export function BoardPlay(): ReactElement {
         reached.has(q.first.organ) &&
         stepsLeft(q.first).n > 0,
     );
-    return danger.length > 0 ? (
-      <Card title="If you end the turn now" sub="These reach an organ and damage it:">
+    const inForce = effectChips(view);
+    return (
+      <Card
+        title={danger.length > 0 ? 'If you end the turn now' : 'Your turn'}
+        sub={
+          danger.length > 0
+            ? 'These reach an organ and damage it:'
+            : Number(g['turn'] ?? 1) > 1
+              ? 'No organ is about to be hurt.'
+              : 'Tap a cell to move it, the B-Cell to make antibodies, or a germ to see what can stop it. No organ is about to be hurt.'
+        }
+      >
         {danger.slice(0, 4).map((q) => (
           <Clay
             key={q.key}
@@ -939,12 +965,28 @@ export function BoardPlay(): ReactElement {
             <span style={{ color: '#9E3A22', fontSize: 13 }}>−1</span>
           </Clay>
         ))}
+        {inForce.map((c) => (
+          <div
+            key={c.id}
+            data-in-force={c.id}
+            style={{
+              font: '700 13px/1.25 Nunito, sans-serif',
+              color: c.kind === 'bad' ? '#8E3520' : c.kind === 'good' ? '#1C6B58' : '#4A3E50',
+            }}
+          >
+            {c.text}
+            {c.duration ? ` · ${c.duration}` : ''}
+          </div>
+        ))}
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6 }}>
+          <Clay kind="rest" hook="medicine" onPress={() => hold({ kind: 'medicine' })}>
+            <span style={{ fontSize: 13 }}>Medicines</span>
+          </Clay>
+          <Clay kind="rest" hook="messages" onPress={() => setMessages(true)}>
+            <span style={{ fontSize: 13 }}>Messages</span>
+          </Clay>
+        </div>
       </Card>
-    ) : (
-      <Card
-        title="Your turn"
-        sub="Tap a cell to move it, the B-Cell to make antibodies, or a germ to see what can stop it. No organ is about to be hurt."
-      />
     );
   };
 
@@ -991,55 +1033,55 @@ export function BoardPlay(): ReactElement {
 
   /* ------------------------------------------------------- the screen ---- */
 
+  // SIDEWAYS, IN THE WHOLE SCREEN. A browser turns a page by itself only from full screen, and only when
+  // a finger asks. What this screen turned, it turns back when it is left.
+  const turned = useRef(false);
+  useEffect(
+    () => () => {
+      if (!turned.current || !document.fullscreenElement) return;
+      void document.exitFullscreen().catch(() => undefined);
+    },
+    [],
+  );
   const goFull = (): void => {
-    setStarted(true);
     kitAudio.answer('tap');
-    const el = document.documentElement;
-    void el
+    void document.documentElement
       .requestFullscreen?.()
-      .then(() =>
-        (screen.orientation as unknown as { lock?: (o: string) => Promise<void> }).lock?.(
+      .then(() => {
+        turned.current = true;
+        return (screen.orientation as unknown as { lock?: (o: string) => Promise<void> }).lock?.(
           'landscape',
-        ),
-      )
+        );
+      })
       .catch(() => undefined);
   };
 
-  if (!started)
-    return (
-      <Middle>
-        <div style={{ font: '900 26px/1.15 Nunito, sans-serif' }}>The oval board</div>
-        <div
-          style={{
-            font: '600 15px/1.35 Nunito, sans-serif',
-            maxWidth: 440,
-            color: '#C9DCDD',
-          }}
-        >
-          A whole game on it, with the whole body. The menu has the difficulty, and a busy body to
-          start from.
-        </div>
-        <div style={{ width: 180 }}>
-          <Clay kind="main" big hook="start" onPress={goFull}>
-            <Centre>Play</Centre>
-          </Clay>
-        </div>
-        <a href="/" style={{ color: '#9FC0C2', font: '700 14px Nunito, sans-serif', padding: 12 }}>
-          Back to the game
-        </a>
-      </Middle>
-    );
   if (portrait)
     return (
       <Middle>
-        <div style={{ font: '900 22px/1.2 Nunito, sans-serif' }}>Turn your phone sideways</div>
+        <div style={{ font: '900 24px/1.2 Nunito, sans-serif' }}>Turn your phone sideways</div>
+        <div style={{ font: '600 15px/1.35 Nunito, sans-serif', maxWidth: 320, color: '#C9DCDD' }}>
+          The new board is played sideways.
+        </div>
+        <div style={{ width: 250 }}>
+          <Clay kind="main" big hook="turn" onPress={goFull}>
+            <Centre>Turn it for me</Centre>
+          </Clay>
+        </div>
+        {onUpright ? (
+          <div style={{ width: 250 }}>
+            <Clay kind="rest" hook="upright" onPress={onUpright}>
+              <Centre>Play on the old board</Centre>
+            </Clay>
+          </div>
+        ) : null}
       </Middle>
     );
 
   const f = beat?.list[beat.i];
   const dice = Array.isArray(f?.dice) ? (f.dice as unknown[]).length : 0;
   const ap = Number(g['ap'] ?? 0);
-  const apMax = Math.max(ap, Number(view?.game['apMax'] ?? 0));
+  const apMax = Math.max(ap, Number(view.game['apMax'] ?? 0));
   const panel = beat ? (
     <Card title={engineText(f?.label ?? '')} sub={dice > 0 ? 'Rolling dice' : undefined} />
   ) : reading ? (
@@ -1061,13 +1103,16 @@ export function BoardPlay(): ReactElement {
 
   return (
     <div
+      data-oval=""
       style={{
         position: 'fixed',
         inset: 0,
         overflow: 'hidden',
+        color: '#F4E8D2',
         background: 'radial-gradient(ellipse at 40% 30%, #143B41, #0A2127)',
       }}
     >
+      <style>{OVAL_CSS}</style>
       <div
         style={{
           position: 'absolute',
@@ -1124,7 +1169,7 @@ export function BoardPlay(): ReactElement {
             className="iw-press"
             onClick={() => {
               kitAudio.answer('tap');
-              setMenu(true);
+              onMenu();
             }}
             style={{
               width: 44,
@@ -1198,7 +1243,8 @@ export function BoardPlay(): ReactElement {
             {note}
           </div>
         ) : null}
-        {(command && focus.kind === 'cell') || (short && reading) ? null : (
+        {(command && focus.kind === 'cell') ||
+        (short && (reading || focus.kind === 'germ')) ? null : (
           <button
             type="button"
             className="iw-press"
@@ -1249,7 +1295,7 @@ export function BoardPlay(): ReactElement {
               data-press="undo"
               aria-disabled={!undo}
               onClick={() =>
-                undo ? void send({ action: 'undo' }, 'tap') : setNote(whyNoUndo(view?.undo))
+                undo ? void send({ action: 'undo' }, 'tap') : setNote(whyNoUndo(view.undo))
               }
               style={{
                 width: 50,
@@ -1301,135 +1347,13 @@ export function BoardPlay(): ReactElement {
           </div>
         </Over>
       ) : null}
-      {over ? (
-        <Over>
-          <div
-            data-over={view.game['won'] ? 'won' : 'lost'}
-            style={{
-              font: '900 34px/1.1 Nunito, sans-serif',
-              color: view.game['won'] ? '#6FE9CB' : '#F58A6E',
-            }}
-          >
-            {view.game['won'] ? 'The body is safe' : 'The body is lost'}
-          </div>
-          <div style={{ font: '700 16px Nunito, sans-serif' }}>
-            {view.game['won']
-              ? `Cleared on turn ${String(view.game['turn'])}`
-              : `${organDisplayName(String((view.game['lost'] as { organ?: string } | null)?.organ ?? 'brain'))} failed on turn ${String(view.game['turn'])}`}
-          </div>
-          <div style={{ width: 220 }}>
-            <Clay kind="main" big hook="again" onPress={() => start(difficulty, opening)}>
-              <Centre>Play it again</Centre>
-            </Clay>
-          </div>
-        </Over>
+      {messages ? (
+        <Drawer kind="log" onClose={() => setMessages(false)}>
+          <LogPanel lines={logLinesOf(g)} titled={false} />
+        </Drawer>
       ) : null}
-      {menu ? (
-        <Over>
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: '1fr 1fr',
-              gap: '6px 12px',
-              width: Math.min(440, size.w - 40),
-            }}
-          >
-            <Pick
-              title="Game"
-              now={opening}
-              all={{ new: 'From turn 1', busy: 'A busy body' }}
-              set={setOpening}
-            />
-            <Pick
-              title="Difficulty"
-              now={difficulty}
-              all={{ training: 'Easy', normal: 'Normal', hard: 'Hard' }}
-              set={setDifficulty}
-            />
-          </div>
-          <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', justifyContent: 'center' }}>
-            <div style={{ width: 190 }}>
-              <Clay kind="rest" hook="cards" onPress={() => setCardsOwnScreen(!cardsOwnScreen)}>
-                <span style={{ fontSize: 13.5 }}>
-                  New cards: {cardsOwnScreen ? 'own screen' : 'beside the board'}
-                </span>
-              </Clay>
-            </div>
-            <div style={{ width: 130 }}>
-              <Clay
-                kind="rest"
-                hook="medicine"
-                onPress={() => {
-                  setMenu(false);
-                  hold({ kind: 'medicine' });
-                }}
-              >
-                <Centre>Medicines</Centre>
-              </Clay>
-            </div>
-            <div style={{ width: 140 }}>
-              <Clay
-                kind="rest"
-                hook="report"
-                onPress={() => {
-                  setMenu(false);
-                  setReporting(true);
-                }}
-              >
-                <Centre>Report issue</Centre>
-              </Clay>
-            </div>
-            <div style={{ width: 130 }}>
-              <Clay
-                kind="rest"
-                hook="restart"
-                onPress={() => {
-                  setMenu(false);
-                  start(difficulty, opening);
-                }}
-              >
-                <Centre>Start again</Centre>
-              </Clay>
-            </div>
-            <div style={{ width: 130 }}>
-              <Clay
-                kind="main"
-                hook="close"
-                onPress={() => {
-                  kitAudio.answer('tap');
-                  setMenu(false);
-                }}
-              >
-                <Centre>Play</Centre>
-              </Clay>
-            </div>
-          </div>
-        </Over>
-      ) : null}
-      {reporting ? (
-        <UatReportModal
-          build={UAT_BUILD}
-          screen="oval"
-          turn={Number(view?.game['turn'] ?? 0)}
-          phase={phase}
-          actionCount={log.current.list().length}
-          onCancel={() => setReporting(false)}
-          onDownload={(text) => {
-            downloadUatReport(
-              buildUatReport({
-                session: session.current,
-                view: view?.game ?? null,
-                build: UAT_BUILD,
-                screen: 'oval',
-                note: text,
-                actions: log.current.list(),
-                viewport: `${String(size.w)}x${String(size.h)}`,
-              }),
-            );
-            setReporting(false);
-          }}
-        />
-      ) : null}
+      {about ? <PathogenCard subject={about} /> : null}
+      {aboutCell ? <CellCard subject={aboutCell} /> : null}
     </div>
   );
 }
@@ -1442,7 +1366,7 @@ const Small = ({ children }: { children: ReactNode }): ReactElement => (
 const Soft = ({ children }: { children: ReactNode }): ReactElement => (
   <div style={{ font: '600 13px/1.3 Nunito, sans-serif', color: '#4A3E50' }}>{children}</div>
 );
-const Centre = ({ children }: { children: ReactNode }): ReactElement => (
+export const Centre = ({ children }: { children: ReactNode }): ReactElement => (
   <span style={{ width: '100%', textAlign: 'center' }}>{children}</span>
 );
 const cover: CSSProperties = {
@@ -1456,51 +1380,11 @@ const cover: CSSProperties = {
   textAlign: 'center',
   color: '#FFF1D8',
 };
-const Middle = ({ children }: { children: ReactNode }): ReactElement => (
+export const Middle = ({ children }: { children: ReactNode }): ReactElement => (
   <div style={{ ...cover, background: '#0E2A30', padding: 16 }}>{children}</div>
 );
-const Over = ({ children }: { children: ReactNode }): ReactElement => (
+export const Over = ({ children }: { children: ReactNode }): ReactElement => (
   <div data-over-screen="" style={{ ...cover, background: '#0A1F24E8', zIndex: 40 }}>
     {children}
   </div>
 );
-
-function Pick<T extends string>({
-  title,
-  now,
-  all,
-  set,
-}: {
-  title: string;
-  now: T;
-  all: Readonly<Record<T, string>>;
-  set: (v: T) => void;
-}): ReactElement {
-  return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-      <div style={{ font: '800 13px Nunito, sans-serif', color: '#9FC0C2' }}>{title}</div>
-      {(Object.keys(all) as T[]).map((k) => (
-        <button
-          key={k}
-          type="button"
-          data-pick={k}
-          aria-pressed={now === k}
-          onClick={() => {
-            kitAudio.answer('tap');
-            set(k);
-          }}
-          style={{
-            minHeight: 44,
-            border: 0,
-            borderRadius: 13,
-            background: now === k ? 'linear-gradient(#7BECD1, #5ADFC0)' : '#F4E3C3',
-            color: INK,
-            font: '900 15px Nunito, sans-serif',
-          }}
-        >
-          {all[k]}
-        </button>
-      ))}
-    </div>
-  );
-}

@@ -1,6 +1,6 @@
 import { createRoot } from 'react-dom/client';
 
-import { BoardPlay } from './prototypes/boards/BoardPlay';
+import { OvalLab } from './oval/Lab';
 
 const root = document.getElementById('app');
-if (root) createRoot(root).render(<BoardPlay />);
+if (root) createRoot(root).render(<OvalLab />);
