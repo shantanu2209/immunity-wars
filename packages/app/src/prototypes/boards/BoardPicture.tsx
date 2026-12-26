@@ -8,10 +8,10 @@
  * with a cell in hand is reaching for.
  */
 import type { CSSProperties, PointerEvent, ReactElement } from 'react';
-import { memo } from 'react';
+import { memo, useEffect, useRef, useState } from 'react';
 
 import { CellGlyph, ResidentCellGlyph } from '../cellArt';
-import { CELL_SPECS, RESIDENTS } from '../cellMetrics';
+import { CELL_SPECS, RESIDENTS, colorsFor } from '../cellMetrics';
 import { CELLS, whereIs, laneOf, type Layout, type Placed, type Pt } from './layouts';
 import type { GermGroup, OrganNow, ResidentNow, Unit } from './model';
 import { SHARE } from './share';
@@ -38,12 +38,21 @@ export interface PictureProps {
   /** Organs something will reach when the turn ends. */
   readonly reached: ReadonlyMap<string, number>;
   readonly isNew: ReadonlySet<string>;
+  /** Whether a cell can be taken in hand now. */
+  readonly canHold: boolean;
   readonly onTap: (t: Tap) => void;
 }
 
 const art = (piece: string): string => `/art/clay/board/${piece}@3x.webp`;
-const WAY = ['#93B7EA', '#4D6D9C'] as const;
-const ARM = ['#DDAE55', '#87662A'] as const;
+const WAY = ['#8FB6EE', '#3F5F92', '#DCEBFF'] as const;
+const ARM = ['#E0AD4E', '#80591E', '#FFEBBE'] as const;
+/** Red blood cells in the bloodstream: where, across and down, and how large. For the look alone. */
+const RED_CELLS: readonly (readonly [number, number, number])[] = Array.from(
+  { length: 34 },
+  (_, i) => [(i * 0.618034 + 0.03) % 1, (i * 0.754878 + 0.11) % 1, 0.13 + 0.05 * ((i * 7) % 3)],
+);
+/** A dark edge round a germ, so that it reads on a lit lane, a quiet one and the board alike. */
+const OUTLINE = 'drop-shadow(0 0 1.3px #06181B)';
 const glide = 'transform 420ms cubic-bezier(.3,1.25,.5,1), opacity 220ms';
 
 /** A picture placed so that what can be SEEN of it is `d` across: the renders have air round them. */
@@ -93,7 +102,8 @@ export const CellPiece = memo(function CellPiece({
   if (!spec) return null;
   // The sketch's own sizes run from 63 to 100%; on a base they are drawn closer, so that the small
   // ones stay readable at this size and are still the small ones.
-  const g = d * (0.62 + 0.3 * spec.relativeScale);
+  const g = d * (0.7 + 0.32 * spec.relativeScale);
+  const tint = colorsFor(spec, 'proposed').fill;
   return (
     <div
       style={{
@@ -105,14 +115,31 @@ export const CellPiece = memo(function CellPiece({
         borderRadius: '50%',
         display: 'grid',
         placeItems: 'center',
-        background: 'radial-gradient(circle at 50% 30%, #21464B, #10272B 75%)',
+        // The base: a cream rim with the light on its upper edge, round a well in the cell's own colour.
+        background: 'linear-gradient(160deg, #FFFBF0 8%, #F1DDB8 48%, #B7965F 96%)',
         boxShadow: picked
-          ? 'inset 0 2px 4px #000A, 0 0 0 3px #FFE08A, 0 0 14px 3px #FFE08ACC'
-          : 'inset 0 2px 4px #000A, 0 0 0 2.5px #F4E3C3, 0 3px 5px #0009',
+          ? '0 0 0 3px #FFE08A, 0 0 16px 5px #FFE08ACC, 0 4px 6px #000A'
+          : '0 0 0 1px #4B3A22AA, 0 4px 6px #000A',
         filter: spent ? 'grayscale(1) brightness(.6)' : undefined,
       }}
     >
-      <div style={{ filter: 'url(#clay) drop-shadow(0 2px 2px #0009)', display: 'grid' }}>
+      <div
+        style={{
+          position: 'absolute',
+          inset: d * 0.075,
+          borderRadius: '50%',
+          background: `radial-gradient(circle at 50% 120%, ${tint}88, #14343A 62%, #0A2024)`,
+          boxShadow: 'inset 0 3px 5px #000C, inset 0 -1px 1px #FFFFFF33',
+        }}
+      />
+      <div
+        style={{
+          position: 'relative',
+          filter: 'url(#clay) drop-shadow(0 2px 1.5px #000B)',
+          display: 'grid',
+          margin: -d,
+        }}
+      >
         <CellGlyph spec={spec} size={g} />
       </div>
     </div>
@@ -220,36 +247,120 @@ export function BoardPicture(p: PictureProps): ReactElement {
       ];
     }),
   ];
-  const tap = (e: PointerEvent<HTMLDivElement>): void => {
-    const box = e.currentTarget.getBoundingClientRect();
-    const x = e.clientX - box.left;
-    const y = e.clientY - box.top;
+  const nearest = (x: number, y: number, only?: Tap['kind']): Tap => {
     let best: Tap = { kind: 'nothing' };
-    let least = 30;
+    let least = only ? 36 : 30;
     for (const [q, t, bonus] of targets) {
+      if (only && t.kind !== only) continue;
       const d = Math.hypot(q[0] - x, q[1] - y) + bonus;
       if (d < least) {
         least = d;
         best = t;
       }
     }
-    p.onTap(best);
+    return best;
   };
+  // A PRESS TAKES A CELL IN HAND AT ONCE, so that it can be dragged to a step in one motion or let go
+  // and its step tapped. A finger that slides a little is still a tap on what it went down on.
+  const press = useRef<{ x: number; y: number; on: Tap; took: boolean } | null>(null);
+  const [drag, setDrag] = useState<{ cell: string; to: Pt } | null>(null);
+  const spotOf = (e: PointerEvent<HTMLDivElement>): Pt => {
+    const box = e.currentTarget.getBoundingClientRect();
+    return [e.clientX - box.left, e.clientY - box.top];
+  };
+  const down = (e: PointerEvent<HTMLDivElement>): void => {
+    const [x, y] = spotOf(e);
+    const on = nearest(x, y);
+    const took = on.kind === 'cell' && p.selected !== on.cell && p.canHold;
+    press.current = { x, y, on, took };
+    e.currentTarget.setPointerCapture(e.pointerId);
+    if (took) p.onTap(on);
+  };
+  const move = (e: PointerEvent<HTMLDivElement>): void => {
+    const was = press.current;
+    if (!was || was.on.kind !== 'cell' || !p.canHold) return;
+    const [x, y] = spotOf(e);
+    if (drag !== null || Math.hypot(x - was.x, y - was.y) > 24)
+      setDrag({ cell: was.on.cell, to: [x, y] });
+  };
+  const up = (e: PointerEvent<HTMLDivElement>): void => {
+    const was = press.current;
+    press.current = null;
+    setDrag(null);
+    if (!was) return;
+    if (drag !== null) {
+      const [x, y] = spotOf(e);
+      const to = nearest(x, y, 'step');
+      if (to.kind === 'step') p.onTap(to);
+      return;
+    }
+    if (!was.took) p.onTap(was.on);
+  };
+
+  // WHAT JUST LEFT, AND WHAT JUST GOT HURT, kept for a moment so that they are seen to.
+  const before = useRef<{ groups: Map<string, [GermGroup, Pt]>; hp: Record<string, number> }>({
+    groups: new Map(),
+    hp: {},
+  });
+  const [gone, setGone] = useState<readonly { k: string; g: GermGroup; q: Pt }[]>([]);
+  const [hurt, setHurt] = useState<ReadonlyMap<string, number>>(new Map());
+  const shown = groupAt.map(([g, q]) => `${g.key}@${q.map(Math.round).join()}`).join('|');
+  const health = Object.entries(p.organs)
+    .map(([o, v]) => `${o}${String(v.hp)}`)
+    .join();
+  useEffect(() => {
+    const now = new Map(groupAt.map(([g, q]): [string, [GermGroup, Pt]] => [g.key, [g, q]]));
+    const ids = new Set(p.groups.flatMap((g) => g.ids));
+    const left = [...before.current.groups.values()].filter(
+      ([g]) => !g.ids.some((i) => ids.has(i)),
+    );
+    const hit = new Map<string, number>();
+    for (const [o, v] of Object.entries(p.organs)) {
+      const was = before.current.hp[o];
+      if (was !== undefined && v.hp < was) hit.set(o, was - v.hp);
+    }
+    before.current = {
+      groups: now,
+      hp: Object.fromEntries(Object.entries(p.organs).map(([o, v]) => [o, v.hp])),
+    };
+    if (left.length === 0 && hit.size === 0) return;
+    setGone(left.map(([g, q]) => ({ k: g.key, g, q })));
+    setHurt(hit);
+    const id = setTimeout(() => {
+      setGone([]);
+      setHurt(new Map());
+    }, 750);
+    return () => clearTimeout(id);
+    // `shown` and `health` say, in a word each, everything this reads.
+  }, [shown, health]);
 
   const order = Object.values(L.lanes)
     .filter((l) => l.id.startsWith('route:') || p.organs[l.id.slice(6)] !== undefined)
     .sort((a, b) => Number(busy.has(a.id)) - Number(busy.has(b.id)));
   const { dish, size } = L;
+  const rim = (o: number): { x: number; y: number; width: number; height: number; rx: number } => ({
+    x: dish.x - o,
+    y: dish.y - o,
+    width: dish.w + 2 * o,
+    height: dish.h + 2 * o,
+    rx: dish.h / 2 + o,
+  });
 
   return (
     <div
-      onPointerUp={tap}
+      onPointerDown={down}
+      onPointerMove={move}
+      onPointerUp={up}
+      onPointerCancel={() => {
+        press.current = null;
+        setDrag(null);
+      }}
       data-board="oval"
       style={{
         position: 'relative',
         width: L.w,
         height: L.h,
-        touchAction: 'manipulation',
+        touchAction: 'none',
         userSelect: 'none',
         cursor: 'pointer',
       }}
@@ -279,43 +390,89 @@ export function BoardPicture(p: PictureProps): ReactElement {
               k4={0}
             />
           </filter>
+          <radialGradient id="bead" cx="0.4" cy="0.3" r="0.8">
+            <stop offset="0" stopColor="#FFFDF6" />
+            <stop offset="1" stopColor="#E9D3A8" />
+          </radialGradient>
+          <linearGradient id="rimlight" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="#F0929F" />
+            <stop offset="0.45" stopColor="#CF5D72" />
+            <stop offset="1" stopColor="#A23F55" />
+          </linearGradient>
+          <radialGradient id="blood" cx="0.5" cy="0.35" r="0.8">
+            <stop offset="0" stopColor="#6B2333" />
+            <stop offset="1" stopColor="#3A111C" />
+          </radialGradient>
+          <clipPath id="indish">
+            <rect {...rim(-1)} />
+          </clipPath>
         </defs>
         {order.map((lane) => {
           const on = busy.has(lane.id);
-          const [col, edge] = lane.id.startsWith('route:') ? WAY : ARM;
+          const way = lane.id.startsWith('route:');
+          const [col, edge, light] = way ? WAY : ARM;
           const [a, b] = [lane.from, lane.coin];
-          const path = (dy: number): string => `M${a[0]} ${a[1] + dy}L${b[0]} ${b[1] + dy}`;
-          return (
+          const line = (dy: number, w: number, stroke: string, o = 1): ReactElement => (
+            <path
+              d={`M${a[0]} ${a[1] + dy}L${b[0]} ${b[1] + dy}`}
+              stroke={stroke}
+              strokeWidth={w}
+              opacity={o}
+            />
+          );
+          return on ? (
+            // Lit: a rounded tube standing on the board, with beads for its steps.
             <g key={lane.id} strokeLinecap="round">
-              <path d={path(1.5)} stroke="#0006" strokeWidth={on ? 13 : 7} />
-              <path d={path(0)} stroke={on ? edge : '#3B6B70'} strokeWidth={on ? 11 : 5} />
-              {on ? <path d={path(-1)} stroke={col} strokeWidth={7} /> : null}
+              {line(3.5, 13, '#04141799')}
+              {line(1, 12.5, edge)}
+              {line(0, 9.5, col)}
+              {line(-2.4, 2.6, light, 0.75)}
               {lane.steps.map((q, i) => (
-                <circle
-                  key={i}
-                  cx={q[0]}
-                  cy={q[1]}
-                  r={on ? 4.6 : 3}
-                  fill={on ? '#FFF1D8' : '#7DA3A4'}
-                />
+                <g key={i}>
+                  <circle cx={q[0]} cy={q[1] + 1.2} r={5.2} fill={edge} />
+                  <circle cx={q[0]} cy={q[1]} r={4.6} fill="url(#bead)" />
+                </g>
+              ))}
+            </g>
+          ) : (
+            // Quiet: a groove pressed into the board.
+            <g key={lane.id} strokeLinecap="round">
+              {line(1.2, 7.5, '#4C8285', 0.42)}
+              {line(0, 6.5, '#0E2C31')}
+              {line(0.9, 4, '#1B474C')}
+              {lane.steps.map((q, i) => (
+                <circle key={i} cx={q[0]} cy={q[1] + 0.4} r={2.7} fill="#6FA3A3" />
               ))}
             </g>
           );
         })}
+        <g>
+          <rect {...rim(7)} y={dish.y - 7 + 5} fill="#04141788" />
+          <rect {...rim(7)} fill="#7A2C3E" />
+          <rect {...rim(5.6)} fill="url(#rimlight)" />
+          <rect {...rim(0.5)} fill="#2A0D16" />
+          <rect {...rim(-1)} fill="url(#blood)" />
+          <g clipPath="url(#indish)">
+            {RED_CELLS.map(([x, y, c], i) => (
+              <g key={i} opacity={0.5}>
+                <circle
+                  cx={dish.x + x * dish.w}
+                  cy={dish.y + y * dish.h}
+                  r={c * size.cell}
+                  fill="#8E2F40"
+                />
+                <circle
+                  cx={dish.x + x * dish.w}
+                  cy={dish.y + y * dish.h}
+                  r={c * size.cell * 0.5}
+                  fill="#6A2231"
+                />
+              </g>
+            ))}
+          </g>
+          <rect {...rim(-1)} fill="none" stroke="#1A0A10" strokeOpacity={0.55} strokeWidth={5} />
+        </g>
       </svg>
-      <div
-        style={{
-          position: 'absolute',
-          left: dish.x,
-          top: dish.y,
-          width: dish.w,
-          height: dish.h,
-          borderRadius: Math.min(dish.w, dish.h) / 2,
-          background: 'linear-gradient(90deg, #10272B, #1A3A3F 50%, #10272B)',
-          boxShadow:
-            'inset 0 3px 8px #000B, 0 0 0 3.5px #C9566B, 0 0 0 5px #6D2B39, 0 6px 12px #0008',
-        }}
-      />
       {Object.values(L.lanes).map((lane) => {
         const [kind, key = ''] = lane.id.split(':');
         const on = busy.has(lane.id);
@@ -339,7 +496,14 @@ export function BoardPicture(p: PictureProps): ReactElement {
               filter: organ.hp <= 0 ? 'grayscale(1)' : undefined,
             })}
           >
-            <Picture piece={`organ-${key}`} d={d} />
+            <div className={hurt.has(key) ? 'iw-shake' : undefined}>
+              <Picture piece={`organ-${key}`} d={d} />
+            </div>
+            {hurt.has(key) ? (
+              <span className="iw-minus" aria-hidden="true">
+                −{hurt.get(key)}
+              </span>
+            ) : null}
             {on || warn ? <Health d={d} organ={organ} warn={warn} /> : null}
             {on && res && spec && res.step === 0 ? (
               <div
@@ -380,8 +544,8 @@ export function BoardPicture(p: PictureProps): ReactElement {
                 width: 2 * r,
                 height: 2 * r,
                 borderRadius: '50%',
-                background: c,
-                boxShadow: `0 0 0 2px #0D2226, 0 0 8px 3px ${c}99`,
+                background: `radial-gradient(circle at 40% 30%, #FFFBE8, ${c} 60%)`,
+                boxShadow: `0 0 0 2px #0B262BCC, 0 0 9px 3px ${c}AA`,
               }}
             />
           </div>
@@ -413,13 +577,23 @@ export function BoardPicture(p: PictureProps): ReactElement {
         const q = homeCells.includes(k) ? L.cells[k] : cellAt.find(([key]) => key === k)?.[1];
         if (!q) return null;
         return (
-          <div key={k} data-piece={k} style={at(q, p.selected === k ? 9 : 8)}>
-            <CellPiece
-              cell={k}
-              d={homeCells.includes(k) ? size.cell : size.out}
-              picked={p.selected === k}
-              spent={c.alive === false}
-            />
+          <div
+            key={k}
+            data-piece={k}
+            style={
+              drag?.cell === k
+                ? { ...at(drag.to, 12), transition: 'none' }
+                : at(q, p.selected === k ? 9 : 8)
+            }
+          >
+            <div key={q.map(Math.round).join()} className="iw-hop">
+              <CellPiece
+                cell={k}
+                d={homeCells.includes(k) ? size.cell : size.out}
+                picked={p.selected === k}
+                spent={c.alive === false}
+              />
+            </div>
           </div>
         );
       })}
@@ -459,7 +633,12 @@ export function BoardPicture(p: PictureProps): ReactElement {
         const picked = p.selected === g.key;
         const legal = p.glow.some((x) => placeKey(x.place) === placeKey(g.place));
         return (
-          <div key={g.key} data-germ={g.first.disease} style={at(q, 6)}>
+          <div
+            key={g.key}
+            data-germ={g.first.disease}
+            data-lit={reach ? '1' : undefined}
+            style={at(q, 6)}
+          >
             <div
               className={p.isNew.has(g.key) ? 'iw-new' : undefined}
               style={{
@@ -469,17 +648,19 @@ export function BoardPicture(p: PictureProps): ReactElement {
                 width: d * 1.12,
                 height: d * 1.12,
                 borderRadius: '50%',
-                background: 'radial-gradient(circle at 50% 30%, #1C3B40, #0D2226 80%)',
+                background: picked || reach || legal ? '#0B2226B0' : undefined,
                 boxShadow: picked
                   ? '0 0 0 3px #FFE08A, 0 0 12px #FFE08ACC'
                   : reach
                     ? '0 0 0 2.5px #6FE9CB, 0 0 10px #3FD6B4AA'
                     : legal
                       ? '0 0 0 2.5px #FFD35E, 0 0 9px #FFD35E99'
-                      : '0 0 0 1.5px #5F8F91, 0 2px 4px #0008',
+                      : undefined,
               }}
             />
-            <Picture piece={g.piece} d={long ? d * 1.42 : d} />
+            <div key={q.map(Math.round).join()} className="iw-hop">
+              <Picture piece={g.piece} d={long ? d * 1.6 : d * 1.16} style={{ filter: OUTLINE }} />
+            </div>
             {g.ids.length > 1 ? (
               <span
                 style={{
@@ -505,6 +686,14 @@ export function BoardPicture(p: PictureProps): ReactElement {
           </div>
         );
       })}
+      {gone.map(({ k, g, q }) => (
+        <div key={`gone${k}`} style={{ ...at(q, 7), transition: 'none', pointerEvents: 'none' }}>
+          <div className="iw-gone">
+            <Picture piece={g.piece} d={size.germ * 1.2} />
+          </div>
+          <div className="iw-burst" />
+        </div>
+      ))}
     </div>
   );
 }

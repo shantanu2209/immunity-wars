@@ -988,7 +988,7 @@ request failed; 53 controls of the audit's own, each firing or passing as it mus
   entry in the catalogue, and cutting an article off it in code would not survive the Hindi edition.
 - **A lone picture on a new card is small** beside the card: the card view's pictures leave room
   round a piece.
-- **Not played on his phone.** Everything above is the PC's.
+- **Played by him the same evening** (below). Everything above is the PC's.
 
 ### Controls added, each fired
 
@@ -6202,4 +6202,19 @@ it against the real engine.
 - **Controls, each fired:** `oval-forecast-is-the-engines`, `oval-steps-stand-apart`.
 - **Not in it yet:** the lymph nodes' own health, the play screen's guide, a screen reader's list, the
   catalogue (its words are English), playing together. They come with the play screen, step 3.
-- **Not played on his phone.**
+- **Played by him the same evening** (below).
+
+### Played by him, 26 December 2026, and changed
+
+> *"Seema fine but needs more polish. Also it's not fully built I am assuming? I can't make antibodies or in fact do any cell moves without tapping on a pathogen first right now. The graphics also seem a bit rough right now. But otherwise seems right."*
+
+and then: *"I could move them but that is about it. All the real actions were coming from tapping on a pathogen"*.
+
+| Was | Is |
+|---|---|
+| A cell's card offered a move, and an attack only when one was in reach. The B-Cell's said to tap a germ | **A cell's card lists every action it has,** from the play screen's own rows (`dockRows`). One target: a press does it. Several: the germs it can reach light up, to be tapped. None: the row stays, flat, with its reason |
+| Antibodies were made from six buttons 30 px wide, with no word on them | The B-Cell's card makes all six classes, green where one fits a germ that is here. One button the panel's whole width opens it |
+| A turn's new cards had to be put away before a cell or an antibody would answer | They stand beside the board, and anything can be done at once |
+| A finger that slid 20 px lost its tap | It is still a tap; and a cell can be dragged to a step |
+| Flat lanes, a dark dish, germs in empty discs, cells small in their rings | Grooves and rounded tubes with beads, a bloodstream with red cells in it, germs with a dark edge and no disc, cells larger on a cream base with a well in their own colour |
+| Pieces slid | They hop; a germ that is beaten shrinks away with a ring; an organ that is hurt shakes and says how much it lost |
