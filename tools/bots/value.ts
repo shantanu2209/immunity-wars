@@ -7,7 +7,6 @@ type G = any;
 const TYPES = ['bacteria', 'virus', 'hidden', 'worm', 'toxin', 'venom', 'malaria', 'parasite', 'fungus'];
 const FAMS = ['ENV', 'NAK', 'EXB', 'ICB', 'TOX', 'EUK', 'X'];
 const ORG = ['lungs', 'heart', 'liver', 'spleen', 'brain', 'marrow', 'kidneys'];
-const NEXT = ['', 'x'];
 const fromHub = (p: any): number => (p.zone === 'hub' ? 0 : p.zone === 'branch' ? branchLen(p.organ) + 1 - (p.step ?? 0) : (p.step ?? 0));
 const dist = (a: any, b: any): number => a.zone === b.zone && (a.zone === 'hub' || (a.zone === 'route' ? a.lane === b.lane : a.organ === b.organ)) ? Math.abs((a.step ?? 0) - (b.step ?? 0)) : fromHub(a) + fromHub(b);
 export function features(g: G, hand: number): number[] {
@@ -33,7 +32,7 @@ export function features(g: G, hand: number): number[] {
   f.push(near('macrophage', (i) => i.type === 'bacteria' && i.tagged), near('macrophage', (i) => i.type === 'bacteria'), near('tcell', (i) => i.type === 'hidden' || i.inMac), near('nk', (i) => i.type === 'hidden' || i.inMac), near('eosinophil', (i) => i.type === 'worm' || i.type === 'parasite'), near('neutrophil', (i) => i.type === 'fungus'), near('neutrophil', (i) => i.type === 'bacteria'), cell('helper') && Q.samePlace(cell('helper'), cell('bcell')) ? 1 : 0);
   const mem = Object.keys(g.memory).length; let vac = 0; for (const k in g.vaccine) if (!g.memory[k]) vac = Math.max(vac, g.vaccine[k]);
   f.push(mem / 5, (mem * left) / 100, vac / 5, Object.keys(g.seen).length / 30, Math.min(12, g.presentations ?? 0) / 12, (g.presentations ?? 0) >= 5 ? 1 : 0, (g.presentations ?? 0) >= 12 ? 1 : 0, (g.antivenom ?? 0) / 2, (g.avOrder ?? 0) / 4, g.cloneFound ? 1 : 0, g.novelSeen ? 1 : 0, (g.clone ?? 0) / 3, g.events?.[g.turn + 1] ? 1 : 0, g.banner ? 1 : 0, g.warning ? 1 : 0);
-  void NEXT; return f; }
+  for (let i = 0; i < f.length; i++) if (!Number.isFinite(f[i]!)) f[i] = 0; return f; }
 
 export interface Net { sizes: number[]; w: number[][]; b: number[][] }
 let net: { sizes: number[]; w: Float64Array[]; b: Float64Array[] } | null = null;

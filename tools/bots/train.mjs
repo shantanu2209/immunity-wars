@@ -6,7 +6,7 @@ import path from 'node:path';
 const [out, epochs, h1, h2, ...src] = process.argv.slice(2); const F = Number(process.env.COLS ?? 202); const N = F - 1;
 const files = []; const walk = (p) => (statSync(p).isDirectory() ? readdirSync(p).forEach((x) => walk(path.join(p, x))) : p.endsWith('.f32') && files.push(p)); src.forEach(walk);
 const parts = files.sort().map((f) => { const b = readFileSync(f); return new Float32Array(b.buffer.slice(b.byteOffset, b.byteOffset + b.length)); });
-const total = parts.reduce((a, p) => a + p.length, 0); const X = new Float32Array(total); { let at = 0; for (const p of parts) { X.set(p, at); at += p.length; } } const rows = total / F; if (!Number.isInteger(rows)) throw new Error('columns do not fit: set COLS');
+const total = parts.reduce((a, p) => a + p.length, 0); const X = new Float32Array(total); { let at = 0; for (const p of parts) { X.set(p, at); at += p.length; } for (let i = 0; i < X.length; i++) if (!Number.isFinite(X[i])) X[i] = 0; } const rows = total / F; if (!Number.isInteger(rows)) throw new Error('columns do not fit: set COLS');
 // a new game begins where the turns left (column 2) goes up
 const tr = [], va = []; { let game = -1, last = -1; for (let r = 0; r < rows; r++) { const l = X[r * F + 2]; if (l > last || r === 0) game++; last = l; (game % 10 === 0 ? va : tr).push(r); } console.log('games', game + 1, 'positions', rows, 'won', (tr.reduce((a, r) => a + X[r * F], 0) / tr.length).toFixed(3)); }
 let seed = 7; const rnd = () => { seed = (seed + 0x6d2b79f5) >>> 0; let t = seed; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; const g01 = () => Math.sqrt(-2 * Math.log(1 - rnd())) * Math.cos(2 * Math.PI * rnd());

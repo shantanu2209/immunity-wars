@@ -1,4 +1,10 @@
 [
-  {"name":"g1a","diff":"hard","from":300000,"n":6000,"level":{"samples":4,"beam":4,"keep":12},"weights":"tune4.json","feat":1},
-  {"name":"g1b","diff":"hard","from":310000,"n":4000,"level":{"samples":4,"beam":4,"keep":12,"slip":0.15},"weights":"tune4.json","feat":1}
+  {"name":"n1_s16k40","diff":"hard","from":20000,"n":400,"level":{"samples":16,"beam":8,"keep":40},"net":"net1.json"},
+  {"name":"n1_s40k80","diff":"hard","from":20000,"n":400,"level":{"samples":40,"beam":16,"keep":80},"net":"net1.json"},
+  {"name":"n1_look1","diff":"hard","from":20000,"n":400,"level":{"samples":8,"beam":6,"keep":30,"deep":8,"look":1},"net":"net1.json"},
+  {"name":"n1_look3","diff":"hard","from":20000,"n":400,"level":{"samples":8,"beam":6,"keep":30,"deep":8,"look":3},"net":"net1.json"},
+  {"name":"n1_s32look2","diff":"hard","from":20000,"n":200,"level":{"samples":32,"beam":8,"keep":40,"deep":10,"look":2},"net":"net1.json"},
+  {"name":"h_s32look2","diff":"hard","from":20000,"n":200,"level":{"samples":32,"beam":8,"keep":40,"deep":10,"look":2}},
+  {"name":"g2a","diff":"hard","from":400000,"n":8000,"level":{"samples":8,"beam":6,"keep":24},"net":"net1.json","feat":1},
+  {"name":"g2b","diff":"hard","from":420000,"n":4000,"level":{"samples":8,"beam":6,"keep":24,"slip":0.1},"net":"net1.json","feat":1}
 ]
