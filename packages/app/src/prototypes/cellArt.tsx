@@ -1,31 +1,24 @@
 /**
- * Unified inline SVG sketches for Shantanu's chosen hybrid set (26 December 2026):
+ * Unified inline SVG sketches for Shantanu's final chosen set (26 December 2026):
  * - Monocyte, B-Cell, Eosinophil: A
- * - Neutrophil: A, with a protruding NET outline
+ * - Neutrophil: A, with protruding NET outline
  * - Killer T-Cell, NK Cell: C
- * - Helper T-Cell: C (with A's version shown beside it for decision)
- *
- * Brought to ONE visual hand:
- * - Single stroke weight (`4` in 100×100 viewBox)
- * - Single shading style (warm top-left highlight at 0.52 opacity + bottom-right core shadow at 0.58)
- * - Same rounded joins/caps throughout
+ * - Helper T-Cell: Alt A (chosen by Shantanu; C removed)
+ * - 16 Resident Macrophages: ONE shared rooted macrophage cell body + organ colour + 1 small feature each
  */
 import type { ReactElement } from 'react';
 
-import { colorsFor, type CellSpec, type PaletteMode } from './cellMetrics';
+import { colorsFor, type CellSpec, type PaletteMode, type ResidentSpec } from './cellMetrics';
 
 const STROKE_W = 4;
 
 export function CellGlyph({
   spec,
-  variant = 'picked',
   palette = 'proposed',
   size,
   silhouette = false,
 }: {
   spec: CellSpec;
-  /** `altA` renders the alternate Helper T-Cell from set A beside the chosen C version. */
-  variant?: 'picked' | 'altA';
   palette?: PaletteMode;
   size: number;
   silhouette?: boolean;
@@ -38,7 +31,7 @@ export function CellGlyph({
 
   const renderShape = (): ReactElement => {
     switch (spec.key) {
-      case 'macrophage': // A — Monocyte
+      case 'macrophage':
         return (
           <g>
             <path
@@ -56,11 +49,9 @@ export function CellGlyph({
             ) : null}
           </g>
         );
-
-      case 'neutrophil': // A — Neutrophil WITH an outline that clearly shows the NET
+      case 'neutrophil':
         return (
           <g>
-            {/* Outer looped NET filaments extending past the cell body so the 28px silhouette reads as a net! */}
             <path
               d="M20 22 Q8 8 28 14 Q50 2 72 14 Q92 8 80 26 Q96 48 82 70 Q92 90 70 82 Q50 96 30 82 Q8 90 18 70 Q4 48 20 22 Z"
               fill="none"
@@ -86,8 +77,7 @@ export function CellGlyph({
             ) : null}
           </g>
         );
-
-      case 'bcell': // A — B-Cell
+      case 'bcell':
         return (
           <g>
             <path
@@ -117,8 +107,7 @@ export function CellGlyph({
             ) : null}
           </g>
         );
-
-      case 'tcell': // C — Killer T-Cell (unified hand)
+      case 'tcell':
         return (
           <g>
             <path
@@ -136,106 +125,57 @@ export function CellGlyph({
             ) : null}
           </g>
         );
-
-      case 'helper':
-        if (variant === 'altA') {
-          // Helper T-Cell A shown beside C so Shantanu can decide
-          return (
-            <g>
-              <path
-                d="M14 26 C28 6 72 6 86 26"
-                fill="none"
-                stroke={silhouette ? '#000000' : stroke}
-                strokeWidth={silhouette ? 8 : 10}
-                strokeLinecap="round"
-              />
-              {!silhouette ? (
-                <path
-                  d="M14 26 C28 6 72 6 86 26"
-                  fill="none"
-                  stroke={fill}
-                  strokeWidth={4.5}
-                  strokeLinecap="round"
-                />
-              ) : null}
-              <path
-                d="M24 40 C34 24 66 24 76 40"
-                fill="none"
-                stroke={silhouette ? '#000000' : stroke}
-                strokeWidth={silhouette ? 8 : 10}
-                strokeLinecap="round"
-              />
-              {!silhouette ? (
-                <path
-                  d="M24 40 C34 24 66 24 76 40"
-                  fill="none"
-                  stroke={fill}
-                  strokeWidth={4.5}
-                  strokeLinecap="round"
-                />
-              ) : null}
-              <path
-                d="M28 54 C28 38 72 38 72 54 C72 78 60 88 50 88 C40 88 28 78 28 54 Z"
-                fill={fill}
-                stroke={stroke}
-                strokeWidth={STROKE_W}
-                strokeLinejoin="round"
-              />
-              {!silhouette ? (
-                <>
-                  <ellipse cx={42} cy={52} rx={9} ry={4} fill={accent} opacity={0.52} />
-                  <circle cx={52} cy={68} r={9} fill={dark} opacity={0.58} />
-                </>
-              ) : null}
-            </g>
-          );
-        }
-        // Helper T-Cell C (unified hand)
+      case 'helper': // Alt A — chosen by Shantanu
         return (
           <g>
             <path
-              d="M12 22 C32 4 68 4 88 22"
+              d="M14 26 C28 6 72 6 86 26"
               fill="none"
               stroke={silhouette ? '#000000' : stroke}
-              strokeWidth={silhouette ? 10 : 12}
+              strokeWidth={silhouette ? 8 : 10}
               strokeLinecap="round"
             />
             {!silhouette ? (
               <path
-                d="M12 22 C32 4 68 4 88 22"
+                d="M14 26 C28 6 72 6 86 26"
                 fill="none"
                 stroke={fill}
-                strokeWidth={6}
+                strokeWidth={4.5}
                 strokeLinecap="round"
               />
             ) : null}
             <path
-              d="M22 40 C36 24 64 24 78 40"
+              d="M24 40 C34 24 66 24 76 40"
               fill="none"
               stroke={silhouette ? '#000000' : stroke}
-              strokeWidth={silhouette ? 11 : 13}
+              strokeWidth={silhouette ? 8 : 10}
               strokeLinecap="round"
             />
             {!silhouette ? (
               <path
-                d="M22 40 C36 24 64 24 78 40"
+                d="M24 40 C34 24 66 24 76 40"
                 fill="none"
                 stroke={fill}
-                strokeWidth={6.5}
+                strokeWidth={4.5}
                 strokeLinecap="round"
               />
             ) : null}
-            <circle cx={50} cy={65} r={22} fill={fill} stroke={stroke} strokeWidth={STROKE_W} />
+            <path
+              d="M28 54 C28 38 72 38 72 54 C72 78 60 88 50 88 C40 88 28 78 28 54 Z"
+              fill={fill}
+              stroke={stroke}
+              strokeWidth={STROKE_W}
+              strokeLinejoin="round"
+            />
             {!silhouette ? (
               <>
-                <ellipse cx={43} cy={56} rx={9} ry={4.5} fill={accent} opacity={0.52} />
-                <circle cx={53} cy={70} r={8.5} fill={dark} opacity={0.58} />
+                <ellipse cx={42} cy={52} rx={9} ry={4} fill={accent} opacity={0.52} />
+                <circle cx={52} cy={68} r={9} fill={dark} opacity={0.58} />
               </>
             ) : null}
           </g>
         );
-
-      case 'nk': // C — NK Cell (unified hand)
+      case 'nk':
         return (
           <g>
             <path
@@ -253,8 +193,7 @@ export function CellGlyph({
             ) : null}
           </g>
         );
-
-      case 'eosinophil': // A — Eosinophil
+      case 'eosinophil':
         return (
           <g>
             <path
@@ -285,7 +224,7 @@ export function CellGlyph({
       width={size}
       height={size}
       role="img"
-      aria-label={`${spec.name} ${variant === 'altA' ? '(Set A option)' : ''}`}
+      aria-label={spec.name}
       style={{ display: 'block', flexShrink: 0 }}
     >
       {renderShape()}
@@ -294,60 +233,179 @@ export function CellGlyph({
 }
 
 /**
- * Resident macrophage badge: smaller anchored tissue-ring silhouette clearly distinct
- * from the roaming Monocyte, paired with the organ's real clay coin pictogram so all 16
- * resident macrophages are individually recognizable.
+ * Shared rooted macrophage body for all 16 resident macrophages:
+ * clearly a cell of the Monocyte family with spread anchoring arms, differentiated by
+ * organ colour AND one small distinctive tissue feature on its body.
  */
-export function ResidentGlyph({
-  organ,
-  name,
-  fill,
-  dark,
+export function ResidentCellGlyph({
+  resident,
   size = 44,
+  silhouette = false,
 }: {
-  organ: string;
-  name: string;
-  fill: string;
-  dark: string;
+  resident: ResidentSpec;
   size?: number;
+  silhouette?: boolean;
 }): ReactElement {
+  const fill = silhouette ? '#000000' : resident.fill;
+  const dark = silhouette ? '#000000' : resident.dark;
+  const mark = silhouette ? '#F4E8D2' : '#193033';
+  const stroke = silhouette ? 'none' : dark;
+
+  const renderFeature = (): ReactElement => {
+    switch (resident.organ) {
+      case 'heart':
+        return (
+          <path
+            d="M36 52 H44 L48 42 L53 60 L57 52 H64"
+            fill="none"
+            stroke={mark}
+            strokeWidth={4}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        );
+      case 'lungs':
+        return (
+          <>
+            <ellipse cx={42} cy={52} rx={7} ry={11} fill={mark} opacity={0.85} />
+            <ellipse cx={58} cy={52} rx={7} ry={11} fill={mark} opacity={0.85} />
+          </>
+        );
+      case 'liver':
+        return <path d="M36 44 H66 L36 62 Z" fill={mark} opacity={0.85} />;
+      case 'brain':
+        return (
+          <path
+            d="M38 48 C44 40 56 40 62 48 M38 58 C44 50 56 50 62 58"
+            fill="none"
+            stroke={mark}
+            strokeWidth={4}
+            strokeLinecap="round"
+          />
+        );
+      case 'marrow':
+        return <circle cx={50} cy={52} r={10} fill="none" stroke={mark} strokeWidth={4.5} />;
+      case 'spleen':
+        return (
+          <path
+            d="M38 44 V60 M50 40 V64 M62 44 V60"
+            stroke={mark}
+            strokeWidth={4}
+            strokeLinecap="round"
+          />
+        );
+      case 'kidneys':
+        return (
+          <path
+            d="M44 38 C34 40 34 64 44 66 C50 66 50 58 46 52 C50 46 50 38 44 38 Z"
+            fill={mark}
+            transform="translate(6 0)"
+          />
+        );
+      case 'skin':
+        return (
+          <path
+            d="M34 46 Q42 38 50 46 T66 46 M34 58 H66"
+            fill="none"
+            stroke={mark}
+            strokeWidth={4}
+            strokeLinecap="round"
+          />
+        );
+      case 'gut':
+        return (
+          <path
+            d="M34 58 V46 Q38 40 42 46 V58 M46 58 V46 Q50 40 54 46 V58 M58 58 V46 Q62 40 66 46 V58"
+            fill="none"
+            stroke={mark}
+            strokeWidth={3.5}
+            strokeLinecap="round"
+          />
+        );
+      case 'tract':
+        return (
+          <path
+            d="M38 44 L50 60 L62 44"
+            fill="none"
+            stroke={mark}
+            strokeWidth={5}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        );
+      case 'eyes':
+        return (
+          <>
+            <ellipse cx={50} cy={52} rx={14} ry={9} fill="none" stroke={mark} strokeWidth={4} />
+            <circle cx={50} cy={52} r={4.5} fill={mark} />
+          </>
+        );
+      case 'bones':
+        return (
+          <path
+            d="M40 42 L60 62 M60 42 L40 62"
+            stroke={mark}
+            strokeWidth={5}
+            strokeLinecap="round"
+          />
+        );
+      case 'mouth':
+        return (
+          <path
+            d="M36 48 Q50 64 64 48"
+            fill="none"
+            stroke={mark}
+            strokeWidth={5}
+            strokeLinecap="round"
+          />
+        );
+      case 'ears':
+        return (
+          <path
+            d="M56 44 C44 38 38 54 50 60 C56 62 60 54 52 50"
+            fill="none"
+            stroke={mark}
+            strokeWidth={4}
+            strokeLinecap="round"
+          />
+        );
+      case 'muscles':
+        return (
+          <path
+            d="M36 44 H64 M36 52 H64 M36 60 H64"
+            stroke={mark}
+            strokeWidth={4}
+            strokeLinecap="round"
+          />
+        );
+      default: // throat
+        return (
+          <>
+            <circle cx={42} cy={52} r={5.5} fill={mark} />
+            <circle cx={58} cy={52} r={5.5} fill={mark} />
+          </>
+        );
+    }
+  };
+
   return (
-    <div
-      style={{
-        position: 'relative',
-        width: size,
-        height: size,
-        borderRadius: 10,
-        background: '#193033',
-        border: `2.5px dashed ${fill}`,
-        display: 'grid',
-        placeItems: 'center',
-        flexShrink: 0,
-      }}
-      title={name}
+    <svg
+      viewBox="0 0 100 100"
+      width={size}
+      height={size}
+      role="img"
+      aria-label={resident.name}
+      style={{ display: 'block', flexShrink: 0 }}
     >
-      <img
-        alt={name}
-        src={`/art/clay/board/organ-${organ}@3x.webp`}
-        style={{
-          width: Math.round(size * 0.68),
-          height: Math.round(size * 0.68),
-          display: 'block',
-        }}
+      {/* Rooted/anchored macrophage body: four spreading tissue arms */}
+      <path
+        d="M50 18 C58 18 62 28 66 28 C78 24 88 18 90 26 C92 34 80 42 78 50 C80 58 92 66 88 74 C84 82 74 74 66 74 C58 76 58 88 50 88 C42 88 42 76 34 74 C26 74 16 82 12 74 C8 66 20 58 22 50 C20 42 8 34 10 26 C12 18 22 24 34 28 C38 28 42 18 50 18 Z"
+        fill={fill}
+        stroke={stroke}
+        strokeWidth={STROKE_W}
+        strokeLinejoin="round"
       />
-      <span
-        style={{
-          position: 'absolute',
-          right: -4,
-          bottom: -4,
-          width: 14,
-          height: 14,
-          borderRadius: '50%',
-          background: fill,
-          border: `2px solid ${dark}`,
-        }}
-        title="Anchored tissue macrophage"
-      />
-    </div>
+      {renderFeature()}
+    </svg>
   );
 }

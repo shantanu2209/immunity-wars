@@ -118,25 +118,30 @@ export default defineConfig(({ mode }) => ({
   build: {
     rollupOptions: {
       input:
-        mode === UAT_MODE || mode === SCHOOL_MODE
-          ? { main: resolve(HERE, 'index.html') }
-          : mode === SHELL_MODE
-            ? {
-                main: resolve(HERE, 'index.html'),
-                ...(STORE_BUILD ? {} : { measurePage: resolve(HERE, 'measure.html') }),
-              }
-            : {
-                main: resolve(HERE, 'index.html'),
-                dev: resolve(HERE, 'dev.html'),
-                // The Clay kit page (stage L3). Built with the other two so it cannot rot quietly.
-                // Its key names its script, and the worker's exclusion above depends on that name.
-                kitPage: resolve(HERE, 'kit.html'),
-                // The measuring page (stage L4): the play screen with a frame meter, for the S25.
-                // Named as the kit page is, and for the same reason.
-                measurePage: resolve(HERE, 'measure.html'),
-                // Step 2 cell sketch review page. Kept out of sw.js and store builds.
-                cellsPage: resolve(HERE, 'cells.html'),
-              },
+        mode === UAT_MODE
+          ? {
+              main: resolve(HERE, 'index.html'),
+              cellsPage: resolve(HERE, 'cells.html'),
+            }
+          : mode === SCHOOL_MODE
+            ? { main: resolve(HERE, 'index.html') }
+            : mode === SHELL_MODE
+              ? {
+                  main: resolve(HERE, 'index.html'),
+                  ...(STORE_BUILD ? {} : { measurePage: resolve(HERE, 'measure.html') }),
+                }
+              : {
+                  main: resolve(HERE, 'index.html'),
+                  dev: resolve(HERE, 'dev.html'),
+                  // The Clay kit page (stage L3). Built with the other two so it cannot rot quietly.
+                  // Its key names its script, and the worker's exclusion above depends on that name.
+                  kitPage: resolve(HERE, 'kit.html'),
+                  // The measuring page (stage L4): the play screen with a frame meter, for the S25.
+                  // Named as the kit page is, and for the same reason.
+                  measurePage: resolve(HERE, 'measure.html'),
+                  // Step 2 cell sketch review page. Kept out of sw.js and store builds.
+                  cellsPage: resolve(HERE, 'cells.html'),
+                },
     },
   },
 }));
