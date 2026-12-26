@@ -389,7 +389,8 @@ export interface ActionsUndo {
   moves: number;
   /** `multiplayer`: played together, no moves of this player's own to take back (v4; until then the
    *  relay refused every undo, FINDINGS #79). */
-  reason?: 'available' | 'not-command' | 'no-moves' | 'committed' | 'resumed' | 'multiplayer';
+  reason?:
+    'available' | 'not-command' | 'no-moves' | 'committed' | 'revealed' | 'resumed' | 'multiplayer';
   committedBy?: string | null;
 }
 

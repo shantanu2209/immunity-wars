@@ -142,10 +142,7 @@ export default defineConfig(({ mode }) => ({
                   // The measuring page (stage L4): the play screen with a frame meter, for the S25.
                   // Named as the kit page is, and for the same reason.
                   measurePage: resolve(HERE, 'measure.html'),
-                  // Step 2 interactive landscape board prototype lab. Kept out of sw.js and store builds.
-                  boardsPage: resolve(HERE, 'boards.html'),
-                  // Step 2 cell sketch review page. Kept out of sw.js and store builds.
-                  cellsPage: resolve(HERE, 'cells.html'),
+                  // Not the oval board's page nor the cells': they are UAT's alone, above.
                 },
     },
   },

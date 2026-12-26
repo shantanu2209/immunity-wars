@@ -110,7 +110,7 @@ export function applyAction(g: GameState, a: Action): ActionResult {
 
 /**
  * Name every unseen infection one of your living cells stands with (queue Q28; docs/DEVIATIONS.md
- * #28). Damaged eyes cannot see it from afar; a cell that reaches it can.
+ * #28). Damaged eyes cannot see it from afar; a cell that reaches it can. No `alive` is alive.
  */
 function revealBySight(g: GameState): void {
   const doctorsName = g.outbreak?.response !== undefined;
@@ -119,7 +119,7 @@ function revealBySight(g: GameState): void {
     // AN OUTBREAK THE PLAYER MUST NAME (queue Q50): your cells cannot read a germ's name off it.
     // The doctors name it, by a right guess, the lab, or in time, and nothing else does.
     if (iv.unknown && doctorsName) return;
-    const near = Object.values(g.cells).some((c) => c.alive && samePlace(iv, c));
+    const near = Object.values(g.cells).some((c) => c.alive !== false && samePlace(iv, c));
     if (!near) return;
     delete iv.unseen;
     delete iv.unknown;

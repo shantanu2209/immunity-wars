@@ -6498,3 +6498,18 @@ does not read what the card says about it, so 69 beats of 69 passed every time.
 **Fixed in all twenty catalogues**, held by `packages/content/src/i18n-buttons.test.ts` with control
 `lesson-names-the-button-that-is-there`. Not in the live app or the Android app until each is next
 deployed.
+
+## 138. Most cells could not see a hidden germ they stood with
+
+*Found 26 December 2026, by the test written for Undo ([`LOOK_PLAN.md`](LOOK_PLAN.md) §91).* While the
+Eyes are damaged a new infection arrives unseen, until one of your living cells stands where it is
+(queue Q28). The engine asked each cell for `alive`, and only the Neutrophil and the Eosinophil carry
+it, because only they are ever spent. So the Monocyte, the T-Cells and the NK Cell stood beside a
+hidden germ and never saw it.
+
+**Why nothing said so.** The queue's test sent the Neutrophil. The original as ruled, which the engine
+is compared with, had the same line, and a comparison cannot see a mistake both sides share.
+
+**Fixed the same day** in both, and tested with every cell that walks; control
+`queue-q28-every-cell-sees`. Only a body with the Eyes, or an outbreak, has unseen germs, so nothing a
+player outside UAT has met was affected, and the rules version stays 4.3.0.

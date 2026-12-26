@@ -6218,3 +6218,22 @@ and then: *"I could move them but that is about it. All the real actions were co
 | A finger that slid 20 px lost its tap | It is still a tap; and a cell can be dragged to a step |
 | Flat lanes, a dark dish, germs in empty discs, cells small in their rings | Grooves and rounded tubes with beads, a bloodstream with red cells in it, germs with a dark edge and no disc, cells larger on a cream base with a well in their own colour |
 | Pieces slid | They hop; a germ that is beaten shrinks away with a ring; an organ that is hurt shakes and says how much it lost |
+
+### Played by him again, the same night: happy to proceed, and Undo
+
+> *"I think this is quite good. The game plays quite well. I still found some issues with undo. Sometimes on just a move also it does not allow me to undo even though I had not taken any actions. Happy to proceed."*
+
+- **Undo, why it refused.** The rule of 4 September let the first real action of a turn, an antibody
+  or an attack, end Undo for the rest of it, so a plain move made afterwards was refused. So was one
+  made after a game was closed and opened again mid-turn.
+- **Undo, as it is.** Any move made since the last real action can be taken back, one to a press, the
+  last first. One move cannot: the one that brings a cell to a germ that arrived unseen, because it
+  shows what the germ is. The button says so. Alone; played together, the room's rule is as it was.
+- **Tested** on every move of 60 games played at random on both bodies: none refused, and the whole
+  game exactly as it was after each. Controls `undo-any-move-since-the-last-action`,
+  `undo-restores-the-whole-game`, `undo-keeps-what-was-shown`. The test found a fault of the game's own
+  ([`FINDINGS.md`](FINDINGS.md) #138).
+- **Report issue** is in the oval's menu too: he looked for it there. It saves that game as it stands,
+  what was last done, and what Undo said. UAT only.
+- **The seven cells are clay:** `tools/art-pipeline/clay/oval_cells.py` raises each from the outline he
+  liked, in the lamps and materials of the other pieces.

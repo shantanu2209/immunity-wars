@@ -9,7 +9,8 @@
  *
  * Three things the ruling said to get right, each pinned below:
  *   1. SESSION rule — the engine's snapshot stack does not know action types and is frozen.
- *   2. ALL moves, not just the last: undo unwinds to the start of the command phase.
+ *   2. ONE move at a time, the last first, back to the last committing action (26 December 2026;
+ *      until then all the moves of the turn at once, and none once anything else was done).
  *   3. A REJECTED committing action does not end undo: nothing happened.
  *
  * Written before the implementation and run red first.
@@ -19,7 +20,14 @@ import { describe, expect, it } from 'vitest';
 
 import { canonical } from '@immunity-wars/equivalence/hash';
 import { installRng, restoreRng } from '@immunity-wars/equivalence/rng';
-import { LocalSession, MemoryStorage } from '@immunity-wars/session';
+import { MODES } from '@immunity-wars/content';
+import {
+  LocalSession,
+  MemoryStorage,
+  poolFor,
+  seededDice,
+  type SessionView,
+} from '@immunity-wars/session';
 
 import { clone, findResidentMeal } from './constructed.js';
 
@@ -64,7 +72,7 @@ describe('P2.5: undo is for moves only — a session rule', () => {
     }
   });
 
-  it('ALL moves unwind: two moves, one undo, back to the start of the phase with AP restored', async () => {
+  it('two moves, two undos: one step back each, to the start of the phase with AP restored', async () => {
     installRng(0x51de);
     try {
       const s = await atCommandPhase();
@@ -72,10 +80,13 @@ describe('P2.5: undo is for moves only — a session rule', () => {
       const apStart = Number(s.getView().game['ap']);
 
       await moveOnce(s);
+      const one = canonical(s.getView().game);
       await moveOnce(s);
       expect(Number(s.getView().game['ap']), 'moves should have spent AP').toBe(apStart - 2);
       expect(s.getView().undo).toMatchObject({ available: true, moves: 2 });
 
+      expect((await s.sendAction({ action: 'undo' })).ok).toBe(true);
+      expect(canonical(s.getView().game), 'the first undo takes back one move').toBe(one);
       const out = await s.sendAction({ action: 'undo' });
       expect(out.ok).toBe(true);
       expect(Number(s.getView().game['ap']), 'AP is part of the undo').toBe(apStart);
@@ -87,7 +98,7 @@ describe('P2.5: undo is for moves only — a session rule', () => {
     }
   });
 
-  it('a committing action ends undo for the phase — even one the engine snapshots (produce)', async () => {
+  it('a committing action cannot be taken back, nor what was before it; a move after it can', async () => {
     installRng(0x51de);
     try {
       const s = await atCommandPhase();
@@ -97,9 +108,15 @@ describe('P2.5: undo is for moves only — a session rule', () => {
       expect(commit.ok, 'the control committing action was supposed to be accepted').toBe(true);
       expect(s.getView().undo).toMatchObject({ available: false, moves: 0 });
       expect((await s.sendAction({ action: 'undo' })).ok).toBe(false);
-      // A later move does not bring it back: the die has been cast this phase.
+      const made = canonical(s.getView().game);
       await moveOnce(s, 'neutrophil');
-      expect(s.getView().undo.available).toBe(false);
+      expect(s.getView().undo, 'A MOVE AFTER AN ACTION CANNOT BE TAKEN BACK').toMatchObject({
+        available: true,
+        moves: 1,
+      });
+      expect((await s.sendAction({ action: 'undo' })).ok).toBe(true);
+      expect(canonical(s.getView().game), 'the antibody stays made').toBe(made);
+      expect((await s.sendAction({ action: 'undo' })).ok).toBe(false);
       s.dispose();
     } finally {
       restoreRng();
@@ -129,8 +146,7 @@ describe('P2.5: undo is for moves only — a session rule', () => {
       const bad = await s.sendAction({ action: 'strike', cell: 'tcell' });
       expect(bad.ok, 'the control action was supposed to be rejected').toBe(false);
       expect(s.getView().undo).toMatchObject({ available: true, moves: 1 });
-      // And the rejected produce (no family) leaves an engine snapshot behind; undo must still
-      // land exactly at the phase start, not one snapshot short.
+      // And the rejected produce (no family) leaves an engine snapshot behind: undo is not misled by it.
       const bad2 = await s.sendAction({ action: 'produce' });
       expect(bad2.ok).toBe(false);
       expect((await s.sendAction({ action: 'undo' })).ok).toBe(true);
@@ -215,6 +231,8 @@ describe('CP3: the move class is move, hop, recall and resmove; resengulf commit
       expect(s.getView().undo).toMatchObject({ available: true, moves: 2 });
 
       expect((await s.sendAction({ action: 'undo' })).ok).toBe(true);
+      expect(residentOf(s, 'liver')['step']).toBe(1);
+      expect((await s.sendAction({ action: 'undo' })).ok).toBe(true);
       expect(residentOf(s, 'liver')['step']).toBe(0);
       expect(Number(s.getView().game['ap'])).toBe(apStart);
       expect(canonical(s.getView().game)).toBe(start);
@@ -241,6 +259,8 @@ describe('CP3: the move class is move, hop, recall and resmove; resengulf commit
       expect(s.getView().undo).toMatchObject({ available: true, moves: 4 });
 
       expect((await s.sendAction({ action: 'undo' })).ok).toBe(true);
+      expect(cellOf(s, 'macrophage')['lane'], 'the hop alone is taken back').toBe('nose');
+      for (let k = 0; k < 3; k++) await s.sendAction({ action: 'undo' });
       expect(cellOf(s, 'macrophage')['zone']).toBe('hub');
       expect(canonical(s.getView().game)).toBe(start);
       s.dispose();
@@ -261,6 +281,7 @@ describe('CP3: the move class is move, hop, recall and resmove; resengulf commit
       expect(Number(s.getView().game['ap'])).toBe(apStart - 2);
       expect(s.getView().undo).toMatchObject({ available: true, moves: 2 });
 
+      await s.sendAction({ action: 'undo' });
       expect((await s.sendAction({ action: 'undo' })).ok).toBe(true);
       expect(Number(s.getView().game['ap'])).toBe(apStart);
       expect(canonical(s.getView().game)).toBe(start);
@@ -333,9 +354,8 @@ describe('S25 item 2: undo says WHY it is unavailable', () => {
       const commit = await s.sendAction({ action: 'produce', family: 'ENV' });
       expect(commit.ok).toBe(true);
       expect(s.getView().undo).toMatchObject({ reason: 'committed', committedBy: 'produce' });
-      // A second committing action does not overwrite the FIRST name — that is what ended it.
       await moveOnce(s, 'neutrophil');
-      expect(s.getView().undo).toMatchObject({ reason: 'committed', committedBy: 'produce' });
+      expect(s.getView().undo).toMatchObject({ reason: 'available', committedBy: null });
       await s.sendAction({ action: 'endCommand' });
       expect(s.getView().undo).toMatchObject({ reason: 'not-command', committedBy: null });
       s.dispose();
@@ -344,7 +364,7 @@ describe('S25 item 2: undo says WHY it is unavailable', () => {
     }
   });
 
-  it('a game resumed mid-command with an engine stack → resumed, until the next command phase', async () => {
+  it('a game resumed mid-command → resumed, until a move is made, which can be taken back', async () => {
     installRng(0x51de);
     try {
       // A session with a storage this test can read: the autosave after the move is the state
@@ -358,12 +378,165 @@ describe('S25 item 2: undo says WHY it is unavailable', () => {
       expect(saved, 'no autosave after the move').not.toBeNull();
       const s2 = LocalSession.resume(saved?.state, { storage: new MemoryStorage(), now: () => 0 });
       expect(s2.getView().undo).toMatchObject({ available: false, reason: 'resumed' });
+      await moveOnce(s2, 'neutrophil');
+      expect(s2.getView().undo).toMatchObject({ available: true, moves: 1 });
+      expect((await s2.sendAction({ action: 'undo' })).ok).toBe(true);
+      expect(s2.getView().undo).toMatchObject({ available: false, reason: 'resumed' });
       await s2.sendAction({ action: 'endCommand' });
       await s2.sendAction({ action: 'draw' });
       await s2.sendAction({ action: 'beginCommand' });
       expect(s2.getView().undo).toMatchObject({ reason: 'no-moves' });
       s.dispose();
       s2.dispose();
+    } finally {
+      restoreRng();
+    }
+  });
+});
+
+/**
+ * EVERY MOVE OF MANY GAMES, TAKEN BACK. Shantanu, 26 December 2026: "Sometimes on just a move also it does
+ * not allow me to undo even though I had not taken any actions." So it is not enough that the cases
+ * someone thought of work: whole games are played at random, on the standard body and the whole one, and
+ * after every move of every kind the game must offer to take it back, and land exactly where it was.
+ */
+describe('26 December 2026: any move can be taken back, in games played at random', () => {
+  const said = {
+    moves: 0,
+    kinds: new Set<string>(),
+    afterAction: 0,
+    revealed: 0,
+    refused: [] as string[],
+    wrong: [] as string[],
+  };
+  const whole = (s: LocalSession): string => canonical(s.exportReportState());
+  const unseen = (v: SessionView): number =>
+    ((v.game['invaders'] as { unseen?: boolean }[] | undefined) ?? []).filter((i) => i.unseen)
+      .length;
+
+  it('plays them', async () => {
+    const full = MODES.find((m) => m.id === 'fullBody');
+    if (!full) throw new Error('no full body');
+    for (let seed = 1; seed <= 60; seed++) {
+      const roll = seededDice(seed * 7919);
+      const pick = <T>(xs: readonly T[]): T | undefined => xs[Math.floor(roll() * xs.length)];
+      const s = LocalSession.createGame(
+        {
+          difficulty: (['training', 'normal', 'hard'] as const)[seed % 3] ?? 'normal',
+          ...(seed % 2 === 0 ? { pool: poolFor(full.packs) } : {}),
+        },
+        { storage: new MemoryStorage(), now: () => 0, rails: { dice: seededDice(seed) } },
+      );
+      for (let turn = 0; turn < 14; turn++) {
+        await s.sendAction({ action: 'draw' });
+        await s.sendAction({ action: 'beginCommand' });
+        let acted = false;
+        for (let n = 0; n < 14; n++) {
+          const v = s.getView();
+          if (Number(v.game['ap']) <= 0 || v.game['won'] || v.game['lost']) break;
+          if (roll() < 0.25) {
+            const fam = pick(['ENV', 'NAK', 'EXB', 'ICB', 'TOX', 'EUK']);
+            const iv = pick((v.game['invaders'] as { id: string }[] | undefined) ?? []);
+            const act = pick([
+              { action: 'produce', family: fam },
+              { action: 'tag', invaderId: iv?.id },
+              { action: 'neutralise', invaderId: iv?.id },
+              { action: 'engulf', cell: 'macrophage', invaderId: iv?.id },
+            ]);
+            if (act && (await s.sendAction(act)).ok) acted = true;
+            continue;
+          }
+          const cell = pick(['macrophage', 'neutrophil', 'tcell', 'helper', 'nk', 'eosinophil']);
+          const organ = pick(Object.keys((v.game['residents'] as object | undefined) ?? {})) ?? '';
+          const at = residentOf(s, organ)['step'];
+          s.setSelection({ cell: cell ?? null, family: null, resident: null });
+          const d = pick((s.getView().scoped.moveDestinations ?? []) as Record<string, unknown>[]);
+          const move = pick([
+            d
+              ? {
+                  action: 'move',
+                  cell,
+                  zone: d['zone'],
+                  lane: d['lane'],
+                  organ: d['organ'],
+                  step: d['step'],
+                }
+              : null,
+            { action: 'recall', cell },
+            { action: 'hop', cell },
+            { action: 'resmove', organ, step: Number(at ?? 0) + 1 },
+            { action: 'resrecall', organ },
+          ]);
+          if (!move) continue;
+          const before = whole(s);
+          const hidden = unseen(s.getView());
+          if (!(await s.sendAction(move)).ok) continue;
+          said.moves++;
+          said.kinds.add(move.action);
+          if (acted) said.afterAction++;
+          const u = s.getView().undo;
+          const where = `seed ${String(seed)} turn ${String(turn + 1)} ${JSON.stringify(move)}`;
+          if (unseen(s.getView()) < hidden) {
+            said.revealed++;
+            if (u.available || u.reason !== 'revealed')
+              said.wrong.push(`${where}: shown, and offered back`);
+            continue;
+          }
+          if (!u.available) {
+            said.refused.push(`${where}: ${u.reason}`);
+            continue;
+          }
+          // Half are taken back, and half kept, so that later ones stand on a run of moves.
+          if (roll() < 0.5) {
+            await s.sendAction({ action: 'undo' });
+            if (whole(s) !== before) said.wrong.push(where);
+          }
+        }
+        await s.sendAction({ action: 'endCommand' });
+        if (s.getView().game['won'] || s.getView().game['lost']) break;
+      }
+      s.dispose();
+    }
+    expect(said.moves).toBeGreaterThan(1500);
+    expect([...said.kinds].sort()).toEqual(['hop', 'move', 'recall', 'resmove', 'resrecall']);
+    expect(said.afterAction, 'moves after an antibody or an attack').toBeGreaterThan(300);
+  }, 120_000);
+
+  it('never refuses one, but where it showed what an unseen germ is', () => {
+    expect(said.refused, 'A PLAIN MOVE COULD NOT BE TAKEN BACK').toEqual([]);
+  });
+
+  it('puts the game back exactly', () => {
+    expect(said.wrong, 'TAKING A MOVE BACK DID NOT RESTORE THE GAME').toEqual([]);
+  });
+
+  it('a move that shows what an unseen germ is cannot be taken back, and says so', async () => {
+    installRng(0x51de);
+    try {
+      // Only a body with the Eyes has germs that arrive unseen.
+      const full = MODES.find((m) => m.id === 'fullBody');
+      if (!full) throw new Error('no full body');
+      const s = LocalSession.createGame(
+        { difficulty: 'training', pool: poolFor(full.packs) },
+        { storage: new MemoryStorage(), now: () => 0 },
+      );
+      await s.sendAction({ action: 'draw' });
+      await s.sendAction({ action: 'beginCommand' });
+      const state = s.exportReportState();
+      const iv = (state['invaders'] as Record<string, unknown>[])[0];
+      if (!iv) throw new Error('nothing in the body');
+      Object.assign(iv, { zone: 'route', lane: 'nose', organ: null, step: 1, unseen: true });
+      const t = LocalSession.resume(state, { storage: new MemoryStorage(), now: () => 0 });
+      await moveTo(t, 'neutrophil', { zone: 'route', lane: 'gut', step: 1 });
+      expect(t.getView().undo).toMatchObject({ available: true, moves: 1 });
+      await moveTo(t, 'macrophage', { zone: 'route', lane: 'nose', step: 1 });
+      expect(unseen(t.getView()), 'the cell should have seen it').toBe(0);
+      expect(t.getView().undo, 'A LOOK AT A HIDDEN GERM WAS OFFERED BACK').toMatchObject({
+        available: false,
+        reason: 'revealed',
+      });
+      s.dispose();
+      t.dispose();
     } finally {
       restoreRng();
     }
