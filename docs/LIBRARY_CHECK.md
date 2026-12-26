@@ -47,6 +47,16 @@ not read. The 107 diseases in the live library are not part of this.
 tick in Tamil. They are corrected wherever the English says flea. Found by chance, while writing the
 corrections, so it says the translations hold more; no native speaker has read them.
 
+## How every date and number was checked
+
+344 sentences on 218 of the cards hold a date, a number or a share. Claude read each one. Each
+year was then looked for in the Wikipedia pages of the disease, its germ or the person named. About 30 years
+were on none of those pages, which is not a disagreement: seven of those were looked up elsewhere, and the rest
+rest on what Claude knows. The shares ("a third of those who get it die") were set beside the same
+pages where they give a figure. Besides the two cards above nothing needed changing. Where sources
+differ by a year or two, as for Alkhurma (a sample of 1994, found in 1995) and *C. pneumoniae* (1950
+on one page, 1965 as Claude knows it), the card's year stands. **This is not a review by a doctor.**
+
 ## The five insect cards
 
 Head lice, body lice, rat fleas, pubic lice and tungiasis are insects. Their cards say to coat them
