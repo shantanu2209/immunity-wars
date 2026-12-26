@@ -6,7 +6,7 @@ and verdicts belong in [`MEDICAL_REVIEW_GUIDE.md`](MEDICAL_REVIEW_GUIDE.md)**, w
 by hand and which the generator never touches. What a reviewer receives is the .docx built from
 this same data.
 
-Generated 2026-12-22 from `packages/content/src` — pack `immunity-wars-core`, content `1.6.0`, rules `4.3.0`.
+Generated 2026-12-26 from `packages/content/src` — pack `immunity-wars-core`, content `1.6.0`, rules `4.3.0`.
 
 **2455 claims.** Game mechanics are deliberately excluded: how a disease behaves on
 the board, how many hits it takes, its antigen class, its entry route and the four stat bars are
@@ -1605,7 +1605,7 @@ Every word of text the app shows on a disease card. **The two fields to check fi
 
 | Claim id | Field | What the app says |
 |---|---|---|
-| `DISEASE/Cyclosporiasis/Discovered` | Discovered | Described in people in the 1990s; outbreaks in 1996 were traced to imported raspberries. |
+| `DISEASE/Cyclosporiasis/Discovered` | Discovered | First seen in people in Papua New Guinea in the 1970s, and named in the 1990s; outbreaks in 1996 were traced to imported raspberries. |
 | `DISEASE/Cyclosporiasis/Causes` | Causes | Lives inside the cells of the gut; long watery diarrhoea and tiredness. |
 | `DISEASE/Cyclosporiasis/Found` | Found | Tropical countries, and on fresh produce sent around the world. |
 | `DISEASE/Cyclosporiasis/Prevent` | Prevent | Wash fresh fruit and vegetables; drink safe water. |
@@ -1972,7 +1972,7 @@ Every word of text the app shows on a disease card. **The two fields to check fi
 | Claim id | Field | What the app says |
 |---|---|---|
 | `DISEASE/Oropouche fever/Discovered` | Discovered | Found in Trinidad in 1955 and named after the Oropouche River. |
-| `DISEASE/Oropouche fever/Causes` | Causes | Fever, headache and aches; it often comes back a week or two later, and rarely swells the coverings of the brain. |
+| `DISEASE/Oropouche fever/Causes` | Causes | Fever, headache and aches; it often comes back a week or two later, and rarely swells the coverings of the brain. It has been linked to harm to unborn babies. |
 | `DISEASE/Oropouche fever/Found` | Found | The Amazon, Central America and the Caribbean; from tiny biting midges. |
 | `DISEASE/Oropouche fever/Prevent` | Prevent | Repellent and fine nets; midges pass through ordinary mosquito nets. |
 | `DISEASE/Oropouche fever/Treat` | Treat | Rest; no drug kills the virus. |
@@ -2019,7 +2019,7 @@ Every word of text the app shows on a disease card. **The two fields to check fi
 |---|---|---|
 | `DISEASE/Hantavirus pulmonary syndrome/Discovered` | Discovered | Found in 1993 in the Four Corners region of the United States, after young, healthy people died suddenly. |
 | `DISEASE/Hantavirus pulmonary syndrome/Causes` | Causes | Fever and aches, then the lungs fill with fluid and the heart weakens. More than a third of people who get it die. |
-| `DISEASE/Hantavirus pulmonary syndrome/Found` | Found | The Americas; from breathing in dust from the droppings of wild mice and rats. |
+| `DISEASE/Hantavirus pulmonary syndrome/Found` | Found | The Americas; from breathing in dust from the droppings of wild mice and rats. One kind, Andes virus, can also pass between people in close contact. |
 | `DISEASE/Hantavirus pulmonary syndrome/Prevent` | Prevent | Keep rodents out of homes; wet droppings with disinfectant before cleaning, and never sweep them dry. |
 | `DISEASE/Hantavirus pulmonary syndrome/Treat` | Treat | Intensive care; no drug kills the virus. |
 | `DISEASE/Hantavirus pulmonary syndrome/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Lungs, Heart. |
@@ -2210,7 +2210,7 @@ Every word of text the app shows on a disease card. **The two fields to check fi
 | `DISEASE/Mpox/Causes` | Causes | Fever and swollen lymph nodes, then a rash that turns into firm blisters and scabs. |
 | `DISEASE/Mpox/Found` | Found | Central and West Africa, and since 2022 many other countries; caught by close skin contact and from infected animals. |
 | `DISEASE/Mpox/Prevent` | Prevent | A vaccine first made against smallpox, given to people at high risk. |
-| `DISEASE/Mpox/Treat` | Treat | Most people get better in two to four weeks; antivirals are used for severe cases. |
+| `DISEASE/Mpox/Treat` | Treat | Most people get better in two to four weeks, with care for the pain and the sores. The antiviral tecovirimat did not speed healing in two large trials. |
 | `DISEASE/Mpox/Fact` | Card fact | The WHO renamed it from monkeypox in 2022. Its main animal hosts are thought to be rodents, not monkeys. |
 | `DISEASE/Mpox/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Skin. |
 
@@ -2229,7 +2229,7 @@ Every word of text the app shows on a disease card. **The two fields to check fi
 
 | Claim id | Field | What the app says |
 |---|---|---|
-| `DISEASE/Chromoblastomycosis/Discovered` | Discovered | First described in Brazil by Alexandre Pedroso in 1911. |
+| `DISEASE/Chromoblastomycosis/Discovered` | Discovered | Seen in Brazil by Alexandre Pedroso in 1911, and first published by Max Rudolph in 1914. |
 | `DISEASE/Chromoblastomycosis/Causes` | Causes | Slow, warty, crusted growths on the feet or legs that spread over years. |
 | `DISEASE/Chromoblastomycosis/Found` | Found | Tropical countries, India included; fungi in soil and wood enter through small cuts, mostly in barefoot farm workers. |
 | `DISEASE/Chromoblastomycosis/Prevent` | Prevent | Wear shoes and protect the skin when working outdoors. |
@@ -2441,7 +2441,7 @@ Every word of text the app shows on a disease card. **The two fields to check fi
 | Claim id | Field | What the app says |
 |---|---|---|
 | `DISEASE/Marburg virus disease/Discovered` | Discovered | Found in 1967 in Marburg, Germany, when laboratory workers fell ill from monkeys brought from Uganda. |
-| `DISEASE/Marburg virus disease/Causes` | Causes | Sudden fever, then vomiting, diarrhoea and bleeding; half or more of those who get it die. |
+| `DISEASE/Marburg virus disease/Causes` | Causes | Sudden fever, then vomiting, diarrhoea and bleeding; about half of those who get it die, and in different outbreaks from a quarter to nearly nine in ten. |
 | `DISEASE/Marburg virus disease/Found` | Found | Africa; from Egyptian fruit bats in caves and mines, and from sick people's body fluids. |
 | `DISEASE/Marburg virus disease/Prevent` | Prevent | Stay out of bat caves, and isolate patients with careful infection control. |
 | `DISEASE/Marburg virus disease/Treat` | Treat | Hospital care; no approved medicine kills the virus. |
@@ -2457,7 +2457,7 @@ Every word of text the app shows on a disease card. **The two fields to check fi
 | `DISEASE/Crimean-Congo haemorrhagic fever/Found` | Found | Africa, the Balkans, the Middle East and Asia; from tick bites and from the blood of slaughtered animals. |
 | `DISEASE/Crimean-Congo haemorrhagic fever/Prevent` | Prevent | Use tick repellent, and wear gloves when slaughtering animals. |
 | `DISEASE/Crimean-Congo haemorrhagic fever/Treat` | Treat | Hospital care; ribavirin is sometimes used. |
-| `DISEASE/Crimean-Congo haemorrhagic fever/Fact` | Card fact | In India it was first found in Gujarat in 2011. |
+| `DISEASE/Crimean-Congo haemorrhagic fever/Fact` | Card fact | In India it was first confirmed in Gujarat in 2011. |
 | `DISEASE/Crimean-Congo haemorrhagic fever/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Liver. |
 
 ### Rift Valley fever
@@ -2541,7 +2541,7 @@ Every word of text the app shows on a disease card. **The two fields to check fi
 
 | Claim id | Field | What the app says |
 |---|---|---|
-| `DISEASE/Bolivian haemorrhagic fever/Discovered` | Discovered | Broke out in Bolivia in 1962; its virus is called Machupo. |
+| `DISEASE/Bolivian haemorrhagic fever/Discovered` | Discovered | First recognised in Bolivia in 1959; its virus, called Machupo, was found in 1963. |
 | `DISEASE/Bolivian haemorrhagic fever/Causes` | Causes | Fever, then bleeding, shaking and shock. |
 | `DISEASE/Bolivian haemorrhagic fever/Found` | Found | Bolivia; from the droppings of a wild mouse, the large vesper mouse. |
 | `DISEASE/Bolivian haemorrhagic fever/Prevent` | Prevent | Trapping the mice in towns ended the first big outbreaks. |
@@ -2600,7 +2600,7 @@ Every word of text the app shows on a disease card. **The two fields to check fi
 | `DISEASE/Severe fever with thrombocytopenia syndrome/Causes` | Causes | Fever, vomiting, and too few platelets, the cells that stop bleeding. |
 | `DISEASE/Severe fever with thrombocytopenia syndrome/Found` | Found | China, Korea and Japan; from tick bites, and sometimes from the blood of patients. |
 | `DISEASE/Severe fever with thrombocytopenia syndrome/Prevent` | Prevent | Avoid tick bites. |
-| `DISEASE/Severe fever with thrombocytopenia syndrome/Treat` | Treat | Hospital care. |
+| `DISEASE/Severe fever with thrombocytopenia syndrome/Treat` | Treat | Hospital care; in 2024 Japan approved the first medicine for it, favipiravir. |
 | `DISEASE/Severe fever with thrombocytopenia syndrome/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Bone Marrow, Liver. |
 
 ### Sudan virus disease
@@ -2609,7 +2609,7 @@ Every word of text the app shows on a disease card. **The two fields to check fi
 |---|---|---|
 | `DISEASE/Sudan virus disease/Discovered` | Discovered | First seen in South Sudan in 1976, the same year as Ebola in Zaire; it is a separate virus of the same family. |
 | `DISEASE/Sudan virus disease/Causes` | Causes | Fever, then vomiting, diarrhoea and bleeding; about half of those who get it die. |
-| `DISEASE/Sudan virus disease/Found` | Found | East Africa, with an outbreak in Uganda in 2022; from sick people's body fluids. |
+| `DISEASE/Sudan virus disease/Found` | Found | East Africa, with outbreaks in Uganda in 2022 and 2025; from sick people's body fluids. |
 | `DISEASE/Sudan virus disease/Prevent` | Prevent | Isolating patients and tracing their contacts; the Ebola vaccine does not protect against it. |
 | `DISEASE/Sudan virus disease/Treat` | Treat | Hospital care; there is no approved medicine. |
 | `DISEASE/Sudan virus disease/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Liver, Spleen. |
@@ -2619,10 +2619,10 @@ Every word of text the app shows on a disease card. **The two fields to check fi
 | Claim id | Field | What the app says |
 |---|---|---|
 | `DISEASE/Bundibugyo virus disease/Discovered` | Discovered | Found in 2007 in Bundibugyo, in Uganda. |
-| `DISEASE/Bundibugyo virus disease/Causes` | Causes | Like Ebola, but fewer die: about a third. |
-| `DISEASE/Bundibugyo virus disease/Found` | Found | Uganda and the Democratic Republic of the Congo; from sick people's body fluids. |
+| `DISEASE/Bundibugyo virus disease/Causes` | Causes | Like Ebola. In the 2026 outbreak about half of the people confirmed to have it died. |
+| `DISEASE/Bundibugyo virus disease/Found` | Found | Central and East Africa; its 2026 outbreak in the Democratic Republic of the Congo, the largest ever, reached other countries. From sick people's body fluids. |
 | `DISEASE/Bundibugyo virus disease/Prevent` | Prevent | Isolating patients and tracing their contacts. |
-| `DISEASE/Bundibugyo virus disease/Treat` | Treat | Hospital care. |
+| `DISEASE/Bundibugyo virus disease/Treat` | Treat | Hospital care; vaccines and medicines for it are still being tested. |
 | `DISEASE/Bundibugyo virus disease/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Liver, Spleen. |
 
 ### Taï Forest virus disease
@@ -2687,9 +2687,9 @@ Every word of text the app shows on a disease card. **The two fields to check fi
 |---|---|---|
 | `DISEASE/Bacterial vaginosis/Discovered` | Discovered | Described by Herman Gardner and Charles Dukes in 1955. |
 | `DISEASE/Bacterial vaginosis/Causes` | Causes | A thin discharge with a fishy smell. The helpful bacteria of the vagina are crowded out by others. |
-| `DISEASE/Bacterial vaginosis/Found` | Found | Everywhere; very common. It is linked to sex but is not caught in the usual way. |
+| `DISEASE/Bacterial vaginosis/Found` | Found | Everywhere; very common. It is linked to sex. |
 | `DISEASE/Bacterial vaginosis/Prevent` | Prevent | Avoid douching, which washes away the helpful bacteria. |
-| `DISEASE/Bacterial vaginosis/Treat` | Treat | The antibiotic metronidazole, though it often comes back. |
+| `DISEASE/Bacterial vaginosis/Treat` | Treat | The antibiotic metronidazole. It often comes back; treating a male partner too can help to stop that. |
 | `DISEASE/Bacterial vaginosis/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Urinary and reproductive tract. |
 
 ### Genital thrush
@@ -2722,7 +2722,7 @@ Every word of text the app shows on a disease card. **The two fields to check fi
 | `DISEASE/Pubic lice/Causes` | Causes | Itching in the groin, and lice or their eggs seen on the hairs. |
 | `DISEASE/Pubic lice/Found` | Found | Everywhere; spread by close body contact, sometimes by shared bedding or towels. |
 | `DISEASE/Pubic lice/Prevent` | Prevent | Avoid close contact until both partners are treated; wash bedding hot. |
-| `DISEASE/Pubic lice/Treat` | Treat | A lotion that kills lice, used again a week later. |
+| `DISEASE/Pubic lice/Treat` | Treat | A lotion that kills lice, used again a week later. Coating and striking it is a simplification of this game: in life the body reacts to its bites, but does not kill it that way. |
 | `DISEASE/Pubic lice/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Skin. |
 
 ### HTLV-1 infection
@@ -2809,7 +2809,7 @@ Every word of text the app shows on a disease card. **The two fields to check fi
 
 | Claim id | Field | What the app says |
 |---|---|---|
-| `DISEASE/Pseudomonas pneumonia/Discovered` | Discovered | Pseudomonas aeruginosa was named in 1882 for the blue-green colour it gives pus. |
+| `DISEASE/Pseudomonas pneumonia/Discovered` | Discovered | Pseudomonas aeruginosa was named in 1872, from the Latin for the green rust of copper; it turns pus blue-green. |
 | `DISEASE/Pseudomonas pneumonia/Causes` | Causes | A severe pneumonia, most often in people on a breathing machine in intensive care. |
 | `DISEASE/Pseudomonas pneumonia/Found` | Found | Hospitals everywhere; it lives in sinks, taps and damp equipment. |
 | `DISEASE/Pseudomonas pneumonia/Prevent` | Prevent | Clean equipment and hands, and taking people off breathing machines as soon as possible. |
@@ -2957,8 +2957,8 @@ Every word of text the app shows on a disease card. **The two fields to check fi
 |---|---|---|
 | `DISEASE/Bacillary angiomatosis/Discovered` | Discovered | Caused by Bartonella, the same bacteria as cat-scratch disease; recognised in the 1980s in people with AIDS. |
 | `DISEASE/Bacillary angiomatosis/Causes` | Causes | Red or purple lumps on the skin, made of tangles of new blood vessels, and sometimes in the liver. |
-| `DISEASE/Bacillary angiomatosis/Found` | Found | Wherever there are cats and their fleas; it harms mostly people with advanced HIV. |
-| `DISEASE/Bacillary angiomatosis/Prevent` | Prevent | Treating HIV, and flea control for cats. |
+| `DISEASE/Bacillary angiomatosis/Found` | Found | Wherever there are cats and their fleas, or body lice; it harms mostly people with advanced HIV. |
+| `DISEASE/Bacillary angiomatosis/Prevent` | Prevent | Treating HIV, and keeping cats free of fleas and people free of lice. |
 | `DISEASE/Bacillary angiomatosis/Treat` | Treat | Weeks of antibiotics such as doxycycline. |
 | `DISEASE/Bacillary angiomatosis/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Skin, Liver. |
 
@@ -3221,7 +3221,7 @@ Every word of text the app shows on a disease card. **The two fields to check fi
 
 | Claim id | Field | What the app says |
 |---|---|---|
-| `DISEASE/Sapovirus diarrhoea/Discovered` | Discovered | First seen in Sapporo, in Japan, in 1977, in an outbreak in a children's home. |
+| `DISEASE/Sapovirus diarrhoea/Discovered` | Discovered | Named after Sapporo, in Japan, where it caused an outbreak in a children's home in 1977; it had first been seen in the United Kingdom in 1976. |
 | `DISEASE/Sapovirus diarrhoea/Causes` | Causes | Vomiting and watery diarrhoea for a few days. |
 | `DISEASE/Sapovirus diarrhoea/Found` | Found | Everywhere; from hands and food soiled with faeces. |
 | `DISEASE/Sapovirus diarrhoea/Prevent` | Prevent | Washing hands. |
@@ -3466,7 +3466,7 @@ Every word of text the app shows on a disease card. **The two fields to check fi
 |---|---|---|
 | `DISEASE/Gum disease/Discovered` | Discovered | Porphyromonas gingivalis, one of the bacteria behind it, was given its name in 1988; it cuts up complement, one of the body's alarms. |
 | `DISEASE/Gum disease/Causes` | Causes | Red, swollen gums that bleed; over years the bone that holds the teeth wears away and the teeth loosen. |
-| `DISEASE/Gum disease/Found` | Found | Everywhere; about one adult in five has it badly. |
+| `DISEASE/Gum disease/Found` | Found | Everywhere; more than a billion people have it badly. |
 | `DISEASE/Gum disease/Prevent` | Prevent | Brushing and cleaning between the teeth, and not smoking. |
 | `DISEASE/Gum disease/Treat` | Treat | A dentist cleans the teeth below the gum line; sometimes antibiotics. |
 | `DISEASE/Gum disease/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Mouth and teeth. |
@@ -3570,7 +3570,7 @@ Every word of text the app shows on a disease card. **The two fields to check fi
 | `DISEASE/Head lice/Causes` | Causes | An itchy scalp, with lice and their eggs, called nits, stuck to the hair. |
 | `DISEASE/Head lice/Found` | Found | Everywhere, mostly in schoolchildren; from head to head contact. |
 | `DISEASE/Head lice/Prevent` | Prevent | Not sharing combs and hats, and checking children's hair. |
-| `DISEASE/Head lice/Treat` | Treat | Combing out with a fine comb, and lotions that kill lice. |
+| `DISEASE/Head lice/Treat` | Treat | Combing out with a fine comb, and lotions that kill lice. Coating and striking it is a simplification of this game: in life the body reacts to its bites, but does not kill it that way. |
 | `DISEASE/Head lice/Fact` | Card fact | Head lice carry no disease: they are a nuisance, not a danger. |
 | `DISEASE/Head lice/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Skin. |
 
@@ -3582,8 +3582,8 @@ Every word of text the app shows on a disease card. **The two fields to check fi
 | `DISEASE/Body lice/Causes` | Causes | Itching and scratched skin; the lice live in the seams of clothes and come out to feed. |
 | `DISEASE/Body lice/Found` | Found | Wherever people cannot wash or change their clothes: in war, in refugee camps, and among people without a home. |
 | `DISEASE/Body lice/Prevent` | Prevent | Washing the body, clothes and bedding often, in hot water. |
-| `DISEASE/Body lice/Treat` | Treat | Washing everything in hot water; off the body, the lice die within days. |
-| `DISEASE/Body lice/Fact` | Card fact | Typhus and trench fever spread by body lice killed many of Napoleon's soldiers in the retreat from Moscow in 1812. |
+| `DISEASE/Body lice/Treat` | Treat | Washing everything in hot water; off the body, the lice die within days. Coating and striking it is a simplification of this game: in life the body reacts to its bites, but does not kill it that way. |
+| `DISEASE/Body lice/Fact` | Card fact | Traces of diseases that body lice carry have been found in the remains of Napoleon's soldiers who died in the retreat from Moscow in 1812. |
 | `DISEASE/Body lice/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Skin. |
 
 ### Rat fleas
@@ -3594,8 +3594,8 @@ Every word of text the app shows on a disease card. **The two fields to check fi
 | `DISEASE/Rat fleas/Causes` | Causes | Small, itchy red bites, often round the ankles. |
 | `DISEASE/Rat fleas/Found` | Found | Wherever rats live close to people; the fleas jump to people when their rats die. |
 | `DISEASE/Rat fleas/Prevent` | Prevent | Keeping rats away from homes and food stores. |
-| `DISEASE/Rat fleas/Treat` | Treat | Treating the bites, and getting rid of the rats and their fleas together. |
-| `DISEASE/Rat fleas/Fact` | Card fact | Rat fleas spread the Black Death, which killed about a third of the people of Europe in the 1340s. |
+| `DISEASE/Rat fleas/Treat` | Treat | Treating the bites, and getting rid of the rats and their fleas together. Coating and striking it is a simplification of this game: in life the body reacts to its bites, but does not kill it that way. |
+| `DISEASE/Rat fleas/Fact` | Card fact | Rat fleas carry plague, which killed about a third or more of the people of Europe in the Black Death. Scientists still debate how much of it was spread by rats' fleas, and how much by people's own fleas and lice. |
 | `DISEASE/Rat fleas/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Skin. |
 
 ### Tungiasis
@@ -3606,7 +3606,7 @@ Every word of text the app shows on a disease card. **The two fields to check fi
 | `DISEASE/Tungiasis/Causes` | Causes | Itchy, painful white lumps with a black dot in the middle, mostly on the toes and feet. |
 | `DISEASE/Tungiasis/Found` | Found | Sandy ground in poor communities of South America, Africa and the Caribbean; from walking barefoot. |
 | `DISEASE/Tungiasis/Prevent` | Prevent | Wearing shoes, and floors of cement in homes. |
-| `DISEASE/Tungiasis/Treat` | Treat | Taking the flea out carefully, and keeping the wound clean. |
+| `DISEASE/Tungiasis/Treat` | Treat | Taking the flea out carefully, and keeping the wound clean. Coating and striking it is a simplification of this game: in life the body reacts to its bites, but does not kill it that way. |
 | `DISEASE/Tungiasis/CanInfect` | Can infect (game simplification) | In the game, this disease can damage only: Skin. |
 
 ### Vesicular stomatitis
@@ -3790,7 +3790,7 @@ Every word of text the app shows on a disease card. **The two fields to check fi
 
 | Claim id | Field | What the app says |
 |---|---|---|
-| `DISEASE/Lobomycosis/Discovered` | Discovered | Its fungus, Lacazia loboi, has never been grown in a laboratory; it also infects dolphins. |
+| `DISEASE/Lobomycosis/Discovered` | Discovered | Its fungus, now called Paracoccidioides lobogeorgii, has never been grown in a laboratory; a close cousin infects dolphins. |
 | `DISEASE/Lobomycosis/Causes` | Causes | Smooth, hard lumps like scars on the ears, arms or legs, growing over years. |
 | `DISEASE/Lobomycosis/Found` | Found | The Amazon basin. |
 | `DISEASE/Lobomycosis/Prevent` | Prevent | Protecting cuts in the forest. |

@@ -1730,6 +1730,24 @@ describe('Q26 (docs/LOOK_PLAN.md section 59): the lymph nodes as places', () => 
       expect(add(E, fresh(E, { pool: NODES }), 'Influenza').inNode, name).toBeUndefined();
   });
 
+  it('Filariasis is drawn into its node, and the turn goes on: it has no organ to burrow into', () => {
+    // Until 26 December 2026 the draw named the organ a worm burrows into for every worm, and a worm
+    // that settles in a node has none: the draw threw, in both engines, and the game stopped.
+    for (const [name, E] of ENGINES) {
+      const g = fresh(E, { pool: NODES, written: [['Filariasis']] });
+      expect(
+        () => E.applyAction(g, { action: 'draw' }),
+        `${name}: DRAWING FILARIASIS STOPPED THE GAME`,
+      ).not.toThrow();
+      expect(
+        invs(g).map((iv) => iv['disease']),
+        name,
+      ).toEqual(['Filariasis']);
+      expect(invs(g)[0]?.inNode, name).toBe(true);
+      expect(JSON.stringify(g['log']), name).not.toContain('burrowing');
+    }
+  });
+
   it('a node holds two; a full or wrecked node turns the next away, and it goes on as it always did', () => {
     for (const [name, E] of ENGINES) {
       const g = fresh(E, { pool: NODES });

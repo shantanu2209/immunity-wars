@@ -6485,3 +6485,16 @@ it now"*, and was told his yes was read as agreeing to both. A NET takes none of
 hidden pathogen, one inside a macrophage, and malaria at every stage, which is a protozoan as the
 NET's own refusal already said. The refusal says a NET holds living microbes outside your cells.
 Transfusion malaria went with it, queue Q18 ([`TODO.md`](TODO.md) row 19).
+
+## 137. The lesson told a beginner to tap a button that was not there, in twenty languages
+
+*Found 26 December 2026 by Codex, in the review Shantanu asked it for, on the live app.* On the
+lesson's second and third turns the card said *Tap Plan your turn*. Planning was folded away, alone,
+on 25 November ([`LOOK_PLAN.md`](LOOK_PLAN.md) §37), and the first turn's sentence was changed with
+it; these two were not, and the eighteen languages of 15 December were translated from them. The lit
+button said *Command your cells*. **Nothing here saw it:** the lesson's walk presses what is lit and
+does not read what the card says about it, so 69 beats of 69 passed every time.
+
+**Fixed in all twenty catalogues**, held by `packages/content/src/i18n-buttons.test.ts` with control
+`lesson-names-the-button-that-is-there`. Not in the live app or the Android app until each is next
+deployed.
