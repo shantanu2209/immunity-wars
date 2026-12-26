@@ -1751,6 +1751,19 @@ const CONTROLS: readonly Control[] = [
     expect: 'bn/ui IS MISSING: title.class',
   },
   {
+    id: 'lesson-names-the-button-that-is-there',
+    why: '26 December 2026: the lesson told a beginner to tap Plan your turn, a button gone since 25 November, in twenty languages, and the walk passed because it presses what is lit. With one old sentence put back in Tamil, the test must FAIL naming it.',
+    file: 'packages/content/src/i18n/ta/ui.json',
+    mutate: (t) => {
+      const j = JSON.parse(t) as Record<string, unknown>;
+      const s = (j['strings'] ?? j) as Record<string, string>;
+      const said = s['guide.t3.cards'] ?? '';
+      return t.replace(said, said.replace(s['play.beginCommand'] ?? '', s['reveal.plan'] ?? ''));
+    },
+    gate: 'pnpm --filter @immunity-wars/content exec vitest run src/i18n-buttons.test.ts',
+    expect: 'ta guide.t3.cards NAMES A BUTTON THAT IS NOT THERE',
+  },
+  {
     id: 'hi-placeholders-are-kept',
     why: '24 November 2026, the Hindi edition: a {n} dropped from a translation is a number a player never sees, and the sentence still reads. With the placeholder taken out of one Hindi sentence, the Hindi test must FAIL naming the key.',
     file: 'packages/content/src/i18n/hi/ui.json',
