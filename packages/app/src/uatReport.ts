@@ -42,6 +42,15 @@ export const UatReportSchema = z.object({
   viewport: z.string().optional(),
   note: z.string().max(2000),
   recentActions: z.array(ReportActionSchema).max(MAX_REPORT_ACTIONS),
+  /** What Undo offered, and why not when it did not (26 December 2026). */
+  undo: z
+    .object({
+      available: z.boolean(),
+      moves: z.number(),
+      reason: z.string(),
+      committedBy: z.string().nullable(),
+    })
+    .optional(),
   state: z.record(z.string(), z.unknown()).nullable(),
 });
 
@@ -142,6 +151,7 @@ export function buildUatReport(input: {
     ...(input.viewport ? { viewport: input.viewport } : {}),
     note: input.note.trim().slice(0, 2000),
     recentActions: input.actions.slice(-MAX_REPORT_ACTIONS),
+    ...(input.session ? { undo: input.session.getView().undo } : {}),
     state,
   });
 }

@@ -10,8 +10,8 @@
 import type { CSSProperties, PointerEvent, ReactElement } from 'react';
 import { memo, useEffect, useRef, useState } from 'react';
 
-import { CellGlyph, ResidentCellGlyph } from '../cellArt';
-import { CELL_SPECS, RESIDENTS, colorsFor } from '../cellMetrics';
+import { ResidentCellGlyph } from '../cellArt';
+import { RESIDENTS } from '../cellMetrics';
 import { CELLS, whereIs, laneOf, type Layout, type Placed, type Pt } from './layouts';
 import type { GermGroup, OrganNow, ResidentNow, Unit } from './model';
 import { SHARE } from './share';
@@ -97,51 +97,30 @@ export const CellPiece = memo(function CellPiece({
   d: number;
   picked?: boolean;
   spent?: boolean;
-}): ReactElement | null {
-  const spec = CELL_SPECS.find((s) => s.key === cell);
-  if (!spec) return null;
-  // The sketch's own sizes run from 63 to 100%; on a base they are drawn closer, so that the small
-  // ones stay readable at this size and are still the small ones.
-  const g = d * (0.7 + 0.32 * spec.relativeScale);
-  const tint = colorsFor(spec, 'proposed').fill;
+}): ReactElement {
+  // The picture is the cell on its base; the base is 86% of it across, the rest is for its shadow.
+  const w = d / 0.86;
   return (
-    <div
-      style={{
-        position: 'absolute',
-        left: -d / 2,
-        top: -d / 2,
-        width: d,
-        height: d,
-        borderRadius: '50%',
-        display: 'grid',
-        placeItems: 'center',
-        // The base: a cream rim with the light on its upper edge, round a well in the cell's own colour.
-        background: 'linear-gradient(160deg, #FFFBF0 8%, #F1DDB8 48%, #B7965F 96%)',
-        boxShadow: picked
-          ? '0 0 0 3px #FFE08A, 0 0 16px 5px #FFE08ACC, 0 4px 6px #000A'
-          : '0 0 0 1px #4B3A22AA, 0 4px 6px #000A',
-        filter: spent ? 'grayscale(1) brightness(.6)' : undefined,
-      }}
-    >
-      <div
-        style={{
-          position: 'absolute',
-          inset: d * 0.075,
-          borderRadius: '50%',
-          background: `radial-gradient(circle at 50% 120%, ${tint}88, #14343A 62%, #0A2024)`,
-          boxShadow: 'inset 0 3px 5px #000C, inset 0 -1px 1px #FFFFFF33',
-        }}
+    <div style={{ filter: spent ? 'grayscale(1) brightness(.55)' : undefined }}>
+      {picked ? (
+        <div
+          style={{
+            position: 'absolute',
+            left: -d / 2,
+            top: -d / 2,
+            width: d,
+            height: d,
+            borderRadius: '50%',
+            boxShadow: '0 0 0 3px #FFE08A, 0 0 16px 6px #FFE08ACC',
+          }}
+        />
+      ) : null}
+      <img
+        src={`/art/clay/oval/cell-${cell}.webp`}
+        alt=""
+        draggable={false}
+        style={{ position: 'absolute', left: -w / 2, top: -w / 2, width: w, height: w }}
       />
-      <div
-        style={{
-          position: 'relative',
-          filter: 'url(#clay) drop-shadow(0 2px 1.5px #000B)',
-          display: 'grid',
-          margin: -d,
-        }}
-      >
-        <CellGlyph spec={spec} size={g} />
-      </div>
     </div>
   );
 });
@@ -367,29 +346,6 @@ export function BoardPicture(p: PictureProps): ReactElement {
     >
       <svg width={L.w} height={L.h} style={{ position: 'absolute', inset: 0 }} aria-hidden="true">
         <defs>
-          <filter id="clay" x="-20%" y="-20%" width="140%" height="140%">
-            <feGaussianBlur in="SourceAlpha" stdDeviation="1.6" result="b" />
-            <feSpecularLighting
-              in="b"
-              surfaceScale={3}
-              specularConstant={0.55}
-              specularExponent={16}
-              lightingColor="#fff"
-              result="s"
-            >
-              <fePointLight x={6} y={-14} z={34} />
-            </feSpecularLighting>
-            <feComposite in="s" in2="SourceAlpha" operator="in" result="s2" />
-            <feComposite
-              in="SourceGraphic"
-              in2="s2"
-              operator="arithmetic"
-              k1={0}
-              k2={1}
-              k3={1}
-              k4={0}
-            />
-          </filter>
           <radialGradient id="bead" cx="0.4" cy="0.3" r="0.8">
             <stop offset="0" stopColor="#FFFDF6" />
             <stop offset="1" stopColor="#E9D3A8" />

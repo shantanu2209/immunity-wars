@@ -119,7 +119,9 @@ function revealBySight(g: GameState): void {
     // AN OUTBREAK THE PLAYER MUST NAME (queue Q50): your cells cannot read a germ's name off it.
     // The doctors name it, by a right guess, the lab, or in time, and nothing else does.
     if (iv.unknown && doctorsName) return;
-    const near = Object.values(g.cells).some((c) => c.alive && samePlace(iv, c));
+    // Only the Neutrophil and the Eosinophil are ever spent, so only they carry `alive`; a cell without
+    // it is alive (docs/FINDINGS.md #138).
+    const near = Object.values(g.cells).some((c) => c.alive !== false && samePlace(iv, c));
     if (!near) return;
     delete iv.unseen;
     delete iv.unknown;

@@ -88,6 +88,13 @@ export interface LocalSessionOptions {
   readonly rails?: { readonly dice: () => number };
 }
 
+/** Which invaders are in the body unseen: a move that changes this has shown the player something. */
+const unseenIds = (g: Record<string, unknown>): string =>
+  ((g['invaders'] as { id?: unknown; unseen?: unknown }[] | undefined) ?? [])
+    .filter((iv) => iv.unseen === true)
+    .map((iv) => String(iv.id))
+    .join();
+
 export class LocalSession implements Session {
   readonly self: PlayerRef;
 
@@ -98,7 +105,7 @@ export class LocalSession implements Session {
    * that could carry it. `save()` is the one thing that reads it whole, and it hands it to
    * `Storage` rather than to a caller.
    */
-  private readonly g: Record<string, unknown>;
+  private g: Record<string, unknown>;
 
   private selection: Selection = NO_SELECTION;
   private cached: SessionView;
@@ -110,14 +117,16 @@ export class LocalSession implements Session {
   private saveFailed = false;
   private disposed = false;
 
-  /** Accepted MOVE_CLASS actions this command phase — what an undo unwinds. */
-  private movesThisPhase = 0;
-  /** True once any accepted non-move action has happened this command phase. */
-  private committedThisPhase = false;
+  /**
+   * THE GAME AS IT STOOD BEFORE EACH MOVE THAT CAN STILL BE TAKEN BACK, the newest last. Whole copies,
+   * so that taking one back is exact by construction and does not rest on which fields the engine's
+   * own snapshot happens to hold.
+   */
+  private takeBack: Record<string, unknown>[] = [];
+  /** What stands between the player and an earlier move: the last thing done that was not one. */
+  private barrier: 'none' | 'committed' | 'revealed' | 'resumed' = 'none';
   /** The committing action's name — for the undo reason line. */
   private committedBy: string | null = null;
-  /** True when the game was resumed mid-command: the session has no history of the phase. */
-  private resumedMidCommand = false;
   /** The lesson's dice, while the game is on rails; null for every other game. */
   private dice: (() => number) | null;
 
@@ -128,11 +137,9 @@ export class LocalSession implements Session {
     this.now = opts.now ?? ((): number => Date.now());
     this.saveId = opts.saveId ?? 'current';
     this.dice = opts.rails?.dice ?? null;
-    // A RESUMED game mid-command has an engine snapshot stack and no session history: whether
-    // a committing action happened is unknowable from the state, so undo is conservatively
-    // unavailable for the rest of that phase. A fresh game has an empty stack and is clean.
-    this.committedThisPhase = ((g['undo'] as unknown[] | undefined)?.length ?? 0) > 0;
-    this.resumedMidCommand = this.committedThisPhase;
+    // A game RESUMED mid-command has no history here: what was done before it was closed cannot be
+    // taken back. A move made from now on can.
+    if (((g['undo'] as unknown[] | undefined)?.length ?? 0) > 0) this.barrier = 'resumed';
     this.cached = this.build();
   }
 
@@ -212,6 +219,12 @@ export class LocalSession implements Session {
     // Undo never reaches the engine directly: the session rule decides (types.ts, `undo`).
     if (name === 'undo') return this.undoMoves();
 
+    // Copied before a move, and kept only if the move is made and can be taken back.
+    const before = MOVE_CLASS.has(name)
+      ? (JSON.parse(JSON.stringify(this.g)) as Record<string, unknown>)
+      : null;
+    const hidden = before === null ? '' : unseenIds(this.g);
+
     const result = onDice(this.dice, () =>
       call('applyAction', this.g, { ...action, pid: this.self }),
     ) as {
@@ -224,23 +237,19 @@ export class LocalSession implements Session {
     // rejected COMMITTING action does not end undo (ruling point 3).
     if (!result.ok) return { ok: false, error: result.error ?? 'rejected' };
 
-    if (name === 'beginCommand') {
-      this.movesThisPhase = 0;
-      this.committedThisPhase = false;
-      this.committedBy = null;
-      this.resumedMidCommand = false;
-    } else if (PHASE_BOUNDARY.has(name)) {
+    if (name === 'beginCommand' || PHASE_BOUNDARY.has(name)) {
       // Selection clears at phase boundaries — in the session, so every consumer agrees.
-      this.selection = NO_SELECTION;
-      this.movesThisPhase = 0;
-      this.committedThisPhase = false;
+      if (name !== 'beginCommand') this.selection = NO_SELECTION;
+      this.takeBack = [];
+      this.barrier = 'none';
       this.committedBy = null;
-      this.resumedMidCommand = false;
-    } else if (MOVE_CLASS.has(name)) {
-      this.movesThisPhase += 1;
+    } else if (before !== null && unseenIds(this.g) === hidden) {
+      this.takeBack.push(before);
     } else {
-      if (!this.committedThisPhase) this.committedBy = name;
-      this.committedThisPhase = true;
+      // A committing action, or a move that showed what a germ is: what is before it stays done.
+      this.takeBack = [];
+      this.barrier = before === null ? 'committed' : 'revealed';
+      this.committedBy = before === null ? name : null;
     }
 
     this.cached = this.build();
@@ -360,22 +369,15 @@ export class LocalSession implements Session {
   }
 
   /**
-   * Unwind EVERY move of this command phase (ruling point 2), or refuse.
-   *
-   * Loops the engine's one-snapshot `undo` until its stack is empty rather than counting
-   * moves: the engine pushes a snapshot BEFORE it checks an undoable action, so a rejected
-   * `produce` leaves a snapshot behind too. Emptying the stack is what lands exactly at the
-   * phase start. (The engine caps the stack at 60; with single-digit action points a phase
-   * cannot reach it.)
+   * TAKE BACK THE LAST MOVE, or refuse. One press takes one move back, and any move made since the last
+   * committing action can be (ruled 26 December 2026; `types.ts`, `undo`).
    */
   private async undoMoves(): Promise<ActionOutcome> {
-    if (!this.undoAvailability().available) return { ok: false, error: 'Nothing to undo.' };
-    let guard = 0;
-    while (((this.g['undo'] as unknown[] | undefined)?.length ?? 0) > 0 && guard < 100) {
-      call('undo', this.g);
-      guard += 1;
+    const before = this.takeBack.pop();
+    if (before === undefined || String(this.g['phase']) !== 'command') {
+      return { ok: false, error: 'Nothing to undo.' };
     }
-    this.movesThisPhase = 0;
+    this.g = before;
     this.cached = this.build();
     this.emit({ kind: 'view', view: this.cached });
     await this.autosave();
@@ -384,20 +386,18 @@ export class LocalSession implements Session {
 
   private undoAvailability(): UndoAvailability {
     const inCommand = String(this.g['phase']) === 'command';
-    const available = inCommand && !this.committedThisPhase && this.movesThisPhase > 0;
-    // The gates in the order they are checked, so the reason is the FIRST closed one.
-    const reason: UndoAvailability['reason'] = available
-      ? 'available'
-      : !inCommand
-        ? 'not-command'
-        : this.resumedMidCommand
-          ? 'resumed'
-          : this.committedThisPhase
-            ? 'committed'
-            : 'no-moves';
+    const moves = inCommand ? this.takeBack.length : 0;
+    const reason: UndoAvailability['reason'] =
+      moves > 0
+        ? 'available'
+        : !inCommand
+          ? 'not-command'
+          : this.barrier === 'none'
+            ? 'no-moves'
+            : this.barrier;
     return {
-      available,
-      moves: available ? this.movesThisPhase : 0,
+      available: moves > 0,
+      moves,
       reason,
       committedBy: reason === 'committed' ? this.committedBy : null,
     };

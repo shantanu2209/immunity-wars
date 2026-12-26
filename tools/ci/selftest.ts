@@ -2143,6 +2143,44 @@ const CONTROLS: readonly Control[] = [
     expect: 'SAVED BOTH NOT EARNED',
   },
   {
+    id: 'queue-q28-every-cell-sees',
+    why: 'FINDINGS #138: a cell that carries no `alive` is alive, and sees a hidden germ it stands with. With only the cells that carry it counted, the queue’s test must FAIL saying the Monocyte did not see it.',
+    file: 'packages/engine/src/actions.ts',
+    mutate: (t) =>
+      t.replace('c.alive !== false && samePlace(iv, c)', 'c.alive && samePlace(iv, c)'),
+    gate: 'pnpm --filter @immunity-wars/equivalence exec vitest run src/queue-rules.test.ts',
+    expect: 'THE macrophage STOOD WITH IT AND DID NOT SEE IT',
+  },
+  {
+    id: 'undo-any-move-since-the-last-action',
+    why: 'Section 91 (26 December 2026): a plain move after an antibody was refused. With a committing action ending undo for the rest of the turn again, the undo test must FAIL saying a plain move could not be taken back.',
+    file: 'packages/session/src/local.ts',
+    mutate: (t) =>
+      t.replace(
+        '      this.takeBack.push(before);',
+        "      if (this.barrier !== 'committed') this.takeBack.push(before);",
+      ),
+    gate: 'pnpm --filter @immunity-wars/session-tests exec vitest run src/undo-rule.test.ts',
+    expect: 'A PLAIN MOVE COULD NOT BE TAKEN BACK',
+  },
+  {
+    id: 'undo-restores-the-whole-game',
+    why: 'Section 91: taking a move back puts the game back exactly. With the copy missing one thing a move changes, the undo test must FAIL saying it did not.',
+    file: 'packages/session/src/local.ts',
+    mutate: (t) =>
+      t.replace('    this.g = before;', "    this.g = { ...before, ap: this.g['ap'] };"),
+    gate: 'pnpm --filter @immunity-wars/session-tests exec vitest run src/undo-rule.test.ts',
+    expect: 'TAKING A MOVE BACK DID NOT RESTORE THE GAME',
+  },
+  {
+    id: 'undo-keeps-what-was-shown',
+    why: 'Section 91 and queue Q28: a move that shows what an unseen germ is stays made, or undo is a free look. With what is unseen no longer read, the undo test must FAIL saying the look was offered back.',
+    file: 'packages/session/src/local.ts',
+    mutate: (t) => t.replace('before !== null && unseenIds(this.g) === hidden', 'before !== null'),
+    gate: 'pnpm --filter @immunity-wars/session-tests exec vitest run src/undo-rule.test.ts',
+    expect: 'A LOOK AT A HIDDEN GERM WAS OFFERED BACK',
+  },
+  {
     id: 'oval-forecast-is-the-engines',
     why: 'Section 91: the oval board says an organ will be hurt only when it will. With a worm forecast to hurt the organ it settles in, the board test must FAIL saying an organ forecast to be hurt was not.',
     file: 'packages/app/src/prototypes/boards/model.ts',

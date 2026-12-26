@@ -70,26 +70,30 @@ export interface SessionView {
    *
    * Movement is repositioning: no dice, no hidden information. Everything else is commitment —
    * attacks roll dice, engulf consumes a target, produce changes the pool — and undoing those
-   * would re-roll a bad die. So undo is available during the command phase only while every
-   * accepted action this phase has been a move; the first accepted committing action ends it
-   * for the phase; a REJECTED committing action does not (nothing happened). An undo unwinds
-   * ALL the moves back to the start of the phase, action points included. The engine's own
-   * snapshot stack knows none of this and is frozen; `LocalSession` tracks it.
+   * would re-roll a bad die.
+   *
+   * ANY MOVE MADE SINCE THE LAST COMMITTING ACTION CAN BE TAKEN BACK, one at a time, the last first
+   * (ruled 26 December 2026, docs/LOOK_PLAN.md §91). Until then the first committing action of a turn
+   * ended undo for the whole of it, so a plain move after an antibody was refused; and an undo took
+   * back every move of the turn at once. A REJECTED action changes nothing here. One move cannot be
+   * taken back: the one that brings a cell to a germ that arrived unseen, because it shows what the
+   * germ is.
    */
   readonly undo: UndoAvailability;
 }
 
 export interface UndoAvailability {
   readonly available: boolean;
-  /** Accepted moves this command phase — what an undo would unwind. 0 when unavailable. */
+  /** Moves that can be taken back, one to an undo. 0 when unavailable. */
   readonly moves: number;
   /**
    * WHY undo is unavailable — instrumentation asked for at the S25 pass (Shantanu, 4 Sep 2026,
    * item 2): undo was seen unavailable when it should not have been, unreproducibly. The
    * session says which of its four gates closed, so the next sighting is read, not guessed:
-   * `not-command` (no command phase in progress), `no-moves` (nothing accepted this phase that
-   * undo could unwind), `committed` (a committing action ended it — `committedBy` names it),
-   * `resumed` (the game was resumed mid-command and the session has no history of the phase).
+   * `not-command` (no command phase in progress), `no-moves` (no move made yet this phase),
+   * `committed` (a committing action was the last thing done — `committedBy` names it), `revealed`
+   * (the last move showed what an unseen germ is), `resumed` (the game was resumed mid-command, and
+   * nothing has been moved since).
    * `multiplayer` (P3.4; v4 from 27 September 2026): a `RelaySession` whose player has no moves
    * of their own to take back: none yet this phase, a committing action since, or another player
    * has acted since. The engine's one undo stack is the whole table's, so the room allows an undo
@@ -97,8 +101,8 @@ export interface UndoAvailability {
    * `available` when it is.
    */
   readonly reason:
-    'available' | 'not-command' | 'no-moves' | 'committed' | 'resumed' | 'multiplayer';
-  /** The action that ended undo this phase, when `reason` is `committed`. */
+    'available' | 'not-command' | 'no-moves' | 'committed' | 'revealed' | 'resumed' | 'multiplayer';
+  /** The action that was the last thing done, when `reason` is `committed`. */
   readonly committedBy: string | null;
 }
 

@@ -2229,6 +2229,23 @@ describe('Q28 (docs/LOOK_PLAN.md section 62): the Eyes', () => {
     }
   });
 
+  it('every cell that can walk sees it, not only the two that can be spent', () => {
+    for (const [name, E] of ENGINES)
+      for (const k of ['macrophage', 'neutrophil', 'tcell', 'helper', 'nk', 'eosinophil']) {
+        const g = drawWith(E, 1, false);
+        g['phase'] = 'command' as never;
+        const iv = invs(g)[0] as Inv;
+        Object.assign(cells(g)[k] as Raw, {
+          zone: iv.zone,
+          lane: iv.lane,
+          organ: iv.organ,
+          step: iv.step,
+        });
+        E.applyAction(g, { action: 'produce', family: 'EXB' } as never);
+        expect(iv.unseen, `${name}: THE ${k} STOOD WITH IT AND DID NOT SEE IT`).toBeUndefined();
+      }
+  });
+
   it('an infection met only unseen cannot be vaccinated against until a cell has seen it', () => {
     for (const [name, E] of ENGINES) {
       const g = drawWith(E, 1, false);

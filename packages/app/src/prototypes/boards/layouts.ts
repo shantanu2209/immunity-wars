@@ -116,7 +116,7 @@ export function oval(w: number, h: number): Layout {
   const cx = w / 2;
   const cy = h / 2;
   const cell = 39 * k;
-  const dish = { x: cx - cell * 2.8, y: cy - cell * 1.18, w: cell * 5.6, h: cell * 2.36 };
+  const dish = { x: cx - cell * 2.95, y: cy - cell * 1.18, w: cell * 5.9, h: cell * 2.36 };
   const out = rim([cx, cy], [cx - 28 * k, cy - 26 * k], 2.5);
   const edge = rim([cx, cy], [dish.w / 2 + 2, dish.h / 2 + 2], 2.6);
   // Clockwise from the right.
@@ -150,7 +150,7 @@ export function oval(w: number, h: number): Layout {
   const cells: Record<string, Pt> = {};
   CELLS.forEach((c, i) => {
     const top = i < 4;
-    cells[c] = [cx - p * 0.4 + (top ? i - 1.5 : i - 5) * p, cy + (top ? -1 : 1) * (p / 2)];
+    cells[c] = [cx + (top ? i - 1.5 : i - 5) * p, cy + (top ? -1 : 1) * (p / 2)];
   });
   return {
     w,
@@ -158,11 +158,12 @@ export function oval(w: number, h: number): Layout {
     lanes,
     cells,
     dish,
+    // Beside your cells, two on each side.
     hub: [
-      [cx + p * 2.14, cy - p * 0.3],
-      [cx + p * 2.05, cy + p * 0.52],
-      [cx + p * 1.3, cy + p * 0.52],
-      [cx - p * 2.12, cy + p * 0.45],
+      [cx + p * 1.92, cy + p * 0.5],
+      [cx - p * 1.92, cy + p * 0.5],
+      [cx + p * 2.34, cy - p * 0.16],
+      [cx - p * 2.34, cy - p * 0.16],
     ],
     size: {
       cell,

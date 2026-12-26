@@ -54,7 +54,9 @@ import {
 } from 'react';
 
 import { BUSY_PLACED, BUSY_WRITTEN } from './opening';
-import { BoardPicture, CellPiece, type Tap } from './BoardPicture';
+import { UatReportModal } from '../../UatReportModal';
+import { ReportActionLog, buildUatReport, downloadUatReport } from '../../uatReport';
+import { BoardPicture, type Tap } from './BoardPicture';
 import { laneOf, oval } from './layouts';
 import {
   antibodyFor,
@@ -91,6 +93,17 @@ const DICE_MS = 1400;
 const dealNo = (): number =>
   Number(new URLSearchParams(location.search).get('deal') ?? 0) ||
   1 + Math.floor(Math.random() * 1e9);
+
+/** The build a report names. */
+const UAT_BUILD = import.meta.env.VITE_UAT_BUILD ?? import.meta.env.MODE;
+
+/** Why there is nothing to take back, in the words of what was last done. */
+const whyNoUndo = (u: SessionView['undo'] | undefined): string =>
+  u?.reason === 'committed'
+    ? 'Undo takes back moves. The last thing you did was an action, and those stay done.'
+    : u?.reason === 'revealed'
+      ? 'That move showed you what a hidden germ is, so it stays done.'
+      : 'No move to take back yet.';
 
 async function newGame(difficulty: Difficulty, opening: Opening): Promise<LocalSession> {
   const mode = MODES.find((m) => m.id === 'fullBody');
@@ -249,6 +262,9 @@ export function BoardPlay(): ReactElement {
   const [unread, setUnread] = useState(true);
   const [known, setKnown] = useState<ReadonlySet<string>>(new Set());
   const session = useRef<LocalSession | null>(null);
+  /** What was done, for a report of this very game (UAT only, as this page is). */
+  const log = useRef(new ReportActionLog());
+  const [reporting, setReporting] = useState(false);
   const before = useRef<ViewState | null>(null);
 
   useEffect(() => {
@@ -260,7 +276,8 @@ export function BoardPlay(): ReactElement {
   const start = useCallback((d: Difficulty, o: Opening): void => {
     void newGame(d, o).then((s) => {
       session.current?.dispose();
-      session.current = s;
+      log.current.clear();
+      session.current = log.current.attach(s);
       setBeat(null);
       setStory([]);
       setNote(null);
@@ -657,17 +674,7 @@ export function BoardPlay(): ReactElement {
         >
           <span>
             {row.label}
-            <span
-              style={{
-                display: '-webkit-box',
-                WebkitBoxOrient: 'vertical',
-                WebkitLineClamp: 2,
-                overflow: 'hidden',
-                font: '700 12px/1.2 Nunito, sans-serif',
-              }}
-            >
-              {row.reason}
-            </span>
+            <Small>{row.reason}</Small>
           </span>
         </Clay>
       );
@@ -722,7 +729,13 @@ export function BoardPlay(): ReactElement {
     return (
       <Card
         title={cellDisplayName(k)}
-        sub={c?.alive === false ? `Spent. Back on turn ${String(ready ?? '?')}` : cellRoleText(k)}
+        sub={
+          c?.alive === false
+            ? `Spent. Back on turn ${String(ready ?? '?')}`
+            : glow.length > 0
+              ? 'Drag or tap to a lit step, 1 AP'
+              : cellRoleText(k)
+        }
       >
         {actions()}
         {offered.buttons
@@ -734,11 +747,11 @@ export function BoardPlay(): ReactElement {
               hook={`act:${b.action}`}
               onPress={() => void send(b.params, 'move')}
             >
-              <span>Back to the blood</span>
+              <span>To the blood</span>
               <Ap n={1} />
             </Clay>
           ))}
-        <Soft>{glow.length > 0 ? 'Tap a glowing step, or drag the cell there. 1 AP.' : ''}</Soft>
+        {dockRows(view).length === 0 ? <Soft>{offered.reason ?? cellRoleText(k)}</Soft> : null}
       </Card>
     );
   };
@@ -748,10 +761,7 @@ export function BoardPlay(): ReactElement {
     if (!view || !offered) return null;
     const caps = view.queries.perFamily['capFam'] as Record<string, unknown> | undefined;
     return (
-      <Card
-        title="Make antibodies"
-        sub={short ? undefined : '1 AP each. Green fits a germ that is here now.'}
-      >
+      <Card title="Make antibodies" sub={short ? undefined : '1 AP each. Green fits a germ here.'}>
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 6 }}>
           {CLASSES.map((f) => {
             const made = produceFor(view, f);
@@ -770,7 +780,7 @@ export function BoardPlay(): ReactElement {
                   made.offer ? void send(made.offer.params, 'coat') : setNote(made.reason)
                 }
                 style={{
-                  minHeight: 48,
+                  minHeight: 46,
                   padding: 0,
                   border: 0,
                   borderRadius: 13,
@@ -800,7 +810,58 @@ export function BoardPlay(): ReactElement {
             );
           })}
         </div>
-        {actions()}
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6 }}>
+          {dockRows(view).map((row) => {
+            const one = offered.board.find((o) => o.id === row.offerId);
+            return (
+              <button
+                key={row.action}
+                type="button"
+                className="iw-press"
+                data-press={`${one ? 'act' : row.available ? 'aim' : 'no'}:${row.action}`}
+                aria-disabled={!row.available}
+                onClick={() => {
+                  if (one) void send(one.params, attackSound(row.action));
+                  else if (row.available)
+                    setFocus({ kind: 'cell', cell: 'bcell', aim: row.action });
+                  else setNote(row.reason);
+                }}
+                style={{
+                  minHeight: 46,
+                  minWidth: 0,
+                  padding: '2px 4px',
+                  border: 0,
+                  borderRadius: 13,
+                  marginBottom: 3,
+                  color: row.available ? INK : '#5C5066',
+                  background: row.available ? 'linear-gradient(#8AF3DA, #55D9BA)' : '#E6D3AE',
+                  boxShadow: row.available
+                    ? '0 3.5px 0 #2B9B82, 0 5px 8px #0004'
+                    : 'inset 0 2px 4px #A98F6699',
+                }}
+              >
+                <span style={{ display: 'block', font: LABEL }}>{row.verb}</span>
+                <span
+                  style={{
+                    display: 'block',
+                    font: '700 12px/1.15 Nunito, sans-serif',
+                    overflow: 'hidden',
+                    textOverflow: 'ellipsis',
+                    whiteSpace: 'nowrap',
+                  }}
+                >
+                  {row.available
+                    ? `${row.target ?? ''}`
+                    : Number(g['ap'] ?? 0) === 0
+                      ? 'no AP left'
+                      : CLASSES.some((f) => (ab[f] ?? 0) > 0)
+                        ? 'none fits'
+                        : 'none in store'}
+                </span>
+              </button>
+            );
+          })}
+        </div>
       </Card>
     );
   };
@@ -997,7 +1058,6 @@ export function BoardPlay(): ReactElement {
     restCard()
   );
   const undo = command && view.undo.available;
-  const lab = focus.kind === 'cell' && focus.cell === 'bcell' && command;
 
   return (
     <div
@@ -1138,7 +1198,7 @@ export function BoardPlay(): ReactElement {
             {note}
           </div>
         ) : null}
-        {lab || (short && reading) ? null : (
+        {(command && focus.kind === 'cell') || (short && reading) ? null : (
           <button
             type="button"
             className="iw-press"
@@ -1189,9 +1249,7 @@ export function BoardPlay(): ReactElement {
               data-press="undo"
               aria-disabled={!undo}
               onClick={() =>
-                undo
-                  ? void send({ action: 'undo' }, 'tap')
-                  : setNote('Undo takes back moves only, until you attack or make something.')
+                undo ? void send({ action: 'undo' }, 'tap') : setNote(whyNoUndo(view?.undo))
               }
               style={{
                 width: 50,
@@ -1309,6 +1367,18 @@ export function BoardPlay(): ReactElement {
                 <Centre>Medicines</Centre>
               </Clay>
             </div>
+            <div style={{ width: 140 }}>
+              <Clay
+                kind="rest"
+                hook="report"
+                onPress={() => {
+                  setMenu(false);
+                  setReporting(true);
+                }}
+              >
+                <Centre>Report issue</Centre>
+              </Clay>
+            </div>
             <div style={{ width: 130 }}>
               <Clay
                 kind="rest"
@@ -1336,9 +1406,30 @@ export function BoardPlay(): ReactElement {
           </div>
         </Over>
       ) : null}
-      <span hidden>
-        <CellPiece cell="bcell" d={10} />
-      </span>
+      {reporting ? (
+        <UatReportModal
+          build={UAT_BUILD}
+          screen="oval"
+          turn={Number(view?.game['turn'] ?? 0)}
+          phase={phase}
+          actionCount={log.current.list().length}
+          onCancel={() => setReporting(false)}
+          onDownload={(text) => {
+            downloadUatReport(
+              buildUatReport({
+                session: session.current,
+                view: view?.game ?? null,
+                build: UAT_BUILD,
+                screen: 'oval',
+                note: text,
+                actions: log.current.list(),
+                viewport: `${String(size.w)}x${String(size.h)}`,
+              }),
+            );
+            setReporting(false);
+          }}
+        />
+      ) : null}
     </div>
   );
 }
