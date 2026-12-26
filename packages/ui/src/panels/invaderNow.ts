@@ -9,7 +9,9 @@ import type { InspectInvader } from '../board/Board';
 import { t } from '../i18n';
 import { residentDisplayName } from '../names';
 
-export function invaderNowLine(iv: InspectInvader): string | null {
+export function invaderNowLine(
+  iv: Pick<InspectInvader, 'type' | 'hiddenIn' | 'organ' | 'stage'>,
+): string | null {
   if (iv.hiddenIn === 'macrophage' && iv.organ) {
     return t('inspect.hiddenInMacrophage', { name: residentDisplayName(iv.organ) });
   }

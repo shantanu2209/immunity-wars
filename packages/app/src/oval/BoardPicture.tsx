@@ -10,8 +10,8 @@
 import type { CSSProperties, PointerEvent, ReactElement } from 'react';
 import { memo, useEffect, useRef, useState } from 'react';
 
-import { ResidentCellGlyph } from '../cellArt';
-import { RESIDENTS } from '../cellMetrics';
+import { ResidentCellGlyph } from '../prototypes/cellArt';
+import { RESIDENTS } from '../prototypes/cellMetrics';
 import { CELLS, whereIs, laneOf, type Layout, type Placed, type Pt } from './layouts';
 import type { GermGroup, OrganNow, ResidentNow, Unit } from './model';
 import { SHARE } from './share';

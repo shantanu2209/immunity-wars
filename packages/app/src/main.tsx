@@ -80,7 +80,7 @@ import {
 } from '@immunity-wars/ui';
 import { COLOUR, KitButton, kitAudio } from '@immunity-wars/ui/kit';
 import { encodeUsage, type UsageKey } from '@immunity-wars/protocol';
-import { useEffect, useMemo, useRef, useState, type ReactElement } from 'react';
+import { Suspense, lazy, useEffect, useMemo, useRef, useState, type ReactElement } from 'react';
 import { createRoot } from 'react-dom/client';
 
 import {
@@ -131,6 +131,10 @@ import {
 import { UatReportBanner, UatReportModal } from './UatReportModal';
 
 const TUTOR = TUTOR_BUILD ? fetchTutor() : null;
+/** The oval board's play screen, in the UAT build alone: null, and not built, everywhere else. */
+const OvalPlay = TUTOR_BUILD
+  ? lazy(() => import('./oval/OvalPlay').then((m) => ({ default: m.OvalPlay })))
+  : null;
 const OFFERED_MODES = offeredModes(TUTOR_BUILD);
 const OFFERED_SCENARIOS = offeredScenarios(TUTOR_BUILD);
 /** THE SCHOOL PILOT (15 December 2026): on the test builds only; `classroom.ts` says what it sends. */
@@ -471,6 +475,8 @@ function App({
     return session;
   };
 
+  /** The player asked for the board as it was, until the app is opened again. */
+  const [oldBoard, setOldBoard] = useState(false);
   /** UAT-only issue report state (`TUTOR_BUILD` only; never active in public or store builds). */
   const reportLogRef = useRef<ReportActionLog | null>(TUTOR_BUILD ? new ReportActionLog() : null);
   const reportFileRef = useRef<HTMLInputElement | null>(null);
@@ -1289,6 +1295,14 @@ function App({
     }
 
     // Settings or Help over the paused game: the game stays mounted underneath, hidden.
+    // THE OVAL BOARD (docs/LOOK_PLAN.md section 91), on UAT, for a game played alone. The lesson, an outbreak
+    // and a game played together are still on the board as it was.
+    const ovalGame =
+      OvalPlay !== null &&
+      !oldBoard &&
+      roomRef.current === null &&
+      !guided &&
+      scenarioRef.current === null;
     const overPlay =
       screen.name === 'settings' || screen.name === 'help' || screen.name === 'library';
     return (
@@ -1301,49 +1315,61 @@ function App({
           {TUTOR_BUILD && activeReport !== null ? (
             <UatReportBanner report={activeReport} onDismiss={() => setActiveReport(null)} />
           ) : null}
-          <PlayScreen
-            key={gameId}
-            session={session}
-            // THE GUIDED GAME: the lesson this game is. Not while the menu is up: the menu is the
-            // player's, and the light would stand between them and it.
-            guide={
-              guided && !paused
-                ? { lesson: LESSON, onEnd: endGuide, start: guideStart, onChapter }
-                : null
-            }
-            // A GAME PLAYED TOGETHER: the room as the relay last described it, and who this is.
-            table={roomRef.current !== null && lobby !== null ? lobby : null}
-            // THE CAPTAIN HANDS A WAITING PIECE ON (piece C, ruling 4); the room says no if it may not.
-            onAssignSeat={(seat, to) => inRoom((r) => r.assignSeat(seat, to))}
-            tableRefusal={connectionLost ? null : lobbyRefusal}
-            // THE TABLE'S FIXED MESSAGES (protocol v3): what has been said, and saying one.
-            tableSaid={tableSaid}
-            onSay={roomRef.current !== null ? (m) => roomRef.current?.say(m) : null}
-            onGameEnd={onGameEnd}
-            story={scenarioRef.current !== null ? storyOf(scenarioRef.current.def) : null}
-            renderControls={() => (
-              // THE MENU, an icon at the right of the play screen's top bar (piece 5 of the play
-              // screen, for-P2.7.md §19): the turn and the AP are the bar's own now, and the deck's
-              // count left it.
-              // Drawn in Clay since stage L4, like the bar it sits in: the kit's resting button.
-              // A dot on it when a newer version is ready, and not during the lesson.
-              <KitButton
-                data-menu=""
-                aria-label={newerReady && !guided ? t('play.pauseUpdate') : t('play.pause')}
-                onPress={() => setPaused(true)}
-                style={{
-                  width: 44,
-                  minHeight: 44,
-                  padding: 0,
-                  flex: '0 0 auto',
-                  position: 'relative',
-                }}
-              >
-                <MenuIcon />
-                {newerReady && !guided ? <UpdateDot /> : null}
-              </KitButton>
-            )}
-          />
+          {ovalGame ? (
+            <Suspense fallback={null}>
+              <OvalPlay
+                key={gameId}
+                session={session}
+                onMenu={() => setPaused(true)}
+                onGameEnd={onGameEnd}
+                onUpright={() => setOldBoard(true)}
+              />
+            </Suspense>
+          ) : (
+            <PlayScreen
+              key={gameId}
+              session={session}
+              // THE GUIDED GAME: the lesson this game is. Not while the menu is up: the menu is the
+              // player's, and the light would stand between them and it.
+              guide={
+                guided && !paused
+                  ? { lesson: LESSON, onEnd: endGuide, start: guideStart, onChapter }
+                  : null
+              }
+              // A GAME PLAYED TOGETHER: the room as the relay last described it, and who this is.
+              table={roomRef.current !== null && lobby !== null ? lobby : null}
+              // THE CAPTAIN HANDS A WAITING PIECE ON (piece C, ruling 4); the room says no if it may not.
+              onAssignSeat={(seat, to) => inRoom((r) => r.assignSeat(seat, to))}
+              tableRefusal={connectionLost ? null : lobbyRefusal}
+              // THE TABLE'S FIXED MESSAGES (protocol v3): what has been said, and saying one.
+              tableSaid={tableSaid}
+              onSay={roomRef.current !== null ? (m) => roomRef.current?.say(m) : null}
+              onGameEnd={onGameEnd}
+              story={scenarioRef.current !== null ? storyOf(scenarioRef.current.def) : null}
+              renderControls={() => (
+                // THE MENU, an icon at the right of the play screen's top bar (piece 5 of the play
+                // screen, for-P2.7.md §19): the turn and the AP are the bar's own now, and the deck's
+                // count left it.
+                // Drawn in Clay since stage L4, like the bar it sits in: the kit's resting button.
+                // A dot on it when a newer version is ready, and not during the lesson.
+                <KitButton
+                  data-menu=""
+                  aria-label={newerReady && !guided ? t('play.pauseUpdate') : t('play.pause')}
+                  onPress={() => setPaused(true)}
+                  style={{
+                    width: 44,
+                    minHeight: 44,
+                    padding: 0,
+                    flex: '0 0 auto',
+                    position: 'relative',
+                  }}
+                >
+                  <MenuIcon />
+                  {newerReady && !guided ? <UpdateDot /> : null}
+                </KitButton>
+              )}
+            />
+          )}
           {paused ? (
             <PauseSheet
               onResume={() => setPaused(false)}

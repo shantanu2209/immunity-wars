@@ -34,6 +34,21 @@ import { UpdateNow } from './UpdateNow';
 /** Room above each button for the one before it to stand on its edge. */
 const BTN: CSSProperties = { marginTop: 12 };
 /** What a way out does, said under its name on the same button. */
+/** A phone held sideways has no room for a column of eight: two columns there. */
+const SIDEWAYS = `@media (orientation: landscape) and (max-height: 520px) {
+  [data-pause-menu] {
+    width: min(92vw, 640px) !important;
+    max-height: 100%;
+    overflow-y: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px 12px;
+    padding: 6px 14px 12px !important;
+  }
+  [data-pause-menu] > button { margin-top: 4px !important; min-height: 44px !important; }
+  [data-pause-menu] > p, [data-pause-menu] > div { grid-column: 1 / -1; }
+}`;
+
 const NOTE: CSSProperties = { ...TYPE.body, fontSize: '0.8125rem' };
 
 export function PauseSheet({
@@ -93,6 +108,7 @@ export function PauseSheet({
         boxSizing: 'border-box',
       }}
     >
+      <style>{SIDEWAYS}</style>
       <div
         ref={card}
         {...modalProps(t('play.pause'))}

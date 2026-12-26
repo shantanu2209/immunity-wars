@@ -111,7 +111,7 @@ function rim(c: Pt, r: Pt, n: number): (f: number) => Pt {
  * its edge, not toward its centre, so that they do not bunch there. On the S25 that is 23 px from step
  * to step along the tightest lane and 27 between lanes, where a plain ellipse gave 17 and 24.
  */
-export function oval(w: number, h: number): Layout {
+export function oval(w: number, h: number, organs: readonly string[] = HEAD_TO_FOOT): Layout {
   const k = scaleOf(w, h);
   const cx = w / 2;
   const cy = h / 2;
@@ -119,16 +119,16 @@ export function oval(w: number, h: number): Layout {
   const dish = { x: cx - cell * 2.95, y: cy - cell * 1.18, w: cell * 5.9, h: cell * 2.36 };
   const out = rim([cx, cy], [cx - 28 * k, cy - 26 * k], 2.5);
   const edge = rim([cx, cy], [dish.w / 2 + 2, dish.h / 2 + 2], 2.6);
-  // Clockwise from the right.
+  // Clockwise from the foot of the left side: the ways in up it, then the organs round the rest, head
+  // to foot. Only the organs this game has, so that a body with seven has no gaps.
   const order = [
-    ...HEAD_TO_FOOT.slice(6).map((o) => `organ:${o}`),
     ...[...WAYS].reverse().map((r) => `route:${r}`),
-    ...HEAD_TO_FOOT.slice(0, 6).map((o) => `organ:${o}`),
+    ...HEAD_TO_FOOT.filter((o) => organs.includes(o)).map((o) => `organ:${o}`),
   ];
   const lanes: Record<string, Lane> = {};
   order.forEach((id, i) => {
-    // A turn of one and a half places puts the ways in, with their five steps, on the long left side.
-    const f = (i - 1.5) / order.length;
+    // The ways in, with their five steps, are centred on the long left side.
+    const f = 0.5 + (i - (WAYS.length - 1) / 2) / order.length;
     const coin = out(f);
     const from = edge(f);
     const [kind, key = ''] = id.split(':');

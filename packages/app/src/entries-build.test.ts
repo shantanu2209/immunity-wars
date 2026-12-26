@@ -76,7 +76,11 @@ describe('both entries build', { timeout: 180_000 }, () => {
   it('the kit page and the Clay art are built and served', () => {
     expect(existsSync(join(out, 'kit.html'))).toBe(true);
     expect(existsSync(join(out, 'measure.html'))).toBe(true);
-    // The oval board before it goes into the play screen, and the cells' page, are UAT's alone.
+    expect(
+      readdirSync(join(out, 'assets')).filter((f) => f.startsWith('OvalPlay')),
+      'THE OVAL PLAY SCREEN IS IN THE PUBLIC BUILD',
+    ).toEqual([]);
+    // The oval board's own page, and the cells' page, are UAT's alone.
     for (const page of ['boards.html', 'cells.html'])
       expect(existsSync(join(out, page)), `A UAT PAGE IS IN THE PUBLIC BUILD: ${page}`).toBe(false);
     expect(existsSync(join(out, 'art', 'clay', 'manifest.json'))).toBe(true);
