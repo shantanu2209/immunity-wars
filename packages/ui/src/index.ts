@@ -100,6 +100,7 @@ export {
   type PlanningModel,
   type PlanningGroup,
   type Depth,
+  placeName,
 } from './play/planning';
 export { invaderNowLine } from './panels/invaderNow';
 export { PauseSheet } from './panels/PauseSheet';

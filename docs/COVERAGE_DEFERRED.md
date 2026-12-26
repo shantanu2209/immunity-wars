@@ -95,32 +95,32 @@ Neither multiplayer nor bot-conditional. This is the honest remaining gap.
 - `actions.ts:740` `if (!attackable(iv)) return err('Cannot reach it in the bloodstream yet.');`
 - `actions.ts:743` `if (apNow(g) < MEMORY_RESPONSE_AP_HARD)`
 - `actions.ts:1049` `!(memoryHit(g, c.dz) && c.type !== 'venom');`
-- `actions.ts:1161` `if (o.events.some((e) => e.kind === 'stop' && e.dz === dz && e.turn <= g.turn)) return true;`
-- `actions.ts:1161` `if (o.events.some((e) => e.kind === 'stop' && e.dz === dz && e.turn <= g.turn)) return true;`
-- `actions.ts:1161` `if (o.events.some((e) => e.kind === 'stop' && e.dz === dz && e.turn <= g.turn)) return true;`
-- `actions.ts:1161` `if (o.events.some((e) => e.kind === 'stop' && e.dz === dz && e.turn <= g.turn)) return true;`
-- `actions.ts:1174` `if (!o) return;`
-- `actions.ts:1175` `const r = o.response?.dz === a.dz ? o.response : undefined;`
-- `actions.ts:1180` `if (r && base > 0) r.prevented = (r.prevented ?? 0) + (traced ? base : base * (1 - times));`
-- `actions.ts:1184` `if (!c) return;`
-- `actions.ts:1187` `if (a.insideCells) iv.type = 'hidden';`
-- `actions.ts:1188` `if (a.at) {`
-- `actions.ts:1194` `if (a.novel) {`
-- `actions.ts:1238` `!o.events.some((e) => e.kind === 'stop' && e.dz === r.dz && e.turn <= g.turn)`
-- `actions.ts:1238` `!o.events.some((e) => e.kind === 'stop' && e.dz === r.dz && e.turn <= g.turn)`
-- `actions.ts:1238` `!o.events.some((e) => e.kind === 'stop' && e.dz === r.dz && e.turn <= g.turn)`
-- `actions.ts:1255` `if (!r) return err('There is no outbreak to respond to.');`
-- `actions.ts:1257` `if (apNow(g) < n) return err('Not enough Action Points.');`
-- `actions.ts:1258` `if (n > 0) spendAP(g, g._actingPid, n);`
-- `actions.ts:1264` `if (r.named) return err('That has been done already.');`
-- `actions.ts:1270` `if (no) return no;`
-- `actions.ts:1282` `if (no) return no;`
-- `actions.ts:1289` `if (r.protected) return err('That has been done already.');`
-- `actions.ts:1291` `if (no) return no;`
-- `actions.ts:1297` `if (!r.named) return err('Name the germ first.');`
-- `actions.ts:1298` `if (r.traceStop !== undefined) return err('That has been done already.');`
-- `actions.ts:1300` `if (no) return no;`
-- `actions.ts:1334` `if (!org) return;`
+- `actions.ts:1163` `if (o.events.some((e) => e.kind === 'stop' && e.dz === dz && e.turn <= g.turn)) return true;`
+- `actions.ts:1163` `if (o.events.some((e) => e.kind === 'stop' && e.dz === dz && e.turn <= g.turn)) return true;`
+- `actions.ts:1163` `if (o.events.some((e) => e.kind === 'stop' && e.dz === dz && e.turn <= g.turn)) return true;`
+- `actions.ts:1163` `if (o.events.some((e) => e.kind === 'stop' && e.dz === dz && e.turn <= g.turn)) return true;`
+- `actions.ts:1176` `if (!o) return;`
+- `actions.ts:1177` `const r = o.response?.dz === a.dz ? o.response : undefined;`
+- `actions.ts:1182` `if (r && base > 0) r.prevented = (r.prevented ?? 0) + (traced ? base : base * (1 - times));`
+- `actions.ts:1186` `if (!c) return;`
+- `actions.ts:1189` `if (a.insideCells) iv.type = 'hidden';`
+- `actions.ts:1190` `if (a.at) {`
+- `actions.ts:1196` `if (a.novel) {`
+- `actions.ts:1240` `!o.events.some((e) => e.kind === 'stop' && e.dz === r.dz && e.turn <= g.turn)`
+- `actions.ts:1240` `!o.events.some((e) => e.kind === 'stop' && e.dz === r.dz && e.turn <= g.turn)`
+- `actions.ts:1240` `!o.events.some((e) => e.kind === 'stop' && e.dz === r.dz && e.turn <= g.turn)`
+- `actions.ts:1257` `if (!r) return err('There is no outbreak to respond to.');`
+- `actions.ts:1259` `if (apNow(g) < n) return err('Not enough Action Points.');`
+- `actions.ts:1260` `if (n > 0) spendAP(g, g._actingPid, n);`
+- `actions.ts:1266` `if (r.named) return err('That has been done already.');`
+- `actions.ts:1272` `if (no) return no;`
+- `actions.ts:1284` `if (no) return no;`
+- `actions.ts:1291` `if (r.protected) return err('That has been done already.');`
+- `actions.ts:1293` `if (no) return no;`
+- `actions.ts:1299` `if (!r.named) return err('Name the germ first.');`
+- `actions.ts:1300` `if (r.traceStop !== undefined) return err('That has been done already.');`
+- `actions.ts:1302` `if (no) return no;`
+- `actions.ts:1336` `if (!org) return;`
 - `construct.ts:163` `if (new Set(dzs).size !== dzs.length)`
 - `construct.ts:174` `if (!Number.isInteger(e.turn) || e.turn < 1)`
 - `construct.ts:177` `if (o.lastTurn !== undefined) {`
