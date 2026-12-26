@@ -509,6 +509,10 @@
   "library.title": "ਬਿਮਾਰੀਆਂ ਦੀ ਲਾਇਬ੍ਰੇਰੀ",
   "library.lead": "ਗੱਥੀ ਦਾ ਹਰ ਰੋਗਾਣੂ, ਇਸ ਹਿਸਾਬ ਨਾਲ ਵੰਡਿਆ ਕਿ ਤੁਸੀਂ ਉਸ ਨੂੰ ਕਿਵੇਂ ਹਰਾਉਂਦੇ ਹੋ। ਉਸ ਦੇ ਕਾਰਡ ਲਈ ਕਿਸੇ ਤੇ ਟੈਪ ਕਰੋ।",
   "library.filter": "ਰੋਗਾਣੂ ਲੱਭੋ",
+  "library.filtersToggle": "Filters",
+  "library.scope.label": "Filter by game",
+  "library.class.label": "Filter by antigen class",
+  "library.jumpLabel": "Jump to kind",
   "library.filterNone": "ਇਸ ਨਾਮ ਦਾ ਕੋਈ ਰੋਗਾਣੂ ਨਹੀਂ",
   "library.count": "{n} ਰੋਗਾਣੂ",
   "library.pathogenX": "ਇੱਕ ਰੋਗਾਣੂ ਦੀ ਇੱਥੇ ਕੋਈ ਜਾਣਕਾਰੀ ਨਹੀਂ: ਉਸ ਨੂੰ ਕਦੇ ਕਿਸੇ ਨੇ ਨਹੀਂ ਦੇਖਿਆ।",
@@ -943,5 +947,12 @@
   "scenario.nipahKerala2018.event5": "21 ਮਈ। ਬੀਮਾਰਾਂ ਦੀ ਦੇਖਭਾਲ ਕਰਨ ਵਾਲੀ ਇੱਕ ਨਰਸ ਦੀ ਇਸ ਬੁਖ਼ਾਰ ਨਾਲ ਮੌਤ ਹੋ ਗਈ ਹੈ।",
   "scenario.nipahKerala2018.event6": "23 ਮਈ। ਕੇਰਲ ਯਾਤਰੀਆਂ ਨੂੰ ਉੱਤਰੀ ਜ਼ਿਲ੍ਹਿਆਂ ਤੋਂ ਦੂਰ ਰਹਿਣ ਦੀ ਚੇਤਾਵਨੀ ਦਿੰਦਾ ਹੈ, ਅਤੇ ਸਿਹਤ ਕਰਮਚਾਰੀ ਬੀਮਾਰਾਂ ਨੂੰ ਮਿਲੇ ਹਰ ਵਿਅਕਤੀ ਨੂੰ ਲੱਭਣ ਨਿਕਲਦੇ ਹਨ।",
   "scenario.nipahKerala2018.event7": "ਬੀਮਾਰਾਂ ਨੂੰ ਮਿਲੇ 2,600 ਤੋਂ ਵੱਧ ਲੋਕਾਂ ਉੱਤੇ ਨਜ਼ਰ ਰੱਖੀ ਜਾ ਰਹੀ ਹੈ, ਹਰ ਇੱਕ ਉੱਤੇ 21 ਦਿਨ।",
-  "scenario.nipahKerala2018.event8": "1 ਜੂਨ ਕਿਸੇ ਨਵੇਂ ਮਾਮਲੇ ਤੋਂ ਬਿਨਾਂ ਲੰਘ ਜਾਂਦੀ ਹੈ।"
+  "scenario.nipahKerala2018.event8": "1 ਜੂਨ ਕਿਸੇ ਨਵੇਂ ਮਾਮਲੇ ਤੋਂ ਬਿਨਾਂ ਲੰਘ ਜਾਂਦੀ ਹੈ।",
+  "library.scope.all": "ਸਭ ({n})",
+  "library.scope.core": "ਅੱਜ ਦੀ ਖੇਡ ਵਿੱਚ ({n})",
+  "library.scope.more": "ਹੋਰ ਰੋਗ ({n})",
+  "library.notDealt": "ਅੱਜ ਦੀ ਖੇਡ ਵਿੱਚ ਨਹੀਂ",
+  "library.showing": "{total} ਵਿੱਚੋਂ {shown} ਦਿਖ ਰਹੇ ਹਨ",
+  "library.clearFilters": "ਸਾਫ਼ ਕਰੋ",
+  "library.moreNote": "ਇਹ ਰੋਗ ਲਾਇਬ੍ਰੇਰੀ ਵਿੱਚ ਪੜ੍ਹਨ ਲਈ ਹੈ, ਪਰ ਅੱਜ ਦੀ ਖੇਡ ਵਿੱਚ ਨਹੀਂ ਆਉਂਦਾ।"
 }

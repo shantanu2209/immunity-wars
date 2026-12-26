@@ -509,6 +509,10 @@
   "library.title": "ରୋଗ ପାଠାଗାର",
   "library.lead": "ଡେକର ପ୍ରତ୍ୟେକ ରୋଗଜନକ, କିପରି ହରାଇବେ ସେହି ଅନୁସାରେ ସଜା। ତାହାର କାର୍ଡ ପାଇଁ ଗୋଟିଏ ଉପରେ ଟାପ କରନ୍ତୁ।",
   "library.filter": "ରୋଗଜନକ ଖୋଜନ୍ତୁ",
+  "library.filtersToggle": "Filters",
+  "library.scope.label": "Filter by game",
+  "library.class.label": "Filter by antigen class",
+  "library.jumpLabel": "Jump to kind",
   "library.filterNone": "ସେହି ନାମର କୌଣସି ରୋଗଜନକ ନାହିଁ",
   "library.count": "{n}ଟି ରୋଗଜନକ",
   "library.pathogenX": "ଗୋଟିଏ ରୋଗଜନକର ଏଠାରେ କୌଣସି ବିବରଣୀ ନାହିଁ: କେହି ତାକୁ କେବେ ଦେଖିନାହାନ୍ତି।",
@@ -943,5 +947,12 @@
   "scenario.nipahKerala2018.event5": "21 ମଇ। ରୋଗୀଙ୍କ ଯତ୍ନ ନେଉଥିବା ଜଣେ ନର୍ସ ଏହି ଜ୍ୱରରେ ମୃତ୍ୟୁବରଣ କରିଛନ୍ତି।",
   "scenario.nipahKerala2018.event6": "23 ମଇ। ଉତ୍ତର ଜିଲ୍ଲାଗୁଡ଼ିକରୁ ଦୂରେଇ ରହିବାକୁ କେରଳ ଯାତ୍ରୀଙ୍କୁ ସତର୍କ କରେ, ଏବଂ ସ୍ୱାସ୍ଥ୍ୟକର୍ମୀମାନେ ରୋଗୀଙ୍କୁ ଭେଟିଥିବା ପ୍ରତ୍ୟେକଙ୍କୁ ଖୋଜିବାକୁ ବାହାରନ୍ତି।",
   "scenario.nipahKerala2018.event7": "ରୋଗୀଙ୍କୁ ଭେଟିଥିବା 2,600ରୁ ଅଧିକ ଲୋକଙ୍କ ଉପରେ ନଜର ରଖାଯାଉଛି, ପ୍ରତ୍ୟେକଙ୍କ ଉପରେ 21 ଦିନ।",
-  "scenario.nipahKerala2018.event8": "1 ଜୁନ କୌଣସି ନୂଆ ରୋଗୀ ବିନା ବିତିଯାଏ।"
+  "scenario.nipahKerala2018.event8": "1 ଜୁନ କୌଣସି ନୂଆ ରୋଗୀ ବିନା ବିତିଯାଏ।",
+  "library.scope.all": "ସବୁ ({n})",
+  "library.scope.core": "ଆଜିର ଖେଳରେ ({n})",
+  "library.scope.more": "ଅଧିକ ରୋଗ ({n})",
+  "library.notDealt": "ଆଜିର ଖେଳରେ ନାହିଁ",
+  "library.showing": "{total} ରୁ {shown} ଦେଖାଯାଉଛି",
+  "library.clearFilters": "ସଫା କରନ୍ତୁ",
+  "library.moreNote": "ଏହି ରୋଗ ଲାଇବ୍ରେରୀରେ ପଢ଼ିବା ପାଇଁ ଅଛି, କିନ୍ତୁ ଆଜିର ଖେଳରେ ଆସେ ନାହିଁ।"
 }
