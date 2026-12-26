@@ -6170,3 +6170,36 @@ teaches the ambush, standing one step ahead of a coated bacterium.
 **No brief,** ruled last: *"Don't make a brief. Just give it access to the plan and let it execute
 steps 1 and 2 the way it sees fit."* The draft written for §89 is removed; its facts are in
 [`OVERHAUL.md`](OVERHAUL.md).
+
+## 91. Ruled 26 December 2026: the oval board
+
+The three boards of §90's first item were built and tried on UAT, and he turned all three down: *"all
+of them looked really bad and unusable"*. The lane drawn large beside a small map went with them. He
+asked for *"2-3 board types fully like close to end state looks and functionality"*, built by Claude.
+Three were drawn, and from the pictures he chose:
+
+> *"I like the oval board the best. The middle one does not work. Things are all over the place. Even the first one is somehow taking away from the game. Let's go with the oval."*
+
+| | |
+|---|---|
+| The oval board | **Chosen.** Your cells in the middle, the six ways in on the left, the sixteen organs round the rest |
+| The wide board, the body map | Not taken; [`LATER.md`](LATER.md) has each, with his words |
+| The new cells (§90, item 4) | *"I like the new cells"*: on the oval board as drawn |
+
+**Built, on UAT only** (the title's *Board lab*; `packages/app/src/prototypes/boards/`): a whole game on
+it against the real engine.
+
+- **Its steps stand apart.** On the S25 held sideways, 23 px from step to step along the tightest lane
+  and 27 between lanes, where the drawing he chose from had 17 and 24: the rim is a little squarer
+  than an ellipse, and the lanes leave the blood evenly spaced along its edge.
+- **Every lane is always in its place,** faint while empty, bright with a germ on it.
+- **A germ is tapped first,** and its card lists every piece that can act on it now, and the antibody
+  that would help. A cell in hand lights every step it may go to.
+- **The panel at rest says what the turn's end will do:** the organs that will be hurt if nothing is
+  done. Held to the engine over 30 games.
+- **Undo is back,** for moves, on this board alone. When it is not available, a press says why.
+- **New cards** beside the board, or on a screen of their own, from the menu: both, as §90's item 7.
+- **Controls, each fired:** `oval-forecast-is-the-engines`, `oval-steps-stand-apart`.
+- **Not in it yet:** the lymph nodes' own health, the play screen's guide, a screen reader's list, the
+  catalogue (its words are English), playing together. They come with the play screen, step 3.
+- **Not played on his phone.**

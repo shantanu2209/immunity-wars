@@ -4,12 +4,11 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#0E2A30" />
-    <title>Immunity Wars — Step 2 Board Lab</title>
+    <title>Immunity Wars — The oval board</title>
     <link rel="icon" href="data:," />
     <!--
-      STEP 2 BOARD PROTOTYPE LAB (developer page, never precached by the public service worker
-      and excluded from Android/store builds). Driven by the real LocalSession engine so all three
-      landscape layouts, drag-and-drop, and S25 size presets are judged on real game states.
+      THE OVAL BOARD, before it goes into the play screen (26 December 2026). Served on UAT, never stored by the
+      worker and never in an Android or a store build. A whole game against the real engine.
     -->
     <style>
       @font-face {
@@ -30,6 +29,41 @@
       }
       * {
         box-sizing: border-box;
+      }
+      button {
+        cursor: pointer;
+        -webkit-user-select: none;
+        user-select: none;
+      }
+      .iw-press:active {
+        transform: translateY(3px);
+      }
+      @keyframes iw-breathe {
+        50% {
+          transform: scale(1.18);
+        }
+      }
+      @keyframes iw-warn {
+        50% {
+          opacity: 0.25;
+        }
+      }
+      .iw-glow {
+        animation: iw-breathe 1.3s ease-in-out infinite;
+      }
+      .iw-new {
+        animation: iw-breathe 0.9s ease-in-out infinite;
+        box-shadow: 0 0 0 3px #ffe08a !important;
+      }
+      .iw-warn {
+        animation: iw-warn 1.1s ease-in-out infinite;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .iw-glow,
+        .iw-new,
+        .iw-warn {
+          animation: none;
+        }
       }
     </style>
   </head>
